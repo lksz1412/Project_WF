@@ -158,3 +158,13 @@ Minor 1–2 → final report (not fixed). Same work A fixes all in one change; s
 - N1 confirmed by master (anchor boxes vs action inner rect numbers quoted in report). Decision: keep action-inner forbidden rect; rewrite only that §4 row (same A, fix round 2). Trend C+M: 3 → 1.
 
 ### Step 77 re-check 2 (20:24) — C0 · M0 · m1 (y 850–856 hidden under the surround ring — minor, final report). Converged: C+M 3 → 1 → 0.
+
+## Step 72 — aura order + dispel border (review B a2416c4f78dd10923 in this session, P1 code ②) — master triage 2026-11-26 20:40
+
+Report: `iter_5/audit_log-72.md` (C1 · M0 · m3). Master checked `Update.lua:214-218`, `:869-885` and `Forever.lua:6`, `:244-275` — quotes match; debuffs on Forever always go to the native container (no restriction check), the highlight filter runs only in `update_auras` / the disabled-debuff iterator.
+
+| No. | Finding | Decision (what · why) |
+|---|---|---|
+| C1 | dispel border never shows on Forever: native debuff path skips `HighlightFilter` | confirmed 중대. Fix by work A (this session's A2 a43427c3c098f28e3 — the Step 72 A ended with the old session): make R247 work on Forever. Default approach: after the native debuff update, when `db.highlight` is on and the unit's aura data is readable, run the highlight over the readable debuffs (`HighlightFilterIterator` or equivalent); in the restricted (secret combat) state, use a secret-safe path only if the client/Forever code shows one (find it in the Forever code / PitBull4 Forever.lua / Blizzard API files in References); otherwise keep the last readable result or clear it — say which and why. Tests that run the path (not only stored values). Check list §18 and `feature-map.md:47` say exactly what works (in/out of combat). Why: R247 「디버프는 해제가능한것만 그렇게 띄워주면」 must be delivered on the target client |
+
+Minor 1–3 → final report. Already decided (added): Step 72 aura order, catch-up, HideBlizzard `aura` stand (no defect found).
