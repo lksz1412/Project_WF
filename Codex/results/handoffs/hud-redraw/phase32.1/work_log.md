@@ -84,3 +84,72 @@
 - 작업 A의 제안은 기본 Onyx Normal 리전의 실제 위치·크기를 공개 `GetNormal`로 읽고 투명 가장자리만 제외해 맞대는 것이다. 프레임 크기에 고정 inset을 빼는 방식은 native hitRect에 의존한다.
 - 다른 스킨·Masque 비활성은 기존 프레임 기반 호환 경로를 사용하는 정책이 가능하다. 픽셀 맞댐 보장은 기본 Onyx로 한정해야 한다. master 판단 대상으로 반환한다.
 - 게임에서 버튼 크기·hitRect inset·필터링·배율을 직접 확인하지 않았다. Step 82 원배율 PNG는 다음 발주까지 대기한다.
+
+## Step 82 · 원배율 도면과 테두리 비교
+
+- 받은 발주에 따라 3개 기준 PNG와 접점 확대 그림, 실제 기존 그림의 합성 비교를 작성한다. `geometry.json`은 Step 81 기준 자료로 동결한다. 새 좌표 캡처에는 현재 HEAD와 파일 해시를 기록한다.
+- 현재 복원 지점은 Step 81 커밋 `727d2425`다. 새 쓰기 범위는 기존 발주의 `preview.py`, `index.md`, 이 work_log, 같은 참조 폴더의 PNG다.
+
+### 영향 지도
+
+| 곳 | 유형 | 찾은 방법 | 영향도 | 이유 |
+|---|---|---|---|---|
+| preview.py의 기본 CLI와 geometry() | 같은 규칙·호출자 | 이전 파일 전문과 출력 흐름 대조 | 함께 고침 | 기본 실행은 동결 JSON을 읽어 렌더, 새 캡처는 명시 출력 경로 사용 |
+| geometry.json | 입력 생산자·동결 자료 | SHA-256 `dcb09f0e1c7c64516e3f7630f77b4ce5a9e1be08f285103a635c04f2e27e44ac` | 확인만 | Step 81 기준 보존 |
+| Composition:GetPlan, GetPartsPlan, visible_parts | 실제 조립·호출 대상 | 앞 스텝 전문 읽기와 실제 Lua 반환값 대조 | 확인만 | 기존 통그림과 새 실물 부품의 실제 배치 재사용 |
+| Onyx Base/Frame.tga | 원본 텍스처 입력 | 앞 스텝 파일·알파 해시 대조 | 확인만 | 같은 축별 배율로 실제 Normal 픽셀 표시 |
+| 3개의 기준 PNG·접점 비교 PNG·기존 그림 비교 PNG | 새 소비 산출물 | 원배율·사각형 단위 대조 | 함께 작성 | 15개 구획과 3픽셀·0픽셀 비교 |
+| index.md | 실행법·사용자 읽기 | 전문 읽기 | 함께 고침 | 새 렌더 명령과 모형 한계 기록 |
+| 다른 참조 사본·Collection 소스 | 쌍둥이·기반 코드 | Git 상태 및 `geometry.json` 출처 해시 | 확인만 | 현재 작업에서 변경 범위 밖 |
+| 기존 시험 | 새 렌더를 잠근 기존 시험 없음 | parts.py와 신규 CLI 조사 | 확인만 | 실제 렌더 치수와 좌표·픽셀 검사로 확인 |
+
+### 추가 읽기
+
+- Phase 32.1 세부계획 1–12, Step 81 index.md 1–31, work_log 1–86과 `preview.py` 1–282를 재확인했다.
+- visual-design의 core_principles.md 1–144, accessibility.md 1–116, verification.md 1–51을 읽었다. 도면은 세 해상도의 동일 구조를 비교하는 정적 시리즈다. 색과 라벨을 함께 사용하고 실제 게임 갈무리와 구분한다.
+
+### 구성·실행 결과
+
+- 자연 단위는 고정 배치 도면, Onyx 접점 비교, 기존 통그림 재현, 실제 TGA 부품 합성 경로, 근거 문서로 나눴다. 각 단위는 기존 좌표·호출 계약과 대조한 뒤 아래 실행으로 함께 확인했다. 모든 그림은 시뮬레이션이다.
+- `layout_{fhd,qhd,uhd}.png`는 실제 크기 1920×1080·2560×1440·3840×2160이다. 채팅 3칸·행동·미니맵의 외곽과 안쪽, 위 띠·ribbon·status, 실제 Onyx Normal의 알파 픽셀을 표시한다. Onyx 원본은 정사각형 알파 bbox를 자른 뒤 양축 동일 배율로만 그린다.
+- `contact_{fhd,qhd,uhd}.png`는 각각 1312×402·1504×450·2016×578이다. 픽셀을 4배 정수 확대해 기존 3픽셀 틈, gap만 0일 때 1픽셀 틈, 목표 0픽셀 접점, 합성 inset 4의 2·2·4픽셀 겹침을 비교한다.
+- `comparison_{fhd,qhd,uhd}.png`는 1920×788·2560×896·3840×1188이다. 실제 Devil 기존 TGA와 `Composition:GetPlan`의 조각 좌표·축별 크기를 사용해 늘어난 그림을 재현하고, 바로 아래에 고정 구획 도면을 원배율로 놓았다. 이 Pillow 필터 재현은 게임의 texture sampler 실측이 아니다.
+- `horde_seam_comparison.png`는 1500×976이다. 채팅2↔행동 칸의 중앙 높이 y 956·1298·1972에서 기존 스트로크는 `[844,856)`, `[1193,1211)`, `[1845,1873)`다. 기존 중심 850·1202·1859와 목표 877·1239·1909의 차이는 −27·−37·−50픽셀이다. 중앙행 폭은 12·18·28픽셀, 목표 공유 폭은 14·18·26픽셀이다. 전체 장식 알파 폭으로 과장하지 않고 중앙행 밝기 문턱과 세로 연속 막대의 확대 대조라고 index에 명시했다.
+- 실제 부품 합성은 `compose_tga_parts(theme, name, parts_root=None)` 및 CLI `--theme`, `--parts-root`로 지원한다. 기존 `parts.py`의 실제 Lua 실행, `visible_parts`의 좌표·layer·sublevel과 원본 TGA를 사용하며, 마지막 부품 조각은 자르고 늘리지 않는다. 아직 새 테마 부품은 만들지 않았으므로 스크래치의 기존 단색 견본 TGA 3세트로 이 경로를 실행했다.
+- 기본 CLI는 동결된 geometry.json을 읽는다. `--geometry <새 경로>`만 현재 소스의 좌표 캡처를 생성하며 기존 파일 경로는 거부한다. 현재 HEAD와 입력 SHA-256, Collection dirty 경로를 새 캡처에 기록한다. Step 81 JSON은 변경하지 않았다.
+
+### 실행 명령과 판정 줄
+
+1. 저장소 루트에서 `python -X utf8 -I References/codex-appearance/28-devil-structure/tools/preview.py`를 실제 실행했다. 종료 0.
+   - `render fhd 1920x1080 current_gap=3 desired_gap=0 panels=5`
+   - `render qhd 2560x1440 current_gap=3 desired_gap=0 panels=5`
+   - `render uhd 3840x2160 current_gap=3 desired_gap=0 panels=5`
+   - `horde fhd y=956 stroke=[844, 856] centre=850.0 target=877 offset=-27.0 shared_width=14`
+   - `horde qhd y=1298 stroke=[1193, 1211] centre=1202.0 target=1239 offset=-37.0 shared_width=18`
+   - `horde uhd y=1972 stroke=[1845, 1873] centre=1859.0 target=1909 offset=-50.0 shared_width=26`
+   - 원 출력: `C:/Users/lksz1/AppData/Local/Packages/openai.codex_2p2nqsd0c76g0/AC/#!sandbox.{f5c8ea0b-6753-4f13-8771-c7ff77f9a191}/Temp/hud-step82-render-close-48q6ndhl/render.log`.
+2. `python -X utf8 -I -`로 실제 출력 파일과 동결 JSON을 읽는 스크래치 검사를 실행했다. 종료 0. 각 패널의 8개 경계 픽셀, 네 변 두께, 12개 공유 막대 폭, 세 해상도, 목표 ring의 네 변과 0픽셀 틈을 확인했다. 같은 실행에서 `preview.py --geometry <새 스크래치/current-geometry.json>`를 호출해 현재 커밋과 dirty 경로를 대조하고, `hud_parts.write_placeholders` → `compose_tga_parts`로 실제 TGA 파일 3세트의 합성을 실행했다.
+   - `fhd native=(1920, 1080) single_border=6 shared_stroke=14 current_gap=3 contact_gap=0`
+   - `qhd native=(2560, 1440) single_border=8 shared_stroke=18 current_gap=3 contact_gap=0`
+   - `uhd native=(3840, 2160) single_border=12 shared_stroke=26 current_gap=3 contact_gap=0`
+   - `PASS panels=15 shared_strokes=12 native_sizes=3 gaps=3/0 capture=SHA real_TGA_path=3 baseline_hash=unchanged Collection_diff=empty`
+   - 원 출력과 새 캡처·단색 TGA: `C:/Users/lksz1/AppData/Local/Packages/openai.codex_2p2nqsd0c76g0/AC/#!sandbox.{ecf4f78f-1aed-4317-96e1-a98cd75e2477}/Temp/hud-step82-close-3fuhpq9e/verify.log` 및 같은 폴더.
+3. geometry.json SHA-256은 `dcb09f0e1c7c64516e3f7630f77b4ce5a9e1be08f285103a635c04f2e27e44ac` 그대로다. `git diff --name-only -- Collection`은 빈 출력이다. 마스터의 계획·요청 대장 변경은 건드리지 않았다.
+4. FHD 배치·접점·기존 그림 비교 및 최종 Horde 확대 그림을 실제 이미지 뷰어로 확인했다. 해상도별 픽셀 좌표와 두께 판정은 위 기계 검사로 확인했다. 게임 실행·입력·갈무리는 수행하지 않았다.
+
+### 후속 지시와 한계
+
+- R250: 잘못된 호드 칸막이는 기존 그림을 재단하는 대신 확정 중심에 새로 그릴 대상이다. 기존 TGA와 preset은 수정하지 않았다.
+- R251·R252: 모든 가로·세로 한 변은 6·8·12픽셀, 공유 막대는 14·18·26픽셀로 통일한다. 이음 부품의 그림 폭 16·20·32와 캔버스 폭 16·32·32는 별개다.
+- R253: 문장은 채팅3 우측하단에 걸쳐 놓고 중앙 금지. 현재 Composition의 선택 부품 문장 65%·세로 중앙 위치는 이후 구현 대상이라고 index에 기록했다.
+- R254: 채팅3칸의 안쪽을 전부 반투명 색 필터로 만들며 뒤가 보여야 한다. 현재 단색 도면은 구획용이다. 새 그림 단계의 목표로 기록하고 시뮬레이터 기능은 추가하지 않았다.
+- 기본 Onyx 맞댐 경계는 코드·알파 원본으로 도출한 모형이다. 실제 게임의 native hitRect, sampler, UI scale과 다른 스킨은 미검증이다. 기존 프레임에서 2픽셀 gap만 제거하는 방식으로 완료할 수 없다는 근거를 전달한다.
+- 이 작업은 Codex 구현·측정 결과다. R250–R254 목표는 마스터가 전달한 사용자 후속 지시이며 자체 판단과 구별했다. 외부 제작물인 기존 Onyx/테마 원본 파일 경로와 해시는 근거로만 기록했다.
+
+### 반환 전 복구 읽기
+
+- 상속된 AGENTS 지시 및 현재 발주·후속 메시지를 다시 읽고, 지정한 8개 정책을 전문 재독했다. 출력이 잘린 정책은 개별 재출력했다. 디스크 루트 `AGENTS.md`는 존재하지 않았으며 사용자 메시지의 원문이 현재 적용 지시다.
+- Phase 32.1 세부계획 1–12 및 후속 13–16, work_log 1–109, index 1–31 → 수정 후 1–54, preview.py 1–230 및 221–543을 실제 출력으로 재독했다. appearance-27 1–88, appearance-28 1–129(잘린 71–95 재독), Composition.lua 1–180·181–518, parts.py 1–200·201–450·451–659, hud_parts.py 1–269를 재독했다.
+- 이전 호출의 휘발 scratch 로그는 복구 읽기 시 경로가 없어 직접 다시 열지 못했다. 따라서 반환 근거를 남기는 최종 기계 검사를 새 scratch에서 실행하고 위 판정 줄을 저장했다. 이미 확정된 프리셋·애드온은 수정하지 않았다.
+
+Step 82의 작업 A 산출과 실행 확인을 반환한다. 독립 검수와 커밋은 마스터 몫이며, 후속 그림·게임 반영은 이 발주 범위 밖이다.

@@ -2,7 +2,16 @@
 
 기준은 `ff6d38d5`의 PitBull4 고정 배치다. `geometry.json`에는 실제 프리셋 등록 Lua, Dominos의 버튼 배치 Lua, 합성기 Lua를 호출한 값과 원본 파일 해시가 들어 있다. 좌표는 물리 픽셀, 왼쪽 위 원점이며 사각형의 오른쪽·아랫쪽 끝은 영역에 포함하지 않는다.
 
-재생성 명령은 저장소 루트에서 `python -X utf8 -I References/codex-appearance/28-devil-structure/tools/preview.py`다. Step 81에서 좌표 자료를 생성했고 Step 82의 원배율 PNG는 아직 작성하지 않았다.
+저장소 루트에서 `python -X utf8 -I References/codex-appearance/28-devil-structure/tools/preview.py`를 실행하면 동결한 `geometry.json`을 읽어 아래 PNG 10장을 만든다. 모두 코드 배치와 실제 텍스처를 합성한 시뮬레이션이며 게임 갈무리가 아니다. 좌표 자료는 덮어쓰지 않는다. 현재 소스의 새 좌표 자료가 필요하면 `--geometry <새 JSON 경로>`를 사용한다. 새 캡처에는 현재 커밋, 입력 파일 해시, Collection 변경 경로가 기록된다.
+
+| 그림 | 내용 |
+|---|---|
+| [FHD 배치](layout_fhd.png) · [QHD 배치](layout_qhd.png) · [UHD 배치](layout_uhd.png) | 각각 1920×1080·2560×1440·3840×2160 원배율. 채팅 3칸·행동·미니맵·띠·상태띠, 실제 Onyx Normal 픽셀, 기존 둘레와 목표 맞댐 |
+| [FHD 접점](contact_fhd.png) · [QHD 접점](contact_qhd.png) · [UHD 접점](contact_uhd.png) | 첫 버튼 왼쪽 위의 기존 3픽셀 틈·gap만 0일 때 1픽셀 틈·목표 0픽셀·합성 inset 겹침, 픽셀 4배 확대 |
+| [FHD 기존 그림 비교](comparison_fhd.png) · [QHD 기존 그림 비교](comparison_qhd.png) · [UHD 기존 그림 비교](comparison_uhd.png) | 위는 실제 기존 Devil TGA를 현재 `Composition:GetPlan` 반환값으로 늘린 결과, 아래는 기준 도면. 비교 영역은 원배율 |
+| [Horde 칸막이 비교](horde_seam_comparison.png) | 채팅2↔행동 칸의 기존 세로 막대와 고정 구획을 세 해상도에서 2배 확대 |
+
+`--theme <테마 id>`는 현재 Composition의 부품 배치를 실행해 실제 TGA 파일을 합성한다. 후보 부품을 따로 볼 때는 `--parts-root <Themes 폴더를 담은 루트>`와 `--output <PNG 폴더>`를 함께 쓴다. 부품은 자르고 붙이며 늘리지 않는다. 아직 새 그림 묶음은 제작하지 않았다. 이 경로의 실행 확인에는 스크래치에 쓴 기존 도구의 단색 TGA 견본을 사용했다.
 
 | 해상도 | 위 띠 y | 받침 y | 테두리 | 칸막이 중심 x |
 |---|---|---|---|---|
@@ -29,3 +38,17 @@ Dominos 프레임은 `GetHitRectInsets`를 제외한 hitRect 칸으로 만들어
 다른 스킨이나 Masque가 꺼진 경우의 보이는 외곽은 이번 도면에서 확정하지 않았다. 기존 프레임 기반 외곽은 호환 경로로 유지하는 것이 가능하며, 그 경우 픽셀 맞댐 판정은 Onyx 기본값에 한정한다. 게임에서 관측한 native 버튼 치수, hitRect inset, Onyx 그림의 실제 필터링, 사용자 스킨 변경 후 동작은 미검증이다.
 
 관련 원본은 `Collection/AddOns/!DevilForever_Core/Presets/{fhd,qhd,uhd}.lua` 305–332행과 742–748행, `Dominos/core/buttonBar.lua` 199–288행, `Masque/Core/Core.lua` 118–148행, `Masque/Core/Regions/Normal.lua` 226–239·256–266행, `Masque/Core/Utility.lua` 104–140행, `Masque_Onyx/Skins.lua` 94–98행이다. 출처 파일별 SHA-256과 알파 원본 해시는 `geometry.json`에 있다.
+
+호드 채팅2↔행동 칸의 기존 막대는 고정 이음 중심보다 왼쪽에 있다. 아래 수치는 `Themes/horde/Composition/{fhd,qhd,uhd}_deck_reviewed.tga`를 기존 합성기 배치로 렌더한 뒤 칸의 중앙 높이에서 측정했다. 중앙행에서 밝기 32 초과의 연속된 능선 묶음을 찾고, 밝기 22 초과의 이웃 픽셀까지 펼쳐 두 가장자리와 몸통을 함께 잡았다. 이는 그 중앙행의 시각적 스트로크 폭이며 장식 전체의 알파 경계나 모든 높이의 두께를 뜻하지 않는다. 확대 그림에서 세로로 이어지는 막대를 확인했으며 칸 바닥의 별도 밝은 장식으로 중심을 잡지 않았다.
+
+| 해상도 | 측정 y | 기존 스트로크 x | 기존 중심 | 목표 중심 | 기존−목표 | 기존 중앙행 폭 | 목표 한쪽 변 / 공유 막대 |
+|---|---|---|---|---|---|---|---|
+| FHD | 956 | `[844,856)` | 850 | 877 | −27 | 12 | 6 / 14 |
+| QHD | 1298 | `[1193,1211)` | 1202 | 1239 | −37 | 18 | 8 / 18 |
+| UHD | 1972 | `[1845,1873)` | 1859 | 1909 | −50 | 28 | 12 / 26 |
+
+목표의 모든 가로 테두리와 각 칸 한 변은 6·8·12픽셀이다. 공유 세로 막대는 양쪽 변과 2픽셀 이음을 합친 **14·18·26픽셀**이고, 이음 부품의 그림 폭 16·20·32픽셀 및 캔버스 폭 16·32·32픽셀과 구별한다. 네 이음 중심과 기존 프리셋은 그대로 유지했다. 이 비교는 다시 그릴 위치·두께를 정하는 근거이며 기존 Horde TGA는 수정하지 않았다.
+
+호드 원본 SHA-256은 FHD `95c618bfc6053e5fb90000b004aebaeebaf3879036db77d036f3285a873cfe79`, QHD `5e21fa78b359c1e2e31472ac7c2e00998e0d5a04430dad5a828ac18accac8e71`, UHD `2e0fe3ca6c7991bf42cbe0a090a4eb2c48e8460d6dc2462b81ce19cfacba5146`이다.
+
+후속 사용자 목표: 종족·진영 문장은 채팅3 우측하단에 걸쳐 배치하고 중앙에는 두지 않는다. 현재 선택 부품 문장의 65%·세로 중앙 배치(`Composition.lua` 294–297행)는 이후 수정 대상이다. 채팅 세 칸 안쪽은 모두 뒤가 비치는 반투명 색 필터로 그린다. 현재 도면의 불투명한 단색은 구획 확인용이며 완성 테마의 투명도 표현이 아니다. 실제 그림과 문장 배치는 다음 Phase에서 반영한다.
