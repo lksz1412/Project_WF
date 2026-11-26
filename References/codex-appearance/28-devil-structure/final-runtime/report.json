@@ -1,0 +1,1147 @@
+{
+  "schema": "hud-final-runtime/1",
+  "game_observed": false,
+  "runtime_registration_overridden": false,
+  "combinations": 39,
+  "corner_crests": 36,
+  "composition_sha256": "482de010868ee933f39ac3909d98a63d2a6b65d2e43be6a9ee7013314612c4b5",
+  "unchanged_art_files": 660,
+  "fixed_presets": {
+    "Collection/AddOns/!DevilForever_Core/Presets/fhd.lua": "7e10970c49afac83fb7afa2ca4ef601a86342caea8b718a388f04444dbb0014c",
+    "Collection/AddOns/!DevilForever_Core/Presets/qhd.lua": "2be201a95c1422bb90cc1b136393f9c8754bdc12b6f72b9191fa4a7010529030",
+    "Collection/AddOns/!DevilForever_Core/Presets/uhd.lua": "8a88d7b20733d2c8175219092dbdb66bafa523fd58123f590f5c7c6f6b99cdf1"
+  },
+  "runs": [
+    {
+      "theme": "devil",
+      "preset": "fhd",
+      "parts_active": true,
+      "placements": 96,
+      "ring_inner": [
+        61,
+        802,
+        1859,
+        850
+      ],
+      "gap_px": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "overlap_px": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "crest_corner": null,
+      "crest_alpha_touches_corner": false
+    },
+    {
+      "theme": "alliance",
+      "preset": "fhd",
+      "parts_active": true,
+      "placements": 97,
+      "ring_inner": [
+        61,
+        802,
+        1859,
+        850
+      ],
+      "gap_px": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "overlap_px": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "crest_corner": [
+        1920,
+        1052
+      ],
+      "crest_alpha_touches_corner": true
+    },
+    {
+      "theme": "horde",
+      "preset": "fhd",
+      "parts_active": true,
+      "placements": 97,
+      "ring_inner": [
+        61,
+        802,
+        1859,
+        850
+      ],
+      "gap_px": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "overlap_px": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "crest_corner": [
+        1920,
+        1052
+      ],
+      "crest_alpha_touches_corner": true
+    },
+    {
+      "theme": "human",
+      "preset": "fhd",
+      "parts_active": true,
+      "placements": 97,
+      "ring_inner": [
+        61,
+        802,
+        1859,
+        850
+      ],
+      "gap_px": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "overlap_px": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "crest_corner": [
+        1920,
+        1052
+      ],
+      "crest_alpha_touches_corner": true
+    },
+    {
+      "theme": "dwarf",
+      "preset": "fhd",
+      "parts_active": true,
+      "placements": 97,
+      "ring_inner": [
+        61,
+        802,
+        1859,
+        850
+      ],
+      "gap_px": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "overlap_px": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "crest_corner": [
+        1920,
+        1052
+      ],
+      "crest_alpha_touches_corner": true
+    },
+    {
+      "theme": "gnome",
+      "preset": "fhd",
+      "parts_active": true,
+      "placements": 97,
+      "ring_inner": [
+        61,
+        802,
+        1859,
+        850
+      ],
+      "gap_px": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "overlap_px": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "crest_corner": [
+        1920,
+        1052
+      ],
+      "crest_alpha_touches_corner": true
+    },
+    {
+      "theme": "nightelf",
+      "preset": "fhd",
+      "parts_active": true,
+      "placements": 97,
+      "ring_inner": [
+        61,
+        802,
+        1859,
+        850
+      ],
+      "gap_px": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "overlap_px": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "crest_corner": [
+        1920,
+        1052
+      ],
+      "crest_alpha_touches_corner": true
+    },
+    {
+      "theme": "orc",
+      "preset": "fhd",
+      "parts_active": true,
+      "placements": 97,
+      "ring_inner": [
+        61,
+        802,
+        1859,
+        850
+      ],
+      "gap_px": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "overlap_px": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "crest_corner": [
+        1920,
+        1052
+      ],
+      "crest_alpha_touches_corner": true
+    },
+    {
+      "theme": "tauren",
+      "preset": "fhd",
+      "parts_active": true,
+      "placements": 97,
+      "ring_inner": [
+        61,
+        802,
+        1859,
+        850
+      ],
+      "gap_px": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "overlap_px": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "crest_corner": [
+        1920,
+        1052
+      ],
+      "crest_alpha_touches_corner": true
+    },
+    {
+      "theme": "troll",
+      "preset": "fhd",
+      "parts_active": true,
+      "placements": 97,
+      "ring_inner": [
+        61,
+        802,
+        1859,
+        850
+      ],
+      "gap_px": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "overlap_px": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "crest_corner": [
+        1920,
+        1052
+      ],
+      "crest_alpha_touches_corner": true
+    },
+    {
+      "theme": "undead",
+      "preset": "fhd",
+      "parts_active": true,
+      "placements": 97,
+      "ring_inner": [
+        61,
+        802,
+        1859,
+        850
+      ],
+      "gap_px": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "overlap_px": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "crest_corner": [
+        1920,
+        1052
+      ],
+      "crest_alpha_touches_corner": true
+    },
+    {
+      "theme": "skyborne",
+      "preset": "fhd",
+      "parts_active": true,
+      "placements": 97,
+      "ring_inner": [
+        61,
+        802,
+        1859,
+        850
+      ],
+      "gap_px": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "overlap_px": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "crest_corner": [
+        1920,
+        1052
+      ],
+      "crest_alpha_touches_corner": true
+    },
+    {
+      "theme": "skyborne-horde",
+      "preset": "fhd",
+      "parts_active": true,
+      "placements": 97,
+      "ring_inner": [
+        61,
+        802,
+        1859,
+        850
+      ],
+      "gap_px": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "overlap_px": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "crest_corner": [
+        1920,
+        1052
+      ],
+      "crest_alpha_touches_corner": true
+    },
+    {
+      "theme": "devil",
+      "preset": "qhd",
+      "parts_active": true,
+      "placements": 108,
+      "ring_inner": [
+        237,
+        1118,
+        2323,
+        1174
+      ],
+      "gap_px": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "overlap_px": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "crest_corner": null,
+      "crest_alpha_touches_corner": false
+    },
+    {
+      "theme": "alliance",
+      "preset": "qhd",
+      "parts_active": true,
+      "placements": 109,
+      "ring_inner": [
+        237,
+        1118,
+        2323,
+        1174
+      ],
+      "gap_px": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "overlap_px": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "crest_corner": [
+        2560,
+        1410
+      ],
+      "crest_alpha_touches_corner": true
+    },
+    {
+      "theme": "horde",
+      "preset": "qhd",
+      "parts_active": true,
+      "placements": 109,
+      "ring_inner": [
+        237,
+        1118,
+        2323,
+        1174
+      ],
+      "gap_px": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "overlap_px": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "crest_corner": [
+        2560,
+        1410
+      ],
+      "crest_alpha_touches_corner": true
+    },
+    {
+      "theme": "human",
+      "preset": "qhd",
+      "parts_active": true,
+      "placements": 109,
+      "ring_inner": [
+        237,
+        1118,
+        2323,
+        1174
+      ],
+      "gap_px": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "overlap_px": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "crest_corner": [
+        2560,
+        1410
+      ],
+      "crest_alpha_touches_corner": true
+    },
+    {
+      "theme": "dwarf",
+      "preset": "qhd",
+      "parts_active": true,
+      "placements": 109,
+      "ring_inner": [
+        237,
+        1118,
+        2323,
+        1174
+      ],
+      "gap_px": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "overlap_px": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "crest_corner": [
+        2560,
+        1410
+      ],
+      "crest_alpha_touches_corner": true
+    },
+    {
+      "theme": "gnome",
+      "preset": "qhd",
+      "parts_active": true,
+      "placements": 109,
+      "ring_inner": [
+        237,
+        1118,
+        2323,
+        1174
+      ],
+      "gap_px": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "overlap_px": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "crest_corner": [
+        2560,
+        1410
+      ],
+      "crest_alpha_touches_corner": true
+    },
+    {
+      "theme": "nightelf",
+      "preset": "qhd",
+      "parts_active": true,
+      "placements": 109,
+      "ring_inner": [
+        237,
+        1118,
+        2323,
+        1174
+      ],
+      "gap_px": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "overlap_px": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "crest_corner": [
+        2560,
+        1410
+      ],
+      "crest_alpha_touches_corner": true
+    },
+    {
+      "theme": "orc",
+      "preset": "qhd",
+      "parts_active": true,
+      "placements": 109,
+      "ring_inner": [
+        237,
+        1118,
+        2323,
+        1174
+      ],
+      "gap_px": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "overlap_px": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "crest_corner": [
+        2560,
+        1410
+      ],
+      "crest_alpha_touches_corner": true
+    },
+    {
+      "theme": "tauren",
+      "preset": "qhd",
+      "parts_active": true,
+      "placements": 109,
+      "ring_inner": [
+        237,
+        1118,
+        2323,
+        1174
+      ],
+      "gap_px": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "overlap_px": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "crest_corner": [
+        2560,
+        1410
+      ],
+      "crest_alpha_touches_corner": true
+    },
+    {
+      "theme": "troll",
+      "preset": "qhd",
+      "parts_active": true,
+      "placements": 109,
+      "ring_inner": [
+        237,
+        1118,
+        2323,
+        1174
+      ],
+      "gap_px": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "overlap_px": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "crest_corner": [
+        2560,
+        1410
+      ],
+      "crest_alpha_touches_corner": true
+    },
+    {
+      "theme": "undead",
+      "preset": "qhd",
+      "parts_active": true,
+      "placements": 109,
+      "ring_inner": [
+        237,
+        1118,
+        2323,
+        1174
+      ],
+      "gap_px": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "overlap_px": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "crest_corner": [
+        2560,
+        1410
+      ],
+      "crest_alpha_touches_corner": true
+    },
+    {
+      "theme": "skyborne",
+      "preset": "qhd",
+      "parts_active": true,
+      "placements": 109,
+      "ring_inner": [
+        237,
+        1118,
+        2323,
+        1174
+      ],
+      "gap_px": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "overlap_px": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "crest_corner": [
+        2560,
+        1410
+      ],
+      "crest_alpha_touches_corner": true
+    },
+    {
+      "theme": "skyborne-horde",
+      "preset": "qhd",
+      "parts_active": true,
+      "placements": 109,
+      "ring_inner": [
+        237,
+        1118,
+        2323,
+        1174
+      ],
+      "gap_px": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "overlap_px": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "crest_corner": [
+        2560,
+        1410
+      ],
+      "crest_alpha_touches_corner": true
+    },
+    {
+      "theme": "devil",
+      "preset": "uhd",
+      "parts_active": true,
+      "placements": 148,
+      "ring_inner": [
+        445,
+        1724,
+        3395,
+        1804
+      ],
+      "gap_px": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "overlap_px": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "crest_corner": null,
+      "crest_alpha_touches_corner": false
+    },
+    {
+      "theme": "alliance",
+      "preset": "uhd",
+      "parts_active": true,
+      "placements": 149,
+      "ring_inner": [
+        445,
+        1724,
+        3395,
+        1804
+      ],
+      "gap_px": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "overlap_px": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "crest_corner": [
+        3840,
+        2124
+      ],
+      "crest_alpha_touches_corner": true
+    },
+    {
+      "theme": "horde",
+      "preset": "uhd",
+      "parts_active": true,
+      "placements": 149,
+      "ring_inner": [
+        445,
+        1724,
+        3395,
+        1804
+      ],
+      "gap_px": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "overlap_px": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "crest_corner": [
+        3840,
+        2124
+      ],
+      "crest_alpha_touches_corner": true
+    },
+    {
+      "theme": "human",
+      "preset": "uhd",
+      "parts_active": true,
+      "placements": 149,
+      "ring_inner": [
+        445,
+        1724,
+        3395,
+        1804
+      ],
+      "gap_px": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "overlap_px": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "crest_corner": [
+        3840,
+        2124
+      ],
+      "crest_alpha_touches_corner": true
+    },
+    {
+      "theme": "dwarf",
+      "preset": "uhd",
+      "parts_active": true,
+      "placements": 149,
+      "ring_inner": [
+        445,
+        1724,
+        3395,
+        1804
+      ],
+      "gap_px": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "overlap_px": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "crest_corner": [
+        3840,
+        2124
+      ],
+      "crest_alpha_touches_corner": true
+    },
+    {
+      "theme": "gnome",
+      "preset": "uhd",
+      "parts_active": true,
+      "placements": 149,
+      "ring_inner": [
+        445,
+        1724,
+        3395,
+        1804
+      ],
+      "gap_px": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "overlap_px": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "crest_corner": [
+        3840,
+        2124
+      ],
+      "crest_alpha_touches_corner": true
+    },
+    {
+      "theme": "nightelf",
+      "preset": "uhd",
+      "parts_active": true,
+      "placements": 149,
+      "ring_inner": [
+        445,
+        1724,
+        3395,
+        1804
+      ],
+      "gap_px": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "overlap_px": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "crest_corner": [
+        3840,
+        2124
+      ],
+      "crest_alpha_touches_corner": true
+    },
+    {
+      "theme": "orc",
+      "preset": "uhd",
+      "parts_active": true,
+      "placements": 149,
+      "ring_inner": [
+        445,
+        1724,
+        3395,
+        1804
+      ],
+      "gap_px": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "overlap_px": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "crest_corner": [
+        3840,
+        2124
+      ],
+      "crest_alpha_touches_corner": true
+    },
+    {
+      "theme": "tauren",
+      "preset": "uhd",
+      "parts_active": true,
+      "placements": 149,
+      "ring_inner": [
+        445,
+        1724,
+        3395,
+        1804
+      ],
+      "gap_px": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "overlap_px": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "crest_corner": [
+        3840,
+        2124
+      ],
+      "crest_alpha_touches_corner": true
+    },
+    {
+      "theme": "troll",
+      "preset": "uhd",
+      "parts_active": true,
+      "placements": 149,
+      "ring_inner": [
+        445,
+        1724,
+        3395,
+        1804
+      ],
+      "gap_px": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "overlap_px": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "crest_corner": [
+        3840,
+        2124
+      ],
+      "crest_alpha_touches_corner": true
+    },
+    {
+      "theme": "undead",
+      "preset": "uhd",
+      "parts_active": true,
+      "placements": 149,
+      "ring_inner": [
+        445,
+        1724,
+        3395,
+        1804
+      ],
+      "gap_px": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "overlap_px": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "crest_corner": [
+        3840,
+        2124
+      ],
+      "crest_alpha_touches_corner": true
+    },
+    {
+      "theme": "skyborne",
+      "preset": "uhd",
+      "parts_active": true,
+      "placements": 149,
+      "ring_inner": [
+        445,
+        1724,
+        3395,
+        1804
+      ],
+      "gap_px": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "overlap_px": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "crest_corner": [
+        3840,
+        2124
+      ],
+      "crest_alpha_touches_corner": true
+    },
+    {
+      "theme": "skyborne-horde",
+      "preset": "uhd",
+      "parts_active": true,
+      "placements": 149,
+      "ring_inner": [
+        445,
+        1724,
+        3395,
+        1804
+      ],
+      "gap_px": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "overlap_px": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "crest_corner": [
+        3840,
+        2124
+      ],
+      "crest_alpha_touches_corner": true
+    }
+  ],
+  "package": {
+    "filename": "DevilForever-0.1.5.zip",
+    "sha256": "d7e9882c42116f4e24fd29d29e7e62224771353344297285f27c0c7251af406b",
+    "part_paths": 660,
+    "part_hash_mismatches": 0,
+    "preset_files": 4,
+    "preset_mismatches": 0,
+    "composition_matches_worktree": true
+  }
+}

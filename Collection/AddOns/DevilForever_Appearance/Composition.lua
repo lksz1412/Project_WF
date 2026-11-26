@@ -54,10 +54,18 @@ local REQUIRED_PARTS = {"band_cap_left", "band_cap_right", "band_fill", "deck_ca
   "surround_corner_br", "surround_edge_top", "surround_edge_bottom", "surround_edge_left", "surround_edge_right"}
 local OPTIONAL_PARTS = {"deck_crest"}
 
--- Part files shipped under Themes\<theme>\Parts\<preset>\<name>.tga, e.g.
--- horde = {uhd = {"band_cap_left", ...}}. A theme and preset without every required part draws
--- the prepared surfaces below.
 local PARTS_SHIPPED = {}
+local PART_THEMES = {"devil", "alliance", "horde", "human", "dwarf", "gnome", "nightelf", "orc",
+  "tauren", "troll", "undead", "skyborne", "skyborne-horde"}
+for _, theme in ipairs(PART_THEMES) do
+  PARTS_SHIPPED[theme] = {}
+  for preset in pairs(PART_SIZES) do
+    local names = {}
+    for _, name in ipairs(REQUIRED_PARTS) do names[#names + 1] = name end
+    if theme ~= "devil" then names[#names + 1] = "deck_crest" end
+    PARTS_SHIPPED[theme][preset] = names
+  end
+end
 
 -- Frames whose layout drives the surround and the Dominos methods after which it is re-measured.
 local SURROUND_BARS = {"DominosFrame1", "DominosFrame2", "DominosFrame3"}
@@ -253,7 +261,8 @@ local function readPanels()
   for _, key in ipairs({"chat1", "chat2", "action", "minimap", "chat3"}) do
     local item = Core.Edit:Get("appearance." .. key)
     if not anchoredToRoot(item) then return end
-    panels[#panels + 1] = {left = item.position.x, right = item.position.x + item.size.width}
+    panels[#panels + 1] = {key = key, left = item.position.x, right = item.position.x + item.size.width,
+      bottom = -item.position.y + item.size.height}
   end
   table.sort(panels, function(a, b) return a.left < b.left end)
   return panels
@@ -292,22 +301,62 @@ function Composition:GetPartsPlan()
     place(list, active, preset, "rivet", x, bottom - 2 * sizes.rivet, sizes.rivet, sizes.rivet, "ARTWORK", 0)
   end
   if shipped.deck_crest and known(partPath(active, preset, "deck_crest")) then
-    local last = panels[#panels]
-    place(list, active, preset, "deck_crest", round(last.left + (last.right - last.left) * 0.65 - sizes.crest / 2),
-      split + round((sizes.deck - sizes.crest) / 2), sizes.crest, sizes.crest, "BORDER", 1)
+    for _, panel in ipairs(panels) do
+      if panel.key == "chat3" then
+        place(list, active, preset, "deck_crest", round(panel.right - sizes.crest), round(panel.bottom - sizes.crest),
+          sizes.crest, sizes.crest, "BORDER", 1)
+      end
+    end
   end
   return {theme = active, preset = preset, placements = list, joints = joints, bounds = bounds}
 end
 
 -- Rectangle of a frame in root pixels: {x1, y1, x2, y2}, rounded to whole pixels.
-local function rootRect(frame, root)
+local function rootRect(frame, root, crop, parent)
   local left, right, top, bottom = frame:GetLeft(), frame:GetRight(), frame:GetTop(), frame:GetBottom()
   local rootLeft, rootTop = root:GetLeft(), root:GetTop()
-  local scale, rootScale = frame:GetEffectiveScale(), root:GetEffectiveScale()
-  if not (left and right and top and bottom and rootLeft and rootTop and scale and rootScale) or rootScale <= 0 then return end
+  local scale = frame.GetEffectiveScale and frame:GetEffectiveScale()
+  if not scale and parent then scale = parent:GetEffectiveScale() end
+  local rootScale = root:GetEffectiveScale()
+  if not (left and right and top and bottom and rootLeft and rootTop and scale and rootScale)
+      or scale <= 0 or rootScale <= 0 then return end
+  crop = crop or 0
+  local xInset, yInset = (right - left) * crop, (top - bottom) * crop
   local ratio = scale / rootScale
-  return {x1 = round(left * ratio - rootLeft), y1 = round(rootTop - top * ratio),
-    x2 = round(right * ratio - rootLeft), y2 = round(rootTop - bottom * ratio)}
+  return {x1 = round((left + xInset) * ratio - rootLeft), y1 = round(rootTop - (top - yInset) * ratio),
+    x2 = round((right - xInset) * ratio - rootLeft), y2 = round(rootTop - (bottom + yInset) * ratio)}
+end
+
+local function onyxNormal(button, masque)
+  local normal = masque and masque.GetNormal and masque:GetNormal(button)
+  if not normal or not normal:IsShown() then return end
+  local path = normal.GetTextureFilePath and normal:GetTextureFilePath()
+  path = path or (normal.GetTexture and normal:GetTexture())
+  if type(path) ~= "string" or path:lower():gsub("/", "\\"):gsub("%.tga$", "")
+      ~= "interface\\addons\\masque_onyx\\textures\\base\\frame" then return end
+  local u1, v1, u2, v2, u3, v3, u4, v4 = normal:GetTexCoord()
+  if u1 ~= 0 or v1 ~= 0 or u2 ~= 0 or v2 ~= 1 or u3 ~= 1 or v3 ~= 0 or u4 ~= 1 or v4 ~= 1 then return end
+  return normal
+end
+
+-- Onyx's 128-square Normal has eight transparent texels on each side.
+local function onyxBarRect(bar, root, masque)
+  if not bar.buttons then return end
+  local union
+  for _, button in pairs(bar.buttons) do
+    if button:IsShown() then
+      local normal = onyxNormal(button, masque)
+      local rect = normal and rootRect(normal, root, 8 / 128, button)
+      if not rect then return end
+      if not union then
+        union = rect
+      else
+        union.x1, union.y1 = math.min(union.x1, rect.x1), math.min(union.y1, rect.y1)
+        union.x2, union.y2 = math.max(union.x2, rect.x2), math.max(union.y2, rect.y2)
+      end
+    end
+  end
+  return union
 end
 
 local function highestLevel(frame, depth)
@@ -352,9 +401,17 @@ function Composition:GetSurroundPlan(root, theme, preset)
   local sizes = PART_SIZES[preset]
   if not sizes or not root then return end
   local rects, strata, level = {}, nil, 0
+  local masque = LibStub and LibStub("Masque", true)
   for _, name in ipairs(SURROUND_BARS) do
     local bar = _G[name]
-    local rect = bar and bar:IsShown() and rootRect(bar, root)
+    local rect = bar and bar:IsShown() and onyxBarRect(bar, root, masque)
+    if not rect and bar and bar:IsShown() then
+      rect = rootRect(bar, root)
+      if rect then
+        rect.x1, rect.y1 = rect.x1 - sizes.gap, rect.y1 - sizes.gap
+        rect.x2, rect.y2 = rect.x2 + sizes.gap, rect.y2 + sizes.gap
+      end
+    end
     if rect and rect.x2 > rect.x1 and rect.y2 > rect.y1 then
       rects[#rects + 1] = rect
       local barStrata = bar:GetFrameStrata()
@@ -363,7 +420,7 @@ function Composition:GetSurroundPlan(root, theme, preset)
     end
   end
   if #rects == 0 then return end
-  local margin, border = sizes.gap + sizes.border, sizes.border
+  local margin, border = sizes.border, sizes.border
   local groups, list = mergeRects(rects, margin), {}
   for _, group in ipairs(groups) do
     local x1, y1, x2, y2 = group.x1 - margin, group.y1 - margin, group.x2 + margin, group.y2 + margin
@@ -428,6 +485,15 @@ function Composition:PaintSurround()
   self.surround:Show()
 end
 
+local function queueSurround(self)
+  if self.surroundPending then return end
+  self.surroundPending = true
+  C_Timer.After(0, function()
+    self.surroundPending = nil
+    self:PaintSurround()
+  end)
+end
+
 -- Re-measures the surround after Dominos lays out, moves, rescales, re-layers, shows or hides bars 1-3.
 local function watchDominos(self)
   local addon = _G.Dominos
@@ -440,6 +506,8 @@ local function watchDominos(self)
   end
   if not hooksecurefunc then return end
   self.hookedBars = self.hookedBars or {}
+  self.hookedNormals = self.hookedNormals or setmetatable({}, {__mode = "k"})
+  local masque = LibStub and LibStub("Masque", true)
   for _, name in ipairs(SURROUND_BARS) do
     local bar = _G[name]
     if type(bar) == "table" and not self.hookedBars[bar] then
@@ -451,6 +519,17 @@ local function watchDominos(self)
         bar:HookScript("OnHide", function() self:PaintSurround() end)
       end
       self.hookedBars[bar] = true
+    end
+    for _, button in pairs(bar and bar.buttons or {}) do
+      local normal = masque and masque.GetNormal and masque:GetNormal(button)
+      if normal and not self.hookedNormals[normal] then
+        for _, method in ipairs({"SetPoint", "SetSize", "SetTexture", "SetTexCoord"}) do
+          if type(normal[method]) == "function" then
+            hooksecurefunc(normal, method, function() queueSurround(self) end)
+          end
+        end
+        self.hookedNormals[normal] = true
+      end
     end
   end
 end

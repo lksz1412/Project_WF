@@ -7,7 +7,8 @@ creates is written to a call log (object number, method, arguments), so two runs
 call for call. Layout edits are the appearance.* values of Presets/<fhd|qhd|uhd>.lua; Dominos bars
 1-3 are stand-ins whose rectangles follow the bar geometry of the same preset file (12 buttons,
 Onyx coverage), seen through a root and a bar with different effective scales. The part files
-themselves are never read by the code; the part table (PARTS_SHIPPED) is filled by each case.
+themselves are never read by the code. Cases use an empty registration table unless they explicitly
+exercise the shipped production registration.
 Placeholder parts from Collection/tools/hud_parts.py are written to a temporary folder only.
 --preview DIR also writes one PNG per preset assembled from placeholder parts at the planned
 places (a look without the game). This does not emulate the game client.
@@ -56,13 +57,14 @@ def preset_geometry(preset):
         items[match.group(1)] = {"x": number("x"), "y": number("y"), "width": number("width"), "height": number("height")}
     pixels = int(re.search(r"local pixels = (\d+)", text).group(1))
     button = pixels / ONYX_COVERAGE
-    bars = []
+    bars, visible = [], []
     for index, x, y in re.findall(r'\[(\d)\] = \{point = "TOPLEFT", relPoint = "TOPLEFT", x = (\d+) / effective \+ shiftX, '
                                   r'y = -(\d+) / effective', text):
         if index in "123":
             left, top = int(x) - (button - pixels) / 2, int(y) - (button - pixels) / 2
             bars.append({"x1": left, "y1": top, "x2": left + button + 11 * (pixels + 2), "y2": top + button})
-    return {"screen": (width, height), "items": items, "bars": bars, "pixels": pixels}
+            visible.append({"x1": int(x), "y1": int(y), "x2": int(x) + pixels + 11 * (pixels + 2), "y2": int(y) + pixels})
+    return {"screen": (width, height), "items": items, "bars": bars, "pixels": pixels, "visible": visible}
 
 
 GEOMETRY = {preset: preset_geometry(preset) for preset in PRESETS}
@@ -70,6 +72,13 @@ GEOMETRY = {preset: preset_geometry(preset) for preset in PRESETS}
 STUBS = r"""
 TEST_log, TEST_fail, TEST_known, TEST_objects = {}, {}, {}, {}
 TEST_combat = false
+TEST_timers = {}
+C_Timer = {After = function(delay, fn) TEST_timers[#TEST_timers + 1] = fn end}
+function TEST_flushTimers()
+  local queued = TEST_timers
+  TEST_timers = {}
+  for _, fn in ipairs(queued) do fn() end
+end
 local function fmt(value)
   local kind = type(value)
   if kind == "number" then return string.format("%.6g", value) end
@@ -187,7 +196,7 @@ function TEST_makeBar(name, x1, y1, x2, y2, strata, buttonLevel, skinLevel)
   local buttons = {}
   for index = 1, 12 do buttons[index] = child(buttonLevel, {child(skinLevel), child(buttonLevel + 1)}) end
   local bar = setmetatable({x1 = x1, y1 = y1, x2 = x2, y2 = y2, visible = true, strata = strata, level = 1,
-    children = buttons}, Bar)
+    children = buttons, buttons = buttons}, Bar)
   _G[name] = bar
   return bar
 end
@@ -195,6 +204,37 @@ TEST_callbacks = {}
 function TEST_makeDominos()
   Dominos = {RegisterCallback = function(owner, event, fn) TEST_callbacks[event] = fn end}
 end
+function TEST_attachOnyx(bar, x1, y1, x2, y2, pixels, path, regionScale, pathAPI)
+  local originX, originY = bar.x1, bar.y1
+  for index, button in ipairs(bar.buttons) do
+    button.visible = true
+    local left = x1 + (index - 1) * (pixels + 2)
+    local pad = pixels / 14
+    local n = {path = path, crop = false, visible = true}
+    local function scale() return regionScale or TEST_barScale end
+    function n:GetLeft() return (left - pad + bar.x1 - originX) * TEST_rootScale / scale() end
+    function n:GetRight() return (left + pixels + pad + bar.x1 - originX) * TEST_rootScale / scale() end
+    function n:GetTop() return (TEST_root:GetTop() - y1 + pad - bar.y1 + originY) * TEST_rootScale / scale() end
+    function n:GetBottom() return (TEST_root:GetTop() - y2 - pad - bar.y1 + originY) * TEST_rootScale / scale() end
+    function n:IsShown() return self.visible end
+    function n:GetTexture() return self.path end
+    if pathAPI then function n:GetTextureFilePath() return self.path end end
+    if regionScale then function n:GetEffectiveScale() return regionScale end end
+    function n:GetTexCoord()
+      if self.crop then return 0.1,0,0.1,1,1,0,1,1 end
+      return 0,0,0,1,1,0,1,1
+    end
+    function n:SetTexture(path) self.path=path end
+    function n:SetSize() end
+    function n:SetPoint() end
+    function n:SetTexCoord() end
+    button.normal = n
+  end
+end
+LibStub = function(name)
+  if name == "Masque" and TEST_masque then return {GetNormal=function(_,button) return button.normal end} end
+end
+
 """
 
 
@@ -245,10 +285,12 @@ def ship(lua, theme, preset, names):
         g.TEST_known[parts.Path(theme, preset, name)] = True
 
 
-def session(path=COMPOSITION, known=None):
+def session(path=COMPOSITION, known=None, registered=False):
     """A runtime with a root and the composition created; apply() places the Dominos bars of the preset."""
     lua = runtime(path)
     g = lua.globals()
+    if not registered:
+        lua.execute("for k in pairs(DevilForever_Composition.parts.shipped) do DevilForever_Composition.parts.shipped[k]=nil end")
     for item in (SHIPPED if known is None else known):
         g.TEST_known[item] = True
     lua.execute("TEST_makeRoot(0); DevilForever_Composition:Create(TEST_root)")
@@ -279,6 +321,27 @@ def apply(lua, theme, preset, dominos=True, strata="MEDIUM", bars=None):
     log = g.TEST_log
     return [log[i] for i in range(1, len(log) + 1)]
 
+
+
+ONYX_PATH = "Interface\\AddOns\\Masque_Onyx\\Textures\\Base\\Frame"
+
+
+def onyx_session(preset, insets=0, region_scale=None, path=ONYX_PATH, path_api=False):
+    """Attach scaled anonymous Normal regions while keeping the visible preset rectangles fixed."""
+    lua = session(registered=True)
+    g = lua.globals()
+    g.TEST_theme, g.TEST_preset, g.TEST_masque = "horde", preset, True
+    base = GEOMETRY[preset]
+    full_side = base["pixels"] / ONYX_COVERAGE
+    inset_pixels = insets * full_side / 45
+    frames = [{"x1": r["x1"] + inset_pixels, "y1": r["y1"] + inset_pixels,
+               "x2": r["x2"] - inset_pixels, "y2": r["y2"] - inset_pixels} for r in base["bars"]]
+    place_bars(lua, preset, bars=frames)
+    for index, rect in enumerate(base["visible"], 1):
+        g.TEST_attachOnyx(g["DominosFrame%d" % index], rect["x1"], rect["y1"], rect["x2"], rect["y2"],
+                         base["pixels"], path, region_scale, path_api)
+    lua.execute("TEST_log={}; DevilForever_Composition:Apply(TEST_root, TEST_frames)")
+    return lua
 
 def visible_parts(lua, frame_name=None):
     """Shown part textures as dicts (part from the path, rectangle, coords, layer)."""
@@ -605,8 +668,143 @@ def optional_crest_sits_in_the_last_panel():
         chat3 = GEOMETRY[preset]["items"]["chat3"]
         eq(len(crest), 1, "%s crest drawn" % preset)
         c = crest[0]
-        eq(chat3["x"] <= c["x"] and c["x"] + c["width"] <= chat3["x"] + chat3["width"], True, "%s crest inside chat3" % preset)
+        eq((c["x"] + c["width"], c["y"] + c["height"]),
+           (chat3["x"] + chat3["width"], -chat3["y"] + chat3["height"]), "%s crest at chat3 lower right" % preset)
 
+
+
+@case
+def production_registration_uses_all_shipped_parts_and_corner_crests():
+    for preset in PRESETS:
+        for theme in THEMES:
+            lua = session(registered=True)
+            apply(lua, theme, preset)
+            comp = lua.globals().DevilForever_Composition
+            eq((comp.active, comp.partsShown), (True, True), "%s %s production part path" % (theme, preset))
+            placed = visible_parts(lua)
+            eq(all(p["part"] in part_names(lua) for p in placed), True, "known part names")
+            crests = [p for p in placed if p["part"] == "deck_crest"]
+            eq(len(crests), int(theme != "devil"), "%s crest count" % theme)
+            if crests:
+                c, chat = crests[0], GEOMETRY[preset]["items"]["chat3"]
+                eq((c["x"] + c["width"], c["y"] + c["height"]),
+                   (chat["x"] + chat["width"], -chat["y"] + chat["height"]), "production corner crest")
+            for p in placed:
+                eq(lua.globals().TEST_known[comp.parts.Path(theme, preset, p["part"])], True, "shipped client path")
+
+
+@case
+def onyx_visible_normal_touches_ring_at_all_scales_and_insets():
+    for preset in PRESETS:
+        for insets in (0, 4):
+            for scale in (None, 0.35, 1.2):
+                lua = onyx_session(preset, insets=insets, region_scale=scale)
+                comp = lua.globals().DevilForever_Composition
+                border, group = comp.parts.sizes[preset].border, comp.surroundPlan.groups[1]
+                inner = (group.outer.x1 + border, group.outer.y1 + border,
+                         group.outer.x2 - border, group.outer.y2 - border)
+                first, last = GEOMETRY[preset]["visible"][0], GEOMETRY[preset]["visible"][-1]
+                eq(inner, (first["x1"], first["y1"], last["x2"], last["y2"]),
+                   "%s inset %s scale %s: 0px gap and overlap" % (preset, insets, scale))
+    lua = onyx_session("fhd", path=ONYX_PATH.replace("\\", "/").upper() + ".TGA", path_api=True)
+    eq(lua.globals().DevilForever_Composition.surroundPlan.groups[1].outer.x1, 55, "path API and path spelling")
+    lua = onyx_session("fhd")
+    lua.execute("TEST_rootScale=0; DevilForever_Composition:PaintSurround()")
+    eq(lua.globals().DevilForever_Composition.surroundPlan, None, "zero root scale has no screen rectangle")
+    lua = onyx_session("fhd")
+    lua.execute("for _, button in ipairs(DominosFrame1.buttons) do button.normal.GetEffectiveScale=function() return 0 end end; "
+                "DevilForever_Composition:PaintSurround()")
+    eq(lua.globals().DevilForever_Composition.surroundPlan.groups[1].outer.x1,
+       bar_rect(GEOMETRY["fhd"]["bars"][0])[0] - 8, "zero Normal scale keeps frame fallback")
+    lua = onyx_session("fhd")
+    g, comp = lua.globals(), lua.globals().DevilForever_Composition
+    before = comp.surroundPlan.groups[1].outer.x1
+    g.DominosFrame1.x1, g.DominosFrame1.x2 = g.DominosFrame1.x1 - 10, g.DominosFrame1.x2 - 10
+    lua.execute("DominosFrame1:SavePosition()")
+    eq(comp.surroundPlan.groups[1].outer.x1, before - 10, "normal follows moved bar")
+    g.DominosFrame1.buttons[1].normal.path = "unknown"
+    lua.execute("DominosFrame1.buttons[1].normal:SetSize(); TEST_flushTimers()")
+    eq(comp.surroundPlan.groups[1].outer.x1 < before - 10, True, "normal reskin triggers fallback measurement")
+
+
+@case
+def unknown_cropped_or_mixed_normals_keep_compatible_frame_bounds():
+    for reason in ("unknown", "cropped", "missing", "masque_disabled"):
+        lua = onyx_session("fhd")
+        g, comp = lua.globals(), lua.globals().DevilForever_Composition
+        for index in range(1, 4):
+            bar = g["DominosFrame%d" % index]
+            if reason == "unknown":
+                for b in bar.buttons.values():
+                    b.normal.path = "Interface\\AddOns\\OtherSkin\\Frame"
+            elif reason == "cropped":
+                for b in bar.buttons.values():
+                    b.normal.crop = True
+            elif reason == "missing":
+                bar.buttons[1].normal = None
+        if reason == "masque_disabled":
+            g.TEST_masque = False
+        lua.execute("DevilForever_Composition:PaintSurround()")
+        outer, margin = comp.surroundPlan.groups[1].outer, 8
+        first, last = map(bar_rect, (GEOMETRY["fhd"]["bars"][0], GEOMETRY["fhd"]["bars"][-1]))
+        eq((outer.x1, outer.y1, outer.x2, outer.y2),
+           (first[0] - margin, first[1] - margin, last[2] + margin, last[3] + margin), reason)
+    lua = onyx_session("qhd")
+    g, comp = lua.globals(), lua.globals().DevilForever_Composition
+    g.DominosFrame1.buttons[1].normal.path = "unknown"
+    lua.execute("DevilForever_Composition:PaintSurround()")
+    outer = comp.surroundPlan.groups[1].outer
+    eq(outer.x1, bar_rect(GEOMETRY["qhd"]["bars"][0])[0] - 10, "mixed known/unknown left fallback")
+    eq(outer.x2, GEOMETRY["qhd"]["visible"][-1]["x2"] + 8, "mixed known/unknown right Onyx")
+
+
+@case
+def normal_reskin_batch_schedules_one_surround_paint():
+    lua = onyx_session("uhd")
+    lua.execute("""
+      TEST_paints = 0
+      local comp = DevilForever_Composition
+      local original = comp.PaintSurround
+      comp.PaintSurround = function(self) TEST_paints = TEST_paints + 1; return original(self) end
+      for _, bar in ipairs({DominosFrame1, DominosFrame2, DominosFrame3}) do
+        for _, button in ipairs(bar.buttons) do
+          local normal = button.normal
+          normal:SetPoint(); normal:SetSize(); normal:SetTexture(normal.path); normal:SetTexCoord()
+        end
+      end
+    """)
+    g = lua.globals()
+    eq((len(g.TEST_timers), g.TEST_paints), (1, 0), "144 Normal changes enqueue one paint")
+    lua.execute("TEST_flushTimers()")
+    eq((len(g.TEST_timers), g.TEST_paints), (0, 1), "next frame paints once")
+    lua.execute("DominosFrame1.buttons[1].normal:SetPoint(); TEST_flushTimers()")
+    eq(g.TEST_paints, 2, "later frame can paint again")
+
+
+@case
+def mixed_rings_merge_only_at_outer_touch_without_covering_onyx():
+    for preset in PRESETS:
+        for gap, expected in ((0, 1), (1, 2)):
+            lua = onyx_session(preset)
+            g, comp = lua.globals(), lua.globals().DevilForever_Composition
+            border = comp.parts.sizes[preset].border
+            # Bar1 uses fallback; bar2 keeps a known Normal. Bar3 is hidden.
+            g.DominosFrame1.buttons[1].normal.path = "unknown"
+            g.DominosFrame3.visible = False
+            first = bar_rect(GEOMETRY[preset]["bars"][0])
+            wanted_left = first[2] + 2 + 2 * border + gap
+            offset = wanted_left - GEOMETRY[preset]["visible"][1]["x1"]
+            g.DominosFrame2.x1 += offset
+            g.DominosFrame2.x2 += offset
+            lua.execute("DevilForever_Composition:PaintSurround()")
+            eq(len(comp.surroundPlan.groups), expected, "%s mixed outer gap %d" % (preset, gap))
+            boxes = [GEOMETRY[preset]["visible"][0], dict(GEOMETRY[preset]["visible"][1])]
+            boxes[1]["x1"] += offset
+            boxes[1]["x2"] += offset
+            for p in visible_parts(lua, "DevilForever_CompositionSurround"):
+                eq(any(p["x"] < b["x2"] and p["x"] + p["width"] > b["x1"] and
+                       p["y"] < b["y2"] and p["y"] + p["height"] > b["y1"] for b in boxes), False,
+                   "%s mixed ring leaves visible buttons clear" % preset)
 
 def preview(out):
     """One PNG per preset: placeholder parts pasted at the planned places (horde)."""
