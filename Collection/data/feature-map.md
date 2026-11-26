@@ -44,11 +44,11 @@ Devil Forever
 
 | 기능 | 담당 | 적용 경로 |
 |---|---|---|
-| 플레이어·대상·소환수·주시·파티 유닛 | `PitBull4` 초기 시험판 | Core 초기 프리셋. 아군 우측·적군 좌측 배치. 오라: 대상은 약화 효과가 프레임 바로 위(그 위 강화 효과), 플레이어는 강화 효과가 바로 위(그 위 약화 효과). 게임 기본 강화·약화 효과 창(오른쪽 위) 숨김. 해제 가능한 약화 효과 테두리(플레이어·대상·파티, 종류 색 — 기본 강조 필터에서는 게임 클라이언트의 「내가 해제할 수 있는 약화 효과」 칸이 그림(전투 밖에 만들고 설정), 전투 중 동작은 게임 확인 전(`codex-briefs/phase27-game-check.md` §18). 강조 필터를 기본값과 다르게 바꾸면 PitBull4 가 읽은 약화 효과로 그려 전투 밖에서만). 오라 필터와 세부 설정은 PitBull4 |
+| 플레이어·대상·소환수·주시·파티 유닛 | `PitBull4` 초기 시험판 | Core 초기 프리셋. 아군 우측·적군 좌측 배치. 오라: 플레이어·아군 대상은 강화 효과가 프레임 바로 위(내 것 큼) · 그 위 약화 효과(모두 큼), 적 대상은 약화 효과가 바로 위(내 것 큼) · 그 위 강화 효과(모두 큼), 주시 대상은 같은 순서를 소환수 크기 하나로(R182) — 위 블록은 아래 블록이 실제로 쓴 줄 위(전투 중은 게임이 두 칸을 이어 붙임 · 게임 확인 전, 확인표 §20) · 파티는 프레임 아래 나란히. 게임 기본 강화·약화 효과 창(오른쪽 위) 숨김 · 무기 강화는 플레이어 프레임 강화 효과 맨 앞 줄(포에버의 `C_Item.GetWeaponEnchantInfo` · 전투 중에도 그 줄 — 게임 확인 전, 확인표 §20). 해제 가능한 약화 효과 테두리(플레이어·대상·파티, 종류 색 — 기본 강조 필터에서는 게임 클라이언트의 「내가 해제할 수 있는 약화 효과」 칸이 그림(전투 밖에 만들고 설정), 전투 중 동작은 게임 확인 전(`codex-briefs/phase27-game-check.md` §18). 강조 필터를 기본값과 다르게 바꾸면 PitBull4 가 읽은 약화 효과로 그려 전투 밖에서만). 오라 필터와 세부 설정은 PitBull4 |
 | 유닛 프레임 대체판 | `ForeverUnitFrames` · `DevilForever_FUFDefaults` · `DevilForever_Castbars` | 해당 해상도의 별도 비교 프로필에서 `/dffuf layout fhd`, `qhd`, `uhd` 중 하나로 좌표를 적용한다. 최종 판은 [같은 접속의 실제 비교](../../References/codex-verify/one-session-review.md) 뒤 결정 |
 | 플레이어·대상·주시·소환수 시전 | `Quartz` | Core 초기 프리셋의 위치와 크기. 시전 동작 옵션은 Quartz |
 | 이름표·이름표 시전 | 게임 기본 이름표 · `DevilForever_Skin_Nameplates` | [해상도별 이름표 크기](../AddOns/DevilForever_Skin_Nameplates/NameplateProfiles.lua). 실제 쓰기 가능한 이름표 요소에 적용 |
-| 조건 알림(발동 효과·중첩·버프 남은 시간 — EventAlert 처럼 조건이 맞으면 알림) | Musca Auras 1.21.0(`WeakAuras` · `WeakAurasOptions` · `WeakAurasTemplates` · `WeakAurasModelPaths` · `WeakAurasArchive`, 포에버용 WeakAuras 포트) — 직업 행동 추천(Hekili)은 Phase 27 에서 뺐다(R223) | 오라·직업 HUD 는 Musca Auras(`/wa`). 처음 설치 때 오라 소리 끔: [Core 기본값](../AddOns/!DevilForever_Core/Defaults/WeakAuras.lua)(`/wa mute` 로 켬). 예전 근거 기록: [hekili-current.md](hekili-current.md) |
+| 조건 알림(발동 효과·중첩·버프 남은 시간 — EventAlert 처럼 조건이 맞으면 알림) | Musca Auras 1.22.0(`WeakAuras` · `WeakAurasOptions` · `WeakAurasTemplates` · `WeakAurasModelPaths` · `WeakAurasArchive`, 포에버용 WeakAuras 포트) — 직업 행동 추천(Hekili)은 Phase 27 에서 뺐다(R223) | 오라·직업 HUD 는 Musca Auras(`/wa`). 처음 설치 때 오라 소리 끔: [Core 기본값](../AddOns/!DevilForever_Core/Defaults/WeakAuras.lua)(`/wa mute` 로 켬). 예전 근거 기록: [hekili-current.md](hekili-current.md) |
 | 기본 쿨다운 관리자 | 게임 기본 Cooldown Manager | [네 표시 구역의 해상도별 목표 좌표](../../References/codex-appearance/8/report.md). 게임의 편집 모드에서 실제 프레임과 좌표 확인 |
 
 ## 그룹·기록

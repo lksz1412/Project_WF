@@ -7,7 +7,10 @@ Core (active preset, active theme, layout edits) and frames that record every
 SetTexture path. The client's file lookup (C_UIFileAsset.IsKnownFile) answers
 from the files the release build ships (Collection/tools/build.py runtime_files
 of Collection/AddOns/DevilForever_Appearance), so a path outside the archive is
-unknown. Cases: every theme and preset paints its own top surface and the
+unknown. The session empties the shipped part registration table
+(Composition.parts.shipped), so these cases cover the prepared-surface path a
+theme without parts takes; the part-built HUD is tested in parts.py. Cases:
+every theme and preset paints its own top surface and the
 reviewed deck (devil: its _deck.tga) and requests only shipped files; an
 unknown reviewed deck, a client without the lookup API or a texture that fails
 to load never leads to a _deck.tga request for a theme with a reviewed deck —

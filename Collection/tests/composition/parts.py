@@ -712,6 +712,12 @@ def onyx_visible_normal_touches_ring_at_all_scales_and_insets():
                    "%s inset %s scale %s: 0px gap and overlap" % (preset, insets, scale))
     lua = onyx_session("fhd", path=ONYX_PATH.replace("\\", "/").upper() + ".TGA", path_api=True)
     eq(lua.globals().DevilForever_Composition.surroundPlan.groups[1].outer.x1, 55, "path API and path spelling")
+    lua = onyx_session("fhd", path_api=True)
+    lua.execute("for i = 1, 3 do for _, b in ipairs(_G['DominosFrame' .. i].buttons) do "
+                "b.normal.GetTextureFilePath = function() return 4635791 end end end; "
+                "DevilForever_Composition:PaintSurround()")
+    eq(lua.globals().DevilForever_Composition.surroundPlan.groups[1].outer.x1, 55,
+       "a file ID from GetTextureFilePath: the path comes from GetTexture")
     lua = onyx_session("fhd")
     lua.execute("TEST_rootScale=0; DevilForever_Composition:PaintSurround()")
     eq(lua.globals().DevilForever_Composition.surroundPlan, None, "zero root scale has no screen rectangle")

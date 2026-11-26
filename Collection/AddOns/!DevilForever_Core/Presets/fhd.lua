@@ -496,29 +496,37 @@ for _, layout in ipairs({"보통", "대상"}) do
   local buffCount = 14
   local debuffCount = 16
   local size, spacing = 20, 2
-  local perRow = math.max(1, math.floor(256 / (size + spacing)))
-  local buffRows = math.ceil((2 * buffCount + 2) / perRow)
+  -- height of `count` icons of side `side` in rows across the frame width
+  local function rows(count, side)
+    return math.ceil(count / math.max(1, math.floor(256 / (side + spacing)))) * (side + spacing)
+  end
   local function placement(y)
     return {anchor="TOPLEFT",side="TOP",growth="right_up",offset_x=0,offset_y=y,
       width_type="percent",width_percent=1,size=size,my_size=size,size_to_fit=false,
       sort=true,reverse=false,new_row_size=true,row_spacing=spacing,col_spacing=spacing,filter=""}
   end
-  local ownDebuff = 32
+  -- own buffs and debuffs at the same larger size, in their own rows
+  local own = 32
   local buff, debuff
+  -- the player's weapon enchants take one more row of own-size icons
+  local weaponRow = layout == "보통" and own + spacing or 0
+  local buffHeight = rows(buffCount, own) + rows(buffCount, size) + weaponRow
+  local debuffHeight = rows(debuffCount, own) + rows(debuffCount, size)
   if layout == "대상" then
-    -- R246: the target's debuffs right above the frame (own debuffs in their own larger rows), its buffs above them
-    local ownPerRow = math.max(1, math.floor(256 / (ownDebuff + spacing)))
-    local debuffHeight = math.ceil(debuffCount / ownPerRow) * (ownDebuff + spacing) + math.ceil(debuffCount / perRow) * (size + spacing)
+    -- R246: the target's debuffs right above the frame, its buffs above them
     debuff = placement(4)
     buff = placement(4+debuffHeight+spacing)
   else
     buff = placement(4)
-    debuff = placement(4+buffRows*(size+spacing)+spacing)
+    debuff = placement(4+buffHeight+spacing)
   end
-  debuff.my_size = ownDebuff
+  -- the large size of both blocks; with the managed rule (Layout.lua by_reaction) the block nearest the
+  -- frame shows own auras large and others' at `size`, the other block shows all its auras large
+  buff.my_size = own
+  debuff.my_size = own
   debuff.reverse = true
   proposal.namespaces.Aura.layouts[layout] = {enabled=true,enabled_buffs=true,enabled_debuffs=true,
-    enabled_weapons=false,max_buffs=buffCount,max_debuffs=debuffCount,highlight=true,highlight_style="border",highlight_filters={"!H","","",""},highlight_filters_color_by_type={true,false,false,false},highlight_filters_custom_color={{1,1,1,1},{1,1,1,1},{1,0,0,1},{1,0,0,1}},
+    enabled_weapons=layout == "보통",max_buffs=buffCount,max_debuffs=debuffCount,highlight=true,highlight_style="border",highlight_filters={"!H","","",""},highlight_filters_color_by_type={true,false,false,false},highlight_filters_custom_color={{1,1,1,1},{1,1,1,1},{1,0,0,1},{1,0,0,1}},
     cooldown_text={my_buffs=true,my_debuffs=true},layout={buff=buff,debuff=debuff}}
 end
 proposal.namespaces.LuaTexts = {global={enabled=true}, layouts={}}

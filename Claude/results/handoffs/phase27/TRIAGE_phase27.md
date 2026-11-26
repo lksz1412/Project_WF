@@ -178,3 +178,19 @@ Minor 1–3 → final report. Already decided (added): Step 72 aura order, catch
 ## Step 78 — aura arrangement survey (A1 ad62bc1f0db2dac97, review B a2416c4f78dd10923, P5 ②) — 2026-11-26 22:10
 
 Review 1: C0 · M1 · m3 (oUF_P3lim target miscounted as debuffs-nearest — master checked p3_main.lua:457, :473). Fixed with minor 2–3 folded in (already-settled PQ-WF-78-2/-3 closed from uhd.lua:520-522, :521, :556 and pb4_Options.lua:77-105). Re-check: C0 · M0 · m1 (1-1 row wording :49 — final report). C+M 1 → 0.
+
+## Step 79 — R258–R260 (work A a43427c3c098f28e3, review B a2416c4f78dd10923, P1 code ③) — master triage 2026-11-27 03:58
+
+Report: `iter_5/audit_log-79.md` (C0 · M1 · m2). Master checked `uhd.lua:457`, `:599` (focus layout = copy of "데빌 파티", 24/24) and `Update.lua:930-932`.
+
+| No. | Finding | Decision (what · why) |
+|---|---|---|
+| M1 | focus gets friend/enemy order but no size difference (layout 24/24); docs claim the sizes | confirmed. Default: keep focus sizes as R182 (「소환수 버프 디버프랑 동일크기로 동일 높이로」 — the user's earlier specific choice for focus) and apply only the order; fix §20, feature-map:47, 설치안내:66 to say focus follows the order at pet size. User may choose own/all-large for focus (final report decision queue). Why: R182 is a specific focus rule, R259 is general — specific kept until the user says otherwise |
+| m1 | pooled buff control keeps `noCooldownCount` | fix (R258 「경미 해결」 — user ordered minor items fixed) |
+| m2 | `frame.unit` vs `frame.best_unit` for reaction | fix: one unit source (`best_unit or unit`) for order, size and border |
+
+Review coverage gap: reviewer did not read `Update.lua`, `Forever.lua` whole, the test diffs, or the ForeverUnitFrames evidence files — re-check must read them in full.
+
+### Step 79 re-check 1 (04:15) — C0 · M0 · m2 (weapon timeLeft 0 hidden + per-tick rebuild; pet-cast debuffs counted as mine). Converged C+M 1 → 0. Both minors sent to the same A as fix round 2 (R258 「경미 해결」).
+
+### Step 79 re-checks 2–3 (04:25, 04:35) — minors fixed in rounds 2–3; last re-check C0 · M0 · m0.

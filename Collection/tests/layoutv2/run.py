@@ -97,12 +97,17 @@ for mode,width,height in [('fhd',1920,1080),('qhd',2560,1440),('uhd',3840,2160),
     assert all('focuspet'!=row.get('unit') for row in p['units'].values())
     for label in ('플레이어','대상'):  # V2 rules replace V1's companion avoidance (no shrink when a pet or focus shows)
         assert set(p['dfAuraGeometry'][label])-{'top_margin','order'}=={'above','width'},(label,p['dfAuraGeometry'][label])  # player: top_margin clears the totem timer
-    assert p['dfAuraGeometry']['대상'].get('order')=='debuffs_first' and 'order' not in p['dfAuraGeometry']['플레이어']  # R246
+    assert p['dfAuraGeometry']['대상'].get('order')==p['dfAuraGeometry']['주시 대상'].get('order')==p['dfAuraGeometry']['플레이어'].get('order')=='by_reaction'  # R259/R260
     ns=db['PitBull4DB']['namespaces']
     assert ns['HideBlizzard']['profiles']['Default']['global']['aura'] is True  # R245: the layout brings the hidden top-right buff frame
     for layout in ('보통','대상','데빌 파티'):  # R247: the dispel border follows the layout (party: only its border keys)
         a=ns['Aura']['profiles']['Default']['layouts'][layout]
         assert (a['highlight'],a['highlight_style'],list(a['highlight_filters'].values())[0],list(a['highlight_filters_color_by_type'].values())[0])==(True,'border','!H',True),(mode,layout,a)
+    if (mode,width)==('fhd',1920):  # a profile without the party layout does not get one holding only the border keys
+        bare=carry(old);del bare['PitBull4DB']['namespaces']['Aura']['profiles']['Default']['layouts']['데빌 파티']
+        after=carry(session(mode,height,width,request(session(mode,height,width,bare,ui=.64),mode+'-v2'),ui=.64))
+        held=after['PitBull4DB']['namespaces']['Aura']['profiles']['Default']['layouts']
+        assert '데빌 파티' not in held and held['보통']['enabled_weapons'] is True,(sorted(held))
     q=db['Quartz3DB']['namespaces']
     assert q['Pet']['profiles']['Default']['point']=='TOP' and 'dfGeometry' not in q['Pet']['profiles']['Default']  # pet cast bar moves with the pet frame
     assert q['Swing']['profiles']['Default']['swingposition']=='bottom'
@@ -263,6 +268,39 @@ for mode,width,height in [('fhd',1920,1080),('qhd',2560,1440),('uhd',3840,2160),
 print('PASS native Quartz Swing and cast consumers')
 
 R=runpy.run_path(str(ROOT/'Collection/tests/pitbull4runtime/run.py'),run_name='aura_harness')
+def container_bands(lua,g,left,top,w,h):
+    """(buff band, debuff band) of the native containers: an outer container hangs from the inner one
+    (Forever.lua update_native, R260); groups switched off take no room."""
+    same=lua.eval("function(a,b) return rawequal(a,b) end")
+    sized={}
+    for c in g.CONTAINERS.values():
+        x=y=rowheight=maximum=0
+        for group in sorted(c.groups.values(),key=lambda v:v.spec.layout.layoutIndex):
+            if group.enabled is False:continue  # a reaction layout's group that is switched off
+            spec=group.spec;ly=spec.layout
+            if ly.forceNewLine and x>0:y+=rowheight+ly.lineSpacing;x=0;rowheight=0
+            for i in range(int(spec.maxFrameCount)):
+                if x>0 and x+ly.elementWidth>c.width+1e-6:y+=rowheight+ly.lineSpacing;x=0;rowheight=0
+                maximum=max(maximum,y+ly.elementHeight);rowheight=max(rowheight,ly.elementHeight);x+=ly.elementWidth+ly.elementSpacing
+        kind='buff' if any(str(gr.filter).startswith('HELPFUL') for gr in c.groups.values()) else 'debuff'
+        sized[kind]=(c,maximum)
+    out={}
+    def band(kind):
+        if kind in out:return out[kind]
+        c,maximum=sized[kind]
+        point,rel,anchor,ox,oy=[c.placement[i] for i in range(1,6)]
+        holder=[k for k,(oc,_) in sized.items() if k!=kind and same(oc,rel)]
+        if holder:
+            hb=band(holder[0])
+            assert 'BOTTOM' in point and 'TOP' in anchor,(point,anchor)
+            out[kind]=(hb[0]+ox,hb[1]-oy-maximum,c.width,maximum)
+        else:
+            bx=left+ox+(w if 'RIGHT' in anchor else 0)-(c.width if 'RIGHT' in point else 0)
+            by=(top+h-oy if 'BOTTOM' in anchor else top-oy)-(maximum if 'BOTTOM' in point else 0)
+            out[kind]=(bx,by,c.width,maximum)
+        return out[kind]
+    return band('buff'),band('debuff')
+
 def merge(lua,target,src):
     for key,value in src.items():
         if isinstance(value,dict):
@@ -280,24 +318,29 @@ for mode,width,height in [('fhd',1920,1080),('qhd',2560,1440),('uhd',3840,2160),
     pix=768/height
     foot=(width/2+q['x']/pix-q['w']/2-q['h']-q['icongap'],-q['y']/pix,q['w']+q['h']+q['icongap'],q['h'])
     all_aura=[]
-    for label in ['플레이어','대상','플레이어의 소환수','주시 대상','대상의 소환수']:
+    for label,friend in [('플레이어',True),('대상',True),('대상',False),('플레이어의 소환수',None),('주시 대상',True),('주시 대상',False),('대상의 소환수',None)]:
         row=profile['units'][label];layout=row['layout'];left,top,w,h=rect[label]
         lua=R['aura_runtime']();g=lua.globals()
+        if friend is not None:g.TEST_friend=friend  # R259: the reaction picks the order on target and focus
         g.PitBull4.GetModule=lambda *_:g.Aura
         g.PitBull4.db=lua.table_from({'profile':profile},recursive=True)
         cfg=src.sv('PitBull4DB')['namespaces']['Aura']['profiles']['Default']['layouts'][layout]
         merge(lua,g.DB,cfg)
         g.FRAME.classification=label;g.FRAME.classification_db=lua.table_from(row,recursive=True)
+        g.FRAME.unit=g.FRAME.best_unit=row.get('unit') or g.FRAME.unit
         g.TEST_width=w;g.TEST_height=h
         lua.execute("""
           FRAME.on_GetWidth=function() return TEST_width end
           FRAME.on_GetHeight=function() return TEST_height end
           function Aura:GetLayoutDB() return DB end
           FRAME.aura_buffs={};FRAME.aura_debuffs={};FRAME.masque_group=false
+          -- the player's two weapon enchant icons (own, Update.lua) on a layout that shows them
+          local weapons=(DB.enabled_weapons and FRAME.unit=='player') and 2 or 0
           for _,kind in ipairs({'buff','debuff'}) do
             local max=kind=='buff' and DB.max_buffs or DB.max_debuffs
-            for i=1,max*2 do
-              local f=make_obj('AuraIcon');f.is_mine=i<=max
+            local extra=kind=='buff' and weapons or 0
+            for i=1,max*2+extra do
+              local f=make_obj('AuraIcon');f.is_mine=i<=max+extra
               FRAME['aura_'..(kind=='buff' and 'buffs' or 'debuffs')][i]=f
               f.on_SetPoint=function(self,p,relative,anchor,x,y) self.placement={p,anchor,x,y} end
               f.on_SetWidth=function(self,v) self.width=v end
@@ -323,9 +366,10 @@ for mode,width,height in [('fhd',1920,1080),('qhd',2560,1440),('uhd',3840,2160),
             if kind=='AuraContainer' then
               CONTAINERS[#CONTAINERS+1]=c;c.groups={}
               local add=c.on_AddAuraGroup
-              c.on_AddAuraGroup=function(self,key,filter,spec) self.groups[key]={spec=spec};return add(self,key,filter,spec) end
+              c.on_AddAuraGroup=function(self,key,filter,spec) self.groups[key]={spec=spec,filter=filter};return add(self,key,filter,spec) end
               c.on_SetAuraGroupLayout=function(self,key,layout) self.groups[key].spec.layout=layout end
               c.on_SetAuraGroupMaxFrameCount=function(self,key,n) self.groups[key].spec.maxFrameCount=n end
+              c.on_SetAuraGroupEnabled=function(self,key,on) self.groups[key].enabled=on end
               c.on_SetPoint=function(self,...) self.placement={...} end
               c.on_SetFlowLayoutMaximumLineSize=function(self,v) self.width=v end
             end
@@ -334,19 +378,10 @@ for mode,width,height in [('fhd',1920,1080),('qhd',2560,1440),('uhd',3840,2160),
           TEST_combat=true;Aura:UpdateNativeBuffs(FRAME,DB);Aura:UpdateNativeDebuffs(FRAME,DB)
           assert(#CONTAINERS==2)
         """)
-        bands=[]
-        for container in g.CONTAINERS.values():
-            x=y=rowheight=maximum=0
-            for group in sorted(container.groups.values(),key=lambda v:v.spec.layout.layoutIndex):
-                spec=group.spec;ly=spec.layout
-                if ly.forceNewLine and x>0:y+=rowheight+ly.lineSpacing;x=0;rowheight=0
-                for i in range(int(spec.maxFrameCount)):
-                    if x>0 and x+ly.elementWidth>container.width+1e-6:y+=rowheight+ly.lineSpacing;x=0;rowheight=0
-                    maximum=max(maximum,y+ly.elementHeight);rowheight=max(rowheight,ly.elementHeight);x+=ly.elementWidth+ly.elementSpacing
-            band=(left,top-container.placement[5]-maximum,w,maximum)
+        bands=list(container_bands(lua,g,left,top,w,h))
+        for band in bands:
             assert band[1]>=0 and not overlaps(band,foot),(mode,label,band,foot)
-            bands.append(band)
-        lower,upper=(bands[1],bands[0]) if label=='대상' else (bands[0],bands[1])  # R246: the target's debuffs nearest its frame
+        lower,upper=(bands[1],bands[0]) if friend is False else (bands[0],bands[1])  # R259: a hostile target/focus shows its debuffs nearest
         assert upper[1]+upper[3]<=lower[1]+1e-6,(mode,label,bands)
     print('PASS',mode,width,'five Aura owners: normal max own+others native Lua rectangles; restricted public container bounds; no row/body/under-foot cast or swing overlap')
 print('PASS V2 aura consumers; restricted live renderer geometry remains client boundary')
@@ -370,14 +405,18 @@ def _grid2_rects(values,frame,W,H,factor,units):
     w=cols*frame['frameWidth']+(cols-1)*pad; h=rows*frame['frameHeight']+(rows-1)*pad
     return _point(W,H,values['anchor'],values['anchor'],values['PosX']/factor,values['PosY']/factor,w,h)
 
-def aura_bands(profile,cfg,label,row,frame,shown):
+def aura_bands(profile,cfg,label,row,frame,shown,friend=None):
     """Native buff and debuff container bands of unit `label` (Aura/Forever.lua through Aura/Layout.lua)."""
     left,top,w,h=frame
     lua=R['aura_runtime']();g=lua.globals()
+    if friend is not None:g.TEST_friend=friend
     g.PitBull4.GetModule=lambda *_:g.Aura
     g.PitBull4.db=lua.table_from({'profile':profile},recursive=True)
     merge(lua,g.DB,cfg)
     g.FRAME.classification=label;g.FRAME.classification_db=lua.table_from(row,recursive=True)
+    g.FRAME.unit=g.FRAME.best_unit=row.get('unit') or g.FRAME.unit
+    # combat: the player's weapon enchant icons hold the first row, the native buffs start one row further
+    if cfg.get('enabled_weapons') and g.FRAME.unit=='player':g.FRAME.aura_weapon_count=2
     g.TEST_width=w;g.TEST_height=h;g.TEST_shown=shown
     rule=(profile.get('dfAuraGeometry') or {}).get(label) or {}
     if rule.get('avoid_frame'):
@@ -393,9 +432,10 @@ def aura_bands(profile,cfg,label,row,frame,shown):
         if kind=='AuraContainer' then
           CONTAINERS[#CONTAINERS+1]=c;c.groups={}
           local add=c.on_AddAuraGroup
-          c.on_AddAuraGroup=function(self,key,filter,spec) self.groups[key]={spec=spec};return add(self,key,filter,spec) end
+          c.on_AddAuraGroup=function(self,key,filter,spec) self.groups[key]={spec=spec,filter=filter};return add(self,key,filter,spec) end
           c.on_SetAuraGroupLayout=function(self,key,layout) self.groups[key].spec.layout=layout end
           c.on_SetAuraGroupMaxFrameCount=function(self,key,n) self.groups[key].spec.maxFrameCount=n end
+          c.on_SetAuraGroupEnabled=function(self,key,on) self.groups[key].enabled=on end
           c.on_SetPoint=function(self,...) self.placement={...} end
           c.on_SetFlowLayoutMaximumLineSize=function(self,v) self.width=v end
         end
@@ -404,20 +444,7 @@ def aura_bands(profile,cfg,label,row,frame,shown):
     """)
     R['load'](lua,'Modules/Aura/Layout.lua')
     lua.execute("TEST_combat=true;Aura:UpdateNativeBuffs(FRAME,DB);Aura:UpdateNativeDebuffs(FRAME,DB);assert(#CONTAINERS==2)")
-    bands=[]
-    for container in g.CONTAINERS.values():
-        x=y=rowheight=maximum=0
-        for group in sorted(container.groups.values(),key=lambda v:v.spec.layout.layoutIndex):
-            spec=group.spec;ly=spec.layout
-            if ly.forceNewLine and x>0:y+=rowheight+ly.lineSpacing;x=0;rowheight=0
-            for i in range(int(spec.maxFrameCount)):
-                if x>0 and x+ly.elementWidth>container.width+1e-6:y+=rowheight+ly.lineSpacing;x=0;rowheight=0
-                maximum=max(maximum,y+ly.elementHeight);rowheight=max(rowheight,ly.elementHeight);x+=ly.elementWidth+ly.elementSpacing
-        point,_,anchor,ox,oy=[container.placement[i] for i in range(1,6)]
-        bx=left+ox+(w if 'RIGHT' in anchor else 0)-(container.width if 'RIGHT' in point else 0)
-        by=(top+h-oy if 'BOTTOM' in anchor else top-oy)-(maximum if 'BOTTOM' in point else 0)
-        bands.append((bx,by,container.width,maximum))
-    return bands
+    return list(container_bands(lua,g,left,top,w,h))
 
 TOTEM_BUTTON={'fhd':44,'qhd':52,'uhd':72}  # Presets/<mode>.lua Dominos frames.totem scale pixel*button/30
 ACTION_BAR_TOP={'fhd':802,'qhd':1118,'uhd':1724}  # Presets/<mode>.lua Dominos frames[1] y
@@ -436,9 +463,14 @@ def default_screen_map(mode,width,height,v2=False):
         rects['unit '+name]=r
         cfg=ns['Aura']['profiles']['Default']['layouts'].get(u['layout']) or {}
         if cfg.get('enabled'):
-            for shown in (False,True):
-                for i,band in enumerate(aura_bands(p,cfg,name,u,r,shown)):
-                    rects['auras %s %s %s'%(name,('buffs','debuffs')[i],'avoided shown' if shown else 'alone')]=band
+            # R259: target and focus by reaction -- hostile keeps the earlier band names, friendly adds ' friendly'
+            reaction=(p.get('dfAuraGeometry') or {}).get(name,{}).get('order')=='by_reaction'
+            # the player is always friendly (plain names); target and focus both ways
+            for friend in ((True,) if u.get('unit')=='player' else (False,True) if reaction else (None,)):
+                for shown in (False,True):
+                    for i,band in enumerate(aura_bands(p,cfg,name,u,r,shown,friend)):
+                        rects['auras %s %s %s%s'%(name,('buffs','debuffs')[i],'avoided shown' if shown else 'alone',
+                                                    ' friendly' if friend and u.get('unit')!='player' else '')]=band
     for name,g in p['groups'].items():
         if not g.get('enabled'):continue
         lay=p['layouts'][g['layout']]
@@ -510,6 +542,9 @@ KNOWN_OVERLAP={  # 66/87/132 px cells at the tracker spot; target auras with deb
     'uhd 3862 raid':['auras 대상 buffs alone', 'auras 대상 buffs avoided shown', 'auras 대상 debuffs alone', 'auras 대상 debuffs avoided shown'],
     'uhd 3862 party':[],
 }
+# R259: the friendly-target bands lie over the same target column (their names end in ' friendly')
+for key,names in KNOWN_OVERLAP.items():
+    names+=[n+' friendly' for n in names if n.startswith('auras 대상 ')]
 for v2 in (False,True):
     for mode,width,height in [('fhd',1920,1080),('qhd',2560,1440),('uhd',3840,2160),('uhd',3862,2160)]:
         rects,raid,party=default_screen_map(mode,width,height,v2)
@@ -571,10 +606,13 @@ for mode,width,height in [('fhd',1920,1080),('qhd',2560,1440),('uhd',3840,2160),
     player,target=rects['unit 플레이어'],rects['unit 대상']
     assert abs((focus[0]-(player[0]+player[2]))-(target[0]-(focus[0]+focus[2])))<1e-6,(mode,player,focus,target)
     assert p['units']['주시 대상']['layout']=='주시' and p['units']['플레이어의 소환수']['layout']=='소환수와 주시'
-    assert {k:v for k,v in aura['보통'].items() if k!='layout'}=={k:v for k,v in aura['대상'].items() if k!='layout'},(mode,aura['보통'],aura['대상'])
+    assert {k:v for k,v in aura['보통'].items() if k not in ('layout','enabled_weapons')}=={k:v for k,v in aura['대상'].items() if k not in ('layout','enabled_weapons')},(mode,aura['보통'],aura['대상'])
+    assert (aura['보통']['enabled_weapons'],aura['대상']['enabled_weapons'])==(True,False)  # R258: weapon enchants on the player frame
     pl,tl=aura['보통']['layout'],aura['대상']['layout']
-    assert tl['debuff']['offset_y']==pl['buff']['offset_y']<pl['debuff']['offset_y'] and tl['buff']['offset_y']>tl['debuff']['offset_y'],(mode,pl,tl)  # R246 order
-    assert all({k:v for k,v in tl[kind].items() if k!='offset_y'}=={k:v for k,v in pl[kind].items() if k!='offset_y'} for kind in ('buff','debuff')),(mode,pl,tl)
+    assert tl['debuff']['offset_y']==pl['buff']['offset_y']<pl['debuff']['offset_y'] and tl['buff']['offset_y']>tl['debuff']['offset_y'],(mode,pl,tl)  # stored order without the rule: hostile shape
+    assert all({k:v for k,v in tl[kind].items() if k not in ('offset_y','my_size')}=={k:v for k,v in pl[kind].items() if k not in ('offset_y','my_size')} for kind in ('buff','debuff')),(mode,pl,tl)
+    # R260: both layouts store the large size on both blocks; the rule (by_reaction) picks inner and outer
+    assert (pl['buff']['my_size'],pl['debuff']['my_size'],tl['buff']['my_size'],tl['debuff']['my_size'])=={'fhd':(32,)*4,'qhd':(43,)*4,'uhd':(64,)*4}[mode],(mode,pl,tl)
     assert aura['주시']==aura['소환수와 주시'],(mode,aura['주시'],aura['소환수와 주시'])  # focus = pet aura icons and rows
     assert (aura['대상']['max_buffs'],aura['대상']['max_debuffs'])==(14,16)
     # pets keep the party aura table; the dispel border (R247) only on player, target and party
@@ -586,8 +624,17 @@ for mode,width,height in [('fhd',1920,1080),('qhd',2560,1440),('uhd',3840,2160),
                 len(a['highlight_filters_custom_color']))==('border',['!H','','',''],[True,False,False,False],4),(mode,layout,a)
     assert s.sv('PitBull4DB')['namespaces']['HideBlizzard']['profiles']['Default']['global']['aura'] is True  # R245
     size={'fhd':(20,32),'qhd':(27,43),'uhd':(40,64)}[mode]
-    assert (aura['보통']['layout']['buff']['size'],aura['보통']['layout']['debuff']['my_size'])==size
-    assert p['dfAuraGeometry']['주시 대상']==p['dfAuraGeometry']['플레이어의 소환수']=={'above':True,'width':p['layouts']['소환수와 주시']['size_x']},(mode,p['dfAuraGeometry']['주시 대상'])
+    assert (aura['대상']['layout']['buff']['size'],aura['대상']['layout']['debuff']['my_size'])==size
+    for layout in ('보통','대상'):  # R258: own buffs as large as own debuffs, in their own rows
+        b=aura[layout]['layout']['buff']
+        assert (b['size'],b['my_size'],b['new_row_size'])==(size[0],size[1],True),(mode,layout,b)
+    own,small,width={'fhd':(32,20,256),'qhd':(43,27,342),'uhd':(64,40,512)}[mode]
+    rows=lambda n,side:-(-n//(width//(side+2)))*(side+2)
+    base={'fhd':4,'qhd':5,'uhd':8}[mode]
+    assert pl['debuff']['offset_y']==base+rows(14,own)+rows(14,small)+own+2+2,(mode,pl)  # weapon row included
+    assert tl['buff']['offset_y']==base+rows(16,own)+rows(16,small)+2,(mode,tl)
+    assert p['dfAuraGeometry']['플레이어의 소환수']=={'above':True,'width':p['layouts']['소환수와 주시']['size_x']},(mode,p['dfAuraGeometry']['플레이어의 소환수'])
+    assert p['dfAuraGeometry']['주시 대상']=={'above':True,'width':p['layouts']['소환수와 주시']['size_x'],'order':'by_reaction'},(mode,p['dfAuraGeometry']['주시 대상'])
     pet=rects['unit 대상의 소환수']
     for label,unit in (('대상의 소환수의 대상','targetpettarget'),('대상의 소환수의 대상의 대상','targetpettargettarget')):
         row=p['units'][label]
@@ -595,14 +642,19 @@ for mode,width,height in [('fhd',1920,1080),('qhd',2560,1440),('uhd',3840,2160),
         r=rects['unit '+label]
         assert pet[0]-1e-6<=r[0] and r[0]+r[2]<=pet[0]+pet[2]+1e-6 and r[1]>=pet[1]+pet[3],(label,r,pet)
     assert p['units']['대상의 대상']['enabled'] is True and p['units']['대상의 대상의 대상']['enabled'] is True
-    assert p['dfLayoutRevision']==s.core.Presets.layoutV2Revision==9
+    assert p['dfLayoutRevision']==s.core.Presets.layoutV2Revision==11
     # aura rows start at the same height above both frames (no raise): the player's buffs and the target's
     # debuffs nearest the frame (R246), the other block above it
-    assert p['dfAuraGeometry']['플레이어']=={'above':True,'width':player[2]},(mode,p['dfAuraGeometry']['플레이어'])
-    assert p['dfAuraGeometry']['대상']=={'above':True,'width':player[2],'order':'debuffs_first'},(mode,p['dfAuraGeometry']['대상'])
+    assert p['dfAuraGeometry']['플레이어']=={'above':True,'width':player[2],'order':'by_reaction'},(mode,p['dfAuraGeometry']['플레이어'])
+    assert p['dfAuraGeometry']['대상']=={'above':True,'width':player[2],'order':'by_reaction'},(mode,p['dfAuraGeometry']['대상'])
     pb,pd=rects['auras 플레이어 buffs alone'],rects['auras 플레이어 debuffs alone']
     tb,td=rects['auras 대상 buffs alone'],rects['auras 대상 debuffs alone']
-    assert abs((pb[1]+pb[3])-(td[1]+td[3]))<1e-6,(mode,'nearest blocks end at the same height',pb,td)
+    fb,fd=rects['auras 대상 buffs alone friendly'],rects['auras 대상 debuffs alone friendly']
+    # R259: a friendly target like the player (buffs right above the frame, debuffs above them; no weapon row)
+    assert abs((fb[1]+fb[3])-(td[1]+td[3]))<1e-6 and fd[1]+fd[3]<=fb[1]+1e-6,(mode,'friendly target: buffs first',fb,fd,td)
+    # the player's first row holds the weapon enchant icons (one own-size row + spacing, R258)
+    weapon_row=aura['보통']['layout']['buff']['my_size']+aura['보통']['layout']['buff']['row_spacing']
+    assert abs((pb[1]+pb[3])+weapon_row-(td[1]+td[3]))<1e-6,(mode,'nearest blocks end at the same height',pb,td)
     assert pd[1]+pd[3]<=pb[1]+1e-6 and tb[1]+tb[3]<=td[1]+1e-6,(mode,'second block above the first',pb,pd,tb,td)
     # Dominos totem bar and pet bar in the row under the player frame (between the cast row with its swing
     # line and the action bars), each ending at the player frame's right edge (a class shows one of them);

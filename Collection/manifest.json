@@ -6013,18 +6013,18 @@
           "use": "start"
         }
       ],
-      "source_zip": "References/forever-addons/MuscaAuras/Musca-Auras-v1.21.0.zip",
-      "source_page_url": "https://www.curseforge.com/wow/addons/musca-auras/files/9801355",
-      "sha256": "0ea9132a75db3fa0dea3a420f28d481d273ab84f4d942a75b523d21764e38cc4",
-      "version": "1.21.0",
-      "file_id": "9801355",
+      "source_zip": "References/forever-addons/MuscaAuras/Musca-Auras-v1.22.0.zip",
+      "source_page_url": "https://www.curseforge.com/wow/addons/musca-auras/files/9817695",
+      "sha256": "9800f6246f1c3cb6ecde434b0314cdd0a73979f384a0356f1f756ecfede43130",
+      "version": "1.22.0",
+      "file_id": "9817695",
       "how_to_use": {
         "verdict": "settings",
         "reason": "포에버용 WeakAuras 5.22.0 포트(R208·R223). 조건 알림·버프 남은 시간·발동 효과 알림을 맡는다. 코드는 그대로 두고, 처음 설치할 때 소리만 꺼 둔다(Core 기본값 soundsMuted — /wa mute 로 다시 켬).",
         "judgment_md_section": null
       },
       "sha256_verified": true,
-      "upstream_dir": "Collection/upstream/MuscaAuras-1.21.0",
+      "upstream_dir": "Collection/upstream/MuscaAuras-1.22.0",
       "addons": [
         {
           "folder": "WeakAuras",
@@ -6038,7 +6038,7 @@
               "interface": [
                 "16001"
               ],
-              "version": "1.21.0",
+              "version": "1.22.0",
               "title": "Musca Auras",
               "dependencies": null,
               "required_deps": null,
@@ -6258,7 +6258,7 @@
               "interface": [
                 "16001"
               ],
-              "version": "1.21.0",
+              "version": "1.22.0",
               "title": "Musca Auras Archive",
               "dependencies": [
                 "WeakAuras"
@@ -6323,7 +6323,7 @@
               "interface": [
                 "16001"
               ],
-              "version": "1.21.0",
+              "version": "1.22.0",
               "title": "Musca Auras Model Paths",
               "dependencies": [
                 "WeakAuras",
@@ -6380,7 +6380,7 @@
               "interface": [
                 "16001"
               ],
-              "version": "1.21.0",
+              "version": "1.22.0",
               "title": "Musca Auras Options",
               "dependencies": [
                 "WeakAuras"
@@ -6490,7 +6490,7 @@
               "interface": [
                 "16001"
               ],
-              "version": "1.21.0",
+              "version": "1.22.0",
               "title": "Musca Auras Templates",
               "dependencies": [
                 "WeakAuras",
@@ -18491,50 +18491,50 @@
     {
       "folder": "WeakAuras",
       "package": "MuscaAuras",
-      "version": "1.21.0",
-      "source_zip": "References/forever-addons/MuscaAuras/Musca-Auras-v1.21.0.zip",
-      "sha256": "0ea9132a75db3fa0dea3a420f28d481d273ab84f4d942a75b523d21764e38cc4",
-      "upstream_path": "Collection/upstream/MuscaAuras-1.21.0/WeakAuras",
+      "version": "1.22.0",
+      "source_zip": "References/forever-addons/MuscaAuras/Musca-Auras-v1.22.0.zip",
+      "sha256": "9800f6246f1c3cb6ecde434b0314cdd0a73979f384a0356f1f756ecfede43130",
+      "upstream_path": "Collection/upstream/MuscaAuras-1.22.0/WeakAuras",
       "state": "unmodified",
       "patch": null
     },
     {
       "folder": "WeakAurasArchive",
       "package": "MuscaAuras",
-      "version": "1.21.0",
-      "source_zip": "References/forever-addons/MuscaAuras/Musca-Auras-v1.21.0.zip",
-      "sha256": "0ea9132a75db3fa0dea3a420f28d481d273ab84f4d942a75b523d21764e38cc4",
-      "upstream_path": "Collection/upstream/MuscaAuras-1.21.0/WeakAurasArchive",
+      "version": "1.22.0",
+      "source_zip": "References/forever-addons/MuscaAuras/Musca-Auras-v1.22.0.zip",
+      "sha256": "9800f6246f1c3cb6ecde434b0314cdd0a73979f384a0356f1f756ecfede43130",
+      "upstream_path": "Collection/upstream/MuscaAuras-1.22.0/WeakAurasArchive",
       "state": "unmodified",
       "patch": null
     },
     {
       "folder": "WeakAurasModelPaths",
       "package": "MuscaAuras",
-      "version": "1.21.0",
-      "source_zip": "References/forever-addons/MuscaAuras/Musca-Auras-v1.21.0.zip",
-      "sha256": "0ea9132a75db3fa0dea3a420f28d481d273ab84f4d942a75b523d21764e38cc4",
-      "upstream_path": "Collection/upstream/MuscaAuras-1.21.0/WeakAurasModelPaths",
+      "version": "1.22.0",
+      "source_zip": "References/forever-addons/MuscaAuras/Musca-Auras-v1.22.0.zip",
+      "sha256": "9800f6246f1c3cb6ecde434b0314cdd0a73979f384a0356f1f756ecfede43130",
+      "upstream_path": "Collection/upstream/MuscaAuras-1.22.0/WeakAurasModelPaths",
       "state": "unmodified",
       "patch": null
     },
     {
       "folder": "WeakAurasOptions",
       "package": "MuscaAuras",
-      "version": "1.21.0",
-      "source_zip": "References/forever-addons/MuscaAuras/Musca-Auras-v1.21.0.zip",
-      "sha256": "0ea9132a75db3fa0dea3a420f28d481d273ab84f4d942a75b523d21764e38cc4",
-      "upstream_path": "Collection/upstream/MuscaAuras-1.21.0/WeakAurasOptions",
+      "version": "1.22.0",
+      "source_zip": "References/forever-addons/MuscaAuras/Musca-Auras-v1.22.0.zip",
+      "sha256": "9800f6246f1c3cb6ecde434b0314cdd0a73979f384a0356f1f756ecfede43130",
+      "upstream_path": "Collection/upstream/MuscaAuras-1.22.0/WeakAurasOptions",
       "state": "unmodified",
       "patch": null
     },
     {
       "folder": "WeakAurasTemplates",
       "package": "MuscaAuras",
-      "version": "1.21.0",
-      "source_zip": "References/forever-addons/MuscaAuras/Musca-Auras-v1.21.0.zip",
-      "sha256": "0ea9132a75db3fa0dea3a420f28d481d273ab84f4d942a75b523d21764e38cc4",
-      "upstream_path": "Collection/upstream/MuscaAuras-1.21.0/WeakAurasTemplates",
+      "version": "1.22.0",
+      "source_zip": "References/forever-addons/MuscaAuras/Musca-Auras-v1.22.0.zip",
+      "sha256": "9800f6246f1c3cb6ecde434b0314cdd0a73979f384a0356f1f756ecfede43130",
+      "upstream_path": "Collection/upstream/MuscaAuras-1.22.0/WeakAurasTemplates",
       "state": "unmodified",
       "patch": null
     }

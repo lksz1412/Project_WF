@@ -441,8 +441,26 @@ function PitBull4_Aura:GetManagedLayoutDB(frame, db)
   local width = rule.width
   if type(width) ~= "number" or width <= 0 then return db end
   local cache = managed_layouts[frame]
+  local weapons = db.enabled_weapons and frame.unit == "player" or false
+  -- rule.order "by_reaction": a friendly unit has its buffs nearest the frame, any other unit its debuffs
+  -- (UnitIsFriend; an unreadable answer keeps the frame's last one). The nearest ("inner") block shows own
+  -- auras large and others' at their size; the other ("outer") block shows all its auras large.
+  local by_reaction = rule.order == "by_reaction"
+  local friendly = false
+  if by_reaction then
+    -- the unit the native containers and their icon borders use (Forever.lua)
+    local unit = frame.best_unit or frame.unit
+    local value = unit and PitBull4.Utils.SafeBoolean(UnitIsFriend("player", unit), nil)
+    if value == nil then value = frame.aura_friendly == true end
+    frame.aura_friendly = value
+    friendly = value
+  end
+  -- shown aura counts (Update.lua, readable state): {buff = {own, others}, debuff = {own, others}, key}
+  local counts = by_reaction and type(frame.aura_counts) == "table" and frame.aura_counts or nil
+  local counts_key = counts and counts.key or false
   local same = cache and cache.db == db and cache.rule == rule and cache.shown == shown
     and cache.width == frame:GetWidth() and cache.max_buffs == db.max_buffs and cache.max_debuffs == db.max_debuffs
+    and cache.weapons == weapons and cache.friendly == friendly and cache.counts == counts_key
   for _, kind in ipairs({"buff", "debuff"}) do
     local cfg = db.layout[kind]
     if not cache or cache[kind] ~= cfg then same = false
@@ -461,15 +479,27 @@ function PitBull4_Aura:GetManagedLayoutDB(frame, db)
       width = width, size_to_fit = false, offset_x = rule.side == "right" and frame:GetWidth() - width or 0,
       size = math.max(1, math.floor(original.size * ratio)), my_size = math.max(1, math.floor(original.my_size * ratio))},
       {__index = original})
+    if by_reaction then
+      -- large_size / small_size / inner let the native containers keep one fixed-size group per size and
+      -- switch between them (Forever.lua update_native)
+      cfg.large_size, cfg.small_size, cfg.inner = cfg.my_size, cfg.size, (kind == "buff") == friendly
+      if not cfg.inner then cfg.size = cfg.my_size end
+    end
     adjusted.layout[kind] = cfg
     return cfg
   end
   local buff, debuff = config("buff"), config("debuff")
-  -- rule.order "debuffs_first": the debuff block right above the frame and the buff block above it;
-  -- otherwise the buff block first. The first block starts at the lower of the two layout offsets.
+  -- rule.order "debuffs_first" (or "by_reaction" on a unit that is not friendly): the debuff block right above
+  -- the frame and the buff block above it, starting at the lower of the two layout offsets; otherwise the buff
+  -- block first, at its own offset ("by_reaction": the lower offset too).
   local first, second, first_max = buff, debuff, db.max_buffs
-  if rule.order == "debuffs_first" then first, second, first_max = debuff, buff, db.max_debuffs end
-  first.offset_y = math.max(2, math.min(db.layout.buff.offset_y, db.layout.debuff.offset_y), rule.top_margin or 0)
+  local first_offset = db.layout.buff.offset_y
+  if by_reaction then first_offset = math.min(db.layout.buff.offset_y, db.layout.debuff.offset_y) end
+  if rule.order == "debuffs_first" or (by_reaction and not friendly) then
+    first, second, first_max = debuff, buff, db.max_debuffs
+    first_offset = math.min(db.layout.buff.offset_y, db.layout.debuff.offset_y)
+  end
+  first.offset_y = math.max(2, first_offset, rule.top_margin or 0)
   local function rows_height(count, size)
     local columns = math.max(1, math.floor(width / (size + first.col_spacing)))
     return math.ceil(count / columns) * (size + first.row_spacing)
@@ -477,16 +507,39 @@ function PitBull4_Aura:GetManagedLayoutDB(frame, db)
   -- own and others' auras share one flow (Forever.lua update_group) unless own auras start a new row
   -- (new_row_size with a different own size); the second block starts right above what the first can fill
   local first_rows
-  if first.new_row_size and first.my_size ~= first.size then
-    first_rows = rows_height(first_max, first.my_size) + rows_height(first_max, first.size)
+  local shown_counts = counts and counts[first == buff and "buff" or "debuff"]
+  if shown_counts then
+    -- the rows the first block uses now (weapon icons counted as own buffs)
+    if first.new_row_size and first.my_size ~= first.size then
+      first_rows = rows_height(shown_counts[1], first.my_size) + rows_height(shown_counts[2], first.size)
+    else
+      first_rows = rows_height(shown_counts[1] + shown_counts[2], math.max(first.my_size, first.size))
+    end
   else
-    first_rows = rows_height(2 * first_max, math.max(first.my_size, first.size))
+    if first.new_row_size and first.my_size ~= first.size then
+      first_rows = rows_height(first_max, first.my_size) + rows_height(first_max, first.size)
+    else
+      first_rows = rows_height(2 * first_max, math.max(first.my_size, first.size))
+    end
+    -- the player's weapon enchants (Update.lua) take one row of own-size icons before the buffs
+    if first == buff and weapons then
+      first_rows = first_rows + first.my_size + first.row_spacing
+    end
   end
+  -- while both blocks are native, the second container hangs from the first (Forever.lua update_native)
+  if by_reaction then second.stack_gap = math.max(2, first.row_spacing) end
   second.offset_y = first.offset_y + first_rows + math.max(2, first.row_spacing)
   managed_layouts[frame] = {db = db, rule = rule, shown = shown, width = frame:GetWidth(),
     max_buffs = db.max_buffs, max_debuffs = db.max_debuffs, buff = db.layout.buff, debuff = db.layout.debuff,
-    source = source, adjusted = adjusted}
+    weapons = weapons, friendly = friendly, counts = counts_key, source = source, adjusted = adjusted}
   return adjusted
+end
+
+-- Whether the frame's managed rule places its blocks by the auras actually shown (Update.lua counts them).
+function PitBull4_Aura:StacksByShownAuras(frame)
+  local rules = managed_rules()
+  local rule = type(rules) == "table" and rules[frame.classification]
+  return type(rule) == "table" and rule.order == "by_reaction"
 end
 
 function PitBull4_Aura:LayoutAuras(frame)

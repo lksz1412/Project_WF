@@ -181,21 +181,21 @@ local function style_signature(group)
 end
 
 -- 사용자 수정: kind = "buff" | "debuff" (원래는 디버프 전용)
-local function update_group(container, group, mine, db, frame, cfg, vertical, kind)
+-- key: "mine", "others" or "others_large" (others' auras at the own size, a reaction layout's outer
+-- block); size: the group's fixed icon size; enabled: whether the group shows now.
+local function update_group(container, group, mine, db, frame, cfg, vertical, kind, key, size, force_new_line, enabled)
 	local is_buff = kind == "buff"
 	local max_count = is_buff and db.max_buffs or db.max_debuffs
 	group.db, group.frame, group.cfg = db, frame, cfg
 	group.mine = mine
 	group.friendly = PitBull4.Utils.SafeBoolean(UnitIsFriend("player", frame.best_unit or frame.unit), false)
 	group.rule = (mine and "my_" or "other_") .. (is_buff and "buffs" or "debuffs")
-	local my_size, other_size = Aura:GetAuraIconSizes(cfg, group.available_width, vertical and cfg.row_spacing or cfg.col_spacing)
-	group.size = mine and my_size or other_size
-	local key = mine and "mine" or "others"
+	group.size = size
 	local layout = {
 		elementWidth = group.size, elementHeight = group.size,
 		elementSpacing = vertical and cfg.row_spacing or cfg.col_spacing,
 		lineSpacing = vertical and cfg.col_spacing or cfg.row_spacing,
-		forceNewLine = (mine == (cfg.reverse == true)) and cfg.new_row_size and cfg.my_size ~= cfg.size or false,
+		forceNewLine = force_new_line,
 		layoutIndex = (mine ~= (cfg.reverse == true)) and 1 or 2,
 	}
 	-- Each group is independently limited by the native API. Keeping two groups
@@ -214,6 +214,12 @@ local function update_group(container, group, mine, db, frame, cfg, vertical, ki
 		container:SetAuraGroupMaxFrameCount(key, max_count)
 		container:SetAuraGroupLayout(key, layout)
 		container:SetAuraGroupSortMethod(key, cfg.sort and 0 or 8, cfg.reverse and 1 or 0)
+	end
+	-- SetAuraGroupEnabled: the call ForeverUnitFrames makes on its containers in combat too
+	-- (Elements/AuraContainers.lua setPart / Relead).
+	if group.enabled ~= enabled and container.SetAuraGroupEnabled then
+		container:SetAuraGroupEnabled(key, enabled)
+		group.enabled = enabled
 	end
 	local signature = style_signature(group)
 	if group.signature ~= signature then
@@ -265,6 +271,10 @@ function Aura:UpdateNativeBuffs(frame, db)
 		self:ClearNativeBuffs(frame)
 		return false
 	end
+	-- An outer buff block hangs from the debuff container: that one is placed first, so the two never
+	-- anchor to each other at the same time.
+	local managed = self.GetManagedLayoutDB and self:GetManagedLayoutDB(frame, db) or db
+	if managed.layout.buff.stack_gap then update_native(self, frame, db, "debuff", states) end
 	return update_native(self, frame, db, "buff", buff_states)
 end
 
@@ -293,7 +303,7 @@ update_native = function(self, frame, db, kind, store)
 			unavailable = true
 			return false
 		end
-		state = {container = container, mine = {buttons = {}}, others = {buttons = {}}}
+		state = {container = container, mine = {buttons = {}}, others = {buttons = {}}, others_large = {buttons = {}}}
 		store[frame] = state
 		container:SetEnabled(false)
 	end
@@ -304,10 +314,19 @@ update_native = function(self, frame, db, kind, store)
 	local friendly = PitBull4.Utils.SafeBoolean(UnitIsFriend("player", unit), false)
 	local guid = PitBull4.Utils.SafeGUID(frame.guid)
 	local frame_width, frame_height, frame_level = frame:GetWidth(), frame:GetHeight(), frame:GetFrameLevel()
+	-- the player's weapon enchant icons (Update.lua) take the first row: the buffs start one row further
+	local weapons = is_buff and type(frame.aura_weapon_count) == "number" and frame.aura_weapon_count or 0
+	-- The outer block of a reaction layout (Layout.lua stack_gap) hangs from the inner block's container
+	-- while that one is native too: the client sizes a container to the rows it shows, so the outer block
+	-- follows the inner block's real rows with nothing read back (ForeverUnitFrames Elements/Auras.lua
+	-- AnchorRegion "OTHER": one container anchored to the other).
+	local other = cfg.stack_gap and (is_buff and states or buff_states)[frame]
+	local holder = other and other.applied_version and other.container or nil
 	if state.applied_version == settings_version and state.unit == unit and state.db == db
 		and state.friendly == friendly and state.width == frame_width and state.height == frame_height
-		and state.level == frame_level and state.mine.styled_version == settings_version
-		and state.others.styled_version == settings_version then
+		and state.level == frame_level and state.weapons == weapons and state.holder == holder
+		and state.mine.styled_version == settings_version and state.others.styled_version == settings_version
+		and (not state.others_large.added or state.others_large.styled_version == settings_version) then
 		-- A wacky unit (target of target and the like) gets no aura events.
 		if guid == nil or guid ~= state.guid or aura_event_units[unit] or frame.is_wacky then
 			state.guid = guid
@@ -333,8 +352,19 @@ update_native = function(self, frame, db, kind, store)
 		width = (vertical and frame:GetHeight() or frame:GetWidth()) * cfg.width_percent
 	end
 	width = math.max(1, width)
+	if weapons > 0 and not vertical then
+		local my_size = Aura:GetAuraIconSizes(cfg, width, cfg.col_spacing)
+		local step = my_size + cfg.row_spacing
+		y = up and y + step or y - step
+	end
 	container:ClearAllPoints()
-	container:SetPoint(control_points[anchor .. "_" .. side] or "TOPLEFT", frame, anchor, x, y)
+	if holder and not vertical then
+		local edge = (up and "TOP" or "BOTTOM") .. (left and "RIGHT" or "LEFT")
+		container:SetPoint((up and "BOTTOM" or "TOP") .. (left and "RIGHT" or "LEFT"), holder, edge, 0,
+			up and cfg.stack_gap or -cfg.stack_gap)
+	else
+		container:SetPoint(control_points[anchor .. "_" .. side] or "TOPLEFT", frame, anchor, x, y)
+	end
 	container:SetFrameLevel(frame:GetFrameLevel() + cfg.frame_level)
 	container:SetFlowLayoutAxis(vertical and AnchorUtil.FlowLayoutAxis.Vertical or AnchorUtil.FlowLayoutAxis.Horizontal)
 	container:SetFlowLayoutAnchorPoint((up and "BOTTOM" or "TOP") .. (left and "RIGHT" or "LEFT"))
@@ -342,8 +372,30 @@ update_native = function(self, frame, db, kind, store)
 		up and AnchorUtil.FlowDirection.Up or AnchorUtil.FlowDirection.Down)
 	container:SetFlowLayoutMaximumLineSize(width)
 	state.mine.available_width, state.others.available_width = width, width
-	update_group(container, state.mine, true, db, frame, cfg, vertical, kind)
-	update_group(container, state.others, false, db, frame, cfg, vertical, kind)
+	state.others_large.available_width = width
+	local spacing = vertical and cfg.row_spacing or cfg.col_spacing
+	local my_size, other_size = Aura:GetAuraIconSizes(cfg, width, spacing)
+	-- A reaction layout (Layout.lua, cfg.large_size) keeps the others' auras in two groups of fixed size
+	-- (normal for the inner block, own size for the outer one) and shows one, so a reaction change in
+	-- combat switches groups and anchors and resizes no button.
+	local reaction = cfg.large_size ~= nil
+	local outer = reaction and cfg.inner == false
+	local large, small = my_size, other_size
+	if reaction then
+		large, small = Aura:GetAuraIconSizes({my_size = cfg.large_size, size = cfg.small_size,
+			size_to_fit = cfg.size_to_fit}, width, spacing)
+	end
+	local others_active = outer and large or small
+	-- the second group in the flow starts a new line when own and others' sizes differ
+	local new_line = cfg.new_row_size and large ~= others_active or false
+	local mine_second = cfg.reverse == true
+	update_group(container, state.mine, true, db, frame, cfg, vertical, kind, "mine", large, mine_second and new_line, true)
+	if reaction or state.others_large.added then
+		update_group(container, state.others_large, false, db, frame, cfg, vertical, kind, "others_large", large,
+			not mine_second and new_line, outer)
+	end
+	update_group(container, state.others, false, db, frame, cfg, vertical, kind, "others", small,
+		not mine_second and new_line, not outer)
 	container:SetUnit(unit)
 	container:Show()
 	container:SetEnabled(true)
@@ -351,6 +403,7 @@ update_native = function(self, frame, db, kind, store)
 	container:UpdateAllAuras()
 	state.applied_version, state.unit, state.db, state.friendly = settings_version, unit, db, friendly
 	state.width, state.height, state.level, state.guid = frame_width, frame_height, frame_level, guid
+	state.weapons, state.holder = weapons, holder
 	return true
 end
 
@@ -470,8 +523,9 @@ function Aura:UpdateNativeHighlight(frame, db, native_debuffs)
 	if restricted_now() then
 		if not state or not state.active then return false end
 		if not wanted then
+			-- It keeps drawing until combat ends (no hide in combat); no second, Lua border meanwhile.
 			state.stale = true
-			return false
+			return true
 		end
 		if state.applied_version ~= settings_version or state.db ~= db or state.level ~= level then
 			state.stale = true

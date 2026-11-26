@@ -2345,7 +2345,7 @@ diff -u a/PitBull4/Modules/Aura/FilterTypes.lua b/PitBull4/Modules/Aura/FilterTy
 diff -u a/PitBull4/Modules/Aura/Forever.lua b/PitBull4/Modules/Aura/Forever.lua
 --- a/PitBull4/Modules/Aura/Forever.lua	1970-01-01 00:00:00.000000000 +0000
 +++ b/PitBull4/Modules/Aura/Forever.lua
-@@ -0,0 +1,576 @@
+@@ -0,0 +1,630 @@
 +-- Forever's 12.1 engine denies addon aura queries when combat data is secret.
 +-- CustomAuraContainer delegates assignment, textures, stacks, durations and
 +-- tooltips to Blizzard's secure implementation. Never read its live aura data,
@@ -2529,21 +2529,21 @@ diff -u a/PitBull4/Modules/Aura/Forever.lua b/PitBull4/Modules/Aura/Forever.lua
 +end
 +
 +-- 사용자 수정: kind = "buff" | "debuff" (원래는 디버프 전용)
-+local function update_group(container, group, mine, db, frame, cfg, vertical, kind)
++-- key: "mine", "others" or "others_large" (others' auras at the own size, a reaction layout's outer
++-- block); size: the group's fixed icon size; enabled: whether the group shows now.
++local function update_group(container, group, mine, db, frame, cfg, vertical, kind, key, size, force_new_line, enabled)
 +	local is_buff = kind == "buff"
 +	local max_count = is_buff and db.max_buffs or db.max_debuffs
 +	group.db, group.frame, group.cfg = db, frame, cfg
 +	group.mine = mine
 +	group.friendly = PitBull4.Utils.SafeBoolean(UnitIsFriend("player", frame.best_unit or frame.unit), false)
 +	group.rule = (mine and "my_" or "other_") .. (is_buff and "buffs" or "debuffs")
-+	local my_size, other_size = Aura:GetAuraIconSizes(cfg, group.available_width, vertical and cfg.row_spacing or cfg.col_spacing)
-+	group.size = mine and my_size or other_size
-+	local key = mine and "mine" or "others"
++	group.size = size
 +	local layout = {
 +		elementWidth = group.size, elementHeight = group.size,
 +		elementSpacing = vertical and cfg.row_spacing or cfg.col_spacing,
 +		lineSpacing = vertical and cfg.col_spacing or cfg.row_spacing,
-+		forceNewLine = (mine == (cfg.reverse == true)) and cfg.new_row_size and cfg.my_size ~= cfg.size or false,
++		forceNewLine = force_new_line,
 +		layoutIndex = (mine ~= (cfg.reverse == true)) and 1 or 2,
 +	}
 +	-- Each group is independently limited by the native API. Keeping two groups
@@ -2562,6 +2562,12 @@ diff -u a/PitBull4/Modules/Aura/Forever.lua b/PitBull4/Modules/Aura/Forever.lua
 +		container:SetAuraGroupMaxFrameCount(key, max_count)
 +		container:SetAuraGroupLayout(key, layout)
 +		container:SetAuraGroupSortMethod(key, cfg.sort and 0 or 8, cfg.reverse and 1 or 0)
++	end
++	-- SetAuraGroupEnabled: the call ForeverUnitFrames makes on its containers in combat too
++	-- (Elements/AuraContainers.lua setPart / Relead).
++	if group.enabled ~= enabled and container.SetAuraGroupEnabled then
++		container:SetAuraGroupEnabled(key, enabled)
++		group.enabled = enabled
 +	end
 +	local signature = style_signature(group)
 +	if group.signature ~= signature then
@@ -2613,6 +2619,10 @@ diff -u a/PitBull4/Modules/Aura/Forever.lua b/PitBull4/Modules/Aura/Forever.lua
 +		self:ClearNativeBuffs(frame)
 +		return false
 +	end
++	-- An outer buff block hangs from the debuff container: that one is placed first, so the two never
++	-- anchor to each other at the same time.
++	local managed = self.GetManagedLayoutDB and self:GetManagedLayoutDB(frame, db) or db
++	if managed.layout.buff.stack_gap then update_native(self, frame, db, "debuff", states) end
 +	return update_native(self, frame, db, "buff", buff_states)
 +end
 +
@@ -2641,7 +2651,7 @@ diff -u a/PitBull4/Modules/Aura/Forever.lua b/PitBull4/Modules/Aura/Forever.lua
 +			unavailable = true
 +			return false
 +		end
-+		state = {container = container, mine = {buttons = {}}, others = {buttons = {}}}
++		state = {container = container, mine = {buttons = {}}, others = {buttons = {}}, others_large = {buttons = {}}}
 +		store[frame] = state
 +		container:SetEnabled(false)
 +	end
@@ -2652,10 +2662,19 @@ diff -u a/PitBull4/Modules/Aura/Forever.lua b/PitBull4/Modules/Aura/Forever.lua
 +	local friendly = PitBull4.Utils.SafeBoolean(UnitIsFriend("player", unit), false)
 +	local guid = PitBull4.Utils.SafeGUID(frame.guid)
 +	local frame_width, frame_height, frame_level = frame:GetWidth(), frame:GetHeight(), frame:GetFrameLevel()
++	-- the player's weapon enchant icons (Update.lua) take the first row: the buffs start one row further
++	local weapons = is_buff and type(frame.aura_weapon_count) == "number" and frame.aura_weapon_count or 0
++	-- The outer block of a reaction layout (Layout.lua stack_gap) hangs from the inner block's container
++	-- while that one is native too: the client sizes a container to the rows it shows, so the outer block
++	-- follows the inner block's real rows with nothing read back (ForeverUnitFrames Elements/Auras.lua
++	-- AnchorRegion "OTHER": one container anchored to the other).
++	local other = cfg.stack_gap and (is_buff and states or buff_states)[frame]
++	local holder = other and other.applied_version and other.container or nil
 +	if state.applied_version == settings_version and state.unit == unit and state.db == db
 +		and state.friendly == friendly and state.width == frame_width and state.height == frame_height
-+		and state.level == frame_level and state.mine.styled_version == settings_version
-+		and state.others.styled_version == settings_version then
++		and state.level == frame_level and state.weapons == weapons and state.holder == holder
++		and state.mine.styled_version == settings_version and state.others.styled_version == settings_version
++		and (not state.others_large.added or state.others_large.styled_version == settings_version) then
 +		-- A wacky unit (target of target and the like) gets no aura events.
 +		if guid == nil or guid ~= state.guid or aura_event_units[unit] or frame.is_wacky then
 +			state.guid = guid
@@ -2681,8 +2700,19 @@ diff -u a/PitBull4/Modules/Aura/Forever.lua b/PitBull4/Modules/Aura/Forever.lua
 +		width = (vertical and frame:GetHeight() or frame:GetWidth()) * cfg.width_percent
 +	end
 +	width = math.max(1, width)
++	if weapons > 0 and not vertical then
++		local my_size = Aura:GetAuraIconSizes(cfg, width, cfg.col_spacing)
++		local step = my_size + cfg.row_spacing
++		y = up and y + step or y - step
++	end
 +	container:ClearAllPoints()
-+	container:SetPoint(control_points[anchor .. "_" .. side] or "TOPLEFT", frame, anchor, x, y)
++	if holder and not vertical then
++		local edge = (up and "TOP" or "BOTTOM") .. (left and "RIGHT" or "LEFT")
++		container:SetPoint((up and "BOTTOM" or "TOP") .. (left and "RIGHT" or "LEFT"), holder, edge, 0,
++			up and cfg.stack_gap or -cfg.stack_gap)
++	else
++		container:SetPoint(control_points[anchor .. "_" .. side] or "TOPLEFT", frame, anchor, x, y)
++	end
 +	container:SetFrameLevel(frame:GetFrameLevel() + cfg.frame_level)
 +	container:SetFlowLayoutAxis(vertical and AnchorUtil.FlowLayoutAxis.Vertical or AnchorUtil.FlowLayoutAxis.Horizontal)
 +	container:SetFlowLayoutAnchorPoint((up and "BOTTOM" or "TOP") .. (left and "RIGHT" or "LEFT"))
@@ -2690,8 +2720,30 @@ diff -u a/PitBull4/Modules/Aura/Forever.lua b/PitBull4/Modules/Aura/Forever.lua
 +		up and AnchorUtil.FlowDirection.Up or AnchorUtil.FlowDirection.Down)
 +	container:SetFlowLayoutMaximumLineSize(width)
 +	state.mine.available_width, state.others.available_width = width, width
-+	update_group(container, state.mine, true, db, frame, cfg, vertical, kind)
-+	update_group(container, state.others, false, db, frame, cfg, vertical, kind)
++	state.others_large.available_width = width
++	local spacing = vertical and cfg.row_spacing or cfg.col_spacing
++	local my_size, other_size = Aura:GetAuraIconSizes(cfg, width, spacing)
++	-- A reaction layout (Layout.lua, cfg.large_size) keeps the others' auras in two groups of fixed size
++	-- (normal for the inner block, own size for the outer one) and shows one, so a reaction change in
++	-- combat switches groups and anchors and resizes no button.
++	local reaction = cfg.large_size ~= nil
++	local outer = reaction and cfg.inner == false
++	local large, small = my_size, other_size
++	if reaction then
++		large, small = Aura:GetAuraIconSizes({my_size = cfg.large_size, size = cfg.small_size,
++			size_to_fit = cfg.size_to_fit}, width, spacing)
++	end
++	local others_active = outer and large or small
++	-- the second group in the flow starts a new line when own and others' sizes differ
++	local new_line = cfg.new_row_size and large ~= others_active or false
++	local mine_second = cfg.reverse == true
++	update_group(container, state.mine, true, db, frame, cfg, vertical, kind, "mine", large, mine_second and new_line, true)
++	if reaction or state.others_large.added then
++		update_group(container, state.others_large, false, db, frame, cfg, vertical, kind, "others_large", large,
++			not mine_second and new_line, outer)
++	end
++	update_group(container, state.others, false, db, frame, cfg, vertical, kind, "others", small,
++		not mine_second and new_line, not outer)
 +	container:SetUnit(unit)
 +	container:Show()
 +	container:SetEnabled(true)
@@ -2699,6 +2751,7 @@ diff -u a/PitBull4/Modules/Aura/Forever.lua b/PitBull4/Modules/Aura/Forever.lua
 +	container:UpdateAllAuras()
 +	state.applied_version, state.unit, state.db, state.friendly = settings_version, unit, db, friendly
 +	state.width, state.height, state.level, state.guid = frame_width, frame_height, frame_level, guid
++	state.weapons, state.holder = weapons, holder
 +	return true
 +end
 +
@@ -2818,8 +2871,9 @@ diff -u a/PitBull4/Modules/Aura/Forever.lua b/PitBull4/Modules/Aura/Forever.lua
 +	if restricted_now() then
 +		if not state or not state.active then return false end
 +		if not wanted then
++			-- It keeps drawing until combat ends (no hide in combat); no second, Lua border meanwhile.
 +			state.stale = true
-+			return false
++			return true
 +		end
 +		if state.applied_version ~= settings_version or state.db ~= db or state.level ~= level then
 +			state.stale = true
@@ -3078,7 +3132,7 @@ diff -u a/PitBull4/Modules/Aura/Layout.lua b/PitBull4/Modules/Aura/Layout.lua
  
  	-- Allow reversal of the load order
  	local start_list, end_list, step
-@@ -393,8 +395,102 @@
+@@ -393,8 +395,155 @@
  	end
  end
  
@@ -3128,8 +3182,26 @@ diff -u a/PitBull4/Modules/Aura/Layout.lua b/PitBull4/Modules/Aura/Layout.lua
 +  local width = rule.width
 +  if type(width) ~= "number" or width <= 0 then return db end
 +  local cache = managed_layouts[frame]
++  local weapons = db.enabled_weapons and frame.unit == "player" or false
++  -- rule.order "by_reaction": a friendly unit has its buffs nearest the frame, any other unit its debuffs
++  -- (UnitIsFriend; an unreadable answer keeps the frame's last one). The nearest ("inner") block shows own
++  -- auras large and others' at their size; the other ("outer") block shows all its auras large.
++  local by_reaction = rule.order == "by_reaction"
++  local friendly = false
++  if by_reaction then
++    -- the unit the native containers and their icon borders use (Forever.lua)
++    local unit = frame.best_unit or frame.unit
++    local value = unit and PitBull4.Utils.SafeBoolean(UnitIsFriend("player", unit), nil)
++    if value == nil then value = frame.aura_friendly == true end
++    frame.aura_friendly = value
++    friendly = value
++  end
++  -- shown aura counts (Update.lua, readable state): {buff = {own, others}, debuff = {own, others}, key}
++  local counts = by_reaction and type(frame.aura_counts) == "table" and frame.aura_counts or nil
++  local counts_key = counts and counts.key or false
 +  local same = cache and cache.db == db and cache.rule == rule and cache.shown == shown
 +    and cache.width == frame:GetWidth() and cache.max_buffs == db.max_buffs and cache.max_debuffs == db.max_debuffs
++    and cache.weapons == weapons and cache.friendly == friendly and cache.counts == counts_key
 +  for _, kind in ipairs({"buff", "debuff"}) do
 +    local cfg = db.layout[kind]
 +    if not cache or cache[kind] ~= cfg then same = false
@@ -3148,15 +3220,27 @@ diff -u a/PitBull4/Modules/Aura/Layout.lua b/PitBull4/Modules/Aura/Layout.lua
 +      width = width, size_to_fit = false, offset_x = rule.side == "right" and frame:GetWidth() - width or 0,
 +      size = math.max(1, math.floor(original.size * ratio)), my_size = math.max(1, math.floor(original.my_size * ratio))},
 +      {__index = original})
++    if by_reaction then
++      -- large_size / small_size / inner let the native containers keep one fixed-size group per size and
++      -- switch between them (Forever.lua update_native)
++      cfg.large_size, cfg.small_size, cfg.inner = cfg.my_size, cfg.size, (kind == "buff") == friendly
++      if not cfg.inner then cfg.size = cfg.my_size end
++    end
 +    adjusted.layout[kind] = cfg
 +    return cfg
 +  end
 +  local buff, debuff = config("buff"), config("debuff")
-+  -- rule.order "debuffs_first": the debuff block right above the frame and the buff block above it;
-+  -- otherwise the buff block first. The first block starts at the lower of the two layout offsets.
++  -- rule.order "debuffs_first" (or "by_reaction" on a unit that is not friendly): the debuff block right above
++  -- the frame and the buff block above it, starting at the lower of the two layout offsets; otherwise the buff
++  -- block first, at its own offset ("by_reaction": the lower offset too).
 +  local first, second, first_max = buff, debuff, db.max_buffs
-+  if rule.order == "debuffs_first" then first, second, first_max = debuff, buff, db.max_debuffs end
-+  first.offset_y = math.max(2, math.min(db.layout.buff.offset_y, db.layout.debuff.offset_y), rule.top_margin or 0)
++  local first_offset = db.layout.buff.offset_y
++  if by_reaction then first_offset = math.min(db.layout.buff.offset_y, db.layout.debuff.offset_y) end
++  if rule.order == "debuffs_first" or (by_reaction and not friendly) then
++    first, second, first_max = debuff, buff, db.max_debuffs
++    first_offset = math.min(db.layout.buff.offset_y, db.layout.debuff.offset_y)
++  end
++  first.offset_y = math.max(2, first_offset, rule.top_margin or 0)
 +  local function rows_height(count, size)
 +    local columns = math.max(1, math.floor(width / (size + first.col_spacing)))
 +    return math.ceil(count / columns) * (size + first.row_spacing)
@@ -3164,16 +3248,39 @@ diff -u a/PitBull4/Modules/Aura/Layout.lua b/PitBull4/Modules/Aura/Layout.lua
 +  -- own and others' auras share one flow (Forever.lua update_group) unless own auras start a new row
 +  -- (new_row_size with a different own size); the second block starts right above what the first can fill
 +  local first_rows
-+  if first.new_row_size and first.my_size ~= first.size then
-+    first_rows = rows_height(first_max, first.my_size) + rows_height(first_max, first.size)
++  local shown_counts = counts and counts[first == buff and "buff" or "debuff"]
++  if shown_counts then
++    -- the rows the first block uses now (weapon icons counted as own buffs)
++    if first.new_row_size and first.my_size ~= first.size then
++      first_rows = rows_height(shown_counts[1], first.my_size) + rows_height(shown_counts[2], first.size)
++    else
++      first_rows = rows_height(shown_counts[1] + shown_counts[2], math.max(first.my_size, first.size))
++    end
 +  else
-+    first_rows = rows_height(2 * first_max, math.max(first.my_size, first.size))
++    if first.new_row_size and first.my_size ~= first.size then
++      first_rows = rows_height(first_max, first.my_size) + rows_height(first_max, first.size)
++    else
++      first_rows = rows_height(2 * first_max, math.max(first.my_size, first.size))
++    end
++    -- the player's weapon enchants (Update.lua) take one row of own-size icons before the buffs
++    if first == buff and weapons then
++      first_rows = first_rows + first.my_size + first.row_spacing
++    end
 +  end
++  -- while both blocks are native, the second container hangs from the first (Forever.lua update_native)
++  if by_reaction then second.stack_gap = math.max(2, first.row_spacing) end
 +  second.offset_y = first.offset_y + first_rows + math.max(2, first.row_spacing)
 +  managed_layouts[frame] = {db = db, rule = rule, shown = shown, width = frame:GetWidth(),
 +    max_buffs = db.max_buffs, max_debuffs = db.max_debuffs, buff = db.layout.buff, debuff = db.layout.debuff,
-+    source = source, adjusted = adjusted}
++    weapons = weapons, friendly = friendly, counts = counts_key, source = source, adjusted = adjusted}
 +  return adjusted
++end
++
++-- Whether the frame's managed rule places its blocks by the auras actually shown (Update.lua counts them).
++function PitBull4_Aura:StacksByShownAuras(frame)
++  local rules = managed_rules()
++  local rule = type(rules) == "table" and rules[frame.classification]
++  return type(rule) == "table" and rule.order == "by_reaction"
 +end
 +
  function PitBull4_Aura:LayoutAuras(frame)
@@ -3411,7 +3518,20 @@ diff -u a/PitBull4/Modules/Aura/Update.lua b/PitBull4/Modules/Aura/Update.lua
  		entry.nameplateShowAll = false
  		entry.timeMod = 1
  		entry.points = {}
-@@ -274,7 +410,8 @@
+@@ -251,7 +387,11 @@
+ 	-- time_left we've seen.
+ 	local duration = weapon_durations[name]
+ 	time_left = ceil(time_left / 1000)
+-	if not duration or duration < time_left then
++	if time_left <= 0 then
++		-- no expiry (C_Item, 0 ms left): no duration, and no longest time kept for this name
++		duration = 0
++		weapon_durations[name] = nil
++	elseif not duration or duration < time_left then
+ 		duration = time_left
+ 		weapon_durations[name] = duration
+ 	end
+@@ -274,7 +414,8 @@
  	entry.spellId = nil
  	entry.canApplyAura = false
  	entry.isBossAura = false
@@ -3421,7 +3541,73 @@ diff -u a/PitBull4/Modules/Aura/Update.lua b/PitBull4/Modules/Aura/Update.lua
  	entry.nameplateShowAll = false
  	entry.timeMod = 1
  	entry.points = {}
-@@ -311,7 +448,7 @@
+@@ -290,6 +431,65 @@
+ 	dst[#dst + 1] = CopyTable(entry)
+ end
+ 
++-- The player's weapon enchant entries that pass the buff filter (the ones update_auras adds), in slot order.
++local weapon_shown = {}
++local function weapon_entries(frame, db)
++	wipe(weapon_shown)
++	if not (db.enabled_buffs and db.enabled_weapons and frame.unit == "player") then return weapon_shown end
++	local filter = db.layout.buff.filter
++	for _, slot in ipairs({INVSLOT_MAINHAND, INVSLOT_OFFHAND}) do
++		local count = #weapon_shown
++		copy_weapon_entry(weapon_list, weapon_shown, slot)
++		if #weapon_shown > count and not PitBull4_Aura:FilterEntry(filter, weapon_shown[#weapon_shown], frame) then
++			weapon_shown[#weapon_shown] = nil
++		end
++	end
++	return weapon_shown
++end
++
++-- Cast by the player only: the native groups' rule (Forever.lua "|PLAYER" / "|!PLAYER").
++local function is_cast_by_player(entry)
++	local source = PitBull4.Utils.SafeString(entry.sourceUnit)
++	return source == "player" or (source ~= nil and SafeBoolean(UnitIsUnit(source, "player"), false))
++end
++
++-- Own and others' auras of one kind that the frame shows, readable entries only; nil when an entry is
++-- secret (the caller keeps its last counts). `is_own` = the rule of the path that draws the kind.
++local function count_kind(unit, is_buff, is_own)
++	local mine, others, id = 0, 0, 1
++	local filter = is_buff and "HELPFUL" or "HARMFUL"
++	while true do
++		local entry, is_secret = PitBull4_Aura.GetAccessibleAuraDataByIndex(unit, id, filter)
++		if not entry then
++			if is_secret then return nil end
++			break
++		end
++		if is_own(entry) then mine = mine + 1 else others = others + 1 end
++		id = id + 1
++	end
++	return mine, others
++end
++
++-- Shown counts for a frame whose blocks stack by what they show (Layout.lua GetManagedLayoutDB):
++-- buffs = the readable list, own first, capped as a whole (weapon icons are own buffs); debuffs = the
++-- native groups, each capped by itself.
++local function count_shown_auras(frame, db, weapons)
++	local unit = frame.unit
++	if not unit then return nil end
++	-- buffs: the readable list's own rule (player, pet, vehicle); debuffs: the native groups' rule
++	local buff_mine, buff_others = count_kind(unit, true, is_aura_mine)
++	local debuff_mine, debuff_others = count_kind(unit, false, is_cast_by_player)
++	if not buff_mine or not debuff_mine then return nil end
++	local max_buffs, max_debuffs = db.max_buffs, db.max_debuffs
++	if not db.enabled_buffs then buff_mine, buff_others, weapons = 0, 0, 0 end
++	if not db.enabled_debuffs then debuff_mine, debuff_others = 0, 0 end
++	local own = math.min(buff_mine + weapons, max_buffs)
++	local counts = {buff = {own, math.min(buff_others, max_buffs - own)},
++		debuff = {math.min(debuff_mine, max_debuffs), math.min(debuff_others, max_debuffs)}}
++	counts.key = table.concat({counts.buff[1], counts.buff[2], counts.debuff[1], counts.debuff[2]}, ",")
++	return counts
++end
++
+ local aura_sort__is_friend
+ local aura_sort__is_buff
+ 
+@@ -311,7 +511,7 @@
  	end
  
  	-- show your own auras first
@@ -3430,7 +3616,7 @@ diff -u a/PitBull4/Modules/Aura/Update.lua b/PitBull4/Modules/Aura/Update.lua
  	if a_mine ~= b_mine then
  		if a_mine then
  			return true
-@@ -350,16 +487,27 @@
+@@ -350,16 +550,27 @@
  		return false
  	end
  
@@ -3468,7 +3654,7 @@ diff -u a/PitBull4/Modules/Aura/Update.lua b/PitBull4/Modules/Aura/Update.lua
  	end
  
  	-- Use count for sample ids to preserve ID order.
-@@ -392,7 +540,7 @@
+@@ -392,7 +603,7 @@
  		aura_controls[i] = control
  	end
  
@@ -3477,7 +3663,7 @@ diff -u a/PitBull4/Modules/Aura/Update.lua b/PitBull4/Modules/Aura/Update.lua
  	local who = is_mine and "my" or "other"
  	-- No way to know who applied a weapon buff so we have a separate
  	-- category for them.
-@@ -402,7 +550,7 @@
+@@ -402,7 +613,7 @@
  	local layout = aura.isHelpful and db.layout.buff or db.layout.debuff
  	control:SetFrameLevel(frame:GetFrameLevel() + layout.frame_level)
  
@@ -3486,7 +3672,7 @@ diff -u a/PitBull4/Modules/Aura/Update.lua b/PitBull4/Modules/Aura/Update.lua
  
  	control.id = aura.index
  	control.is_mine = is_mine
-@@ -414,7 +562,9 @@
+@@ -414,7 +625,9 @@
  	control.debuff_type = aura.dispelName
  	control.slot = aura.weaponEnchantSlot
  	control.caster = aura.sourceUnit
@@ -3496,7 +3682,7 @@ diff -u a/PitBull4/Modules/Aura/Update.lua b/PitBull4/Modules/Aura/Update.lua
  	control.time_mod = aura.timeMod
  	control.should_consolidate = aura.shouldConsolidate
  
-@@ -426,7 +576,7 @@
+@@ -426,7 +639,7 @@
  	end
  
  	local texture = control.texture
@@ -3505,7 +3691,7 @@ diff -u a/PitBull4/Modules/Aura/Update.lua b/PitBull4/Modules/Aura/Update.lua
  
  	if not frame.masque_group then
  		if db.zoom_aura then
-@@ -442,26 +592,29 @@
+@@ -442,26 +655,29 @@
  	local count_text = control.count_text
  	local count_anchor = count_db.anchor
  	local count_color = count_db.color
@@ -3539,7 +3725,7 @@ diff -u a/PitBull4/Modules/Aura/Update.lua b/PitBull4/Modules/Aura/Update.lua
  		local cooldown_text = control.cooldown_text
  		local cooldown_text_db = texts.cooldown_text
  		local color = cooldown_text_db.color
-@@ -497,7 +650,7 @@
+@@ -497,7 +713,7 @@
  			local r,g,b = GetItemQualityColor(aura.weaponEnchantQuality)
  			border:SetVertexColor(r,g,b)
  		elseif color_type == "type" then
@@ -3548,7 +3734,7 @@ diff -u a/PitBull4/Modules/Aura/Update.lua b/PitBull4/Modules/Aura/Update.lua
  			if not color then
  				-- Use the Other color if there's not
  				-- a color for the specific debuff type.
-@@ -536,7 +689,7 @@
+@@ -536,7 +752,7 @@
  	end
  	local unit = frame.unit
  	local is_friend = unit and UnitIsFriend("player", unit)
@@ -3557,7 +3743,7 @@ diff -u a/PitBull4/Modules/Aura/Update.lua b/PitBull4/Modules/Aura/Update.lua
  
  	local max = is_buff and db.max_buffs or db.max_debuffs
  
-@@ -679,6 +832,15 @@
+@@ -679,6 +895,15 @@
  end
  
  function PitBull4_Aura:ClearAuras(frame)
@@ -3573,19 +3759,40 @@ diff -u a/PitBull4/Modules/Aura/Update.lua b/PitBull4/Modules/Aura/Update.lua
  	clear_auras(frame, true) -- Buffs
  	clear_auras(frame, false) -- Debuffs
  end
-@@ -693,7 +855,10 @@
+@@ -693,7 +918,31 @@
  	end
  
  	-- Buffs
 -	if db.enabled_buffs then
++	-- Weapon enchants are no auras, so a native buff container leaves them out: while it draws the
++	-- buffs they stay readable icons in a row of their own, and the container sits one row further
++	-- (Forever.lua update_native reads aura_weapon_count).
++	local weapons = weapon_entries(frame, db)
++	frame.aura_weapon_count = #weapons
++	if self.StacksByShownAuras and self:StacksByShownAuras(frame) then
++		local counts = count_shown_auras(frame, db, #weapons)
++		local last = frame.aura_counts
++		if counts and not (type(last) == "table" and last.key == counts.key) then frame.aura_counts = counts end
++	end
 +	-- 사용자 수정(포에버): 전투 중에는 버프도 네이티브 컨테이너로 그림
 +	if self.UpdateNativeBuffs and self:UpdateNativeBuffs(frame, db) then
-+		clear_auras(frame, true)
++		local controls = frame.aura_buffs
++		if not controls then
++			controls = {}
++			frame.aura_buffs = controls
++		end
++		for i = 1, #weapons do
++			set_aura(frame, db, controls, weapons[i], i, true)
++		end
++		for i = #weapons + 1, #controls do
++			controls[i].cooldown.noCooldownCount = nil
++			controls[i] = controls[i]:Delete()
++		end
 +	elseif db.enabled_buffs then
  		update_auras(frame, db, true)
  	else
  		clear_auras(frame, true)
-@@ -706,7 +871,12 @@
+@@ -706,7 +955,12 @@
  	end
  
  	-- Debuffs
@@ -3599,7 +3806,7 @@ diff -u a/PitBull4/Modules/Aura/Update.lua b/PitBull4/Modules/Aura/Update.lua
  		update_auras(frame, db, false)
  	else
  		clear_auras(frame, false)
-@@ -718,6 +888,14 @@
+@@ -718,6 +972,14 @@
  		end
  	end
  
@@ -3614,7 +3821,105 @@ diff -u a/PitBull4/Modules/Aura/Update.lua b/PitBull4/Modules/Aura/Update.lua
  	-- Finish the Highlight Filter System
  	if highlight then
  		self:SetHighlight(frame, db)
-@@ -835,7 +1013,7 @@
+@@ -757,6 +1019,38 @@
+ 	return min_time
+ end
+ 
++-- Forever reports weapon enchants only through C_Item.GetWeaponEnchantInfo(slot), a list per
++-- Enum.WeaponSlot (0 main hand, 1 off hand); the older GetWeaponEnchantInfo() answers "none" there
++-- (ForeverUnitFrames Elements/WeaponEnchants.lua). Returns true, the older function's values
++-- (has enchant, ms left, charges, enchant id; main hand then off hand) and whether the older function
++-- answered, or false when unreadable. From C_Item, 0 ms left means no expiry (that file, :41-46).
++local C_Item_GetWeaponEnchantInfo = C_Item and C_Item.GetWeaponEnchantInfo
++
++local function read_weapon_slot(slot)
++	local enchants = C_Item_GetWeaponEnchantInfo(slot)
++	if type(enchants) ~= "table" then return nil, nil, nil, nil end
++	for _, enchant in ipairs(enchants) do
++		if enchant.hasEnchant == true then
++			return true, tonumber(enchant.timeLeft) or 0, tonumber(enchant.charges) or 0, enchant.enchantID
++		end
++	end
++	return nil, nil, nil, nil
++end
++
++local function read_weapon_enchants()
++	if C_Item_GetWeaponEnchantInfo then
++		local ok, mh, mh_time_left, mh_count, mh_id = pcall(read_weapon_slot, 0)
++		if not ok then return false end
++		local ok_off, oh, oh_time_left, oh_count, oh_id = pcall(read_weapon_slot, 1)
++		if not ok_off then return false end
++		return true, mh, mh_time_left, mh_count, mh_id, oh, oh_time_left, oh_count, oh_id, false
++	end
++	if not GetWeaponEnchantInfo then return false end
++	local ok, a, b, c, d, e, f, g, h = pcall(GetWeaponEnchantInfo)
++	if not ok then return false end
++	return true, a, b, c, d, e, f, g, h, true
++end
++
+ -- Looks for changes to weapon enchants that we do not have cached
+ -- and if there is one updates all the frames set to display them.
+ -- If force is set then it clears the cache first.  Useful for
+@@ -777,10 +1071,12 @@
+ -- recalculation.
+ function PitBull4_Aura:UpdateWeaponEnchants(force)
+ 	local updated = false
++	local readable, mh, mh_time_left, mh_count, _, oh, oh_time_left, oh_count, _, old_api = read_weapon_enchants()
++	-- An unreadable answer changes nothing (the icons keep their last state).
++	if not readable then return end
+ 	if force then
+ 		wipe(weapon_list)
+ 	end
+-	local mh, mh_time_left, mh_count, _, oh, oh_time_left, oh_count = GetWeaponEnchantInfo()
+ 	local current_time = GetTime()
+ 	local mh_entry = weapon_list[INVSLOT_MAINHAND]
+ 	local oh_entry = weapon_list[INVSLOT_OFFHAND]
+@@ -805,27 +1101,37 @@
+ 	-- an enchant but with the time_left set to zero.
+ 	-- When this happens force it to appear to us as though
+ 	-- the enchant isn't there.
+-	if mh_time_left == 0 then
++	if old_api and mh_time_left == 0 then
+ 		mh, mh_time_left, mh_count = nil, nil, nil
+ 	end
+-	if oh_time_left == 0 then
++	if old_api and oh_time_left == 0 then
+ 		oh, oh_time_left, oh_count = nil, nil, nil
+ 	end
++	-- Booleans after the guard, so an absent enchant compares equal to the cached one every tick.
++	mh, oh = mh and true or false, oh and true or false
+ 
+ 	-- Calculate the expiration time from the time left.  We use
+ 	-- expiration time since the normal Aura system uses it instead
+-	-- of time_left.
+-	local mh_expiration_time = mh_time_left and mh_time_left / 1000 + current_time
+-	local oh_expiration_time = oh_time_left and oh_time_left / 1000 + current_time
++	-- of time_left. No expiry (C_Item, 0 ms left): 0, like a duration of 0.
++	local function expiration(has, time_left)
++		if not has or not time_left then return nil end
++		if time_left <= 0 then return 0 end
++		return time_left / 1000 + current_time
++	end
++	local mh_expiration_time = expiration(mh, mh_time_left)
++	local oh_expiration_time = expiration(oh, oh_time_left)
+ 
+ 	-- Test to see if the enchant has changed and if so set the entry for it
+ 	-- We check that the expiration time is at least 0.2 seconds further
+ 	-- ahead than it was to avoid rebuilding auras for rounding errors.
+-	if mh ~= old_mh or mh_count ~= old_mh_count or (mh_expiration_time and old_mh_expiration_time and mh_expiration_time - old_mh_expiration_time > 0.2) then
++	-- a switch between a timed enchant and one without expiry (expiration 0) is a change too
++	if mh ~= old_mh or mh_count ~= old_mh_count or (mh_expiration_time and old_mh_expiration_time and mh_expiration_time - old_mh_expiration_time > 0.2)
++		or (mh and (mh_expiration_time == 0) ~= (old_mh_expiration_time == 0)) then
+ 		set_weapon_entry(weapon_list, mh, mh_time_left, mh_expiration_time, mh_count, INVSLOT_MAINHAND)
+ 		updated = true
+ 	end
+-	if oh ~= old_oh or oh_count ~= old_oh_count or (oh_expiration_time and old_oh_expiration_time and oh_expiration_time - old_oh_expiration_time > 0.2) then
++	if oh ~= old_oh or oh_count ~= old_oh_count or (oh_expiration_time and old_oh_expiration_time and oh_expiration_time - old_oh_expiration_time > 0.2)
++		or (oh and (oh_expiration_time == 0) ~= (old_oh_expiration_time == 0)) then
+ 		set_weapon_entry(weapon_list, oh, oh_time_left, oh_expiration_time, oh_count, INVSLOT_OFFHAND)
+ 		updated = true
+ 	end
+@@ -835,7 +1141,7 @@
  	if updated then
  		for frame in PitBull4:IterateFrames() do
  			local unit = frame.unit
@@ -3623,7 +3928,7 @@ diff -u a/PitBull4/Modules/Aura/Update.lua b/PitBull4/Modules/Aura/Update.lua
  				local db = self:GetLayoutDB(frame)
  				if db.enabled and db.enabled_weapons then
  					self:UpdateAuras(frame)
-@@ -868,7 +1046,7 @@
+@@ -868,7 +1174,7 @@
  	end
  end
  
@@ -3632,7 +3937,7 @@ diff -u a/PitBull4/Modules/Aura/Update.lua b/PitBull4/Modules/Aura/Update.lua
  
  function PitBull4_Aura:UNIT_AURA(event, unit)
  	-- UNIT_AURA updates are throttled by collecting them in
-@@ -876,17 +1054,24 @@
+@@ -876,17 +1182,24 @@
  	-- once every 0.2 seconds.  We capture the GUID at the event
  	-- time because the unit ids can change between when we receive
  	-- the event and do the throttled update
@@ -3662,7 +3967,7 @@ diff -u a/PitBull4/Modules/Aura/Update.lua b/PitBull4/Modules/Aura/Update.lua
  				if self:GetLayoutDB(frame).enabled then
  					self:UpdateFrame(frame)
  				else
-@@ -894,7 +1079,7 @@
+@@ -894,7 +1207,7 @@
  				end
  			end
  		end
@@ -3671,7 +3976,7 @@ diff -u a/PitBull4/Modules/Aura/Update.lua b/PitBull4/Modules/Aura/Update.lua
  	end
  
  	self:UpdateWeaponEnchants()
-@@ -906,5 +1091,5 @@
+@@ -906,5 +1219,5 @@
  	for frame in PitBull4:IterateFrames() do
  		self:Update(frame)
  	end

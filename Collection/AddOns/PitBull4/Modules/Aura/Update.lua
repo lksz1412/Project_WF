@@ -387,7 +387,11 @@ local function set_weapon_entry(list, is_enchant, time_left, expiration_time, co
 	-- time_left we've seen.
 	local duration = weapon_durations[name]
 	time_left = ceil(time_left / 1000)
-	if not duration or duration < time_left then
+	if time_left <= 0 then
+		-- no expiry (C_Item, 0 ms left): no duration, and no longest time kept for this name
+		duration = 0
+		weapon_durations[name] = nil
+	elseif not duration or duration < time_left then
 		duration = time_left
 		weapon_durations[name] = duration
 	end
@@ -425,6 +429,65 @@ local function copy_weapon_entry(src, dst, slot)
 		return
 	end
 	dst[#dst + 1] = CopyTable(entry)
+end
+
+-- The player's weapon enchant entries that pass the buff filter (the ones update_auras adds), in slot order.
+local weapon_shown = {}
+local function weapon_entries(frame, db)
+	wipe(weapon_shown)
+	if not (db.enabled_buffs and db.enabled_weapons and frame.unit == "player") then return weapon_shown end
+	local filter = db.layout.buff.filter
+	for _, slot in ipairs({INVSLOT_MAINHAND, INVSLOT_OFFHAND}) do
+		local count = #weapon_shown
+		copy_weapon_entry(weapon_list, weapon_shown, slot)
+		if #weapon_shown > count and not PitBull4_Aura:FilterEntry(filter, weapon_shown[#weapon_shown], frame) then
+			weapon_shown[#weapon_shown] = nil
+		end
+	end
+	return weapon_shown
+end
+
+-- Cast by the player only: the native groups' rule (Forever.lua "|PLAYER" / "|!PLAYER").
+local function is_cast_by_player(entry)
+	local source = PitBull4.Utils.SafeString(entry.sourceUnit)
+	return source == "player" or (source ~= nil and SafeBoolean(UnitIsUnit(source, "player"), false))
+end
+
+-- Own and others' auras of one kind that the frame shows, readable entries only; nil when an entry is
+-- secret (the caller keeps its last counts). `is_own` = the rule of the path that draws the kind.
+local function count_kind(unit, is_buff, is_own)
+	local mine, others, id = 0, 0, 1
+	local filter = is_buff and "HELPFUL" or "HARMFUL"
+	while true do
+		local entry, is_secret = PitBull4_Aura.GetAccessibleAuraDataByIndex(unit, id, filter)
+		if not entry then
+			if is_secret then return nil end
+			break
+		end
+		if is_own(entry) then mine = mine + 1 else others = others + 1 end
+		id = id + 1
+	end
+	return mine, others
+end
+
+-- Shown counts for a frame whose blocks stack by what they show (Layout.lua GetManagedLayoutDB):
+-- buffs = the readable list, own first, capped as a whole (weapon icons are own buffs); debuffs = the
+-- native groups, each capped by itself.
+local function count_shown_auras(frame, db, weapons)
+	local unit = frame.unit
+	if not unit then return nil end
+	-- buffs: the readable list's own rule (player, pet, vehicle); debuffs: the native groups' rule
+	local buff_mine, buff_others = count_kind(unit, true, is_aura_mine)
+	local debuff_mine, debuff_others = count_kind(unit, false, is_cast_by_player)
+	if not buff_mine or not debuff_mine then return nil end
+	local max_buffs, max_debuffs = db.max_buffs, db.max_debuffs
+	if not db.enabled_buffs then buff_mine, buff_others, weapons = 0, 0, 0 end
+	if not db.enabled_debuffs then debuff_mine, debuff_others = 0, 0 end
+	local own = math.min(buff_mine + weapons, max_buffs)
+	local counts = {buff = {own, math.min(buff_others, max_buffs - own)},
+		debuff = {math.min(debuff_mine, max_debuffs), math.min(debuff_others, max_debuffs)}}
+	counts.key = table.concat({counts.buff[1], counts.buff[2], counts.debuff[1], counts.debuff[2]}, ",")
+	return counts
 end
 
 local aura_sort__is_friend
@@ -855,9 +918,30 @@ function PitBull4_Aura:UpdateAuras(frame)
 	end
 
 	-- Buffs
+	-- Weapon enchants are no auras, so a native buff container leaves them out: while it draws the
+	-- buffs they stay readable icons in a row of their own, and the container sits one row further
+	-- (Forever.lua update_native reads aura_weapon_count).
+	local weapons = weapon_entries(frame, db)
+	frame.aura_weapon_count = #weapons
+	if self.StacksByShownAuras and self:StacksByShownAuras(frame) then
+		local counts = count_shown_auras(frame, db, #weapons)
+		local last = frame.aura_counts
+		if counts and not (type(last) == "table" and last.key == counts.key) then frame.aura_counts = counts end
+	end
 	-- 사용자 수정(포에버): 전투 중에는 버프도 네이티브 컨테이너로 그림
 	if self.UpdateNativeBuffs and self:UpdateNativeBuffs(frame, db) then
-		clear_auras(frame, true)
+		local controls = frame.aura_buffs
+		if not controls then
+			controls = {}
+			frame.aura_buffs = controls
+		end
+		for i = 1, #weapons do
+			set_aura(frame, db, controls, weapons[i], i, true)
+		end
+		for i = #weapons + 1, #controls do
+			controls[i].cooldown.noCooldownCount = nil
+			controls[i] = controls[i]:Delete()
+		end
 	elseif db.enabled_buffs then
 		update_auras(frame, db, true)
 	else
@@ -935,6 +1019,38 @@ function PitBull4_Aura:UpdateCooldownTexts(elapsed)
 	return min_time
 end
 
+-- Forever reports weapon enchants only through C_Item.GetWeaponEnchantInfo(slot), a list per
+-- Enum.WeaponSlot (0 main hand, 1 off hand); the older GetWeaponEnchantInfo() answers "none" there
+-- (ForeverUnitFrames Elements/WeaponEnchants.lua). Returns true, the older function's values
+-- (has enchant, ms left, charges, enchant id; main hand then off hand) and whether the older function
+-- answered, or false when unreadable. From C_Item, 0 ms left means no expiry (that file, :41-46).
+local C_Item_GetWeaponEnchantInfo = C_Item and C_Item.GetWeaponEnchantInfo
+
+local function read_weapon_slot(slot)
+	local enchants = C_Item_GetWeaponEnchantInfo(slot)
+	if type(enchants) ~= "table" then return nil, nil, nil, nil end
+	for _, enchant in ipairs(enchants) do
+		if enchant.hasEnchant == true then
+			return true, tonumber(enchant.timeLeft) or 0, tonumber(enchant.charges) or 0, enchant.enchantID
+		end
+	end
+	return nil, nil, nil, nil
+end
+
+local function read_weapon_enchants()
+	if C_Item_GetWeaponEnchantInfo then
+		local ok, mh, mh_time_left, mh_count, mh_id = pcall(read_weapon_slot, 0)
+		if not ok then return false end
+		local ok_off, oh, oh_time_left, oh_count, oh_id = pcall(read_weapon_slot, 1)
+		if not ok_off then return false end
+		return true, mh, mh_time_left, mh_count, mh_id, oh, oh_time_left, oh_count, oh_id, false
+	end
+	if not GetWeaponEnchantInfo then return false end
+	local ok, a, b, c, d, e, f, g, h = pcall(GetWeaponEnchantInfo)
+	if not ok then return false end
+	return true, a, b, c, d, e, f, g, h, true
+end
+
 -- Looks for changes to weapon enchants that we do not have cached
 -- and if there is one updates all the frames set to display them.
 -- If force is set then it clears the cache first.  Useful for
@@ -955,10 +1071,12 @@ end
 -- recalculation.
 function PitBull4_Aura:UpdateWeaponEnchants(force)
 	local updated = false
+	local readable, mh, mh_time_left, mh_count, _, oh, oh_time_left, oh_count, _, old_api = read_weapon_enchants()
+	-- An unreadable answer changes nothing (the icons keep their last state).
+	if not readable then return end
 	if force then
 		wipe(weapon_list)
 	end
-	local mh, mh_time_left, mh_count, _, oh, oh_time_left, oh_count = GetWeaponEnchantInfo()
 	local current_time = GetTime()
 	local mh_entry = weapon_list[INVSLOT_MAINHAND]
 	local oh_entry = weapon_list[INVSLOT_OFFHAND]
@@ -983,27 +1101,37 @@ function PitBull4_Aura:UpdateWeaponEnchants(force)
 	-- an enchant but with the time_left set to zero.
 	-- When this happens force it to appear to us as though
 	-- the enchant isn't there.
-	if mh_time_left == 0 then
+	if old_api and mh_time_left == 0 then
 		mh, mh_time_left, mh_count = nil, nil, nil
 	end
-	if oh_time_left == 0 then
+	if old_api and oh_time_left == 0 then
 		oh, oh_time_left, oh_count = nil, nil, nil
 	end
+	-- Booleans after the guard, so an absent enchant compares equal to the cached one every tick.
+	mh, oh = mh and true or false, oh and true or false
 
 	-- Calculate the expiration time from the time left.  We use
 	-- expiration time since the normal Aura system uses it instead
-	-- of time_left.
-	local mh_expiration_time = mh_time_left and mh_time_left / 1000 + current_time
-	local oh_expiration_time = oh_time_left and oh_time_left / 1000 + current_time
+	-- of time_left. No expiry (C_Item, 0 ms left): 0, like a duration of 0.
+	local function expiration(has, time_left)
+		if not has or not time_left then return nil end
+		if time_left <= 0 then return 0 end
+		return time_left / 1000 + current_time
+	end
+	local mh_expiration_time = expiration(mh, mh_time_left)
+	local oh_expiration_time = expiration(oh, oh_time_left)
 
 	-- Test to see if the enchant has changed and if so set the entry for it
 	-- We check that the expiration time is at least 0.2 seconds further
 	-- ahead than it was to avoid rebuilding auras for rounding errors.
-	if mh ~= old_mh or mh_count ~= old_mh_count or (mh_expiration_time and old_mh_expiration_time and mh_expiration_time - old_mh_expiration_time > 0.2) then
+	-- a switch between a timed enchant and one without expiry (expiration 0) is a change too
+	if mh ~= old_mh or mh_count ~= old_mh_count or (mh_expiration_time and old_mh_expiration_time and mh_expiration_time - old_mh_expiration_time > 0.2)
+		or (mh and (mh_expiration_time == 0) ~= (old_mh_expiration_time == 0)) then
 		set_weapon_entry(weapon_list, mh, mh_time_left, mh_expiration_time, mh_count, INVSLOT_MAINHAND)
 		updated = true
 	end
-	if oh ~= old_oh or oh_count ~= old_oh_count or (oh_expiration_time and old_oh_expiration_time and oh_expiration_time - old_oh_expiration_time > 0.2) then
+	if oh ~= old_oh or oh_count ~= old_oh_count or (oh_expiration_time and old_oh_expiration_time and oh_expiration_time - old_oh_expiration_time > 0.2)
+		or (oh and (oh_expiration_time == 0) ~= (old_oh_expiration_time == 0)) then
 		set_weapon_entry(weapon_list, oh, oh_time_left, oh_expiration_time, oh_count, INVSLOT_OFFHAND)
 		updated = true
 	end

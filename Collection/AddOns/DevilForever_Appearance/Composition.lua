@@ -331,8 +331,9 @@ end
 local function onyxNormal(button, masque)
   local normal = masque and masque.GetNormal and masque:GetNormal(button)
   if not normal or not normal:IsShown() then return end
+  -- GetTextureFilePath may answer a file ID (a number); then the path comes from GetTexture.
   local path = normal.GetTextureFilePath and normal:GetTextureFilePath()
-  path = path or (normal.GetTexture and normal:GetTexture())
+  if type(path) ~= "string" then path = normal.GetTexture and normal:GetTexture() end
   if type(path) ~= "string" or path:lower():gsub("/", "\\"):gsub("%.tga$", "")
       ~= "interface\\addons\\masque_onyx\\textures\\base\\frame" then return end
   local u1, v1, u2, v2, u3, v3, u4, v4 = normal:GetTexCoord()

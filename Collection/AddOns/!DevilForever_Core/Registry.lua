@@ -2322,7 +2322,7 @@ Core.Registry = {
         "WeakAuras.toc",
       },
       use = "settings",
-      version = "1.21.0",
+      version = "1.22.0",
     },
     WeakAurasArchive = {
       bundle = "individual",
@@ -2345,7 +2345,7 @@ Core.Registry = {
         "WeakAurasArchive.toc",
       },
       use = "settings",
-      version = "1.21.0",
+      version = "1.22.0",
     },
     WeakAurasModelPaths = {
       bundle = "individual",
@@ -2362,7 +2362,7 @@ Core.Registry = {
         "WeakAurasModelPaths.toc",
       },
       use = "settings",
-      version = "1.21.0",
+      version = "1.22.0",
     },
     WeakAurasOptions = {
       bundle = "individual",
@@ -2385,7 +2385,7 @@ Core.Registry = {
         "WeakAurasOptions.toc",
       },
       use = "settings",
-      version = "1.21.0",
+      version = "1.22.0",
     },
     WeakAurasTemplates = {
       bundle = "individual",
@@ -2402,7 +2402,7 @@ Core.Registry = {
         "WeakAurasTemplates.toc",
       },
       use = "settings",
-      version = "1.21.0",
+      version = "1.22.0",
     },
   },
   interface = 16001,

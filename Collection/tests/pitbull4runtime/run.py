@@ -376,7 +376,7 @@ function CreateFrame(kind, name, parent, template)
       end
     end
     for _, m in ipairs({"ClearAllPoints", "SetPoint", "SetFrameLevel"}) do
-      c["on_" .. m] = function(self) ring_call(self, m) end
+      c["on_" .. m] = function(self, ...) ring_call(self, m); rawset(self, "args_" .. m, {...}) end
     end
     c.on_SetEnabled = function(self, on) ring_call(self, "SetEnabled"); rawset(self, "enabled", on) end
     c.on_Show = function(self) ring_call(self, "Show"); rawset(self, "visible", true) end
@@ -485,6 +485,17 @@ def aura_dispel_border_with_native_debuffs():
     eq((visible(L), lua_border(L)), (False, (thin, (0, 0, 1))), "other filter: ring hidden, readable border")
     L.execute("DB.highlight_filters[2] = ''; fire_config_change(); Aura:UpdateAuras(FRAME)")
     eq((visible(L), lua_border(L)), (True, None), "back to the dispel filter: ring again")
+    L.execute("reset_calls(); FRAME.best_unit = 'focus'; Aura:UpdateAuras(FRAME)")
+    eq((L.eval("rawget(ring(), 'unit')"), visible(L), refused(L)), ("focus", True, 0), "unit change out of combat: ring follows")
+    L.execute("FRAME.best_unit = 'target'; Aura:UpdateAuras(FRAME)")
+    # Filter changed in combat: the ring keeps drawing and no second (Lua) border appears; after combat, swap.
+    # (a debuff that stays readable in combat, e.g. the player's own: the readable path would draw it)
+    L.execute("TEST_restricted, TEST_secret = true, false; DB.highlight_filters[2] = '!J'; fire_config_change(); "
+              "reset_calls(); Aura:UpdateAuras(FRAME)")
+    eq((visible(L), lua_border(L), refused(L)), (True, None, 0), "filter changed in combat: ring only")
+    L.execute("TEST_restricted, TEST_secret = false, false; Aura:UpdateAuras(FRAME)")
+    eq((visible(L), lua_border(L)), (False, (thin, (0, 0, 1))), "after combat: readable border instead")
+    L.execute("DB.highlight_filters[2] = ''; fire_config_change(); Aura:UpdateAuras(FRAME)")
     L.execute("DB.highlight = false; Aura:UpdateAuras(FRAME)")
     eq((visible(L), lua_border(L)), (False, None), "highlight off")
     L.execute("DB.highlight = true; Aura:UpdateAuras(FRAME); Aura:ClearAuras(FRAME)")
@@ -495,6 +506,279 @@ def aura_dispel_border_with_native_debuffs():
     eq((L.eval("ring()"), refused(L), lua_border(L)), (None, 0, None), "first update in combat: no ring, nothing refused")
     L.execute("TEST_restricted, TEST_secret = false, false; Aura:UpdateAuras(FRAME)")
     eq(visible(L), True, "made after combat")
+
+
+# Weapon enchants (Update.lua): read through C_Item.GetWeaponEnchantInfo, drawn as buffs on the player
+# frame; while restricted they stay readable controls and the native buff container starts one row further.
+WEAPON_STUBS = r"""
+TEST_enchants = {[0] = {{hasEnchant = true, timeLeft = 1800000, charges = 0, enchantID = 7}}, [1] = {}}
+TEST_enchant_secret = false
+C_Item.GetWeaponEnchantInfo = function(slot)
+  if TEST_enchant_secret then error("secret value") end
+  return TEST_enchants[slot]
+end
+C_Item.GetItemInfo = function(link) return "Sword", nil, 4, nil, nil, nil, nil, nil, nil, 135274 end
+C_TooltipInfo.GetInventoryItem = function() return nil end
+function GetInventoryItemLink(unit, slot) return "item:" .. slot end
+function GetItemQualityColor() return 1, 1, 1 end
+function GetTime() return 1000 end
+ceil = math.ceil
+function CopyTable(t) local o = {} for k, v in pairs(t) do o[k] = v end return o end
+function CooldownFrame_Set() end
+AURA_CONTROLS = {}
+PitBull4.Controls.MakeAura = function(frame)
+  local c = make_obj("AuraControl")
+  c.cooldown, c.texture, c.count_text = make_obj("Cooldown"), make_obj("Icon"), make_obj("FontString")
+  c.cooldown_text, c.border = make_obj("FontString"), make_obj("Border")
+  c.on_Delete = function() count("AuraControl:Deleted") end
+  AURA_CONTROLS[#AURA_CONTROLS + 1] = c
+  return c
+end
+DB.enabled_buffs, DB.enabled_weapons = true, true
+DB.cooldown.weapon_buffs, DB.cooldown_text.weapon_buffs = true, false
+DB.texts.weapon_buffs = DB.texts.my_buffs
+DB.borders.weapon_buffs = {enabled = false}
+FRAME.unit, FRAME.best_unit = "player", "player"
+TEST_guids.player = "Player-1"
+function buff_container()
+  for _, c in ipairs(CONTAINERS) do
+    local g = rawget(c, "groups")["mine"]
+    if g and g.filter == "HELPFUL|PLAYER" then return c end
+  end
+end
+function weapon_slots()
+  local out = {}
+  for i, c in ipairs(FRAME.aura_buffs or {}) do out[i] = rawget(c, "slot") end
+  return out
+end
+"""
+
+
+def weapon_runtime(old_api=False):
+    L = runtime()
+    L.execute(AURA_STUBS)
+    L.execute(HIGHLIGHT_STUBS)
+    L.execute(WEAPON_STUBS)
+    if old_api:
+        L.execute("C_Item.GetWeaponEnchantInfo = nil; function GetWeaponEnchantInfo() return true, 60000, 3, 5, false end")
+    for rel in ("Modules/Aura/Highlight.lua", "Modules/Aura/Update.lua", "Modules/Aura/Forever.lua"):
+        load(L, rel)
+    L.execute("Aura:OnEnable()")
+    return L
+
+
+@case
+def aura_weapon_enchants_on_the_player_frame():
+    if not NEW:
+        return
+    slots = lambda L: list(L.eval("weapon_slots()").values())
+    L = weapon_runtime()
+    L.execute("Aura:UpdateWeaponEnchants(); Aura:UpdateAuras(FRAME)")
+    eq(slots(L), [16], "readable: the main-hand enchant is a buff icon")
+    eq(L.eval("rawget(FRAME.aura_buffs[1], 'is_mine')"), True, "drawn at the own size")
+    # Combat: buffs native, the weapon icon stays; the native buffs start one own-size row further up.
+    L.execute("TEST_restricted, TEST_secret = true, true; Aura:UpdateAuras(FRAME)")
+    c = L.eval("buff_container()")
+    eq(c is not None, True, "native buff container in combat")
+    y = L.eval("rawget(buff_container(), 'args_SetPoint')[5]")
+    eq((slots(L), y), ([16], 0 + 24 + 1), "restricted: weapon icon kept, buffs one row (my_size 24 + spacing 1) up")
+    # An unreadable answer (secret) keeps the icon; an enchant that ran out removes it and the row.
+    L.execute("TEST_enchant_secret = true; Aura:UpdateWeaponEnchants(); Aura:UpdateAuras(FRAME)")
+    eq(slots(L), [16], "unreadable read in combat: icon kept")
+    L.execute("TEST_enchant_secret = false; TEST_enchants[0] = {}; Aura:UpdateWeaponEnchants(); Aura:UpdateAuras(FRAME)")
+    eq((slots(L), L.eval("rawget(buff_container(), 'args_SetPoint')[5]")), ([], 0), "enchant gone: no icon, buffs back")
+    L.execute("TEST_enchants[1] = {{hasEnchant = true, timeLeft = 600000, charges = 5, enchantID = 9}}; "
+              "Aura:UpdateWeaponEnchants(); Aura:UpdateAuras(FRAME)")
+    eq((slots(L), L.eval("rawget(FRAME.aura_buffs[1], 'count')")), ([17], 5), "off-hand enchant with charges")
+    # Not the player, or weapons off: none.
+    L.execute("TEST_restricted, TEST_secret = false, false; DB.enabled_weapons = false; Aura:UpdateAuras(FRAME)")
+    eq(slots(L), [], "weapons off: none")
+    # A client without C_Item.GetWeaponEnchantInfo keeps the older function.
+    L = weapon_runtime(old_api=True)
+    L.execute("Aura:UpdateWeaponEnchants(); Aura:UpdateAuras(FRAME)")
+    eq(slots(L), [16], "older GetWeaponEnchantInfo still read")
+
+
+# Reaction layouts (Layout.lua by_reaction + Forever.lua update_native): the nearest block by the unit's
+# reaction, the outer container hanging from the inner one while both are native, fixed group sizes.
+REACTION_STUBS = r"""
+PitBull4.db = {profile = {dfGeometry = {}, dfAuraGeometry = {["대상"] = {above = true, width = 340, order = "by_reaction"}}}}
+FRAME.classification = "대상"
+DB.layout.buff.new_row_size, DB.layout.debuff.new_row_size = true, true
+CONTAINERS = {}
+local create = CreateFrame
+function CreateFrame(kind, name, parent, template)
+  local c = create(kind, name, parent, template)
+  if kind == "AuraContainer" then
+    CONTAINERS[#CONTAINERS + 1] = c
+    rawset(c, "groups", {})
+    c.on_AddAuraGroup = function(self, key, filter, spec)
+      rawget(self, "groups")[key] = {filter = filter, spec = spec}
+      for i = 1, 3 do
+        local b = make_obj("Button")
+        b.on_SetSize = function(_, w) rawset(b, "size", w) end
+        b.on_CreateTexture = function() return make_obj("Texture") end
+        b.on_CreateFontString = function() return make_obj("FontString") end
+        local g = rawget(self, "groups")[key]
+        g.buttons = g.buttons or {}
+        table.insert(g.buttons, b)
+        spec.initializeFrame(b)
+      end
+    end
+    c.on_SetAuraGroupLayout = function(self, key, layout) rawget(self, "groups")[key].spec.layout = layout end
+    c.on_SetAuraGroupEnabled = function(self, key, on) rawget(self, "groups")[key].enabled = on end
+    c.on_SetPoint = function(self, ...) rawset(self, "point", {...}) end
+  end
+  return c
+end
+function kind_of(c) for _, g in pairs(rawget(c, "groups")) do return g.filter:match("^HELPFUL") and "buff" or "debuff" end end
+function container(kind) for _, c in ipairs(CONTAINERS) do if kind_of(c) == kind then return c end end end
+function update() Aura:UpdateNativeBuffs(FRAME, DB); Aura:UpdateNativeDebuffs(FRAME, DB) end
+function holder(kind) local rel = rawget(container(kind), "point")[2]
+  if rawequal(rel, FRAME) then return "frame" end
+  for _, c in ipairs(CONTAINERS) do if rawequal(rel, c) then return kind_of(c) end end
+end
+function shown(kind)
+  local out = {}
+  for key, g in pairs(rawget(container(kind), "groups")) do
+    if g.enabled ~= false then out[#out + 1] = key .. "=" .. g.spec.layout.elementWidth end
+  end
+  table.sort(out)
+  return table.concat(out, " ")
+end
+function sizes()
+  local out = {}
+  for _, c in ipairs(CONTAINERS) do for key, g in pairs(rawget(c, "groups")) do
+    for _, b in ipairs(g.buttons or {}) do out[#out + 1] = kind_of(c) .. key .. "=" .. tostring(rawget(b, "size")) end
+  end end
+  table.sort(out)
+  return table.concat(out, " ")
+end
+"""
+
+
+def reaction_runtime():
+    L = aura_runtime()
+    L.execute(REACTION_STUBS)
+    load(L, "Modules/Aura/Layout.lua")
+    return L
+
+
+@case
+def aura_reaction_layout_in_combat():
+    if not NEW:
+        return
+    L = reaction_runtime()
+    L.execute("TEST_combat = true; TEST_friend = false; update()")
+    eq((L.eval("holder('debuff')"), L.eval("holder('buff')")), ("frame", "debuff"),
+       "hostile: debuffs at the frame, buffs hang from the debuff container")
+    eq(L.eval("rawget(container('buff'), 'point')[5]"), 2, "gap above the debuff container's top")
+    eq((L.eval("shown('debuff')"), L.eval("shown('buff')")), ("mine=24 others=20", "mine=24 others_large=24"),
+       "hostile: debuffs own large / others normal, buffs all large")
+    before = L.eval("sizes()")
+    L.execute("TEST_friend = true; update()")
+    eq((L.eval("holder('buff')"), L.eval("holder('debuff')")), ("frame", "buff"),
+       "friendly: buffs at the frame, debuffs hang from the buff container")
+    eq((L.eval("shown('buff')"), L.eval("shown('debuff')")), ("mine=24 others=20", "mine=24 others_large=24"),
+       "friendly: buffs own large / others normal, debuffs all large")
+    eq(L.eval("sizes()"), before, "switching resizes no button (groups of fixed size are switched)")
+    L.execute("TEST_friend = false; update()")
+    eq((L.eval("holder('debuff')"), L.eval("holder('buff')")), ("frame", "debuff"), "and back to hostile")
+    # An unreadable reaction keeps the last one.
+    L.execute("function UnitIsFriend() return nil end; update()")
+    eq(L.eval("holder('buff')"), "debuff", "unreadable reaction: last layout kept")
+    # Out of combat buffs are readable icons: the debuff container is placed at the frame again.
+    L.execute("TEST_combat = false; update()")
+    eq(L.eval("holder('debuff')"), "frame", "out of combat: no native buff container to hang from")
+
+
+@case
+def aura_reaction_outer_block_on_shown_rows():
+    if not NEW:
+        return
+    L = reaction_runtime()
+    L.execute("TEST_friend = true")
+    worst = L.eval("Aura:GetManagedLayoutDB(FRAME, DB).layout.debuff.offset_y")
+    L.execute("FRAME.aura_counts = {buff = {0, 0}, debuff = {0, 0}, key = '0,0,0,0'}")
+    none = L.eval("Aura:GetManagedLayoutDB(FRAME, DB).layout.debuff.offset_y")
+    L.execute("FRAME.aura_counts = {buff = {14, 1}, debuff = {0, 0}, key = '14,1,0,0'}")
+    some = L.eval("Aura:GetManagedLayoutDB(FRAME, DB).layout.debuff.offset_y")
+    # width 340: own 24 + 1 -> 13 per row, others 20 + 1 -> 16 per row; first block at 2, gap 2
+    eq((worst, none, some), (2 + 25 + 21 + 2, 2 + 0 + 2, 2 + 2 * 25 + 21 + 2),
+       "outer block above the rows shown (worst case without counts)")
+    L.execute("TEST_friend = false")
+    eq(L.eval("Aura:GetManagedLayoutDB(FRAME, DB).layout.buff.offset_y"), 2 + 0 + 2,
+       "hostile: buffs above the debuff rows shown")
+
+
+@case
+def aura_shown_counts_from_readable_auras():
+    if not NEW:
+        return
+    L = runtime()
+    L.execute(AURA_STUBS)
+    L.execute(HIGHLIGHT_STUBS)
+    L.execute("PitBull4.db = {profile = {dfGeometry = {}, dfAuraGeometry = {['대상'] = {above = true, width = 340, order = 'by_reaction'}}}}; "
+              "FRAME.classification = '대상'")
+    for rel in ("Modules/Aura/Highlight.lua", "Modules/Aura/Update.lua", "Modules/Aura/Layout.lua", "Modules/Aura/Forever.lua"):
+        load(L, rel)
+    L.execute("Aura:OnEnable(); TEST_debuffs = {{isHarmful = true, sourceUnit = 'player'}, {isHarmful = true}, {isHarmful = true}}; "
+              "Aura:UpdateAuras(FRAME)")
+    eq(L.eval("FRAME.aura_counts.key"), "0,0,1,2", "readable: own and others' debuffs counted")
+    L.execute("TEST_secret = true; TEST_debuffs = {{isHarmful = true}}; Aura:UpdateAuras(FRAME)")
+    eq(L.eval("FRAME.aura_counts.key"), "0,0,1,2", "secret entries: the last counts are kept")
+
+
+@case
+def aura_weapon_enchant_without_expiry_is_stable():
+    if not NEW:
+        return
+    rebuilds = lambda L: calls(L, "LayoutAuras")
+    for old_api in (False, True):
+        L = weapon_runtime(old_api=old_api)
+        L.execute("local one = function() local done = false; return function() if done then return end done = true; return FRAME end end; "
+                  "PitBull4.IterateFrames = function() return one() end; function Aura:LayoutAuras() count('LayoutAuras') end")
+        if old_api:
+            L.execute("function GetWeaponEnchantInfo() return true, 0, 0, 5, false end")
+        else:
+            L.execute("TEST_enchants[0] = {{hasEnchant = true, timeLeft = 0, charges = 0, enchantID = 7}}")
+        L.execute("Aura:UpdateWeaponEnchants(); Aura:UpdateAuras(FRAME); reset_calls()")
+        L.execute("for i = 1, 10 do Aura:UpdateWeaponEnchants() end")
+        eq(rebuilds(L), 0, "%s: no rebuild on later ticks" % ("old API" if old_api else "C_Item"))
+        slots = list(L.eval("weapon_slots()").values())
+        if old_api:
+            eq(slots, [], "old API: a brief zero time left still reads as no enchant")
+        else:
+            eq(slots, [16], "C_Item: 0 ms left = shown with no expiry")
+            eq((L.eval("rawget(FRAME.aura_buffs[1], 'duration')"), L.eval("rawget(FRAME.aura_buffs[1], 'expiration_time')")),
+               (0, 0), "no swipe, no time text")
+    # Timed first, then 0 ms left: the icon switches to no expiry (no cached duration kept).
+    L = weapon_runtime()
+    L.execute("Aura:UpdateWeaponEnchants(); Aura:UpdateAuras(FRAME)")
+    eq(L.eval("rawget(FRAME.aura_buffs[1], 'duration')") > 0, True, "timed enchant has a duration")
+    L.execute("TEST_enchants[0] = {{hasEnchant = true, timeLeft = 0, charges = 0, enchantID = 7}}; "
+              "Aura:UpdateWeaponEnchants(); Aura:UpdateAuras(FRAME)")
+    eq((L.eval("rawget(FRAME.aura_buffs[1], 'duration')"), L.eval("rawget(FRAME.aura_buffs[1], 'expiration_time')")),
+       (0, 0), "timed -> 0 ms: duration 0, no expiry")
+    L.execute("TEST_enchants[0] = {{hasEnchant = true, timeLeft = 600000, charges = 0, enchantID = 7}}; "
+              "Aura:UpdateWeaponEnchants(); Aura:UpdateAuras(FRAME)")
+    eq(L.eval("rawget(FRAME.aura_buffs[1], 'duration')"), 600, "timed again: duration from the new time (no old longest kept)")
+
+
+@case
+def aura_shown_counts_use_the_native_own_rule():
+    if not NEW:
+        return
+    L = runtime()
+    L.execute(AURA_STUBS)
+    L.execute(HIGHLIGHT_STUBS)
+    L.execute("PitBull4.db = {profile = {dfGeometry = {}, dfAuraGeometry = {['대상'] = {above = true, width = 340, order = 'by_reaction'}}}}; "
+              "FRAME.classification = '대상'; function UnitIsUnit(a, b) return a == b end")
+    for rel in ("Modules/Aura/Highlight.lua", "Modules/Aura/Update.lua", "Modules/Aura/Layout.lua", "Modules/Aura/Forever.lua"):
+        load(L, rel)
+    L.execute("Aura:OnEnable(); TEST_debuffs = {{isHarmful = true, sourceUnit = 'player'}, {isHarmful = true, sourceUnit = 'pet'}}; "
+              "Aura:UpdateAuras(FRAME)")
+    eq(L.eval("FRAME.aura_counts.key"), "0,0,1,1", "a pet's debuff counts as others' (native |PLAYER group)")
 
 
 # Item 2 — LuaTexts ---------------------------------------------------------------

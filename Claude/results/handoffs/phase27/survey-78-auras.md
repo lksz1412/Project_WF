@@ -33,7 +33,7 @@
 |---|---|---|---|---|---|---|---|---|
 | **ElvUI** 기본 프로필 | 플레이어 | 디버프 · 위(TOPLEFT, 위로 자람) | 버프 = 기본 꺼짐(켜면 디버프 위에 붙음 `attachTo='DEBUFFS'`) | 크기 차 없음(`sizeOverride=0`) · 남의 디버프 흑백(`desaturate=true` — 적 대상·남이 건 디버프만 흑백) | 체력바 **채움 색**(`debuffHighlighting='FILL'`) · **내가 해제 가능한 것만** | 게임 창 제거(`BuffFrame:Kill`) → ElvUI 자체 버프·디버프 헤더를 미니맵 왼쪽(오른쪽 위)에 둠 | Profile.lua:1628-1665(공통 오라 기본값) · :2081 · :2612-2616 · Auras.lua:752-797 · Profile.lua:3691-3692 · Private.lua:58-62 · UF Auras.lua:610 · AuraHighlight.lua:44-48 · oUF_AuraHighlight.lua:20-23 | 확정 |
 | ElvUI | 대상 | **버프** · 위(TOPRIGHT, 왼쪽·위로 자람) | 디버프 = 버프 위(`debuffs.attachTo='BUFFS'`) · 별도 「auras」 칸 = 군중 제어 디버프만 프레임 **오른쪽**에 48 크기 4개 | 크기 차 없음 · 남의 디버프 흑백 | 체력바 채움 색 · 내가 해제 가능한 것만 | 위와 같음 | Profile.lua:2669-2690 | 확정 |
-| ElvUI | 주시 | 디버프 · 위(TOPRIGHT) | 버프 · **아래**(BOTTOMLEFT) | 없음 | 위와 같음 | — | Profile.lua 주시 절(`units.focus.buffs/debuffs`, grep 상대 125-138 → 절대 2772-2785) | 확정 |
+| ElvUI | 주시 | 디버프 · 위(TOPRIGHT) | 버프 = **기본 꺼짐**(공통 오라 기본값 `Profile.lua:1642` · 주시 절에 켜는 값 없음 — 켜면 아래 BOTTOMLEFT) | 없음 | 위와 같음 | — | Profile.lua 주시 절(`units.focus.buffs/debuffs`, grep 상대 125-138 → 절대 2772-2785) | 확정 |
 | ElvUI | 파티 | 버프 왼쪽(`LEFT`)·디버프 오른쪽(`RIGHT`) — 양옆 | Retail 은 파티 버프 꺼짐(`enable = not E.Modern`) · 디버프 52 크기 | — | 위와 같음 | — | Profile.lua:3019-3031 | 확정 |
 | ElvUI | 공격대(raid1) | 디버프 꺼짐 · 버프 3개 | — | — | 위와 같음 | — | Profile.lua:3079-3091 | 확정 |
 | **SUF** 기본 레이아웃 | 플레이어 | 버프·디버프 **둘 다 꺼짐** | — | — | — | **게임 창 유지**(`hidden.buffs=false`) | defaultlayout.lua:104-106 · :367-370 · ShadowedUnitFrames.lua:771-772 | 확정 |
@@ -46,7 +46,7 @@
 | Z-Perl | 공격대 | 프레임 **안쪽** — 디버프 오른쪽 끝, 버프 왼쪽 끝 · 줄당 4개 · 크기 10 | — | — | 전역 테두리 강조 | — | ZPerl_Defaults.lua:498-524 | 확정 |
 | **PitBull4** 기본 | 모든 프레임 공통 | 둘 다 **아래** 나란히 — 버프 = 아래 왼쪽부터 오른쪽으로, 디버프 = 아래 오른쪽부터 왼쪽으로, 각 폭 50% | — | **크기 같음**(`size=16`, `my_size=16`) · 대신 테두리 색으로 구분(적에게 건 디버프: 내 것 초록·남의 것 빨강, `color_type='caster'`) | 프레임 **테두리**(`highlight=true`, `highlight_style="border"`) · 우선순위 1 = 「내가 해제 가능한 디버프」(종류 색) · 2 = 「내가 지울 수 있는 적 버프」(종류 색) · 3·4 = 적 버프·아군 디버프(빨강) | **게임 창 유지**(HideBlizzard `aura=false`) | Modules/Aura/Options.lua:22-35 · :37-127 · :128-167 · :1680-1719 · Highlight.lua(전체 165줄 중 1-120) · HideBlizzard.lua:13-25 | 확정 |
 | **oUF_P3lim** | 플레이어 | 디버프만 · 프레임 **왼쪽**(왼쪽으로 자람) · 크기 22 | 버프 없음 | — | 해제 표시 코드 근거 미발견 | 처리 코드 없음 → 게임 창 유지(추정) | oUF_P3lim.lua:441-443 · :670-682 | 확정(창 유지는 추정) |
-| oUF_P3lim | 대상 | **디버프 아래**(크기 19.4 · 내 것·아군 대상·시전자 없음만 보임) | 버프 = 프레임 **오른쪽**(크기 22) | 크기 차 없음 · **내 디버프는 종류 색 테두리, 남의 것은 흑백** | 근거 미발견 | — | oUF_P3lim.lua:255-285 · :456-476 | 확정 |
+| oUF_P3lim | 대상 | **디버프 아래**(크기 19.4 · 내 것·아군 대상·시전자 없음만 보임) | 버프 = 프레임 **오른쪽**(크기 22) — 둘 다 프레임에 붙음, 다른 쪽 | 크기 차 없음 · **내 디버프는 종류 색 테두리, 남의 것은 흑백** | 근거 미발견 | — | oUF_P3lim.lua:255-285 · :456-476 | 확정 |
 | oUF_P3lim | 주시 | 디버프 오른쪽 · 내 것만(`onlyShowPlayer`) | — | — | — | — | oUF_P3lim.lua:676-686 | 확정 |
 | oUF_P3lim | 파티 | 디버프 왼쪽 · 특정 주문 1개만(ID 160029) | — | — | — | — | oUF_P3lim.lua:286-289 · :522-524 | 확정 |
 | **oUF_Phanx** (2018년 이후 갱신 없음) | 플레이어 | 버프만 · **위**(필터) | 디버프 없음 | 크기 같음 | 프레임 **테두리** 색 · **해제 가능한 것만**(`dispelFilter=true`) | 근거 미발견 | Frames.lua:429-451 · :624-627 · Core.lua:39 · Functions.lua:536-545 | 확정 |

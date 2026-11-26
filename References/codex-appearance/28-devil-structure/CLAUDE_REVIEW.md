@@ -8,7 +8,7 @@
 
 - `Composition.lua:57-68` — 13개 테마(`PART_THEMES`) × 3개 해상도(fhd·qhd·uhd)마다 필수 부품 16개를 `PARTS_SHIPPED` 에 싣고, Devil 을 뺀 12개 테마에는 문장(`deck_crest`)도 싣는다.
 - `Composition.lua:303-311` — 문장은 채팅3 칸 안쪽 오른쪽 아래에 놓는다(문장 오른쪽·아래 끝 = 칸 바깥 끝 − 테두리). Devil 에는 문장이 없다.
-- `Composition.lua:331-361`, `:408` — 단축바 1–3 둘레 틀은 Masque Onyx 의 보이는 Normal 외곽(128 칸 그림의 투명 가장자리 8/128 을 뺀 사각형)에 안쪽을 맞댄다. Onyx 가 아니거나 Masque 가 없으면 `:409-415` 에서 Dominos 막대 사각형 + 2 px 바깥에 둔다(예전과 같은 바깥선).
+- `Composition.lua:331-361`, `:408` — 단축바 1–3 둘레 틀은 Masque Onyx 의 보이는 Normal 외곽(128 칸 그림의 투명 가장자리 8/128 을 뺀 사각형)에 안쪽을 맞댄다. Onyx 가 아니거나 Masque 가 없으면 `:409-415` 에서 Dominos 막대 사각형 + 2 px 바깥에 둔다(예전과 같은 바깥선). 막대 하나에서 보이는 버튼 가운데 하나라도 Onyx Normal 이 아니면(다른 스킨·잘린 TexCoord·Normal 없음) `:351` 이 그 막대 전체를 이 대체 경로로 보낸다.
 - 확인 — `python -X utf8 Collection/tests/composition/parts.py` 의 `PASS production_registration_uses_all_shipped_parts_and_corner_crests` · `python -X utf8 Collection/tools/hud_parts.py --check` 의 `part files=660 problems=0 shipped table compared=True`.
 
 그래서 배치를 편집하지 않은 화면은 이 판을 설치하는 즉시 13개 테마 모두 부품 그림, Onyx 외곽 둘레 틀, 오른쪽 아래 문장으로 바뀐다. Codex 문서의 아래 문장은 Codex 가 그 단계에서 쓴 기록이고, `893b1999` 기준으로는 지난 내용이다.
@@ -21,6 +21,7 @@
 | `artwork/index.md:3` | 문장만 후속 코드의 우측 하단 목표 위치로 합성했다 | 코드가 그 자리에 놓는다(`Composition.lua:306-307`) |
 | `artwork/index.md:37` | 등록 표를 시험 런타임에서만 채움 · 제품 등록 표는 다음 단계 · Onyx 주위 3 px 여백 · 0 px 맞댐은 Step 85 대상 | 제품 표에 등록돼 있다(`Composition.lua:57-68`). 맞댐도 코드에 들어 있다(위 둘레 틀 항목). 0 px 가 게임에서 맞는지는 아래 3절 |
 | `artwork/index.md:39` | 실제 코드의 중앙 배치 변경은 Step 85 대상 | 바뀌었다(`Composition.lua:303-311`) |
+| `artwork/index.md:39` | 시뮬레이션 좌표 `x=chat3.outer.right-crestSize`, `y=chat3.outer.bottom-crestSize`(칸 바깥 끝 기준) | 코드는 칸 바깥 끝에서 테두리만큼 안쪽에 맞춘다: `panel.right - border - crest`, `panel.bottom - border - crest`(`Composition.lua:306-307`) |
 | `artwork/*_report.json`, `artwork/catalogue_report.json` 의 `"runtime_registered": False` | 등록 안 됨 | 그림을 만든 시점에 `tools/paint.py:615`, `:635` 가 쓴 기록이다. 지금은 등록돼 있다 |
 
 `final-runtime/index.md:25` 「실제 Lua 등록으로 39가지 배치를 확인했다」는 위 사실과 맞는다. 위 표의 줄들과 서로 반대로 읽히는 것은 쓴 시점이 다르기 때문이다.

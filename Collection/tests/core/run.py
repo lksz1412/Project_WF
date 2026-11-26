@@ -1114,7 +1114,7 @@ def grid2_defaults_existing_profile_kept():
        {"Grid2DB": "existing-profile-kept", "Grid2DB/Grid2Layout": "existing-profile-kept"}, "both kept")
 
 
-# Musca Auras (folder WeakAuras) creates WeakAurasSaved at its own ADDON_LOADED (WeakAuras.lua:1825-1862).
+# Musca Auras (folder WeakAuras) creates WeakAurasSaved at its own ADDON_LOADED (WeakAuras.lua:1841-1884).
 MUSCA_SELF = {"login_squelch_time": 10, "displays": {}, "registered": {}, "minimap": {"hide": False}}
 
 
