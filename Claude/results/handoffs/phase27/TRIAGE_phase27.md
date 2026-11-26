@@ -130,3 +130,13 @@ Report: `iter_5/audit_log-73.md` (C0 · M4 · m6). No work A in this step: the a
 | M4 | "Onyx 0 px" stated as fact; `gap_px` is a constant list, check is circular model | `final_runtime.py:183` `"gap_px": [0] * 4, "overlap_px": [0] * 4` confirmed | confirmed 중간 — game check item stays open |
 
 Minor 1–6: listed in the report; to final report.
+
+## Step 76 — take over Codex HUD branch (work A a43427c3c098f28e3, review B a2416c4f78dd10923, P1 code ②) — master triage 2026-11-26
+
+Report: `iter_5/audit_log-76.md` (C0 · M1 · m4). Work A changed no code (reading found no defect); review B found none in code.
+
+| No. | Finding | Master check | Decision |
+|---|---|---|---|
+| M1 | CLAUDE_REVIEW.md:51, :71 cite 「19절 (c)」「(d)」 but §19 bullets have no letters | `grep -c "([a-f])" phase27-game-check.md` = 0; lines 51/71 quoted confirmed | confirmed; plain wording fix by master (label → bullet name 「단축바 1–3 둘레 틀」, 「상태띠 글자」 · bullets at :179, :180) · what/why: point to the bullet by its own title so the reader opens the right item · no re-check needed (word substitution) |
+
+Minor 1–4 → final report. Already decided (added): Codex index files stay as Codex wrote them; Claude's note beside them is the correction (R252).

@@ -20,3 +20,5 @@
 | Role | Definition | Name / agentId | Target | Read area | Compactions | Last context | State |
 |---|---|---|---|---|---|---|---|
 | Review B (P4 ③) | bada-b-auditor | a026e364deb2725e4 | Step 73 Codex 13 themes (brief-73.md) | per report (rounds 1–10 ranges) | 0 | — | done 19:09 (waiting — re-check if Codex fixes come back) |
+| Work A (code) | bada-a2-coder | a43427c3c098f28e3 | Step 76 take over Codex HUD branch (brief-76.md) | per work_log-76 | 0 | — | waiting (returned 19:33, no code change) |
+| Review B (code ②) | bada-a3-reviewer | a2416c4f78dd10923 | Step 76 review (brief-76-review.md) | per report | 0 | — | waiting (returned 19:42) |
