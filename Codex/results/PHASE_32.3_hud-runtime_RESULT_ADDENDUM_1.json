@@ -1,0 +1,29 @@
+{
+  "phase": "32.3-rev",
+  "amends": "PHASE_32.3_hud-runtime_RESULT.md",
+  "step": 86,
+  "result": "PASS",
+  "scope": "Restore the approved chat3 inner bottom-right left/top 70% crest crop",
+  "themes": 13,
+  "presets": 3,
+  "production_combinations": 39,
+  "crests_corrected": 36,
+  "unchanged_part_files": 624,
+  "uniform_chat_interiors": 117,
+  "outline_px": [6, 8, 12],
+  "shared_divider_px": [14, 18, 26],
+  "onyx_gap_px": 0,
+  "onyx_overlap_px": 0,
+  "native_theme_pngs": 13,
+  "published_pngs": 21,
+  "zip": {
+    "path": "_local_only/hud-pitbull4-crest70/DevilForever-0.1.5.zip",
+    "bytes": 91087724,
+    "entries": 3463,
+    "checked_files": 3459,
+    "sha256": "c1c4c35f2d10db41349954e618f37200166064c366c615fe91bea6afff4ad4ff"
+  },
+  "review": {"critical": 0, "moderate": 0, "minor": 0},
+  "game_observed": false,
+  "decision_queue": []
+}

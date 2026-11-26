@@ -1,0 +1,886 @@
+{
+  "schema": "devil-forever-part-art/1",
+  "theme": "skyborne",
+  "source_geometry_sha256": "dcb09f0e1c7c64516e3f7630f77b4ce5a9e1be08f285103a635c04f2e27e44ac",
+  "palette": {
+    "metal": [
+      133,
+      150,
+      168
+    ],
+    "light": [
+      222,
+      234,
+      239
+    ],
+    "dark": [
+      29,
+      42,
+      59
+    ],
+    "accent": [
+      96,
+      158,
+      199
+    ],
+    "tint": [
+      12,
+      26,
+      40,
+      92
+    ],
+    "motif": "wind",
+    "grain": "metal"
+  },
+  "tint": [
+    12,
+    26,
+    40,
+    92
+  ],
+  "parts": [
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/fhd/band_cap_left.tga",
+      "sha256": "17b3125ed945573085d4e6f170df3261cb624c24628cdd57cc8b2e0bb46701be",
+      "preset": "fhd",
+      "part": "band_cap_left",
+      "size": {
+        "canvasWidth": 64,
+        "height": 124,
+        "canvasHeight": 128,
+        "width": 48
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/fhd/band_cap_right.tga",
+      "sha256": "2247e23c06bd4ec251062cd1bad4717fa15522af18d1bd511699ace75fcf115b",
+      "preset": "fhd",
+      "part": "band_cap_right",
+      "size": {
+        "canvasWidth": 64,
+        "height": 124,
+        "canvasHeight": 128,
+        "width": 48
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/fhd/band_fill.tga",
+      "sha256": "1eecef75e38798e5b4fbc6b6624e98eac1902585f92cd854ea9f5a09fdb2bbf0",
+      "preset": "fhd",
+      "part": "band_fill",
+      "size": {
+        "canvasWidth": 256,
+        "tile": "x",
+        "height": 124,
+        "canvasHeight": 128,
+        "width": 256
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/fhd/deck_cap_left.tga",
+      "sha256": "4ca1573f80371565a4db26e11fa41c969e076592bf03bf8e7cd4fbca2e115014",
+      "preset": "fhd",
+      "part": "deck_cap_left",
+      "size": {
+        "canvasWidth": 64,
+        "height": 214,
+        "canvasHeight": 256,
+        "width": 48
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/fhd/deck_cap_right.tga",
+      "sha256": "09ac437f7d70e26096e516f22c7a92b87ccb38fb878b96e6639807b5c88fa522",
+      "preset": "fhd",
+      "part": "deck_cap_right",
+      "size": {
+        "canvasWidth": 64,
+        "height": 214,
+        "canvasHeight": 256,
+        "width": 48
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/fhd/deck_fill.tga",
+      "sha256": "3139ac1291c60f00944c852fff8a0781754cb7b1763d9c888d0695bc6bfc3d81",
+      "preset": "fhd",
+      "part": "deck_fill",
+      "size": {
+        "canvasWidth": 256,
+        "tile": "x",
+        "height": 214,
+        "canvasHeight": 256,
+        "width": 256
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/fhd/deck_joint.tga",
+      "sha256": "5665a4528861eb37139b54c0c6b536fdc8f384143cb8b30e0ea13ee27823e0ce",
+      "preset": "fhd",
+      "part": "deck_joint",
+      "size": {
+        "canvasWidth": 16,
+        "height": 214,
+        "canvasHeight": 256,
+        "width": 16
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/fhd/rivet.tga",
+      "sha256": "093456b5b4ca4f48ff245b93927a70cc5e9a91b31a1ed3e8ead2e2b9b27f0b4e",
+      "preset": "fhd",
+      "part": "rivet",
+      "size": {
+        "canvasWidth": 8,
+        "height": 8,
+        "canvasHeight": 8,
+        "width": 8
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/fhd/surround_corner_tl.tga",
+      "sha256": "ea67d717e9d8cfa77e47e1010a74c427c70480dfe43b35e29df8cfa9b2965768",
+      "preset": "fhd",
+      "part": "surround_corner_tl",
+      "size": {
+        "canvasWidth": 8,
+        "height": 6,
+        "canvasHeight": 8,
+        "width": 6
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/fhd/surround_corner_tr.tga",
+      "sha256": "bcb7df6b70788289ea7af34ed994bc7fab7687c3caf2fb42571bc444bbff1e9c",
+      "preset": "fhd",
+      "part": "surround_corner_tr",
+      "size": {
+        "canvasWidth": 8,
+        "height": 6,
+        "canvasHeight": 8,
+        "width": 6
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/fhd/surround_corner_bl.tga",
+      "sha256": "5433a20ada972a2e9e0b1f3fca084be4c6a5cacad7c4dc27bb196db7f7aaab51",
+      "preset": "fhd",
+      "part": "surround_corner_bl",
+      "size": {
+        "canvasWidth": 8,
+        "height": 6,
+        "canvasHeight": 8,
+        "width": 6
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/fhd/surround_corner_br.tga",
+      "sha256": "924b0a4a5f913a02af15b9454b4c4c35f7a863760fb0248350c7f1d6df4f7209",
+      "preset": "fhd",
+      "part": "surround_corner_br",
+      "size": {
+        "canvasWidth": 8,
+        "height": 6,
+        "canvasHeight": 8,
+        "width": 6
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/fhd/surround_edge_top.tga",
+      "sha256": "6d8468a112e182539b337e6fffa4ba55bd2e98f2ea8e18ac081be0fb903bb901",
+      "preset": "fhd",
+      "part": "surround_edge_top",
+      "size": {
+        "canvasWidth": 64,
+        "tile": "x",
+        "height": 6,
+        "canvasHeight": 8,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/fhd/surround_edge_bottom.tga",
+      "sha256": "6de85d4b99064c78e3e453a588af74e11609dc274ab1e3c5834ba69b3e877417",
+      "preset": "fhd",
+      "part": "surround_edge_bottom",
+      "size": {
+        "canvasWidth": 64,
+        "tile": "x",
+        "height": 6,
+        "canvasHeight": 8,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/fhd/surround_edge_left.tga",
+      "sha256": "61252ed3e593dd5d8a19d019f12a9ed7321135c172f5abe6d21613b41b2238b6",
+      "preset": "fhd",
+      "part": "surround_edge_left",
+      "size": {
+        "canvasWidth": 8,
+        "tile": "y",
+        "height": 64,
+        "canvasHeight": 64,
+        "width": 6
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/fhd/surround_edge_right.tga",
+      "sha256": "fceedcbdc2cf1a7ea2eb39efad0861286b88815e41f38bd60c9d39ef7b9d598c",
+      "preset": "fhd",
+      "part": "surround_edge_right",
+      "size": {
+        "canvasWidth": 8,
+        "tile": "y",
+        "height": 64,
+        "canvasHeight": 64,
+        "width": 6
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/fhd/deck_crest.tga",
+      "sha256": "409014ec7ede3c5f10eb135c84dc5f73e34cee629469a69a3b56401ed9e4f179",
+      "preset": "fhd",
+      "part": "deck_crest",
+      "size": {
+        "canvasWidth": 128,
+        "height": 128,
+        "canvasHeight": 128,
+        "width": 128
+      },
+      "source": {
+        "path": "Collection/AddOns/DevilForever_Appearance/Themes/Crests/skyborne.tga",
+        "sha256": "1b5648567bf22c8826f6b86fc84261fbde1560ee094ea4cf1ec24bf07e3003e4",
+        "source_alpha_bbox": [
+          38,
+          2,
+          218,
+          254
+        ],
+        "cropped_size": [
+          180,
+          252
+        ],
+        "resized_size": [
+          91,
+          128
+        ],
+        "packed_size": [
+          91,
+          128
+        ],
+        "uniform_scale": 0.5079365079365079,
+        "max_alpha": 55
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/qhd/band_cap_left.tga",
+      "sha256": "6339f6bae267c1b79b2743cb92e2863750b0ae985234a584c3e83e89036c8005",
+      "preset": "qhd",
+      "part": "band_cap_left",
+      "size": {
+        "canvasWidth": 64,
+        "height": 144,
+        "canvasHeight": 256,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/qhd/band_cap_right.tga",
+      "sha256": "d7025624fd9be55a65edbf239149253187ece2e55a411e2104f81fcdad5b276a",
+      "preset": "qhd",
+      "part": "band_cap_right",
+      "size": {
+        "canvasWidth": 64,
+        "height": 144,
+        "canvasHeight": 256,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/qhd/band_fill.tga",
+      "sha256": "b041ee68b7830b72582af6da854dbd8b0adc49f9f3f976f64805683f0c04f522",
+      "preset": "qhd",
+      "part": "band_fill",
+      "size": {
+        "canvasWidth": 256,
+        "tile": "x",
+        "height": 144,
+        "canvasHeight": 256,
+        "width": 256
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/qhd/deck_cap_left.tga",
+      "sha256": "445489272355f61dcca5c4be8df7c79956e6dfeb5bcb4c0d9b6f60538061877c",
+      "preset": "qhd",
+      "part": "deck_cap_left",
+      "size": {
+        "canvasWidth": 64,
+        "height": 248,
+        "canvasHeight": 256,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/qhd/deck_cap_right.tga",
+      "sha256": "1a0b293fd60defe4741d64e4e554c6914cf545192ebcdfa4c8ee41d39bcd2ff9",
+      "preset": "qhd",
+      "part": "deck_cap_right",
+      "size": {
+        "canvasWidth": 64,
+        "height": 248,
+        "canvasHeight": 256,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/qhd/deck_fill.tga",
+      "sha256": "5170252f0434f87ac5cf08fddb110b87ea9115547bc1f88081fd2b6830f28aec",
+      "preset": "qhd",
+      "part": "deck_fill",
+      "size": {
+        "canvasWidth": 256,
+        "tile": "x",
+        "height": 248,
+        "canvasHeight": 256,
+        "width": 256
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/qhd/deck_joint.tga",
+      "sha256": "ddca9a88e3c957618e51b86a1928d3fd677123a4b5e64a685aab4d4f3ab6551c",
+      "preset": "qhd",
+      "part": "deck_joint",
+      "size": {
+        "canvasWidth": 32,
+        "height": 248,
+        "canvasHeight": 256,
+        "width": 20
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/qhd/rivet.tga",
+      "sha256": "1e9e3d064f2223f3ba3e381423b116aa38d13640601b6419a4c320c37e2de966",
+      "preset": "qhd",
+      "part": "rivet",
+      "size": {
+        "canvasWidth": 16,
+        "height": 10,
+        "canvasHeight": 16,
+        "width": 10
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/qhd/surround_corner_tl.tga",
+      "sha256": "f5188a0f66db902c582c199a5b91f21952797908c09e3812c02834dad4eacebc",
+      "preset": "qhd",
+      "part": "surround_corner_tl",
+      "size": {
+        "canvasWidth": 8,
+        "height": 8,
+        "canvasHeight": 8,
+        "width": 8
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/qhd/surround_corner_tr.tga",
+      "sha256": "2092575451787cadcd2c17c33091781d8897e27c710aeff573f41a0bbde33f97",
+      "preset": "qhd",
+      "part": "surround_corner_tr",
+      "size": {
+        "canvasWidth": 8,
+        "height": 8,
+        "canvasHeight": 8,
+        "width": 8
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/qhd/surround_corner_bl.tga",
+      "sha256": "b51ff10af7647e52e4930a2943953638215b76c24011dc7e1c128765a591add6",
+      "preset": "qhd",
+      "part": "surround_corner_bl",
+      "size": {
+        "canvasWidth": 8,
+        "height": 8,
+        "canvasHeight": 8,
+        "width": 8
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/qhd/surround_corner_br.tga",
+      "sha256": "52611edd37c2c939da5b8cff82374cdb5146072c739074c2941a8b0a8e7d584b",
+      "preset": "qhd",
+      "part": "surround_corner_br",
+      "size": {
+        "canvasWidth": 8,
+        "height": 8,
+        "canvasHeight": 8,
+        "width": 8
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/qhd/surround_edge_top.tga",
+      "sha256": "d4f79bfc3846cc4a5c4300e9cadf5e0794327369a9a91c75cd84b1b6b62cc056",
+      "preset": "qhd",
+      "part": "surround_edge_top",
+      "size": {
+        "canvasWidth": 64,
+        "tile": "x",
+        "height": 8,
+        "canvasHeight": 8,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/qhd/surround_edge_bottom.tga",
+      "sha256": "84420d42aff89c1a5b1ff05c10652c2fd008ed9a39007d257cbaf95139f04323",
+      "preset": "qhd",
+      "part": "surround_edge_bottom",
+      "size": {
+        "canvasWidth": 64,
+        "tile": "x",
+        "height": 8,
+        "canvasHeight": 8,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/qhd/surround_edge_left.tga",
+      "sha256": "6b2b43697095d3f5875b0c6df78ea5236245a57a7e90aa6b78efd5ed039d9e19",
+      "preset": "qhd",
+      "part": "surround_edge_left",
+      "size": {
+        "canvasWidth": 8,
+        "tile": "y",
+        "height": 64,
+        "canvasHeight": 64,
+        "width": 8
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/qhd/surround_edge_right.tga",
+      "sha256": "13ddfaf055f37268c4650dc3987cb1bb3a63c59a5a9cef8daaca028747eaf22f",
+      "preset": "qhd",
+      "part": "surround_edge_right",
+      "size": {
+        "canvasWidth": 8,
+        "tile": "y",
+        "height": 64,
+        "canvasHeight": 64,
+        "width": 8
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/qhd/deck_crest.tga",
+      "sha256": "c61dcef1c7b82c8d8515a76adec308a81431350766c77d6e1880533a82c6199a",
+      "preset": "qhd",
+      "part": "deck_crest",
+      "size": {
+        "canvasWidth": 256,
+        "height": 160,
+        "canvasHeight": 256,
+        "width": 160
+      },
+      "source": {
+        "path": "Collection/AddOns/DevilForever_Appearance/Themes/Crests/skyborne.tga",
+        "sha256": "1b5648567bf22c8826f6b86fc84261fbde1560ee094ea4cf1ec24bf07e3003e4",
+        "source_alpha_bbox": [
+          38,
+          2,
+          218,
+          254
+        ],
+        "cropped_size": [
+          180,
+          252
+        ],
+        "resized_size": [
+          114,
+          160
+        ],
+        "packed_size": [
+          114,
+          160
+        ],
+        "uniform_scale": 0.6349206349206349,
+        "max_alpha": 55
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/uhd/band_cap_left.tga",
+      "sha256": "16a737a97182648b6162947159b0fe4e264ba7f2e1f4effb2488d86ba113912c",
+      "preset": "uhd",
+      "part": "band_cap_left",
+      "size": {
+        "canvasWidth": 128,
+        "height": 204,
+        "canvasHeight": 256,
+        "width": 96
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/uhd/band_cap_right.tga",
+      "sha256": "18c9c0d73fe30f9d670a1e3a50527aad147a48ab4ab74b28d2edf3645409db9d",
+      "preset": "uhd",
+      "part": "band_cap_right",
+      "size": {
+        "canvasWidth": 128,
+        "height": 204,
+        "canvasHeight": 256,
+        "width": 96
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/uhd/band_fill.tga",
+      "sha256": "0bf16a4e30a7d8ab23cfb8291b4dc81eac9eba5e09348870a3bac1d57b1c4452",
+      "preset": "uhd",
+      "part": "band_fill",
+      "size": {
+        "canvasWidth": 256,
+        "tile": "x",
+        "height": 204,
+        "canvasHeight": 256,
+        "width": 256
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/uhd/deck_cap_left.tga",
+      "sha256": "55fd6a181655e529dce4733f392cb151efdc2a5785b250b7901f2e14d1bd5ebb",
+      "preset": "uhd",
+      "part": "deck_cap_left",
+      "size": {
+        "canvasWidth": 128,
+        "height": 332,
+        "canvasHeight": 512,
+        "width": 96
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/uhd/deck_cap_right.tga",
+      "sha256": "080f4b79dfa61c817fcc2f8384960570b1ecc4b938034e50ce7fdf19f4468890",
+      "preset": "uhd",
+      "part": "deck_cap_right",
+      "size": {
+        "canvasWidth": 128,
+        "height": 332,
+        "canvasHeight": 512,
+        "width": 96
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/uhd/deck_fill.tga",
+      "sha256": "9ead11d849df3727e22a01201854e81b3b7f370e281ff26a24d449d6dc351495",
+      "preset": "uhd",
+      "part": "deck_fill",
+      "size": {
+        "canvasWidth": 256,
+        "tile": "x",
+        "height": 332,
+        "canvasHeight": 512,
+        "width": 256
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/uhd/deck_joint.tga",
+      "sha256": "62b30924687c8fb7aa5dfa9da05a81d17c0b0cdd2766d3e3c012fb8a658a5f15",
+      "preset": "uhd",
+      "part": "deck_joint",
+      "size": {
+        "canvasWidth": 32,
+        "height": 332,
+        "canvasHeight": 512,
+        "width": 32
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/uhd/rivet.tga",
+      "sha256": "ec4317b92c396481af7bdf80ea6e8ec0b4e4ec7634b9f87b29d404a0077115ee",
+      "preset": "uhd",
+      "part": "rivet",
+      "size": {
+        "canvasWidth": 16,
+        "height": 16,
+        "canvasHeight": 16,
+        "width": 16
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/uhd/surround_corner_tl.tga",
+      "sha256": "463a69bd7291d7aa0aab161fb786107fd22d30406c3d47e463416b0ed13ea716",
+      "preset": "uhd",
+      "part": "surround_corner_tl",
+      "size": {
+        "canvasWidth": 16,
+        "height": 12,
+        "canvasHeight": 16,
+        "width": 12
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/uhd/surround_corner_tr.tga",
+      "sha256": "0ffbd50c78f429c61cd55654f46faf9bf5455a75d085c8414c467ea71b570f4e",
+      "preset": "uhd",
+      "part": "surround_corner_tr",
+      "size": {
+        "canvasWidth": 16,
+        "height": 12,
+        "canvasHeight": 16,
+        "width": 12
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/uhd/surround_corner_bl.tga",
+      "sha256": "6c89a23ec510c07c6b13e4c649bd30e3b1cd502f196cbc54d463673a5f7e29b6",
+      "preset": "uhd",
+      "part": "surround_corner_bl",
+      "size": {
+        "canvasWidth": 16,
+        "height": 12,
+        "canvasHeight": 16,
+        "width": 12
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/uhd/surround_corner_br.tga",
+      "sha256": "f63baf2734cf05252dcaa313a83d55110a956c3f2fb7f30da11bcf53ca252a70",
+      "preset": "uhd",
+      "part": "surround_corner_br",
+      "size": {
+        "canvasWidth": 16,
+        "height": 12,
+        "canvasHeight": 16,
+        "width": 12
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/uhd/surround_edge_top.tga",
+      "sha256": "cb20fe24ddae8d02e6aabeac9c461cd08306973357cb2909a741f509ca7c21a6",
+      "preset": "uhd",
+      "part": "surround_edge_top",
+      "size": {
+        "canvasWidth": 64,
+        "tile": "x",
+        "height": 12,
+        "canvasHeight": 16,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/uhd/surround_edge_bottom.tga",
+      "sha256": "7ca629b0be67dd29aa49acf2905859e9cff16801e5bd5a3a1c18579b5177c1b0",
+      "preset": "uhd",
+      "part": "surround_edge_bottom",
+      "size": {
+        "canvasWidth": 64,
+        "tile": "x",
+        "height": 12,
+        "canvasHeight": 16,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/uhd/surround_edge_left.tga",
+      "sha256": "6c312a4a14d3695626d0c9843bee6c1b3da34d436578ca0ae651a5a600bf73c4",
+      "preset": "uhd",
+      "part": "surround_edge_left",
+      "size": {
+        "canvasWidth": 16,
+        "tile": "y",
+        "height": 64,
+        "canvasHeight": 64,
+        "width": 12
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/uhd/surround_edge_right.tga",
+      "sha256": "9e5c3ac4556e60703765ffebf01706d32282f929aca5f68aac716e41a6b7a80e",
+      "preset": "uhd",
+      "part": "surround_edge_right",
+      "size": {
+        "canvasWidth": 16,
+        "tile": "y",
+        "height": 64,
+        "canvasHeight": 64,
+        "width": 12
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/uhd/deck_crest.tga",
+      "sha256": "09fa1fb686442515c87fb245c442d9317d20985006b474257ac492eddee68d68",
+      "preset": "uhd",
+      "part": "deck_crest",
+      "size": {
+        "canvasWidth": 256,
+        "height": 224,
+        "canvasHeight": 256,
+        "width": 224
+      },
+      "source": {
+        "path": "Collection/AddOns/DevilForever_Appearance/Themes/Crests/skyborne.tga",
+        "sha256": "1b5648567bf22c8826f6b86fc84261fbde1560ee094ea4cf1ec24bf07e3003e4",
+        "source_alpha_bbox": [
+          38,
+          2,
+          218,
+          254
+        ],
+        "cropped_size": [
+          180,
+          252
+        ],
+        "resized_size": [
+          160,
+          224
+        ],
+        "packed_size": [
+          160,
+          224
+        ],
+        "uniform_scale": 0.8888888888888888,
+        "max_alpha": 55
+      }
+    }
+  ],
+  "rendered": {
+    "fhd": {
+      "screen": [
+        1920,
+        1080
+      ],
+      "placements": 96
+    },
+    "qhd": {
+      "screen": [
+        2560,
+        1440
+      ],
+      "placements": 108
+    },
+    "uhd": {
+      "screen": [
+        3840,
+        2160
+      ],
+      "placements": 148
+    }
+  },
+  "checks": {
+    "fhd": {
+      "interior_tint": [
+        12,
+        26,
+        40,
+        92
+      ],
+      "panels": 3,
+      "shared_width": 14,
+      "border": 6,
+      "shared_centres": [
+        438,
+        877,
+        1288,
+        1482
+      ],
+      "joint_outside_transparent": true,
+      "native_size": [
+        1920,
+        1080
+      ],
+      "all_placements_one_texel_per_pixel": true,
+      "rivet_alpha_axes_equal": true,
+      "crest": {
+        "part_alpha_bbox": [
+          37,
+          0,
+          128,
+          128
+        ],
+        "max_alpha": 55,
+        "chat3_combined_alpha": [
+          92,
+          127
+        ],
+        "anchor": "chat3 outer bottom-right target model"
+      }
+    },
+    "qhd": {
+      "interior_tint": [
+        12,
+        26,
+        40,
+        92
+      ],
+      "panels": 3,
+      "shared_width": 18,
+      "border": 8,
+      "shared_centres": [
+        619,
+        1239,
+        1715,
+        1941
+      ],
+      "joint_outside_transparent": true,
+      "native_size": [
+        2560,
+        1440
+      ],
+      "all_placements_one_texel_per_pixel": true,
+      "rivet_alpha_axes_equal": true,
+      "crest": {
+        "part_alpha_bbox": [
+          46,
+          0,
+          160,
+          160
+        ],
+        "max_alpha": 55,
+        "chat3_combined_alpha": [
+          92,
+          127
+        ],
+        "anchor": "chat3 outer bottom-right target model"
+      }
+    },
+    "uhd": {
+      "interior_tint": [
+        12,
+        26,
+        40,
+        92
+      ],
+      "panels": 3,
+      "shared_width": 26,
+      "border": 12,
+      "shared_centres": [
+        954,
+        1909,
+        2580,
+        2886
+      ],
+      "joint_outside_transparent": true,
+      "native_size": [
+        3840,
+        2160
+      ],
+      "all_placements_one_texel_per_pixel": true,
+      "rivet_alpha_axes_equal": true,
+      "crest": {
+        "part_alpha_bbox": [
+          64,
+          0,
+          224,
+          224
+        ],
+        "max_alpha": 55,
+        "chat3_combined_alpha": [
+          92,
+          127
+        ],
+        "anchor": "chat3 outer bottom-right target model"
+      }
+    }
+  },
+  "runtime_registered": false,
+  "game_observed": false
+}

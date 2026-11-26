@@ -1,0 +1,886 @@
+{
+  "schema": "devil-forever-part-art/1",
+  "theme": "troll",
+  "source_geometry_sha256": "dcb09f0e1c7c64516e3f7630f77b4ce5a9e1be08f285103a635c04f2e27e44ac",
+  "palette": {
+    "metal": [
+      110,
+      86,
+      52
+    ],
+    "light": [
+      186,
+      153,
+      91
+    ],
+    "dark": [
+      26,
+      34,
+      31
+    ],
+    "accent": [
+      46,
+      120,
+      119
+    ],
+    "tint": [
+      10,
+      28,
+      28,
+      92
+    ],
+    "motif": "rope",
+    "grain": "wood"
+  },
+  "tint": [
+    10,
+    28,
+    28,
+    92
+  ],
+  "parts": [
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/fhd/band_cap_left.tga",
+      "sha256": "f9ae49d5d7634d721871fe23b2665c833893feb231a5f72710e7a5a64a73498e",
+      "preset": "fhd",
+      "part": "band_cap_left",
+      "size": {
+        "canvasWidth": 64,
+        "height": 124,
+        "canvasHeight": 128,
+        "width": 48
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/fhd/band_cap_right.tga",
+      "sha256": "05439ae1ed6cbed426e900f41e6dccfc768ce00eb16cb4f740cd02f6a6303885",
+      "preset": "fhd",
+      "part": "band_cap_right",
+      "size": {
+        "canvasWidth": 64,
+        "height": 124,
+        "canvasHeight": 128,
+        "width": 48
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/fhd/band_fill.tga",
+      "sha256": "ffd305fb8862635340bc03fbcb8b4fcafc8a07d0bec7b9f1c0af880dce1fbed8",
+      "preset": "fhd",
+      "part": "band_fill",
+      "size": {
+        "canvasWidth": 256,
+        "tile": "x",
+        "height": 124,
+        "canvasHeight": 128,
+        "width": 256
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/fhd/deck_cap_left.tga",
+      "sha256": "7c502523bd4d0944eaa1e5656d78ab5d6ab3784029ec6346397ec733f996fea4",
+      "preset": "fhd",
+      "part": "deck_cap_left",
+      "size": {
+        "canvasWidth": 64,
+        "height": 214,
+        "canvasHeight": 256,
+        "width": 48
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/fhd/deck_cap_right.tga",
+      "sha256": "b68eb3a380a0db88230f4b7c3aa2b7605a51ddc9e15f3f277eb68bd68eb99746",
+      "preset": "fhd",
+      "part": "deck_cap_right",
+      "size": {
+        "canvasWidth": 64,
+        "height": 214,
+        "canvasHeight": 256,
+        "width": 48
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/fhd/deck_fill.tga",
+      "sha256": "c67c12d7dc0125db9a10a0eda5a8bbce5c1e126b0a76f118a40db61caa8d4c02",
+      "preset": "fhd",
+      "part": "deck_fill",
+      "size": {
+        "canvasWidth": 256,
+        "tile": "x",
+        "height": 214,
+        "canvasHeight": 256,
+        "width": 256
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/fhd/deck_joint.tga",
+      "sha256": "01f18e5fe7ac16628b973f4ce7f2d47eb33d84b7b8c91dff793e96fb9769fde5",
+      "preset": "fhd",
+      "part": "deck_joint",
+      "size": {
+        "canvasWidth": 16,
+        "height": 214,
+        "canvasHeight": 256,
+        "width": 16
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/fhd/rivet.tga",
+      "sha256": "3299f7bacfaabf0480c9e419ba248b719965f08d8d9b9e2bd6129892da5419e0",
+      "preset": "fhd",
+      "part": "rivet",
+      "size": {
+        "canvasWidth": 8,
+        "height": 8,
+        "canvasHeight": 8,
+        "width": 8
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/fhd/surround_corner_tl.tga",
+      "sha256": "7d6d3b29c2eb3d9530d640ef5c7418ee313101372306216f2ae3467a60c58dbe",
+      "preset": "fhd",
+      "part": "surround_corner_tl",
+      "size": {
+        "canvasWidth": 8,
+        "height": 6,
+        "canvasHeight": 8,
+        "width": 6
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/fhd/surround_corner_tr.tga",
+      "sha256": "1e7c5cfbb5e89cf75a3da5261b83076f919e3de0df0f77ba4389ecf2ae75bc68",
+      "preset": "fhd",
+      "part": "surround_corner_tr",
+      "size": {
+        "canvasWidth": 8,
+        "height": 6,
+        "canvasHeight": 8,
+        "width": 6
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/fhd/surround_corner_bl.tga",
+      "sha256": "59a86d6a7b829fce5aef96da0086be333fcecccc486d633dcc909c188d139a52",
+      "preset": "fhd",
+      "part": "surround_corner_bl",
+      "size": {
+        "canvasWidth": 8,
+        "height": 6,
+        "canvasHeight": 8,
+        "width": 6
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/fhd/surround_corner_br.tga",
+      "sha256": "86eafd10c70ff9de51529cc3872ce0bc7458898857cbfe565a2db83dc1fcb169",
+      "preset": "fhd",
+      "part": "surround_corner_br",
+      "size": {
+        "canvasWidth": 8,
+        "height": 6,
+        "canvasHeight": 8,
+        "width": 6
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/fhd/surround_edge_top.tga",
+      "sha256": "bc0064c8dcc7df4ab5f8a34f9129945a59b92c6cd55f9e78240f45ffef7f3e9d",
+      "preset": "fhd",
+      "part": "surround_edge_top",
+      "size": {
+        "canvasWidth": 64,
+        "tile": "x",
+        "height": 6,
+        "canvasHeight": 8,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/fhd/surround_edge_bottom.tga",
+      "sha256": "862d4f88fb0a84d7854683ba5737c3d02a1e11709b990692d56a0a7f728a7b9e",
+      "preset": "fhd",
+      "part": "surround_edge_bottom",
+      "size": {
+        "canvasWidth": 64,
+        "tile": "x",
+        "height": 6,
+        "canvasHeight": 8,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/fhd/surround_edge_left.tga",
+      "sha256": "97289a78dd50be3a67bbdda379c68c09f601dac05221cf8db3c8437414580a5d",
+      "preset": "fhd",
+      "part": "surround_edge_left",
+      "size": {
+        "canvasWidth": 8,
+        "tile": "y",
+        "height": 64,
+        "canvasHeight": 64,
+        "width": 6
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/fhd/surround_edge_right.tga",
+      "sha256": "5274d798e438cf3f7160466b521b5991618096d1dbed2aa5385f45304be35186",
+      "preset": "fhd",
+      "part": "surround_edge_right",
+      "size": {
+        "canvasWidth": 8,
+        "tile": "y",
+        "height": 64,
+        "canvasHeight": 64,
+        "width": 6
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/fhd/deck_crest.tga",
+      "sha256": "52276722277a5d86387babfec9a447d15626b7fb9d587af307767210abd86186",
+      "preset": "fhd",
+      "part": "deck_crest",
+      "size": {
+        "canvasWidth": 128,
+        "height": 128,
+        "canvasHeight": 128,
+        "width": 128
+      },
+      "source": {
+        "path": "Collection/AddOns/DevilForever_Appearance/Themes/Crests/troll.tga",
+        "sha256": "26dadcbe8616a488ada915f11b677faa729c5c5e5f1feca7a6c8dfd8136204c0",
+        "source_alpha_bbox": [
+          2,
+          5,
+          254,
+          250
+        ],
+        "cropped_size": [
+          252,
+          245
+        ],
+        "resized_size": [
+          128,
+          124
+        ],
+        "packed_size": [
+          126,
+          123
+        ],
+        "uniform_scale": 0.5079365079365079,
+        "max_alpha": 55
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/qhd/band_cap_left.tga",
+      "sha256": "dfe1cb8588c9120ea29091fa91ba722d954cf67c091ce20e3eb4ebc12498556d",
+      "preset": "qhd",
+      "part": "band_cap_left",
+      "size": {
+        "canvasWidth": 64,
+        "height": 144,
+        "canvasHeight": 256,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/qhd/band_cap_right.tga",
+      "sha256": "375b9f30b1f18641d4dc4843655786863b71b91af7b14a7b1e09bffe9db0588d",
+      "preset": "qhd",
+      "part": "band_cap_right",
+      "size": {
+        "canvasWidth": 64,
+        "height": 144,
+        "canvasHeight": 256,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/qhd/band_fill.tga",
+      "sha256": "488678a39038b726db26d5d3b0daf908d0f6f644f26a3d0f5d87c00b6586ec5d",
+      "preset": "qhd",
+      "part": "band_fill",
+      "size": {
+        "canvasWidth": 256,
+        "tile": "x",
+        "height": 144,
+        "canvasHeight": 256,
+        "width": 256
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/qhd/deck_cap_left.tga",
+      "sha256": "38e0bd98e9cec45f9ed3f69103d8c2e6e8c812fa822a8a525dff8b5864f5e412",
+      "preset": "qhd",
+      "part": "deck_cap_left",
+      "size": {
+        "canvasWidth": 64,
+        "height": 248,
+        "canvasHeight": 256,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/qhd/deck_cap_right.tga",
+      "sha256": "c8e9c1bb5a4bfee1bafbd7dfff034fab6d3c9aa66c40a9cd7e515669422cb792",
+      "preset": "qhd",
+      "part": "deck_cap_right",
+      "size": {
+        "canvasWidth": 64,
+        "height": 248,
+        "canvasHeight": 256,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/qhd/deck_fill.tga",
+      "sha256": "cdcf3c4ff11b1d49d7c9ff00d5425b9846cf1bc5bcaab3516666bc538f121596",
+      "preset": "qhd",
+      "part": "deck_fill",
+      "size": {
+        "canvasWidth": 256,
+        "tile": "x",
+        "height": 248,
+        "canvasHeight": 256,
+        "width": 256
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/qhd/deck_joint.tga",
+      "sha256": "167db83bc34206ca1a0bdda04c6669f80a3d18287e15493fad9dbbb1727ba66b",
+      "preset": "qhd",
+      "part": "deck_joint",
+      "size": {
+        "canvasWidth": 32,
+        "height": 248,
+        "canvasHeight": 256,
+        "width": 20
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/qhd/rivet.tga",
+      "sha256": "c5c6dcc8f83c572615b967675b21730fae067e2359b9db9236fb473e978465ae",
+      "preset": "qhd",
+      "part": "rivet",
+      "size": {
+        "canvasWidth": 16,
+        "height": 10,
+        "canvasHeight": 16,
+        "width": 10
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/qhd/surround_corner_tl.tga",
+      "sha256": "e272e54f43e4ad4243ac5d1eecf4b555dbd1795d1dab7ad74a68f69ea4e70d5d",
+      "preset": "qhd",
+      "part": "surround_corner_tl",
+      "size": {
+        "canvasWidth": 8,
+        "height": 8,
+        "canvasHeight": 8,
+        "width": 8
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/qhd/surround_corner_tr.tga",
+      "sha256": "f157c3b6e8583514be689c9abc4f1f92856dc5ba2f82da2408df6e71722609a6",
+      "preset": "qhd",
+      "part": "surround_corner_tr",
+      "size": {
+        "canvasWidth": 8,
+        "height": 8,
+        "canvasHeight": 8,
+        "width": 8
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/qhd/surround_corner_bl.tga",
+      "sha256": "c1bb38091ed1016d37dd7f582e865758ef9f210e980a26ff7603c6c16bb96f91",
+      "preset": "qhd",
+      "part": "surround_corner_bl",
+      "size": {
+        "canvasWidth": 8,
+        "height": 8,
+        "canvasHeight": 8,
+        "width": 8
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/qhd/surround_corner_br.tga",
+      "sha256": "9b093515f0260bac5f205cffc2c8f37c4ea145625fa76a671f36c71ce84311c4",
+      "preset": "qhd",
+      "part": "surround_corner_br",
+      "size": {
+        "canvasWidth": 8,
+        "height": 8,
+        "canvasHeight": 8,
+        "width": 8
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/qhd/surround_edge_top.tga",
+      "sha256": "b8b217633edadaee0a9afd12b36075d60d6101bc8a6165e48eff83f56819fc9e",
+      "preset": "qhd",
+      "part": "surround_edge_top",
+      "size": {
+        "canvasWidth": 64,
+        "tile": "x",
+        "height": 8,
+        "canvasHeight": 8,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/qhd/surround_edge_bottom.tga",
+      "sha256": "fe8a4bcadf0c9f0d1a809465d7b808611e22ebdb856cbba3a6ea3f9bbe060880",
+      "preset": "qhd",
+      "part": "surround_edge_bottom",
+      "size": {
+        "canvasWidth": 64,
+        "tile": "x",
+        "height": 8,
+        "canvasHeight": 8,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/qhd/surround_edge_left.tga",
+      "sha256": "bb7a6756c9e63e40e90f5361185e149dc4ea440454cee891843bd97cdb5018b3",
+      "preset": "qhd",
+      "part": "surround_edge_left",
+      "size": {
+        "canvasWidth": 8,
+        "tile": "y",
+        "height": 64,
+        "canvasHeight": 64,
+        "width": 8
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/qhd/surround_edge_right.tga",
+      "sha256": "49d00c2245753257ad66ad7b492e53935bf573a7f8c47b9b02a9f7fd80f9c278",
+      "preset": "qhd",
+      "part": "surround_edge_right",
+      "size": {
+        "canvasWidth": 8,
+        "tile": "y",
+        "height": 64,
+        "canvasHeight": 64,
+        "width": 8
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/qhd/deck_crest.tga",
+      "sha256": "bf8a875f80e8f923f0d7b2906d59daafad231c3919d4330f094f8c1cef634f65",
+      "preset": "qhd",
+      "part": "deck_crest",
+      "size": {
+        "canvasWidth": 256,
+        "height": 160,
+        "canvasHeight": 256,
+        "width": 160
+      },
+      "source": {
+        "path": "Collection/AddOns/DevilForever_Appearance/Themes/Crests/troll.tga",
+        "sha256": "26dadcbe8616a488ada915f11b677faa729c5c5e5f1feca7a6c8dfd8136204c0",
+        "source_alpha_bbox": [
+          2,
+          5,
+          254,
+          250
+        ],
+        "cropped_size": [
+          252,
+          245
+        ],
+        "resized_size": [
+          160,
+          156
+        ],
+        "packed_size": [
+          158,
+          154
+        ],
+        "uniform_scale": 0.6349206349206349,
+        "max_alpha": 55
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/uhd/band_cap_left.tga",
+      "sha256": "73924f27c4207dbe0194f81746876e0cdeefe6cd42c724c50ef05603fb8c3e5e",
+      "preset": "uhd",
+      "part": "band_cap_left",
+      "size": {
+        "canvasWidth": 128,
+        "height": 204,
+        "canvasHeight": 256,
+        "width": 96
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/uhd/band_cap_right.tga",
+      "sha256": "ce1cbb499a3f9b37070c3fd6088eb6aa57021aea5765d845d26e0fbe16c52cb9",
+      "preset": "uhd",
+      "part": "band_cap_right",
+      "size": {
+        "canvasWidth": 128,
+        "height": 204,
+        "canvasHeight": 256,
+        "width": 96
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/uhd/band_fill.tga",
+      "sha256": "8dd7faae382f6de6d27d1c34a54a3de9184b2e296dd97654ba0a548710931260",
+      "preset": "uhd",
+      "part": "band_fill",
+      "size": {
+        "canvasWidth": 256,
+        "tile": "x",
+        "height": 204,
+        "canvasHeight": 256,
+        "width": 256
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/uhd/deck_cap_left.tga",
+      "sha256": "39bc2f38e78b03f27a23c814f23d148d0d201c13b4c6892d04dcb3b896693c5c",
+      "preset": "uhd",
+      "part": "deck_cap_left",
+      "size": {
+        "canvasWidth": 128,
+        "height": 332,
+        "canvasHeight": 512,
+        "width": 96
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/uhd/deck_cap_right.tga",
+      "sha256": "2c2e4e829b7361aa9f2b79d1be7d4f43430d29400569d79935da7602193c5503",
+      "preset": "uhd",
+      "part": "deck_cap_right",
+      "size": {
+        "canvasWidth": 128,
+        "height": 332,
+        "canvasHeight": 512,
+        "width": 96
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/uhd/deck_fill.tga",
+      "sha256": "ca20e3656bb260e2d8ee6b57a8484d86acb7faac351112316b011d857af5891e",
+      "preset": "uhd",
+      "part": "deck_fill",
+      "size": {
+        "canvasWidth": 256,
+        "tile": "x",
+        "height": 332,
+        "canvasHeight": 512,
+        "width": 256
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/uhd/deck_joint.tga",
+      "sha256": "64ba37145f1ab12fcdb475b5b2a7db2377b403a8b6f30b38397588a25c0f1930",
+      "preset": "uhd",
+      "part": "deck_joint",
+      "size": {
+        "canvasWidth": 32,
+        "height": 332,
+        "canvasHeight": 512,
+        "width": 32
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/uhd/rivet.tga",
+      "sha256": "0c23dadaff3d9ba5ffc64bba0241be935346abc17a35550404e008f67e1214df",
+      "preset": "uhd",
+      "part": "rivet",
+      "size": {
+        "canvasWidth": 16,
+        "height": 16,
+        "canvasHeight": 16,
+        "width": 16
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/uhd/surround_corner_tl.tga",
+      "sha256": "e0f7a74b1d52c1920620ab65329dd4d1a4a0b64beb1d6fea9ce9fdcf1117b0c9",
+      "preset": "uhd",
+      "part": "surround_corner_tl",
+      "size": {
+        "canvasWidth": 16,
+        "height": 12,
+        "canvasHeight": 16,
+        "width": 12
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/uhd/surround_corner_tr.tga",
+      "sha256": "da56b30c15365b0f1e5746643922f976178935e8230f813bed5920b32e686679",
+      "preset": "uhd",
+      "part": "surround_corner_tr",
+      "size": {
+        "canvasWidth": 16,
+        "height": 12,
+        "canvasHeight": 16,
+        "width": 12
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/uhd/surround_corner_bl.tga",
+      "sha256": "450ff6fd8301dc0436082b6809b49d91c5c8513e96990ffddd8cbc27f3f3af2c",
+      "preset": "uhd",
+      "part": "surround_corner_bl",
+      "size": {
+        "canvasWidth": 16,
+        "height": 12,
+        "canvasHeight": 16,
+        "width": 12
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/uhd/surround_corner_br.tga",
+      "sha256": "1e358bfeef4745b47804d97e64290565c25b2d0afb79aaff9a0a6bb97e4a4058",
+      "preset": "uhd",
+      "part": "surround_corner_br",
+      "size": {
+        "canvasWidth": 16,
+        "height": 12,
+        "canvasHeight": 16,
+        "width": 12
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/uhd/surround_edge_top.tga",
+      "sha256": "c356b3ad018dfbe56212e6847b96a096fe5c30ea20986e466a75dad74524d718",
+      "preset": "uhd",
+      "part": "surround_edge_top",
+      "size": {
+        "canvasWidth": 64,
+        "tile": "x",
+        "height": 12,
+        "canvasHeight": 16,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/uhd/surround_edge_bottom.tga",
+      "sha256": "22bbb3eb65c92e6f4916c8136b46a83a2575a5531d783168d742569cde47a4d5",
+      "preset": "uhd",
+      "part": "surround_edge_bottom",
+      "size": {
+        "canvasWidth": 64,
+        "tile": "x",
+        "height": 12,
+        "canvasHeight": 16,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/uhd/surround_edge_left.tga",
+      "sha256": "dd6e7a662ba7c5ab6441280904bb787b88459c9c58f9e1bd30c556e9b819a833",
+      "preset": "uhd",
+      "part": "surround_edge_left",
+      "size": {
+        "canvasWidth": 16,
+        "tile": "y",
+        "height": 64,
+        "canvasHeight": 64,
+        "width": 12
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/uhd/surround_edge_right.tga",
+      "sha256": "2fa677b355dc62518819d7367de242ca1f53e0fdbf8c228ea43431c8468ce9e7",
+      "preset": "uhd",
+      "part": "surround_edge_right",
+      "size": {
+        "canvasWidth": 16,
+        "tile": "y",
+        "height": 64,
+        "canvasHeight": 64,
+        "width": 12
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/uhd/deck_crest.tga",
+      "sha256": "0bf8294873b7dcf5aea01819364ab4f5e151eccf0c79cf2c52eb0d656ef4fe3b",
+      "preset": "uhd",
+      "part": "deck_crest",
+      "size": {
+        "canvasWidth": 256,
+        "height": 224,
+        "canvasHeight": 256,
+        "width": 224
+      },
+      "source": {
+        "path": "Collection/AddOns/DevilForever_Appearance/Themes/Crests/troll.tga",
+        "sha256": "26dadcbe8616a488ada915f11b677faa729c5c5e5f1feca7a6c8dfd8136204c0",
+        "source_alpha_bbox": [
+          2,
+          5,
+          254,
+          250
+        ],
+        "cropped_size": [
+          252,
+          245
+        ],
+        "resized_size": [
+          224,
+          218
+        ],
+        "packed_size": [
+          222,
+          216
+        ],
+        "uniform_scale": 0.8888888888888888,
+        "max_alpha": 55
+      }
+    }
+  ],
+  "rendered": {
+    "fhd": {
+      "screen": [
+        1920,
+        1080
+      ],
+      "placements": 96
+    },
+    "qhd": {
+      "screen": [
+        2560,
+        1440
+      ],
+      "placements": 108
+    },
+    "uhd": {
+      "screen": [
+        3840,
+        2160
+      ],
+      "placements": 148
+    }
+  },
+  "checks": {
+    "fhd": {
+      "interior_tint": [
+        10,
+        28,
+        28,
+        92
+      ],
+      "panels": 3,
+      "shared_width": 14,
+      "border": 6,
+      "shared_centres": [
+        438,
+        877,
+        1288,
+        1482
+      ],
+      "joint_outside_transparent": true,
+      "native_size": [
+        1920,
+        1080
+      ],
+      "all_placements_one_texel_per_pixel": true,
+      "rivet_alpha_axes_equal": true,
+      "crest": {
+        "part_alpha_bbox": [
+          2,
+          5,
+          128,
+          128
+        ],
+        "max_alpha": 55,
+        "chat3_combined_alpha": [
+          92,
+          127
+        ],
+        "anchor": "chat3 outer bottom-right target model"
+      }
+    },
+    "qhd": {
+      "interior_tint": [
+        10,
+        28,
+        28,
+        92
+      ],
+      "panels": 3,
+      "shared_width": 18,
+      "border": 8,
+      "shared_centres": [
+        619,
+        1239,
+        1715,
+        1941
+      ],
+      "joint_outside_transparent": true,
+      "native_size": [
+        2560,
+        1440
+      ],
+      "all_placements_one_texel_per_pixel": true,
+      "rivet_alpha_axes_equal": true,
+      "crest": {
+        "part_alpha_bbox": [
+          2,
+          6,
+          160,
+          160
+        ],
+        "max_alpha": 55,
+        "chat3_combined_alpha": [
+          92,
+          127
+        ],
+        "anchor": "chat3 outer bottom-right target model"
+      }
+    },
+    "uhd": {
+      "interior_tint": [
+        10,
+        28,
+        28,
+        92
+      ],
+      "panels": 3,
+      "shared_width": 26,
+      "border": 12,
+      "shared_centres": [
+        954,
+        1909,
+        2580,
+        2886
+      ],
+      "joint_outside_transparent": true,
+      "native_size": [
+        3840,
+        2160
+      ],
+      "all_placements_one_texel_per_pixel": true,
+      "rivet_alpha_axes_equal": true,
+      "crest": {
+        "part_alpha_bbox": [
+          2,
+          8,
+          224,
+          224
+        ],
+        "max_alpha": 55,
+        "chat3_combined_alpha": [
+          92,
+          127
+        ],
+        "anchor": "chat3 outer bottom-right target model"
+      }
+    }
+  },
+  "runtime_registered": false,
+  "game_observed": false
+}

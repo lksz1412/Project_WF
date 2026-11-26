@@ -1,0 +1,886 @@
+{
+  "schema": "devil-forever-part-art/1",
+  "theme": "nightelf",
+  "source_geometry_sha256": "dcb09f0e1c7c64516e3f7630f77b4ce5a9e1be08f285103a635c04f2e27e44ac",
+  "palette": {
+    "metal": [
+      91,
+      78,
+      106
+    ],
+    "light": [
+      157,
+      152,
+      179
+    ],
+    "dark": [
+      27,
+      26,
+      38
+    ],
+    "accent": [
+      85,
+      121,
+      103
+    ],
+    "tint": [
+      21,
+      15,
+      31,
+      92
+    ],
+    "motif": "leaf",
+    "grain": "wood"
+  },
+  "tint": [
+    21,
+    15,
+    31,
+    92
+  ],
+  "parts": [
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/fhd/band_cap_left.tga",
+      "sha256": "230067de753af2f0e25ff43fc2d1aba3efa50d10f924ad66fad618e1398710b7",
+      "preset": "fhd",
+      "part": "band_cap_left",
+      "size": {
+        "canvasWidth": 64,
+        "height": 124,
+        "canvasHeight": 128,
+        "width": 48
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/fhd/band_cap_right.tga",
+      "sha256": "ab98b30fa98172bc5cb3d211e59c531f30b7f1bf60e4205121fefb7d63f0a52a",
+      "preset": "fhd",
+      "part": "band_cap_right",
+      "size": {
+        "canvasWidth": 64,
+        "height": 124,
+        "canvasHeight": 128,
+        "width": 48
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/fhd/band_fill.tga",
+      "sha256": "138ea744b16deb94e2d3e4d0fdaf08a57c61f9dff056b226beba7d719d056adc",
+      "preset": "fhd",
+      "part": "band_fill",
+      "size": {
+        "canvasWidth": 256,
+        "tile": "x",
+        "height": 124,
+        "canvasHeight": 128,
+        "width": 256
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/fhd/deck_cap_left.tga",
+      "sha256": "cc1c1aadeb3c5167484a13a7fe0433891e63d474eb8a2c3c1cce227c6b6ee028",
+      "preset": "fhd",
+      "part": "deck_cap_left",
+      "size": {
+        "canvasWidth": 64,
+        "height": 214,
+        "canvasHeight": 256,
+        "width": 48
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/fhd/deck_cap_right.tga",
+      "sha256": "d2b4147feb3f6375dd66a2bb022bf5dbfc5a638b53f3f8def583d3d3ba997ec5",
+      "preset": "fhd",
+      "part": "deck_cap_right",
+      "size": {
+        "canvasWidth": 64,
+        "height": 214,
+        "canvasHeight": 256,
+        "width": 48
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/fhd/deck_fill.tga",
+      "sha256": "0b142a684e48db06bb802c6c04430e00d5a7020d94183a6fb6f622eea189e6a9",
+      "preset": "fhd",
+      "part": "deck_fill",
+      "size": {
+        "canvasWidth": 256,
+        "tile": "x",
+        "height": 214,
+        "canvasHeight": 256,
+        "width": 256
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/fhd/deck_joint.tga",
+      "sha256": "809794534e2a6b0c7aa1e254eda78ef88f33d44f8114cc936d6fde1c6ea26515",
+      "preset": "fhd",
+      "part": "deck_joint",
+      "size": {
+        "canvasWidth": 16,
+        "height": 214,
+        "canvasHeight": 256,
+        "width": 16
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/fhd/rivet.tga",
+      "sha256": "34338ed4ff585faec99ff5bed62f0516bbf596ce3d75907c867a69b08fb2999d",
+      "preset": "fhd",
+      "part": "rivet",
+      "size": {
+        "canvasWidth": 8,
+        "height": 8,
+        "canvasHeight": 8,
+        "width": 8
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/fhd/surround_corner_tl.tga",
+      "sha256": "c10ec5fcdb856ba6202756b72f6deeb36b0815347c345de57617b217e98f0653",
+      "preset": "fhd",
+      "part": "surround_corner_tl",
+      "size": {
+        "canvasWidth": 8,
+        "height": 6,
+        "canvasHeight": 8,
+        "width": 6
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/fhd/surround_corner_tr.tga",
+      "sha256": "78cac407a23554e7ea8a5d779625a7a512c68bff7abe0933878552762efc7fda",
+      "preset": "fhd",
+      "part": "surround_corner_tr",
+      "size": {
+        "canvasWidth": 8,
+        "height": 6,
+        "canvasHeight": 8,
+        "width": 6
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/fhd/surround_corner_bl.tga",
+      "sha256": "f5c4566dcad677dde730dbdec438ed417203881e8000b50bb51efc466a01272f",
+      "preset": "fhd",
+      "part": "surround_corner_bl",
+      "size": {
+        "canvasWidth": 8,
+        "height": 6,
+        "canvasHeight": 8,
+        "width": 6
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/fhd/surround_corner_br.tga",
+      "sha256": "a18e8ac8e0a949f72c05fcbefa0e6f5ae8446dfd03ef7c3ca67765f5e5fedafd",
+      "preset": "fhd",
+      "part": "surround_corner_br",
+      "size": {
+        "canvasWidth": 8,
+        "height": 6,
+        "canvasHeight": 8,
+        "width": 6
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/fhd/surround_edge_top.tga",
+      "sha256": "e435c596f6648fba13170dec6e0d3cfcbad9300f7aff58a68f70bc4a14c2c320",
+      "preset": "fhd",
+      "part": "surround_edge_top",
+      "size": {
+        "canvasWidth": 64,
+        "tile": "x",
+        "height": 6,
+        "canvasHeight": 8,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/fhd/surround_edge_bottom.tga",
+      "sha256": "8e27e2b11a52ee882ae5ddbc36d9ee2993bf3e189273e85a9e12540449c68b3c",
+      "preset": "fhd",
+      "part": "surround_edge_bottom",
+      "size": {
+        "canvasWidth": 64,
+        "tile": "x",
+        "height": 6,
+        "canvasHeight": 8,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/fhd/surround_edge_left.tga",
+      "sha256": "e02d56d2da20bc0ed8c033642e6613f05b4c86b731e78f53a208cbf6513050cb",
+      "preset": "fhd",
+      "part": "surround_edge_left",
+      "size": {
+        "canvasWidth": 8,
+        "tile": "y",
+        "height": 64,
+        "canvasHeight": 64,
+        "width": 6
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/fhd/surround_edge_right.tga",
+      "sha256": "19aae189ddfebd4b14740eaa185c6d473a87a5ca39ea871a54b89118e9a53d9c",
+      "preset": "fhd",
+      "part": "surround_edge_right",
+      "size": {
+        "canvasWidth": 8,
+        "tile": "y",
+        "height": 64,
+        "canvasHeight": 64,
+        "width": 6
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/fhd/deck_crest.tga",
+      "sha256": "fd762d9d031ba05cf9a84b709596820666da4b8ba4a699804767b3ae11f1c97f",
+      "preset": "fhd",
+      "part": "deck_crest",
+      "size": {
+        "canvasWidth": 128,
+        "height": 128,
+        "canvasHeight": 128,
+        "width": 128
+      },
+      "source": {
+        "path": "Collection/AddOns/DevilForever_Appearance/Themes/Crests/nightelf.tga",
+        "sha256": "d0760a5d9ccf252a245a959d5e7a07f005a126f81292a3d7d599a609d08f0e20",
+        "source_alpha_bbox": [
+          14,
+          2,
+          241,
+          254
+        ],
+        "cropped_size": [
+          227,
+          252
+        ],
+        "resized_size": [
+          115,
+          128
+        ],
+        "packed_size": [
+          115,
+          125
+        ],
+        "uniform_scale": 0.5079365079365079,
+        "max_alpha": 55
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/qhd/band_cap_left.tga",
+      "sha256": "716dd178b414bdcc93e799edc9ee595cd143a684e5793aaa675525439c3243ac",
+      "preset": "qhd",
+      "part": "band_cap_left",
+      "size": {
+        "canvasWidth": 64,
+        "height": 144,
+        "canvasHeight": 256,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/qhd/band_cap_right.tga",
+      "sha256": "75e73f5e18ea9a20d46d5fb3d8970a9171828e2be60385fa6e0d452f7d7bad06",
+      "preset": "qhd",
+      "part": "band_cap_right",
+      "size": {
+        "canvasWidth": 64,
+        "height": 144,
+        "canvasHeight": 256,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/qhd/band_fill.tga",
+      "sha256": "009df150d8e0b46832a76473f51707ca518cfaf9533e6d55cf7b613ab3ce4823",
+      "preset": "qhd",
+      "part": "band_fill",
+      "size": {
+        "canvasWidth": 256,
+        "tile": "x",
+        "height": 144,
+        "canvasHeight": 256,
+        "width": 256
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/qhd/deck_cap_left.tga",
+      "sha256": "f6d7c617b6c5b1bb13dcfc7fdf04c09829659f675470f0d71184c7d267d1950c",
+      "preset": "qhd",
+      "part": "deck_cap_left",
+      "size": {
+        "canvasWidth": 64,
+        "height": 248,
+        "canvasHeight": 256,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/qhd/deck_cap_right.tga",
+      "sha256": "f5babb38fb6edfe581cd71277ea45c5f2d3abb4ff570015066f07f366830007f",
+      "preset": "qhd",
+      "part": "deck_cap_right",
+      "size": {
+        "canvasWidth": 64,
+        "height": 248,
+        "canvasHeight": 256,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/qhd/deck_fill.tga",
+      "sha256": "3f08e10e21b42e8008da0e705f85fcb3d294a34071bc39e7a8f02d2d8abf6844",
+      "preset": "qhd",
+      "part": "deck_fill",
+      "size": {
+        "canvasWidth": 256,
+        "tile": "x",
+        "height": 248,
+        "canvasHeight": 256,
+        "width": 256
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/qhd/deck_joint.tga",
+      "sha256": "a42c651b291aaaad65292de5cbdce9d347f7a5bc9e1a1451a179824fe6482785",
+      "preset": "qhd",
+      "part": "deck_joint",
+      "size": {
+        "canvasWidth": 32,
+        "height": 248,
+        "canvasHeight": 256,
+        "width": 20
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/qhd/rivet.tga",
+      "sha256": "b67359b8fdf54841935140059370603a3b41174404e9b786a791c85ad0c0fd10",
+      "preset": "qhd",
+      "part": "rivet",
+      "size": {
+        "canvasWidth": 16,
+        "height": 10,
+        "canvasHeight": 16,
+        "width": 10
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/qhd/surround_corner_tl.tga",
+      "sha256": "2ac28e87001e2525b7ce71964030eab910221073ac48af25214aa250075688cb",
+      "preset": "qhd",
+      "part": "surround_corner_tl",
+      "size": {
+        "canvasWidth": 8,
+        "height": 8,
+        "canvasHeight": 8,
+        "width": 8
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/qhd/surround_corner_tr.tga",
+      "sha256": "d85d016b575e0f49a7dd143a8b3eb505fe111bd317420350d055ef3431ea3377",
+      "preset": "qhd",
+      "part": "surround_corner_tr",
+      "size": {
+        "canvasWidth": 8,
+        "height": 8,
+        "canvasHeight": 8,
+        "width": 8
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/qhd/surround_corner_bl.tga",
+      "sha256": "a5dbe8db0563b5c61b8e4b102417026050a22ff8a4459304f82772326ff30d56",
+      "preset": "qhd",
+      "part": "surround_corner_bl",
+      "size": {
+        "canvasWidth": 8,
+        "height": 8,
+        "canvasHeight": 8,
+        "width": 8
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/qhd/surround_corner_br.tga",
+      "sha256": "91dc924e7621c2723ccd09feb9920455bae2fe6900d62c44d7bdca7595ff73bd",
+      "preset": "qhd",
+      "part": "surround_corner_br",
+      "size": {
+        "canvasWidth": 8,
+        "height": 8,
+        "canvasHeight": 8,
+        "width": 8
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/qhd/surround_edge_top.tga",
+      "sha256": "6fe528d94461470b5d3ccbd2df82993d259f779d55742f5cbbf45655e7c20d44",
+      "preset": "qhd",
+      "part": "surround_edge_top",
+      "size": {
+        "canvasWidth": 64,
+        "tile": "x",
+        "height": 8,
+        "canvasHeight": 8,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/qhd/surround_edge_bottom.tga",
+      "sha256": "45fcb503c83996e70917912af2ac95e60312f7b8037ee8d074c95e3d8dee6aba",
+      "preset": "qhd",
+      "part": "surround_edge_bottom",
+      "size": {
+        "canvasWidth": 64,
+        "tile": "x",
+        "height": 8,
+        "canvasHeight": 8,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/qhd/surround_edge_left.tga",
+      "sha256": "c2a084b846db1028da7d587c85e80a6756d8b101224493862ce8b1c0490721e1",
+      "preset": "qhd",
+      "part": "surround_edge_left",
+      "size": {
+        "canvasWidth": 8,
+        "tile": "y",
+        "height": 64,
+        "canvasHeight": 64,
+        "width": 8
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/qhd/surround_edge_right.tga",
+      "sha256": "14960726921a858cfe4b3a0cc83016d96fc075277f1f1a0f7439832c11ef865a",
+      "preset": "qhd",
+      "part": "surround_edge_right",
+      "size": {
+        "canvasWidth": 8,
+        "tile": "y",
+        "height": 64,
+        "canvasHeight": 64,
+        "width": 8
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/qhd/deck_crest.tga",
+      "sha256": "cd5eafab4c72fb230e1f18048479044f325e4439c06ff58160d497ec22fb1f1c",
+      "preset": "qhd",
+      "part": "deck_crest",
+      "size": {
+        "canvasWidth": 256,
+        "height": 160,
+        "canvasHeight": 256,
+        "width": 160
+      },
+      "source": {
+        "path": "Collection/AddOns/DevilForever_Appearance/Themes/Crests/nightelf.tga",
+        "sha256": "d0760a5d9ccf252a245a959d5e7a07f005a126f81292a3d7d599a609d08f0e20",
+        "source_alpha_bbox": [
+          14,
+          2,
+          241,
+          254
+        ],
+        "cropped_size": [
+          227,
+          252
+        ],
+        "resized_size": [
+          144,
+          160
+        ],
+        "packed_size": [
+          143,
+          158
+        ],
+        "uniform_scale": 0.6349206349206349,
+        "max_alpha": 55
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/uhd/band_cap_left.tga",
+      "sha256": "8a7e436e2420f6201bdf25168bcd05810fbc34eba619d855054dad26365b9b67",
+      "preset": "uhd",
+      "part": "band_cap_left",
+      "size": {
+        "canvasWidth": 128,
+        "height": 204,
+        "canvasHeight": 256,
+        "width": 96
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/uhd/band_cap_right.tga",
+      "sha256": "3ec46bd4aa92a2e1de59e922f37c77b99511ea82d4d51204a88fdecf2658613a",
+      "preset": "uhd",
+      "part": "band_cap_right",
+      "size": {
+        "canvasWidth": 128,
+        "height": 204,
+        "canvasHeight": 256,
+        "width": 96
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/uhd/band_fill.tga",
+      "sha256": "1b5f91bef30b0e7b84e5865f4b314a461d8ae0b305ac1c0cab8690098e2156dc",
+      "preset": "uhd",
+      "part": "band_fill",
+      "size": {
+        "canvasWidth": 256,
+        "tile": "x",
+        "height": 204,
+        "canvasHeight": 256,
+        "width": 256
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/uhd/deck_cap_left.tga",
+      "sha256": "ec93463ddb707131fa7dbc7a51cac4ca35df6ec00ad43b7633368888c1a65528",
+      "preset": "uhd",
+      "part": "deck_cap_left",
+      "size": {
+        "canvasWidth": 128,
+        "height": 332,
+        "canvasHeight": 512,
+        "width": 96
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/uhd/deck_cap_right.tga",
+      "sha256": "f4ca807da77ff1e0a1e94648316887612b324b67996d258b1fc34eb1babbdf35",
+      "preset": "uhd",
+      "part": "deck_cap_right",
+      "size": {
+        "canvasWidth": 128,
+        "height": 332,
+        "canvasHeight": 512,
+        "width": 96
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/uhd/deck_fill.tga",
+      "sha256": "910e88d206929bd9e32367bb8036102628f1f95d04cb6ee08c5f812b1f2ea3de",
+      "preset": "uhd",
+      "part": "deck_fill",
+      "size": {
+        "canvasWidth": 256,
+        "tile": "x",
+        "height": 332,
+        "canvasHeight": 512,
+        "width": 256
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/uhd/deck_joint.tga",
+      "sha256": "689d5f2799d0edc830525e66e6d5e27d15f7f49cebef90cf1bff30de906189d4",
+      "preset": "uhd",
+      "part": "deck_joint",
+      "size": {
+        "canvasWidth": 32,
+        "height": 332,
+        "canvasHeight": 512,
+        "width": 32
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/uhd/rivet.tga",
+      "sha256": "1d2718133ecd90c63e9372c766f6d247ef97459d4ff421a27e86fe438c319146",
+      "preset": "uhd",
+      "part": "rivet",
+      "size": {
+        "canvasWidth": 16,
+        "height": 16,
+        "canvasHeight": 16,
+        "width": 16
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/uhd/surround_corner_tl.tga",
+      "sha256": "5874efa4a468382caf34e0bd534a5afbf5ac1d2e23bc1df6084c11ce7c88ee56",
+      "preset": "uhd",
+      "part": "surround_corner_tl",
+      "size": {
+        "canvasWidth": 16,
+        "height": 12,
+        "canvasHeight": 16,
+        "width": 12
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/uhd/surround_corner_tr.tga",
+      "sha256": "f6370992b81d06306c2642ff0e86938d32a9de7d46ac88d07ed47322221eac5e",
+      "preset": "uhd",
+      "part": "surround_corner_tr",
+      "size": {
+        "canvasWidth": 16,
+        "height": 12,
+        "canvasHeight": 16,
+        "width": 12
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/uhd/surround_corner_bl.tga",
+      "sha256": "85e9f1fab67754d77c8b380ee5c04bc5440bf92e7e33b762110188a613adf1e2",
+      "preset": "uhd",
+      "part": "surround_corner_bl",
+      "size": {
+        "canvasWidth": 16,
+        "height": 12,
+        "canvasHeight": 16,
+        "width": 12
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/uhd/surround_corner_br.tga",
+      "sha256": "ed7add3fd599a23456f0208944191a7a011467b0848595e88ff1f5037777d4c8",
+      "preset": "uhd",
+      "part": "surround_corner_br",
+      "size": {
+        "canvasWidth": 16,
+        "height": 12,
+        "canvasHeight": 16,
+        "width": 12
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/uhd/surround_edge_top.tga",
+      "sha256": "739736790d674c64132c0ad3de2a44891bfeea16a391e6dfbafbc07e6138ef9a",
+      "preset": "uhd",
+      "part": "surround_edge_top",
+      "size": {
+        "canvasWidth": 64,
+        "tile": "x",
+        "height": 12,
+        "canvasHeight": 16,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/uhd/surround_edge_bottom.tga",
+      "sha256": "14999a1355f48a459e034953fbae40e067d0d90e0ef43631d43fe55b3e4ba35a",
+      "preset": "uhd",
+      "part": "surround_edge_bottom",
+      "size": {
+        "canvasWidth": 64,
+        "tile": "x",
+        "height": 12,
+        "canvasHeight": 16,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/uhd/surround_edge_left.tga",
+      "sha256": "c82a1d085f659b86fae47405345fa18e95b6713b9551678c8ca05ae8bd62f46e",
+      "preset": "uhd",
+      "part": "surround_edge_left",
+      "size": {
+        "canvasWidth": 16,
+        "tile": "y",
+        "height": 64,
+        "canvasHeight": 64,
+        "width": 12
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/uhd/surround_edge_right.tga",
+      "sha256": "4c4f5c2e956472207a2bc2b400e8afd6bf040641bf530ff257cd8fde8457cac5",
+      "preset": "uhd",
+      "part": "surround_edge_right",
+      "size": {
+        "canvasWidth": 16,
+        "tile": "y",
+        "height": 64,
+        "canvasHeight": 64,
+        "width": 12
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/uhd/deck_crest.tga",
+      "sha256": "669716468712b1f8585b7fd38cd85cf194eb021e9bc28dfdf4a2c1ea7413b227",
+      "preset": "uhd",
+      "part": "deck_crest",
+      "size": {
+        "canvasWidth": 256,
+        "height": 224,
+        "canvasHeight": 256,
+        "width": 224
+      },
+      "source": {
+        "path": "Collection/AddOns/DevilForever_Appearance/Themes/Crests/nightelf.tga",
+        "sha256": "d0760a5d9ccf252a245a959d5e7a07f005a126f81292a3d7d599a609d08f0e20",
+        "source_alpha_bbox": [
+          14,
+          2,
+          241,
+          254
+        ],
+        "cropped_size": [
+          227,
+          252
+        ],
+        "resized_size": [
+          202,
+          224
+        ],
+        "packed_size": [
+          201,
+          222
+        ],
+        "uniform_scale": 0.8888888888888888,
+        "max_alpha": 55
+      }
+    }
+  ],
+  "rendered": {
+    "fhd": {
+      "screen": [
+        1920,
+        1080
+      ],
+      "placements": 96
+    },
+    "qhd": {
+      "screen": [
+        2560,
+        1440
+      ],
+      "placements": 108
+    },
+    "uhd": {
+      "screen": [
+        3840,
+        2160
+      ],
+      "placements": 148
+    }
+  },
+  "checks": {
+    "fhd": {
+      "interior_tint": [
+        21,
+        15,
+        31,
+        92
+      ],
+      "panels": 3,
+      "shared_width": 14,
+      "border": 6,
+      "shared_centres": [
+        438,
+        877,
+        1288,
+        1482
+      ],
+      "joint_outside_transparent": true,
+      "native_size": [
+        1920,
+        1080
+      ],
+      "all_placements_one_texel_per_pixel": true,
+      "rivet_alpha_axes_equal": true,
+      "crest": {
+        "part_alpha_bbox": [
+          13,
+          3,
+          128,
+          128
+        ],
+        "max_alpha": 55,
+        "chat3_combined_alpha": [
+          92,
+          127
+        ],
+        "anchor": "chat3 outer bottom-right target model"
+      }
+    },
+    "qhd": {
+      "interior_tint": [
+        21,
+        15,
+        31,
+        92
+      ],
+      "panels": 3,
+      "shared_width": 18,
+      "border": 8,
+      "shared_centres": [
+        619,
+        1239,
+        1715,
+        1941
+      ],
+      "joint_outside_transparent": true,
+      "native_size": [
+        2560,
+        1440
+      ],
+      "all_placements_one_texel_per_pixel": true,
+      "rivet_alpha_axes_equal": true,
+      "crest": {
+        "part_alpha_bbox": [
+          17,
+          2,
+          160,
+          160
+        ],
+        "max_alpha": 55,
+        "chat3_combined_alpha": [
+          92,
+          127
+        ],
+        "anchor": "chat3 outer bottom-right target model"
+      }
+    },
+    "uhd": {
+      "interior_tint": [
+        21,
+        15,
+        31,
+        92
+      ],
+      "panels": 3,
+      "shared_width": 26,
+      "border": 12,
+      "shared_centres": [
+        954,
+        1909,
+        2580,
+        2886
+      ],
+      "joint_outside_transparent": true,
+      "native_size": [
+        3840,
+        2160
+      ],
+      "all_placements_one_texel_per_pixel": true,
+      "rivet_alpha_axes_equal": true,
+      "crest": {
+        "part_alpha_bbox": [
+          23,
+          2,
+          224,
+          224
+        ],
+        "max_alpha": 55,
+        "chat3_combined_alpha": [
+          92,
+          127
+        ],
+        "anchor": "chat3 outer bottom-right target model"
+      }
+    }
+  },
+  "runtime_registered": false,
+  "game_observed": false
+}

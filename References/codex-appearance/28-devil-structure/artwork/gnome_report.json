@@ -1,0 +1,886 @@
+{
+  "schema": "devil-forever-part-art/1",
+  "theme": "gnome",
+  "source_geometry_sha256": "dcb09f0e1c7c64516e3f7630f77b4ce5a9e1be08f285103a635c04f2e27e44ac",
+  "palette": {
+    "metal": [
+      140,
+      108,
+      58
+    ],
+    "light": [
+      222,
+      187,
+      110
+    ],
+    "dark": [
+      35,
+      28,
+      36
+    ],
+    "accent": [
+      113,
+      72,
+      151
+    ],
+    "tint": [
+      26,
+      17,
+      34,
+      92
+    ],
+    "motif": "gear",
+    "grain": "metal"
+  },
+  "tint": [
+    26,
+    17,
+    34,
+    92
+  ],
+  "parts": [
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/fhd/band_cap_left.tga",
+      "sha256": "237854ab9578bfb0a658eaaa4cd33a4ae7399dbbc4f42badee7d3669cd036445",
+      "preset": "fhd",
+      "part": "band_cap_left",
+      "size": {
+        "canvasWidth": 64,
+        "height": 124,
+        "canvasHeight": 128,
+        "width": 48
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/fhd/band_cap_right.tga",
+      "sha256": "2ccd979764b7a8733bdc2cb13099459a24d6c5450d4d323d5aa65ef3262460ee",
+      "preset": "fhd",
+      "part": "band_cap_right",
+      "size": {
+        "canvasWidth": 64,
+        "height": 124,
+        "canvasHeight": 128,
+        "width": 48
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/fhd/band_fill.tga",
+      "sha256": "a87fc9892c4ebb55812c10bdad782fd2bc13fca61fd7a47c720360ed6b3610b4",
+      "preset": "fhd",
+      "part": "band_fill",
+      "size": {
+        "canvasWidth": 256,
+        "tile": "x",
+        "height": 124,
+        "canvasHeight": 128,
+        "width": 256
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/fhd/deck_cap_left.tga",
+      "sha256": "72e16d28b2c5d627e06b2bac1b605d61af7e7ab7635f9b0e0b35e3f7cfda0428",
+      "preset": "fhd",
+      "part": "deck_cap_left",
+      "size": {
+        "canvasWidth": 64,
+        "height": 214,
+        "canvasHeight": 256,
+        "width": 48
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/fhd/deck_cap_right.tga",
+      "sha256": "70a7232c63e70cd819f2e1f2dab0b53da6bdfec28b999e265e715d9f26528afb",
+      "preset": "fhd",
+      "part": "deck_cap_right",
+      "size": {
+        "canvasWidth": 64,
+        "height": 214,
+        "canvasHeight": 256,
+        "width": 48
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/fhd/deck_fill.tga",
+      "sha256": "5a58a22c056df46120536d1225fcf2a7a8da714553c64a06f7f19ef6a12c7bbc",
+      "preset": "fhd",
+      "part": "deck_fill",
+      "size": {
+        "canvasWidth": 256,
+        "tile": "x",
+        "height": 214,
+        "canvasHeight": 256,
+        "width": 256
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/fhd/deck_joint.tga",
+      "sha256": "6a04e52a0b3d79de9ee0266ad5b1ffcdcbd222203e7ae61c3303faa09c419aac",
+      "preset": "fhd",
+      "part": "deck_joint",
+      "size": {
+        "canvasWidth": 16,
+        "height": 214,
+        "canvasHeight": 256,
+        "width": 16
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/fhd/rivet.tga",
+      "sha256": "2eb5c62ce0ba291f14ffc497df51fea7af397b04408029b2a9c84e47bb09163d",
+      "preset": "fhd",
+      "part": "rivet",
+      "size": {
+        "canvasWidth": 8,
+        "height": 8,
+        "canvasHeight": 8,
+        "width": 8
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/fhd/surround_corner_tl.tga",
+      "sha256": "0455279e3583c6233fa523ffa97be9cae3f3ab9c8519e8e6b0967004d9d4a022",
+      "preset": "fhd",
+      "part": "surround_corner_tl",
+      "size": {
+        "canvasWidth": 8,
+        "height": 6,
+        "canvasHeight": 8,
+        "width": 6
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/fhd/surround_corner_tr.tga",
+      "sha256": "796bdc7a883d1cbe471e2393d66b18da4178cd8ac896afbcdfeccc88cb4caadc",
+      "preset": "fhd",
+      "part": "surround_corner_tr",
+      "size": {
+        "canvasWidth": 8,
+        "height": 6,
+        "canvasHeight": 8,
+        "width": 6
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/fhd/surround_corner_bl.tga",
+      "sha256": "2724d4b524f56c6ff676a8f8043ed8ea3a53afdda101773bf36876d789a5f961",
+      "preset": "fhd",
+      "part": "surround_corner_bl",
+      "size": {
+        "canvasWidth": 8,
+        "height": 6,
+        "canvasHeight": 8,
+        "width": 6
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/fhd/surround_corner_br.tga",
+      "sha256": "63c30124827250adf84ff545412ecbc5f51b3019b5879d3fa7a8a207489befb0",
+      "preset": "fhd",
+      "part": "surround_corner_br",
+      "size": {
+        "canvasWidth": 8,
+        "height": 6,
+        "canvasHeight": 8,
+        "width": 6
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/fhd/surround_edge_top.tga",
+      "sha256": "fc9b896c626cee65672442387b7457cdb56c9e589371a17a6ab429bf60fcae9a",
+      "preset": "fhd",
+      "part": "surround_edge_top",
+      "size": {
+        "canvasWidth": 64,
+        "tile": "x",
+        "height": 6,
+        "canvasHeight": 8,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/fhd/surround_edge_bottom.tga",
+      "sha256": "42186a96190e8b30418e4b10cbcf4dc540d74fecca01376678e49d4471d0a017",
+      "preset": "fhd",
+      "part": "surround_edge_bottom",
+      "size": {
+        "canvasWidth": 64,
+        "tile": "x",
+        "height": 6,
+        "canvasHeight": 8,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/fhd/surround_edge_left.tga",
+      "sha256": "26fa5bc2ee27d8e3ce662180b471630953fbfe2a6a6db07c744dd7d1abe923e7",
+      "preset": "fhd",
+      "part": "surround_edge_left",
+      "size": {
+        "canvasWidth": 8,
+        "tile": "y",
+        "height": 64,
+        "canvasHeight": 64,
+        "width": 6
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/fhd/surround_edge_right.tga",
+      "sha256": "73a7b140570525acfceba854695bd8fa4470158e497015be182310c2e6fb1eb9",
+      "preset": "fhd",
+      "part": "surround_edge_right",
+      "size": {
+        "canvasWidth": 8,
+        "tile": "y",
+        "height": 64,
+        "canvasHeight": 64,
+        "width": 6
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/fhd/deck_crest.tga",
+      "sha256": "58a8153999497f69b299758d9595e8329aee488bd424287213bab7438841f715",
+      "preset": "fhd",
+      "part": "deck_crest",
+      "size": {
+        "canvasWidth": 128,
+        "height": 128,
+        "canvasHeight": 128,
+        "width": 128
+      },
+      "source": {
+        "path": "Collection/AddOns/DevilForever_Appearance/Themes/Crests/gnome.tga",
+        "sha256": "cd842fabe6b87c8e4f133871f06b1b0b16b5f949eb09e1d739057ef4ec9c76cd",
+        "source_alpha_bbox": [
+          32,
+          2,
+          224,
+          254
+        ],
+        "cropped_size": [
+          192,
+          252
+        ],
+        "resized_size": [
+          98,
+          128
+        ],
+        "packed_size": [
+          98,
+          128
+        ],
+        "uniform_scale": 0.5079365079365079,
+        "max_alpha": 55
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/qhd/band_cap_left.tga",
+      "sha256": "26704194b56c311c4afda7d7f1e189aef81b471d0badcb80028663898e221952",
+      "preset": "qhd",
+      "part": "band_cap_left",
+      "size": {
+        "canvasWidth": 64,
+        "height": 144,
+        "canvasHeight": 256,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/qhd/band_cap_right.tga",
+      "sha256": "e2c446e9c5d174fab56c0d5c1c10e7191623a082a76957c89f6faf5486e3a454",
+      "preset": "qhd",
+      "part": "band_cap_right",
+      "size": {
+        "canvasWidth": 64,
+        "height": 144,
+        "canvasHeight": 256,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/qhd/band_fill.tga",
+      "sha256": "a561c8ca2fa2f018bb0635f89985c5105e3a32cec5079aa75ce30186e0ccf5cd",
+      "preset": "qhd",
+      "part": "band_fill",
+      "size": {
+        "canvasWidth": 256,
+        "tile": "x",
+        "height": 144,
+        "canvasHeight": 256,
+        "width": 256
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/qhd/deck_cap_left.tga",
+      "sha256": "693f2da6f448808540d000cfe037cb8f9bfeacea4f4ea7f6437b1bc5775eee7b",
+      "preset": "qhd",
+      "part": "deck_cap_left",
+      "size": {
+        "canvasWidth": 64,
+        "height": 248,
+        "canvasHeight": 256,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/qhd/deck_cap_right.tga",
+      "sha256": "eb524090e93e7f8a2007a409c3d25d60b58f32d868bcf7298261860eb049be37",
+      "preset": "qhd",
+      "part": "deck_cap_right",
+      "size": {
+        "canvasWidth": 64,
+        "height": 248,
+        "canvasHeight": 256,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/qhd/deck_fill.tga",
+      "sha256": "2a57132f5fa86e014222e0688f181599090054cbeb94514918e21b7a8ed4600e",
+      "preset": "qhd",
+      "part": "deck_fill",
+      "size": {
+        "canvasWidth": 256,
+        "tile": "x",
+        "height": 248,
+        "canvasHeight": 256,
+        "width": 256
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/qhd/deck_joint.tga",
+      "sha256": "89ae1506ba9dc9600175bfba10462eaa786e3317c953199e4a8fc58cca64ebb3",
+      "preset": "qhd",
+      "part": "deck_joint",
+      "size": {
+        "canvasWidth": 32,
+        "height": 248,
+        "canvasHeight": 256,
+        "width": 20
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/qhd/rivet.tga",
+      "sha256": "7b6e25399a61ad37ac7f239fbb1979e994c467f22a4142d356e3f173115d9128",
+      "preset": "qhd",
+      "part": "rivet",
+      "size": {
+        "canvasWidth": 16,
+        "height": 10,
+        "canvasHeight": 16,
+        "width": 10
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/qhd/surround_corner_tl.tga",
+      "sha256": "d38b2b9766325deb223fd2abab6d200cc8429be163aa06ba6f48f0164502fd9f",
+      "preset": "qhd",
+      "part": "surround_corner_tl",
+      "size": {
+        "canvasWidth": 8,
+        "height": 8,
+        "canvasHeight": 8,
+        "width": 8
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/qhd/surround_corner_tr.tga",
+      "sha256": "c9fadd6dc32faec694a27eec306fa08defe83a0463c6d0e77c7db71b764c3c02",
+      "preset": "qhd",
+      "part": "surround_corner_tr",
+      "size": {
+        "canvasWidth": 8,
+        "height": 8,
+        "canvasHeight": 8,
+        "width": 8
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/qhd/surround_corner_bl.tga",
+      "sha256": "9033004173fbd5ecf8110d59cc7df8098715eb6d3850aeeab89537f82c0efa5b",
+      "preset": "qhd",
+      "part": "surround_corner_bl",
+      "size": {
+        "canvasWidth": 8,
+        "height": 8,
+        "canvasHeight": 8,
+        "width": 8
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/qhd/surround_corner_br.tga",
+      "sha256": "824d99a4caa3221673363a7f5cd2a101302a37082c2c07d0428f0c7ea0cd88b0",
+      "preset": "qhd",
+      "part": "surround_corner_br",
+      "size": {
+        "canvasWidth": 8,
+        "height": 8,
+        "canvasHeight": 8,
+        "width": 8
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/qhd/surround_edge_top.tga",
+      "sha256": "ab7fefd9b64ab74e4c430d11a6696ff53c9a3f1c028e5431b015168b197ffd04",
+      "preset": "qhd",
+      "part": "surround_edge_top",
+      "size": {
+        "canvasWidth": 64,
+        "tile": "x",
+        "height": 8,
+        "canvasHeight": 8,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/qhd/surround_edge_bottom.tga",
+      "sha256": "ffe914f76d330ffd86f07cc474ba7e8b373aac4c746a8ec72b428fbccb1a378a",
+      "preset": "qhd",
+      "part": "surround_edge_bottom",
+      "size": {
+        "canvasWidth": 64,
+        "tile": "x",
+        "height": 8,
+        "canvasHeight": 8,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/qhd/surround_edge_left.tga",
+      "sha256": "2190cb553a528b22913267ad441d6fda136c708962c795bc617dbe0ede8344bc",
+      "preset": "qhd",
+      "part": "surround_edge_left",
+      "size": {
+        "canvasWidth": 8,
+        "tile": "y",
+        "height": 64,
+        "canvasHeight": 64,
+        "width": 8
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/qhd/surround_edge_right.tga",
+      "sha256": "c2558e9d6a5333c8a57f5c4c1630c7c65d98d772fe5251be539c412a1ad5141c",
+      "preset": "qhd",
+      "part": "surround_edge_right",
+      "size": {
+        "canvasWidth": 8,
+        "tile": "y",
+        "height": 64,
+        "canvasHeight": 64,
+        "width": 8
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/qhd/deck_crest.tga",
+      "sha256": "36c97a5eacaa74d3efe2cfc85504f7bf9480cca86fe6b47c0b0c5126aadadb05",
+      "preset": "qhd",
+      "part": "deck_crest",
+      "size": {
+        "canvasWidth": 256,
+        "height": 160,
+        "canvasHeight": 256,
+        "width": 160
+      },
+      "source": {
+        "path": "Collection/AddOns/DevilForever_Appearance/Themes/Crests/gnome.tga",
+        "sha256": "cd842fabe6b87c8e4f133871f06b1b0b16b5f949eb09e1d739057ef4ec9c76cd",
+        "source_alpha_bbox": [
+          32,
+          2,
+          224,
+          254
+        ],
+        "cropped_size": [
+          192,
+          252
+        ],
+        "resized_size": [
+          122,
+          160
+        ],
+        "packed_size": [
+          122,
+          160
+        ],
+        "uniform_scale": 0.6349206349206349,
+        "max_alpha": 55
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/uhd/band_cap_left.tga",
+      "sha256": "2dda709eabb7bb4144d673042aab850e8a2d71ed377cdd4e3fa93fa4a1009d0a",
+      "preset": "uhd",
+      "part": "band_cap_left",
+      "size": {
+        "canvasWidth": 128,
+        "height": 204,
+        "canvasHeight": 256,
+        "width": 96
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/uhd/band_cap_right.tga",
+      "sha256": "d0ad4e80247b3b888781bd32d3a59d814bc816d09ceb9c6a17d58437db7cd908",
+      "preset": "uhd",
+      "part": "band_cap_right",
+      "size": {
+        "canvasWidth": 128,
+        "height": 204,
+        "canvasHeight": 256,
+        "width": 96
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/uhd/band_fill.tga",
+      "sha256": "211dfc0cd571f0e03b382e17a6dfc02af06c08f14817d0aa691d889ed22934ff",
+      "preset": "uhd",
+      "part": "band_fill",
+      "size": {
+        "canvasWidth": 256,
+        "tile": "x",
+        "height": 204,
+        "canvasHeight": 256,
+        "width": 256
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/uhd/deck_cap_left.tga",
+      "sha256": "13aab107a5f9a880a482c1fe0f07ea71c722c61c09cdb49254e69aea6a168fa9",
+      "preset": "uhd",
+      "part": "deck_cap_left",
+      "size": {
+        "canvasWidth": 128,
+        "height": 332,
+        "canvasHeight": 512,
+        "width": 96
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/uhd/deck_cap_right.tga",
+      "sha256": "b46004cf498dc4867a993f2e62ce2fba118615eb483f55aec722d9a9c9f689b8",
+      "preset": "uhd",
+      "part": "deck_cap_right",
+      "size": {
+        "canvasWidth": 128,
+        "height": 332,
+        "canvasHeight": 512,
+        "width": 96
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/uhd/deck_fill.tga",
+      "sha256": "26bf832b24537c6e4fb1f0403d486df6760889dda28f99ff5b291ea7237c0581",
+      "preset": "uhd",
+      "part": "deck_fill",
+      "size": {
+        "canvasWidth": 256,
+        "tile": "x",
+        "height": 332,
+        "canvasHeight": 512,
+        "width": 256
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/uhd/deck_joint.tga",
+      "sha256": "87c487cae33cf692345fbb41e3f6cc9f77c27b1cfbe3246bfc25441d36e357e1",
+      "preset": "uhd",
+      "part": "deck_joint",
+      "size": {
+        "canvasWidth": 32,
+        "height": 332,
+        "canvasHeight": 512,
+        "width": 32
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/uhd/rivet.tga",
+      "sha256": "5b24dcf2316e5556030bdbc931d5394b3dcdaf316098f347dfebda3d18c92e5d",
+      "preset": "uhd",
+      "part": "rivet",
+      "size": {
+        "canvasWidth": 16,
+        "height": 16,
+        "canvasHeight": 16,
+        "width": 16
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/uhd/surround_corner_tl.tga",
+      "sha256": "696f7d4a1bf659466dc55091cf6cdfd08ab6277a3ef263117dfa20e128b242d0",
+      "preset": "uhd",
+      "part": "surround_corner_tl",
+      "size": {
+        "canvasWidth": 16,
+        "height": 12,
+        "canvasHeight": 16,
+        "width": 12
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/uhd/surround_corner_tr.tga",
+      "sha256": "cc08e1fbb98b867bcfd0e0ad014ae174ab93b6747de9faab8e9a76000f3c7cf8",
+      "preset": "uhd",
+      "part": "surround_corner_tr",
+      "size": {
+        "canvasWidth": 16,
+        "height": 12,
+        "canvasHeight": 16,
+        "width": 12
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/uhd/surround_corner_bl.tga",
+      "sha256": "f81525645248ed42064f344571e8bc6319a72329cb0a1081c6d357947e71091d",
+      "preset": "uhd",
+      "part": "surround_corner_bl",
+      "size": {
+        "canvasWidth": 16,
+        "height": 12,
+        "canvasHeight": 16,
+        "width": 12
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/uhd/surround_corner_br.tga",
+      "sha256": "770ca003ccf1778947ca2b14f56f3923564b10e9057f1d4c84194a1b2bcc579f",
+      "preset": "uhd",
+      "part": "surround_corner_br",
+      "size": {
+        "canvasWidth": 16,
+        "height": 12,
+        "canvasHeight": 16,
+        "width": 12
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/uhd/surround_edge_top.tga",
+      "sha256": "2a8efa190f5245c4103d59338351409ab89a2c5d610d2029275c8044d65d16bb",
+      "preset": "uhd",
+      "part": "surround_edge_top",
+      "size": {
+        "canvasWidth": 64,
+        "tile": "x",
+        "height": 12,
+        "canvasHeight": 16,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/uhd/surround_edge_bottom.tga",
+      "sha256": "ece907e7937ab184798028bc974daae6be39d404572a8786e155411c3fbc0039",
+      "preset": "uhd",
+      "part": "surround_edge_bottom",
+      "size": {
+        "canvasWidth": 64,
+        "tile": "x",
+        "height": 12,
+        "canvasHeight": 16,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/uhd/surround_edge_left.tga",
+      "sha256": "15f6b218b37a8480e1c9712ffa6d023f62ff851553a201116b0f9a684da28fc5",
+      "preset": "uhd",
+      "part": "surround_edge_left",
+      "size": {
+        "canvasWidth": 16,
+        "tile": "y",
+        "height": 64,
+        "canvasHeight": 64,
+        "width": 12
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/uhd/surround_edge_right.tga",
+      "sha256": "5552e6c25425dea913f6f510b404a9b8b776f696128e70dd71f6c79602608a47",
+      "preset": "uhd",
+      "part": "surround_edge_right",
+      "size": {
+        "canvasWidth": 16,
+        "tile": "y",
+        "height": 64,
+        "canvasHeight": 64,
+        "width": 12
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/uhd/deck_crest.tga",
+      "sha256": "3dfb4dca5f9ae44b0e15563b562f2eb4d6cca4971a713ef406028e5d4ce276c8",
+      "preset": "uhd",
+      "part": "deck_crest",
+      "size": {
+        "canvasWidth": 256,
+        "height": 224,
+        "canvasHeight": 256,
+        "width": 224
+      },
+      "source": {
+        "path": "Collection/AddOns/DevilForever_Appearance/Themes/Crests/gnome.tga",
+        "sha256": "cd842fabe6b87c8e4f133871f06b1b0b16b5f949eb09e1d739057ef4ec9c76cd",
+        "source_alpha_bbox": [
+          32,
+          2,
+          224,
+          254
+        ],
+        "cropped_size": [
+          192,
+          252
+        ],
+        "resized_size": [
+          171,
+          224
+        ],
+        "packed_size": [
+          171,
+          224
+        ],
+        "uniform_scale": 0.8888888888888888,
+        "max_alpha": 55
+      }
+    }
+  ],
+  "rendered": {
+    "fhd": {
+      "screen": [
+        1920,
+        1080
+      ],
+      "placements": 96
+    },
+    "qhd": {
+      "screen": [
+        2560,
+        1440
+      ],
+      "placements": 108
+    },
+    "uhd": {
+      "screen": [
+        3840,
+        2160
+      ],
+      "placements": 148
+    }
+  },
+  "checks": {
+    "fhd": {
+      "interior_tint": [
+        26,
+        17,
+        34,
+        92
+      ],
+      "panels": 3,
+      "shared_width": 14,
+      "border": 6,
+      "shared_centres": [
+        438,
+        877,
+        1288,
+        1482
+      ],
+      "joint_outside_transparent": true,
+      "native_size": [
+        1920,
+        1080
+      ],
+      "all_placements_one_texel_per_pixel": true,
+      "rivet_alpha_axes_equal": true,
+      "crest": {
+        "part_alpha_bbox": [
+          30,
+          0,
+          128,
+          128
+        ],
+        "max_alpha": 55,
+        "chat3_combined_alpha": [
+          92,
+          127
+        ],
+        "anchor": "chat3 outer bottom-right target model"
+      }
+    },
+    "qhd": {
+      "interior_tint": [
+        26,
+        17,
+        34,
+        92
+      ],
+      "panels": 3,
+      "shared_width": 18,
+      "border": 8,
+      "shared_centres": [
+        619,
+        1239,
+        1715,
+        1941
+      ],
+      "joint_outside_transparent": true,
+      "native_size": [
+        2560,
+        1440
+      ],
+      "all_placements_one_texel_per_pixel": true,
+      "rivet_alpha_axes_equal": true,
+      "crest": {
+        "part_alpha_bbox": [
+          38,
+          0,
+          160,
+          160
+        ],
+        "max_alpha": 55,
+        "chat3_combined_alpha": [
+          92,
+          127
+        ],
+        "anchor": "chat3 outer bottom-right target model"
+      }
+    },
+    "uhd": {
+      "interior_tint": [
+        26,
+        17,
+        34,
+        92
+      ],
+      "panels": 3,
+      "shared_width": 26,
+      "border": 12,
+      "shared_centres": [
+        954,
+        1909,
+        2580,
+        2886
+      ],
+      "joint_outside_transparent": true,
+      "native_size": [
+        3840,
+        2160
+      ],
+      "all_placements_one_texel_per_pixel": true,
+      "rivet_alpha_axes_equal": true,
+      "crest": {
+        "part_alpha_bbox": [
+          53,
+          0,
+          224,
+          224
+        ],
+        "max_alpha": 55,
+        "chat3_combined_alpha": [
+          92,
+          127
+        ],
+        "anchor": "chat3 outer bottom-right target model"
+      }
+    }
+  },
+  "runtime_registered": false,
+  "game_observed": false
+}

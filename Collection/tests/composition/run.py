@@ -107,6 +107,7 @@ def session(known=None, api=True):
             fn = lua.globals().loadstring(fh.read(), ("@" + name).encode())
         (fn[0] if isinstance(fn, tuple) else fn)("DevilForever_Appearance", lua.table())
     lua.execute("DevilForever_Composition:Create(CreateFrame())")
+    lua.execute("for key in pairs(DevilForever_Composition.parts.shipped) do DevilForever_Composition.parts.shipped[key]=nil end")
     return lua
 
 
