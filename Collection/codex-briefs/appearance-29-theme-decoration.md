@@ -29,7 +29,7 @@
 | 나사 | fhd 8 · qhd 10 · uhd 16 px, 둥글게(알파가 가로·세로·대각 대칭) | `Composition.lua:37-39` (`rivet`), `:298-302` (자리) |
 | 채팅 칸 안쪽 | 세 채팅 칸 안쪽(테두리 안)은 테마 색 한 가지, 알파 92 의 평평한 막. 뒤가 비친다(R252 ②) | `tools/paint.py:17`, `:22-45` (`tint`), `:478-483` (검사) |
 | 위 띠 몸통 | 뒤가 비치는 것이 기본(R252 ②). 띠 아래 끝 테마 띠(ribbon) 자리는 어두운 알파 88, 그 밑이 금속 줄 — 이 두 부분은 그대로. 그 위 몸통에는 드문 장식만 허용(3-1절 `band_fill` 줄 · 몸통의 75 % 이상은 알파 0 — 사용자가 나중에 바꿀 수 있는 기본값) | `tools/paint.py:300-303` |
-| 행동·미니맵 칸 바닥 | 채팅 칸과 같은 알파 92 막(행동 칸은 단축바 뒤로 비침 — R252 ②) · 미니맵 칸 안은 미니맵이 덮는다 | `appearance-28-devil-structure.md:56` · `CLAUDE_REVIEW.md:69` |
+| 행동·미니맵 칸 바닥 | 채팅 칸과 같은 알파 92 막(행동 칸은 단축바 뒤로 비침 — R252 ②) · 미니맵 칸 안은 미니맵이 덮는다 | 미니맵 = `appearance-28-devil-structure.md:56` · 행동 칸 바닥 알파 92(비침) = `CLAUDE_REVIEW.md:70` |
 | 상태띠 자리 | 받침 아래 fhd 22 · qhd 24 · uhd 28 px = 알파 162 + 맨 아래 1 px 금속 줄. 알파는 그대로, RGB 는 낮은 대비의 색 무늬만 허용(3-1절 `deck_fill` 줄) — 상태띠 글자가 그 위에 그려지기 때문(게임 확인 `phase27-game-check.md` 19절) | `tools/paint.py:284-285` · `geometry.json` `status` |
 | 문장 | 채팅3 안쪽 오른쪽 아래 끝에 맞춰 놓는다 · 원본 문장(`Themes/Crests/<테마>.tga`, skyborne-horde 는 skyborne)의 왼쪽·위 70 % 만 · 알파 55 이하 · Devil 은 문장 없음. 이번에는 문장 36장을 다시 그리지 않는다 | `Composition.lua:303-311`, `:65` · `tools/paint.py:254-276` · `tools/final_runtime.py:130-154` |
 | 이어 붙이는 부품 | `band_fill`·`deck_fill` 가로, `surround_edge_top/bottom` 가로, `surround_edge_left/right` 세로. 끝과 끝이 매끈하게 이어지고(첫 줄·끝 줄 차이 ≤ 이웃 줄 차이 중앙값 × 2 + 8), 반복 축을 따라 4등분 평균 밝기 차가 24 이하. 마지막 한 장은 잘라 쓰고 늘리지 않는다. 한 번만 나와야 하는 장식·문장·글자는 넣지 않는다 | `hud_parts.py:41-46`, `:167-189` · `Composition.lua:238-252` · `appearance-27-hud-parts.md:45-46` |
@@ -49,10 +49,13 @@
 | `deck_cap_left` · `deck_cap_right` (받침 양 끝) | 48×214, 화면 끝 쪽 열 0–6 이 위에서 192 까지 불투명 | 64×248, 열 0–8 · 224 까지 | 96×332, 열 0–12 · 304 까지 | 화면 끝 테두리 열과 위·아래 테두리 줄 안. 채팅1·채팅3 안쪽(알파 92)으로는 넘어오지 않는다 — 한 번만 나오는 장식(모서리 쇠붙이·매듭 등)은 여기 테두리 안에 둔다 |
 | `deck_joint` (칸막이, 칸 경계 넷) | 16×214, 불투명 열 1–15 (14 px) | 20×248, 열 1–19 (18 px) | 32×332, 열 3–29 (26 px) | 불투명 폭 안에서 무엇이든(덧판·쇠띠·결·홈). 높이 전체(상태띠 자리 포함)가 불투명이다. 칸막이마다 같은 그림이 네 번 나온다 |
 | `rivet` (칸막이마다 위·아래 하나씩) | 8×8 | 10×10 | 16×16 | 둥근 알파는 그대로, 색·명암·홈 모양은 테마마다 |
-| `surround_corner_*` · `surround_edge_*` (단축바 1–3 둘레 틀) | 두께 6, 변 반복 64 | 8 · 64 | 12 · 64 | 두께 안에서 색·명암·반복 무늬. 지금 모서리가 변보다 밝은 사각형으로 보이는 것(`CLAUDE_REVIEW.md` 6절 2번)은 이번에 맞춰도 된다 |
+| `surround_corner_*` · `surround_edge_*` (단축바 1–3 둘레 틀) | 두께 6, 변 반복 64 | 8 · 64 | 12 · 64 | 두께 안에서 색·명암·반복 무늬. 지금 모서리가 변보다 밝은 사각형으로 보이는 것은 이번에 고친다(아래 「지난 판의 그림 흠 셋」 ②) |
 
 - 알파 모양을 바꾸지 않는 부품: `deck_fill` · `deck_cap_*` · `deck_joint` · `rivet` · `surround_*`, 그리고 `band_fill` 의 테마 띠·금속 줄(fhd 줄 114–124 · qhd 132–144 · uhd 188–204). 이 부분은 RGB(색·명암·무늬)만 테마마다 다르게 하고 알파는 지금 판과 픽셀 단위로 같게 둔다 — 그래야 2절의 테두리 두께·칸막이 폭·알파 92 막·상태띠가 그대로다. 알파 모양을 바꿔도 되는 것은 `band_cap_*`(그 그림 크기 안에서)와 `band_fill` 몸통 줄(75 % 이상 알파 0)뿐이다. 더 큰 장식은 3-2절 장식 층에 그린다.
-- 나뭇결 테마(nightelf·tauren·troll·skyborne-horde)의 오른쪽 끝 마감과 반복 띠가 만나는 x = W − cap 에서 결이 끊기는 것(`CLAUDE_REVIEW.md` 6절 1번 · `tools/paint.py:112`)도 이번에 맞춰도 된다.
+- **지난 판의 그림 흠 셋 — 다시 그리면서 고친다**(Step 73 검수 경미 1·2와 「그 밖 1건」 · `Claude/results/handoffs/phase27/iter_5/audit_log-73.md:81-86` · `CLAUDE_REVIEW.md` 6절 1·2·6번). 확인은 5절 3번 (다)에서 잰 값으로 한다.
+  - ① **끝 마감과 반복 띠의 이음에서 결이 튐**: 나뭇결 테마(nightelf·tauren·troll·skyborne-horde)에서 오른쪽 끝 마감과 반복 띠가 만나는 x = W − cap(fhd 1872 · qhd 2496 · uhd 3744)의 받침 윗변 열 차이가 13.0(주변 1.25–1.5)이다. 원인은 결 주기가 부품 길이(끝 마감 48·64·96 과 반복 띠 256)마다 따로 정해지는 것(`tools/paint.py:112` 의 `phase = 2π·x/(length−1)`). 결 주기를 화면 x 에 묶거나 각 부품 길이의 공약수로 맞춰, 왼쪽 끝 마감↔반복 띠(x = cap), 반복 띠↔반복 띠(x = cap + 256·k), 반복 띠↔오른쪽 끝 마감(x = W − cap) 세 종류의 이음이 모두 매끈하게 한다.
+  - ② **둘레 틀 모서리가 변보다 밝음**: 모서리 부품(`tools/paint.py:327-338`)이 변 부품(`metal_strip`, `:99-120`)과 다른 명암 식이라, 네 모서리에 밝은 사각형이 보인다(`final-runtime/horde_uhd_contact_4x.png` 왼쪽 위). 모서리의 두께 방향 명암을 변의 베벨과 같게 맞춘다.
+  - ③ **반복 띠 이음에서 같은 열이 한 번 겹침**: `metal_strip` 의 위상이 `/(length−1)`(`tools/paint.py:112`)이라 첫 열과 끝 열이 같은 위상이 되고, 이어 붙인 자리마다 같은 열이 두 번 나온다. 위상을 `/length` 처럼 한 바퀴가 길이에 딱 맞게 바꾼다.
 
 ### 3-2. 장식 층 (새 TGA · 기준점에 붙임 · 그리는 코드는 Claude 가 다음에 넣음)
 
@@ -66,7 +69,7 @@
 |---|---|---|---|---|
 | `end_left` | 화면 왼쪽 끝 · 받침 윗변 (0, split) | [0, 736, 160, 878) | [0, 1042, 214, 1210) | [0, 1616, 320, 1856) |
 | `end_right` | 화면 오른쪽 끝 · 받침 윗변 (W, split) | [1760, 736, 1920, 878) | [2346, 1042, 2560, 1210) | [3520, 1616, 3840, 1856) |
-| `divider1_top` … `divider4_top` | 칸막이 가운데 x · 받침 윗변 | x 가운데 ± 40 · y 850–878 | ± 53 · 1174–1210 | ± 80 · 1804–1856 |
+| `divider1_top` … `divider4_top` | 칸막이 가운데 x · 받침 윗변 | x 가운데 ± 40 · y 850–878 (보이는 줄은 856 부터) | ± 53 · 1174–1210 (1182 부터) | ± 80 · 1804–1856 (1816 부터) |
 | `divider1_foot` … `divider4_foot` | 칸막이 가운데 x · 상태띠 윗변 | x 가운데 ± 40 · y 1034–1052 | ± 53 · 1386–1410 | ± 80 · 2088–2124 |
 | `<칸>_tl` · `_tr` · `_bl` · `_br` (칸 = `chat1` · `chat2` · `chat3` · `minimap`) | 그 칸 바깥 사각형의 네 모서리 | 모서리 점을 가운데로 한 48×48 (화면 밖은 잘림) | 64×64 | 96×96 |
 
@@ -84,7 +87,8 @@
 | 단축바 1–3 둘레 틀 안쪽(Onyx 외곽) | (61, 802, 1859, 850) | (237, 1118, 2323, 1174) | (445, 1724, 3395, 1804) | `geometry.json` `desired_surround_inner` · `28-devil-structure/index.md:26-30` |
 | 상태띠(글자 줄) | (0, 1052, 1920, 1074) | (0, 1410, 2560, 1434) | (0, 2124, 3840, 2152) | `geometry.json` `status` · 상태띠 글자(`phase27-game-check.md` 19절) |
 
-- 그래서 실제로 남는 곳은: 위 띠의 둘레 틀 바깥(양 끝 x < 61/237/445, 둘레 틀 위 y < 802/1118/1724), 테마 띠·채팅 칸 윗변(fhd y 850–866), 칸막이 기둥, 칸 테두리, 칸 아래 테두리(fhd y 1046–1052)다. 채팅 탭 줄이 테마 띠 세로 가운데에 걸리므로(`Chattynator.lua:163-185`) `divider*_top` 와 끝 장식의 띠 높이 부분은 탭 글자 뒤에 깔릴 수 있다 — 견본으로 본다.
+- 그래서 실제로 남는 곳은: 위 띠의 둘레 틀 바깥(양 끝 x < 61/237/445, 둘레 틀 위 y < 802/1118/1724), 테마 띠·채팅 칸 윗변(fhd y 850–866 — 단 x 55–1865 에서는 856–866 만 보인다 · 아래 줄), 칸막이 기둥, 칸 테두리, 칸 아래 테두리(fhd y 1046–1052)다. 채팅 탭 줄이 테마 띠 세로 가운데에 걸리므로(`Chattynator.lua:163-185`) `divider*_top` 와 끝 장식의 띠 높이 부분은 탭 글자 뒤에 깔릴 수 있다 — 견본으로 본다.
+- 단축바 둘레 틀(바깥 사각형 fhd (55, 796, 1865, 856) · qhd (229, 1110, 2331, 1182) · uhd (433, 1712, 3407, 1816), `geometry.json` `desired_surround_outer`)은 단축바와 같은 층에서 버튼보다 높게 그려진다(`Composition.lua:484-485`, `:439`). 그래서 그 아래 변(fhd y 850–856 · qhd 1174–1182 · uhd 1804–1816)에 그린 장식은 틀에 가려 보이지 않는다 — 네 칸막이가 모두 이 x 범위 안이라 `divider*_top` 의 보이는 줄은 fhd y 856 · qhd 1182 · uhd 1816 부터다.
 - 장식 층의 그리는 순서는 틀 부품(받침·띠·칸막이·나사) 위, 단축바·채팅 글·상태띠 글자 아래로 가정한다. 실제 층·자리 코드는 Claude 가 정한다(R162).
 
 **장식 목록(manifest)**: Codex 는 `References/codex-appearance/29-theme-decoration/ornaments.json` 을 쓴다. 꼴:
@@ -103,7 +107,7 @@
 }
 ```
 
-`width`·`height` = 그림 크기, `canvas` = 캔버스 크기, `offset` = 그림 왼쪽 위 − 기준점(화면 픽셀, y 는 아래로 +). 위 값은 꼴을 보이는 예시일 뿐이다. 목록과 디스크의 `Ornaments/` 파일이 하나도 빠짐없이 같아야 한다.
+`file` = `Collection/AddOns/DevilForever_Appearance/` 아래의 상대 경로(앞 예시 = `Collection/AddOns/DevilForever_Appearance/Themes/tauren/Ornaments/fhd/end_left.tga`), `width`·`height` = 그림 크기, `canvas` = 캔버스 크기, `offset` = 그림 왼쪽 위 − 기준점(화면 픽셀, y 는 아래로 +). 위 값은 꼴을 보이는 예시일 뿐이다. 목록과 디스크의 `Ornaments/` 파일이 하나도 빠짐없이 같아야 한다.
 
 **견본**: 복사한 도구(5절 5번)의 합성 단계에서 틀 부품 다음에 `ornaments.json` 대로 장식 TGA 를 원배율로 얹어 견본을 만든다. 이 견본은 「장식 층 = Claude 의 다음 코드 전 모형」이라고 적는다.
 
@@ -129,7 +133,7 @@
 | `troll` | 갈색 나무 틀, 모서리를 감은 황갈색 밧줄, 모서리 안쪽의 청록·크림 삼각·지그재그 상감, 위 띠 끝의 짙은 나무 덩어리 | 밧줄 감기 + 삼각 상감(장식 층 `end_*`, `chat1_bl`·`chat3_br` 테두리 안), 나뭇결(3-1 반복 띠·`deck_joint` RGB), 청록 포인트 |
 | `undead` | 짙은 보라 회색 돌 틀, 위 띠 양 끝과 받침 아래 양 모서리에 뼈색·놋쇠색의 뾰족한 고딕 아치, 가는 놋쇠 줄. 왼쪽 아래 칸 안에 옅은 안개(칸 안쪽이라 이번 대상 아님) | 고딕 아치(장식 층 `end_*`), 아래 모서리 작은 아치(`chat1_bl`·`chat3_br` 테두리 안), 금 간 돌 결 + 가는 놋쇠 줄(3-1 반복 띠·`deck_joint` RGB) |
 | `skyborne` | 은청색 윤나는 금속, 매끈하게 흐르는 곡선, 위 띠 양 끝이 날개·물결처럼 뻗은 모양에 파란 빛줄기, 위 띠 윗변 일부에 파란 빛 | 뻗은 날개 곡선 + 파란 빛(장식 층 `end_*`), 띠 윗가장자리 파란 빛줄기(3-1 `band_fill` 몸통 드문 장식), 은청색 윤기(3-1 반복 띠 줄·`deck_joint`·`surround_*` RGB) |
-| `skyborne-horde` | 청동·구리빛 나무 섞인 틀, 위 띠 양 끝에 말려 오르는 소용돌이(구름·물결), 아래 양 모서리에 청록 상감, 행동 칸 네 귀퉁이의 삼각 덧판 | 소용돌이(장식 층 `end_*`), 청록 상감(`chat1_bl`·`chat3_br` 테두리 안), 행동 칸 양옆 칸막이의 덧판(장식 층 `divider2_top`·`divider2_foot`·`divider3_top`·`divider3_foot` — 칸막이 기둥 14/18/26 px 와 그 위·아래의 테마 띠·윗변 줄(fhd y 850–866)·아래 테두리 줄(fhd y 1046–1052) 안에만). 예전처럼 행동 칸 안쪽 네 귀퉁이에 들어앉은 삼각 덧판(약 30×25)은 행동 칸 안쪽이 덮으면 안 되는 사각형(단축바 4·5 · 비치는 바닥)이라 이번에는 그릴 수 없다 |
+| `skyborne-horde` | 청동·구리빛 나무 섞인 틀, 위 띠 양 끝에 말려 오르는 소용돌이(구름·물결), 아래 양 모서리에 청록 상감, 행동 칸 네 귀퉁이의 삼각 덧판 | 소용돌이(장식 층 `end_*`), 청록 상감(`chat1_bl`·`chat3_br` 테두리 안), 행동 칸 양옆 칸막이의 덧판(장식 층 `divider2_top`·`divider2_foot`·`divider3_top`·`divider3_foot` — 칸막이 기둥 14/18/26 px 와 그 위·아래의 테마 띠·윗변 줄(fhd y 850–866 · 단축바 둘레 틀 안 x 55–1865 에서는 856–866 만 보임)·아래 테두리 줄(fhd y 1046–1052) 안에만). 예전처럼 행동 칸 안쪽 네 귀퉁이에 들어앉은 삼각 덧판(약 30×25)은 행동 칸 안쪽이 덮으면 안 되는 사각형(단축바 4·5 · 비치는 바닥)이라 이번에는 그릴 수 없다 |
 
 모든 테마 공통: 문장(`deck_crest`)은 그대로 둔다. 4절 오른쪽 칸은 Claude 의 제안이다 — Codex 가 더 나은 배치를 고르면 그 이유를 결과 문서에 적는다.
 
@@ -137,15 +141,15 @@
 
 1. `python -X utf8 Collection/tools/hud_parts.py --check` → `problems=0`, `shipped table compared=True`.
 2. `python -X utf8 Collection/tests/composition/parts.py` · `python -X utf8 Collection/tests/composition/run.py` → 모두 PASS.
-3. 알파 고정 확인(측정): 3-1절에서 알파를 바꾸지 않는다고 한 부품·줄마다(`band_fill` 은 테마 띠·금속 줄만) 지금 판(`467031d2`)과 새 판의 알파 채널이 픽셀 단위로 같은지 잰다 — 13 테마 × 3 해상도 × 부품 수, 다른 픽셀 수를 표로. 같은 표에 (가) `band_fill` 몸통 줄의 알파 0 비율(75 % 이상), (나) 상태띠 자리의 밝기 최댓값−최솟값(40 이하)을 테마·해상도마다 잰 값으로 싣는다.
+3. 알파 고정 확인(측정): 3-1절에서 알파를 바꾸지 않는다고 한 부품·줄마다(`band_fill` 은 테마 띠·금속 줄만) 지금 판(`467031d2`)과 새 판의 알파 채널이 픽셀 단위로 같은지 잰다 — 13 테마 × 3 해상도 × 부품 수, 다른 픽셀 수를 표로. 지난 판 TGA 는 `git show 467031d2:Collection/AddOns/DevilForever_Appearance/Themes/<테마>/Parts/<preset>/<부품>.tga` 로 꺼내 비교한다(해시 목록 `catalogue_report` 는 파일이 바뀌었는지만 알려 주고 픽셀 차이는 셀 수 없다). 같은 표에 테마·해상도마다 잰 값으로 싣는다: (가) `band_fill` 몸통 줄의 알파 0 비율(75 % 이상) · (나) 상태띠 자리의 밝기 최댓값−최솟값(40 이하) — 잴 픽셀 = 부품 그림 `deck_fill`·`deck_cap_left`·`deck_cap_right` 의 상태띠 줄(fhd 192–213 · qhd 224–247 · uhd 304–331)만. 합성한 화면에서 재지 않는다(칸막이·아래 나사가 그 줄을 지나가 지금 판도 40 을 넘는다 — horde `deck_joint` 114.6 / 96.5 / 104.8(Step 77 재검수 실측), `Composition.lua:296`, `:301`) · (다) 3-1절 「지난 판의 그림 흠 셋」(셋 다 합성 화면에서 fhd·qhd·uhd 원배율 세 해상도 모두 잰다): ①·③ 받침 윗변 줄·위 띠 금속 줄에서 이음 열(x = cap, cap + 256·k, W − cap)의 좌우 열 차이(RGBA 평균 절대차)가 그 줄의 이웃 열 차이 중앙값 × 2 + 8 이하(`hud_parts.py:41-43` 의 이음 기준을 화면 열에 그대로 씀)이고, 반복 띠 부품의 첫 열과 끝 열이 같은 열이 아님(띠가 가로로 한 색일 때는 빼고 그렇다고 적음) · ② 둘레 틀 네 모서리 부품의 두께 방향 줄(가로 변과 닿는 열·세로 변과 닿는 줄)과 맞닿은 변 부품 첫 줄의 차이가 같은 기준 이하.
 4. 장식 층 확인(측정, 3-2절): `ornaments.json` 과 `Themes/*/Ornaments/*/*.tga` 가 하나도 빠짐없이 같다 · 각 파일이 TGA 형식·캔버스 규칙을 지킨다 · `width`·`height`·`canvas` 가 파일과 같다 · 알파 > 0 픽셀이 모두 그 기준점 상자 안이다 · 「덮으면 안 되는 사각형」과 겹치는 픽셀 수 = 0. 테마 × 해상도 × 기준점마다 그 수를 표로. 그리고 합성한 화면에서 위 띠 몸통(fhd y 736–850 · qhd 1042–1174 · uhd 1616–1804, 단축바 둘레 틀 바깥 사각형 fhd (55, 796, 1865, 856) · qhd (229, 1110, 2331, 1182) · uhd (433, 1712, 3407, 1816) 은 뺌)에서 알파 0 인 픽셀 비율도 잰 값으로 적는다(75 % 이상 — 장식 층을 얹은 뒤에도).
-5. 견본 다시 만들기: `References/codex-appearance/28-devil-structure/tools/final_runtime.py` 와 같은 검사(제품 `Apply` 를 Lua 5.1 에서 실행한 39가지 배치, 문장 자리, 둘레 틀 안쪽 대조)로 새 그림의 견본을 만든다. 이 도구는 모든 부품의 해시를 `28-devil-structure/artwork/catalogue_report.json` 과 맞춰 보고(`final_runtime.py:91-106`, `:163-164`) 결과를 28 폴더에 쓴다. 28 폴더는 지난 판의 기록이므로 고치지 않는다 — `28-devil-structure/tools/` 의 도구(`paint.py`·`preview.py`·`final_runtime.py`)를 `29-theme-decoration/tools/` 로 복사해 경로를 29 폴더로 바꿔 쓰고, 새 해시 목록도 29 폴더에 둔다. `paint.py:580-585` 의 「공통 알파」 검사는 3번과 같은 조건이므로 남긴다. 복사한 도구는 자기 폴더 기준으로 `geometry.json` 과 해시 목록을 읽으므로(`paint.py:14`, `:383`, `:626`, `:633` · `final_runtime.py:14`, `:98`, `:163` · `preview.py:16`), 돌리기 전에 아래 두 파일을 그대로 복사해 고정 입력으로 둔다 — 내용은 고치지 않는다: ① `28-devil-structure/geometry.json` → `29-theme-decoration/geometry.json`(칸 자리·프리셋 해시 · 프리셋은 바뀌지 않으므로 `final_runtime.py:98-105` 의 프리셋 해시 대조가 그대로 통과한다 · 새 좌표를 `preview.py --geometry` 로 다시 뜨지 않는다), ② `28-devil-structure/artwork/catalogue_report.json` → `29-theme-decoration/inputs/catalogue_report_467031d2.json`(지난 판 해시 · 3번 대조의 기준). 복사한 `paint.py` 는 새 그림의 해시 목록을 `29-theme-decoration/artwork/catalogue_report.json` 에 쓰고, 복사한 `final_runtime.py` 는 그것을 읽는다. 장식 층은 복사한 합성 단계에서 틀 부품 다음에 `ornaments.json` 대로 얹는다(3-2절).
+5. 견본 다시 만들기: `References/codex-appearance/28-devil-structure/tools/final_runtime.py` 와 같은 검사(제품 `Apply` 를 Lua 5.1 에서 실행한 39가지 배치, 문장 자리, 둘레 틀 안쪽 대조)로 새 그림의 견본을 만든다. 이 도구는 모든 부품의 해시를 `28-devil-structure/artwork/catalogue_report.json` 과 맞춰 보고(`final_runtime.py:91-106`, `:163-164`) 결과를 28 폴더에 쓴다. 28 폴더는 지난 판의 기록이므로 고치지 않는다 — `28-devil-structure/tools/` 의 도구(`paint.py`·`preview.py`·`final_runtime.py`)를 `29-theme-decoration/tools/` 로 복사해 경로를 29 폴더로 바꿔 쓰고, 새 해시 목록도 29 폴더에 둔다. `paint.py:580-585` 의 「공통 알파」 검사(부품 다섯 — `deck_fill`·`deck_joint`·`rivet`·`surround_edge_top`·`surround_edge_left` — 의 알파가 새 판 안에서 13 테마끼리 같은지)는 남긴다. 3번(지난 판과의 대조, 부품 12개 + `band_fill` 띠 줄)과는 다른 검사이므로 둘 다 돌린다. 복사한 도구는 자기 폴더 기준으로 `geometry.json` 과 해시 목록을 읽으므로(`paint.py:14`, `:383`, `:626`, `:633` · `final_runtime.py:14`, `:98`, `:163` · `preview.py:16`), 돌리기 전에 아래 두 파일을 그대로 복사해 고정 입력으로 둔다 — 내용은 고치지 않는다: ① `28-devil-structure/geometry.json` → `29-theme-decoration/geometry.json`(칸 자리·프리셋 해시 · 프리셋은 바뀌지 않으므로 `final_runtime.py:98-105` 의 프리셋 해시 대조가 그대로 통과한다 · 새 좌표를 `preview.py --geometry` 로 다시 뜨지 않는다), ② `28-devil-structure/artwork/catalogue_report.json` → `29-theme-decoration/inputs/catalogue_report_467031d2.json`(지난 판 해시 · 어느 파일이 바뀌었는지 보는 기준 · 픽셀 대조는 3번의 `git show`). 복사한 `paint.py` 는 새 그림의 해시 목록을 `29-theme-decoration/artwork/catalogue_report.json` 에 쓰고, 복사한 `final_runtime.py` 는 그것을 읽는다. 장식 층은 복사한 합성 단계에서 틀 부품 다음에 `ornaments.json` 대로 얹는다(3-2절).
 6. 올릴 자리: `References/codex-appearance/29-theme-decoration/`(새 폴더) — 테마마다 fhd·qhd·uhd 받침 견본(밝은·어두운 바탕), 13개 테마 한눈에 보기, uhd 끝 마감·칸막이·둘레 틀 모서리의 원배율 확대, 4절 예전 그림과 새 그림을 나란히 놓은 비교, 장식 층 견본(장식 층 없이 · 있이 두 가지 · 「Claude 의 다음 코드 전 모형」), 3-2절 제안이 있으면 그 견본, `ornaments.json`, `index.md`. 견본을 만든 스크립트는 모두 `29-theme-decoration/tools/` 에 커밋한다(git 이 무시하는 폴더에서 만든 그림을 올리지 않는다 — `CLAUDE_REVIEW.md` 6절 3번). `index.md` 에서 git 이 무시하는 파일로 링크하지 않는다(6절 4번).
 7. `index.md` 에 적을 것: 이 그림들은 코드 배치에 TGA 를 합성한 **시뮬레이션이며 게임 갈무리가 아니다** · 테마마다 무엇을 어느 부품·어느 기준점에 그렸나 · 바꾼 TGA 와 새 장식 층 TGA 의 목록과 크기 · 1–5번의 실행 명령과 출력 줄 · 숫자마다 **잰 값인지 모형·상수 값인지** 구분(예: 지난 판 `final_runtime.py:183` 의 `"gap_px": [0] * 4` 는 잰 값이 아니라 상수였다 — 새 보고서에서는 재서 쓰거나 「모형값」이라고 적는다) · 못 한 확인(게임 안 필터링·가독성은 미확인).
 
 ## 6. 가지·커밋
 
-- 작업 가지 `claude/adoring-hypatia-000557` 의 이 발주문이 실린 최신 커밋에서 새 가지 `codex/theme-decoration-<YYYYMMDD>` 를 만든다(날짜 = 시작한 날).
+- 작업 가지 `claude/adoring-hypatia-000557` 의 최신 커밋(이 발주문을 고친 때 `927aa575` · 그 뒤 이 발주문이 실린 커밋이 더 있으면 그것)에서 새 가지 `codex/theme-decoration-<YYYYMMDD>` 를 만든다(날짜 = 시작한 날).
 - 커밋·푸시는 그 가지에만, 커밋 메시지에 Codex 작업임을 적는다. 작업 가지로의 병합은 Claude 가 검토한 뒤에 한다.
 
 ## 7. 지킬 것

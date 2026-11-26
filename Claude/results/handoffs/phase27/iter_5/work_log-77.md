@@ -146,3 +146,46 @@ Brief: `Claude/results/handoffs/phase27/brief-77.md:1-21`. Base: work tree HEAD 
 ## State to continue from
 
 - Brief + this log changed, not committed. Minor items unchanged. Decision Queue as in fix round 1.
+
+---
+
+# Fix round 3 (minors) — R258 「경미 해결」, same work A
+
+## Change (one edit pass, brief only + this log, not committed)
+
+`Collection/codex-briefs/appearance-29-theme-decoration.md` (165 lines; `git diff --stat` vs HEAD 927aa575: +13 / −9):
+- §2 행동·미니맵 바닥 row: citation split — minimap = `appearance-28:56`, action floor α92 = `CLAUDE_REVIEW.md:69` (Step 77 review minor 2).
+- §3-1 surround row: corner brightness now 「이번에 고친다」 (points to the new bullet).
+- §3-1 bullet (old 「나뭇결 … 맞춰도 된다」) → 「지난 판의 그림 흠 셋 — 다시 그리면서 고친다」 ① W−cap grain jump (`paint.py:112`, x = 1872/2496/3744) ② surround corner vs edge bevel (`paint.py:327-338` vs `:99-120`) ③ `metal_strip` phase `/(length−1)` duplicate column (source: `audit_log-73.md:81-86`).
+- §3-2 anchor table `divider*_top`: visible rows from y 856 / 1182 / 1816; new bullet: surround ring outer rects, drawn above buttons (`Composition.lua:484-485`, `:438`), hides 850–856 / 1174–1182 / 1804–1816 (re-check 2 minor); summary line notes x 55–1865 only 856–866 visible.
+- §3-2 manifest: `file` path base = relative to `Collection/AddOns/DevilForever_Appearance/` (re-check 1 minor 3).
+- §5.3: per-pixel alpha diff via `git show 467031d2:<path>` (catalogue only tells changed/unchanged) (re-check 1 minor 1); luminance pixel set = part images `deck_fill`/`deck_cap_*` status rows only, not composite (re-check 1 minor 2, horde joint numbers marked 「Step 77 재검수 실측」); new (다) art-minor checks: join column difference ≤ neighbour median × 2 + 8 (rule borrowed from `hud_parts.py:41-43`, my choice), strip first ≠ last column, corner-vs-edge line difference same rule, measured on uhd composite.
+- §5.5: `paint.py:580-585` reworded — five parts, theme-vs-theme in the new set; different from §5.3 (vs old version), run both (Step 77 review minor 1). Catalogue copy role reworded (file-changed baseline; pixels via git show).
+- §6: base = latest commit of `claude/adoring-hypatia-000557` (927aa575 at edit time, or a later one carrying the brief).
+
+## Read
+
+- `TRIAGE_phase27.md:144-200` (Step 77 section incl. re-check 1/2 notes), `iter_5/audit_log-77-recheck1.md` whole (~45 lines), `audit_log-73.md:81-86` (minors), brief lines 30-33, 46-56, 61-70, 87-108, 118-149 before editing; `Composition.lua:294-302`, `:436-439`, `:480-486` (cited spots); `git log --oneline -3` (HEAD 927aa575).
+
+## Impact map (fix round 3)
+
+| Changed place | Connected places | Judgement |
+|---|---|---|
+| §3-1 art-minor bullet | §3-1 surround row, §5.3 (다), §5.6 uhd close-ups | fix (surround row, §5.3) / §5.6 check only — already asks uhd corner close-ups |
+| §3-2 divider_top visible rows | anchor table row, summary line, §4 rows using `divider*_top` (horde, orc, skyborne-horde) | fix (table, summary) / §4 check only — those rows say 「테마 띠·칸막이 기둥 안」; plates still fit in 856–866 + column |
+| §3-2 manifest path base | §3-2 file path line 61, §5.4 manifest check | check only — consistent |
+| §5.3 | §5.5 catalogue copy wording, §8 (Claude re-runs 5.3) | fix (§5.5) / §8 check only |
+| §5.5 paint.py:580 wording | §5.3 | check only |
+| §2 citation | — | — |
+| §6 base | Decision Queue 3 | closed |
+| Records | — | no impact |
+
+## Gates
+
+- Banned words: only §7 list (line 157).
+- Cited lines re-opened: `Composition.lua:296`, `:301`, `:438`, `:484-485`; `audit_log-73.md:81-86`; W−cap values = width − cap (2560−64, 3840−96).
+
+## Decision Queue (updated)
+
+- 3 closed (base commit written).
+- New: join/corner check threshold reuses the part seam rule — my choice; Codex may report if a theme's grain makes it too strict.

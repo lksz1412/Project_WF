@@ -194,3 +194,5 @@ Review coverage gap: reviewer did not read `Update.lua`, `Forever.lua` whole, th
 ### Step 79 re-check 1 (04:15) — C0 · M0 · m2 (weapon timeLeft 0 hidden + per-tick rebuild; pet-cast debuffs counted as mine). Converged C+M 1 → 0. Both minors sent to the same A as fix round 2 (R258 「경미 해결」).
 
 ### Step 79 re-checks 2–3 (04:25, 04:35) — minors fixed in rounds 2–3; last re-check C0 · M0 · m0.
+
+### Step 77 brief minors re-check (04:55) — C0 · M0 · m4 (two line numbers shifted by Step 79 edits, §4 skyborne-horde visible rows, §5.3 (다) measuring surface) — all four are plain substitutions/one-clause additions: master fixed directly (Composition.lua:439, CLAUDE_REVIEW.md:70, visible 856–866 inside the ring, (다) measured on the composite at all three resolutions).
