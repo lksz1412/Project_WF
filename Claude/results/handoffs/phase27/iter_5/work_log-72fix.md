@@ -180,3 +180,41 @@ Scratch helpers used for the test edit: `<scratch>/wrap/edit_test.py`, `<scratch
 
 1. Game check §18 decides whether the client toggles the prepared ring in combat as ForeverUnitFrames describes (basis = that addon's comments, tier estimate).
 2. After login straight into combat there is no border until the first out-of-combat update (ring cannot be made in combat).
+
+## Install 21:2x (work-branch HEAD 30060196 into the game, installed 21:38 +0900)
+
+Order: master message (same work A). Game closed (`tasklist` no Wow.exe; the installer checks again before backup and before copying). The game was not launched.
+
+### Read
+
+- `Claude/results/Step 69 — Grid2 75%·Details 위아래 쌓기·글씨.md:1-32` (install addendum `:31-32`: stage `claude-p27-stage-cbfab55b`, backup `claude-p27-backup-fe55b18b`, 30 folders / 2797 files) · `iter_1/work_log-52.md` (grep: staging method `:40`, dry-run line `:69`) · the Step 51 helper `stage_build.py` (whole, in the earlier session's scratch `…/712c5ac97757b4a3/…/s51.XsBX/stage_build.py`) · `receipt.json` of `claude-p27-stage-cbfab55b` (Python: keys, `source_chain`, `environment_adjustments`, `files[0]`, folders) · `Collection/tools/install_local.ps1:1-223` (whole) · `Collection/tools/extract.py:1-40` + grep of its imports and of `toclib.py` imports.
+
+### Upstream
+
+`extract.py` reads only local ZIPs (`References/forever-addons`, `References/addon-sources`; SHA256 checked against SOURCE.txt; imports argparse, hashlib, json, os, re, stat, sys, zipfile, toclib → os, re; no network module) and all 40 `source_zip` paths of `manifest.json` exist here, including `References/forever-addons/MuscaAuras/Musca-Auras-v1.21.0.zip`. So I ran it in this worktree.
+
+### Commands (deciding lines; raw in `C:/Users/lksz1/AppData/Local/Temp/claude/5062790c2658c14f/8388d4ac-c731-4687-8ba3-ef876e4d04e3/scratchpad/s72f.dGxm/`, files `i_*`)
+
+| Command | Deciding line |
+|---|---|
+| `python -I Collection/tools/extract.py` | rc=0 · `packages=40 start=13 comparison=27 … errors=0` · `Collection/upstream` now holds 40 packages incl. `MuscaAuras-1.21.0` |
+| `git status` after it | ` M Collection/manifest.json`, ` M Collection/manifest.md` — bytes equal to HEAD (`git show HEAD:<f> | sha256sum` = `sha256sum <f>`: `00a45b15…`, `077f5238…`; `git diff` empty). The flag comes from `core.autocrlf=true` with LF files (`git ls-files --eol`: `i/lf w/lf`); content unchanged |
+| `python -X utf8 <scratch>/wrap/stage_build.py <worktree> D:/Projects/Project_WF/_local_only` (copy of the Step 51 helper; only change: "clean" = `git diff --name-only HEAD -- Collection` + untracked files empty, because status flags the two LF manifests above) | rc=0 · `stage=…\claude-p27-stage-b216c2e3 commit=30060196 clean=True version=0.1.5 variant=pitbull4 folders=30 files=3457 bytes=405177691 excluded=104 verified=True` (`check_sources` = patches.verify passed inside, WeakAuras included) |
+| folder set vs the 18:31 stage | same 30 folders; no Hekili folder |
+| `python -X utf8 <scratch>/wrap/inventory.py <stage>/receipt.json <scratch>/i_inv_before.json` (read only) | `folders=38` · outside the package: `!BugGrabber` 4, `BugSack` 34, `Details_Compare2` 6, `Details_DataStorage` 7, `Details_EncounterDetails` 26, `Details_RaidCheck` 24, `Details_Streamer` 21, `Details_Vanguard` 22 entries · `AddOns.BeforeDevilForever015-3434ca83` 1452 entries |
+| `pwsh -NoProfile -File <worktree>\Collection\tools\install_local.ps1 -StagedAddOns D:\Projects\Project_WF\_local_only\claude-p27-stage-b216c2e3\AddOns -BackupRoot D:\Projects\Project_WF\_local_only\claude-p27-backup-a9d11069 -DryRun` | rc=0 · `staged 30 folders, 3457 files, commit 30060196…, variant pitbull4, version 0.1.5` · left alone `!BugGrabber, BugSack, Details_Compare2, Details_DataStorage, Details_EncounterDetails, Details_RaidCheck, Details_Streamer, Details_Vanguard` · backup plan AddOns 3374 entries / 2919 files, WTF 117 / 109 · 30 mirror steps · robocopy /L: Newer 2797 + New File 660 = 3457, `*EXTRA` 0 · backup folder not created |
+| same without `-DryRun` | rc=0 · `backup inventories equal the game folders` · `installed 30 folders, 3457 files; installation.json in D:\Projects\Project_WF\_local_only\claude-p27-backup-a9d11069` |
+| `python -X utf8 <scratch>/wrap/post_check.py <stage> <backup> <scratch>/i_inv_before.json` (read only) | `receipt == stage: True 3457` · `game package folders == stage: True 3457` · `backup AddOns == pre-install inventory: True 3374` · `folder list unchanged: True 38` · untouched `!BugGrabber`, `BugSack`, six `Details_*` extras: True each · `untouched AddOns.BeforeDevilForever015-3434ca83: True` · `installation.json: 30060196 pitbull4 3457 2919` (time `2026-11-26T21:38:38+09:00`) |
+
+The installer itself also checked: staged tree = receipt (every size + sha256), backup inventories = game folders, each installed package folder = staged folder.
+
+### Notes (mine)
+
+- Stage and backup are in `D:/Projects/Project_WF/_local_only/` (git-ignored), not in the session scratch: `install_local.ps1:125-133` accepts only `…\_local_only\claude-p27-stage-<8 hex>\AddOns` and `…\_local_only\claude-p27-backup-<8 hex>`. Old stage and backup folders were left in place.
+- WTF was backed up and not written. Hekili was not involved (not in the folder set; nothing touched).
+- Restore (game closed): `robocopy "D:\Projects\Project_WF\_local_only\claude-p27-backup-a9d11069\AddOns" "C:\Program Files (x86)\World of Warcraft\_forever_\Interface\AddOns" /MIR /COPY:DAT` and the same for `WTF` (from `install_local.ps1:15-21`).
+
+### Decision Queue (install)
+
+1. `Collection/manifest.json` / `manifest.md` show as modified in `git status` after `extract.py` with equal bytes (autocrlf flag only); nothing to commit, but a commit by `git add -A` would stage line-ending conversions — leave them out.
+2. The check list §0 install line still names the older stage; updating it is outside this order.
