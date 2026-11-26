@@ -11,6 +11,13 @@ local HighlightNormal_path = [[Interface\AddOns\PitBull4\Modules\Aura\HighlightN
 local HighlightBorder_path = [[Interface\AddOns\PitBull4\Modules\Aura\HighlightBorder]]
 local HighlightThinBorder_path = [[Interface\AddOns\PitBull4\Modules\Aura\HighlightThinBorder]]
 
+-- Texture of each highlight_style (any other style draws the normal one).
+PitBull4_Aura.highlight_textures = {
+	border = HighlightBorder_path,
+	thinborder = HighlightThinBorder_path,
+	normal = HighlightNormal_path,
+}
+
 -- Handle the results table used for tracking the priority of auras to highlight
 local results, pool = {}, {}
 

@@ -838,6 +838,9 @@ function PitBull4_Aura:ClearAuras(frame)
 	if self.ClearNativeBuffs then
 		self:ClearNativeBuffs(frame)
 	end
+	if self.ClearNativeHighlight then
+		self:ClearNativeHighlight(frame)
+	end
 	clear_auras(frame, true) -- Buffs
 	clear_auras(frame, false) -- Debuffs
 end
@@ -868,7 +871,8 @@ function PitBull4_Aura:UpdateAuras(frame)
 	end
 
 	-- Debuffs
-	if self.UpdateNativeDebuffs and self:UpdateNativeDebuffs(frame, db) then
+	local native_debuffs = self.UpdateNativeDebuffs and self:UpdateNativeDebuffs(frame, db)
+	if native_debuffs then
 		-- Blizzard owns these aura assignments, including secret combat data.
 		-- Do not leave a second, readable-only set of icons underneath them.
 		clear_auras(frame, false)
@@ -882,6 +886,14 @@ function PitBull4_Aura:UpdateAuras(frame)
 			-- but we have to do it separately when it is disabled.
 			self:HighlightFilterIterator(frame, db, false)
 		end
+	end
+
+	-- Native debuffs never pass through get_aura_list: the highlight reads the
+	-- readable debuffs here, unless the client draws the dispel border itself
+	-- (Forever.lua native ring, for the dispellable-by-me filter).
+	local native_highlight = self.UpdateNativeHighlight and self:UpdateNativeHighlight(frame, db, native_debuffs)
+	if highlight and native_debuffs and not native_highlight then
+		self:HighlightFilterIterator(frame, db, false)
 	end
 
 	-- Finish the Highlight Filter System

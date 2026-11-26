@@ -57,6 +57,15 @@ local function set_font(frame, text, db, parent)
 	text:SetPoint(db.anchor, parent, db.anchor, db.offset_x, db.offset_y)
 end
 
+-- Debuff type colours as the client's dispel type map ("nil" is "None").
+local function type_color_map()
+	local color_map = {}
+	for kind, color in pairs(Aura.db.profile.global.colors.type) do
+		color_map[kind == "nil" and "None" or kind] = {r = color[1], g = color[2], b = color[3]}
+	end
+	return color_map
+end
+
 local function style_button(button_state, group)
 	local button = button_state.button
 	local db, frame, rule = group.db, group.frame, group.rule
@@ -98,12 +107,8 @@ local function style_button(button_state, group)
 		border:Show()
 		local colors = Aura.db.profile.global.colors
 		if border_db.color_type == "type" then
-			local color_map = {}
-			for kind, color in pairs(colors.type) do
-				color_map[kind == "nil" and "None" or kind] = {r = color[1], g = color[2], b = color[3]}
-			end
 			button:AddDispelTypeTexture(border, {style = "PreserveAsset", showAlways = true,
-				customDispelColorMap = color_map})
+				customDispelColorMap = type_color_map()})
 		else
 			local color = border_db.color_type == "caster" and colors.caster[group.mine and "my" or "other"]
 				or border_db.custom_color or {1, 0, 0}
@@ -243,6 +248,12 @@ end
 
 local update_native
 
+-- The state in which addon aura reads may come back secret (combat).
+local function restricted_now()
+	return (PitBull4.HasRestrictedUnitData and PitBull4:HasRestrictedUnitData())
+		or InCombatLockdown() or PitBull4.Utils.SafeBoolean(UnitAffectingCombat("player"), false)
+end
+
 function Aura:UpdateNativeDebuffs(frame, db)
 	return update_native(self, frame, db, "debuff", states)
 end
@@ -250,9 +261,7 @@ end
 -- 버프는 전투 중(숨김 데이터 상태)에만 네이티브로 그림. 평상시에는 기존 방식
 -- 그대로라 무기 강화 아이콘, 필터, 설정 미리보기가 예전처럼 동작함.
 function Aura:UpdateNativeBuffs(frame, db)
-	local restricted = (PitBull4.HasRestrictedUnitData and PitBull4:HasRestrictedUnitData())
-		or InCombatLockdown() or PitBull4.Utils.SafeBoolean(UnitAffectingCombat("player"), false)
-	if not restricted then
+	if not restricted_now() then
 		self:ClearNativeBuffs(frame)
 		return false
 	end
@@ -345,6 +354,163 @@ update_native = function(self, frame, db, kind, store)
 	return true
 end
 
+-- Dispel border (the Aura highlight) while debuffs are native. While aura
+-- data is secret a Lua read returns nothing, so the one case the client can
+-- draw by itself -- debuffs the player can dispel, coloured by type (filter
+-- "!H" with colour by type) -- comes from a native container: one group
+-- "HARMFUL|RAID" (RAID = harmful auras the player can dispel; ForeverUnitFrames
+-- Elements/Dispel.lua and Grid2Options use the same filter) with one 1-pixel
+-- button that carries the highlight texture over the unit frame as its dispel
+-- type texture. The client shows the button only while such a debuff exists
+-- and colours the texture by the debuff's type, in combat too; nothing is
+-- read back. For that filter the ring is the border in and out of combat.
+-- As in ForeverUnitFrames Dispel.lua, the ring is made, anchored, styled,
+-- shown and hidden only outside the restricted state; while restricted only
+-- its unit and an aura refresh are set, and any other change waits (stale)
+-- for the update that follows the end of combat (OnEnable combat watch,
+-- ForeverRestrictionChanged). Other highlight filters use the readable path
+-- in Aura:UpdateAuras.
+local highlight_states = setmetatable({}, {__mode = "k"})
+local highlight_unavailable = false
+
+local function native_highlight_wanted(db)
+	local filters, by_type = db.highlight_filters, db.highlight_filters_color_by_type
+	if type(filters) ~= "table" or type(by_type) ~= "table" then return false end
+	local wanted = false
+	for id = 1, #filters do
+		local name = filters[id]
+		if name and name ~= "" then
+			if name ~= "!H" or not by_type[id] then return false end
+			wanted = true
+		end
+	end
+	return wanted
+end
+
+local function style_highlight(button_state, state)
+	local texture = button_state.texture
+	local textures = Aura.highlight_textures
+	texture:SetTexture(textures[state.db.highlight_style] or textures.normal)
+	texture:SetBlendMode("ADD")
+	texture:SetAlpha(0.75)
+	texture:ClearAllPoints()
+	texture:SetAllPoints(state.frame)
+	local button = button_state.button
+	button:ClearDispelTypeTextures()
+	button:AddDispelTypeTexture(texture, {style = "PreserveAsset", customDispelColorMap = type_color_map()})
+end
+
+local function initialize_highlight(button, state)
+	pcall(button.EnableMouse, button, false)
+	local button_state = {button = button, texture = button:CreateTexture(nil, "OVERLAY")}
+	state.buttons[#state.buttons + 1] = button_state
+	if not pcall(style_highlight, button_state, state) then state.stale = true end
+end
+
+-- Everything but the unit: group, buttons' texture and colours, anchors,
+-- frame level, shown. Out of the restricted state only.
+local function configure_highlight(state, frame, db, unit, level)
+	local container = state.container
+	state.db = db
+	if not state.added then
+		container:AddAuraGroup("dispel", "HARMFUL|RAID", {maxFrameCount = 1, sortMethod = 0, sortDirection = 0,
+			layout = {elementWidth = 1, elementHeight = 1},
+			initializeFrame = function(button) initialize_highlight(button, state) end})
+		state.added = true
+	end
+	for _, button_state in ipairs(state.buttons) do style_highlight(button_state, state) end
+	container:ClearAllPoints()
+	container:SetPoint("TOPLEFT", frame, "TOPLEFT", 0, 0)
+	container:SetFrameLevel(level)
+	container:SetUnit(unit)
+	container:Show()
+	container:SetEnabled(true)
+	container:UpdateAllAuras()
+end
+
+-- Hidden outside the restricted state (once); while restricted it waits.
+local function clear_highlight(frame)
+	local state = highlight_states[frame]
+	if not state or not state.active then return end
+	if restricted_now() then
+		state.stale = true
+		return
+	end
+	pcall(state.container.SetEnabled, state.container, false)
+	pcall(state.container.Hide, state.container)
+	state.active, state.stale = false, false
+end
+
+function Aura:ClearNativeHighlight(frame)
+	clear_highlight(frame)
+end
+
+-- In the restricted state: the unit and a refresh only (ForeverUnitFrames
+-- Dispel.lua Update). True while the ring draws.
+local function follow_unit(state, unit, guid, frame)
+	local container = state.container
+	if state.unit ~= unit then
+		if pcall(container.SetUnit, container, unit) then state.unit = unit else state.stale = true end
+		state.guid = guid
+	elseif guid == nil or guid ~= state.guid or aura_event_units[unit] or frame.is_wacky then
+		state.guid = guid
+		pcall(container.UpdateAllAuras, container)
+	end
+end
+
+-- True while the native ring draws the dispel border (the caller then runs no
+-- Lua highlight for debuffs); false means the readable path.
+function Aura:UpdateNativeHighlight(frame, db, native_debuffs)
+	local unit = frame.best_unit or frame.unit
+	local wanted = not highlight_unavailable and native_debuffs and db.highlight and unit
+		and native_highlight_wanted(db)
+	local state = highlight_states[frame]
+	local guid = PitBull4.Utils.SafeGUID(frame.guid)
+	local level = (frame.overlay or frame):GetFrameLevel() + 1
+	if restricted_now() then
+		if not state or not state.active then return false end
+		if not wanted then
+			state.stale = true
+			return false
+		end
+		if state.applied_version ~= settings_version or state.db ~= db or state.level ~= level then
+			state.stale = true
+		end
+		follow_unit(state, unit, guid, frame)
+		return true
+	end
+	if not wanted then
+		clear_highlight(frame)
+		return false
+	end
+	if not state then
+		local ok, container = pcall(CreateFrame, "AuraContainer", nil, frame, "CustomAuraContainerTemplate")
+		if not ok or not container.AddAuraGroup then
+			if ok then pcall(container.Hide, container) end
+			highlight_unavailable = true
+			return false
+		end
+		state = {container = container, buttons = {}, frame = frame}
+		highlight_states[frame] = state
+		pcall(container.SetEnabled, container, false)
+	end
+	if state.active and not state.stale and state.applied_version == settings_version and state.db == db
+		and state.level == level then
+		follow_unit(state, unit, guid, frame)
+		return true
+	end
+	state.stale = false
+	if not pcall(configure_highlight, state, frame, db, unit, level) or state.stale then
+		-- Not drawable now: the readable path draws, the ring is tried again.
+		pcall(state.container.Hide, state.container)
+		state.active, state.applied_version = false, nil
+		return false
+	end
+	state.applied_version, state.active = settings_version, true
+	state.unit, state.level, state.guid = unit, level, guid
+	return true
+end
+
 -- Clears the aura-event marks once the throttled update (Aura:OnUpdate) has run.
 local on_update = Aura.OnUpdate
 function Aura:OnUpdate(...)
@@ -405,5 +571,6 @@ local on_disable = Aura.OnDisable
 function Aura:OnDisable()
 	for frame in pairs(states) do self:ClearNativeDebuffs(frame) end
 	for frame in pairs(buff_states) do self:ClearNativeBuffs(frame) end
+	for frame in pairs(highlight_states) do self:ClearNativeHighlight(frame) end
 	on_disable(self)
 end

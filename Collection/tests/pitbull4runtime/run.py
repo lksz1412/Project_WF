@@ -298,6 +298,205 @@ def aura_combat_transition_updates_once():
         eq(handlers + deferred, 1, "one UpdateAll per combat transition (the deferred one)")
 
 
+# Dispel border (Aura highlight) with native debuffs: Highlight.lua + Update.lua + Forever.lua.
+# The "!H" filter function is a stand-in with the meaning of Options.lua "!H" (friend debuff
+# whose type my class can dispel); Filter.lua itself is not loaded.
+HIGHLIGHT_STUBS = r"""
+table.wipe = wipe
+PitBull4.L =setmetatable({}, {__index = function(_, k) return k end})
+PitBull4.Compat.Spell = {}
+PitBull4.wow_expansion = 1
+LE_EXPANSION_LEGION = 7
+HOUR_ONELETTER_ABBR, MINUTE_ONELETTER_ABBR, DAY_ONELETTER_ABBR = "%d h", "%d m", "%d d"
+INVSLOT_MAINHAND, INVSLOT_OFFHAND = 16, 17
+C_Item = {}
+C_TooltipInfo = {}
+function PitBull4:IterateFrames() return function() end end
+TEST_restricted = false
+function PitBull4:HasRestrictedUnitData() return TEST_restricted end
+function texture_obj(kind)
+  local t = make_obj(kind)
+  t.on_SetTexture = function(self, path) rawset(self, "path", path) end
+  t.on_SetVertexColor = function(self, r, g, b) rawset(self, "color", {r, g, b}) end
+  t.on_SetAllPoints = function(self, target) rawset(self, "all_points", target) end
+  t.on_Delete = function(self) count("HLTexture:Deleted"); return nil end
+  return t
+end
+PitBull4.Controls = {MakeTexture = function(parent, layer) LUA_HIGHLIGHT = texture_obj("HLTexture"); return LUA_HIGHLIGHT end}
+Aura.can_dispel = {player = {Magic = true}}
+Aura.filter_types = {Stub = {filter_func = function(name, entry, frame)
+  return entry.isHarmful == true and UnitIsFriend("player", frame.unit) and Aura.can_dispel.player[entry.dispelName] == true end}}
+function Aura:GetFilterDB(name) if name == "!H" or name == "!J" then return {filter_type = "Stub"} end end
+function Aura:FilterEntry() return true end
+function Aura:GetLayoutDB() return DB end
+TEST_debuffs, TEST_secret = {}, false
+function Aura.GetAccessibleAuraDataByIndex(unit, index, filter)
+  local list = filter == "HARMFUL" and TEST_debuffs or {}
+  if index > #list then return nil, false end
+  if TEST_secret then return nil, true end
+  local entry = {}
+  for k, v in pairs(list[index]) do entry[k] = v end
+  return entry, false
+end
+CONTAINERS = {}
+-- The ring (group "dispel") and its buttons and textures refuse set-up calls while restricted,
+-- as ForeverUnitFrames Dispel.lua says the client does; SetUnit and UpdateAllAuras are allowed.
+function refuse(name) if TEST_restricted then count("REFUSED:" .. name); error("refused while restricted: " .. name) end end
+local function ring_texture()
+  local t = texture_obj("Texture")
+  for _, m in ipairs({"SetTexture", "SetBlendMode", "SetAlpha", "ClearAllPoints", "SetAllPoints"}) do
+    local h = rawget(t, "on_" .. m)
+    t["on_" .. m] = function(self, ...) refuse("Texture:" .. m); if h then return h(self, ...) end end
+  end
+  return t
+end
+local create = CreateFrame
+function CreateFrame(kind, name, parent, template)
+  local c = create(kind, name, parent, template)
+  if kind == "AuraContainer" then
+    CONTAINERS[#CONTAINERS + 1] = c
+    rawset(c, "groups", {})
+    local function ring_call(self, name) if rawget(self, "groups")["dispel"] then refuse("AuraContainer:" .. name) end end
+    c.on_AddAuraGroup = function(self, key, filter, spec)
+      if key == "dispel" then refuse("AuraContainer:AddAuraGroup") end
+      rawget(self, "groups")[key] = {filter = filter, spec = spec}
+      for i = 1, 3 do
+        local b = make_obj("Button")
+        if key == "dispel" then
+          b.on_CreateTexture = function() return ring_texture() end
+          b.on_ClearDispelTypeTextures = function() refuse("Button:ClearDispelTypeTextures") end
+          b.on_AddDispelTypeTexture = function(self, texture, options)
+            refuse("Button:AddDispelTypeTexture"); rawset(self, "dispel", {texture, options}) end
+        else
+          b.on_CreateTexture = function() return texture_obj("Texture") end
+        end
+        rawset(c, "buttons", rawget(c, "buttons") or {})
+        table.insert(rawget(c, "buttons"), b)
+        spec.initializeFrame(b)
+      end
+    end
+    for _, m in ipairs({"ClearAllPoints", "SetPoint", "SetFrameLevel"}) do
+      c["on_" .. m] = function(self) ring_call(self, m) end
+    end
+    c.on_SetEnabled = function(self, on) ring_call(self, "SetEnabled"); rawset(self, "enabled", on) end
+    c.on_Show = function(self) ring_call(self, "Show"); rawset(self, "visible", true) end
+    c.on_Hide = function(self) ring_call(self, "Hide"); rawset(self, "visible", false) end
+    c.on_SetUnit = function(self, unit) rawset(self, "unit", unit) end
+  end
+  return c
+end
+DB.enabled_buffs = false
+DB.highlight = true
+DB.highlight_style = "border"
+DB.highlight_filters = {"!H", "", "", ""}
+DB.highlight_filters_color_by_type = {true, false, false, false}
+DB.highlight_filters_custom_color = {{1, 1, 1, 1}, {1, 1, 1, 1}, {1, 1, 1, 1}, {1, 1, 1, 1}}
+-- Frame fields (lower-case keys) are plain values: nil until set.
+local frame_index = getmetatable(FRAME).__index
+getmetatable(FRAME).__index = function(t, k)
+  if type(k) == "string" and k:match("^%l") then return nil end
+  return frame_index(t, k)
+end
+FRAME.overlay = make_obj("Overlay")
+FRAME.overlay.on_GetFrameLevel = function() return 5 end
+function ring() for _, c in ipairs(CONTAINERS) do if rawget(c, "groups")["dispel"] then return c end end end
+"""
+
+
+def highlight_runtime():
+    L = runtime()
+    L.execute(AURA_STUBS)
+    L.execute(HIGHLIGHT_STUBS)
+    for rel in ("Modules/Aura/Highlight.lua", "Modules/Aura/Update.lua", "Modules/Aura/Forever.lua"):
+        load(L, rel)
+    L.execute("Aura:OnEnable()")
+    return L
+
+
+def lua_border(L):
+    """(texture path, rgb) of the Lua highlight on FRAME, or None."""
+    t = L.eval("rawget(FRAME, 'aura_highlight')")
+    if t is None:
+        return None
+    color = L.eval("rawget(FRAME.aura_highlight, 'color')")
+    return (L.eval("rawget(FRAME.aura_highlight, 'path')"), tuple(color.values()) if color else None)
+
+
+@case
+def aura_dispel_border_with_native_debuffs():
+    if not NEW:
+        return
+    border = r"Interface\AddOns\PitBull4\Modules\Aura\HighlightBorder"
+    thin = r"Interface\AddOns\PitBull4\Modules\Aura\HighlightThinBorder"
+
+    def refused(L):
+        return calls(L, "REFUSED:")
+
+    def visible(L):
+        return L.eval("ring() and rawget(ring(), 'visible')")
+
+    def path(L):
+        return L.eval("rawget(rawget(ring().buttons[1], 'dispel')[1], 'path')")
+
+    # Readable path (a filter the client cannot draw): border from the readable debuffs.
+    L = highlight_runtime()
+    L.execute("DB.highlight_filters[2] = '!J'; TEST_debuffs = {{isHarmful = true, dispelName = 'Magic'}}; Aura:UpdateAuras(FRAME)")
+    eq((L.eval("#CONTAINERS"), lua_border(L)), (1, (border, (0, 0, 1))), "readable: Magic border in the Magic colour, no ring")
+    L.execute("TEST_debuffs = {{isHarmful = true, dispelName = 'Curse'}}; Aura:UpdateAuras(FRAME)")
+    eq(lua_border(L), None, "debuff the player cannot dispel: no border")
+    L.execute("TEST_friend = false; TEST_debuffs = {{isHarmful = true, dispelName = 'Magic'}}; Aura:UpdateAuras(FRAME); TEST_friend = nil")
+    eq(lua_border(L), None, "enemy unit: no border")
+    L.execute("Aura:UpdateAuras(FRAME); TEST_restricted, TEST_secret = true, true; Aura:UpdateAuras(FRAME)")
+    eq((lua_border(L), L.eval("ring()")), (None, None), "readable filter in combat: secret debuffs give none, no ring made")
+    # Default filter: the ring, made and styled out of combat.
+    L = highlight_runtime()
+    L.execute("TEST_debuffs = {{isHarmful = true, dispelName = 'Magic'}}; Aura:UpdateAuras(FRAME)")
+    group = L.eval("rawget(ring(), 'groups')['dispel']")
+    eq((group.filter, group.spec.maxFrameCount, group.spec.layout.elementWidth), ("HARMFUL|RAID", 1, 1),
+       "one slot of debuffs the player can dispel")
+    eq((L.eval("rawget(ring(), 'enabled')"), visible(L), L.eval("rawget(ring(), 'unit')"), lua_border(L)),
+       (True, True, "target", None), "ring enabled, shown, on the unit; no second (Lua) border")
+    texture, options = (L.eval("rawget(ring().buttons[1], 'dispel')")[i] for i in (1, 2))
+    eq((texture.path, L.eval("function(t) return rawget(t, 'all_points') == FRAME end")(texture)), (border, True),
+       "dispel type texture = highlight texture over the whole frame")
+    magic = options.customDispelColorMap.Magic
+    eq((options.style, (magic.r, magic.g, magic.b), options.customDispelColorMap["None"].r),
+       ("PreserveAsset", (0, 0, 1), 1), "coloured by the client from the type colours")
+    # Combat: only unit and refresh calls; nothing refused, nothing reconfigured.
+    L.execute("TEST_restricted, TEST_secret = true, true; reset_calls(); Aura:UpdateAuras(FRAME); Aura:UpdateAuras(FRAME)")
+    eq((refused(L), visible(L), lua_border(L), calls(L, "AuraContainer:SetPoint")), (0, True, None, 0),
+       "restricted: ring keeps drawing, no set-up call")
+    L.execute("reset_calls(); FRAME.guid = 'Creature-2'; Aura:UpdateAuras(FRAME)")
+    eq((refused(L), calls(L, "AuraContainer:UpdateAllAuras") >= 1), (0, True), "new GUID in combat: refresh only")
+    L.execute("reset_calls(); FRAME.best_unit = 'focus'; Aura:UpdateAuras(FRAME)")
+    eq((refused(L), L.eval("rawget(ring(), 'unit')")), (0, "focus"), "new unit in combat: SetUnit only")
+    L.execute("FRAME.best_unit = 'target'; Aura:UpdateAuras(FRAME)")
+    # A settings change in combat waits; applied after combat.
+    L.execute("reset_calls(); DB.highlight_style = 'thinborder'; fire_config_change(); Aura:UpdateAuras(FRAME)")
+    eq((refused(L), path(L), visible(L)), (0, border, True), "restyle in combat is not tried")
+    L.execute("Aura:ClearAuras(FRAME)")
+    eq((refused(L), visible(L)), (0, True), "ClearAuras in combat waits")
+    L.execute("TEST_restricted, TEST_secret = false, false; reset_calls(); Aura:UpdateAuras(FRAME)")
+    eq((path(L), visible(L), refused(L)), (thin, True, 0), "after combat: new style applied")
+    L.execute("reset_calls(); Aura:UpdateAuras(FRAME)")
+    eq(calls(L, "AuraContainer:") - calls(L, "AuraContainer:UpdateAllAuras"), 0, "then nothing again")
+    # Out of combat changes: other filter -> ring hidden, readable border; highlight off -> none.
+    L.execute("DB.highlight_filters[2] = '!J'; fire_config_change(); Aura:UpdateAuras(FRAME)")
+    eq((visible(L), lua_border(L)), (False, (thin, (0, 0, 1))), "other filter: ring hidden, readable border")
+    L.execute("DB.highlight_filters[2] = ''; fire_config_change(); Aura:UpdateAuras(FRAME)")
+    eq((visible(L), lua_border(L)), (True, None), "back to the dispel filter: ring again")
+    L.execute("DB.highlight = false; Aura:UpdateAuras(FRAME)")
+    eq((visible(L), lua_border(L)), (False, None), "highlight off")
+    L.execute("DB.highlight = true; Aura:UpdateAuras(FRAME); Aura:ClearAuras(FRAME)")
+    eq(visible(L), False, "ClearAuras out of combat hides the ring")
+    # First update in combat (no ring yet): none made; made after combat.
+    L = highlight_runtime()
+    L.execute("TEST_debuffs = {{isHarmful = true, dispelName = 'Magic'}}; TEST_restricted, TEST_secret = true, true; Aura:UpdateAuras(FRAME)")
+    eq((L.eval("ring()"), refused(L), lua_border(L)), (None, 0, None), "first update in combat: no ring, nothing refused")
+    L.execute("TEST_restricted, TEST_secret = false, false; Aura:UpdateAuras(FRAME)")
+    eq(visible(L), True, "made after combat")
+
+
 # Item 2 — LuaTexts ---------------------------------------------------------------
 
 LT_STUBS = r"""
