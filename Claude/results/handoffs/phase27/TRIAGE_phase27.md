@@ -140,3 +140,21 @@ Report: `iter_5/audit_log-76.md` (C0 · M1 · m4). Work A changed no code (readi
 | M1 | CLAUDE_REVIEW.md:51, :71 cite 「19절 (c)」「(d)」 but §19 bullets have no letters | `grep -c "([a-f])" phase27-game-check.md` = 0; lines 51/71 quoted confirmed | confirmed; plain wording fix by master (label → bullet name 「단축바 1–3 둘레 틀」, 「상태띠 글자」 · bullets at :179, :180) · what/why: point to the bullet by its own title so the reader opens the right item · no re-check needed (word substitution) |
 
 Minor 1–4 → final report. Already decided (added): Codex index files stay as Codex wrote them; Claude's note beside them is the correction (R252).
+
+## Step 77 — Codex decoration brief (work A a2a415ded67a80c0c, review B a2416c4f78dd10923, P5 ②) — master triage 2026-11-26 20:05
+
+Report: `iter_5/audit_log-77.md` (C1 · M2 · m2). Master checked brief :52, :86 and `paint.py:14`, :383, :626, :633 — quotes match.
+
+| No. | Finding | Decision (what · why) |
+|---|---|---|
+| C1 | alpha frozen for every part except `band_cap_*` → no room for the old ornaments (sizes ~90–160 px) | confirmed 중대. Fix: add an optional per-theme **ornament layer** — new TGA parts Codex draws freely (shape, alpha) at named anchors (screen left/right end, each divider top and foot, chat/minimap panel outer corners), size limits per resolution, may overhang the band body and borders, must not cover chat message areas, bar-surround inner rect, minimap inner rect or the status text row; frame parts keep their alpha. Placement code = Claude after Codex returns (R162). Why: user wants decoration back (R252 ③) while the structure stays fixed |
+| M2a | band body above the bars closed | confirmed. Fix: allow sparse trim in the band body outside the bar surround, most of the body stays see-through (default ≥ 75 % alpha 0 — R252 ② 「비치는게 더 좋다」); user may change (final report) |
+| M2b | status zone RGB frozen | confirmed. Fix: colour-only motifs allowed in the α162 zone, alpha unchanged, low contrast so status text stays readable (game check §19) |
+| M3 | copied tools need `geometry.json` (and `catalogue_report.json`) in the 29 folder | confirmed. Fix: brief tells Codex to copy those two files from 28 into 29 as frozen inputs before running; 28 folder untouched |
+
+Minor 1–2 → final report (not fixed). Same work A fixes all in one change; same review B re-checks changed units.
+
+### Step 77 re-check 1 (20:18) — C0 · M1 · m3 (report in chat transcript; N1 skyborne-horde §4 row :132 does not fit; minor: per-pixel diff needs old TGA, luminance pixel set, manifest path base)
+- N1 confirmed by master (anchor boxes vs action inner rect numbers quoted in report). Decision: keep action-inner forbidden rect; rewrite only that §4 row (same A, fix round 2). Trend C+M: 3 → 1.
+
+### Step 77 re-check 2 (20:24) — C0 · M0 · m1 (y 850–856 hidden under the surround ring — minor, final report). Converged: C+M 3 → 1 → 0.
