@@ -1,0 +1,685 @@
+{
+  "schema": "devil-forever-part-art/1",
+  "theme": "devil",
+  "source_geometry_sha256": "dcb09f0e1c7c64516e3f7630f77b4ce5a9e1be08f285103a635c04f2e27e44ac",
+  "tint": [
+    12,
+    15,
+    18,
+    92
+  ],
+  "parts": [
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/fhd/band_cap_left.tga",
+      "sha256": "caa48809b7d2f91fabd06ed031ac560480e1e0e1968535f0851f311acc031a58",
+      "preset": "fhd",
+      "part": "band_cap_left",
+      "size": {
+        "canvasWidth": 64,
+        "height": 124,
+        "canvasHeight": 128,
+        "width": 48
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/fhd/band_cap_right.tga",
+      "sha256": "eeab2d975c7bf9a77f79be523051702b7c10e745548b4ec2b789b978e7ab6705",
+      "preset": "fhd",
+      "part": "band_cap_right",
+      "size": {
+        "canvasWidth": 64,
+        "height": 124,
+        "canvasHeight": 128,
+        "width": 48
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/fhd/band_fill.tga",
+      "sha256": "9dac4adcf6afbb6850853f3f2c58423000b3f6f530608c01a5fd91365478f90d",
+      "preset": "fhd",
+      "part": "band_fill",
+      "size": {
+        "canvasWidth": 256,
+        "tile": "x",
+        "height": 124,
+        "canvasHeight": 128,
+        "width": 256
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/fhd/deck_cap_left.tga",
+      "sha256": "fb39242271d134462b4085a4520f1e0f2feefc42047e717826f86a6dc99f8d81",
+      "preset": "fhd",
+      "part": "deck_cap_left",
+      "size": {
+        "canvasWidth": 64,
+        "height": 214,
+        "canvasHeight": 256,
+        "width": 48
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/fhd/deck_cap_right.tga",
+      "sha256": "06947520e361e9fee50f215ebe20c119b54606947c3a017423419cd3ef5c455a",
+      "preset": "fhd",
+      "part": "deck_cap_right",
+      "size": {
+        "canvasWidth": 64,
+        "height": 214,
+        "canvasHeight": 256,
+        "width": 48
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/fhd/deck_fill.tga",
+      "sha256": "3b327a3c53c46f042b6333cf7ba1364a75ca84459f992a23b9132d00ffad8ef5",
+      "preset": "fhd",
+      "part": "deck_fill",
+      "size": {
+        "canvasWidth": 256,
+        "tile": "x",
+        "height": 214,
+        "canvasHeight": 256,
+        "width": 256
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/fhd/deck_joint.tga",
+      "sha256": "0288bd7b9aa3f02b51a217d3bbbc56f5291588901b0c5d8dc248469170c0fa91",
+      "preset": "fhd",
+      "part": "deck_joint",
+      "size": {
+        "canvasWidth": 16,
+        "height": 214,
+        "canvasHeight": 256,
+        "width": 16
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/fhd/rivet.tga",
+      "sha256": "bb2707abce10b1f2bb50db57e656e959162da12db54291803c79d32e68442e4e",
+      "preset": "fhd",
+      "part": "rivet",
+      "size": {
+        "canvasWidth": 8,
+        "height": 8,
+        "canvasHeight": 8,
+        "width": 8
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/fhd/surround_corner_tl.tga",
+      "sha256": "d33f068705dabfecbe2d643b3fe261706debc56e4e342de355c2828b6df67c72",
+      "preset": "fhd",
+      "part": "surround_corner_tl",
+      "size": {
+        "canvasWidth": 8,
+        "height": 6,
+        "canvasHeight": 8,
+        "width": 6
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/fhd/surround_corner_tr.tga",
+      "sha256": "80ceb676161f466f4e58fc9e528bcf52922d41059e882c94a95c93900474869c",
+      "preset": "fhd",
+      "part": "surround_corner_tr",
+      "size": {
+        "canvasWidth": 8,
+        "height": 6,
+        "canvasHeight": 8,
+        "width": 6
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/fhd/surround_corner_bl.tga",
+      "sha256": "bae450be912d704e77e55fa22e3b5c86e73ea743e3137eaf91e0ffed84faca9e",
+      "preset": "fhd",
+      "part": "surround_corner_bl",
+      "size": {
+        "canvasWidth": 8,
+        "height": 6,
+        "canvasHeight": 8,
+        "width": 6
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/fhd/surround_corner_br.tga",
+      "sha256": "38e5f34cfb52aff2df9705fb4fb1eb96410061f7fdcf65548644727b46b85dfa",
+      "preset": "fhd",
+      "part": "surround_corner_br",
+      "size": {
+        "canvasWidth": 8,
+        "height": 6,
+        "canvasHeight": 8,
+        "width": 6
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/fhd/surround_edge_top.tga",
+      "sha256": "4eddb68ac82910bcb69ee9d19a1116a9e2c47f1959284fa9b85b5c45115cb4cb",
+      "preset": "fhd",
+      "part": "surround_edge_top",
+      "size": {
+        "canvasWidth": 64,
+        "tile": "x",
+        "height": 6,
+        "canvasHeight": 8,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/fhd/surround_edge_bottom.tga",
+      "sha256": "1750f0648401de8382c5b99da3939decbc0752e7d2f3523aac553e6830ade3b2",
+      "preset": "fhd",
+      "part": "surround_edge_bottom",
+      "size": {
+        "canvasWidth": 64,
+        "tile": "x",
+        "height": 6,
+        "canvasHeight": 8,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/fhd/surround_edge_left.tga",
+      "sha256": "f16857b2d8a9936c255911c8487452e40a755208814dce47d5348889090e6e4d",
+      "preset": "fhd",
+      "part": "surround_edge_left",
+      "size": {
+        "canvasWidth": 8,
+        "tile": "y",
+        "height": 64,
+        "canvasHeight": 64,
+        "width": 6
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/fhd/surround_edge_right.tga",
+      "sha256": "5804657f3a5b21679bec9042cb74cf642e2c6a783aeb4fc481c7a5113a66bc5f",
+      "preset": "fhd",
+      "part": "surround_edge_right",
+      "size": {
+        "canvasWidth": 8,
+        "tile": "y",
+        "height": 64,
+        "canvasHeight": 64,
+        "width": 6
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/qhd/band_cap_left.tga",
+      "sha256": "22728d82a985d26e9ad938732d9a42944adc8e1cc6fd11fa722dcc1b5a4a98ff",
+      "preset": "qhd",
+      "part": "band_cap_left",
+      "size": {
+        "canvasWidth": 64,
+        "height": 144,
+        "canvasHeight": 256,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/qhd/band_cap_right.tga",
+      "sha256": "e8665b1df10c107d18a4d00d8eecab942fd6e914f7e3942ab78498d8708f8092",
+      "preset": "qhd",
+      "part": "band_cap_right",
+      "size": {
+        "canvasWidth": 64,
+        "height": 144,
+        "canvasHeight": 256,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/qhd/band_fill.tga",
+      "sha256": "cc9b9eba93bb1bffee5d5208a6e29a7897cd259d2dd568e313944da00f9d62d2",
+      "preset": "qhd",
+      "part": "band_fill",
+      "size": {
+        "canvasWidth": 256,
+        "tile": "x",
+        "height": 144,
+        "canvasHeight": 256,
+        "width": 256
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/qhd/deck_cap_left.tga",
+      "sha256": "0722d8707acf7f2ee9f08f368beae9943014ad36aff5e37d3b24b4648d7c9f8d",
+      "preset": "qhd",
+      "part": "deck_cap_left",
+      "size": {
+        "canvasWidth": 64,
+        "height": 248,
+        "canvasHeight": 256,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/qhd/deck_cap_right.tga",
+      "sha256": "f28fdce618fed18a241483b931fe9937dd57896a144416c41f6b28c15e18dd17",
+      "preset": "qhd",
+      "part": "deck_cap_right",
+      "size": {
+        "canvasWidth": 64,
+        "height": 248,
+        "canvasHeight": 256,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/qhd/deck_fill.tga",
+      "sha256": "3b45835354c192cf652052935011811c76d10cb3ec1ca881d5d6769835fa9b9f",
+      "preset": "qhd",
+      "part": "deck_fill",
+      "size": {
+        "canvasWidth": 256,
+        "tile": "x",
+        "height": 248,
+        "canvasHeight": 256,
+        "width": 256
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/qhd/deck_joint.tga",
+      "sha256": "0b0b3f88c7cf89d34585c1e5f9f43d3566ba8cdf2ce152fd7c2c8045e943d9f0",
+      "preset": "qhd",
+      "part": "deck_joint",
+      "size": {
+        "canvasWidth": 32,
+        "height": 248,
+        "canvasHeight": 256,
+        "width": 20
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/qhd/rivet.tga",
+      "sha256": "d4d0b19006a7890fb969f0c17ddf18d1d6a85cb6712bf741bfc0441cb4b92dcd",
+      "preset": "qhd",
+      "part": "rivet",
+      "size": {
+        "canvasWidth": 16,
+        "height": 10,
+        "canvasHeight": 16,
+        "width": 10
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/qhd/surround_corner_tl.tga",
+      "sha256": "24b496d788b58684ec4806dc41cdef2cae1bb914efeeeb7ab7b7ef731690f108",
+      "preset": "qhd",
+      "part": "surround_corner_tl",
+      "size": {
+        "canvasWidth": 8,
+        "height": 8,
+        "canvasHeight": 8,
+        "width": 8
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/qhd/surround_corner_tr.tga",
+      "sha256": "0babc5424077060cdef61e300a4900c608d48809e563b774a9b5332891e80da7",
+      "preset": "qhd",
+      "part": "surround_corner_tr",
+      "size": {
+        "canvasWidth": 8,
+        "height": 8,
+        "canvasHeight": 8,
+        "width": 8
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/qhd/surround_corner_bl.tga",
+      "sha256": "19dc7c44529836c4f9ce99a40ea9e4f63ac9e33b901f07a8dfa40df86dce9a58",
+      "preset": "qhd",
+      "part": "surround_corner_bl",
+      "size": {
+        "canvasWidth": 8,
+        "height": 8,
+        "canvasHeight": 8,
+        "width": 8
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/qhd/surround_corner_br.tga",
+      "sha256": "664940c0c289d81dc0b6d08ef5c3bc391dddd2d65275b7fe41c1f3b39673001e",
+      "preset": "qhd",
+      "part": "surround_corner_br",
+      "size": {
+        "canvasWidth": 8,
+        "height": 8,
+        "canvasHeight": 8,
+        "width": 8
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/qhd/surround_edge_top.tga",
+      "sha256": "bde8c25b3ca507d538f343507594436881a7c77a829f8eb2a36123ada831741c",
+      "preset": "qhd",
+      "part": "surround_edge_top",
+      "size": {
+        "canvasWidth": 64,
+        "tile": "x",
+        "height": 8,
+        "canvasHeight": 8,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/qhd/surround_edge_bottom.tga",
+      "sha256": "73f5be9dd79c4785794cbf7ddc4fe55572a029ff9d1a2d6281a4138534264904",
+      "preset": "qhd",
+      "part": "surround_edge_bottom",
+      "size": {
+        "canvasWidth": 64,
+        "tile": "x",
+        "height": 8,
+        "canvasHeight": 8,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/qhd/surround_edge_left.tga",
+      "sha256": "2480302accf6c769c1f8d7c58ccb914b2d60f1450bdb3f55180e99f14abed725",
+      "preset": "qhd",
+      "part": "surround_edge_left",
+      "size": {
+        "canvasWidth": 8,
+        "tile": "y",
+        "height": 64,
+        "canvasHeight": 64,
+        "width": 8
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/qhd/surround_edge_right.tga",
+      "sha256": "a5b766a3dc0e5f389e55644e273c9c00ae5b59cd685ae6e768515734aa48d76b",
+      "preset": "qhd",
+      "part": "surround_edge_right",
+      "size": {
+        "canvasWidth": 8,
+        "tile": "y",
+        "height": 64,
+        "canvasHeight": 64,
+        "width": 8
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/uhd/band_cap_left.tga",
+      "sha256": "8c6325376726ab0b41c0743ef1d73f66c23e47d6a6d8b3b0de1d00a423d356cc",
+      "preset": "uhd",
+      "part": "band_cap_left",
+      "size": {
+        "canvasWidth": 128,
+        "height": 204,
+        "canvasHeight": 256,
+        "width": 96
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/uhd/band_cap_right.tga",
+      "sha256": "b0642c68c66a42c869cbe6a684815dfb352bedec944beae9a168ac96e32d027a",
+      "preset": "uhd",
+      "part": "band_cap_right",
+      "size": {
+        "canvasWidth": 128,
+        "height": 204,
+        "canvasHeight": 256,
+        "width": 96
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/uhd/band_fill.tga",
+      "sha256": "33639a78bb89175239cac6d1e906822e7fd959e5e50ed2206dd4e99bf9e5b729",
+      "preset": "uhd",
+      "part": "band_fill",
+      "size": {
+        "canvasWidth": 256,
+        "tile": "x",
+        "height": 204,
+        "canvasHeight": 256,
+        "width": 256
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/uhd/deck_cap_left.tga",
+      "sha256": "717defae57961c3a99c4c7b71e52d691b0548295ef21e46697b536d9a267f2b9",
+      "preset": "uhd",
+      "part": "deck_cap_left",
+      "size": {
+        "canvasWidth": 128,
+        "height": 332,
+        "canvasHeight": 512,
+        "width": 96
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/uhd/deck_cap_right.tga",
+      "sha256": "09f59352587860322440490b7846d270d73ff75d44aa139c615f2ff9b8a056ce",
+      "preset": "uhd",
+      "part": "deck_cap_right",
+      "size": {
+        "canvasWidth": 128,
+        "height": 332,
+        "canvasHeight": 512,
+        "width": 96
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/uhd/deck_fill.tga",
+      "sha256": "01fee61eac450efa42f8a81c403b8768d8a1158962548e949d08d552d0d043b1",
+      "preset": "uhd",
+      "part": "deck_fill",
+      "size": {
+        "canvasWidth": 256,
+        "tile": "x",
+        "height": 332,
+        "canvasHeight": 512,
+        "width": 256
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/uhd/deck_joint.tga",
+      "sha256": "9beb2f6de357ae7b7b906ed7ef081dfcd563aba54b0f6e435327cf0d1fb964ec",
+      "preset": "uhd",
+      "part": "deck_joint",
+      "size": {
+        "canvasWidth": 32,
+        "height": 332,
+        "canvasHeight": 512,
+        "width": 32
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/uhd/rivet.tga",
+      "sha256": "8495a1d0a6973d36f22bf65a1c86bec11c7a17c6dff9a4ac0f3cbd25ba036c33",
+      "preset": "uhd",
+      "part": "rivet",
+      "size": {
+        "canvasWidth": 16,
+        "height": 16,
+        "canvasHeight": 16,
+        "width": 16
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/uhd/surround_corner_tl.tga",
+      "sha256": "11dfbc67c44f9b3abc7cf5a47d8025031d8a7db9c6d9517bd2f6fce0e965f557",
+      "preset": "uhd",
+      "part": "surround_corner_tl",
+      "size": {
+        "canvasWidth": 16,
+        "height": 12,
+        "canvasHeight": 16,
+        "width": 12
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/uhd/surround_corner_tr.tga",
+      "sha256": "7956099e50ce55eaca3cae48adf75c55d36eeec58d286504003f650b008191fd",
+      "preset": "uhd",
+      "part": "surround_corner_tr",
+      "size": {
+        "canvasWidth": 16,
+        "height": 12,
+        "canvasHeight": 16,
+        "width": 12
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/uhd/surround_corner_bl.tga",
+      "sha256": "76b960af15f239ea1ccdb4d3ee2e78f4c515c59b8318816f2025a2f352f2904c",
+      "preset": "uhd",
+      "part": "surround_corner_bl",
+      "size": {
+        "canvasWidth": 16,
+        "height": 12,
+        "canvasHeight": 16,
+        "width": 12
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/uhd/surround_corner_br.tga",
+      "sha256": "800bbe86a13774d51d4e25b2fbbd521b14247b76a45c5fb4665356f19bfae14d",
+      "preset": "uhd",
+      "part": "surround_corner_br",
+      "size": {
+        "canvasWidth": 16,
+        "height": 12,
+        "canvasHeight": 16,
+        "width": 12
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/uhd/surround_edge_top.tga",
+      "sha256": "c5d2cd41b44b1074d2e1eb9b77a44afe6a9f3565440e907a4fbf6bb91bcae4b2",
+      "preset": "uhd",
+      "part": "surround_edge_top",
+      "size": {
+        "canvasWidth": 64,
+        "tile": "x",
+        "height": 12,
+        "canvasHeight": 16,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/uhd/surround_edge_bottom.tga",
+      "sha256": "0b681b29efadb08a3efcb04b1dfca4587ee18cfd0c29e25b7b48f2363080dfad",
+      "preset": "uhd",
+      "part": "surround_edge_bottom",
+      "size": {
+        "canvasWidth": 64,
+        "tile": "x",
+        "height": 12,
+        "canvasHeight": 16,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/uhd/surround_edge_left.tga",
+      "sha256": "aa517526006640e444560b96324ab834d9b422c6d184814df1ff18fbb52ee705",
+      "preset": "uhd",
+      "part": "surround_edge_left",
+      "size": {
+        "canvasWidth": 16,
+        "tile": "y",
+        "height": 64,
+        "canvasHeight": 64,
+        "width": 12
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/uhd/surround_edge_right.tga",
+      "sha256": "d821ed9df0fb2fcbe13431733e3206fd4c8676438db27a9982ace1ca7eade4a5",
+      "preset": "uhd",
+      "part": "surround_edge_right",
+      "size": {
+        "canvasWidth": 16,
+        "tile": "y",
+        "height": 64,
+        "canvasHeight": 64,
+        "width": 12
+      }
+    }
+  ],
+  "rendered": {
+    "fhd": {
+      "screen": [
+        1920,
+        1080
+      ],
+      "placements": 96
+    },
+    "qhd": {
+      "screen": [
+        2560,
+        1440
+      ],
+      "placements": 108
+    },
+    "uhd": {
+      "screen": [
+        3840,
+        2160
+      ],
+      "placements": 148
+    }
+  },
+  "checks": {
+    "fhd": {
+      "interior_tint": [
+        12,
+        15,
+        18,
+        92
+      ],
+      "panels": 3,
+      "shared_width": 14,
+      "border": 6,
+      "native_size": [
+        1920,
+        1080
+      ],
+      "all_placements_one_texel_per_pixel": true,
+      "rivet_alpha_axes_equal": true
+    },
+    "qhd": {
+      "interior_tint": [
+        12,
+        15,
+        18,
+        92
+      ],
+      "panels": 3,
+      "shared_width": 18,
+      "border": 8,
+      "native_size": [
+        2560,
+        1440
+      ],
+      "all_placements_one_texel_per_pixel": true,
+      "rivet_alpha_axes_equal": true
+    },
+    "uhd": {
+      "interior_tint": [
+        12,
+        15,
+        18,
+        92
+      ],
+      "panels": 3,
+      "shared_width": 26,
+      "border": 12,
+      "native_size": [
+        3840,
+        2160
+      ],
+      "all_placements_one_texel_per_pixel": true,
+      "rivet_alpha_axes_equal": true
+    }
+  },
+  "runtime_registered": false,
+  "game_observed": false
+}
