@@ -1,0 +1,886 @@
+{
+  "schema": "devil-forever-part-art/1",
+  "theme": "dwarf",
+  "source_geometry_sha256": "dcb09f0e1c7c64516e3f7630f77b4ce5a9e1be08f285103a635c04f2e27e44ac",
+  "palette": {
+    "metal": [
+      127,
+      87,
+      50
+    ],
+    "light": [
+      203,
+      153,
+      86
+    ],
+    "dark": [
+      37,
+      38,
+      39
+    ],
+    "accent": [
+      80,
+      89,
+      95
+    ],
+    "tint": [
+      26,
+      20,
+      15,
+      92
+    ],
+    "motif": "rune",
+    "grain": "stone"
+  },
+  "tint": [
+    26,
+    20,
+    15,
+    92
+  ],
+  "parts": [
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/fhd/band_cap_left.tga",
+      "sha256": "dc6fcce26a1e04ee218213a5cc21b3aeafc5dded27be2ba0db05335597614a9f",
+      "preset": "fhd",
+      "part": "band_cap_left",
+      "size": {
+        "canvasWidth": 64,
+        "height": 124,
+        "canvasHeight": 128,
+        "width": 48
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/fhd/band_cap_right.tga",
+      "sha256": "8d1899f04361a203aafcb4d9ee6712144dd29254f3eefe0c1085770fd51e1b1e",
+      "preset": "fhd",
+      "part": "band_cap_right",
+      "size": {
+        "canvasWidth": 64,
+        "height": 124,
+        "canvasHeight": 128,
+        "width": 48
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/fhd/band_fill.tga",
+      "sha256": "4b26cd44039973152e001dad1008963070e6ce03cad93d826b9f1f28e2f1d2d2",
+      "preset": "fhd",
+      "part": "band_fill",
+      "size": {
+        "canvasWidth": 256,
+        "tile": "x",
+        "height": 124,
+        "canvasHeight": 128,
+        "width": 256
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/fhd/deck_cap_left.tga",
+      "sha256": "1efb24d41c455d0e28ec54a2c3fb8d6a90629ad12cabf85550234f95d9f9080d",
+      "preset": "fhd",
+      "part": "deck_cap_left",
+      "size": {
+        "canvasWidth": 64,
+        "height": 214,
+        "canvasHeight": 256,
+        "width": 48
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/fhd/deck_cap_right.tga",
+      "sha256": "e44214d7f2681ab2fef57ad89c6c4a914acd5fabd3937e44f017282292b57374",
+      "preset": "fhd",
+      "part": "deck_cap_right",
+      "size": {
+        "canvasWidth": 64,
+        "height": 214,
+        "canvasHeight": 256,
+        "width": 48
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/fhd/deck_fill.tga",
+      "sha256": "ddb97aa69e51b1d9eb179c774619c72d3ddf17fa271709b2fc1083ef46b222de",
+      "preset": "fhd",
+      "part": "deck_fill",
+      "size": {
+        "canvasWidth": 256,
+        "tile": "x",
+        "height": 214,
+        "canvasHeight": 256,
+        "width": 256
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/fhd/deck_joint.tga",
+      "sha256": "b4266735c3cff6d7e2610efa7883eda6ea75065d19ddbe1f483fd7479a5f65d2",
+      "preset": "fhd",
+      "part": "deck_joint",
+      "size": {
+        "canvasWidth": 16,
+        "height": 214,
+        "canvasHeight": 256,
+        "width": 16
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/fhd/rivet.tga",
+      "sha256": "c0efb384d45dc8ea83d903e95c06080aae6af7a5d3354f81d641288d9c2eee5c",
+      "preset": "fhd",
+      "part": "rivet",
+      "size": {
+        "canvasWidth": 8,
+        "height": 8,
+        "canvasHeight": 8,
+        "width": 8
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/fhd/surround_corner_tl.tga",
+      "sha256": "8665e4237c023f8ff268a7e897491a80ab0ef62fc72eaf9461d3f87a4efd1954",
+      "preset": "fhd",
+      "part": "surround_corner_tl",
+      "size": {
+        "canvasWidth": 8,
+        "height": 6,
+        "canvasHeight": 8,
+        "width": 6
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/fhd/surround_corner_tr.tga",
+      "sha256": "a025fa6ca49e935e904ab9756b2ceebc0c64459d4247b79182dc5a102c23c282",
+      "preset": "fhd",
+      "part": "surround_corner_tr",
+      "size": {
+        "canvasWidth": 8,
+        "height": 6,
+        "canvasHeight": 8,
+        "width": 6
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/fhd/surround_corner_bl.tga",
+      "sha256": "aa4f4877417a5dbcb23bf54db5eff9752eefa8a12ec7135f821bf34ed397690f",
+      "preset": "fhd",
+      "part": "surround_corner_bl",
+      "size": {
+        "canvasWidth": 8,
+        "height": 6,
+        "canvasHeight": 8,
+        "width": 6
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/fhd/surround_corner_br.tga",
+      "sha256": "2847f0da0fbf5a4766eed5d41e00fc015e8eddf49e5de0354d61c06aa8537d01",
+      "preset": "fhd",
+      "part": "surround_corner_br",
+      "size": {
+        "canvasWidth": 8,
+        "height": 6,
+        "canvasHeight": 8,
+        "width": 6
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/fhd/surround_edge_top.tga",
+      "sha256": "d0f3118d892cc630209748bf38b877280c737b213f47eb93b0c4679a7a09ecd4",
+      "preset": "fhd",
+      "part": "surround_edge_top",
+      "size": {
+        "canvasWidth": 64,
+        "tile": "x",
+        "height": 6,
+        "canvasHeight": 8,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/fhd/surround_edge_bottom.tga",
+      "sha256": "36f762d3566ca82b2d7ed6d5693b03b751132913fdafb6e4d6cf23cf5438587e",
+      "preset": "fhd",
+      "part": "surround_edge_bottom",
+      "size": {
+        "canvasWidth": 64,
+        "tile": "x",
+        "height": 6,
+        "canvasHeight": 8,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/fhd/surround_edge_left.tga",
+      "sha256": "d75ae3e0202b8c5bd5c4777f1284c2f91cdd1677d8206b6df588f11bd66a9a50",
+      "preset": "fhd",
+      "part": "surround_edge_left",
+      "size": {
+        "canvasWidth": 8,
+        "tile": "y",
+        "height": 64,
+        "canvasHeight": 64,
+        "width": 6
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/fhd/surround_edge_right.tga",
+      "sha256": "1d63e0ec46f4a231d67268633d60d9e88141d46fe31f31a2e963e6b88433f4a3",
+      "preset": "fhd",
+      "part": "surround_edge_right",
+      "size": {
+        "canvasWidth": 8,
+        "tile": "y",
+        "height": 64,
+        "canvasHeight": 64,
+        "width": 6
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/fhd/deck_crest.tga",
+      "sha256": "73fc5a7ce61b894b97c73c150a4b491477aceed4e8470bc5953a958662faa36c",
+      "preset": "fhd",
+      "part": "deck_crest",
+      "size": {
+        "canvasWidth": 128,
+        "height": 128,
+        "canvasHeight": 128,
+        "width": 128
+      },
+      "source": {
+        "path": "Collection/AddOns/DevilForever_Appearance/Themes/Crests/dwarf.tga",
+        "sha256": "f3dbddd040718bf67010b4f85fd96185e50a5ccc3b13e87bb4322d80cb2f0475",
+        "source_alpha_bbox": [
+          23,
+          3,
+          232,
+          254
+        ],
+        "cropped_size": [
+          209,
+          251
+        ],
+        "resized_size": [
+          107,
+          128
+        ],
+        "packed_size": [
+          106,
+          128
+        ],
+        "uniform_scale": 0.5099601593625498,
+        "max_alpha": 55
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/qhd/band_cap_left.tga",
+      "sha256": "c3038d8b7d99c21372232f68ea3e69b46091473cb0d16a0ddc14ff8d92cbca44",
+      "preset": "qhd",
+      "part": "band_cap_left",
+      "size": {
+        "canvasWidth": 64,
+        "height": 144,
+        "canvasHeight": 256,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/qhd/band_cap_right.tga",
+      "sha256": "5247fcc5f952a8d5fb5caaacaf7761b71b4d6b4ee94d26ae16cd8a4fbb03ad51",
+      "preset": "qhd",
+      "part": "band_cap_right",
+      "size": {
+        "canvasWidth": 64,
+        "height": 144,
+        "canvasHeight": 256,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/qhd/band_fill.tga",
+      "sha256": "56e4a4422c2c8e645e670df2871017e2ccd08cc3303a53671b195f6bc5b1cca5",
+      "preset": "qhd",
+      "part": "band_fill",
+      "size": {
+        "canvasWidth": 256,
+        "tile": "x",
+        "height": 144,
+        "canvasHeight": 256,
+        "width": 256
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/qhd/deck_cap_left.tga",
+      "sha256": "528ab504d320c1e71c69a37074f7ea241551e580f6f47aac02accfce144285e7",
+      "preset": "qhd",
+      "part": "deck_cap_left",
+      "size": {
+        "canvasWidth": 64,
+        "height": 248,
+        "canvasHeight": 256,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/qhd/deck_cap_right.tga",
+      "sha256": "ba1dace6538c4e5018fc8e3ae965bc63bafb1edfc136d1659eb7c9f99c11f332",
+      "preset": "qhd",
+      "part": "deck_cap_right",
+      "size": {
+        "canvasWidth": 64,
+        "height": 248,
+        "canvasHeight": 256,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/qhd/deck_fill.tga",
+      "sha256": "074b1230391b6bbb724e1201da468bf648e17648d063aba5ffbbcdea2b7f3e5f",
+      "preset": "qhd",
+      "part": "deck_fill",
+      "size": {
+        "canvasWidth": 256,
+        "tile": "x",
+        "height": 248,
+        "canvasHeight": 256,
+        "width": 256
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/qhd/deck_joint.tga",
+      "sha256": "416bd0165c84110489bb4b54037e642835d5850c73a8c924a2becbe7c79912f3",
+      "preset": "qhd",
+      "part": "deck_joint",
+      "size": {
+        "canvasWidth": 32,
+        "height": 248,
+        "canvasHeight": 256,
+        "width": 20
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/qhd/rivet.tga",
+      "sha256": "929f6cdb93a86f9bf60cfd8ece924dee7fbf03f0b34a187a57c499c3b3360da5",
+      "preset": "qhd",
+      "part": "rivet",
+      "size": {
+        "canvasWidth": 16,
+        "height": 10,
+        "canvasHeight": 16,
+        "width": 10
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/qhd/surround_corner_tl.tga",
+      "sha256": "5c2ab32938636ce819640c16ff8b0d9009fa8a3e1fa34207bb12ddbd3607ca06",
+      "preset": "qhd",
+      "part": "surround_corner_tl",
+      "size": {
+        "canvasWidth": 8,
+        "height": 8,
+        "canvasHeight": 8,
+        "width": 8
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/qhd/surround_corner_tr.tga",
+      "sha256": "5ee2c035c07dac255d94f411598b94c0400ed4fe3e2e3519a2326985b2564193",
+      "preset": "qhd",
+      "part": "surround_corner_tr",
+      "size": {
+        "canvasWidth": 8,
+        "height": 8,
+        "canvasHeight": 8,
+        "width": 8
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/qhd/surround_corner_bl.tga",
+      "sha256": "4076e14d8fbc80eb943133e4cad95046e144e48e3949fcf63df03caf4b0516e4",
+      "preset": "qhd",
+      "part": "surround_corner_bl",
+      "size": {
+        "canvasWidth": 8,
+        "height": 8,
+        "canvasHeight": 8,
+        "width": 8
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/qhd/surround_corner_br.tga",
+      "sha256": "64d609ac9ab5cf16b702e3ec92348e5521466f88fb3ba2568c11826525ad6f3e",
+      "preset": "qhd",
+      "part": "surround_corner_br",
+      "size": {
+        "canvasWidth": 8,
+        "height": 8,
+        "canvasHeight": 8,
+        "width": 8
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/qhd/surround_edge_top.tga",
+      "sha256": "f21ca95cd7bc86cbf80387749d061e0ff2fde39ca57153850cbe2dfe6384aad4",
+      "preset": "qhd",
+      "part": "surround_edge_top",
+      "size": {
+        "canvasWidth": 64,
+        "tile": "x",
+        "height": 8,
+        "canvasHeight": 8,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/qhd/surround_edge_bottom.tga",
+      "sha256": "c717bb42f2d4e32b8acad65615d1ae2556b60226f28e145ea07b5144aa5881e1",
+      "preset": "qhd",
+      "part": "surround_edge_bottom",
+      "size": {
+        "canvasWidth": 64,
+        "tile": "x",
+        "height": 8,
+        "canvasHeight": 8,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/qhd/surround_edge_left.tga",
+      "sha256": "8059f5e5f55b64260e1e47c93874c6402ccb64df9bcc63f1a65bc5ad03cb2faf",
+      "preset": "qhd",
+      "part": "surround_edge_left",
+      "size": {
+        "canvasWidth": 8,
+        "tile": "y",
+        "height": 64,
+        "canvasHeight": 64,
+        "width": 8
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/qhd/surround_edge_right.tga",
+      "sha256": "b9df332f53a4aff183ae6d7b89e9019ac1c2f7c085b12bb4c0813a54a53c6bad",
+      "preset": "qhd",
+      "part": "surround_edge_right",
+      "size": {
+        "canvasWidth": 8,
+        "tile": "y",
+        "height": 64,
+        "canvasHeight": 64,
+        "width": 8
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/qhd/deck_crest.tga",
+      "sha256": "5d269aae645efdad54e04c48b7ef9cd2447507489ec96f0beda7555567833fe6",
+      "preset": "qhd",
+      "part": "deck_crest",
+      "size": {
+        "canvasWidth": 256,
+        "height": 160,
+        "canvasHeight": 256,
+        "width": 160
+      },
+      "source": {
+        "path": "Collection/AddOns/DevilForever_Appearance/Themes/Crests/dwarf.tga",
+        "sha256": "f3dbddd040718bf67010b4f85fd96185e50a5ccc3b13e87bb4322d80cb2f0475",
+        "source_alpha_bbox": [
+          23,
+          3,
+          232,
+          254
+        ],
+        "cropped_size": [
+          209,
+          251
+        ],
+        "resized_size": [
+          133,
+          160
+        ],
+        "packed_size": [
+          131,
+          159
+        ],
+        "uniform_scale": 0.6374501992031872,
+        "max_alpha": 55
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/uhd/band_cap_left.tga",
+      "sha256": "e7f30363ed564abd68f6e8f7bb876dccbbb8a91ee79d2b1267975d6572daf943",
+      "preset": "uhd",
+      "part": "band_cap_left",
+      "size": {
+        "canvasWidth": 128,
+        "height": 204,
+        "canvasHeight": 256,
+        "width": 96
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/uhd/band_cap_right.tga",
+      "sha256": "19b0b45f3e12a727091702565e8d2259ddae74384abd3d7afa98c03e2e9b8889",
+      "preset": "uhd",
+      "part": "band_cap_right",
+      "size": {
+        "canvasWidth": 128,
+        "height": 204,
+        "canvasHeight": 256,
+        "width": 96
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/uhd/band_fill.tga",
+      "sha256": "9ec278cc32b1e087c58d93f1af6d4ac820bae1143851033343945bbeb4e228ef",
+      "preset": "uhd",
+      "part": "band_fill",
+      "size": {
+        "canvasWidth": 256,
+        "tile": "x",
+        "height": 204,
+        "canvasHeight": 256,
+        "width": 256
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/uhd/deck_cap_left.tga",
+      "sha256": "032d6b403f74630320ce987ee3e27af71abfaa3f5d765b66045b601ed2eec1cb",
+      "preset": "uhd",
+      "part": "deck_cap_left",
+      "size": {
+        "canvasWidth": 128,
+        "height": 332,
+        "canvasHeight": 512,
+        "width": 96
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/uhd/deck_cap_right.tga",
+      "sha256": "9bc968e6aa7b42fa0be77e421d126c6aa5906d12ba16af475ad9de3d61cc4e54",
+      "preset": "uhd",
+      "part": "deck_cap_right",
+      "size": {
+        "canvasWidth": 128,
+        "height": 332,
+        "canvasHeight": 512,
+        "width": 96
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/uhd/deck_fill.tga",
+      "sha256": "301865928454a7cfa9d919ca7311a06885fe28b1b0d073542a1717488099e1ec",
+      "preset": "uhd",
+      "part": "deck_fill",
+      "size": {
+        "canvasWidth": 256,
+        "tile": "x",
+        "height": 332,
+        "canvasHeight": 512,
+        "width": 256
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/uhd/deck_joint.tga",
+      "sha256": "4753e6f78505f0070dc0439d6672f2389debc04e2aa94705d8d3af3267915e46",
+      "preset": "uhd",
+      "part": "deck_joint",
+      "size": {
+        "canvasWidth": 32,
+        "height": 332,
+        "canvasHeight": 512,
+        "width": 32
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/uhd/rivet.tga",
+      "sha256": "219e1390f959c206dc2b9e6786455361ed83edcfa4a1a4b1aa900f341451ea81",
+      "preset": "uhd",
+      "part": "rivet",
+      "size": {
+        "canvasWidth": 16,
+        "height": 16,
+        "canvasHeight": 16,
+        "width": 16
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/uhd/surround_corner_tl.tga",
+      "sha256": "cee1fdc22909037888c2fbdcb27d8d109ed1a6579280080f1348a0000dd1141f",
+      "preset": "uhd",
+      "part": "surround_corner_tl",
+      "size": {
+        "canvasWidth": 16,
+        "height": 12,
+        "canvasHeight": 16,
+        "width": 12
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/uhd/surround_corner_tr.tga",
+      "sha256": "ea4a286e7ceff5ea38dad280872fd895be421fe36f376769661554df98e12939",
+      "preset": "uhd",
+      "part": "surround_corner_tr",
+      "size": {
+        "canvasWidth": 16,
+        "height": 12,
+        "canvasHeight": 16,
+        "width": 12
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/uhd/surround_corner_bl.tga",
+      "sha256": "2dfc9e9c74bdf0599f1c7897a815351ff21ba7de3e76ea2e344dd90c0759e4ca",
+      "preset": "uhd",
+      "part": "surround_corner_bl",
+      "size": {
+        "canvasWidth": 16,
+        "height": 12,
+        "canvasHeight": 16,
+        "width": 12
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/uhd/surround_corner_br.tga",
+      "sha256": "3f07485be8b871217950dff387293dda1708ef553499539280878dba9065e851",
+      "preset": "uhd",
+      "part": "surround_corner_br",
+      "size": {
+        "canvasWidth": 16,
+        "height": 12,
+        "canvasHeight": 16,
+        "width": 12
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/uhd/surround_edge_top.tga",
+      "sha256": "da596ca2738acea84db57f90b0c2763e2217613ddaceb2d79954f4015a9a6300",
+      "preset": "uhd",
+      "part": "surround_edge_top",
+      "size": {
+        "canvasWidth": 64,
+        "tile": "x",
+        "height": 12,
+        "canvasHeight": 16,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/uhd/surround_edge_bottom.tga",
+      "sha256": "e6656fe72113c0eb0f85607422f7d78f61d2ca3352194c7230b2be9fa194813b",
+      "preset": "uhd",
+      "part": "surround_edge_bottom",
+      "size": {
+        "canvasWidth": 64,
+        "tile": "x",
+        "height": 12,
+        "canvasHeight": 16,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/uhd/surround_edge_left.tga",
+      "sha256": "f68ca7c319e61ab824b4e22ae1e2b06579982aed46d0350cb21c6b803b815a38",
+      "preset": "uhd",
+      "part": "surround_edge_left",
+      "size": {
+        "canvasWidth": 16,
+        "tile": "y",
+        "height": 64,
+        "canvasHeight": 64,
+        "width": 12
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/uhd/surround_edge_right.tga",
+      "sha256": "43cabd4d1436ac67a03dc8892d4ee7a3a942293b873703b2d1f2fb64815bded8",
+      "preset": "uhd",
+      "part": "surround_edge_right",
+      "size": {
+        "canvasWidth": 16,
+        "tile": "y",
+        "height": 64,
+        "canvasHeight": 64,
+        "width": 12
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/uhd/deck_crest.tga",
+      "sha256": "09cbd2f8c8240132356cbd6638314dbc25329150b5a833a58ce1de6254d27ffb",
+      "preset": "uhd",
+      "part": "deck_crest",
+      "size": {
+        "canvasWidth": 256,
+        "height": 224,
+        "canvasHeight": 256,
+        "width": 224
+      },
+      "source": {
+        "path": "Collection/AddOns/DevilForever_Appearance/Themes/Crests/dwarf.tga",
+        "sha256": "f3dbddd040718bf67010b4f85fd96185e50a5ccc3b13e87bb4322d80cb2f0475",
+        "source_alpha_bbox": [
+          23,
+          3,
+          232,
+          254
+        ],
+        "cropped_size": [
+          209,
+          251
+        ],
+        "resized_size": [
+          187,
+          224
+        ],
+        "packed_size": [
+          185,
+          223
+        ],
+        "uniform_scale": 0.8924302788844621,
+        "max_alpha": 55
+      }
+    }
+  ],
+  "rendered": {
+    "fhd": {
+      "screen": [
+        1920,
+        1080
+      ],
+      "placements": 96
+    },
+    "qhd": {
+      "screen": [
+        2560,
+        1440
+      ],
+      "placements": 108
+    },
+    "uhd": {
+      "screen": [
+        3840,
+        2160
+      ],
+      "placements": 148
+    }
+  },
+  "checks": {
+    "fhd": {
+      "interior_tint": [
+        26,
+        20,
+        15,
+        92
+      ],
+      "panels": 3,
+      "shared_width": 14,
+      "border": 6,
+      "shared_centres": [
+        438,
+        877,
+        1288,
+        1482
+      ],
+      "joint_outside_transparent": true,
+      "native_size": [
+        1920,
+        1080
+      ],
+      "all_placements_one_texel_per_pixel": true,
+      "rivet_alpha_axes_equal": true,
+      "crest": {
+        "part_alpha_bbox": [
+          22,
+          0,
+          128,
+          128
+        ],
+        "max_alpha": 55,
+        "chat3_combined_alpha": [
+          92,
+          127
+        ],
+        "anchor": "chat3 outer bottom-right target model"
+      }
+    },
+    "qhd": {
+      "interior_tint": [
+        26,
+        20,
+        15,
+        92
+      ],
+      "panels": 3,
+      "shared_width": 18,
+      "border": 8,
+      "shared_centres": [
+        619,
+        1239,
+        1715,
+        1941
+      ],
+      "joint_outside_transparent": true,
+      "native_size": [
+        2560,
+        1440
+      ],
+      "all_placements_one_texel_per_pixel": true,
+      "rivet_alpha_axes_equal": true,
+      "crest": {
+        "part_alpha_bbox": [
+          29,
+          1,
+          160,
+          160
+        ],
+        "max_alpha": 55,
+        "chat3_combined_alpha": [
+          92,
+          127
+        ],
+        "anchor": "chat3 outer bottom-right target model"
+      }
+    },
+    "uhd": {
+      "interior_tint": [
+        26,
+        20,
+        15,
+        92
+      ],
+      "panels": 3,
+      "shared_width": 26,
+      "border": 12,
+      "shared_centres": [
+        954,
+        1909,
+        2580,
+        2886
+      ],
+      "joint_outside_transparent": true,
+      "native_size": [
+        3840,
+        2160
+      ],
+      "all_placements_one_texel_per_pixel": true,
+      "rivet_alpha_axes_equal": true,
+      "crest": {
+        "part_alpha_bbox": [
+          39,
+          1,
+          224,
+          224
+        ],
+        "max_alpha": 55,
+        "chat3_combined_alpha": [
+          92,
+          127
+        ],
+        "anchor": "chat3 outer bottom-right target model"
+      }
+    }
+  },
+  "runtime_registered": false,
+  "game_observed": false
+}

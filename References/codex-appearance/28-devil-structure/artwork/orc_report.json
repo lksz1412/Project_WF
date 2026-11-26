@@ -1,0 +1,886 @@
+{
+  "schema": "devil-forever-part-art/1",
+  "theme": "orc",
+  "source_geometry_sha256": "dcb09f0e1c7c64516e3f7630f77b4ce5a9e1be08f285103a635c04f2e27e44ac",
+  "palette": {
+    "metal": [
+      96,
+      83,
+      70
+    ],
+    "light": [
+      177,
+      151,
+      116
+    ],
+    "dark": [
+      27,
+      24,
+      22
+    ],
+    "accent": [
+      142,
+      53,
+      39
+    ],
+    "tint": [
+      26,
+      15,
+      11,
+      92
+    ],
+    "motif": "spike",
+    "grain": "hammered"
+  },
+  "tint": [
+    26,
+    15,
+    11,
+    92
+  ],
+  "parts": [
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/fhd/band_cap_left.tga",
+      "sha256": "236db3cabdd9b92e096e82523f1296e23a6a2b6f9565d30af95c08bffd467a31",
+      "preset": "fhd",
+      "part": "band_cap_left",
+      "size": {
+        "canvasWidth": 64,
+        "height": 124,
+        "canvasHeight": 128,
+        "width": 48
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/fhd/band_cap_right.tga",
+      "sha256": "95d09a591e33281a042cc0a19506939de1238b3fcad2b6972578b00129af6ca0",
+      "preset": "fhd",
+      "part": "band_cap_right",
+      "size": {
+        "canvasWidth": 64,
+        "height": 124,
+        "canvasHeight": 128,
+        "width": 48
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/fhd/band_fill.tga",
+      "sha256": "14a1e4e231d4185638baaafde8fece3912b9a6723ed1baaafa835509dff471fb",
+      "preset": "fhd",
+      "part": "band_fill",
+      "size": {
+        "canvasWidth": 256,
+        "tile": "x",
+        "height": 124,
+        "canvasHeight": 128,
+        "width": 256
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/fhd/deck_cap_left.tga",
+      "sha256": "0252aae75402c4eea666903b3e5bd40aca8ff2707f1c62bbe069cc6876ee6b0c",
+      "preset": "fhd",
+      "part": "deck_cap_left",
+      "size": {
+        "canvasWidth": 64,
+        "height": 214,
+        "canvasHeight": 256,
+        "width": 48
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/fhd/deck_cap_right.tga",
+      "sha256": "48229293a687567b492a13979027c34f4627d31e6fb2e76ab498be2e542e5263",
+      "preset": "fhd",
+      "part": "deck_cap_right",
+      "size": {
+        "canvasWidth": 64,
+        "height": 214,
+        "canvasHeight": 256,
+        "width": 48
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/fhd/deck_fill.tga",
+      "sha256": "c728fa8a795ad0f23ac4050fc99d78b6699d179c06f9a79f9d21ec46583b0c88",
+      "preset": "fhd",
+      "part": "deck_fill",
+      "size": {
+        "canvasWidth": 256,
+        "tile": "x",
+        "height": 214,
+        "canvasHeight": 256,
+        "width": 256
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/fhd/deck_joint.tga",
+      "sha256": "25b61772b95d3694341ea47893c7a31fb4224aa524e06e929413ec5f2616d003",
+      "preset": "fhd",
+      "part": "deck_joint",
+      "size": {
+        "canvasWidth": 16,
+        "height": 214,
+        "canvasHeight": 256,
+        "width": 16
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/fhd/rivet.tga",
+      "sha256": "f77b65ac74bfb896c4fc979dc90cc2a4a3f31b4fc844072632d8ed01b43f2be0",
+      "preset": "fhd",
+      "part": "rivet",
+      "size": {
+        "canvasWidth": 8,
+        "height": 8,
+        "canvasHeight": 8,
+        "width": 8
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/fhd/surround_corner_tl.tga",
+      "sha256": "e8b423a5424c06c627cb86ab0d13a73ac602a217eb08e3edf8b6153ba7311711",
+      "preset": "fhd",
+      "part": "surround_corner_tl",
+      "size": {
+        "canvasWidth": 8,
+        "height": 6,
+        "canvasHeight": 8,
+        "width": 6
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/fhd/surround_corner_tr.tga",
+      "sha256": "dbd0f0758e927c8ebacdaa84c1e34d2bcedeb3809460614834b8c319da84b208",
+      "preset": "fhd",
+      "part": "surround_corner_tr",
+      "size": {
+        "canvasWidth": 8,
+        "height": 6,
+        "canvasHeight": 8,
+        "width": 6
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/fhd/surround_corner_bl.tga",
+      "sha256": "786c2e3413eb05d9cbc292a5d41ecd7d2526370d5c5e8e20c871381d3b16e1ee",
+      "preset": "fhd",
+      "part": "surround_corner_bl",
+      "size": {
+        "canvasWidth": 8,
+        "height": 6,
+        "canvasHeight": 8,
+        "width": 6
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/fhd/surround_corner_br.tga",
+      "sha256": "d84f8bf9e09fdb3480666719eee458a893607c2a25e50992d73c7d8d68be7a69",
+      "preset": "fhd",
+      "part": "surround_corner_br",
+      "size": {
+        "canvasWidth": 8,
+        "height": 6,
+        "canvasHeight": 8,
+        "width": 6
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/fhd/surround_edge_top.tga",
+      "sha256": "e69badd044770fb7825af09900c7ef6feddea38e879df924ffb1b8512f8956f5",
+      "preset": "fhd",
+      "part": "surround_edge_top",
+      "size": {
+        "canvasWidth": 64,
+        "tile": "x",
+        "height": 6,
+        "canvasHeight": 8,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/fhd/surround_edge_bottom.tga",
+      "sha256": "817e3a2f78b86704962ab45d1dddad2a13e25cc85c9927030cdcc067f2698441",
+      "preset": "fhd",
+      "part": "surround_edge_bottom",
+      "size": {
+        "canvasWidth": 64,
+        "tile": "x",
+        "height": 6,
+        "canvasHeight": 8,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/fhd/surround_edge_left.tga",
+      "sha256": "7311552c492db452c41c408720b9c9fc41305fde215b78cf3e3cd80e832496da",
+      "preset": "fhd",
+      "part": "surround_edge_left",
+      "size": {
+        "canvasWidth": 8,
+        "tile": "y",
+        "height": 64,
+        "canvasHeight": 64,
+        "width": 6
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/fhd/surround_edge_right.tga",
+      "sha256": "ac95b234c2ae9e267ae4044137a1bc583a82c1dc41b2777490b5f932d365be85",
+      "preset": "fhd",
+      "part": "surround_edge_right",
+      "size": {
+        "canvasWidth": 8,
+        "tile": "y",
+        "height": 64,
+        "canvasHeight": 64,
+        "width": 6
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/fhd/deck_crest.tga",
+      "sha256": "217f6a1837a8d49be8ce4aebbe73acbaee2b639fccb76042f669af64f722b4ac",
+      "preset": "fhd",
+      "part": "deck_crest",
+      "size": {
+        "canvasWidth": 128,
+        "height": 128,
+        "canvasHeight": 128,
+        "width": 128
+      },
+      "source": {
+        "path": "Collection/AddOns/DevilForever_Appearance/Themes/Crests/orc.tga",
+        "sha256": "25818609d62dc4403318e5391d7e8cfcb122ee9e928e68d8a22cdecd01d549fe",
+        "source_alpha_bbox": [
+          2,
+          11,
+          254,
+          245
+        ],
+        "cropped_size": [
+          252,
+          234
+        ],
+        "resized_size": [
+          128,
+          119
+        ],
+        "packed_size": [
+          126,
+          117
+        ],
+        "uniform_scale": 0.5079365079365079,
+        "max_alpha": 55
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/qhd/band_cap_left.tga",
+      "sha256": "9c11a965af0065e625a46389a46ac6fdd7fb068523ab248f271683d12a86c5e3",
+      "preset": "qhd",
+      "part": "band_cap_left",
+      "size": {
+        "canvasWidth": 64,
+        "height": 144,
+        "canvasHeight": 256,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/qhd/band_cap_right.tga",
+      "sha256": "a518c87d62bfc1d88532513ab26999ab8d0893c5473e2ff75935aa64798c4d57",
+      "preset": "qhd",
+      "part": "band_cap_right",
+      "size": {
+        "canvasWidth": 64,
+        "height": 144,
+        "canvasHeight": 256,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/qhd/band_fill.tga",
+      "sha256": "386044071f3b7e35612905a136dfc209e41f8d9ca411ab03901ac464251c7f8f",
+      "preset": "qhd",
+      "part": "band_fill",
+      "size": {
+        "canvasWidth": 256,
+        "tile": "x",
+        "height": 144,
+        "canvasHeight": 256,
+        "width": 256
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/qhd/deck_cap_left.tga",
+      "sha256": "95cd7d0d8b178695569b9d36881b00c9a69feb651103859cfbf5ab2e1d0d0d22",
+      "preset": "qhd",
+      "part": "deck_cap_left",
+      "size": {
+        "canvasWidth": 64,
+        "height": 248,
+        "canvasHeight": 256,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/qhd/deck_cap_right.tga",
+      "sha256": "6c21554c19cd599569333c03ec8cb1f6678f01c6aad6c2cf4a8656686c13893b",
+      "preset": "qhd",
+      "part": "deck_cap_right",
+      "size": {
+        "canvasWidth": 64,
+        "height": 248,
+        "canvasHeight": 256,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/qhd/deck_fill.tga",
+      "sha256": "806fa994ec602b05440ba9a6608a38cff24d85838cc41ab5e93dd8a9bbec1707",
+      "preset": "qhd",
+      "part": "deck_fill",
+      "size": {
+        "canvasWidth": 256,
+        "tile": "x",
+        "height": 248,
+        "canvasHeight": 256,
+        "width": 256
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/qhd/deck_joint.tga",
+      "sha256": "d967417f2e0eac19a9ddc349cec7cb51ba821b983d2b6e524bbe0dd6f6b5016a",
+      "preset": "qhd",
+      "part": "deck_joint",
+      "size": {
+        "canvasWidth": 32,
+        "height": 248,
+        "canvasHeight": 256,
+        "width": 20
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/qhd/rivet.tga",
+      "sha256": "538030993d020a06bfa0353fbe89fce0ed721b08369277eb929237f5f5140a0f",
+      "preset": "qhd",
+      "part": "rivet",
+      "size": {
+        "canvasWidth": 16,
+        "height": 10,
+        "canvasHeight": 16,
+        "width": 10
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/qhd/surround_corner_tl.tga",
+      "sha256": "7054e54c7e93bafd5e255b5f02038ff218388b64459643a6f3a27f313d7d24ef",
+      "preset": "qhd",
+      "part": "surround_corner_tl",
+      "size": {
+        "canvasWidth": 8,
+        "height": 8,
+        "canvasHeight": 8,
+        "width": 8
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/qhd/surround_corner_tr.tga",
+      "sha256": "fadf68f7d696dce87773947b9f397d49783b3b4a7c445c1fb3e466665f188d32",
+      "preset": "qhd",
+      "part": "surround_corner_tr",
+      "size": {
+        "canvasWidth": 8,
+        "height": 8,
+        "canvasHeight": 8,
+        "width": 8
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/qhd/surround_corner_bl.tga",
+      "sha256": "e05d1ed49d540f2389b6c556e3b3b51b299c8fa868d0122cd873e56b3e8de8ce",
+      "preset": "qhd",
+      "part": "surround_corner_bl",
+      "size": {
+        "canvasWidth": 8,
+        "height": 8,
+        "canvasHeight": 8,
+        "width": 8
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/qhd/surround_corner_br.tga",
+      "sha256": "dd2ea7aa5d3095a57942bdb659fc856bc38ee5e4eb76130976f92b6947818aff",
+      "preset": "qhd",
+      "part": "surround_corner_br",
+      "size": {
+        "canvasWidth": 8,
+        "height": 8,
+        "canvasHeight": 8,
+        "width": 8
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/qhd/surround_edge_top.tga",
+      "sha256": "602e9fa4ba77404e02b475423f3e5b17d0919d98ca324cc72121ab8666d1d64f",
+      "preset": "qhd",
+      "part": "surround_edge_top",
+      "size": {
+        "canvasWidth": 64,
+        "tile": "x",
+        "height": 8,
+        "canvasHeight": 8,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/qhd/surround_edge_bottom.tga",
+      "sha256": "34ddff66efdbd4eb8aca008cf9d507527f104d2466604190193687205f21e9d4",
+      "preset": "qhd",
+      "part": "surround_edge_bottom",
+      "size": {
+        "canvasWidth": 64,
+        "tile": "x",
+        "height": 8,
+        "canvasHeight": 8,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/qhd/surround_edge_left.tga",
+      "sha256": "664dba1135529982aee8ba7d47571bd75fb3e434f173270d859955a2b8b101a0",
+      "preset": "qhd",
+      "part": "surround_edge_left",
+      "size": {
+        "canvasWidth": 8,
+        "tile": "y",
+        "height": 64,
+        "canvasHeight": 64,
+        "width": 8
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/qhd/surround_edge_right.tga",
+      "sha256": "87ec2c41f7982bb33b214463ca3c69435b35026e6926d011154a7534f324660c",
+      "preset": "qhd",
+      "part": "surround_edge_right",
+      "size": {
+        "canvasWidth": 8,
+        "tile": "y",
+        "height": 64,
+        "canvasHeight": 64,
+        "width": 8
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/qhd/deck_crest.tga",
+      "sha256": "e373454c625e30750875dac18649d09a379b420c0501ecedf686fb8584326d32",
+      "preset": "qhd",
+      "part": "deck_crest",
+      "size": {
+        "canvasWidth": 256,
+        "height": 160,
+        "canvasHeight": 256,
+        "width": 160
+      },
+      "source": {
+        "path": "Collection/AddOns/DevilForever_Appearance/Themes/Crests/orc.tga",
+        "sha256": "25818609d62dc4403318e5391d7e8cfcb122ee9e928e68d8a22cdecd01d549fe",
+        "source_alpha_bbox": [
+          2,
+          11,
+          254,
+          245
+        ],
+        "cropped_size": [
+          252,
+          234
+        ],
+        "resized_size": [
+          160,
+          149
+        ],
+        "packed_size": [
+          158,
+          147
+        ],
+        "uniform_scale": 0.6349206349206349,
+        "max_alpha": 55
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/uhd/band_cap_left.tga",
+      "sha256": "779e132779519f8bb853cfb9bcb79b80f8b02a4d024d8fe464d68e113c30fe62",
+      "preset": "uhd",
+      "part": "band_cap_left",
+      "size": {
+        "canvasWidth": 128,
+        "height": 204,
+        "canvasHeight": 256,
+        "width": 96
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/uhd/band_cap_right.tga",
+      "sha256": "456674b2b4f32d492b149f7b403b97f4e4fb1e5f026eb369088c2dbf2fee0bd6",
+      "preset": "uhd",
+      "part": "band_cap_right",
+      "size": {
+        "canvasWidth": 128,
+        "height": 204,
+        "canvasHeight": 256,
+        "width": 96
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/uhd/band_fill.tga",
+      "sha256": "da68bd31d882ffc95fbd665e0c90154d04943349c12b65ffa9a58f0c3aa677b2",
+      "preset": "uhd",
+      "part": "band_fill",
+      "size": {
+        "canvasWidth": 256,
+        "tile": "x",
+        "height": 204,
+        "canvasHeight": 256,
+        "width": 256
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/uhd/deck_cap_left.tga",
+      "sha256": "076033b6a77d072dd04bbe3ac26bc720aeb3028aa7b69466d4209b083b3e6baa",
+      "preset": "uhd",
+      "part": "deck_cap_left",
+      "size": {
+        "canvasWidth": 128,
+        "height": 332,
+        "canvasHeight": 512,
+        "width": 96
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/uhd/deck_cap_right.tga",
+      "sha256": "8c227ac2fb10e7206a6b255fd94206513e79e23e41b687b74ced3e1c21a58e88",
+      "preset": "uhd",
+      "part": "deck_cap_right",
+      "size": {
+        "canvasWidth": 128,
+        "height": 332,
+        "canvasHeight": 512,
+        "width": 96
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/uhd/deck_fill.tga",
+      "sha256": "f71c22789e4a6980e3543c7397819f2176d967b331e6239196a6b3356d870ec8",
+      "preset": "uhd",
+      "part": "deck_fill",
+      "size": {
+        "canvasWidth": 256,
+        "tile": "x",
+        "height": 332,
+        "canvasHeight": 512,
+        "width": 256
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/uhd/deck_joint.tga",
+      "sha256": "582e750a45004946b8d2305b028f616bf6fb05e13b6de244e29a04cbf008f1ad",
+      "preset": "uhd",
+      "part": "deck_joint",
+      "size": {
+        "canvasWidth": 32,
+        "height": 332,
+        "canvasHeight": 512,
+        "width": 32
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/uhd/rivet.tga",
+      "sha256": "4ada1fd94ad3c2683a10c2bf99f888d5922c638b24ade76c077917f06b98433b",
+      "preset": "uhd",
+      "part": "rivet",
+      "size": {
+        "canvasWidth": 16,
+        "height": 16,
+        "canvasHeight": 16,
+        "width": 16
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/uhd/surround_corner_tl.tga",
+      "sha256": "35bf6d260ba309309a1b39ebf82001f6634d9a300551a69f0df1030b77a00ccc",
+      "preset": "uhd",
+      "part": "surround_corner_tl",
+      "size": {
+        "canvasWidth": 16,
+        "height": 12,
+        "canvasHeight": 16,
+        "width": 12
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/uhd/surround_corner_tr.tga",
+      "sha256": "850934fc0592ff18e1ef46b5989131680bad5c44be648f0bc11a3df84dbfca70",
+      "preset": "uhd",
+      "part": "surround_corner_tr",
+      "size": {
+        "canvasWidth": 16,
+        "height": 12,
+        "canvasHeight": 16,
+        "width": 12
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/uhd/surround_corner_bl.tga",
+      "sha256": "d509aecc5b5b2af50d15194aef70cd151c40c356273168abd1b182a622e261e1",
+      "preset": "uhd",
+      "part": "surround_corner_bl",
+      "size": {
+        "canvasWidth": 16,
+        "height": 12,
+        "canvasHeight": 16,
+        "width": 12
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/uhd/surround_corner_br.tga",
+      "sha256": "637603c11b6dcfa6c82ff1c04eafeb4a6ea8c84fd49dc3c1f517cf013b30ed9e",
+      "preset": "uhd",
+      "part": "surround_corner_br",
+      "size": {
+        "canvasWidth": 16,
+        "height": 12,
+        "canvasHeight": 16,
+        "width": 12
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/uhd/surround_edge_top.tga",
+      "sha256": "1874be25682db4064069129f9063133e197ccd0959733dc628854cd14d1e6b0b",
+      "preset": "uhd",
+      "part": "surround_edge_top",
+      "size": {
+        "canvasWidth": 64,
+        "tile": "x",
+        "height": 12,
+        "canvasHeight": 16,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/uhd/surround_edge_bottom.tga",
+      "sha256": "645fa772ac91bd11995ff74685e2b6923c8d04134c9ee88ce629e1afbdec5942",
+      "preset": "uhd",
+      "part": "surround_edge_bottom",
+      "size": {
+        "canvasWidth": 64,
+        "tile": "x",
+        "height": 12,
+        "canvasHeight": 16,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/uhd/surround_edge_left.tga",
+      "sha256": "9edc8006a6120da20f275d38ad259d8afb5da85b815059e7bad12e7fa85c06b7",
+      "preset": "uhd",
+      "part": "surround_edge_left",
+      "size": {
+        "canvasWidth": 16,
+        "tile": "y",
+        "height": 64,
+        "canvasHeight": 64,
+        "width": 12
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/uhd/surround_edge_right.tga",
+      "sha256": "61c5f0688882299c93b0829c143c2e913fbc0314e5e114e8091ebe96d40a2494",
+      "preset": "uhd",
+      "part": "surround_edge_right",
+      "size": {
+        "canvasWidth": 16,
+        "tile": "y",
+        "height": 64,
+        "canvasHeight": 64,
+        "width": 12
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/uhd/deck_crest.tga",
+      "sha256": "4f503b06591b0bf8c20545d2ae89a9efddbb7e380faece13f9f672c7f0078fbf",
+      "preset": "uhd",
+      "part": "deck_crest",
+      "size": {
+        "canvasWidth": 256,
+        "height": 224,
+        "canvasHeight": 256,
+        "width": 224
+      },
+      "source": {
+        "path": "Collection/AddOns/DevilForever_Appearance/Themes/Crests/orc.tga",
+        "sha256": "25818609d62dc4403318e5391d7e8cfcb122ee9e928e68d8a22cdecd01d549fe",
+        "source_alpha_bbox": [
+          2,
+          11,
+          254,
+          245
+        ],
+        "cropped_size": [
+          252,
+          234
+        ],
+        "resized_size": [
+          224,
+          208
+        ],
+        "packed_size": [
+          222,
+          206
+        ],
+        "uniform_scale": 0.8888888888888888,
+        "max_alpha": 55
+      }
+    }
+  ],
+  "rendered": {
+    "fhd": {
+      "screen": [
+        1920,
+        1080
+      ],
+      "placements": 96
+    },
+    "qhd": {
+      "screen": [
+        2560,
+        1440
+      ],
+      "placements": 108
+    },
+    "uhd": {
+      "screen": [
+        3840,
+        2160
+      ],
+      "placements": 148
+    }
+  },
+  "checks": {
+    "fhd": {
+      "interior_tint": [
+        26,
+        15,
+        11,
+        92
+      ],
+      "panels": 3,
+      "shared_width": 14,
+      "border": 6,
+      "shared_centres": [
+        438,
+        877,
+        1288,
+        1482
+      ],
+      "joint_outside_transparent": true,
+      "native_size": [
+        1920,
+        1080
+      ],
+      "all_placements_one_texel_per_pixel": true,
+      "rivet_alpha_axes_equal": true,
+      "crest": {
+        "part_alpha_bbox": [
+          2,
+          11,
+          128,
+          128
+        ],
+        "max_alpha": 55,
+        "chat3_combined_alpha": [
+          92,
+          127
+        ],
+        "anchor": "chat3 outer bottom-right target model"
+      }
+    },
+    "qhd": {
+      "interior_tint": [
+        26,
+        15,
+        11,
+        92
+      ],
+      "panels": 3,
+      "shared_width": 18,
+      "border": 8,
+      "shared_centres": [
+        619,
+        1239,
+        1715,
+        1941
+      ],
+      "joint_outside_transparent": true,
+      "native_size": [
+        2560,
+        1440
+      ],
+      "all_placements_one_texel_per_pixel": true,
+      "rivet_alpha_axes_equal": true,
+      "crest": {
+        "part_alpha_bbox": [
+          2,
+          13,
+          160,
+          160
+        ],
+        "max_alpha": 55,
+        "chat3_combined_alpha": [
+          92,
+          127
+        ],
+        "anchor": "chat3 outer bottom-right target model"
+      }
+    },
+    "uhd": {
+      "interior_tint": [
+        26,
+        15,
+        11,
+        92
+      ],
+      "panels": 3,
+      "shared_width": 26,
+      "border": 12,
+      "shared_centres": [
+        954,
+        1909,
+        2580,
+        2886
+      ],
+      "joint_outside_transparent": true,
+      "native_size": [
+        3840,
+        2160
+      ],
+      "all_placements_one_texel_per_pixel": true,
+      "rivet_alpha_axes_equal": true,
+      "crest": {
+        "part_alpha_bbox": [
+          2,
+          18,
+          224,
+          224
+        ],
+        "max_alpha": 55,
+        "chat3_combined_alpha": [
+          92,
+          127
+        ],
+        "anchor": "chat3 outer bottom-right target model"
+      }
+    }
+  },
+  "runtime_registered": false,
+  "game_observed": false
+}

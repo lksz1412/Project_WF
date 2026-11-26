@@ -1,0 +1,886 @@
+{
+  "schema": "devil-forever-part-art/1",
+  "theme": "tauren",
+  "source_geometry_sha256": "dcb09f0e1c7c64516e3f7630f77b4ce5a9e1be08f285103a635c04f2e27e44ac",
+  "palette": {
+    "metal": [
+      122,
+      80,
+      45
+    ],
+    "light": [
+      198,
+      152,
+      94
+    ],
+    "dark": [
+      38,
+      27,
+      20
+    ],
+    "accent": [
+      204,
+      193,
+      153
+    ],
+    "tint": [
+      27,
+      19,
+      12,
+      92
+    ],
+    "motif": "horn",
+    "grain": "wood"
+  },
+  "tint": [
+    27,
+    19,
+    12,
+    92
+  ],
+  "parts": [
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/fhd/band_cap_left.tga",
+      "sha256": "f17e5f4ac6678e208c68542559f276210377f0eba79ec58ce5feb77669567142",
+      "preset": "fhd",
+      "part": "band_cap_left",
+      "size": {
+        "canvasWidth": 64,
+        "height": 124,
+        "canvasHeight": 128,
+        "width": 48
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/fhd/band_cap_right.tga",
+      "sha256": "aa0bb87cf16eb52ddd8d77f0dc84255531f1616a34b8e18b8547fa5289ceb67b",
+      "preset": "fhd",
+      "part": "band_cap_right",
+      "size": {
+        "canvasWidth": 64,
+        "height": 124,
+        "canvasHeight": 128,
+        "width": 48
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/fhd/band_fill.tga",
+      "sha256": "c375e39dfa11a564cf3b59fccda5c072cc50c497e4bbe41cc6640122f881fef0",
+      "preset": "fhd",
+      "part": "band_fill",
+      "size": {
+        "canvasWidth": 256,
+        "tile": "x",
+        "height": 124,
+        "canvasHeight": 128,
+        "width": 256
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/fhd/deck_cap_left.tga",
+      "sha256": "b223c6071e75b0f6b12fcfbd375937f4c419ec8fea34feb792604a4516e841be",
+      "preset": "fhd",
+      "part": "deck_cap_left",
+      "size": {
+        "canvasWidth": 64,
+        "height": 214,
+        "canvasHeight": 256,
+        "width": 48
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/fhd/deck_cap_right.tga",
+      "sha256": "4c155b5ceb6fbbf769dbfc3aa7565f6aaba40994ba7c0863896927c312a82e2e",
+      "preset": "fhd",
+      "part": "deck_cap_right",
+      "size": {
+        "canvasWidth": 64,
+        "height": 214,
+        "canvasHeight": 256,
+        "width": 48
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/fhd/deck_fill.tga",
+      "sha256": "3bdbc4e9dfebf85f4dc02205ed4b2ef0f894f606ebb0980a64d4e1397877f7e5",
+      "preset": "fhd",
+      "part": "deck_fill",
+      "size": {
+        "canvasWidth": 256,
+        "tile": "x",
+        "height": 214,
+        "canvasHeight": 256,
+        "width": 256
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/fhd/deck_joint.tga",
+      "sha256": "02e8caea4fd9c6c717e80587da3b8c96edfae5bb60b375de93d8fc4a3c399979",
+      "preset": "fhd",
+      "part": "deck_joint",
+      "size": {
+        "canvasWidth": 16,
+        "height": 214,
+        "canvasHeight": 256,
+        "width": 16
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/fhd/rivet.tga",
+      "sha256": "e573afea46806ea05ba0775a2998b8025cf231bcd4ae5cfaa508aec028fe8bf3",
+      "preset": "fhd",
+      "part": "rivet",
+      "size": {
+        "canvasWidth": 8,
+        "height": 8,
+        "canvasHeight": 8,
+        "width": 8
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/fhd/surround_corner_tl.tga",
+      "sha256": "44e89b7928b7a7fb3e12a22978bec3e799cc5f65c5abb836418e431dbff0718b",
+      "preset": "fhd",
+      "part": "surround_corner_tl",
+      "size": {
+        "canvasWidth": 8,
+        "height": 6,
+        "canvasHeight": 8,
+        "width": 6
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/fhd/surround_corner_tr.tga",
+      "sha256": "11c75e26880b9106e47a55b1ce85c2911ce3c86427a565c40a626ab9f71c7ae9",
+      "preset": "fhd",
+      "part": "surround_corner_tr",
+      "size": {
+        "canvasWidth": 8,
+        "height": 6,
+        "canvasHeight": 8,
+        "width": 6
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/fhd/surround_corner_bl.tga",
+      "sha256": "e8abad42dbf5fdc5c5f4088a4fb93b85a62dfbd344dbaf6a3755a1305553ecfc",
+      "preset": "fhd",
+      "part": "surround_corner_bl",
+      "size": {
+        "canvasWidth": 8,
+        "height": 6,
+        "canvasHeight": 8,
+        "width": 6
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/fhd/surround_corner_br.tga",
+      "sha256": "c6db2536d63af0f42f699215789375a717aef633c3b94a9304644e1fb38f5235",
+      "preset": "fhd",
+      "part": "surround_corner_br",
+      "size": {
+        "canvasWidth": 8,
+        "height": 6,
+        "canvasHeight": 8,
+        "width": 6
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/fhd/surround_edge_top.tga",
+      "sha256": "4d351f6ad7a1d0b74df33c836b3dd017d16c5b3b3a54c59a654e7e39b3f0d120",
+      "preset": "fhd",
+      "part": "surround_edge_top",
+      "size": {
+        "canvasWidth": 64,
+        "tile": "x",
+        "height": 6,
+        "canvasHeight": 8,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/fhd/surround_edge_bottom.tga",
+      "sha256": "02095289a2a90f21f4147d2bcd428fdaf30ee9d18ac983ad99b6dbbd311003da",
+      "preset": "fhd",
+      "part": "surround_edge_bottom",
+      "size": {
+        "canvasWidth": 64,
+        "tile": "x",
+        "height": 6,
+        "canvasHeight": 8,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/fhd/surround_edge_left.tga",
+      "sha256": "4d128cab3b5deb8137f146a8f5a9908943d92af03d3e895a5ad795d2a9ceaf06",
+      "preset": "fhd",
+      "part": "surround_edge_left",
+      "size": {
+        "canvasWidth": 8,
+        "tile": "y",
+        "height": 64,
+        "canvasHeight": 64,
+        "width": 6
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/fhd/surround_edge_right.tga",
+      "sha256": "ea616c515f6468e828fc2d7c47fdee72ea1cf9e8888202da1d45fa5c58feb53d",
+      "preset": "fhd",
+      "part": "surround_edge_right",
+      "size": {
+        "canvasWidth": 8,
+        "tile": "y",
+        "height": 64,
+        "canvasHeight": 64,
+        "width": 6
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/fhd/deck_crest.tga",
+      "sha256": "1c7b5c5bb83ca93a3db9958965374edf61ae96201748cf92965739a17638fa59",
+      "preset": "fhd",
+      "part": "deck_crest",
+      "size": {
+        "canvasWidth": 128,
+        "height": 128,
+        "canvasHeight": 128,
+        "width": 128
+      },
+      "source": {
+        "path": "Collection/AddOns/DevilForever_Appearance/Themes/Crests/tauren.tga",
+        "sha256": "b0fd0f0e1a5bc496d0a4011d38a72a589c4ba87b26b3b8005ad3209cd037f2f6",
+        "source_alpha_bbox": [
+          25,
+          2,
+          230,
+          254
+        ],
+        "cropped_size": [
+          205,
+          252
+        ],
+        "resized_size": [
+          104,
+          128
+        ],
+        "packed_size": [
+          104,
+          128
+        ],
+        "uniform_scale": 0.5079365079365079,
+        "max_alpha": 55
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/qhd/band_cap_left.tga",
+      "sha256": "eed7910c83e968d7f8c14aa3c5c33e8e9e0d718b497e860404e43980dbebecfb",
+      "preset": "qhd",
+      "part": "band_cap_left",
+      "size": {
+        "canvasWidth": 64,
+        "height": 144,
+        "canvasHeight": 256,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/qhd/band_cap_right.tga",
+      "sha256": "5fac4b64cd3ad22548ba5fd7e0dab08ec785fc7c131a4ec9c6b774a5aac1c752",
+      "preset": "qhd",
+      "part": "band_cap_right",
+      "size": {
+        "canvasWidth": 64,
+        "height": 144,
+        "canvasHeight": 256,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/qhd/band_fill.tga",
+      "sha256": "053811e3c47f69475b3da55544907453d2be4736bda37fed47f2610a5b8acdb7",
+      "preset": "qhd",
+      "part": "band_fill",
+      "size": {
+        "canvasWidth": 256,
+        "tile": "x",
+        "height": 144,
+        "canvasHeight": 256,
+        "width": 256
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/qhd/deck_cap_left.tga",
+      "sha256": "f62895308e09e3f67a4085e32243b07428308af803d284317e00ea39c11c2a59",
+      "preset": "qhd",
+      "part": "deck_cap_left",
+      "size": {
+        "canvasWidth": 64,
+        "height": 248,
+        "canvasHeight": 256,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/qhd/deck_cap_right.tga",
+      "sha256": "43872f7304b833fc2d4cf7a6605e760fdc4e9c48051ef1167e5912e43dee4e74",
+      "preset": "qhd",
+      "part": "deck_cap_right",
+      "size": {
+        "canvasWidth": 64,
+        "height": 248,
+        "canvasHeight": 256,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/qhd/deck_fill.tga",
+      "sha256": "cb26ce3106b43c908191fb5f68662edc7274305453f6be474ae085272a84bfee",
+      "preset": "qhd",
+      "part": "deck_fill",
+      "size": {
+        "canvasWidth": 256,
+        "tile": "x",
+        "height": 248,
+        "canvasHeight": 256,
+        "width": 256
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/qhd/deck_joint.tga",
+      "sha256": "cc6fbd86af69e533dea49769510b9b79facfedf542e8a8768d69f35443bc10b5",
+      "preset": "qhd",
+      "part": "deck_joint",
+      "size": {
+        "canvasWidth": 32,
+        "height": 248,
+        "canvasHeight": 256,
+        "width": 20
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/qhd/rivet.tga",
+      "sha256": "101084ce0f8faedc25264d2634b2f75a60e4f69504c441dd8b4b0abd1bfd5d00",
+      "preset": "qhd",
+      "part": "rivet",
+      "size": {
+        "canvasWidth": 16,
+        "height": 10,
+        "canvasHeight": 16,
+        "width": 10
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/qhd/surround_corner_tl.tga",
+      "sha256": "e624c0da4318980e7ac3f9983e674ec553faa0ca508194ec11a9600dc93f1427",
+      "preset": "qhd",
+      "part": "surround_corner_tl",
+      "size": {
+        "canvasWidth": 8,
+        "height": 8,
+        "canvasHeight": 8,
+        "width": 8
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/qhd/surround_corner_tr.tga",
+      "sha256": "cce148261165018cf5cda239ece838fab90da68cd588e9e18454a8c48c777ef9",
+      "preset": "qhd",
+      "part": "surround_corner_tr",
+      "size": {
+        "canvasWidth": 8,
+        "height": 8,
+        "canvasHeight": 8,
+        "width": 8
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/qhd/surround_corner_bl.tga",
+      "sha256": "58cc47dbcd45a7deaf12d8c1b21bc4551c2a6ef738531c61b65d90cdbed990f2",
+      "preset": "qhd",
+      "part": "surround_corner_bl",
+      "size": {
+        "canvasWidth": 8,
+        "height": 8,
+        "canvasHeight": 8,
+        "width": 8
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/qhd/surround_corner_br.tga",
+      "sha256": "babdc7080634ec59885c49f68ae227cf3a61e68368cd659b337ae9841abb665e",
+      "preset": "qhd",
+      "part": "surround_corner_br",
+      "size": {
+        "canvasWidth": 8,
+        "height": 8,
+        "canvasHeight": 8,
+        "width": 8
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/qhd/surround_edge_top.tga",
+      "sha256": "6fb8a7a9d251e32bb47e4764de92e2779be5fae3ad0188a6fe94d6a6ccb044d1",
+      "preset": "qhd",
+      "part": "surround_edge_top",
+      "size": {
+        "canvasWidth": 64,
+        "tile": "x",
+        "height": 8,
+        "canvasHeight": 8,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/qhd/surround_edge_bottom.tga",
+      "sha256": "d42de7d9929ba355265584be7cc67e4be310ec9631373ae809671e112044a256",
+      "preset": "qhd",
+      "part": "surround_edge_bottom",
+      "size": {
+        "canvasWidth": 64,
+        "tile": "x",
+        "height": 8,
+        "canvasHeight": 8,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/qhd/surround_edge_left.tga",
+      "sha256": "1fe6faae05dc28c4b3123c54181835cd97c3f0d32c522106d279dee6e0e33e48",
+      "preset": "qhd",
+      "part": "surround_edge_left",
+      "size": {
+        "canvasWidth": 8,
+        "tile": "y",
+        "height": 64,
+        "canvasHeight": 64,
+        "width": 8
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/qhd/surround_edge_right.tga",
+      "sha256": "432c4d93b07fd22dcafa12367d6fc90cfdc149547d51d45dab449e57bfafff02",
+      "preset": "qhd",
+      "part": "surround_edge_right",
+      "size": {
+        "canvasWidth": 8,
+        "tile": "y",
+        "height": 64,
+        "canvasHeight": 64,
+        "width": 8
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/qhd/deck_crest.tga",
+      "sha256": "a9fa5ee3fb7f27ecdb3fa008647c123693d3fad4cbd0fd22e86a45b3606c3e32",
+      "preset": "qhd",
+      "part": "deck_crest",
+      "size": {
+        "canvasWidth": 256,
+        "height": 160,
+        "canvasHeight": 256,
+        "width": 160
+      },
+      "source": {
+        "path": "Collection/AddOns/DevilForever_Appearance/Themes/Crests/tauren.tga",
+        "sha256": "b0fd0f0e1a5bc496d0a4011d38a72a589c4ba87b26b3b8005ad3209cd037f2f6",
+        "source_alpha_bbox": [
+          25,
+          2,
+          230,
+          254
+        ],
+        "cropped_size": [
+          205,
+          252
+        ],
+        "resized_size": [
+          130,
+          160
+        ],
+        "packed_size": [
+          129,
+          159
+        ],
+        "uniform_scale": 0.6349206349206349,
+        "max_alpha": 55
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/uhd/band_cap_left.tga",
+      "sha256": "b74d638ce618fbdceec4a3fcd5a42b7a99b12ee3c91a9d39542862a849701f64",
+      "preset": "uhd",
+      "part": "band_cap_left",
+      "size": {
+        "canvasWidth": 128,
+        "height": 204,
+        "canvasHeight": 256,
+        "width": 96
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/uhd/band_cap_right.tga",
+      "sha256": "8a5f874ec72dc7fce492ad957dd595971a9618d20d67f29c6a70c5f6c005176b",
+      "preset": "uhd",
+      "part": "band_cap_right",
+      "size": {
+        "canvasWidth": 128,
+        "height": 204,
+        "canvasHeight": 256,
+        "width": 96
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/uhd/band_fill.tga",
+      "sha256": "b057619bf10a39ed7aa24b9d2470919188465ecb513fcf0175944bb8b108a1a2",
+      "preset": "uhd",
+      "part": "band_fill",
+      "size": {
+        "canvasWidth": 256,
+        "tile": "x",
+        "height": 204,
+        "canvasHeight": 256,
+        "width": 256
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/uhd/deck_cap_left.tga",
+      "sha256": "13572bdddfa9f7cf1a3b08e459a79e1fdbc87cb76d3a56a7a945fddd8f9eedd5",
+      "preset": "uhd",
+      "part": "deck_cap_left",
+      "size": {
+        "canvasWidth": 128,
+        "height": 332,
+        "canvasHeight": 512,
+        "width": 96
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/uhd/deck_cap_right.tga",
+      "sha256": "fdbe06afbbf9be139ef3adeb0772178e01c47c5e0bd0dd77bf4fbed8ffb0630e",
+      "preset": "uhd",
+      "part": "deck_cap_right",
+      "size": {
+        "canvasWidth": 128,
+        "height": 332,
+        "canvasHeight": 512,
+        "width": 96
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/uhd/deck_fill.tga",
+      "sha256": "be8762a4b636fc251a80c7155a872c219885c7e33dd297dd16439c95cff147e2",
+      "preset": "uhd",
+      "part": "deck_fill",
+      "size": {
+        "canvasWidth": 256,
+        "tile": "x",
+        "height": 332,
+        "canvasHeight": 512,
+        "width": 256
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/uhd/deck_joint.tga",
+      "sha256": "156621df92ce357f190339024e693a47ba15e365ac1db3be2829f45f4a6fca03",
+      "preset": "uhd",
+      "part": "deck_joint",
+      "size": {
+        "canvasWidth": 32,
+        "height": 332,
+        "canvasHeight": 512,
+        "width": 32
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/uhd/rivet.tga",
+      "sha256": "eecd78087192c79157415806ac5d39d6d3204be8580dbb564a133aa01ce3c169",
+      "preset": "uhd",
+      "part": "rivet",
+      "size": {
+        "canvasWidth": 16,
+        "height": 16,
+        "canvasHeight": 16,
+        "width": 16
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/uhd/surround_corner_tl.tga",
+      "sha256": "29b6b492002187682e04747915624e758e4d7ac3a81947717b9a61b6502f7449",
+      "preset": "uhd",
+      "part": "surround_corner_tl",
+      "size": {
+        "canvasWidth": 16,
+        "height": 12,
+        "canvasHeight": 16,
+        "width": 12
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/uhd/surround_corner_tr.tga",
+      "sha256": "558d8450486d88c6bca5b7f21bbb20731ddce6909da01b967722b497bcefa2f5",
+      "preset": "uhd",
+      "part": "surround_corner_tr",
+      "size": {
+        "canvasWidth": 16,
+        "height": 12,
+        "canvasHeight": 16,
+        "width": 12
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/uhd/surround_corner_bl.tga",
+      "sha256": "63d3b7d730c0b44880a9a8350054e1f8a8da20abad2ec55abe325b29a48dabdb",
+      "preset": "uhd",
+      "part": "surround_corner_bl",
+      "size": {
+        "canvasWidth": 16,
+        "height": 12,
+        "canvasHeight": 16,
+        "width": 12
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/uhd/surround_corner_br.tga",
+      "sha256": "71439d9c53445407c566e799c4bce6b6fa7ab9dc2d05ffc8ad2e483df02aa46e",
+      "preset": "uhd",
+      "part": "surround_corner_br",
+      "size": {
+        "canvasWidth": 16,
+        "height": 12,
+        "canvasHeight": 16,
+        "width": 12
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/uhd/surround_edge_top.tga",
+      "sha256": "2f69ae2d84f5f53a8fa9047edea8e1734a20aba519f7a97451e99be70cea1d1b",
+      "preset": "uhd",
+      "part": "surround_edge_top",
+      "size": {
+        "canvasWidth": 64,
+        "tile": "x",
+        "height": 12,
+        "canvasHeight": 16,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/uhd/surround_edge_bottom.tga",
+      "sha256": "99515fa339944215beb590a5f0f229d2d4ceeeab642407d73ba92d93916ab7be",
+      "preset": "uhd",
+      "part": "surround_edge_bottom",
+      "size": {
+        "canvasWidth": 64,
+        "tile": "x",
+        "height": 12,
+        "canvasHeight": 16,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/uhd/surround_edge_left.tga",
+      "sha256": "3f3652b1acdf61c236ac2bb86e8c1f31002b68cdf44de761d9d69fd9722b6cb2",
+      "preset": "uhd",
+      "part": "surround_edge_left",
+      "size": {
+        "canvasWidth": 16,
+        "tile": "y",
+        "height": 64,
+        "canvasHeight": 64,
+        "width": 12
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/uhd/surround_edge_right.tga",
+      "sha256": "a0b7aa4bdde49d07db9d4b1ec795ee5ffd33a7d6df2eff0d711935ae40d242ca",
+      "preset": "uhd",
+      "part": "surround_edge_right",
+      "size": {
+        "canvasWidth": 16,
+        "tile": "y",
+        "height": 64,
+        "canvasHeight": 64,
+        "width": 12
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/uhd/deck_crest.tga",
+      "sha256": "2b550cd6bf0996b94ac0c903692f37a314d580814b5530ae1439a84632613784",
+      "preset": "uhd",
+      "part": "deck_crest",
+      "size": {
+        "canvasWidth": 256,
+        "height": 224,
+        "canvasHeight": 256,
+        "width": 224
+      },
+      "source": {
+        "path": "Collection/AddOns/DevilForever_Appearance/Themes/Crests/tauren.tga",
+        "sha256": "b0fd0f0e1a5bc496d0a4011d38a72a589c4ba87b26b3b8005ad3209cd037f2f6",
+        "source_alpha_bbox": [
+          25,
+          2,
+          230,
+          254
+        ],
+        "cropped_size": [
+          205,
+          252
+        ],
+        "resized_size": [
+          182,
+          224
+        ],
+        "packed_size": [
+          181,
+          222
+        ],
+        "uniform_scale": 0.8888888888888888,
+        "max_alpha": 55
+      }
+    }
+  ],
+  "rendered": {
+    "fhd": {
+      "screen": [
+        1920,
+        1080
+      ],
+      "placements": 96
+    },
+    "qhd": {
+      "screen": [
+        2560,
+        1440
+      ],
+      "placements": 108
+    },
+    "uhd": {
+      "screen": [
+        3840,
+        2160
+      ],
+      "placements": 148
+    }
+  },
+  "checks": {
+    "fhd": {
+      "interior_tint": [
+        27,
+        19,
+        12,
+        92
+      ],
+      "panels": 3,
+      "shared_width": 14,
+      "border": 6,
+      "shared_centres": [
+        438,
+        877,
+        1288,
+        1482
+      ],
+      "joint_outside_transparent": true,
+      "native_size": [
+        1920,
+        1080
+      ],
+      "all_placements_one_texel_per_pixel": true,
+      "rivet_alpha_axes_equal": true,
+      "crest": {
+        "part_alpha_bbox": [
+          24,
+          0,
+          128,
+          128
+        ],
+        "max_alpha": 55,
+        "chat3_combined_alpha": [
+          92,
+          127
+        ],
+        "anchor": "chat3 outer bottom-right target model"
+      }
+    },
+    "qhd": {
+      "interior_tint": [
+        27,
+        19,
+        12,
+        92
+      ],
+      "panels": 3,
+      "shared_width": 18,
+      "border": 8,
+      "shared_centres": [
+        619,
+        1239,
+        1715,
+        1941
+      ],
+      "joint_outside_transparent": true,
+      "native_size": [
+        2560,
+        1440
+      ],
+      "all_placements_one_texel_per_pixel": true,
+      "rivet_alpha_axes_equal": true,
+      "crest": {
+        "part_alpha_bbox": [
+          31,
+          1,
+          160,
+          160
+        ],
+        "max_alpha": 55,
+        "chat3_combined_alpha": [
+          92,
+          127
+        ],
+        "anchor": "chat3 outer bottom-right target model"
+      }
+    },
+    "uhd": {
+      "interior_tint": [
+        27,
+        19,
+        12,
+        92
+      ],
+      "panels": 3,
+      "shared_width": 26,
+      "border": 12,
+      "shared_centres": [
+        954,
+        1909,
+        2580,
+        2886
+      ],
+      "joint_outside_transparent": true,
+      "native_size": [
+        3840,
+        2160
+      ],
+      "all_placements_one_texel_per_pixel": true,
+      "rivet_alpha_axes_equal": true,
+      "crest": {
+        "part_alpha_bbox": [
+          43,
+          2,
+          224,
+          224
+        ],
+        "max_alpha": 55,
+        "chat3_combined_alpha": [
+          92,
+          127
+        ],
+        "anchor": "chat3 outer bottom-right target model"
+      }
+    }
+  },
+  "runtime_registered": false,
+  "game_observed": false
+}

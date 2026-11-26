@@ -2,6 +2,36 @@
   "schema": "devil-forever-part-art/1",
   "theme": "devil",
   "source_geometry_sha256": "dcb09f0e1c7c64516e3f7630f77b4ce5a9e1be08f285103a635c04f2e27e44ac",
+  "palette": {
+    "metal": [
+      95,
+      92,
+      85
+    ],
+    "light": [
+      161,
+      157,
+      145
+    ],
+    "dark": [
+      23,
+      25,
+      27
+    ],
+    "accent": [
+      130,
+      111,
+      82
+    ],
+    "tint": [
+      12,
+      15,
+      18,
+      92
+    ],
+    "motif": "devil",
+    "grain": "metal"
+  },
   "tint": [
     12,
     15,
@@ -638,12 +668,20 @@
       "panels": 3,
       "shared_width": 14,
       "border": 6,
+      "shared_centres": [
+        438,
+        877,
+        1288,
+        1482
+      ],
+      "joint_outside_transparent": true,
       "native_size": [
         1920,
         1080
       ],
       "all_placements_one_texel_per_pixel": true,
-      "rivet_alpha_axes_equal": true
+      "rivet_alpha_axes_equal": true,
+      "crest": null
     },
     "qhd": {
       "interior_tint": [
@@ -655,12 +693,20 @@
       "panels": 3,
       "shared_width": 18,
       "border": 8,
+      "shared_centres": [
+        619,
+        1239,
+        1715,
+        1941
+      ],
+      "joint_outside_transparent": true,
       "native_size": [
         2560,
         1440
       ],
       "all_placements_one_texel_per_pixel": true,
-      "rivet_alpha_axes_equal": true
+      "rivet_alpha_axes_equal": true,
+      "crest": null
     },
     "uhd": {
       "interior_tint": [
@@ -672,12 +718,20 @@
       "panels": 3,
       "shared_width": 26,
       "border": 12,
+      "shared_centres": [
+        954,
+        1909,
+        2580,
+        2886
+      ],
+      "joint_outside_transparent": true,
       "native_size": [
         3840,
         2160
       ],
       "all_placements_one_texel_per_pixel": true,
-      "rivet_alpha_axes_equal": true
+      "rivet_alpha_axes_equal": true,
+      "crest": null
     }
   },
   "runtime_registered": false,

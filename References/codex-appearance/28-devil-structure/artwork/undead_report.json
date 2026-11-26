@@ -1,0 +1,886 @@
+{
+  "schema": "devil-forever-part-art/1",
+  "theme": "undead",
+  "source_geometry_sha256": "dcb09f0e1c7c64516e3f7630f77b4ce5a9e1be08f285103a635c04f2e27e44ac",
+  "palette": {
+    "metal": [
+      91,
+      83,
+      100
+    ],
+    "light": [
+      165,
+      150,
+      177
+    ],
+    "dark": [
+      28,
+      25,
+      34
+    ],
+    "accent": [
+      105,
+      125,
+      76
+    ],
+    "tint": [
+      23,
+      17,
+      30,
+      92
+    ],
+    "motif": "arch",
+    "grain": "corroded"
+  },
+  "tint": [
+    23,
+    17,
+    30,
+    92
+  ],
+  "parts": [
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/fhd/band_cap_left.tga",
+      "sha256": "040c8466ab72b8d1760eaaeacc0a1bcc449c275402202644d3fe6dd87772c66e",
+      "preset": "fhd",
+      "part": "band_cap_left",
+      "size": {
+        "canvasWidth": 64,
+        "height": 124,
+        "canvasHeight": 128,
+        "width": 48
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/fhd/band_cap_right.tga",
+      "sha256": "b958b34df7965a73e8786c9085ad27ef824fa88e6f00899f2c4c1cae3a4b4247",
+      "preset": "fhd",
+      "part": "band_cap_right",
+      "size": {
+        "canvasWidth": 64,
+        "height": 124,
+        "canvasHeight": 128,
+        "width": 48
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/fhd/band_fill.tga",
+      "sha256": "684ff52158d824f4579a83ec666a4623ea8e0b6868463eddeca0480e352ca93c",
+      "preset": "fhd",
+      "part": "band_fill",
+      "size": {
+        "canvasWidth": 256,
+        "tile": "x",
+        "height": 124,
+        "canvasHeight": 128,
+        "width": 256
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/fhd/deck_cap_left.tga",
+      "sha256": "7d75fb1cd1865eac347274e0e34d976855aab9043d39a3aafdc40bf830f701cd",
+      "preset": "fhd",
+      "part": "deck_cap_left",
+      "size": {
+        "canvasWidth": 64,
+        "height": 214,
+        "canvasHeight": 256,
+        "width": 48
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/fhd/deck_cap_right.tga",
+      "sha256": "be853d986f618c351d2bf5d143ad52a6736df271cf3750f4983ebdd750f840f0",
+      "preset": "fhd",
+      "part": "deck_cap_right",
+      "size": {
+        "canvasWidth": 64,
+        "height": 214,
+        "canvasHeight": 256,
+        "width": 48
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/fhd/deck_fill.tga",
+      "sha256": "d41d408a754d9e6b1e2fe17e7f14de3187578ddf475ab70b44dfbc3b1a6276e0",
+      "preset": "fhd",
+      "part": "deck_fill",
+      "size": {
+        "canvasWidth": 256,
+        "tile": "x",
+        "height": 214,
+        "canvasHeight": 256,
+        "width": 256
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/fhd/deck_joint.tga",
+      "sha256": "dac03acba1b457c4cdd4380338774987f03d3a1c19e0581bb1d3393c07d01dd4",
+      "preset": "fhd",
+      "part": "deck_joint",
+      "size": {
+        "canvasWidth": 16,
+        "height": 214,
+        "canvasHeight": 256,
+        "width": 16
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/fhd/rivet.tga",
+      "sha256": "129d78726fea608977ff8e4386e8c21f0c33b86abcc3caacb9042f0b39a2e477",
+      "preset": "fhd",
+      "part": "rivet",
+      "size": {
+        "canvasWidth": 8,
+        "height": 8,
+        "canvasHeight": 8,
+        "width": 8
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/fhd/surround_corner_tl.tga",
+      "sha256": "69d151fe3b0eb077d5759b19c06d8d7caa8044778922f79beaf8bbe1ebb3c1bc",
+      "preset": "fhd",
+      "part": "surround_corner_tl",
+      "size": {
+        "canvasWidth": 8,
+        "height": 6,
+        "canvasHeight": 8,
+        "width": 6
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/fhd/surround_corner_tr.tga",
+      "sha256": "d1e002f9d75e5fe9fdb38b010f8338a0832eaa3c2250dc33ad3d33f80615b3d7",
+      "preset": "fhd",
+      "part": "surround_corner_tr",
+      "size": {
+        "canvasWidth": 8,
+        "height": 6,
+        "canvasHeight": 8,
+        "width": 6
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/fhd/surround_corner_bl.tga",
+      "sha256": "87c5379624854bca3d85dd04079f4d6ab1ffde233dc42171b619d88703c2e3a1",
+      "preset": "fhd",
+      "part": "surround_corner_bl",
+      "size": {
+        "canvasWidth": 8,
+        "height": 6,
+        "canvasHeight": 8,
+        "width": 6
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/fhd/surround_corner_br.tga",
+      "sha256": "095005afbcd41ef0d9b8f2d98d8a818212afd38cbe8ad63f9758b393402ce9d9",
+      "preset": "fhd",
+      "part": "surround_corner_br",
+      "size": {
+        "canvasWidth": 8,
+        "height": 6,
+        "canvasHeight": 8,
+        "width": 6
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/fhd/surround_edge_top.tga",
+      "sha256": "572d899d7967cf307e95c6992b8c0f8d175005c2a4205ebc2eeb85e36ca53609",
+      "preset": "fhd",
+      "part": "surround_edge_top",
+      "size": {
+        "canvasWidth": 64,
+        "tile": "x",
+        "height": 6,
+        "canvasHeight": 8,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/fhd/surround_edge_bottom.tga",
+      "sha256": "ef4c02c4e5c0bb25934e129acbe3ec4bb21102fb31810a9713bac9da3e68ebfc",
+      "preset": "fhd",
+      "part": "surround_edge_bottom",
+      "size": {
+        "canvasWidth": 64,
+        "tile": "x",
+        "height": 6,
+        "canvasHeight": 8,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/fhd/surround_edge_left.tga",
+      "sha256": "badeaced58e078adb10ba40be1dcb806b5ec53f879562443ef5840ed6b925734",
+      "preset": "fhd",
+      "part": "surround_edge_left",
+      "size": {
+        "canvasWidth": 8,
+        "tile": "y",
+        "height": 64,
+        "canvasHeight": 64,
+        "width": 6
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/fhd/surround_edge_right.tga",
+      "sha256": "76ef755a7f67fdfbc1fcac18f2449f40cd81eca5353bfd07c14f751e286ab4af",
+      "preset": "fhd",
+      "part": "surround_edge_right",
+      "size": {
+        "canvasWidth": 8,
+        "tile": "y",
+        "height": 64,
+        "canvasHeight": 64,
+        "width": 6
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/fhd/deck_crest.tga",
+      "sha256": "253ec669599ff7bd4975d59a4b5048bdeac11df161ec002bdba64a4ed20c448d",
+      "preset": "fhd",
+      "part": "deck_crest",
+      "size": {
+        "canvasWidth": 128,
+        "height": 128,
+        "canvasHeight": 128,
+        "width": 128
+      },
+      "source": {
+        "path": "Collection/AddOns/DevilForever_Appearance/Themes/Crests/undead.tga",
+        "sha256": "a7e2c202a79d89a559cbdc7e20f73f21bb49d1fffcae25666d55ad4897fe6f74",
+        "source_alpha_bbox": [
+          32,
+          2,
+          224,
+          254
+        ],
+        "cropped_size": [
+          192,
+          252
+        ],
+        "resized_size": [
+          98,
+          128
+        ],
+        "packed_size": [
+          98,
+          128
+        ],
+        "uniform_scale": 0.5079365079365079,
+        "max_alpha": 55
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/qhd/band_cap_left.tga",
+      "sha256": "4541ebea77b4f6ba9a74e0c84903dc1cff16f83731acac1c22e01a2b118164d3",
+      "preset": "qhd",
+      "part": "band_cap_left",
+      "size": {
+        "canvasWidth": 64,
+        "height": 144,
+        "canvasHeight": 256,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/qhd/band_cap_right.tga",
+      "sha256": "d0d8286d70f0fcfabeb842dff72a9e6e0d06638bbf721fb7fbe5037b1afbfaef",
+      "preset": "qhd",
+      "part": "band_cap_right",
+      "size": {
+        "canvasWidth": 64,
+        "height": 144,
+        "canvasHeight": 256,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/qhd/band_fill.tga",
+      "sha256": "812d2199390cdb2da9aa91690b1e53e3827a10de67068eabc27b76f192365f08",
+      "preset": "qhd",
+      "part": "band_fill",
+      "size": {
+        "canvasWidth": 256,
+        "tile": "x",
+        "height": 144,
+        "canvasHeight": 256,
+        "width": 256
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/qhd/deck_cap_left.tga",
+      "sha256": "098ed951c1da133e96e0031bb7d7145c7f895276d8dab297316dd669bb409684",
+      "preset": "qhd",
+      "part": "deck_cap_left",
+      "size": {
+        "canvasWidth": 64,
+        "height": 248,
+        "canvasHeight": 256,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/qhd/deck_cap_right.tga",
+      "sha256": "746edbebe6b7cd5800ab2c563b5d3820797bb27ef9fc74b4687a009496a408d1",
+      "preset": "qhd",
+      "part": "deck_cap_right",
+      "size": {
+        "canvasWidth": 64,
+        "height": 248,
+        "canvasHeight": 256,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/qhd/deck_fill.tga",
+      "sha256": "015009d9e8494a6fc5714a08d4e52c2a736f737b995cc4ce261184c486811579",
+      "preset": "qhd",
+      "part": "deck_fill",
+      "size": {
+        "canvasWidth": 256,
+        "tile": "x",
+        "height": 248,
+        "canvasHeight": 256,
+        "width": 256
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/qhd/deck_joint.tga",
+      "sha256": "300d202e1308a85cb7c0af649d53a2f3c97784a3a840773fbaa849d2b708bd55",
+      "preset": "qhd",
+      "part": "deck_joint",
+      "size": {
+        "canvasWidth": 32,
+        "height": 248,
+        "canvasHeight": 256,
+        "width": 20
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/qhd/rivet.tga",
+      "sha256": "1ae5c7686e995d8e32427427ff95b6d26743bac34ccdfc716eed6cdefc660fa1",
+      "preset": "qhd",
+      "part": "rivet",
+      "size": {
+        "canvasWidth": 16,
+        "height": 10,
+        "canvasHeight": 16,
+        "width": 10
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/qhd/surround_corner_tl.tga",
+      "sha256": "7a46c5d052354e34453c90676363e114e9a2aaf858624bd2a736c9f2f9892c2a",
+      "preset": "qhd",
+      "part": "surround_corner_tl",
+      "size": {
+        "canvasWidth": 8,
+        "height": 8,
+        "canvasHeight": 8,
+        "width": 8
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/qhd/surround_corner_tr.tga",
+      "sha256": "56b8d8256324ff29d6b49a624da0e732ff4dd7be48b3346fe87cd83debc59b0e",
+      "preset": "qhd",
+      "part": "surround_corner_tr",
+      "size": {
+        "canvasWidth": 8,
+        "height": 8,
+        "canvasHeight": 8,
+        "width": 8
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/qhd/surround_corner_bl.tga",
+      "sha256": "5edb9b548c79912b32a83a93295a7552251dcb6d0611006cb9902dce0645d4eb",
+      "preset": "qhd",
+      "part": "surround_corner_bl",
+      "size": {
+        "canvasWidth": 8,
+        "height": 8,
+        "canvasHeight": 8,
+        "width": 8
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/qhd/surround_corner_br.tga",
+      "sha256": "3fdfbc55522ab5ff2935f098673b25cede6062596c9f4653255bd5689b2ce99f",
+      "preset": "qhd",
+      "part": "surround_corner_br",
+      "size": {
+        "canvasWidth": 8,
+        "height": 8,
+        "canvasHeight": 8,
+        "width": 8
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/qhd/surround_edge_top.tga",
+      "sha256": "7f358b28b58e0bf985c4b44e165a6371e53cd36e35eeadf0f248726e9809d419",
+      "preset": "qhd",
+      "part": "surround_edge_top",
+      "size": {
+        "canvasWidth": 64,
+        "tile": "x",
+        "height": 8,
+        "canvasHeight": 8,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/qhd/surround_edge_bottom.tga",
+      "sha256": "555ec372545b8b40968fabbcab21dfd01cdeea15bea5cb3e5678844bfa9811a7",
+      "preset": "qhd",
+      "part": "surround_edge_bottom",
+      "size": {
+        "canvasWidth": 64,
+        "tile": "x",
+        "height": 8,
+        "canvasHeight": 8,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/qhd/surround_edge_left.tga",
+      "sha256": "a9dc3b4d7d74ad39217ad6ed159947fbd94bef8e22c7264b420abe03e2621ea2",
+      "preset": "qhd",
+      "part": "surround_edge_left",
+      "size": {
+        "canvasWidth": 8,
+        "tile": "y",
+        "height": 64,
+        "canvasHeight": 64,
+        "width": 8
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/qhd/surround_edge_right.tga",
+      "sha256": "e4a4eec0605fb6d1c1c44ea07f7336c130b05bf314dab4793949b076fa6ea3d8",
+      "preset": "qhd",
+      "part": "surround_edge_right",
+      "size": {
+        "canvasWidth": 8,
+        "tile": "y",
+        "height": 64,
+        "canvasHeight": 64,
+        "width": 8
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/qhd/deck_crest.tga",
+      "sha256": "6ee23d3d5f23aa6f70255929d14a3f8f816819cce1bb2247b3d8703f06fc4e4f",
+      "preset": "qhd",
+      "part": "deck_crest",
+      "size": {
+        "canvasWidth": 256,
+        "height": 160,
+        "canvasHeight": 256,
+        "width": 160
+      },
+      "source": {
+        "path": "Collection/AddOns/DevilForever_Appearance/Themes/Crests/undead.tga",
+        "sha256": "a7e2c202a79d89a559cbdc7e20f73f21bb49d1fffcae25666d55ad4897fe6f74",
+        "source_alpha_bbox": [
+          32,
+          2,
+          224,
+          254
+        ],
+        "cropped_size": [
+          192,
+          252
+        ],
+        "resized_size": [
+          122,
+          160
+        ],
+        "packed_size": [
+          122,
+          160
+        ],
+        "uniform_scale": 0.6349206349206349,
+        "max_alpha": 55
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/uhd/band_cap_left.tga",
+      "sha256": "a21f646a12c2446505696b5aa3ceef424360cd9407a2caa511d0a45779161169",
+      "preset": "uhd",
+      "part": "band_cap_left",
+      "size": {
+        "canvasWidth": 128,
+        "height": 204,
+        "canvasHeight": 256,
+        "width": 96
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/uhd/band_cap_right.tga",
+      "sha256": "68104f681eb2b4e8a0c74849d3f12f2cd69ddec3749dc3c475248c6569addc33",
+      "preset": "uhd",
+      "part": "band_cap_right",
+      "size": {
+        "canvasWidth": 128,
+        "height": 204,
+        "canvasHeight": 256,
+        "width": 96
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/uhd/band_fill.tga",
+      "sha256": "82643d1e081a36e6a65fbee483b368925c9b6009cda0cff6241ec9806b8f23b6",
+      "preset": "uhd",
+      "part": "band_fill",
+      "size": {
+        "canvasWidth": 256,
+        "tile": "x",
+        "height": 204,
+        "canvasHeight": 256,
+        "width": 256
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/uhd/deck_cap_left.tga",
+      "sha256": "8e7a6803ae9dcc70d61e9d39684b7f8a31c78e5a0f6a5f2203bd5f4c78a10a59",
+      "preset": "uhd",
+      "part": "deck_cap_left",
+      "size": {
+        "canvasWidth": 128,
+        "height": 332,
+        "canvasHeight": 512,
+        "width": 96
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/uhd/deck_cap_right.tga",
+      "sha256": "4dbcc305f954891d0be62bb6584d2ab5f072aa55097315f7d2f78ddce43415e6",
+      "preset": "uhd",
+      "part": "deck_cap_right",
+      "size": {
+        "canvasWidth": 128,
+        "height": 332,
+        "canvasHeight": 512,
+        "width": 96
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/uhd/deck_fill.tga",
+      "sha256": "c36fc90d4671509548533531c0bd59ccb9fdbfd9ad4ad29651a0d8453b8b7153",
+      "preset": "uhd",
+      "part": "deck_fill",
+      "size": {
+        "canvasWidth": 256,
+        "tile": "x",
+        "height": 332,
+        "canvasHeight": 512,
+        "width": 256
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/uhd/deck_joint.tga",
+      "sha256": "f2fbebb8cb7c53fcad504e0f1fcc013097499e3e2494900ea1958456e8aba364",
+      "preset": "uhd",
+      "part": "deck_joint",
+      "size": {
+        "canvasWidth": 32,
+        "height": 332,
+        "canvasHeight": 512,
+        "width": 32
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/uhd/rivet.tga",
+      "sha256": "f872383c08ca115886f3bc6f87a41c8b6ca6b1b0414bc27ead3243bb4b7db4c3",
+      "preset": "uhd",
+      "part": "rivet",
+      "size": {
+        "canvasWidth": 16,
+        "height": 16,
+        "canvasHeight": 16,
+        "width": 16
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/uhd/surround_corner_tl.tga",
+      "sha256": "1e2660ab6e52cd6e6fa2cd9e9d8e6e5eb69032e6992a672186af3650ec195c92",
+      "preset": "uhd",
+      "part": "surround_corner_tl",
+      "size": {
+        "canvasWidth": 16,
+        "height": 12,
+        "canvasHeight": 16,
+        "width": 12
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/uhd/surround_corner_tr.tga",
+      "sha256": "10969a1e03e052005745a658c4374dcbe68f6c1d81a4c6927f229fc66ad7d5f1",
+      "preset": "uhd",
+      "part": "surround_corner_tr",
+      "size": {
+        "canvasWidth": 16,
+        "height": 12,
+        "canvasHeight": 16,
+        "width": 12
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/uhd/surround_corner_bl.tga",
+      "sha256": "b3381410e789c9ba3b326f6bb9bc666591624097c4764a65ef43b7e3cffea27c",
+      "preset": "uhd",
+      "part": "surround_corner_bl",
+      "size": {
+        "canvasWidth": 16,
+        "height": 12,
+        "canvasHeight": 16,
+        "width": 12
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/uhd/surround_corner_br.tga",
+      "sha256": "1e7cc71cf4ef06936568ceebe669d8286193607400b6aa9a2f4b104b1ba31628",
+      "preset": "uhd",
+      "part": "surround_corner_br",
+      "size": {
+        "canvasWidth": 16,
+        "height": 12,
+        "canvasHeight": 16,
+        "width": 12
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/uhd/surround_edge_top.tga",
+      "sha256": "de6db50159db79e732b7c1aa9a3a7e190737f7a0fe9ccdd7bd78fe3057b039c3",
+      "preset": "uhd",
+      "part": "surround_edge_top",
+      "size": {
+        "canvasWidth": 64,
+        "tile": "x",
+        "height": 12,
+        "canvasHeight": 16,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/uhd/surround_edge_bottom.tga",
+      "sha256": "ff629c085ac4ca13feb1b7c5786abd617d74f676e7c6597b6edee6be6378fcf2",
+      "preset": "uhd",
+      "part": "surround_edge_bottom",
+      "size": {
+        "canvasWidth": 64,
+        "tile": "x",
+        "height": 12,
+        "canvasHeight": 16,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/uhd/surround_edge_left.tga",
+      "sha256": "2c636fc7f76cd79955f7e6bf1cfb7cbbec8227782756f1484156347fb26c5bc9",
+      "preset": "uhd",
+      "part": "surround_edge_left",
+      "size": {
+        "canvasWidth": 16,
+        "tile": "y",
+        "height": 64,
+        "canvasHeight": 64,
+        "width": 12
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/uhd/surround_edge_right.tga",
+      "sha256": "93bf13e89b3e0052bcff3725c44432be11ed88c7424fa40fbd3e74542bae34cc",
+      "preset": "uhd",
+      "part": "surround_edge_right",
+      "size": {
+        "canvasWidth": 16,
+        "tile": "y",
+        "height": 64,
+        "canvasHeight": 64,
+        "width": 12
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/uhd/deck_crest.tga",
+      "sha256": "2ef1d41969bc03400d0d6250af3468b3699a0a947c413637b01ae3f9d8b15559",
+      "preset": "uhd",
+      "part": "deck_crest",
+      "size": {
+        "canvasWidth": 256,
+        "height": 224,
+        "canvasHeight": 256,
+        "width": 224
+      },
+      "source": {
+        "path": "Collection/AddOns/DevilForever_Appearance/Themes/Crests/undead.tga",
+        "sha256": "a7e2c202a79d89a559cbdc7e20f73f21bb49d1fffcae25666d55ad4897fe6f74",
+        "source_alpha_bbox": [
+          32,
+          2,
+          224,
+          254
+        ],
+        "cropped_size": [
+          192,
+          252
+        ],
+        "resized_size": [
+          171,
+          224
+        ],
+        "packed_size": [
+          170,
+          223
+        ],
+        "uniform_scale": 0.8888888888888888,
+        "max_alpha": 55
+      }
+    }
+  ],
+  "rendered": {
+    "fhd": {
+      "screen": [
+        1920,
+        1080
+      ],
+      "placements": 96
+    },
+    "qhd": {
+      "screen": [
+        2560,
+        1440
+      ],
+      "placements": 108
+    },
+    "uhd": {
+      "screen": [
+        3840,
+        2160
+      ],
+      "placements": 148
+    }
+  },
+  "checks": {
+    "fhd": {
+      "interior_tint": [
+        23,
+        17,
+        30,
+        92
+      ],
+      "panels": 3,
+      "shared_width": 14,
+      "border": 6,
+      "shared_centres": [
+        438,
+        877,
+        1288,
+        1482
+      ],
+      "joint_outside_transparent": true,
+      "native_size": [
+        1920,
+        1080
+      ],
+      "all_placements_one_texel_per_pixel": true,
+      "rivet_alpha_axes_equal": true,
+      "crest": {
+        "part_alpha_bbox": [
+          30,
+          0,
+          128,
+          128
+        ],
+        "max_alpha": 55,
+        "chat3_combined_alpha": [
+          92,
+          127
+        ],
+        "anchor": "chat3 outer bottom-right target model"
+      }
+    },
+    "qhd": {
+      "interior_tint": [
+        23,
+        17,
+        30,
+        92
+      ],
+      "panels": 3,
+      "shared_width": 18,
+      "border": 8,
+      "shared_centres": [
+        619,
+        1239,
+        1715,
+        1941
+      ],
+      "joint_outside_transparent": true,
+      "native_size": [
+        2560,
+        1440
+      ],
+      "all_placements_one_texel_per_pixel": true,
+      "rivet_alpha_axes_equal": true,
+      "crest": {
+        "part_alpha_bbox": [
+          38,
+          0,
+          160,
+          160
+        ],
+        "max_alpha": 55,
+        "chat3_combined_alpha": [
+          92,
+          127
+        ],
+        "anchor": "chat3 outer bottom-right target model"
+      }
+    },
+    "uhd": {
+      "interior_tint": [
+        23,
+        17,
+        30,
+        92
+      ],
+      "panels": 3,
+      "shared_width": 26,
+      "border": 12,
+      "shared_centres": [
+        954,
+        1909,
+        2580,
+        2886
+      ],
+      "joint_outside_transparent": true,
+      "native_size": [
+        3840,
+        2160
+      ],
+      "all_placements_one_texel_per_pixel": true,
+      "rivet_alpha_axes_equal": true,
+      "crest": {
+        "part_alpha_bbox": [
+          54,
+          1,
+          224,
+          224
+        ],
+        "max_alpha": 55,
+        "chat3_combined_alpha": [
+          92,
+          127
+        ],
+        "anchor": "chat3 outer bottom-right target model"
+      }
+    }
+  },
+  "runtime_registered": false,
+  "game_observed": false
+}

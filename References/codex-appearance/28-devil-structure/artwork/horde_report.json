@@ -1,0 +1,886 @@
+{
+  "schema": "devil-forever-part-art/1",
+  "theme": "horde",
+  "source_geometry_sha256": "dcb09f0e1c7c64516e3f7630f77b4ce5a9e1be08f285103a635c04f2e27e44ac",
+  "palette": {
+    "metal": [
+      91,
+      68,
+      54
+    ],
+    "light": [
+      171,
+      123,
+      85
+    ],
+    "dark": [
+      28,
+      23,
+      22
+    ],
+    "accent": [
+      125,
+      42,
+      35
+    ],
+    "tint": [
+      25,
+      12,
+      11,
+      92
+    ],
+    "motif": "cleaver",
+    "grain": "leather"
+  },
+  "tint": [
+    25,
+    12,
+    11,
+    92
+  ],
+  "parts": [
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/fhd/band_cap_left.tga",
+      "sha256": "17d67cf14222a4ccc878b4f101e0272ea9647cb0572cd66ffcc691b1437136c1",
+      "preset": "fhd",
+      "part": "band_cap_left",
+      "size": {
+        "canvasWidth": 64,
+        "height": 124,
+        "canvasHeight": 128,
+        "width": 48
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/fhd/band_cap_right.tga",
+      "sha256": "f3352a4da4e1b588d18a449f91b5a34047f2a8ed775b37c4e9097eda207dd09a",
+      "preset": "fhd",
+      "part": "band_cap_right",
+      "size": {
+        "canvasWidth": 64,
+        "height": 124,
+        "canvasHeight": 128,
+        "width": 48
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/fhd/band_fill.tga",
+      "sha256": "05a6490a63eb6d8163d61dd1c34b891bc1268e7445fe28d267aab612481db130",
+      "preset": "fhd",
+      "part": "band_fill",
+      "size": {
+        "canvasWidth": 256,
+        "tile": "x",
+        "height": 124,
+        "canvasHeight": 128,
+        "width": 256
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/fhd/deck_cap_left.tga",
+      "sha256": "673fdee5da936c3b925ee8fdcd583e170d89e3dc805893e84108cfb9cd0f8290",
+      "preset": "fhd",
+      "part": "deck_cap_left",
+      "size": {
+        "canvasWidth": 64,
+        "height": 214,
+        "canvasHeight": 256,
+        "width": 48
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/fhd/deck_cap_right.tga",
+      "sha256": "4f9f8cdae52ddf33ff55c0d12e82b58bd693e9ef31e71ae989de5fe41802b82b",
+      "preset": "fhd",
+      "part": "deck_cap_right",
+      "size": {
+        "canvasWidth": 64,
+        "height": 214,
+        "canvasHeight": 256,
+        "width": 48
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/fhd/deck_fill.tga",
+      "sha256": "5c1568ee9cecb7eece8763143dccf4cb409541ed5b07e7521aae938fa3462cef",
+      "preset": "fhd",
+      "part": "deck_fill",
+      "size": {
+        "canvasWidth": 256,
+        "tile": "x",
+        "height": 214,
+        "canvasHeight": 256,
+        "width": 256
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/fhd/deck_joint.tga",
+      "sha256": "50b78bf2a9bfcc6fd6a7bfcbeecf44b93c43ccaf4f66d62456fc769c90f26856",
+      "preset": "fhd",
+      "part": "deck_joint",
+      "size": {
+        "canvasWidth": 16,
+        "height": 214,
+        "canvasHeight": 256,
+        "width": 16
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/fhd/rivet.tga",
+      "sha256": "3f8f17c6fd3f287c14c44e0fffea28a83cb86b44dfe36b2182cccec4c46abed6",
+      "preset": "fhd",
+      "part": "rivet",
+      "size": {
+        "canvasWidth": 8,
+        "height": 8,
+        "canvasHeight": 8,
+        "width": 8
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/fhd/surround_corner_tl.tga",
+      "sha256": "9f1430e073723ff9aec7d060721385371952849e8a7a5ac911c7e1e02c4e3b09",
+      "preset": "fhd",
+      "part": "surround_corner_tl",
+      "size": {
+        "canvasWidth": 8,
+        "height": 6,
+        "canvasHeight": 8,
+        "width": 6
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/fhd/surround_corner_tr.tga",
+      "sha256": "0cf8d6cdc7a24a98b302b95551c62c9ea5cee964c49967d47710441d75b5436f",
+      "preset": "fhd",
+      "part": "surround_corner_tr",
+      "size": {
+        "canvasWidth": 8,
+        "height": 6,
+        "canvasHeight": 8,
+        "width": 6
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/fhd/surround_corner_bl.tga",
+      "sha256": "13448a81284a5ab12155f9277071f8caf0a65efb1c1ac6793b1007ded77b7a53",
+      "preset": "fhd",
+      "part": "surround_corner_bl",
+      "size": {
+        "canvasWidth": 8,
+        "height": 6,
+        "canvasHeight": 8,
+        "width": 6
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/fhd/surround_corner_br.tga",
+      "sha256": "f24afdbe6f1455bf15fe2cb93973130b2442e0802559c36dd11c50c8171c0c87",
+      "preset": "fhd",
+      "part": "surround_corner_br",
+      "size": {
+        "canvasWidth": 8,
+        "height": 6,
+        "canvasHeight": 8,
+        "width": 6
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/fhd/surround_edge_top.tga",
+      "sha256": "616d7a9e85fb0088a5c03df7a0f4cbdbff652f9abbc41e98c326b6e2c06888e3",
+      "preset": "fhd",
+      "part": "surround_edge_top",
+      "size": {
+        "canvasWidth": 64,
+        "tile": "x",
+        "height": 6,
+        "canvasHeight": 8,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/fhd/surround_edge_bottom.tga",
+      "sha256": "01872d0c8e3405d6b483e4d372b8d0d78e02c74187ed51a4a2f7fd7bbbe80e81",
+      "preset": "fhd",
+      "part": "surround_edge_bottom",
+      "size": {
+        "canvasWidth": 64,
+        "tile": "x",
+        "height": 6,
+        "canvasHeight": 8,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/fhd/surround_edge_left.tga",
+      "sha256": "4df6ad2ba901c547ad06fd79317118fee379d09aeb7ae9021587136556d5a390",
+      "preset": "fhd",
+      "part": "surround_edge_left",
+      "size": {
+        "canvasWidth": 8,
+        "tile": "y",
+        "height": 64,
+        "canvasHeight": 64,
+        "width": 6
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/fhd/surround_edge_right.tga",
+      "sha256": "2225fde4ba9f61cdb1c74b8212682d60ffd1c1ac968990709bd030876cb455ea",
+      "preset": "fhd",
+      "part": "surround_edge_right",
+      "size": {
+        "canvasWidth": 8,
+        "tile": "y",
+        "height": 64,
+        "canvasHeight": 64,
+        "width": 6
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/fhd/deck_crest.tga",
+      "sha256": "ec687ad19c8eaab4fd0443d0a18a750b94147f0ea83e003150ee2200dcc2a4cb",
+      "preset": "fhd",
+      "part": "deck_crest",
+      "size": {
+        "canvasWidth": 128,
+        "height": 128,
+        "canvasHeight": 128,
+        "width": 128
+      },
+      "source": {
+        "path": "Collection/AddOns/DevilForever_Appearance/Themes/Crests/horde.tga",
+        "sha256": "a10aeb7697b2168727862677d840a3963e52a258cb84194bf8c95a4b5d994156",
+        "source_alpha_bbox": [
+          33,
+          2,
+          223,
+          254
+        ],
+        "cropped_size": [
+          190,
+          252
+        ],
+        "resized_size": [
+          97,
+          128
+        ],
+        "packed_size": [
+          96,
+          125
+        ],
+        "uniform_scale": 0.5079365079365079,
+        "max_alpha": 55
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/qhd/band_cap_left.tga",
+      "sha256": "9cda1e8c043048bd872e4bc5c488977f5987be3e4b5c485e9653a97a8c9d715a",
+      "preset": "qhd",
+      "part": "band_cap_left",
+      "size": {
+        "canvasWidth": 64,
+        "height": 144,
+        "canvasHeight": 256,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/qhd/band_cap_right.tga",
+      "sha256": "2dc41853ebf5a9655493299ea3303c571c746bfe5cc40018820ff34a41b4c707",
+      "preset": "qhd",
+      "part": "band_cap_right",
+      "size": {
+        "canvasWidth": 64,
+        "height": 144,
+        "canvasHeight": 256,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/qhd/band_fill.tga",
+      "sha256": "89ff07c442754273288e8d626e34689d1a12d459c16fb0545bcb1b459f3dab6a",
+      "preset": "qhd",
+      "part": "band_fill",
+      "size": {
+        "canvasWidth": 256,
+        "tile": "x",
+        "height": 144,
+        "canvasHeight": 256,
+        "width": 256
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/qhd/deck_cap_left.tga",
+      "sha256": "0c80b796682dcc4b8c919c765f2e09e29454ac255e1f905bf6ec46fa94b70f20",
+      "preset": "qhd",
+      "part": "deck_cap_left",
+      "size": {
+        "canvasWidth": 64,
+        "height": 248,
+        "canvasHeight": 256,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/qhd/deck_cap_right.tga",
+      "sha256": "0ce21a84f98e2252e6041253381f791a2608967abb158ab356818e7f29c4fe20",
+      "preset": "qhd",
+      "part": "deck_cap_right",
+      "size": {
+        "canvasWidth": 64,
+        "height": 248,
+        "canvasHeight": 256,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/qhd/deck_fill.tga",
+      "sha256": "7b0428a6d548284a726112da5616c2d12f861546957d7fb64bc798654c2ceeb1",
+      "preset": "qhd",
+      "part": "deck_fill",
+      "size": {
+        "canvasWidth": 256,
+        "tile": "x",
+        "height": 248,
+        "canvasHeight": 256,
+        "width": 256
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/qhd/deck_joint.tga",
+      "sha256": "744ed78b7a99cbcbb0b9c1d6fbaadf9c84926d4a65e75ea9cc9e0c3b68af7859",
+      "preset": "qhd",
+      "part": "deck_joint",
+      "size": {
+        "canvasWidth": 32,
+        "height": 248,
+        "canvasHeight": 256,
+        "width": 20
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/qhd/rivet.tga",
+      "sha256": "ea744a3ebf475c7831df72b12310b84bb6e9542c642ebd0056d1bdf613019983",
+      "preset": "qhd",
+      "part": "rivet",
+      "size": {
+        "canvasWidth": 16,
+        "height": 10,
+        "canvasHeight": 16,
+        "width": 10
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/qhd/surround_corner_tl.tga",
+      "sha256": "a3d75eef41f8759acb5a13a625f60b1d1dd3d2d99e7c2ec08e5a79bca37d41a6",
+      "preset": "qhd",
+      "part": "surround_corner_tl",
+      "size": {
+        "canvasWidth": 8,
+        "height": 8,
+        "canvasHeight": 8,
+        "width": 8
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/qhd/surround_corner_tr.tga",
+      "sha256": "74f685f57221b45951437bbfc3bbd90dbe2f5295961db0c3a099754fa0865ba1",
+      "preset": "qhd",
+      "part": "surround_corner_tr",
+      "size": {
+        "canvasWidth": 8,
+        "height": 8,
+        "canvasHeight": 8,
+        "width": 8
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/qhd/surround_corner_bl.tga",
+      "sha256": "31f142dc336d23c11b26c708b82c3592f08ee9f555dbc0df3b2860ff25f3db68",
+      "preset": "qhd",
+      "part": "surround_corner_bl",
+      "size": {
+        "canvasWidth": 8,
+        "height": 8,
+        "canvasHeight": 8,
+        "width": 8
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/qhd/surround_corner_br.tga",
+      "sha256": "542703368e621f772a9c861e4cc6be761407b5a3ecbe24697225cb337f216558",
+      "preset": "qhd",
+      "part": "surround_corner_br",
+      "size": {
+        "canvasWidth": 8,
+        "height": 8,
+        "canvasHeight": 8,
+        "width": 8
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/qhd/surround_edge_top.tga",
+      "sha256": "61d580d01602af5a6c92c362adc50b2cf5badef9877c2ca18c093a8d7be08e36",
+      "preset": "qhd",
+      "part": "surround_edge_top",
+      "size": {
+        "canvasWidth": 64,
+        "tile": "x",
+        "height": 8,
+        "canvasHeight": 8,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/qhd/surround_edge_bottom.tga",
+      "sha256": "77e018f48d4afec889b0219fa99c2c568ff4c497152724daf00d716420117a22",
+      "preset": "qhd",
+      "part": "surround_edge_bottom",
+      "size": {
+        "canvasWidth": 64,
+        "tile": "x",
+        "height": 8,
+        "canvasHeight": 8,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/qhd/surround_edge_left.tga",
+      "sha256": "1c06abccdfe076002b4767b03f8204b9250156f88912d5bfef2d01ed783c54bb",
+      "preset": "qhd",
+      "part": "surround_edge_left",
+      "size": {
+        "canvasWidth": 8,
+        "tile": "y",
+        "height": 64,
+        "canvasHeight": 64,
+        "width": 8
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/qhd/surround_edge_right.tga",
+      "sha256": "4d572722e65e2a2a19003a3748a77bf1ad6dbf1dac6837d78b0da48b3dcec83d",
+      "preset": "qhd",
+      "part": "surround_edge_right",
+      "size": {
+        "canvasWidth": 8,
+        "tile": "y",
+        "height": 64,
+        "canvasHeight": 64,
+        "width": 8
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/qhd/deck_crest.tga",
+      "sha256": "ecdccb1d380eff4502525fde088c0e9a810a14f3e1aa708f61b67635758dfc68",
+      "preset": "qhd",
+      "part": "deck_crest",
+      "size": {
+        "canvasWidth": 256,
+        "height": 160,
+        "canvasHeight": 256,
+        "width": 160
+      },
+      "source": {
+        "path": "Collection/AddOns/DevilForever_Appearance/Themes/Crests/horde.tga",
+        "sha256": "a10aeb7697b2168727862677d840a3963e52a258cb84194bf8c95a4b5d994156",
+        "source_alpha_bbox": [
+          33,
+          2,
+          223,
+          254
+        ],
+        "cropped_size": [
+          190,
+          252
+        ],
+        "resized_size": [
+          121,
+          160
+        ],
+        "packed_size": [
+          120,
+          156
+        ],
+        "uniform_scale": 0.6349206349206349,
+        "max_alpha": 55
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/uhd/band_cap_left.tga",
+      "sha256": "bb02c3bd5143a7699c66b3c9b30b22c06382a62d051464efa05773b70ea09908",
+      "preset": "uhd",
+      "part": "band_cap_left",
+      "size": {
+        "canvasWidth": 128,
+        "height": 204,
+        "canvasHeight": 256,
+        "width": 96
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/uhd/band_cap_right.tga",
+      "sha256": "d358f234de9d812c957c70c3c8c74fbbc49754c3f2382bc50cec8e6741929134",
+      "preset": "uhd",
+      "part": "band_cap_right",
+      "size": {
+        "canvasWidth": 128,
+        "height": 204,
+        "canvasHeight": 256,
+        "width": 96
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/uhd/band_fill.tga",
+      "sha256": "3f8ca1b14910035e8f5b0d3fdcc843ac47aca5dd83d42af85bbab0d6e34f0063",
+      "preset": "uhd",
+      "part": "band_fill",
+      "size": {
+        "canvasWidth": 256,
+        "tile": "x",
+        "height": 204,
+        "canvasHeight": 256,
+        "width": 256
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/uhd/deck_cap_left.tga",
+      "sha256": "e6d7e4fb4a1aa5492d2c5f56cf1c6a9bed99048b58bbaa9e1e0ac9abac96c09f",
+      "preset": "uhd",
+      "part": "deck_cap_left",
+      "size": {
+        "canvasWidth": 128,
+        "height": 332,
+        "canvasHeight": 512,
+        "width": 96
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/uhd/deck_cap_right.tga",
+      "sha256": "38f7a233ebd73cdbd3272facde0620a1129a116efdcf0db84cc0dba6ad017e6c",
+      "preset": "uhd",
+      "part": "deck_cap_right",
+      "size": {
+        "canvasWidth": 128,
+        "height": 332,
+        "canvasHeight": 512,
+        "width": 96
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/uhd/deck_fill.tga",
+      "sha256": "fe4aa3b351e8200ed4b5c42a9f842352789f123928b467b4a8ea671a65383632",
+      "preset": "uhd",
+      "part": "deck_fill",
+      "size": {
+        "canvasWidth": 256,
+        "tile": "x",
+        "height": 332,
+        "canvasHeight": 512,
+        "width": 256
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/uhd/deck_joint.tga",
+      "sha256": "baf494b1fc985fbfded06304a203d1aa157149c894913081cd0602beb4f4cba8",
+      "preset": "uhd",
+      "part": "deck_joint",
+      "size": {
+        "canvasWidth": 32,
+        "height": 332,
+        "canvasHeight": 512,
+        "width": 32
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/uhd/rivet.tga",
+      "sha256": "912de8f289aa650e5b81c47655c9baaa186bbc5fc78793cd244b8686d1ad9810",
+      "preset": "uhd",
+      "part": "rivet",
+      "size": {
+        "canvasWidth": 16,
+        "height": 16,
+        "canvasHeight": 16,
+        "width": 16
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/uhd/surround_corner_tl.tga",
+      "sha256": "6252c59527155d555205449d178b29c9524b7f9117f06dde08863afaab61758c",
+      "preset": "uhd",
+      "part": "surround_corner_tl",
+      "size": {
+        "canvasWidth": 16,
+        "height": 12,
+        "canvasHeight": 16,
+        "width": 12
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/uhd/surround_corner_tr.tga",
+      "sha256": "580a4665c1a71c0af8f1a62c3079facb8ccd69eb8189eddd0d5cd7e3043b4d08",
+      "preset": "uhd",
+      "part": "surround_corner_tr",
+      "size": {
+        "canvasWidth": 16,
+        "height": 12,
+        "canvasHeight": 16,
+        "width": 12
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/uhd/surround_corner_bl.tga",
+      "sha256": "acd95e954772f109733a6643ae9da55f2ce06c1f735efb4f90bd04e2de3c06df",
+      "preset": "uhd",
+      "part": "surround_corner_bl",
+      "size": {
+        "canvasWidth": 16,
+        "height": 12,
+        "canvasHeight": 16,
+        "width": 12
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/uhd/surround_corner_br.tga",
+      "sha256": "6bd36cd535020b939697b0f8824e5f123bb18aea791d15f5e0d9273031c0b923",
+      "preset": "uhd",
+      "part": "surround_corner_br",
+      "size": {
+        "canvasWidth": 16,
+        "height": 12,
+        "canvasHeight": 16,
+        "width": 12
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/uhd/surround_edge_top.tga",
+      "sha256": "a7cb3cab5115fce6ef98a4014b0c12d4620cda3a7e6342a323463a9a53e7005f",
+      "preset": "uhd",
+      "part": "surround_edge_top",
+      "size": {
+        "canvasWidth": 64,
+        "tile": "x",
+        "height": 12,
+        "canvasHeight": 16,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/uhd/surround_edge_bottom.tga",
+      "sha256": "180c35000ceae40d8f9f028cfc90ae4891e4d11c27c3b05cb728c8a7117cb23a",
+      "preset": "uhd",
+      "part": "surround_edge_bottom",
+      "size": {
+        "canvasWidth": 64,
+        "tile": "x",
+        "height": 12,
+        "canvasHeight": 16,
+        "width": 64
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/uhd/surround_edge_left.tga",
+      "sha256": "19f364c32915d9b2953780cdfd2b9dec23925ed6a08f7336564d08d08a9b3771",
+      "preset": "uhd",
+      "part": "surround_edge_left",
+      "size": {
+        "canvasWidth": 16,
+        "tile": "y",
+        "height": 64,
+        "canvasHeight": 64,
+        "width": 12
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/uhd/surround_edge_right.tga",
+      "sha256": "1f17e243319fbadaf6063c1fa0fa27b367a2efd6b4de778bcafbdf36a4b9ed35",
+      "preset": "uhd",
+      "part": "surround_edge_right",
+      "size": {
+        "canvasWidth": 16,
+        "tile": "y",
+        "height": 64,
+        "canvasHeight": 64,
+        "width": 12
+      }
+    },
+    {
+      "path": "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/uhd/deck_crest.tga",
+      "sha256": "f7c6b9f65018103fc1e42c9b7280342338af050e9294a4d3e7ad33144494f028",
+      "preset": "uhd",
+      "part": "deck_crest",
+      "size": {
+        "canvasWidth": 256,
+        "height": 224,
+        "canvasHeight": 256,
+        "width": 224
+      },
+      "source": {
+        "path": "Collection/AddOns/DevilForever_Appearance/Themes/Crests/horde.tga",
+        "sha256": "a10aeb7697b2168727862677d840a3963e52a258cb84194bf8c95a4b5d994156",
+        "source_alpha_bbox": [
+          33,
+          2,
+          223,
+          254
+        ],
+        "cropped_size": [
+          190,
+          252
+        ],
+        "resized_size": [
+          169,
+          224
+        ],
+        "packed_size": [
+          167,
+          218
+        ],
+        "uniform_scale": 0.8888888888888888,
+        "max_alpha": 55
+      }
+    }
+  ],
+  "rendered": {
+    "fhd": {
+      "screen": [
+        1920,
+        1080
+      ],
+      "placements": 96
+    },
+    "qhd": {
+      "screen": [
+        2560,
+        1440
+      ],
+      "placements": 108
+    },
+    "uhd": {
+      "screen": [
+        3840,
+        2160
+      ],
+      "placements": 148
+    }
+  },
+  "checks": {
+    "fhd": {
+      "interior_tint": [
+        25,
+        12,
+        11,
+        92
+      ],
+      "panels": 3,
+      "shared_width": 14,
+      "border": 6,
+      "shared_centres": [
+        438,
+        877,
+        1288,
+        1482
+      ],
+      "joint_outside_transparent": true,
+      "native_size": [
+        1920,
+        1080
+      ],
+      "all_placements_one_texel_per_pixel": true,
+      "rivet_alpha_axes_equal": true,
+      "crest": {
+        "part_alpha_bbox": [
+          32,
+          3,
+          128,
+          128
+        ],
+        "max_alpha": 55,
+        "chat3_combined_alpha": [
+          92,
+          127
+        ],
+        "anchor": "chat3 outer bottom-right target model"
+      }
+    },
+    "qhd": {
+      "interior_tint": [
+        25,
+        12,
+        11,
+        92
+      ],
+      "panels": 3,
+      "shared_width": 18,
+      "border": 8,
+      "shared_centres": [
+        619,
+        1239,
+        1715,
+        1941
+      ],
+      "joint_outside_transparent": true,
+      "native_size": [
+        2560,
+        1440
+      ],
+      "all_placements_one_texel_per_pixel": true,
+      "rivet_alpha_axes_equal": true,
+      "crest": {
+        "part_alpha_bbox": [
+          40,
+          4,
+          160,
+          160
+        ],
+        "max_alpha": 55,
+        "chat3_combined_alpha": [
+          92,
+          127
+        ],
+        "anchor": "chat3 outer bottom-right target model"
+      }
+    },
+    "uhd": {
+      "interior_tint": [
+        25,
+        12,
+        11,
+        92
+      ],
+      "panels": 3,
+      "shared_width": 26,
+      "border": 12,
+      "shared_centres": [
+        954,
+        1909,
+        2580,
+        2886
+      ],
+      "joint_outside_transparent": true,
+      "native_size": [
+        3840,
+        2160
+      ],
+      "all_placements_one_texel_per_pixel": true,
+      "rivet_alpha_axes_equal": true,
+      "crest": {
+        "part_alpha_bbox": [
+          57,
+          6,
+          224,
+          224
+        ],
+        "max_alpha": 55,
+        "chat3_combined_alpha": [
+          92,
+          127
+        ],
+        "anchor": "chat3 outer bottom-right target model"
+      }
+    }
+  },
+  "runtime_registered": false,
+  "game_observed": false
+}
