@@ -303,7 +303,8 @@ function Composition:GetPartsPlan()
   if shipped.deck_crest and known(partPath(active, preset, "deck_crest")) then
     for _, panel in ipairs(panels) do
       if panel.key == "chat3" then
-        place(list, active, preset, "deck_crest", round(panel.right - sizes.crest), round(panel.bottom - sizes.crest),
+        place(list, active, preset, "deck_crest", round(panel.right - sizes.border - sizes.crest),
+          round(panel.bottom - sizes.border - sizes.crest),
           sizes.crest, sizes.crest, "BORDER", 1)
       end
     end

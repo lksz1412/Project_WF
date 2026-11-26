@@ -668,8 +668,10 @@ def optional_crest_sits_in_the_last_panel():
         chat3 = GEOMETRY[preset]["items"]["chat3"]
         eq(len(crest), 1, "%s crest drawn" % preset)
         c = crest[0]
+        border = lua.globals().DevilForever_Composition.parts.sizes[preset].border
         eq((c["x"] + c["width"], c["y"] + c["height"]),
-           (chat3["x"] + chat3["width"], -chat3["y"] + chat3["height"]), "%s crest at chat3 lower right" % preset)
+           (chat3["x"] + chat3["width"] - border, -chat3["y"] + chat3["height"] - border),
+           "%s crest at chat3 inner lower right" % preset)
 
 
 
@@ -687,8 +689,10 @@ def production_registration_uses_all_shipped_parts_and_corner_crests():
             eq(len(crests), int(theme != "devil"), "%s crest count" % theme)
             if crests:
                 c, chat = crests[0], GEOMETRY[preset]["items"]["chat3"]
+                border = comp.parts.sizes[preset].border
                 eq((c["x"] + c["width"], c["y"] + c["height"]),
-                   (chat["x"] + chat["width"], -chat["y"] + chat["height"]), "production corner crest")
+                   (chat["x"] + chat["width"] - border, -chat["y"] + chat["height"] - border),
+                   "production inner corner crest")
             for p in placed:
                 eq(lua.globals().TEST_known[comp.parts.Path(theme, preset, p["part"])], True, "shipped client path")
 

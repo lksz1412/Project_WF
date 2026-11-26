@@ -127,6 +127,33 @@ def verify_zip(path, hashes):
             "composition_matches_worktree": True}
 
 
+def verify_crest(theme, preset, placement, border, chat):
+    size = hud_parts.load_parts()["size"](preset, "deck_crest")
+    source_theme = "skyborne" if theme == "skyborne-horde" else theme
+    with Image.open(APPEARANCE / "Themes/Crests" / (source_theme + ".tga")) as raw:
+        original = raw.convert("RGBA")
+        original = original.crop(original.getchannel("A").getbbox())
+    scale = min(size["width"] / original.width, size["height"] / original.height)
+    dimensions = (round(original.width * scale), round(original.height * scale))
+    original = original.resize(dimensions, Image.Resampling.LANCZOS)
+    original.putalpha(original.getchannel("A").point(lambda alpha: round(alpha * 55 / 255)))
+    crop = (0, 0, round(dimensions[0] * .70), round(dimensions[1] * .70))
+    visible = original.crop(crop)
+    expected = Image.new("RGBA", (size["canvasWidth"], size["canvasHeight"]))
+    expected.alpha_composite(visible, (size["width"] - visible.width, size["height"] - visible.height))
+    problems, art = hud_parts.read_tga(APPEARANCE / "Themes" / theme / "Parts" / preset / "deck_crest.tga")
+    assert not problems
+    assert art.tobytes() == expected.tobytes(), (theme, preset, "left/top 70% source crop")
+    assert art.getchannel("A").getextrema()[1] <= 55
+    bbox = art.getchannel("A").getbbox()
+    inner = [int(chat["x"] + border), int(-chat["y"] + border),
+             int(chat["x"] + chat["width"] - border), int(-chat["y"] + chat["height"] - border)]
+    assert placement["x"] + bbox[0] >= inner[0] and placement["y"] + bbox[1] >= inner[1]
+    assert placement["x"] + bbox[2] <= inner[2] and placement["y"] + bbox[3] <= inner[3]
+    return {"resized_full_size": dimensions, "visible_crop": crop, "visible_fraction": [.70, .70],
+            "part_alpha_bbox": bbox, "source_pixels_match": True, "inside_chat3_frame": True}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=REFERENCE / "final-runtime")
@@ -147,20 +174,21 @@ def main():
             crests = [p for p in placed if p["part"] == "deck_crest"]
             assert len(crests) == int(theme != "devil")
             chat = parts.GEOMETRY[preset]["items"]["chat3"]
-            anchor = [int(chat["x"] + chat["width"]), int(-chat["y"] + chat["height"])]
+            anchor = [int(chat["x"] + chat["width"] - border), int(-chat["y"] + chat["height"] - border)]
+            crest_check = None
             for c in crests:
                 assert [c["x"] + c["width"], c["y"] + c["height"]] == anchor
-                _, art = hud_parts.read_tga(APPEARANCE / "Themes" / theme / "Parts" / preset / "deck_crest.tga")
-                bbox = art.getchannel("A").getbbox()
-                assert bbox[2:] == (int(c["width"]), int(c["height"]))
+                crest_check = verify_crest(theme, preset, c, border, chat)
             rows.append({"theme": theme, "preset": preset, "parts_active": True, "placements": len(placed),
                          "ring_inner": inner, "gap_px": [0] * 4, "overlap_px": [0] * 4,
-                         "crest_corner": anchor if crests else None, "crest_alpha_touches_corner": bool(crests)})
+                         "crest_corner": anchor if crests else None, "crest_crop": crest_check})
             if theme == "horde":
                 for mode in ("light", "dark"):
                     render(theme, preset, placed, plan["bounds"], mode).save(args.output / ("horde_%s_%s.png" % (preset, mode)))
             if preset == "fhd":
                 image = render(theme, preset, placed, plan["bounds"], "light")
+                if theme != "horde":
+                    image.save(args.output / (theme + "_fhd_light.png"))
                 thumb = image.resize((960, image.height // 2), Image.Resampling.LANCZOS)
                 thumbs.append((theme, thumb))
     sheet = Image.new("RGB", (960, sum(im.height + 24 for _, im in thumbs)), (22, 27, 34))
@@ -176,14 +204,14 @@ def main():
     report = {"schema": "hud-final-runtime/1", "game_observed": False, "runtime_registration_overridden": False,
               "combinations": len(rows), "corner_crests": sum(r["crest_corner"] is not None for r in rows),
               "composition_sha256": digest((APPEARANCE / "Composition.lua").read_bytes()),
-              "unchanged_art_files": len(hashes), "fixed_presets": presets, "runs": rows}
+              "verified_art_files": len(hashes), "fixed_presets": presets, "runs": rows}
     if args.zip:
         report["package"] = verify_zip(args.zip, hashes)
     (args.output / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print("runtime combinations=39 crest corners=36 Onyx gap=0 overlap=0 art hashes=660 preset hashes=3")
     if args.zip:
         print("ZIP paths=660 hash mismatches=0 composition=identical preset mismatches=0")
-    print("final PNGs=8 game_observed=False registration_overridden=False")
+    print("final PNGs=20 game_observed=False registration_overridden=False")
 
 
 if __name__ == "__main__":

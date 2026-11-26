@@ -264,12 +264,14 @@ def crest_part(size, theme):
     width, height = round(source.width * scale), round(source.height * scale)
     source = source.resize((width, height), Image.Resampling.LANCZOS)
     source.putalpha(source.getchannel("A").point(lambda alpha: round(alpha * 55 / 255)))
-    source = source.crop(source.getchannel("A").getbbox())
+    visible_width, visible_height = round(width * .70), round(height * .70)
+    source = source.crop((0, 0, visible_width, visible_height))
     image = Image.new("RGBA", (size["canvasWidth"], size["canvasHeight"]))
     image.alpha_composite(source, (size["width"] - source.width, size["height"] - source.height))
     receipt = {"path": path.relative_to(ROOT).as_posix(), "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
                "source_alpha_bbox": list(crop), "cropped_size": [crop[2] - crop[0], crop[3] - crop[1]],
                "resized_size": [width, height], "packed_size": list(source.size),
+               "visible_fraction": [.70, .70], "visible_crop": [0, 0, visible_width, visible_height],
                "uniform_scale": scale, "max_alpha": 55}
     return image, receipt
 
@@ -389,7 +391,7 @@ def compose_overlay(theme, preset, include_crest=True):
         image.alpha_composite(piece, (round(placement["x"]), round(placement["y"])))
     if include_crest and theme != "devil":
         size = hud_parts.load_parts()["size"](preset, "deck_crest")
-        panel = baseline["presets"][preset]["panels"]["chat3"]["outer"]
+        panel = baseline["presets"][preset]["panels"]["chat3"]["inner"]
         path = APPEARANCE / "Themes" / theme / "Parts" / preset / "deck_crest.tga"
         with Image.open(path) as art:
             piece = art.convert("RGBA").crop((0, 0, size["width"], size["height"]))
@@ -511,14 +513,16 @@ def validate(theme, baseline):
                 alpha = art.getchannel("A")
                 bounds = alpha.getbbox()
                 expected = parts["size"](preset, "deck_crest")
-                assert bounds[2:] == (expected["width"], expected["height"]), (preset, "crest corner", bounds)
+                wanted, origin = crest_part(expected, theme)
+                assert art.convert("RGBA").tobytes() == wanted.tobytes(), (preset, "crest source crop")
                 assert alpha.getextrema()[1] <= 55
             full, _placements = compose_overlay(theme, preset)
             area = values["panels"]["chat3"]["inner"]
             extrema = full.crop(tuple(round(value) for value in area)).getchannel("A").getextrema()
             assert extrema[0] == 92 and extrema[1] <= 128, (preset, "crest transparency", extrema)
             crest_report = {"part_alpha_bbox": list(bounds), "max_alpha": 55,
-                            "chat3_combined_alpha": list(extrema), "anchor": "chat3 outer bottom-right target model"}
+                            "visible_crop": origin["visible_crop"], "visible_fraction": [.70, .70],
+                            "chat3_combined_alpha": list(extrema), "anchor": "chat3 inner bottom-right"}
         checks[preset] = {"interior_tint": list(PALETTES[theme]["tint"]), "panels": 3,
                           "shared_width": border * 2 + 2, "border": border,
                           "shared_centres": values["joints"], "joint_outside_transparent": True,
