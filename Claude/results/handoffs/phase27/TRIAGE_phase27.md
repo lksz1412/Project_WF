@@ -174,3 +174,7 @@ Minor 1–3 → final report. Already decided (added): Step 72 aura order, catch
 - Decision: same work A prepares the ring out of combat (container, group, anchors, texture styled while readable; in combat only SetUnit/Show/SetEnabled if those are allowed by the same evidence — else prepared and shown out of combat with the client toggling by aura); retry after combat when a restyle was refused; no per-update forced reconfigure while restricted; calls that may be protected in combat guarded. Test: a stub that refuses anchor/style calls while restricted. 함께 고침: `설치안내.md:66` and `feature-map.md:47` must not state the in-combat border as a fact (unverified in game) — minor 1 folded in as a map place. Minor 2 → final report. Trend C+M: 1 → 1 (same finding area, different cause — not oscillation: the first was "no path", this is "path set up at the wrong time").
 
 ### Step 72 re-check 2 (21:20) — C0 · M0 · m2 (filter or highlight changed during combat: ring stays until combat ends, possible second border — minor, final report). Converged: C+M 1 → 1 → 0.
+
+## Step 78 — aura arrangement survey (A1 ad62bc1f0db2dac97, review B a2416c4f78dd10923, P5 ②) — 2026-11-26 22:10
+
+Review 1: C0 · M1 · m3 (oUF_P3lim target miscounted as debuffs-nearest — master checked p3_main.lua:457, :473). Fixed with minor 2–3 folded in (already-settled PQ-WF-78-2/-3 closed from uhd.lua:520-522, :521, :556 and pb4_Options.lua:77-105). Re-check: C0 · M0 · m1 (1-1 row wording :49 — final report). C+M 1 → 0.

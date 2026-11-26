@@ -21,6 +21,6 @@
 |---|---|---|---|---|---|---|---|
 | Review B (P4 ③) | bada-b-auditor | a026e364deb2725e4 | Step 73 Codex 13 themes (brief-73.md) | per report (rounds 1–10 ranges) | 0 | — | done 19:09 (waiting — re-check if Codex fixes come back) |
 | Work A (code) | bada-a2-coder | a43427c3c098f28e3 | Step 76 take over Codex HUD branch (brief-76.md) | per work_log-76, work_log-72fix | 0 | — | running (Step 72 fix, called 20:42) |
-| Review B (code ②) | bada-a3-reviewer | a2416c4f78dd10923 | Step 76 review (brief-76-review.md) → Step 77 review (brief-77-review.md) | per report | 0 | — | waiting (Step 72 review returned 20:37 C1) |
+| Review B (code ②) | bada-a3-reviewer | a2416c4f78dd10923 | Step 76 review (brief-76-review.md) → Step 77 review (brief-77-review.md) | per report | 0 | — | waiting (Step 78 re-check done 22:10) |
 | Work A (doc) | bada-a2-writer | a2a415ded67a80c0c | Step 77 Codex decoration brief (brief-77.md) | per work_log-77 | 0 | — | waiting (fix rounds 1–2 done 20:21) |
-| A1 analyst | bada-a1-analyst | ad62bc1f0db2dac97 | Step 78 aura arrangement survey (brief-78.md) — parallel with install (R256) | per work_log-78 | 0 | — | running (spawned 21:29) |
+| A1 analyst | bada-a1-analyst | ad62bc1f0db2dac97 | Step 78 aura arrangement survey (brief-78.md) — parallel with install (R256) | per work_log-78 | 0 | — | waiting (fix done 22:05) |
