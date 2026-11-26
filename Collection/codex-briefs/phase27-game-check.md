@@ -6,7 +6,7 @@
 
 ## 0. 설치·되돌리기
 
-- 설치한 것: 0.1.5 PitBull4 판 30 폴더 3457 파일(커밋 `30060196`, 2026-11-26 21:38 — Codex 테마 부품 · Step 72 오라 순서·해제 테두리 포함). 스테이징 = `D:\Projects\Project_WF\_local_only\claude-p27-stage-b216c2e3\AddOns` (같은 폴더의 `receipt.json` 에 파일마다 크기·sha256). 백업 = `D:\Projects\Project_WF\_local_only\claude-p27-backup-a9d11069`.
+- 설치한 것: 0.1.5 PitBull4 판 30 폴더 3457 파일(커밋 `f865225e`, 2026-11-27 03:35 — Codex 테마 부품 · Step 72 오라 순서·해제 테두리 · Step 79 아군·적군 오라·내 오라 크게·무기 강화·Musca Auras 1.22.0 포함). 스테이징 = `D:\Projects\Project_WF\_local_only\claude-p27-stage-f57a3b4f\AddOns` (같은 폴더의 `receipt.json` 에 파일마다 크기·sha256). 백업 = `D:\Projects\Project_WF\_local_only\claude-p27-backup-09c1b7aa`(바로 앞 설치 30060196 의 상태).
 - 설치 도구: `Collection/tools/install_local.ps1 -StagedAddOns <스테이징>\AddOns -BackupRoot D:\Projects\Project_WF\_local_only\claude-p27-backup-<8자리 16진수>` (게임을 끈 상태에서만 돈다 · `-DryRun` 은 아무것도 쓰지 않는다 · `-Help` 는 되돌리기 줄까지 보여 준다).
 - 백업: 설치 직전의 `Interface\AddOns` 와 `WTF` 통째 = `-BackupRoot` 폴더의 `AddOns\`·`WTF\` (설치 때 정한 폴더 · 그 안의 `installation.json` 에 게임 경로·커밋·폴더 목록·파일 수·백업 항목 수·남겨 둔 폴더).
 - 손대는 곳: `Interface\AddOns\<패키지 폴더 35개>` 만. `!BugGrabber`·`BugSack` 과 `Interface\AddOns.BeforeDevilForever015-3434ca83`, `WTF` 는 그대로 둔다(WTF 는 백업만).

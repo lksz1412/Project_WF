@@ -309,3 +309,20 @@ Read: `Update.lua:359-418` (`set_weapon_entry`, duration cache `weapon_durations
 | `<scratch>/wrap/pre3_check.py` | `without the cache fix: FAIL timed -> 0 ms …` |
 | `<scratch>/wrap/patches_run.py <wt> <wt> regenerate --package PitBull4` / `verify` | rc=0 `wrote Collection/patches/PitBull4.patch (356993 bytes)` / rc=0 `verify patches=8 unmodified=25 failures=0` |
 | build dry-run pitbull4 / fuf (s76 wrapper) | rc=0 · `fail-lines=0` · `folders=30 files=3460` / `folders=32 files=3404` · no ZIP |
+
+## Install 03:3x (HEAD f865225e into the game, installed 2026-11-27 03:35:52 +0900)
+
+Order: master message. Game closed (`tasklist`: no Wow.exe; the installer checks again before backup and before copying). The game was not launched. Same tools as the Step 72-fix install (`work_log-72fix.md` "Install 21:2x"): stage builder copy `<scratch>/wrap/stage_build.py`, `Collection/tools/install_local.ps1` (read whole then), read-only checkers `inventory.py`, `post_check.py`, new `wtf_hash.py`.
+
+| Command | Deciding line |
+|---|---|
+| `python -X utf8 <scratch>/wrap/stage_build.py <worktree> D:/Projects/Project_WF/_local_only` | rc=0 · `stage=…\claude-p27-stage-f57a3b4f commit=f865225e clean=True version=0.1.5 variant=pitbull4 folders=30 files=3457 bytes=405271085 excluded=104 verified=True` · no Hekili folder |
+| `<scratch>/wrap/inventory.py <stage>/receipt.json <scratch>/j_inv_before.json` | `folders=38` · outside the package the same 8 folders (`!BugGrabber` 4 … `Details_Vanguard` 22 entries) · `AddOns.BeforeDevilForever015-3434ca83` 1452 entries |
+| `<scratch>/wrap/wtf_hash.py` (before) | `WTF files=109 digest=7a1f42e0b9c9d609` |
+| `pwsh -NoProfile -File <wt>\Collection\tools\install_local.ps1 -StagedAddOns …\claude-p27-stage-f57a3b4f\AddOns -BackupRoot …\claude-p27-backup-09c1b7aa -DryRun` | rc=0 · staged 30 folders 3457 files commit f865225e · left alone the 8 folders · backup plan AddOns 4086 entries / 3579 files, WTF 117 / 109 · 30 mirror steps · robocopy /L Newer 3457, New 0, `*EXTRA` 0 · backup folder not created |
+| same without `-DryRun` | rc=0 · `backup inventories equal the game folders` · `installed 30 folders, 3457 files; installation.json in …\claude-p27-backup-09c1b7aa` |
+| `<scratch>/wrap/post_check.py <stage> <backup> <scratch>/j_inv_before.json` | `receipt == stage: True 3457` · `game package folders == stage: True 3457` · `backup AddOns == pre-install inventory: True 4086` · `folder list unchanged: True 38` · the 8 outside folders True each · `untouched AddOns.BeforeDevilForever015-3434ca83: True` · `installation.json: f865225e pitbull4 3457 3579` |
+| WeakAuras folders, game vs stage (sha256 per file) | `WeakAuras True 564` · `WeakAurasArchive True 1` · `WeakAurasModelPaths True 2` · `WeakAurasOptions True 158` · `WeakAurasTemplates True 17` · game `WeakAuras.toc` `## Version: 1.22.0` |
+| `<scratch>/wrap/wtf_hash.py` (after) | `WTF files=109 digest=7a1f42e0b9c9d609` — equal to before (WTF not written) |
+
+Raw: `…/s72f.dGxm/j_*`. Check list line 9 now names commit f865225e, stage `claude-p27-stage-f57a3b4f`, backup `claude-p27-backup-09c1b7aa`. Restore (game closed): `robocopy "D:\Projects\Project_WF\_local_only\claude-p27-backup-09c1b7aa\AddOns" "C:\Program Files (x86)\World of Warcraft\_forever_\Interface\AddOns" /MIR /COPY:DAT`, the same for `WTF`. Old stage/backup folders left in place.
