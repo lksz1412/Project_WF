@@ -14,3 +14,9 @@
 | A1 analyst | bada-a1-analyst | a6cb8953b7914458e | Step 70 survey + four proposals (brief-70.md) | per work_log-70 | 0 | — | running (from 08:27) |
 | A1 analyst | bada-a1-analyst | a6cb8953b7914458e | Step 71 rewrite (brief-71.md) — stopped by R246 | brief-71 1–21, proposal 1–30 | 0 | — | done 18:34 |
 | Work A (code) | bada-a2-coder | a64ebefa708243db9 | Step 72 aura order + dispel border (brief-72.md) | per work_log-60 「Step 72」 | 0 | — | done 18:44 — session ends 2026-11-26 (handover); next session spawns new subs |
+
+## Phase 27 — session 2026-11-26 18:47 (new session after handover)
+
+| Role | Definition | Name / agentId | Target | Read area | Compactions | Last context | State |
+|---|---|---|---|---|---|---|---|
+| Review B (P4 ③) | bada-b-auditor | a026e364deb2725e4 | Step 73 Codex 13 themes (brief-73.md) | per report (rounds 1–10 ranges) | 0 | — | done 19:09 (waiting — re-check if Codex fixes come back) |

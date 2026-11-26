@@ -117,3 +117,16 @@ Report: same B, critical 0 · medium 1 · minor 2. Master checked `Presets.lua:6
 | Chat height (R234) | No code change; evidence = saved windows fit the inner rect, remaining mismatch is theme art without the structure border (Codex redraw); check list §17 | work_log-60 "Step 69" (b) |
 | Musca version | 1.21.0 (approved) shipped; 1.22.0 exists — final report | R232 approval named 1.21.0 |
 | `WeakAurasSaved` in /dfp save/restore | Not included (A default); final report | account-wide aura data; user choice |
+
+## Step 73 — Codex 13 themes review (review B a026e364deb2725e4, P4 ③ 10 rounds) — master triage 2026-11-26
+
+Report: `iter_5/audit_log-73.md` (C0 · M4 · m6). No work A in this step: the art and code belong to Codex's branch (read only, not merged); confirmed findings go to the user and, if the user says so, to Codex.
+
+| No. | Finding | Master check (original text / rerun) | Decision |
+|---|---|---|---|
+| M1 | Codex docs say the registration table is filled only in the test runtime / 3-px gap / crest in the centre, but HEAD code ships all 13×3 parts, corner crest, 0-px surround | `artwork/index.md:37` quoted line confirmed; `Composition.lua:57-68` fills `PARTS_SHIPPED` for 13 themes | confirmed 중간 — docs stale; installing this branch changes the screen |
+| M2 | Chat panel top border opaque 12/16/24 px, not 6/8/12 | rerun: `artwork/horde_fhd_overlay.png` x=100 alpha runs `(853,866,255)…(1046,1052,255)`; `devil_uhd_overlay.png` `(1808,1832,255)…(2112,2124,255)`; cause lines `paint.py:281`, `:303` confirmed | confirmed 중간 — art against R216–R218 / brief 28 §8 (or docs, if intended — user/Codex to decide) |
+| M3 | Codex changed Composition.lua beyond `PARTS_SHIPPED` (new `C_Timer.After`, `hooksecurefunc` on Masque Normal regions, Onyx detection, margin) | `git diff ff6d38d5..9313a13a -- Composition.lua`: 94+/14−, `C_Timer.After` and `hooksecurefunc(normal, method, …)` lines present | confirmed 중간 — out of brief scope; needs Claude code review before any merge |
+| M4 | "Onyx 0 px" stated as fact; `gap_px` is a constant list, check is circular model | `final_runtime.py:183` `"gap_px": [0] * 4, "overlap_px": [0] * 4` confirmed | confirmed 중간 — game check item stays open |
+
+Minor 1–6: listed in the report; to final report.
