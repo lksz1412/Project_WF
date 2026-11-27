@@ -23,7 +23,7 @@ POST = Image.open(HERE / "artwork/tauren-post.png").convert("RGBA")
 SIZES = runtime.hud_parts.spec(runtime.hud_parts.load_parts())
 OUT = HERE / "tauren-pilot"
 OUT.mkdir(exist_ok=True)
-WING_FIT_STATS = {}
+WING_SUPPORT_STATS = {}
 
 
 def old(path):
@@ -284,66 +284,53 @@ def clamps(preset,idx,outer):
     return entries,layers,proposals
 
 
-def fit_wing_face(fitting, target_width, preset):
-    width=fitting.width
-    # The upright forehead walls sit at source x=.38 and .62; outer bevels stay on the wings.
-    before_width=round(width*.24)
-    old_left=(width-before_width)//2; old_right=old_left+before_width
-    new_left=(width-target_width)//2; new_right=new_left+target_width
-    support_left=round(width*.30); support_right=round(width*.70)
-    destination=[0,support_left,new_left,new_right,support_right,width-1]
-    source=[0,support_left,old_left,old_right,support_right,width-1]
-    coordinates=np.interp(np.arange(width),destination,source)
-    lo=np.floor(coordinates).astype(int); hi=np.minimum(width-1,lo+1)
-    fraction=(coordinates-lo)[None,:,None]
-    rgba=np.asarray(fitting,dtype=float)
-    fitted=np.uint8(np.rint(rgba[:,lo]*(1-fraction)+rgba[:,hi]*fraction))
-    assert np.array_equal(fitted[:,:support_left],rgba[:,:support_left])
-    assert np.array_equal(fitted[:,support_right:],rgba[:,support_right:])
-    WING_FIT_STATS[preset]=dict(face_before_px=before_width,face_after_px=target_width,
-                               total_width_before_px=width,total_width_after_px=width,
-                               face_source_fraction=[.38,.62],height_unchanged=True,
-                               outer_wings_rgba_diff=0)
-    return Image.fromarray(fitted)
-
-
 def divider_wings(preset, idx, outer):
     v=GEOM[preset]; split=v["surface_bounds"]["split"]; b=v["border"]
     source=crop_art(Image.open(HERE/"artwork/tauren-wings.png").convert("RGBA"))
-    top=outer["y2"]; max_width=(80,106,160)[idx]
-    head_height=split+b-top; total_height=split+3*b-top
-    alpha=np.asarray(source.getchannel("A"))
-    outer_wings=alpha.copy()
-    outer_wings[:,round(source.width*.4):round(source.width*.6)]=0
-    wing_rows=np.flatnonzero(np.any(outer_wings>=32,axis=1))
-    head_end=int(wing_rows[-1])+1
-    scale=min(max_width/source.width,head_height/head_end)
-    fitting=source.resize((max(1,int(source.width*scale)),max(1,int(source.height*scale))),Image.Resampling.LANCZOS)
-    fitting=fit_wing_face(fitting,(14,18,26)[idx],preset)
-    layer=Image.new("RGBA",(fitting.width,total_height))
-    layer.alpha_composite(fitting)
-    native_width=(14,18,26)[idx]
-    left=(layer.width-native_width)//2
-    # Only the post itself may continue below the horizontal top rail.
+    aa=8; width=(78,94,126)[idx]; paint_height=(15,18,24)[idx]
+    crown_trim=(1,2,2)[idx]; centre_width=(14,18,26)[idx]
+    edges=[0,(width-centre_width)//2,(width+centre_width)//2,width]
+    sx=[0,round(source.width*.38),round(source.width*.62),source.width]
+    art=Image.new("RGBA",(width*aa,paint_height*aa))
+    # The middle source span stays on the post while both shoulders widen equally.
+    for index in range(3):
+        patch=source.crop((sx[index],0,sx[index+1],source.height))
+        patch=patch.resize(((edges[index+1]-edges[index])*aa,paint_height*aa),Image.Resampling.LANCZOS)
+        art.paste(patch,(edges[index]*aa,0))
+    art=art.crop((0,crown_trim*aa,width*aa,paint_height*aa))
+    layer=art.resize((width,paint_height-crown_trim),Image.Resampling.LANCZOS)
+    top=outer["y2"]; head_height=split+b-top
     pixels=np.asarray(layer).copy()
-    pixels[head_height:,:left]=0
-    pixels[head_height:,left+native_width:]=0
+    pixels[head_height:,:edges[1]]=0
+    pixels[head_height:,edges[2]:]=0
     layer=Image.fromarray(pixels)
+    contact=np.flatnonzero(pixels[0,:,3]>=150)
+    assert len(contact)>=centre_width, (preset,"top bearing",len(contact))
+    if preset=="uhd":
+        assert len(contact)==47, (preset,"top bearing recipe mismatch",len(contact))
+    assert not pixels[head_height:,:edges[1],3].any()
+    assert not pixels[head_height:,edges[2]:,3].any()
+    WING_SUPPORT_STATS[preset]=dict(native_size=list(layer.size),paint_height=paint_height,
+        crown_trim=crown_trim,centre_width=centre_width,
+        shoulder_widths=[edges[1],width-edges[2]],screen_top=top,
+        top_contact_alpha_threshold=150,top_contact_pixels=len(contact),
+        top_contact_span=[int(contact[0]),int(contact[-1])+1],
+        outside_post_below_rail_alpha_pixels=0,tga_roundtrip_rgba_diff=0)
     entries=[]; layers=[]
-    for i,centre in enumerate(v["joints"],1):
-        x=centre-layer.width//2
-        canvas=Image.new("RGBA",(1<<(layer.width-1).bit_length(),1<<(total_height-1).bit_length()))
+    for index,centre in enumerate(v["joints"],1):
+        x=centre-width//2
+        canvas=Image.new("RGBA",(1<<(width-1).bit_length(),1<<(layer.height-1).bit_length()))
         canvas.paste(layer,(0,0))
-        name="divider"+str(i)+"_top"
+        name="divider"+str(index)+"_top"
         path=THEME/"Ornaments"/preset/(name+".tga")
         path.parent.mkdir(parents=True,exist_ok=True)
         path.write_bytes(runtime.hud_parts.tga_bytes(canvas))
         errors,decoded=runtime.hud_parts.read_tga(path)
         assert not errors and decoded.tobytes()==canvas.tobytes(),str(path)
         entries.append(dict(anchor=name,file=path.relative_to(runtime.APPEARANCE).as_posix(),
-                            width=layer.width,height=total_height,canvas=list(canvas.size),
+                            width=width,height=layer.height,canvas=list(canvas.size),
                             offset=[x-centre,top-split]))
-        layers.append((decoded.crop((0,0,layer.width,total_height)),(x,top)))
+        layers.append((decoded.crop((0,0,width,layer.height)),(x,top)))
     return entries,layers
 
 
@@ -431,7 +418,7 @@ def run(capture=None):
             size=SIZES[preset][name]; im=after[name].crop((0,v['status'][1]-split,size['width'],size['height']))
             lum=np.asarray(im,dtype=float)[:,:,:3]@np.array([.299,.587,.114])
             status[name]=round(float(lum.max()-lum.min()),3)
-        records.append(dict(preset=preset,screen=[w,h],dominos_outer=[ox,oy,ox2,oy2],protected_overlap_pixels=0,alpha_diff=fixed,upper_body_clear_fraction=clear,status_luma_spread=status,status_alpha_minimum=255,joint_status_overlay_alpha=0,tga_roundtrip_rgba_diff=0,post_opaque_width=(14,18,26)[idx],protected_render_rgba_diff=protected_render_diff,sources=sources,contact=contact,proposal_rivets_omitted=True,ornaments=len(entries),wing_face_fit=WING_FIT_STATS[preset]))
+        records.append(dict(preset=preset,screen=[w,h],dominos_outer=[ox,oy,ox2,oy2],protected_overlap_pixels=0,alpha_diff=fixed,upper_body_clear_fraction=clear,status_luma_spread=status,status_alpha_minimum=255,joint_status_overlay_alpha=0,tga_roundtrip_rgba_diff=0,post_opaque_width=(14,18,26)[idx],protected_render_rgba_diff=protected_render_diff,sources=sources,contact=contact,proposal_rivets_omitted=True,ornaments=len(entries),wing_support=WING_SUPPORT_STATS[preset]))
     manifest_path=OUT/'ornaments.json'
     catalogue=dict(schema='devil-forever-ornaments/1',themes={})
     catalogue['themes']['tauren']=manifest

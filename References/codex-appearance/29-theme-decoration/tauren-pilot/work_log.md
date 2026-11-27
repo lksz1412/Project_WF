@@ -267,3 +267,29 @@ Raw scratch C:\Users\lksz1\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\
 - Source artwork, Composition.lua, Orc generator and Orc57 product TGA bytes unchanged versus aca43980; all status-outside RGBA and native render pixels unchanged. Only12 Tauren status files differ; joint status duplicate overlay stays alpha0 as authorized and final fill remains255. Luminance spans129.016/132.397/149.425 are observations only, not gates.
 - Directly viewed the actual new UHD paint master and parent quality proof. Source wood grain, chips and painted texture are retained, rather than reconstructed from enlarged small swatches.
 - No new variants or further artwork changes after this handoff; no commit. Parent handles user review/docs/external preview.
+
+## Approved eagle support integration
+- Parent relayed user confirmation of the right-hand supporting-eagle sample. Implementation scope: tauren_pilot.py, tauren-pilot outputs/checks/own manifest,12 divider*_top TGAs only. Parent handles approval record/shared manifest/external game review/commit.
+- Recovery reading: current user AGENTS supplied in chat; no applicable root AGENTS in rf27 (only unrelated Dominos/Chattynator rules found). Change-control SKILL, impact and runtime policies fully reread. Current tauren_pilot.py1–448, work_log.md1–269, proposal_recipe.py1–70 and current tauren_preview.py complete read. Directly viewed approved contact-comparison.png right-hand sample.
+- Baseline clean HEAD 863aa764; byte snapshot of all theme Parts/Ornaments, Composition.lua and status master in D:\Projects\Project_WF\_local_only\tauren-status-drafts\approved-eagle-l75mymz3\baseline.json. Recipe SHA256 96e7f7ff025796fc3a129f90aee66dd1684f4fc90f50cc024e6108a892061c00.
+
+| Place | Link/type/search | Impact | Reason |
+|---|---|---|---|
+| divider_wings() | Caller run(); source tauren-wings.png and approved proposal_recipe.py | Together | Exact3-span8× composition, crown trim and tail mask; widths78/94/126 |
+| fit_wing_face()/WING_FIT_STATS/wing_face_fit | Full rg across29 Python/JSON | Together | Dead previous fit/check record removed; replace measured wing_support contract |
+| 12 divider*_top TGAs + own ornaments.json | tauren_preview reads width/height/canvas/offset directly | Together | New native14/16/22 height, same outer.y2 and symmetric centers |
+| checks.json/native bright-dark PNGs | run() actual Lua render and overlay consumer | Together | Updated supporting wings, measured top contact and protected areas |
+| Shared ornaments.json/tauren_preview.py/docs | External caller/twin metadata | Check only | Parent owns merge, canonical own manifest is handoff input |
+| Source PNG/geometry/Lua/Parts/end ornaments/status master/Orc | Upstream producers and preserved parts | Check only | No content changes; all-theme byte snapshot validates preservation |
+| hud_parts checker/runtime Apply | Locked existing checks | Check only | Normal generator and actual packed TGA render, recipe-equivalence gate |
+| Old work_log/status records | Historical record | No impact | Keep old entries, append the new approved result only |
+
+### Approved support integration — exact verification
+- Regular generator `python -X utf8 References/codex-appearance/29-theme-decoration/tools/tauren_pilot.py` rc0; native3/light-dark6/protected0/roundtrip0. `python -X utf8 Collection/tools/hud_parts.py --check` rc0; `part files=660 problems=0 shipped table compared=True`. Raw scratch approved-eagle-run-m5_k6z0d/{tauren,parts}.log.
+- Independent recipe reconstruction reads actual packed TGAs, compares all12 RGBA results and canvas padding, measures bearing contact and validates absolute offsets. Scene crop reconstruction uses the same approved room/raw runtime parts and matches all4 approved UHD support crops exactly.
+- Verdict: PASS approved_eagle_support presets=3 TGA=12 recipe_RGBA_diff=0 approved_UHD_scene_diff=0 other_product_byte_diff=0 protected_render_diff=0 outside_support_render_diff=0. Raw scratch approved-eagle-gate-naurvbo2/gate.log; persistent exact report eagle-support-checks.json.
+- Parameters/contact: [('fhd', [78, 14], 14, 27), ('qhd', [94, 16], 18, 39), ('uhd', [126, 22], 26, 47)]. Top y=outer.y2 in every preset; offsets[-39,-4]/[-47,-4]/[-63,-4]. Below split+border only native14/18/26 post columns remain.
+- Snapshot gate: only12 divider*_top TGAs changed. Every Parts TGA, end ornament, other theme TGA, Composition.lua and existing UHD status master is byte-identical. Status texture/alpha untouched. Canonical before/after native renders differ only in the4 support boxes per preset; all protected rectangles0.
+- Old fit_wing_face and wing_face_fit records are replaced in current checks.json by measured wing_support output; historical work-log entries unchanged. Own ornaments.json updated; shared manifest remains master-owned.
+
+- Existing runtime tests: `python -X utf8 Collection/tests/composition/parts.py`; `python -X utf8 Collection/tests/composition/run.py`. composition-parts rc=0 lupa=2.8 cases=18 passed=18 failed=0; composition-run rc=0 lupa=2.8 cases=8 passed=8 failed=0. Raw scratch approved-eagle-runtime-tests-80msc0s6/{composition-parts,composition-run}.log.

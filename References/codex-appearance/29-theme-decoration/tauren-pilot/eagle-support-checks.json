@@ -1,0 +1,88 @@
+{
+  "baseline": "863aa764",
+  "approved_recipe": "outputs/capital-hud-477-931/tauren-eagle-support/proposal_recipe.py",
+  "changed_product_tgas": [
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Ornaments/fhd/divider1_top.tga",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Ornaments/fhd/divider2_top.tga",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Ornaments/fhd/divider3_top.tga",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Ornaments/fhd/divider4_top.tga",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Ornaments/qhd/divider1_top.tga",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Ornaments/qhd/divider2_top.tga",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Ornaments/qhd/divider3_top.tga",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Ornaments/qhd/divider4_top.tga",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Ornaments/uhd/divider1_top.tga",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Ornaments/uhd/divider2_top.tga",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Ornaments/uhd/divider3_top.tga",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Ornaments/uhd/divider4_top.tga"
+  ],
+  "changed_non_divider_products": 0,
+  "status_and_parts_byte_diff": 0,
+  "approved_uhd_scene_changed_pixels": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "runs": [
+    {
+      "preset": "fhd",
+      "native_size": [
+        78,
+        14
+      ],
+      "paint_height": 15,
+      "crown_trim": 1,
+      "centre_width": 14,
+      "offset": [
+        -39,
+        -4
+      ],
+      "top_contact_alpha_threshold": 150,
+      "top_contact_pixels": 27,
+      "recipe_rgba_diff": 0,
+      "roundtrip_files": 4,
+      "protected_render_diff": 0,
+      "outside_support_boxes_render_diff": 0
+    },
+    {
+      "preset": "qhd",
+      "native_size": [
+        94,
+        16
+      ],
+      "paint_height": 18,
+      "crown_trim": 2,
+      "centre_width": 18,
+      "offset": [
+        -47,
+        -4
+      ],
+      "top_contact_alpha_threshold": 150,
+      "top_contact_pixels": 39,
+      "recipe_rgba_diff": 0,
+      "roundtrip_files": 4,
+      "protected_render_diff": 0,
+      "outside_support_boxes_render_diff": 0
+    },
+    {
+      "preset": "uhd",
+      "native_size": [
+        126,
+        22
+      ],
+      "paint_height": 24,
+      "crown_trim": 2,
+      "centre_width": 26,
+      "offset": [
+        -63,
+        -4
+      ],
+      "top_contact_alpha_threshold": 150,
+      "top_contact_pixels": 47,
+      "recipe_rgba_diff": 0,
+      "roundtrip_files": 4,
+      "protected_render_diff": 0,
+      "outside_support_boxes_render_diff": 0
+    }
+  ]
+}

@@ -104,17 +104,27 @@
     },
     "proposal_rivets_omitted": true,
     "ornaments": 6,
-    "wing_face_fit": {
-      "face_before_px": 14,
-      "face_after_px": 14,
-      "total_width_before_px": 58,
-      "total_width_after_px": 58,
-      "face_source_fraction": [
-        0.38,
-        0.62
+    "wing_support": {
+      "native_size": [
+        78,
+        14
       ],
-      "height_unchanged": true,
-      "outer_wings_rgba_diff": 0
+      "paint_height": 15,
+      "crown_trim": 1,
+      "centre_width": 14,
+      "shoulder_widths": [
+        32,
+        32
+      ],
+      "screen_top": 856,
+      "top_contact_alpha_threshold": 150,
+      "top_contact_pixels": 27,
+      "top_contact_span": [
+        0,
+        78
+      ],
+      "outside_post_below_rail_alpha_pixels": 0,
+      "tga_roundtrip_rgba_diff": 0
     }
   },
   {
@@ -222,17 +232,27 @@
     },
     "proposal_rivets_omitted": true,
     "ornaments": 6,
-    "wing_face_fit": {
-      "face_before_px": 17,
-      "face_after_px": 18,
-      "total_width_before_px": 70,
-      "total_width_after_px": 70,
-      "face_source_fraction": [
-        0.38,
-        0.62
+    "wing_support": {
+      "native_size": [
+        94,
+        16
       ],
-      "height_unchanged": true,
-      "outer_wings_rgba_diff": 0
+      "paint_height": 18,
+      "crown_trim": 2,
+      "centre_width": 18,
+      "shoulder_widths": [
+        38,
+        38
+      ],
+      "screen_top": 1182,
+      "top_contact_alpha_threshold": 150,
+      "top_contact_pixels": 39,
+      "top_contact_span": [
+        0,
+        94
+      ],
+      "outside_post_below_rail_alpha_pixels": 0,
+      "tga_roundtrip_rgba_diff": 0
     }
   },
   {
@@ -340,17 +360,27 @@
     },
     "proposal_rivets_omitted": true,
     "ornaments": 6,
-    "wing_face_fit": {
-      "face_before_px": 23,
-      "face_after_px": 26,
-      "total_width_before_px": 94,
-      "total_width_after_px": 94,
-      "face_source_fraction": [
-        0.38,
-        0.62
+    "wing_support": {
+      "native_size": [
+        126,
+        22
       ],
-      "height_unchanged": true,
-      "outer_wings_rgba_diff": 0
+      "paint_height": 24,
+      "crown_trim": 2,
+      "centre_width": 26,
+      "shoulder_widths": [
+        50,
+        50
+      ],
+      "screen_top": 1816,
+      "top_contact_alpha_threshold": 150,
+      "top_contact_pixels": 47,
+      "top_contact_span": [
+        0,
+        126
+      ],
+      "outside_post_below_rail_alpha_pixels": 0,
+      "tga_roundtrip_rgba_diff": 0
     }
   }
 ]
