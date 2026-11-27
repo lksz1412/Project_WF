@@ -40,9 +40,33 @@ def metal(x, y, depth, period, phase):
     return tuple(round(min(240,max(0, c+weight*(ridge+relief)))) for c,weight in ((42,1.15),(31,.94),(27,.80)))+(255,)
 
 
+def iron_surfaces(border, joint):
+    # Unroll a section of the approved plate's worn edge and underlying face.
+    # Both samples stay inside the steel, clear of the leather and brass studs.
+    sheet = np.asarray(RAILS)
+    columns = np.arange(232, 336)
+    top = 400 + (sheet[400:500, columns, 3] >= 200).argmax(axis=0)
+    swatch = Image.fromarray(sheet[top + np.arange(48)[:, None], columns, :3])
+
+    def tile(patch, width, height):
+        scaled = patch.resize((width//2,height), Image.Resampling.LANCZOS)
+        result = Image.new("RGB",(width,height))
+        result.paste(scaled)
+        result.paste(ImageOps.mirror(scaled),(width//2,0))
+        return result
+
+    period = 64 if border == 6 else 128
+    rim = tile(swatch,period,border)
+    divider = tile(swatch,period,joint)
+    return rim,divider
+
+
 def frame_parts(preset, idx):
     v = GEOM[preset]; b = v["border"]; W = v["screen"][0]
     sizes = SIZES[preset]; cap=v["part_sizes"]["cap"]
+    rim, divider = iron_surfaces(b, sizes["deck_joint"]["width"])
+    period = rim.width
+    rim_px, divider_px = rim.load(), divider.load()
     before={}; after={}
     for path in sorted((THEME/"Parts"/preset).glob("*.tga")):
         name=path.stem; im=old(path); before[name]=im.copy()
@@ -61,24 +85,21 @@ def frame_parts(preset, idx):
                 coord=x+({'band_fill':cap,'deck_fill':cap}.get(name,0))
                 if name.endswith('_right') and 'cap' in name:coord=x+W-cap
                 if name.startswith('band_'):
-                    col=metal(coord,y-(h-b),b,256,idx)
+                    col=rim_px[coord%period,y-(h-b)]
                 elif name.startswith(('deck_fill','deck_cap')):
                     start=v["status"][1]-v["surface_bounds"]["split"]
                     if y<b or start-b<=y<start:
-                        col=metal(coord,y if y<b else start-1-y,b,256,idx)
+                        col=rim_px[coord%period,y if y<b else start-1-y]
                     elif y<start and ('cap_left' in name and x<b or 'cap_right' in name and x>=w-b):
                         cross=x if 'left' in name else w-1-x
-                        # The red leather at the socket continues down the outside rail.
-                        value=14*math.sin((y+cross*.9)*.12)+42*math.sin(math.pi*(cross+.5)/b)
-                        col=(round(74+value),round(30+value*.50),round(23+value*.39),255)
+                        col=rim_px[y%period,cross]
                     elif start<=y<h:
                         val=round(4*math.cos(math.tau*coord/32+idx))
                         col=(36+val,27+val,23+val,255)
-                    else:continue
+                    else:
+                        continue
                 elif name=='deck_joint':
-                    edge=min(x,w-1-x)
-                    val=round(21*math.sin(math.pi*x/max(1,w-1)) + 6*math.cos(y*.07+idx))
-                    col=(60+val+edge,44+val,36+val,255)
+                    col=divider_px[y%period,x]
                 elif name=='rivet':
                     r,g,blue,_=src.getpixel((x,y))
                     col=(min(255,round(r*1.09+10)),min(255,round(g*.95+6)),round(blue*.75),255)
