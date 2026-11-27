@@ -107,6 +107,11 @@ def rail_at_bar(side, width, height, border):
     artwork = RAILS.crop((x0, 325, x1, 585))
     bounds = artwork.getchannel("A").point(lambda alpha: 255 if alpha >= 32 else 0).getbbox()
     artwork = artwork.crop(bounds)
+    # Cut across the solid leather just inboard of its scalloped end. The
+    # resulting vertical face butts against the surround's outermost column.
+    trim = round(artwork.width * .075)
+    cut = (0, 0, artwork.width-trim, artwork.height) if side == "left" else (trim, 0, artwork.width, artwork.height)
+    artwork = artwork.crop(cut)
     native_height = round(artwork.height * width / artwork.width)
     fitting = artwork.resize((width, native_height), Image.Resampling.LANCZOS)
     layer = Image.new("RGBA", (width, height + border))
@@ -114,15 +119,20 @@ def rail_at_bar(side, width, height, border):
     return layer
 
 
-def clamps(preset,idx,after):
+def clamps(preset,idx,outer):
     v=GEOM[preset]; W=v["screen"][0]; b=v["border"]
-    split=v["surface_bounds"]["split"]; outer=v["desired_surround_outer"]
-    width=int(outer[0]); top=int(outer[1]); height=split-top
-    supported=min(width,(160,214,320)[idx])
+    split=v["surface_bounds"]["split"]
+    top=outer["y1"]; height=split-top
     entries=[]; layers=[]; proposals=[]
     for side in ('left','right'):
-        full=rail_at_bar(side,width,height,b)
         left=side=='left'
+        width=outer["x1"] if left else W-outer["x2"]
+        supported=min(width,(160,214,320)[idx])
+        full=rail_at_bar(side,width,height,b)
+        # Test the actual contact face at the height of the rendered surround.
+        edge=np.asarray(full.getchannel('A'))[:outer["y2"]-top,-1 if left else 0]
+        opaque=np.flatnonzero(edge >= 230)
+        assert len(opaque)>=b and opaque[-1]-opaque[0]+1==len(opaque)
         box=(0,0,supported,full.height) if left else (width-supported,0,width,full.height)
         layer=full.crop(box)
         x=0 if left else W-supported
@@ -155,8 +165,11 @@ def run(capture=None):
     records=[]; manifest={}
     for idx,preset in enumerate(('fhd','qhd','uhd')):
         v=GEOM[preset];w,h=v['screen'];top=v['surface_bounds']['top'];split=v['surface_bounds']['split']
-        before,after=frame_parts(preset,idx); entries,layers,proposals=clamps(preset,idx,after);manifest[preset]=entries
+        before,after=frame_parts(preset,idx)
         placed,surround,plan=runtime.runtime('orc',preset)
+        outer=surround['groups'][0]['outer']
+        assert [outer[k] for k in ('x1','y1','x2','y2')] == v['desired_surround_outer']
+        entries,layers,proposals=clamps(preset,idx,outer);manifest[preset]=entries
         fixed={}
         for name,im in after.items():
             if name.startswith('band_cap'):continue
