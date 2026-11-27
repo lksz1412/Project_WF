@@ -74,7 +74,7 @@ def wood_surfaces(border, status_height):
                          round(post.width*.90), start+2*span))
     woven = mirrored_tile(painted, period, status_height)
     raw = np.asarray(woven, dtype=float)
-    # Preserve the painted source pattern under the existing text-band opacity.
+    # Keep the painted source pattern low contrast behind the status text.
     muted = 31 + raw*.105
     return rim, Image.fromarray(np.uint8(muted))
 
@@ -127,6 +127,8 @@ def frame_parts(preset, idx):
         for y in range(h):
             for x in range(w):
                 alpha=src.getpixel((x,y))[3]
+                if name in ('deck_fill','deck_cap_left','deck_cap_right') and y>=status_y:
+                    alpha=255
                 if name.startswith("band_") and y<h-b:
                     if name.startswith("band_cap") and y<h-(v["ribbon"][3]-v["ribbon"][1]):
                         px[x,y]=(0,0,0,0)
@@ -326,7 +328,13 @@ def run(capture=None):
         fixed={}
         for name,im in after.items():
             if name.startswith('band_cap'):continue
-            fixed[name]=int(np.count_nonzero(np.asarray(im.getchannel('A'))!=np.asarray(before[name].getchannel('A'))))
+            difference=np.asarray(im.getchannel('A'))!=np.asarray(before[name].getchannel('A'))
+            if name in ('deck_fill','deck_cap_left','deck_cap_right'):
+                size=SIZES[preset][name]
+                start=v['status'][1]-split
+                difference[start:size['height'],:size['width']]=False
+                assert im.getchannel('A').crop((0,start,size['width'],size['height'])).getextrema()==(255,255)
+            fixed[name]=int(np.count_nonzero(difference))
         assert not any(fixed.values())
         assert after['deck_crest'].tobytes()==before['deck_crest'].tobytes()
         protected=[v['desired_surround_outer'],v['aux'],v['status']]+[p['inner'] for p in v['panels'].values()]
@@ -375,13 +383,13 @@ def run(capture=None):
             lum=np.asarray(im,dtype=float)[:,:,:3]@np.array([.299,.587,.114])
             status[name]=round(float(lum.max()-lum.min()),3)
         assert max(status.values())<=40
-        records.append(dict(preset=preset,screen=[w,h],dominos_outer=[ox,oy,ox2,oy2],protected_overlap_pixels=0,alpha_diff=fixed,upper_body_clear_fraction=clear,status_luma_spread=status,tga_roundtrip_rgba_diff=0,post_opaque_width=(14,18,26)[idx],protected_render_rgba_diff=protected_render_diff,sources=sources,contact=contact,proposal_rivets_omitted=True,ornaments=len(entries),wing_face_fit=WING_FIT_STATS[preset]))
+        records.append(dict(preset=preset,screen=[w,h],dominos_outer=[ox,oy,ox2,oy2],protected_overlap_pixels=0,alpha_diff=fixed,upper_body_clear_fraction=clear,status_luma_spread=status,status_alpha_minimum=255,tga_roundtrip_rgba_diff=0,post_opaque_width=(14,18,26)[idx],protected_render_rgba_diff=protected_render_diff,sources=sources,contact=contact,proposal_rivets_omitted=True,ornaments=len(entries),wing_face_fit=WING_FIT_STATS[preset]))
     manifest_path=OUT/'ornaments.json'
     catalogue=dict(schema='devil-forever-ornaments/1',themes={})
     catalogue['themes']['tauren']=manifest
     manifest_path.write_text(json.dumps(catalogue,indent=2)+'\n',encoding='utf8')
     (OUT/'checks.json').write_text(json.dumps(records,indent=2)+'\n',encoding='utf8')
-    print('PASS tauren native presets=3 light/dark=6 protected_overlap=0 fixed_alpha_diff=0 crest_diff=0 TGA_roundtrip_diff=0')
+    print('PASS tauren native presets=3 light/dark=6 protected_overlap=0 fixed_alpha_outside_status_diff=0 status_alpha=255 crest_diff=0 TGA_roundtrip_diff=0')
     for row in records:
         print('PASS',row['preset'],'body_clear='+str(round(row['upper_body_clear_fraction'],6)),'status_luma_max='+str(max(row['status_luma_spread'].values())))
 

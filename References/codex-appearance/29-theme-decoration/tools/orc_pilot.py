@@ -58,8 +58,7 @@ def iron_surfaces(border, status_height):
 
     period = 64 if border == 6 else 128
     rim = tile(swatch,period,border)
-    # A continuous inset iron ribbon behind the status text. Work within the
-    # status band's existing opacity and keep its brightest lip below text white.
+    # A continuous inset iron ribbon stays below the status text's brightness.
     patina = tile(swatch.crop((0,18,swatch.width,swatch.height)),period,status_height)
     grain = np.asarray(patina.convert("L"),dtype=float)
     low, high = np.percentile(grain,[3,97])
@@ -98,6 +97,8 @@ def frame_parts(preset, idx):
         for y in range(h):
             for x in range(w):
                 alpha=src.getpixel((x,y))[3]
+                if name in ('deck_fill','deck_cap_left','deck_cap_right') and y>=status_y:
+                    alpha=255
                 if name.startswith("band_") and y<h-b:
                     if name.startswith("band_cap") and y<h-(v["ribbon"][3]-v["ribbon"][1]):
                         px[x,y]=(0,0,0,0)
@@ -220,7 +221,13 @@ def run(capture=None):
         fixed={}
         for name,im in after.items():
             if name.startswith('band_cap'):continue
-            fixed[name]=int(np.count_nonzero(np.asarray(im.getchannel('A'))!=np.asarray(before[name].getchannel('A'))))
+            difference=np.asarray(im.getchannel('A'))!=np.asarray(before[name].getchannel('A'))
+            if name in ('deck_fill','deck_cap_left','deck_cap_right'):
+                size=SIZES[preset][name]
+                start=v['status'][1]-split
+                difference[start:size['height'],:size['width']]=False
+                assert im.getchannel('A').crop((0,start,size['width'],size['height'])).getextrema()==(255,255)
+            fixed[name]=int(np.count_nonzero(difference))
         assert not any(fixed.values())
         assert after['deck_crest'].tobytes()==before['deck_crest'].tobytes()
         protected=[v['desired_surround_outer'],v['aux'],v['status']]+[p['inner'] for p in v['panels'].values()]
@@ -254,12 +261,13 @@ def run(capture=None):
             lum=np.asarray(im,dtype=float)[:,:,:3]@np.array([.299,.587,.114])
             status[name]=round(float(lum.max()-lum.min()),3)
         assert max(status.values())<=40
-        records.append(dict(preset=preset,screen=[w,h],dominos_outer=[ox,oy,ox2,oy2],protected_overlap_pixels=0,alpha_diff=fixed,upper_body_clear_fraction=clear,status_luma_spread=status))
+        records.append(dict(preset=preset,screen=[w,h],dominos_outer=[ox,oy,ox2,oy2],protected_overlap_pixels=0,alpha_diff=fixed,upper_body_clear_fraction=clear,status_luma_spread=status,status_alpha_minimum=255))
     manifest_path=HERE/'ornaments.json'
     catalogue=json.loads(manifest_path.read_text(encoding='utf8')) if manifest_path.exists() else dict(schema='devil-forever-ornaments/1',themes={})
     catalogue['themes']['orc']=manifest
     manifest_path.write_text(json.dumps(catalogue,indent=2)+'\n',encoding='utf8')
     (OUT/'checks.json').write_text(json.dumps(records,indent=2)+'\n',encoding='utf8')
+    print('PASS orc native presets=3 status_alpha=255 fixed_alpha_outside_status_diff=0 protected_overlap=0')
 
 
 if __name__=='__main__':

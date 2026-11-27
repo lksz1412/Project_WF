@@ -98,3 +98,67 @@ Raw scratch C:\Users\lksz1\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\
 - Remaining: master independent review and product Lua/manifest integration; no commits by this worker.
 
 - Final self-check: tauren_pilot.py current 392 lines; full base1–346 plus all subsequent changed function/caller windows read in full (post_without_face/frame_parts/fit_wing_face/divider_wings/run/checks). work_log.md fully reread through final incremental verification. Final FHD/QHD/UHD light images directly viewed: vertical post faces removed, two painted bands retained, upper face aligned; native light/dark simulation files final.
+
+## Follow-up: extend all four posts through the status band
+- Recovery read: current tauren_pilot.py1–392 and this complete work_log.md; parent local task and user AGENTS rules reread. Existing runtime/hud_parts contracts retained.
+- Before-state folder: joint-extension-before-z9_wry6e (native light/dark composites,3 original deck_joint TGA files,69 product SHA256 values).
+
+| Place | Type / link | Impact | Reason |
+|---|---|---|---|
+| frame_parts deck_joint branch | Same border/status/native-width values; generator output | Together | Continue native wood RGB from lower-rail start, fade in status band, preserve final row |
+| Parts/{fhd,qhd,uhd}/deck_joint.tga | Runtime read_tga/render consumer | Together | Only14/18/26 opaque columns may change below existing upright; fixed alpha unchanged |
+| run()/new --joint-only execution | Caller frame_parts and render; existing optional TGA/manifest inputs | Together | Local rerun reads other product art and existing ornaments without writing them |
+| Source POST/wood_surfaces/status patterns | Upstream input / shared palette | Check only | Preserve two bands/source/status background exactly |
+| Other Parts/Ornaments/Lua/geometry | Twin output/runtime placement contract | Check only | Baseline hashes and native before/after verify no collateral changes |
+| hud_parts checker/existing Lua tests | Locked tests | Check only | Execute format gate and native actual Lua renders; layout is unchanged |
+
+## Scope addition: Orc and Tauren opaque status bands
+- Parent explicitly superseded status alpha preservation: both themes now alpha255 across status strip actual deck_fill/deck_cap_left/right rows. Chat alpha92 and every other alpha pixel preserved; joint alpha keeps native opaque mask.
+- Recovery read: tools/orc_pilot.py complete1–265; current tauren_pilot.py1–392 and full work_log; current git HEAD 1a018ee9.
+- Before-state folder opaque-status-before-pqou9jz5 stores both themes relevant original TGA bytes and all product SHA256 values. Previous step was committed by parent; local status clean before this edit.
+
+| Place | Type / link | Impact | Reason |
+|---|---|---|---|
+| tools/{orc,tauren}_pilot.py frame_parts and alpha gates | Same status start/end values / TGA producer | Together | Explicitly allow alpha255 only on drawn status rows of3 parts |
+| Both themes deck_fill/deck_cap_left/right ×3 | Lua tiled renderer consumer | Together | Full screen status opacity255, RGB unchanged |
+| Tauren deck_joint ×3 | Native four-post consumer | Together | Wood RGB continuation only native14/18/26 columns, lower finish retained |
+| New local-update execution option | Calling run→frame_parts; manifest/TGA/PNG inputs | Together | Read other current products/ornaments without rewriting them |
+| Existing manifests/proposal PNGs/source artwork | Upstream producers and twin metadata | Check only | Existing layout/art retained; current output schema unchanged |
+| Existing fixed-alpha checks/checks.json consumers | Locked gate and reported contract | Together | Count changed pixels outside status permission; separately assert status alpha255 |
+| Other product parts, Lua, geometry, chat alpha92 | Scope and downstream layout | Check only | Byte/pixel before-after gate proves no unrelated edits |
+
+- Parent follow-up preferred the regular generator. The proposed local-update mode was NOT added. Both regular generators run unchanged entry points; pre/post hashes must show no other product differences. Orc rerun includes the parent-specified same --game-capture file.
+- Tauren continuation samples native bottom wood in reverse from the existing foot, matches its first-row RGB exactly, levels each row to that initial brightness and fades smoothly to60% through the status strip. Existing final bottom row remains unchanged.
+
+### Opaque status and post extension — final verification
+- Commands (regular generators, no new mode):
+  - `python -X utf8 References/codex-appearance/29-theme-decoration/tools/tauren_pilot.py` → rc0. `PASS tauren native presets=3 light/dark=6 protected_overlap=0 fixed_alpha_outside_status_diff=0 status_alpha=255 crest_diff=0 TGA_roundtrip_diff=0`.
+  - `python -X utf8 References/codex-appearance/29-theme-decoration/tools/orc_pilot.py --game-capture D:/Projects/Project_WF/outputs/capital-hud-477-931/claude-images/play-screens/R219_2026-11-25_2218_installed-7c64e649_0.webp` → rc0. `PASS orc native presets=3 status_alpha=255 fixed_alpha_outside_status_diff=0 protected_overlap=0`.
+  - `python -X utf8 Collection/tools/hud_parts.py --check` → rc0. `part files=660 problems=0 shipped table compared=True`.
+- Raw outputs: scratch opaque-status-verdict-jgz0buln/{tauren,orc,parts}.log. The first combined runner yielded without a captured session handle; an attempted diagnostic CIM query was denied and an initial replacement wrapper had a SyntaxError. Corrected collector above returned all actual rc/verdicts; no generator failure was hidden.
+- Pixel/runtime gate: Python inline uses current actual Lua Apply and runtime.render. All3 status fill/cap TGA RGBs are byte-identical to prior state; every actual drawn status alpha255, alpha elsewhere byte-identical (therefore chat92 preserved). Both themes ×3 native light/dark status strips have RGB diff0 across the entire screen width.
+- Product byte gate: exactly21 changed TGAs = Orc9 deck_fill/deck_cap_left/right + Tauren9 same + Tauren3 deck_joint. Every other product TGA (including both themes all ornaments) byte-identical to opaque-status-before-pqou9jz5 snapshot.
+- Tauren joint gate: unchanged alpha, unchanged earlier rows/two painted bands, native changed columns14/18/26 only; first extension row RGB exactly equals preceding wood row, final bottom finish row unchanged. Actual Lua renderer with before/current joint reader substitution: four posts per resolution changed378/558/1014 pixels each (FHD/QHD/UHD); rendered diff outside extension rectangles0.
+- Verdict: `PASS product_changes=21 other_TGA_changes=0 status_alpha255=6 status_background_RGB_diff=0 posts_rendered=12 joint_alpha_diff=0 outside_extension_render_diff=0`. Raw scratch status-opacity-gate-xf59yr1r/gate.log; persistent numbers in status-opacity-checks.json.
+- Visually checked status-extension-uhd-1x.png (four native before/after crops), final Orc FHD/light and Tauren FHD/light. Continuous darker wood now crosses the lower rail to the status bottom. Updated both themes native light/dark and Orc scene PNGs.
+- Final changed diff read in full: orc_pilot.py status-alpha branch/gate/record/print; tauren_pilot.py post_extension, frame_parts, alpha gate/record/print; current comments adjusted to match alpha255. Previous full source reads remain the base coverage. Work log read in full before this appended verification. No Lua/geometry/source images/other themes changed, no commit.
+- Handoff: parent index.md/tauren.md refresh and independent review; status-alpha exception supersedes previous alpha162 rule only for these two themes’ actual status rows.
+
+## User correction: cancel the entire post extension
+- Parent relayed the user’s correction: return the previously correct structure; only status alpha162→255, no RGB or other changes. This supersedes all preceding post-extension instructions/results.
+- Removed this worker’s post_extension function, its frame_parts call and lower-joint branch. The existing native post/rails/status RGB logic is restored; status-alpha255 remains for both themes. No other worker’s edits reverted.
+- Verification baseline is explicitly commit1a018ee9, not the extended intermediate snapshot. Must compare both themes all product TGAs directly against git bytes: status rows alpha255 only, all RGB0 and alpha elsewhere0; Tauren deck_joint3 byte-identical. Historical extension comparison PNGs are intermediate records and not the current preview.
+
+### Restored status-only delivery — authoritative latest result
+- Removed post_extension/function/call/branch; regular Tauren generator rerun rc0. `PASS tauren native presets=3 light/dark=6 protected_overlap=0 fixed_alpha_outside_status_diff=0 status_alpha=255 crest_diff=0 TGA_roundtrip_diff=0`.
+- `python -X utf8 Collection/tools/hud_parts.py --check` rc0; `part files=660 problems=0 shipped table compared=True`. Raw scratch status-only-restored-ov8hy274/{tauren,parts}.log.
+- Direct git-byte and decoded RGBA comparison with1a018ee9: PASS baseline=1a018ee9 TGA_compared=126 changed_status_TGA=18 RGB_diff=0 other_alpha_diff=0 tauren_joint_byte_identical=3 status_alpha255=6 composite_background_diff=0. Raw scratch status-only-baseline-gate-g3zte6xh/gate.log.
+- Both themes only9 status TGAs changed each; all126 product TGAs compared, RGB0 everywhere, alpha0 outside actual permitted status rows. Tauren deck_joint3 files exact original bytes. Both themes all3 status strips equal on native light/dark backgrounds.
+- Current status-opacity-checks.json replaced the obsolete extension report and now explicitly says post_extension_cancelled=true. Current native previews refreshed; historical status-extension-* before/after sheets are cancelled intermediate records, do not use them as final.
+- Changed generator diff rechecked after removal: only status alpha override, matching permitted-alpha gate/report and accurate low-contrast comments remain versus1a018ee9; no extension logic. No commit, no Lua/source/geometry/other theme edits.
+
+## Current-run draft archive
+- Parent explicitly requested moving only this run's untracked discarded extension sheets and before folders outside29. Verified5 source paths resolve beneath29, no tracked files in them; archive target resolves beneath the named tauren-status-drafts root. Moved without deletion, verified every file SHA256 before/after.
+- Archive: D:\Projects\Project_WF\_local_only\tauren-status-drafts\status-only-106508608976441ea2a89a1963cc7411
+- Entries: joint-extension-before-z9_wry6e (10files), opaque-status-before-pqou9jz5 (25files), status-extension-fhd/qhd/uhd-1x.png (3files). Final exact status-opacity-checks.json retained in tauren-pilot; historical tracked material left in place.
+- PASS archived_items=5 archived_files=38 hashes_match=True deleted_files=0. Current final previews show restored joints; final source diff and appended status-only verdict reread after cancellation.
