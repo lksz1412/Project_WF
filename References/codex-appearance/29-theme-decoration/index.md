@@ -32,3 +32,9 @@ python -B -X utf8 Collection/tools/hud_parts.py --check
 python -B -X utf8 Collection/tests/composition/parts.py
 python -B -X utf8 Collection/tests/composition/run.py
 ```
+
+## 데빌 기본 부품 규격 교정
+
+데빌은 `477eb062` 원화의 양끝 곡선을 실제 끝 부품에 옮기고, `9313a13a`의 다섯 칸과 도미노스 네 변을 기준으로 세 해상도를 제작했다. 미리보기는 제품 TGA를 애드온의 배치 코드로 합성한 화면이다. 추가 장식층은 기본 부품과 별도이며 게임 내 확인과 미술 승인은 남아 있다.
+
+[작업 전 대조표](devil-native-fit/작업전-대조.md) · [UHD 기본 부품](devil-native-fit/uhd-parts-dark.png) · [원배율 확대](devil-native-fit/uhd-mobile-1x.png) · [별도 장식층을 더한 모형](devil-native-fit/uhd-with-end-dark.png) · [규격 측정값](devil-native-fit/checks.json)

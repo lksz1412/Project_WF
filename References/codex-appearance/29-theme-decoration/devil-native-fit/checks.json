@@ -1,0 +1,1364 @@
+{
+  "runs": [
+    {
+      "preset": "fhd",
+      "fixed_alpha_diff": {
+        "band_cap_left": 0,
+        "band_cap_right": 0,
+        "band_fill": 0,
+        "deck_cap_left": 0,
+        "deck_cap_right": 0,
+        "deck_fill": 0,
+        "deck_joint": 0,
+        "rivet": 0,
+        "surround_corner_tl": 0,
+        "surround_corner_tr": 0,
+        "surround_corner_bl": 0,
+        "surround_corner_br": 0,
+        "surround_edge_top": 0,
+        "surround_edge_bottom": 0,
+        "surround_edge_left": 0,
+        "surround_edge_right": 0
+      },
+      "status_luma_spread": {
+        "deck_cap_left": 18.184999999999995,
+        "deck_cap_right": 18.184999999999995,
+        "deck_fill": 18.184999999999995
+      },
+      "band_body_clear": 0.956140350877193,
+      "composed_body_clear": 0.9754581475978207,
+      "actual_side_midpoint_alpha": 255,
+      "continuous_outline_opaque_pixels": {
+        "left": 288,
+        "right": 288,
+        "top": 10788,
+        "bottom": 10788
+      },
+      "status_x100_y4_alpha": 162,
+      "cap_neck_seams": {
+        "left": {
+          "alpha_diff": 0,
+          "RGBA_difference": 0.0,
+          "limit": 8
+        },
+        "right": {
+          "alpha_diff": 0,
+          "RGBA_difference": 0.0,
+          "limit": 8
+        }
+      },
+      "strip_checks": {
+        "band_fill": {
+          "seam_ramp_problems": 0,
+          "first_last_distinct": true
+        },
+        "deck_fill": {
+          "seam_ramp_problems": 0,
+          "first_last_distinct": true
+        },
+        "surround_edge_top": {
+          "seam_ramp_problems": 0,
+          "first_last_distinct": true
+        },
+        "surround_edge_bottom": {
+          "seam_ramp_problems": 0,
+          "first_last_distinct": true
+        },
+        "surround_edge_left": {
+          "seam_ramp_problems": 0,
+          "first_last_distinct": true
+        },
+        "surround_edge_right": {
+          "seam_ramp_problems": 0,
+          "first_last_distinct": true
+        }
+      },
+      "seam_rows": {
+        "band_bottom": [
+          {
+            "x": 48,
+            "difference": 2.125,
+            "limit": 12.416666666666668
+          },
+          {
+            "x": 304,
+            "difference": 2.3333333333333335,
+            "limit": 12.416666666666668
+          },
+          {
+            "x": 560,
+            "difference": 2.3333333333333335,
+            "limit": 12.416666666666668
+          },
+          {
+            "x": 816,
+            "difference": 2.3333333333333335,
+            "limit": 12.416666666666668
+          },
+          {
+            "x": 1072,
+            "difference": 2.3333333333333335,
+            "limit": 12.416666666666668
+          },
+          {
+            "x": 1328,
+            "difference": 2.3333333333333335,
+            "limit": 12.416666666666668
+          },
+          {
+            "x": 1584,
+            "difference": 2.3333333333333335,
+            "limit": 12.416666666666668
+          },
+          {
+            "x": 1840,
+            "difference": 2.3333333333333335,
+            "limit": 12.416666666666668
+          },
+          {
+            "x": 1872,
+            "difference": 1.1666666666666667,
+            "limit": 12.416666666666668
+          }
+        ],
+        "deck_top": [
+          {
+            "x": 48,
+            "difference": 2.125,
+            "limit": 12.416666666666668
+          },
+          {
+            "x": 304,
+            "difference": 2.125,
+            "limit": 12.416666666666668
+          },
+          {
+            "x": 560,
+            "difference": 2.125,
+            "limit": 12.416666666666668
+          },
+          {
+            "x": 816,
+            "difference": 2.125,
+            "limit": 12.416666666666668
+          },
+          {
+            "x": 1072,
+            "difference": 2.125,
+            "limit": 12.416666666666668
+          },
+          {
+            "x": 1328,
+            "difference": 2.125,
+            "limit": 12.416666666666668
+          },
+          {
+            "x": 1584,
+            "difference": 2.125,
+            "limit": 12.416666666666668
+          },
+          {
+            "x": 1840,
+            "difference": 2.125,
+            "limit": 12.416666666666668
+          },
+          {
+            "x": 1872,
+            "difference": 1.1666666666666667,
+            "limit": 12.416666666666668
+          }
+        ]
+      },
+      "joint_contacts": [
+        {
+          "rail": "band_bottom",
+          "x": 431,
+          "difference": 2.25,
+          "limit": 12.416666666666668
+        },
+        {
+          "rail": "band_bottom",
+          "x": 445,
+          "difference": 2.125,
+          "limit": 12.416666666666668
+        },
+        {
+          "rail": "band_bottom",
+          "x": 870,
+          "difference": 2.0833333333333335,
+          "limit": 12.416666666666668
+        },
+        {
+          "rail": "band_bottom",
+          "x": 884,
+          "difference": 3.0833333333333335,
+          "limit": 12.416666666666668
+        },
+        {
+          "rail": "band_bottom",
+          "x": 1281,
+          "difference": 1.0416666666666667,
+          "limit": 12.416666666666668
+        },
+        {
+          "rail": "band_bottom",
+          "x": 1295,
+          "difference": 1.2916666666666667,
+          "limit": 12.416666666666668
+        },
+        {
+          "rail": "band_bottom",
+          "x": 1475,
+          "difference": 1.1666666666666667,
+          "limit": 12.416666666666668
+        },
+        {
+          "rail": "band_bottom",
+          "x": 1489,
+          "difference": 1.8333333333333333,
+          "limit": 12.416666666666668
+        },
+        {
+          "rail": "deck_top",
+          "x": 431,
+          "difference": 4.083333333333333,
+          "limit": 12.416666666666668
+        },
+        {
+          "rail": "deck_top",
+          "x": 445,
+          "difference": 7.083333333333333,
+          "limit": 12.416666666666668
+        },
+        {
+          "rail": "deck_top",
+          "x": 870,
+          "difference": 7.791666666666667,
+          "limit": 12.416666666666668
+        },
+        {
+          "rail": "deck_top",
+          "x": 884,
+          "difference": 7.541666666666667,
+          "limit": 12.416666666666668
+        },
+        {
+          "rail": "deck_top",
+          "x": 1281,
+          "difference": 6.791666666666667,
+          "limit": 12.416666666666668
+        },
+        {
+          "rail": "deck_top",
+          "x": 1295,
+          "difference": 7.041666666666667,
+          "limit": 12.416666666666668
+        },
+        {
+          "rail": "deck_top",
+          "x": 1475,
+          "difference": 8.708333333333334,
+          "limit": 12.416666666666668
+        },
+        {
+          "rail": "deck_top",
+          "x": 1489,
+          "difference": 4.875,
+          "limit": 12.416666666666668
+        }
+      ],
+      "corner_contacts": [
+        {
+          "corner": "tl",
+          "axis": "horizontal",
+          "difference": 0.0,
+          "limit": 8
+        },
+        {
+          "corner": "tl",
+          "axis": "vertical",
+          "difference": 0.0,
+          "limit": 8
+        },
+        {
+          "corner": "tr",
+          "axis": "horizontal",
+          "difference": 0.0,
+          "limit": 8
+        },
+        {
+          "corner": "tr",
+          "axis": "vertical",
+          "difference": 0.0,
+          "limit": 8
+        },
+        {
+          "corner": "bl",
+          "axis": "horizontal",
+          "difference": 0.0,
+          "limit": 8
+        },
+        {
+          "corner": "bl",
+          "axis": "vertical",
+          "difference": 0.0,
+          "limit": 8
+        },
+        {
+          "corner": "br",
+          "axis": "horizontal",
+          "difference": 0.0,
+          "limit": 8
+        },
+        {
+          "corner": "br",
+          "axis": "vertical",
+          "difference": 0.0,
+          "limit": 8
+        }
+      ],
+      "ornaments": [
+        {
+          "anchor": "end_left",
+          "protected_overlap": 0,
+          "box_excess": 0
+        },
+        {
+          "anchor": "end_right",
+          "protected_overlap": 0,
+          "box_excess": 0
+        }
+      ],
+      "actual_TGA_RGBA_match": true
+    },
+    {
+      "preset": "qhd",
+      "fixed_alpha_diff": {
+        "band_cap_left": 0,
+        "band_cap_right": 0,
+        "band_fill": 0,
+        "deck_cap_left": 0,
+        "deck_cap_right": 0,
+        "deck_fill": 0,
+        "deck_joint": 0,
+        "rivet": 0,
+        "surround_corner_tl": 0,
+        "surround_corner_tr": 0,
+        "surround_corner_bl": 0,
+        "surround_corner_br": 0,
+        "surround_edge_top": 0,
+        "surround_edge_bottom": 0,
+        "surround_edge_left": 0,
+        "surround_edge_right": 0
+      },
+      "status_luma_spread": {
+        "deck_cap_left": 17.885999999999996,
+        "deck_cap_right": 17.885999999999996,
+        "deck_fill": 17.885999999999996
+      },
+      "band_body_clear": 0.9545454545454546,
+      "composed_body_clear": 0.9698218219005664,
+      "actual_side_midpoint_alpha": 255,
+      "continuous_outline_opaque_pixels": {
+        "left": 448,
+        "right": 448,
+        "top": 16688,
+        "bottom": 16688
+      },
+      "status_x100_y4_alpha": 162,
+      "cap_neck_seams": {
+        "left": {
+          "alpha_diff": 0,
+          "RGBA_difference": 0.0,
+          "limit": 8
+        },
+        "right": {
+          "alpha_diff": 0,
+          "RGBA_difference": 0.0,
+          "limit": 8
+        }
+      },
+      "strip_checks": {
+        "band_fill": {
+          "seam_ramp_problems": 0,
+          "first_last_distinct": true
+        },
+        "deck_fill": {
+          "seam_ramp_problems": 0,
+          "first_last_distinct": true
+        },
+        "surround_edge_top": {
+          "seam_ramp_problems": 0,
+          "first_last_distinct": true
+        },
+        "surround_edge_bottom": {
+          "seam_ramp_problems": 0,
+          "first_last_distinct": true
+        },
+        "surround_edge_left": {
+          "seam_ramp_problems": 0,
+          "first_last_distinct": true
+        },
+        "surround_edge_right": {
+          "seam_ramp_problems": 0,
+          "first_last_distinct": true
+        }
+      },
+      "seam_rows": {
+        "band_bottom": [
+          {
+            "x": 64,
+            "difference": 2.8125,
+            "limit": 13.0625
+          },
+          {
+            "x": 320,
+            "difference": 3.03125,
+            "limit": 13.0625
+          },
+          {
+            "x": 576,
+            "difference": 3.03125,
+            "limit": 13.0625
+          },
+          {
+            "x": 832,
+            "difference": 3.03125,
+            "limit": 13.0625
+          },
+          {
+            "x": 1088,
+            "difference": 3.03125,
+            "limit": 13.0625
+          },
+          {
+            "x": 1344,
+            "difference": 3.03125,
+            "limit": 13.0625
+          },
+          {
+            "x": 1600,
+            "difference": 3.03125,
+            "limit": 13.0625
+          },
+          {
+            "x": 1856,
+            "difference": 3.03125,
+            "limit": 13.0625
+          },
+          {
+            "x": 2112,
+            "difference": 3.03125,
+            "limit": 13.0625
+          },
+          {
+            "x": 2368,
+            "difference": 2.8125,
+            "limit": 13.0625
+          },
+          {
+            "x": 2496,
+            "difference": 2.8125,
+            "limit": 13.0625
+          }
+        ],
+        "deck_top": [
+          {
+            "x": 64,
+            "difference": 2.8125,
+            "limit": 13.0
+          },
+          {
+            "x": 320,
+            "difference": 2.8125,
+            "limit": 13.0
+          },
+          {
+            "x": 576,
+            "difference": 2.8125,
+            "limit": 13.0
+          },
+          {
+            "x": 832,
+            "difference": 2.8125,
+            "limit": 13.0
+          },
+          {
+            "x": 1088,
+            "difference": 2.8125,
+            "limit": 13.0
+          },
+          {
+            "x": 1344,
+            "difference": 2.8125,
+            "limit": 13.0
+          },
+          {
+            "x": 1600,
+            "difference": 2.8125,
+            "limit": 13.0
+          },
+          {
+            "x": 1856,
+            "difference": 2.8125,
+            "limit": 13.0
+          },
+          {
+            "x": 2112,
+            "difference": 2.8125,
+            "limit": 13.0
+          },
+          {
+            "x": 2368,
+            "difference": 2.8125,
+            "limit": 13.0
+          },
+          {
+            "x": 2496,
+            "difference": 2.8125,
+            "limit": 13.0
+          }
+        ]
+      },
+      "joint_contacts": [
+        {
+          "rail": "band_bottom",
+          "x": 610,
+          "difference": 3.46875,
+          "limit": 13.0625
+        },
+        {
+          "rail": "band_bottom",
+          "x": 628,
+          "difference": 3.21875,
+          "limit": 13.0625
+        },
+        {
+          "rail": "band_bottom",
+          "x": 1230,
+          "difference": 2.0,
+          "limit": 13.0625
+        },
+        {
+          "rail": "band_bottom",
+          "x": 1248,
+          "difference": 3.09375,
+          "limit": 13.0625
+        },
+        {
+          "rail": "band_bottom",
+          "x": 1706,
+          "difference": 2.46875,
+          "limit": 13.0625
+        },
+        {
+          "rail": "band_bottom",
+          "x": 1724,
+          "difference": 1.71875,
+          "limit": 13.0625
+        },
+        {
+          "rail": "band_bottom",
+          "x": 1932,
+          "difference": 2.75,
+          "limit": 13.0625
+        },
+        {
+          "rail": "band_bottom",
+          "x": 1950,
+          "difference": 3.875,
+          "limit": 13.0625
+        },
+        {
+          "rail": "deck_top",
+          "x": 610,
+          "difference": 6.96875,
+          "limit": 13.0
+        },
+        {
+          "rail": "deck_top",
+          "x": 628,
+          "difference": 4.8125,
+          "limit": 13.0
+        },
+        {
+          "rail": "deck_top",
+          "x": 1230,
+          "difference": 4.8125,
+          "limit": 13.0
+        },
+        {
+          "rail": "deck_top",
+          "x": 1248,
+          "difference": 6.96875,
+          "limit": 13.0
+        },
+        {
+          "rail": "deck_top",
+          "x": 1706,
+          "difference": 3.21875,
+          "limit": 13.0
+        },
+        {
+          "rail": "deck_top",
+          "x": 1724,
+          "difference": 8.78125,
+          "limit": 13.0
+        },
+        {
+          "rail": "deck_top",
+          "x": 1932,
+          "difference": 4.84375,
+          "limit": 13.0
+        },
+        {
+          "rail": "deck_top",
+          "x": 1950,
+          "difference": 9.0625,
+          "limit": 13.0
+        }
+      ],
+      "corner_contacts": [
+        {
+          "corner": "tl",
+          "axis": "horizontal",
+          "difference": 0.0,
+          "limit": 8
+        },
+        {
+          "corner": "tl",
+          "axis": "vertical",
+          "difference": 0.0,
+          "limit": 8
+        },
+        {
+          "corner": "tr",
+          "axis": "horizontal",
+          "difference": 0.0,
+          "limit": 8
+        },
+        {
+          "corner": "tr",
+          "axis": "vertical",
+          "difference": 0.0,
+          "limit": 8
+        },
+        {
+          "corner": "bl",
+          "axis": "horizontal",
+          "difference": 0.0,
+          "limit": 8
+        },
+        {
+          "corner": "bl",
+          "axis": "vertical",
+          "difference": 0.0,
+          "limit": 8
+        },
+        {
+          "corner": "br",
+          "axis": "horizontal",
+          "difference": 0.0,
+          "limit": 8
+        },
+        {
+          "corner": "br",
+          "axis": "vertical",
+          "difference": 0.0,
+          "limit": 8
+        }
+      ],
+      "ornaments": [
+        {
+          "anchor": "end_left",
+          "protected_overlap": 0,
+          "box_excess": 0
+        },
+        {
+          "anchor": "end_right",
+          "protected_overlap": 0,
+          "box_excess": 0
+        }
+      ],
+      "actual_TGA_RGBA_match": true
+    },
+    {
+      "preset": "uhd",
+      "fixed_alpha_diff": {
+        "band_cap_left": 0,
+        "band_cap_right": 0,
+        "band_fill": 0,
+        "deck_cap_left": 0,
+        "deck_cap_right": 0,
+        "deck_fill": 0,
+        "deck_joint": 0,
+        "rivet": 0,
+        "surround_corner_tl": 0,
+        "surround_corner_tr": 0,
+        "surround_corner_bl": 0,
+        "surround_corner_br": 0,
+        "surround_edge_top": 0,
+        "surround_edge_bottom": 0,
+        "surround_edge_left": 0,
+        "surround_edge_right": 0
+      },
+      "status_luma_spread": {
+        "deck_cap_left": 18.299,
+        "deck_cap_right": 18.299,
+        "deck_fill": 18.299
+      },
+      "band_body_clear": 0.9468085106382979,
+      "composed_body_clear": 0.96599689501954,
+      "actual_side_midpoint_alpha": 255,
+      "continuous_outline_opaque_pixels": {
+        "left": 960,
+        "right": 960,
+        "top": 35400,
+        "bottom": 35400
+      },
+      "status_x100_y4_alpha": 162,
+      "cap_neck_seams": {
+        "left": {
+          "alpha_diff": 0,
+          "RGBA_difference": 0.0,
+          "limit": 8
+        },
+        "right": {
+          "alpha_diff": 0,
+          "RGBA_difference": 0.0,
+          "limit": 8
+        }
+      },
+      "strip_checks": {
+        "band_fill": {
+          "seam_ramp_problems": 0,
+          "first_last_distinct": true
+        },
+        "deck_fill": {
+          "seam_ramp_problems": 0,
+          "first_last_distinct": true
+        },
+        "surround_edge_top": {
+          "seam_ramp_problems": 0,
+          "first_last_distinct": true
+        },
+        "surround_edge_bottom": {
+          "seam_ramp_problems": 0,
+          "first_last_distinct": true
+        },
+        "surround_edge_left": {
+          "seam_ramp_problems": 0,
+          "first_last_distinct": true
+        },
+        "surround_edge_right": {
+          "seam_ramp_problems": 0,
+          "first_last_distinct": true
+        }
+      },
+      "seam_rows": {
+        "band_bottom": [
+          {
+            "x": 96,
+            "difference": 5.375,
+            "limit": 13.458333333333332
+          },
+          {
+            "x": 352,
+            "difference": 5.375,
+            "limit": 13.458333333333332
+          },
+          {
+            "x": 608,
+            "difference": 4.208333333333333,
+            "limit": 13.458333333333332
+          },
+          {
+            "x": 864,
+            "difference": 4.208333333333333,
+            "limit": 13.458333333333332
+          },
+          {
+            "x": 1120,
+            "difference": 4.208333333333333,
+            "limit": 13.458333333333332
+          },
+          {
+            "x": 1376,
+            "difference": 4.208333333333333,
+            "limit": 13.458333333333332
+          },
+          {
+            "x": 1632,
+            "difference": 4.208333333333333,
+            "limit": 13.458333333333332
+          },
+          {
+            "x": 1888,
+            "difference": 4.208333333333333,
+            "limit": 13.458333333333332
+          },
+          {
+            "x": 2144,
+            "difference": 4.208333333333333,
+            "limit": 13.458333333333332
+          },
+          {
+            "x": 2400,
+            "difference": 4.208333333333333,
+            "limit": 13.458333333333332
+          },
+          {
+            "x": 2656,
+            "difference": 4.208333333333333,
+            "limit": 13.458333333333332
+          },
+          {
+            "x": 2912,
+            "difference": 4.208333333333333,
+            "limit": 13.458333333333332
+          },
+          {
+            "x": 3168,
+            "difference": 4.208333333333333,
+            "limit": 13.458333333333332
+          },
+          {
+            "x": 3424,
+            "difference": 5.375,
+            "limit": 13.458333333333332
+          },
+          {
+            "x": 3680,
+            "difference": 5.375,
+            "limit": 13.458333333333332
+          },
+          {
+            "x": 3744,
+            "difference": 5.375,
+            "limit": 13.458333333333332
+          }
+        ],
+        "deck_top": [
+          {
+            "x": 96,
+            "difference": 5.375,
+            "limit": 13.625
+          },
+          {
+            "x": 352,
+            "difference": 5.375,
+            "limit": 13.625
+          },
+          {
+            "x": 608,
+            "difference": 5.375,
+            "limit": 13.625
+          },
+          {
+            "x": 864,
+            "difference": 5.375,
+            "limit": 13.625
+          },
+          {
+            "x": 1120,
+            "difference": 5.375,
+            "limit": 13.625
+          },
+          {
+            "x": 1376,
+            "difference": 5.375,
+            "limit": 13.625
+          },
+          {
+            "x": 1632,
+            "difference": 5.375,
+            "limit": 13.625
+          },
+          {
+            "x": 1888,
+            "difference": 5.375,
+            "limit": 13.625
+          },
+          {
+            "x": 2144,
+            "difference": 5.375,
+            "limit": 13.625
+          },
+          {
+            "x": 2400,
+            "difference": 5.375,
+            "limit": 13.625
+          },
+          {
+            "x": 2656,
+            "difference": 5.375,
+            "limit": 13.625
+          },
+          {
+            "x": 2912,
+            "difference": 5.375,
+            "limit": 13.625
+          },
+          {
+            "x": 3168,
+            "difference": 5.375,
+            "limit": 13.625
+          },
+          {
+            "x": 3424,
+            "difference": 5.375,
+            "limit": 13.625
+          },
+          {
+            "x": 3680,
+            "difference": 5.375,
+            "limit": 13.625
+          },
+          {
+            "x": 3744,
+            "difference": 5.375,
+            "limit": 13.625
+          }
+        ]
+      },
+      "joint_contacts": [
+        {
+          "rail": "band_bottom",
+          "x": 941,
+          "difference": 2.625,
+          "limit": 13.458333333333332
+        },
+        {
+          "rail": "band_bottom",
+          "x": 967,
+          "difference": 2.5,
+          "limit": 13.458333333333332
+        },
+        {
+          "rail": "band_bottom",
+          "x": 1896,
+          "difference": 2.4375,
+          "limit": 13.458333333333332
+        },
+        {
+          "rail": "band_bottom",
+          "x": 1922,
+          "difference": 2.7291666666666665,
+          "limit": 13.458333333333332
+        },
+        {
+          "rail": "band_bottom",
+          "x": 2567,
+          "difference": 2.5,
+          "limit": 13.458333333333332
+        },
+        {
+          "rail": "band_bottom",
+          "x": 2593,
+          "difference": 4.0625,
+          "limit": 13.458333333333332
+        },
+        {
+          "rail": "band_bottom",
+          "x": 2873,
+          "difference": 1.7083333333333333,
+          "limit": 13.458333333333332
+        },
+        {
+          "rail": "band_bottom",
+          "x": 2899,
+          "difference": 3.4166666666666665,
+          "limit": 13.458333333333332
+        },
+        {
+          "rail": "deck_top",
+          "x": 941,
+          "difference": 2.2708333333333335,
+          "limit": 13.625
+        },
+        {
+          "rail": "deck_top",
+          "x": 967,
+          "difference": 6.354166666666667,
+          "limit": 13.625
+        },
+        {
+          "rail": "deck_top",
+          "x": 1896,
+          "difference": 7.25,
+          "limit": 13.625
+        },
+        {
+          "rail": "deck_top",
+          "x": 1922,
+          "difference": 7.416666666666667,
+          "limit": 13.625
+        },
+        {
+          "rail": "deck_top",
+          "x": 2567,
+          "difference": 6.9375,
+          "limit": 13.625
+        },
+        {
+          "rail": "deck_top",
+          "x": 2593,
+          "difference": 7.75,
+          "limit": 13.625
+        },
+        {
+          "rail": "deck_top",
+          "x": 2873,
+          "difference": 4.8125,
+          "limit": 13.625
+        },
+        {
+          "rail": "deck_top",
+          "x": 2899,
+          "difference": 0.0,
+          "limit": 13.625
+        }
+      ],
+      "corner_contacts": [
+        {
+          "corner": "tl",
+          "axis": "horizontal",
+          "difference": 0.0,
+          "limit": 8
+        },
+        {
+          "corner": "tl",
+          "axis": "vertical",
+          "difference": 0.0,
+          "limit": 8
+        },
+        {
+          "corner": "tr",
+          "axis": "horizontal",
+          "difference": 0.0,
+          "limit": 8
+        },
+        {
+          "corner": "tr",
+          "axis": "vertical",
+          "difference": 0.0,
+          "limit": 8
+        },
+        {
+          "corner": "bl",
+          "axis": "horizontal",
+          "difference": 0.0,
+          "limit": 8
+        },
+        {
+          "corner": "bl",
+          "axis": "vertical",
+          "difference": 0.0,
+          "limit": 8
+        },
+        {
+          "corner": "br",
+          "axis": "horizontal",
+          "difference": 0.0,
+          "limit": 8
+        },
+        {
+          "corner": "br",
+          "axis": "vertical",
+          "difference": 0.0,
+          "limit": 8
+        }
+      ],
+      "ornaments": [
+        {
+          "anchor": "end_left",
+          "protected_overlap": 0,
+          "box_excess": 0
+        },
+        {
+          "anchor": "end_right",
+          "protected_overlap": 0,
+          "box_excess": 0
+        }
+      ],
+      "actual_TGA_RGBA_match": true
+    }
+  ],
+  "outside_product_changes": [],
+  "shared_Devil_manifest_matches": true,
+  "cross_theme_alpha_groups_read_only": {
+    "fhd": {
+      "deck_fill": [
+        [
+          "devil",
+          "alliance",
+          "horde",
+          "human",
+          "dwarf",
+          "gnome",
+          "nightelf",
+          "troll",
+          "undead",
+          "skyborne",
+          "skyborne-horde"
+        ],
+        [
+          "orc",
+          "tauren"
+        ]
+      ],
+      "deck_joint": [
+        [
+          "devil",
+          "alliance",
+          "horde",
+          "human",
+          "dwarf",
+          "gnome",
+          "nightelf",
+          "orc",
+          "troll",
+          "undead",
+          "skyborne",
+          "skyborne-horde"
+        ],
+        [
+          "tauren"
+        ]
+      ],
+      "rivet": [
+        [
+          "devil",
+          "alliance",
+          "horde",
+          "human",
+          "dwarf",
+          "gnome",
+          "nightelf",
+          "orc",
+          "tauren",
+          "troll",
+          "undead",
+          "skyborne",
+          "skyborne-horde"
+        ]
+      ],
+      "surround_edge_top": [
+        [
+          "devil",
+          "alliance",
+          "horde",
+          "human",
+          "dwarf",
+          "gnome",
+          "nightelf",
+          "orc",
+          "tauren",
+          "troll",
+          "undead",
+          "skyborne",
+          "skyborne-horde"
+        ]
+      ],
+      "surround_edge_left": [
+        [
+          "devil",
+          "alliance",
+          "horde",
+          "human",
+          "dwarf",
+          "gnome",
+          "nightelf",
+          "orc",
+          "tauren",
+          "troll",
+          "undead",
+          "skyborne",
+          "skyborne-horde"
+        ]
+      ]
+    },
+    "qhd": {
+      "deck_fill": [
+        [
+          "devil",
+          "alliance",
+          "horde",
+          "human",
+          "dwarf",
+          "gnome",
+          "nightelf",
+          "troll",
+          "undead",
+          "skyborne",
+          "skyborne-horde"
+        ],
+        [
+          "orc",
+          "tauren"
+        ]
+      ],
+      "deck_joint": [
+        [
+          "devil",
+          "alliance",
+          "horde",
+          "human",
+          "dwarf",
+          "gnome",
+          "nightelf",
+          "orc",
+          "troll",
+          "undead",
+          "skyborne",
+          "skyborne-horde"
+        ],
+        [
+          "tauren"
+        ]
+      ],
+      "rivet": [
+        [
+          "devil",
+          "alliance",
+          "horde",
+          "human",
+          "dwarf",
+          "gnome",
+          "nightelf",
+          "orc",
+          "tauren",
+          "troll",
+          "undead",
+          "skyborne",
+          "skyborne-horde"
+        ]
+      ],
+      "surround_edge_top": [
+        [
+          "devil",
+          "alliance",
+          "horde",
+          "human",
+          "dwarf",
+          "gnome",
+          "nightelf",
+          "orc",
+          "tauren",
+          "troll",
+          "undead",
+          "skyborne",
+          "skyborne-horde"
+        ]
+      ],
+      "surround_edge_left": [
+        [
+          "devil",
+          "alliance",
+          "horde",
+          "human",
+          "dwarf",
+          "gnome",
+          "nightelf",
+          "orc",
+          "tauren",
+          "troll",
+          "undead",
+          "skyborne",
+          "skyborne-horde"
+        ]
+      ]
+    },
+    "uhd": {
+      "deck_fill": [
+        [
+          "devil",
+          "alliance",
+          "horde",
+          "human",
+          "dwarf",
+          "gnome",
+          "nightelf",
+          "troll",
+          "undead",
+          "skyborne",
+          "skyborne-horde"
+        ],
+        [
+          "orc",
+          "tauren"
+        ]
+      ],
+      "deck_joint": [
+        [
+          "devil",
+          "alliance",
+          "horde",
+          "human",
+          "dwarf",
+          "gnome",
+          "nightelf",
+          "orc",
+          "troll",
+          "undead",
+          "skyborne",
+          "skyborne-horde"
+        ],
+        [
+          "tauren"
+        ]
+      ],
+      "rivet": [
+        [
+          "devil",
+          "alliance",
+          "horde",
+          "human",
+          "dwarf",
+          "gnome",
+          "nightelf",
+          "orc",
+          "tauren",
+          "troll",
+          "undead",
+          "skyborne",
+          "skyborne-horde"
+        ]
+      ],
+      "surround_edge_top": [
+        [
+          "devil",
+          "alliance",
+          "horde",
+          "human",
+          "dwarf",
+          "gnome",
+          "nightelf",
+          "orc",
+          "tauren",
+          "troll",
+          "undead",
+          "skyborne",
+          "skyborne-horde"
+        ]
+      ],
+      "surround_edge_left": [
+        [
+          "devil",
+          "alliance",
+          "horde",
+          "human",
+          "dwarf",
+          "gnome",
+          "nightelf",
+          "orc",
+          "tauren",
+          "troll",
+          "undead",
+          "skyborne",
+          "skyborne-horde"
+        ]
+      ]
+    }
+  }
+}
