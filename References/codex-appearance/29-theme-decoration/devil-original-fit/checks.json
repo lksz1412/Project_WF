@@ -1,0 +1,265 @@
+{
+  "source_sha256": "3180dd87484f55212b90b05cf80cbee3dfdaf3991ff2644b019ad84408e228e6",
+  "pet_removal": {
+    "edit_rectangle": [
+      370,
+      0,
+      856,
+      230
+    ],
+    "changed_pixels": 83547,
+    "outside_edit_RGBA_diff": 0,
+    "restored_sky_alpha_max": 1
+  },
+  "alliance_source_sha256": "16caa59b2935adfa862a356a516cd1020516b6dde7bbba39d08d44808b971ee0",
+  "alliance_pet_removal": {
+    "edit_rectangle": [
+      370,
+      0,
+      856,
+      230
+    ],
+    "changed_pixels": 83617,
+    "outside_edit_RGBA_diff": 0,
+    "restored_sky_alpha_max": 1
+  },
+  "runs": [
+    {
+      "preset": "uhd",
+      "screen": [
+        3840,
+        2160
+      ],
+      "crop_top": 1616,
+      "overlay_size": [
+        3840,
+        544
+      ],
+      "windows": 5,
+      "added_pet_windows": 0,
+      "window_alpha": 92,
+      "window_art_overlap": 0,
+      "aux_art_RGBA_pixels": 0,
+      "aux_existing_Dominos_top_rim_overlap_rows": 4,
+      "curve_functional_inner_aux_overlap": 0,
+      "straight_rail_contact_alpha_min": 150,
+      "original_shoulder_scale": 0.5,
+      "shoulder_native": [
+        130,
+        120
+      ],
+      "shoulder_position": [
+        0,
+        1712,
+        3710,
+        1712
+      ],
+      "outer_silver_face_height": 39,
+      "source_corner_boxes": [
+        [
+          0,
+          100,
+          260,
+          340
+        ],
+        [
+          1912,
+          100,
+          2172,
+          340
+        ]
+      ],
+      "straight_rail_start_end": [
+        130,
+        3710
+      ],
+      "outer_curve_screen_edges": [
+        0,
+        3840
+      ],
+      "no_vertical_ornament_at_Dominos": true,
+      "separate_rail_alpha_pixels": 149260,
+      "straight_connector_ranges": [
+        [
+          130,
+          433
+        ],
+        [
+          3407,
+          3710
+        ]
+      ],
+      "straight_source_x": [
+        260,
+        1912
+      ],
+      "straight_source_is_continuous": true,
+      "aspect_ratio_error": 0.0,
+      "central_silver_face_height": 16,
+      "official_end_box_excess_pixels": 0,
+      "bridge_alpha_pixels": 47584,
+      "bridge_bounds": [
+        433,
+        1816,
+        3407,
+        1832
+      ],
+      "end_decoration_mask": "uniform original corner at actual screen edge only; connecting rails excluded"
+    },
+    {
+      "preset": "fhd",
+      "screen": [
+        1920,
+        1080
+      ],
+      "crop_top": 736,
+      "overlay_size": [
+        1920,
+        344
+      ],
+      "windows": 5,
+      "added_pet_windows": 0,
+      "window_alpha": 92,
+      "window_art_overlap": 0,
+      "aux_art_RGBA_pixels": 0,
+      "aux_existing_Dominos_top_rim_overlap_rows": 0,
+      "curve_functional_inner_aux_overlap": 0,
+      "straight_rail_contact_alpha_min": 150,
+      "original_shoulder_scale": 0.2916666666666667,
+      "shoulder_native": [
+        76,
+        70
+      ],
+      "shoulder_position": [
+        0,
+        796,
+        1844,
+        796
+      ],
+      "outer_silver_face_height": 23,
+      "source_corner_boxes": [
+        [
+          0,
+          100,
+          260,
+          340
+        ],
+        [
+          1912,
+          100,
+          2172,
+          340
+        ]
+      ],
+      "straight_rail_start_end": [
+        76,
+        1844
+      ],
+      "outer_curve_screen_edges": [
+        0,
+        1920
+      ],
+      "no_vertical_ornament_at_Dominos": true,
+      "separate_rail_alpha_pixels": 39568,
+      "straight_connector_ranges": [],
+      "straight_source_x": [
+        260,
+        1912
+      ],
+      "straight_source_is_continuous": false,
+      "aspect_ratio_error": 0.0023809523809523725,
+      "central_silver_face_height": 10,
+      "official_end_box_excess_pixels": 0,
+      "bridge_alpha_pixels": 18100,
+      "bridge_bounds": [
+        55,
+        856,
+        1865,
+        866
+      ],
+      "end_decoration_mask": "uniform original corner at actual screen edge only; connecting rails excluded"
+    },
+    {
+      "preset": "qhd",
+      "screen": [
+        2560,
+        1440
+      ],
+      "crop_top": 1042,
+      "overlay_size": [
+        2560,
+        398
+      ],
+      "windows": 5,
+      "added_pet_windows": 0,
+      "window_alpha": 92,
+      "window_art_overlap": 0,
+      "aux_art_RGBA_pixels": 0,
+      "aux_existing_Dominos_top_rim_overlap_rows": 2,
+      "curve_functional_inner_aux_overlap": 0,
+      "straight_rail_contact_alpha_min": 150,
+      "original_shoulder_scale": 0.35,
+      "shoulder_native": [
+        91,
+        84
+      ],
+      "shoulder_position": [
+        0,
+        1110,
+        2469,
+        1110
+      ],
+      "outer_silver_face_height": 27,
+      "source_corner_boxes": [
+        [
+          0,
+          100,
+          260,
+          340
+        ],
+        [
+          1912,
+          100,
+          2172,
+          340
+        ]
+      ],
+      "straight_rail_start_end": [
+        91,
+        2469
+      ],
+      "outer_curve_screen_edges": [
+        0,
+        2560
+      ],
+      "no_vertical_ornament_at_Dominos": true,
+      "separate_rail_alpha_pixels": 68458,
+      "straight_connector_ranges": [
+        [
+          91,
+          229
+        ],
+        [
+          2331,
+          2469
+        ]
+      ],
+      "straight_source_x": [
+        260,
+        1912
+      ],
+      "straight_source_is_continuous": true,
+      "aspect_ratio_error": 0.0,
+      "central_silver_face_height": 12,
+      "official_end_box_excess_pixels": 0,
+      "bridge_alpha_pixels": 25224,
+      "bridge_bounds": [
+        229,
+        1182,
+        2331,
+        1194
+      ],
+      "end_decoration_mask": "uniform original corner at actual screen edge only; connecting rails excluded"
+    }
+  ]
+}
