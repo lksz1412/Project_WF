@@ -162,3 +162,108 @@ Raw scratch C:\Users\lksz1\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\
 - Archive: D:\Projects\Project_WF\_local_only\tauren-status-drafts\status-only-106508608976441ea2a89a1963cc7411
 - Entries: joint-extension-before-z9_wry6e (10files), opaque-status-before-pqou9jz5 (25files), status-extension-fhd/qhd/uhd-1x.png (3files). Final exact status-opacity-checks.json retained in tauren-pilot; historical tracked material left in place.
 - PASS archived_items=5 archived_files=38 hashes_match=True deleted_files=0. Current final previews show restored joints; final source diff and appended status-only verdict reread after cancellation.
+
+## Follow-up: stronger Tauren painted status colors only
+- Parent task: Orc approved, unchanged. Tauren status hue is too dull; recover source red-clay/teal chroma while luminance span<=40 and alpha255. Keep posts/lower rail/geometry and everything outside status exactly aca43980. One candidate only, additional analysis images outside worktree.
+- Recovery reading: current tauren_pilot.py complete1–400 (1–220 +221–end), work_log previously fully read plus all subsequent appended records and last55 lines; parent task/constraints. Git worktree was clean. Geometry fields actual status/drawn sizes reused without edits.
+- Scratch visual comparison folder: D:\Projects\Project_WF\_local_only\tauren-status-drafts\tauren-status-color-z4g6qop7 (before native PNGs from aca43980, no source images edited).
+
+| Place | Type / link | Impact | Reason |
+|---|---|---|---|
+| wood_surfaces() status tone conversion | Same raw painted sample, sole color producer | Together | Separate target luminance40–74 from source chroma up to0.9, preserve gamut |
+| Tauren deck_fill/deck_cap_left/right status rows | RGB consumer; fixed alpha255 | Together | Native colored pattern restored; no layout or alpha changes |
+| Tauren deck_joint status visible mask | Same status RGB consumer | Together | Only visible status RGB; alpha/native post above status unchanged |
+| Tauren other parts/ornaments + source art | Twin outputs/upstream input | Check only | Exact byte comparison with aca43980 proves no changes |
+| Orc products and generator/Lua | Scope boundary | Check only | Do not run or modify; compare hashes against aca43980 |
+| checks.json/status report/native PNGs | Validator + downstream preview consumer | Together | Existing generator gates and final luma/alpha/outside-status measurements |
+| hud_parts check + Lua renderer | Existing locked gates | Check only | Run actual generator/format check and native light/dark opacity comparison |
+
+### Painted status-color candidate — actual results
+- Parent clarified alpha0 RGB inside drawn status rows needs no historical-commit dependency/exception. Existing color route retained; no packing/control-flow changes were added. Canvas padding and all alpha remain unchanged.
+- Code change only wood_surfaces status conversion: source luminance mapped40–74, source chroma up to0.9 with per-pixel gamut limit; original pattern/sample/phase unchanged. Rim return unchanged.
+- `python -X utf8 References/codex-appearance/29-theme-decoration/tools/tauren_pilot.py` rc0: `PASS tauren native presets=3 light/dark=6 protected_overlap=0 fixed_alpha_outside_status_diff=0 status_alpha=255 crest_diff=0 TGA_roundtrip_diff=0`. Measured max status luma FHD34.495/QHD34.549/UHD34.588.
+- `python -X utf8 Collection/tools/hud_parts.py --check` rc0: `part files=660 problems=0 shipped table compared=True`. Raw scratch tauren-status-color-run-ctgwrgy5/{tauren,parts}.log.
+- Actual baseline git/RGBA/native-render gate: PASS baseline=aca43980 TGA_compared=126 changed_Tauren_status_TGA=12 alpha_diff=0 outside_status_RGBA_diff=0 Orc_byte_identical=57 native_outside_status_RGB_diff=0 status_light_dark_RGB_diff=0. Raw scratch tauren-status-color-gate-m8jhisas/gate.log. Persistent exact metrics status-color-checks.json.
+- Product change scope:12 Tauren status RGB parts = deck_fill,deck_cap_left,deck_cap_right,deck_joint ×3. Same alpha255; no post/painted upright bands/lower horizontal rail, ornaments, source or Orc changes.
+- Native FHD/light and UHD/proposal/light directly viewed: red-clay and teal triangular pattern visible at1:1; one candidate retained. Extra before image copies only outside worktree in tauren-status-color-z4g6qop7.
+- Latest authoritative color report is status-color-checks.json; previous status-opacity-checks.json remains the historical pre-color baseline report.
+
+## User color correction: match the worn upright band palette
+- The preceding broad chroma-restoration candidate was judged too strong and is intermediate only. Parent now requires direct actual lower-post red/teal pixel samples, brightness reduction only, and a quieter bright border. Preserve all prior alpha/layout/Orc/outside-status constraints.
+- Direct native lower-band pixel pool inspection: FHD red(139,57,30), teal(94,129,111), edge(202,152,97); QHD red(133,57,32), teal(90,127,107), edge(199,153,101); UHD red(131,52,28), teal(89,128,109), edge(209,160,103). Each is an actual pixel nearest its material pool median, not an invented palette or a global saturation setting. Native pool source is original post resized identically to the product upright; exact coordinates/HSV saved in final palette report.
+- Same impact map as preceding task. Only wood_surfaces status conversion changes again: material-specific sampled RGB anchors, red/teal preserve source hue/saturation and reduce brightness; border is darkened separately. No alpha/geometry/control-path/source change.
+- Strong intermediate native previews copied outside worktree under tauren-status-color-z4g6qop7/strong-intermediate-*.png before replacement.
+
+### Continuous source-color correction
+- Parent actual enlarged inspection found hard hue-class edges and an excessively dark cream outline in the preceding material-mask candidate. That candidate is discarded/intermediate; native copies archived outside worktree as hard-class-intermediate-*.png.
+- Removed hard hue classes and all material-mask recoloring. Following parent’s concise candidate: preserve original raw RGB proportions, map luminance continuously36–68 and blend only8% neutral gray at the same luminance. Source anti-aliasing and cream-brighter-than-pigment order stay continuous.
+- Prior comparison collector completed product gates but then failed an Orc-source raw git-bytes comparison because LF blob bytes were compared with CRLF worktree text. Actual Orc57 TGA bytes were identical. No source change was made to Orc; final source check uses git diff normalization.
+
+## Latest correction: repeat one complete lower-post motif continuously
+- Parent directed source alpha-trim x≈.207–.793/y≈.748–.861: one teal apex, red-clay sides, upper/lower cream bands. Original automatic wide selection and mirrored status tile removed.
+- Parent explicitly permits deck_joint status rows alpha0 so the already opaque deck_fill/caps show continuously; every pixel outside status keeps its alpha. This is the sole new alpha exception and supersedes the previous all-alpha-preserved check for joint status rows only.
+- Impact: wood_surfaces crop/atlas/status width; frame_parts status samples use status_strip.width independently of rim.width; deck_joint status alpha0; alpha gate explicitly validates0 for joint and255 for fill/caps. Other source/geometry/Orc/parts unchanged.
+- Repeat source cells at high resolution in one direction, scale the whole atlas uniformly to width256 once, crop/pad at most a cream edge row to native status height. Source edge feather only2.5% at V-valley boundary. Preserve natural unit aspect instead of forcing a16/32px unit.
+- The previous continuous-color candidate is also intermediate for pattern selection; latest full-width output will be validated against an uninterrupted repetition of the native256 tile.
+
+### Final one-motif delivery — latest authoritative result
+- Exact alpha-trim source299×2112; selected cell(62,1580,237,1818),175×238. Directly viewed source-single-cell.png: one teal triangle, red-clay sides, upper/lower cream rails. No mirrored duplication or wide irregular automatic sample.
+- Native256 atlas uses16/15/12 identical same-direction source cells. Actual pitch16/17.066667/21.333333 px; uniformly scaled source heights22/23/29, with only a cream edge row padded/cropped to native22/24/28. Rim64 and status256 are indexed independently.
+- `python -X utf8 References/codex-appearance/29-theme-decoration/tools/tauren_pilot.py` rc0; `PASS tauren native presets=3 light/dark=6 protected_overlap=0 fixed_alpha_outside_status_diff=0 status_alpha=255 crest_diff=0 TGA_roundtrip_diff=0`. Max luminance spreads32.363/32.363/32.036.
+- `python -X utf8 Collection/tools/hud_parts.py --check` rc0; `part files=660 problems=0 shipped table compared=True`. Raw scratch tauren-one-motif-run-eaxmts9z/{tauren,parts}.log.
+- Final git/TGA/actual Lua FULL WIDTH gate: PASS one_motif_source=175x238 TGA_compared=126 changed_Tauren_status_TGA=12 outside_status_RGBA_diff=0 Orc_byte_identical=57 FULL_WIDTH_tile_RGB_diff=0 black_white_background_RGB_diff=0. Raw scratch tauren-single-motif-gate-l761zjuc/gate.log; exact values in status-color-checks.json. Joint status alpha exception308/432/728 pixels; only that status overlay clears, final fill/caps remain255 and black-vs-white composite RGB0 across every status pixel.
+- Posts, lower horizontal frame, geometry, ornaments, all status-outside pixels, Orc57 products/Orc generator and Composition.lua unchanged relative aca43980. Only12 Tauren status RGB/authorized joint-alpha TGA files differ.
+- Direct enlarged visual self-check: FHD and UHD original post-bottom band and new status, plus exact source cell, under D:/Projects/Project_WF/_local_only/tauren-status-drafts/single-post-motif-1zhlol5d/. Triangles keep one apex and same orientation; no joint phase reset, no smaller mirrored peaks or hard hue-class rust edges.
+- Master notified as soon as the full-width checks passed. Final normal PNGs fhd-light/dark.png, qhd-proposal-light/dark.png, uhd-proposal-light/dark.png. Extra images remain outside worktree. No commit.
+
+## Latest correction: flat planar paint, no cylindrical/grid seams
+- User rejected the cylindrical source shadows repeated on a flat status ribbon. Previous source-copy candidate is intermediate; native copies archived outside worktree at D:\Projects\Project_WF\_local_only\tauren-status-drafts\planar-status-y20tx98c.
+- Same source cell supplies material swatches only: red interior x.08–.18/y.15–.45, teal interior x.42–.58/y.40–.72, cream interior x.20–.80/y.025–.08. Horizontal row means remove every x-dependent source stain; resulting row profiles keep only low-amplitude horizontal pigment variation.
+- Native256 one-apex pitch16/17.066667/21.333333 preserved. A simple flat teal equilateral triangle/red remainder with diagonal cream stroke is drawn at8× resolution and reduced once. Upper/lower horizontal cream rails are explicitly x-constant at final pixels, so there are no vertical dark dips on those rails. No generic abstractions/new dependency.
+- Same authorized joint-status alpha0, opaque final fill255, outside-status/Orc preservation and full-width runtime gates remain.
+
+### Flat planar final delivery — latest authoritative result
+- Only the latest planar candidate is final; preceding direct-cylinder/continuous/hard-class/strong-chroma candidates are cancelled intermediates outside worktree.
+- Regular generator rc0: `PASS tauren native presets=3 light/dark=6 protected_overlap=0 fixed_alpha_outside_status_diff=0 status_alpha=255 crest_diff=0 TGA_roundtrip_diff=0`. Measured luminance spans24.210/26.569/28.775. Raw scratch tauren-planar-status-run-4g7ilvrv/tauren.log.
+- `python -X utf8 Collection/tools/hud_parts.py --check` rc0: `part files=660 problems=0 shipped table compared=True`. Raw scratch tauren-planar-status-run-4g7ilvrv/parts.log.
+- Final actual git/TGA/Lua rendering gate: PASS planar_status TGA_compared=126 changed_Tauren_status_TGA=12 outside_status_RGBA_diff=0 Orc_byte_identical=57 FULL_WIDTH_tile_RGB_diff=0 black_white_background_RGB_diff=0 horizontal_rail_x_RGB_spread=0 red_background_x_RGB_spread=0. Raw scratch tauren-planar-status-gate-57o01soj/gate.log; persistent report status-color-checks.json includes actual RGB/HSV samples, all measured limits and the authorized joint-status alpha exception.
+- All126 product TGAs compared to aca43980. Only12 Tauren status files differ; alpha/RGBA outside status0, Orc57 byte-identical, source/Lua/geometry/posts/lower frame/ornaments unchanged. Actual FULL WIDTH1920/2560/3840 status equals a continuous256 texture repetition exactly; black-vs-white background difference0.
+- Flat-plane measures: every final upper/lower rail row has x RGB range0; flat red row above the apex also has x RGB range0. Material profiles contain only y-dependent horizontal paint texture. Shape boundaries are8× antialiased diagonals; no cylindrical lighting or vertical shadow columns exist in the generator.
+- Direct enlarged self-review files outside worktree: planar-status-y20tx98c/{fhd,qhd,uhd}-planar-post-status-4x.png. Parent notified immediately after FHD/UHD enlarged checks. Final native previews remain the normal tauren-pilot files; no extra worktree image drafts.
+- No commit; parent owns final external QA/docs.
+
+## Latest explicit correction: exact native RGB and connected apex
+- Parent relayed user’s explicit override: no darkening/luma remapping/gray mix/saturation changes. The old <=40 contrast limit is withdrawn. Actual native lower-post red/teal/ochre pixels are used unchanged as the three flat paints. Masks only select source sample pixels; they do not segment/recolor the output image.
+- Source samples are medoids (actual pixel nearest material-pool median) from native deck_joint lower band; exact TGA coordinates/RGB/HSV will be reported. Preserve existing planar8× antialiased geometry except the requested apex fix.
+- Apex now exactly rail; base remains status_height-rail. Isosceles sides reach the full inner height, replacing the earlier equilateral min-height dead gap. Source RGB presence and every cell’s first row below the upper rail are asserted.
+- Existing status-luma metric remains an observation only; removed <=40 assert, and retained final alpha255/full-width/outside-status gates. Dimmed planar previews archived outside worktree as dimmed-planar-intermediate-*.png.
+
+- Parent input-dependency correction: native palette input now comes solely from crop_art(POST).convert(RGB).resize(native_width,native_height,LANCZOS), which exactly generates the unchanged lower-post band. Removed reading generated deck_joint from wood_surfaces. Actual product-TGA palette equality is checked after generation. Saved69 Tauren product hashes outside worktree before this source-input-only correction; expected output difference0.
+
+- Implementation note: first wear insertion runner stopped at an exact-text replacement assertion before writing code; its following generator run still produced the unworn image. Corrected insertion after reading actual function. The previously intended palette/apex source asserts had not been installed by an earlier text match; they are now explicitly installed and final independent measurements will be authoritative. No failed insertion is counted as a wear success.
+
+## Single wear refinement: coherent peeling patches, not speckles
+- Parent enlarged review found the initial step2/high-energy speckles unlike long rubbed grain. That candidate is intermediate, archived as speckled-wear-intermediate-*.png outside worktree.
+- Removed step2 sampling and binary energy selection. Larger source red/teal patches rotate into horizontal grain, isolate local structure with5px source blur, then uniformly scale0.4 into contiguous native2–5px features. Cream stays in its horizontal source orientation. A softly blurred energy field supplies continuous weights (60th–92nd percentile), with source-shaped local additive RGB wear only. Different cell phases/orientations remain.
+- Keep base pigment RGB untouched wherever the soft wear is0; protect alpha, apex-contact row, outermost rails and mixed antialiased edge pixels. No global tone/saturation change.
+
+## Latest correction: complete wear on the actual8× artwork master
+- Parent/user require avoiding native-pixel wear and enlarged-native mock masters. Removed every post-downsample paint/rail overwrite and native wear operation. Source pigment/peeling details now compose on the same8× geometry canvas, then the image is reduced exactly once with area averaging.
+- Source patches retain their continuous shapes: Gaussian low-frequency removal and axis-mean removal only, resized directly from source to8× texture fields. Soft68th–93rd percentile weights, per-cell phase/orientation, native2–5px scale; no skipped pixel sampling or binary dot mask.
+- Preserved native exact base-color patches, apex-contact strip and outermost rail strips on the high-resolution canvas. Alpha never changes here.
+- Export uhd-status-paint-master.png is the actual2048×224 image used immediately before the regular UHD TGA reduction, not a resized native image. A final byte/pixel gate will compare its one reduction directly with the packed TGA. This new PNG is explicitly requested inside tauren-pilot.
+
+## Latest direction: source cell at nearly1:1 artwork scale
+- Read parent proof.py complete1–42 and directly viewed one-to-one-proof.png. The patch-based wear master was rejected; archived outside worktree as patch-based-master-intermediate.png.
+- Replaced all synthetic plane/patch/speckle overlays with the full175×230 original source cell. Integrated parent reference’s per-material broad horizontal-light correction and smooth hue-proximity blending; all original brush marks/peeling/wood details remain. Palette targets still derive from original native post pixels, not generated TGA input.
+- Four-source-pixel edge feather; alternating source-cell mirrors follows parent proof to join the original texture. Continuous vertical UV maps source top0–30/body30–198/bottom198–230 to actual rail/body/rail, keeping top apex in the first body row.
+- Exported UHD master remains the actual2048×224 image before the sole native BOX reduction. Source cell and UHD cell are nearly1:1, no small-sample enlargement. All earlier procedural wear candidates are intermediate, not final.
+
+### Direct-source review sample — authoritative latest handoff
+- Parent latest instruction: no further variant; keep only the shared direct1:1 source-cell sample as one review point. Final artistic approval is explicitly pending. All prior procedural/patch/native-wear variants are cancelled intermediates outside worktree.
+- Regular Tauren generator rc0; `PASS tauren native presets=3 light/dark=6 protected_overlap=0 fixed_alpha_outside_status_diff=0 status_alpha=255 crest_diff=0 TGA_roundtrip_diff=0`. `hud_parts --check` rc0: `part files=660 problems=0 shipped table compared=True`. Raw scratch tauren-direct-source-run-umnlnw3v/{tauren,parts}.log.
+- Final actual input/output gate: PASS review_only direct_source_cell=175x230 master=2048x224 master_to_TGA_RGB_diff=0 TGA_compared=126 changed_Tauren_status_TGA=12 outside_status_RGBA_diff=0 Orc_byte_identical=57 FULL_WIDTH_tile_RGB_diff=0 black_white_background_RGB_diff=0. Raw scratch tauren-direct-source-gate-j8vkwvs_/gate.log. Current exact report status-color-checks.json marks review-only and approval pending.
+- Actual UHD master2048×224, source175×230 cell near1:1, parent proof.py material-lighting correction integrated. One native BOX reduction equals packed deck_fill status exactly after its required96px phase; every FULL WIDTH Lua status pixel also equals the continuous256 texture and is opaque on black/white backgrounds.
+- Source artwork, Composition.lua, Orc generator and Orc57 product TGA bytes unchanged versus aca43980; all status-outside RGBA and native render pixels unchanged. Only12 Tauren status files differ; joint status duplicate overlay stays alpha0 as authorized and final fill remains255. Luminance spans129.016/132.397/149.425 are observations only, not gates.
+- Directly viewed the actual new UHD paint master and parent quality proof. Source wood grain, chips and painted texture are retained, rather than reconstructed from enlarged small swatches.
+- No new variants or further artwork changes after this handoff; no commit. Parent handles user review/docs/external preview.

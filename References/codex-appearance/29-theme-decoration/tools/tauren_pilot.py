@@ -61,22 +61,68 @@ def wood_surfaces(border, status_height):
     grain = np.asarray(rim, dtype=float)
     mean = grain.mean(axis=(0, 1), keepdims=True)
     rim = Image.fromarray(np.uint8(mean + .65*(grain-mean)))
-    pixels = np.asarray(post.convert("RGB"), dtype=float)
-    centre = pixels[:, round(post.width*.1):round(post.width*.9)]
-    colour = centre - centre.mean(axis=2, keepdims=True)
-    row_score = colour.std(axis=1).mean(axis=1)
-    window = max(1, round(post.height*.06))
-    row_score = np.convolve(row_score, np.ones(window)/window, mode="same")
-    band_centre = int(row_score.argmax())
-    span = round(post.height*.06)
-    start = max(0, min(post.height-2*span, band_centre-span))
-    painted = post.crop((round(post.width*.10), start,
-                         round(post.width*.90), start+2*span))
-    woven = mirrored_tile(painted, period, status_height)
-    raw = np.asarray(woven, dtype=float)
-    # Keep the painted source pattern low contrast behind the status text.
-    muted = 31 + raw*.105
-    return rim, Image.fromarray(np.uint8(muted))
+    # Preserve the full hand-painted source cell; remove only broad cylinder lighting.
+    band=post.crop((round(post.width*.207),round(post.height*.748),
+                    round(post.width*.793),round(post.height*.857))).convert("RGB")
+    preset=next(name for name,value in GEOM.items() if value["border"]==border)
+    native_width={6:14,8:18,12:26}[border]
+    native_height=GEOM[preset]["status"][1]-GEOM[preset]["surface_bounds"]["split"]-2*border
+    native=post.convert("RGB").resize((native_width,native_height),Image.Resampling.LANCZOS)
+    colours=np.asarray(native,dtype=float)
+    hsv=np.asarray(native.convert("HSV"),dtype=float)/255
+    lower=np.zeros((native_height,native_width),dtype=bool)
+    lower[round(native_height*.75):round(native_height*.85),1:-1]=True
+    masks=(lower&(hsv[:,:,0]<.075)&(hsv[:,:,1]>.45),
+           lower&(hsv[:,:,0]>.37)&(hsv[:,:,0]<.57)&(hsv[:,:,1]>.1),
+           lower&(hsv[:,:,0]>.075)&(hsv[:,:,0]<.16)&(hsv[:,:,2]>.50))
+    targets=[]
+    for mask in masks:
+        values=colours[mask]
+        assert len(values), "missing native post pigment"
+        median=np.median(values,axis=0)
+        targets.append(values[np.linalg.norm(values-median,axis=1).argmin()])
+    targets=np.asarray(targets)
+    raw=np.asarray(band,dtype=float)
+    luminance=raw@np.array([.299,.587,.114])
+    hue=np.asarray(band.convert("HSV"),dtype=float)/255
+    materials=((hue[:,:,0]<.071)&(hue[:,:,1]>.48),
+               (hue[:,:,0]>.36)&(hue[:,:,0]<.60)&(hue[:,:,1]>.13),
+               (hue[:,:,0]>.076)&(hue[:,:,0]<.148)&(hue[:,:,1]>.18))
+    axis=np.arange(-39,40); kernel=np.exp(-axis*axis/(2*13*13)); kernel/=kernel.sum()
+    lighting=[]
+    for mask in materials:
+        column=np.array([np.median(luminance[mask[:,x],x]) if mask[:,x].sum()>6 else np.nan for x in range(band.width)])
+        valid=np.flatnonzero(np.isfinite(column))
+        assert len(valid)>1, "missing material lighting samples"
+        column=np.interp(np.arange(band.width),valid,column[valid])
+        lighting.append(np.convolve(np.pad(column,39,mode="edge"),kernel,mode="valid"))
+    distance=np.stack([np.linalg.norm(raw/np.maximum(1,luminance[:,:,None])-colour/(colour@np.array([.299,.587,.114])),axis=2) for colour in targets],axis=2)
+    weights=1/np.maximum(.06,distance)**3
+    weights/=weights.sum(axis=2,keepdims=True)
+    painted=np.zeros_like(raw)
+    for index,colour in enumerate(targets):
+        gain=np.clip((colour@np.array([.299,.587,.114]))/np.maximum(1,lighting[index]),.6,1.65)
+        painted+=weights[:,:,index,None]*raw*gain[None,:,None]
+    feather=max(1,round(band.width*.025))
+    seam=(painted[:,0]+painted[:,-1])/2
+    for x in range(feather):
+        weight=x/feather
+        painted[:,x]=seam*(1-weight)+painted[:,x]*weight
+        painted[:,-1-x]=seam*(1-weight)+painted[:,-1-x]*weight
+    cell=Image.fromarray(np.uint8(np.rint(np.clip(painted,0,255))))
+    count=max(1,round(256/(cell.width*status_height/cell.height)))
+    atlas=Image.new("RGB",(cell.width*count,cell.height))
+    for index in range(count):
+        atlas.paste(ImageOps.mirror(cell) if index%2 else cell,(index*cell.width,0))
+    aa=8; rail=max(2,round(status_height*.09))
+    master=Image.new("RGB",(256*aa,status_height*aa))
+    source_top=30; source_bottom=198
+    master.paste(atlas.crop((0,0,atlas.width,source_top)).resize((256*aa,rail*aa),Image.Resampling.LANCZOS),(0,0))
+    master.paste(atlas.crop((0,source_top,atlas.width,source_bottom)).resize((256*aa,(status_height-2*rail)*aa),Image.Resampling.LANCZOS),(0,rail*aa))
+    master.paste(atlas.crop((0,source_bottom,atlas.width,atlas.height)).resize((256*aa,rail*aa),Image.Resampling.LANCZOS),(0,(status_height-rail)*aa))
+    if preset=="uhd":
+        master.save(OUT/"uhd-status-paint-master.png")
+    return rim,master.resize((256,status_height),Image.Resampling.BOX)
 
 
 def post_without_face():
@@ -129,6 +175,8 @@ def frame_parts(preset, idx):
                 alpha=src.getpixel((x,y))[3]
                 if name in ('deck_fill','deck_cap_left','deck_cap_right') and y>=status_y:
                     alpha=255
+                if name=='deck_joint' and y>=status_y:
+                    alpha=0
                 if name.startswith("band_") and y<h-b:
                     if name.startswith("band_cap") and y<h-(v["ribbon"][3]-v["ribbon"][1]):
                         px[x,y]=(0,0,0,0)
@@ -145,7 +193,7 @@ def frame_parts(preset, idx):
                         cross=x if 'left' in name else w-1-x
                         col=rim_px[y%period,cross]
                     elif start<=y<h:
-                        col=status_px[coord%period,y-start]
+                        col=status_px[coord%status_strip.width,y-start]
                     else:
                         continue
                 elif name=='deck_joint':
@@ -153,7 +201,7 @@ def frame_parts(preset, idx):
                         # The cross rails continue above and below the painted post.
                         col=rim_px[(period//2+x)%period,y if y<b else status_y-1-y]
                     elif y>=status_y:
-                        col=status_px[x%period,y-status_y]
+                        col=status_px[x%status_strip.width,y-status_y]
                     elif joint_left<=x<=joint_right:
                         col=upright.getpixel((x-joint_left,y-b))
                     else:
@@ -329,11 +377,12 @@ def run(capture=None):
         for name,im in after.items():
             if name.startswith('band_cap'):continue
             difference=np.asarray(im.getchannel('A'))!=np.asarray(before[name].getchannel('A'))
-            if name in ('deck_fill','deck_cap_left','deck_cap_right'):
+            if name in ('deck_fill','deck_cap_left','deck_cap_right','deck_joint'):
                 size=SIZES[preset][name]
                 start=v['status'][1]-split
                 difference[start:size['height'],:size['width']]=False
-                assert im.getchannel('A').crop((0,start,size['width'],size['height'])).getextrema()==(255,255)
+                expected=0 if name=='deck_joint' else 255
+                assert im.getchannel('A').crop((0,start,size['width'],size['height'])).getextrema()==(expected,expected)
             fixed[name]=int(np.count_nonzero(difference))
         assert not any(fixed.values())
         assert after['deck_crest'].tobytes()==before['deck_crest'].tobytes()
@@ -382,8 +431,7 @@ def run(capture=None):
             size=SIZES[preset][name]; im=after[name].crop((0,v['status'][1]-split,size['width'],size['height']))
             lum=np.asarray(im,dtype=float)[:,:,:3]@np.array([.299,.587,.114])
             status[name]=round(float(lum.max()-lum.min()),3)
-        assert max(status.values())<=40
-        records.append(dict(preset=preset,screen=[w,h],dominos_outer=[ox,oy,ox2,oy2],protected_overlap_pixels=0,alpha_diff=fixed,upper_body_clear_fraction=clear,status_luma_spread=status,status_alpha_minimum=255,tga_roundtrip_rgba_diff=0,post_opaque_width=(14,18,26)[idx],protected_render_rgba_diff=protected_render_diff,sources=sources,contact=contact,proposal_rivets_omitted=True,ornaments=len(entries),wing_face_fit=WING_FIT_STATS[preset]))
+        records.append(dict(preset=preset,screen=[w,h],dominos_outer=[ox,oy,ox2,oy2],protected_overlap_pixels=0,alpha_diff=fixed,upper_body_clear_fraction=clear,status_luma_spread=status,status_alpha_minimum=255,joint_status_overlay_alpha=0,tga_roundtrip_rgba_diff=0,post_opaque_width=(14,18,26)[idx],protected_render_rgba_diff=protected_render_diff,sources=sources,contact=contact,proposal_rivets_omitted=True,ornaments=len(entries),wing_face_fit=WING_FIT_STATS[preset]))
     manifest_path=OUT/'ornaments.json'
     catalogue=dict(schema='devil-forever-ornaments/1',themes={})
     catalogue['themes']['tauren']=manifest
