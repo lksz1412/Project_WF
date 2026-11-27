@@ -57,7 +57,9 @@ def iron_surfaces(border, joint):
 
     period = 64 if border == 6 else 128
     rim = tile(swatch,period,border)
-    divider = tile(swatch,period,joint)
+    # Only the horizontal rails catch the full worn bevel. The upright shows
+    # the dark face of the same plate, with a narrow side bevel inside its mask.
+    divider = tile(swatch.crop((0,18,swatch.width,swatch.height)),period,joint)
     return rim,divider
 
 
@@ -67,6 +69,9 @@ def frame_parts(preset, idx):
     rim, divider = iron_surfaces(b, sizes["deck_joint"]["width"])
     period = rim.width
     rim_px, divider_px = rim.load(), divider.load()
+    stud_size = sizes["rivet"]
+    stud = RAILS.crop((322,513,354,545)).resize(
+        (stud_size["width"],stud_size["height"]),Image.Resampling.LANCZOS)
     before={}; after={}
     for path in sorted((THEME/"Parts"/preset).glob("*.tga")):
         name=path.stem; im=old(path); before[name]=im.copy()
@@ -74,6 +79,10 @@ def frame_parts(preset, idx):
             after[name]=im
             continue
         size=sizes[name]; w=size["width"];h=size["height"];src=im.copy()
+        status_y=v["status"][1]-v["surface_bounds"]["split"]
+        if name=='deck_joint':
+            mask=src.getchannel("A").crop((0,b,w,b+1)).getbbox()
+            joint_left, joint_right=mask[0],mask[2]-1
         px=im.load()
         for y in range(h):
             for x in range(w):
@@ -99,10 +108,19 @@ def frame_parts(preset, idx):
                     else:
                         continue
                 elif name=='deck_joint':
-                    col=divider_px[y%period,x]
+                    if y<b or status_y-b<=y<status_y:
+                        # Let the cross rails read as continuous above and below the upright.
+                        col=rim_px[(period//2+x)%period,y if y<b else status_y-1-y]
+                    else:
+                        col=divider_px[y%period,x]
+                        if y>=status_y:
+                            col=tuple(round(channel*.55) for channel in col)
+                        elif x==joint_left+1:
+                            col=tuple(round((channel+edge)*.5) for channel,edge in zip(col,rim_px[y%period,1]))
+                        elif x in (joint_left,joint_right):
+                            col=tuple(round(channel*.55) for channel in col)
                 elif name=='rivet':
-                    r,g,blue,_=src.getpixel((x,y))
-                    col=(min(255,round(r*1.09+10)),min(255,round(g*.95+6)),round(blue*.75),255)
+                    col=stud.getpixel((x,y))
                 elif name.startswith('surround_'):
                     xx=w-1-x if name.endswith(('_right','_tr','_br')) else x
                     yy=h-1-y if name.endswith(('_bottom','_bl','_br')) else y
