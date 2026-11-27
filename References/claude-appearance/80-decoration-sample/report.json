@@ -1,0 +1,436 @@
+{
+ "preset": "fhd",
+ "simulation": true,
+ "themes": {
+  "horde": {
+   "alpha_changed_pixels_vs_shipped": {
+    "deck_fill": 0,
+    "deck_cap_left": 0,
+    "deck_cap_right": 0,
+    "deck_joint": 0,
+    "rivet": 0,
+    "surround_corner_tl": 0,
+    "surround_corner_tr": 0,
+    "surround_corner_bl": 0,
+    "surround_corner_br": 0,
+    "surround_edge_top": 0,
+    "surround_edge_bottom": 0,
+    "surround_edge_left": 0,
+    "surround_edge_right": 0,
+    "band_fill ribbon+rail rows": 0
+   },
+   "band_fill_body_alpha0_share": 1.0,
+   "upper_band_alpha0_share_after_ornaments": 0.8853,
+   "status_zone_luminance_range": {
+    "deck_fill": 8.97,
+    "deck_cap_left": 8.97,
+    "deck_cap_right": 8.97
+   },
+   "seams_deck_top_rail": {
+    "row": 126,
+    "median": 0.75,
+    "limit": 9.5,
+    "seams": {
+     "48": 1.75,
+     "304": 1.0,
+     "560": 1.0,
+     "816": 1.0,
+     "1072": 1.0,
+     "1328": 1.0,
+     "1584": 1.0,
+     "1840": 1.0,
+     "1872": 1.75
+    },
+    "pass": true
+   },
+   "seams_band_rail": {
+    "row": 121,
+    "median": 0.75,
+    "limit": 9.5,
+    "seams": {
+     "48": 0.5,
+     "304": 0.25,
+     "560": 0.25,
+     "816": 0.25,
+     "1072": 0.25,
+     "1328": 0.25,
+     "1584": 0.25,
+     "1840": 0.25,
+     "1872": 0.5
+    },
+    "pass": true
+   },
+   "surround_corner_vs_edge_difference": {
+    "surround_corner_tl vs surround_edge_top": 0.0,
+    "surround_corner_tl vs surround_edge_left": 0.0
+   },
+   "ornaments": [
+    {
+     "anchor": "end_left",
+     "box": [
+      0,
+      736,
+      160,
+      878
+     ],
+     "alpha_bbox_screen": [
+      0,
+      744,
+      147,
+      867
+     ],
+     "inside_box": true,
+     "forbidden_overlap": {
+      "chat1 inner": 0,
+      "chat2 inner": 0,
+      "chat3 inner": 0,
+      "action inner": 0,
+      "minimap inner": 0,
+      "surround inner": 0,
+      "status strip": 0
+     }
+    },
+    {
+     "anchor": "end_right",
+     "box": [
+      1760,
+      736,
+      1920,
+      878
+     ],
+     "alpha_bbox_screen": [
+      1773,
+      744,
+      1920,
+      867
+     ],
+     "inside_box": true,
+     "forbidden_overlap": {
+      "chat1 inner": 0,
+      "chat2 inner": 0,
+      "chat3 inner": 0,
+      "action inner": 0,
+      "minimap inner": 0,
+      "surround inner": 0,
+      "status strip": 0
+     }
+    },
+    {
+     "anchor": "divider1_top",
+     "box": [
+      398,
+      850,
+      478,
+      878
+     ],
+     "alpha_bbox_screen": [
+      418,
+      855,
+      459,
+      878
+     ],
+     "inside_box": true,
+     "forbidden_overlap": {
+      "chat1 inner": 0,
+      "chat2 inner": 0,
+      "chat3 inner": 0,
+      "action inner": 0,
+      "minimap inner": 0,
+      "surround inner": 0,
+      "status strip": 0
+     }
+    },
+    {
+     "anchor": "divider2_top",
+     "box": [
+      837,
+      850,
+      917,
+      878
+     ],
+     "alpha_bbox_screen": [
+      857,
+      855,
+      898,
+      878
+     ],
+     "inside_box": true,
+     "forbidden_overlap": {
+      "chat1 inner": 0,
+      "chat2 inner": 0,
+      "chat3 inner": 0,
+      "action inner": 0,
+      "minimap inner": 0,
+      "surround inner": 0,
+      "status strip": 0
+     }
+    },
+    {
+     "anchor": "divider3_top",
+     "box": [
+      1248,
+      850,
+      1328,
+      878
+     ],
+     "alpha_bbox_screen": [
+      1268,
+      855,
+      1309,
+      878
+     ],
+     "inside_box": true,
+     "forbidden_overlap": {
+      "chat1 inner": 0,
+      "chat2 inner": 0,
+      "chat3 inner": 0,
+      "action inner": 0,
+      "minimap inner": 0,
+      "surround inner": 0,
+      "status strip": 0
+     }
+    },
+    {
+     "anchor": "divider4_top",
+     "box": [
+      1442,
+      850,
+      1522,
+      878
+     ],
+     "alpha_bbox_screen": [
+      1462,
+      855,
+      1503,
+      878
+     ],
+     "inside_box": true,
+     "forbidden_overlap": {
+      "chat1 inner": 0,
+      "chat2 inner": 0,
+      "chat3 inner": 0,
+      "action inner": 0,
+      "minimap inner": 0,
+      "surround inner": 0,
+      "status strip": 0
+     }
+    }
+   ]
+  },
+  "tauren": {
+   "alpha_changed_pixels_vs_shipped": {
+    "deck_fill": 0,
+    "deck_cap_left": 0,
+    "deck_cap_right": 0,
+    "deck_joint": 0,
+    "rivet": 0,
+    "surround_corner_tl": 0,
+    "surround_corner_tr": 0,
+    "surround_corner_bl": 0,
+    "surround_corner_br": 0,
+    "surround_edge_top": 0,
+    "surround_edge_bottom": 0,
+    "surround_edge_left": 0,
+    "surround_edge_right": 0,
+    "band_fill ribbon+rail rows": 0
+   },
+   "band_fill_body_alpha0_share": 1.0,
+   "upper_band_alpha0_share_after_ornaments": 0.9113,
+   "status_zone_luminance_range": {
+    "deck_fill": 32.84,
+    "deck_cap_left": 32.84,
+    "deck_cap_right": 32.84
+   },
+   "seams_deck_top_rail": {
+    "row": 126,
+    "median": 1.0,
+    "limit": 10.0,
+    "seams": {
+     "48": 2.25,
+     "304": 2.25,
+     "560": 2.25,
+     "816": 2.25,
+     "1072": 2.25,
+     "1328": 2.25,
+     "1584": 2.25,
+     "1840": 2.25,
+     "1872": 3.25
+    },
+    "pass": true
+   },
+   "seams_band_rail": {
+    "row": 121,
+    "median": 1.25,
+    "limit": 10.5,
+    "seams": {
+     "48": 2.5,
+     "304": 2.5,
+     "560": 2.5,
+     "816": 2.5,
+     "1072": 2.5,
+     "1328": 2.5,
+     "1584": 2.5,
+     "1840": 2.5,
+     "1872": 1.5
+    },
+    "pass": true
+   },
+   "surround_corner_vs_edge_difference": {
+    "surround_corner_tl vs surround_edge_top": 0.0,
+    "surround_corner_tl vs surround_edge_left": 0.0
+   },
+   "ornaments": [
+    {
+     "anchor": "end_left",
+     "box": [
+      0,
+      736,
+      160,
+      878
+     ],
+     "alpha_bbox_screen": [
+      0,
+      746,
+      153,
+      867
+     ],
+     "inside_box": true,
+     "forbidden_overlap": {
+      "chat1 inner": 0,
+      "chat2 inner": 0,
+      "chat3 inner": 0,
+      "action inner": 0,
+      "minimap inner": 0,
+      "surround inner": 0,
+      "status strip": 0
+     }
+    },
+    {
+     "anchor": "end_right",
+     "box": [
+      1760,
+      736,
+      1920,
+      878
+     ],
+     "alpha_bbox_screen": [
+      1767,
+      746,
+      1920,
+      867
+     ],
+     "inside_box": true,
+     "forbidden_overlap": {
+      "chat1 inner": 0,
+      "chat2 inner": 0,
+      "chat3 inner": 0,
+      "action inner": 0,
+      "minimap inner": 0,
+      "surround inner": 0,
+      "status strip": 0
+     }
+    },
+    {
+     "anchor": "divider1_top",
+     "box": [
+      398,
+      850,
+      478,
+      878
+     ],
+     "alpha_bbox_screen": [
+      421,
+      856,
+      456,
+      878
+     ],
+     "inside_box": true,
+     "forbidden_overlap": {
+      "chat1 inner": 0,
+      "chat2 inner": 0,
+      "chat3 inner": 0,
+      "action inner": 0,
+      "minimap inner": 0,
+      "surround inner": 0,
+      "status strip": 0
+     }
+    },
+    {
+     "anchor": "divider2_top",
+     "box": [
+      837,
+      850,
+      917,
+      878
+     ],
+     "alpha_bbox_screen": [
+      860,
+      856,
+      895,
+      878
+     ],
+     "inside_box": true,
+     "forbidden_overlap": {
+      "chat1 inner": 0,
+      "chat2 inner": 0,
+      "chat3 inner": 0,
+      "action inner": 0,
+      "minimap inner": 0,
+      "surround inner": 0,
+      "status strip": 0
+     }
+    },
+    {
+     "anchor": "divider3_top",
+     "box": [
+      1248,
+      850,
+      1328,
+      878
+     ],
+     "alpha_bbox_screen": [
+      1271,
+      856,
+      1306,
+      878
+     ],
+     "inside_box": true,
+     "forbidden_overlap": {
+      "chat1 inner": 0,
+      "chat2 inner": 0,
+      "chat3 inner": 0,
+      "action inner": 0,
+      "minimap inner": 0,
+      "surround inner": 0,
+      "status strip": 0
+     }
+    },
+    {
+     "anchor": "divider4_top",
+     "box": [
+      1442,
+      850,
+      1522,
+      878
+     ],
+     "alpha_bbox_screen": [
+      1465,
+      856,
+      1500,
+      878
+     ],
+     "inside_box": true,
+     "forbidden_overlap": {
+      "chat1 inner": 0,
+      "chat2 inner": 0,
+      "chat3 inner": 0,
+      "action inner": 0,
+      "minimap inner": 0,
+      "surround inner": 0,
+      "status strip": 0
+     }
+    }
+   ]
+  }
+ }
+}
