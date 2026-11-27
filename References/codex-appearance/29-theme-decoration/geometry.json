@@ -1,0 +1,4255 @@
+{
+  "schema": "devil-forever-hud-geometry/1",
+  "coordinate_system": "physical pixels, top-left origin, half-open rectangles",
+  "source_commit": "ff6d38d5d572a93109ccde8a6408e764b25b8d63",
+  "sources": {
+    "Collection/AddOns/!DevilForever_Core/Presets/fhd.lua": {
+      "sha256": "7e10970c49afac83fb7afa2ca4ef601a86342caea8b718a388f04444dbb0014c",
+      "lines": 748
+    },
+    "Collection/AddOns/!DevilForever_Core/Presets/qhd.lua": {
+      "sha256": "2be201a95c1422bb90cc1b136393f9c8754bdc12b6f72b9191fa4a7010529030",
+      "lines": 748
+    },
+    "Collection/AddOns/!DevilForever_Core/Presets/uhd.lua": {
+      "sha256": "8a88d7b20733d2c8175219092dbdb66bafa523fd58123f590f5c7c6f6b99cdf1",
+      "lines": 748
+    },
+    "Collection/AddOns/DevilForever_Appearance/Composition.lua": {
+      "sha256": "d779ab0bc4409bc60e165b96f24f8438cd57b501c7c500e5bae6d091e5ad4568",
+      "lines": 518
+    },
+    "Collection/AddOns/Dominos/core/buttonBar.lua": {
+      "sha256": "bd5a5953f0e67c0a5163710fbeb68fbeb14556e987a9518ad4ffcc7505516765",
+      "lines": 369
+    },
+    "Collection/AddOns/Masque_Onyx/Skins.lua": {
+      "sha256": "17e297f1541332ece1363f4f3842f6b724b98407536bdea33a4917204fccd2e4",
+      "lines": 308
+    },
+    "Collection/AddOns/Masque/Core/Core.lua": {
+      "sha256": "43d22f4871a8c62c7baeef88aa7c7c5bae0901effbe93d276c2b18e7a8b38642",
+      "lines": 398
+    },
+    "Collection/AddOns/Masque/Core/Regions/Normal.lua": {
+      "sha256": "79e9f63eced3d6ae1e07ac679a4d6cfd4d66509bb082cbf5d17e469028ff0841",
+      "lines": 266
+    },
+    "Collection/AddOns/Masque/Core/Utility.lua": {
+      "sha256": "8007d61d5d84ddb7842e578537fddb814ab5fe38d0722feecdbba4087e23752b",
+      "lines": 229
+    },
+    "Collection/AddOns/Masque/Skins/Defaults.lua": {
+      "sha256": "8e504a25d440c8e6874c39edd50749e5f130ddccf5afef36c96b8e1cd024f0b1",
+      "lines": 325
+    },
+    "Collection/tests/composition/parts.py": {
+      "sha256": "790ebbadcadcd5f7cceaefa0ee0f28598f99522515491e067f2c6da7bdec2ae1",
+      "lines": 659
+    },
+    "Collection/tools/hud_parts.py": {
+      "sha256": "812c10b14a8ee423b8f05c2e8b1098c07076dbe38bd2e487a3e61fff412a43a4",
+      "lines": 269
+    }
+  },
+  "execution": "preset Lua registration + Dominos ButtonBar:Layout + Composition Lua through existing parts.py harness",
+  "fixture": {
+    "native_button_size": [
+      45,
+      45
+    ],
+    "native_hit_rect_insets": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ui_effective_scale": 1,
+    "pixel_to_ui_unit_factor": 1,
+    "game_observed": false
+  },
+  "onyx": {
+    "normal_size_units": [
+      40,
+      40
+    ],
+    "masque_runtime": {
+      "base_size": 36,
+      "point": "CENTER",
+      "relative_point": "CENTER",
+      "native_normal_size": [
+        50,
+        50
+      ]
+    },
+    "normal_alpha": {
+      "path": "Collection/AddOns/Masque_Onyx/Textures/Base/Frame.tga",
+      "sha256": "7947a29a80c8b47f30dc4301ab421645f0d26cbd0b23ef68fdc41de38a14ae04",
+      "canvas": [
+        128,
+        128
+      ],
+      "alpha_bbox_half_open": {
+        "1": [
+          8,
+          8,
+          120,
+          120
+        ],
+        "32": [
+          8,
+          8,
+          120,
+          120
+        ],
+        "96": [
+          8,
+          8,
+          120,
+          120
+        ],
+        "128": [
+          8,
+          8,
+          120,
+          120
+        ],
+        "196": [
+          8,
+          8,
+          120,
+          120
+        ],
+        "240": [
+          8,
+          8,
+          120,
+          120
+        ]
+      }
+    },
+    "coverage": 0.9722222222222223,
+    "default_skin_id": "Onyx"
+  },
+  "presets": {
+    "fhd": {
+      "screen": [
+        1920,
+        1080
+      ],
+      "border": 6,
+      "part_sizes": {
+        "band": 124,
+        "border": 6,
+        "gap": 2,
+        "edge": 64,
+        "cap": 48,
+        "crest": 128,
+        "joint": 16,
+        "rivet": 8,
+        "deck": 214,
+        "fill": 256
+      },
+      "panels": {
+        "chat1": {
+          "outer": [
+            0,
+            860,
+            437,
+            1052
+          ],
+          "inner": [
+            6,
+            866,
+            431,
+            1046
+          ]
+        },
+        "chat2": {
+          "outer": [
+            439,
+            860,
+            876,
+            1052
+          ],
+          "inner": [
+            445,
+            866,
+            870,
+            1046
+          ]
+        },
+        "action": {
+          "outer": [
+            878,
+            860,
+            1287,
+            1052
+          ],
+          "inner": [
+            884,
+            866,
+            1281,
+            1046
+          ]
+        },
+        "minimap": {
+          "outer": [
+            1289,
+            860,
+            1481,
+            1052
+          ],
+          "inner": [
+            1295,
+            866,
+            1475,
+            1046
+          ]
+        },
+        "chat3": {
+          "outer": [
+            1483,
+            860,
+            1920,
+            1052
+          ],
+          "inner": [
+            1489,
+            866,
+            1914,
+            1046
+          ]
+        }
+      },
+      "ribbon": [
+        0,
+        850,
+        1920,
+        860
+      ],
+      "status": [
+        0,
+        1052,
+        1920,
+        1074
+      ],
+      "upper": [
+        61,
+        802,
+        1859,
+        850
+      ],
+      "aux": [
+        260,
+        748,
+        658,
+        796
+      ],
+      "joints": [
+        438,
+        877,
+        1288,
+        1482
+      ],
+      "surface_bounds": {
+        "top": 736,
+        "upper": {
+          "y": 802,
+          "x": 61,
+          "height": 48,
+          "width": 1798
+        },
+        "split": 860,
+        "active": "devil",
+        "family": "devil",
+        "preset": "fhd",
+        "bottom": 1074,
+        "width": 1920
+      },
+      "composition_placements": [
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\fhd\\band_fill.tga",
+          "part": "band_fill",
+          "coords": [
+            0,
+            1,
+            0,
+            0.96875
+          ],
+          "width": 256,
+          "y": 736,
+          "x": 48,
+          "height": 124,
+          "sublevel": 1,
+          "layer": "BACKGROUND"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\fhd\\band_fill.tga",
+          "part": "band_fill",
+          "coords": [
+            0,
+            1,
+            0,
+            0.96875
+          ],
+          "width": 256,
+          "y": 736,
+          "x": 304,
+          "height": 124,
+          "sublevel": 1,
+          "layer": "BACKGROUND"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\fhd\\band_fill.tga",
+          "part": "band_fill",
+          "coords": [
+            0,
+            1,
+            0,
+            0.96875
+          ],
+          "width": 256,
+          "y": 736,
+          "x": 560,
+          "height": 124,
+          "sublevel": 1,
+          "layer": "BACKGROUND"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\fhd\\band_fill.tga",
+          "part": "band_fill",
+          "coords": [
+            0,
+            1,
+            0,
+            0.96875
+          ],
+          "width": 256,
+          "y": 736,
+          "x": 816,
+          "height": 124,
+          "sublevel": 1,
+          "layer": "BACKGROUND"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\fhd\\band_fill.tga",
+          "part": "band_fill",
+          "coords": [
+            0,
+            1,
+            0,
+            0.96875
+          ],
+          "width": 256,
+          "y": 736,
+          "x": 1072,
+          "height": 124,
+          "sublevel": 1,
+          "layer": "BACKGROUND"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\fhd\\band_fill.tga",
+          "part": "band_fill",
+          "coords": [
+            0,
+            1,
+            0,
+            0.96875
+          ],
+          "width": 256,
+          "y": 736,
+          "x": 1328,
+          "height": 124,
+          "sublevel": 1,
+          "layer": "BACKGROUND"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\fhd\\band_fill.tga",
+          "part": "band_fill",
+          "coords": [
+            0,
+            1,
+            0,
+            0.96875
+          ],
+          "width": 256,
+          "y": 736,
+          "x": 1584,
+          "height": 124,
+          "sublevel": 1,
+          "layer": "BACKGROUND"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\fhd\\band_fill.tga",
+          "part": "band_fill",
+          "coords": [
+            0,
+            0.125,
+            0,
+            0.96875
+          ],
+          "width": 32,
+          "y": 736,
+          "x": 1840,
+          "height": 124,
+          "sublevel": 1,
+          "layer": "BACKGROUND"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\fhd\\band_cap_left.tga",
+          "part": "band_cap_left",
+          "coords": [
+            0,
+            0.75,
+            0,
+            0.96875
+          ],
+          "width": 48,
+          "y": 736,
+          "x": 0,
+          "height": 124,
+          "sublevel": 2,
+          "layer": "BACKGROUND"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\fhd\\band_cap_right.tga",
+          "part": "band_cap_right",
+          "coords": [
+            0,
+            0.75,
+            0,
+            0.96875
+          ],
+          "width": 48,
+          "y": 736,
+          "x": 1872,
+          "height": 124,
+          "sublevel": 2,
+          "layer": "BACKGROUND"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\fhd\\deck_fill.tga",
+          "part": "deck_fill",
+          "coords": [
+            0,
+            1,
+            0,
+            0.8359375
+          ],
+          "width": 256,
+          "y": 860,
+          "x": 48,
+          "height": 214,
+          "sublevel": 1,
+          "layer": "BACKGROUND"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\fhd\\deck_fill.tga",
+          "part": "deck_fill",
+          "coords": [
+            0,
+            1,
+            0,
+            0.8359375
+          ],
+          "width": 256,
+          "y": 860,
+          "x": 304,
+          "height": 214,
+          "sublevel": 1,
+          "layer": "BACKGROUND"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\fhd\\deck_fill.tga",
+          "part": "deck_fill",
+          "coords": [
+            0,
+            1,
+            0,
+            0.8359375
+          ],
+          "width": 256,
+          "y": 860,
+          "x": 560,
+          "height": 214,
+          "sublevel": 1,
+          "layer": "BACKGROUND"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\fhd\\deck_fill.tga",
+          "part": "deck_fill",
+          "coords": [
+            0,
+            1,
+            0,
+            0.8359375
+          ],
+          "width": 256,
+          "y": 860,
+          "x": 816,
+          "height": 214,
+          "sublevel": 1,
+          "layer": "BACKGROUND"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\fhd\\deck_fill.tga",
+          "part": "deck_fill",
+          "coords": [
+            0,
+            1,
+            0,
+            0.8359375
+          ],
+          "width": 256,
+          "y": 860,
+          "x": 1072,
+          "height": 214,
+          "sublevel": 1,
+          "layer": "BACKGROUND"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\fhd\\deck_fill.tga",
+          "part": "deck_fill",
+          "coords": [
+            0,
+            1,
+            0,
+            0.8359375
+          ],
+          "width": 256,
+          "y": 860,
+          "x": 1328,
+          "height": 214,
+          "sublevel": 1,
+          "layer": "BACKGROUND"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\fhd\\deck_fill.tga",
+          "part": "deck_fill",
+          "coords": [
+            0,
+            1,
+            0,
+            0.8359375
+          ],
+          "width": 256,
+          "y": 860,
+          "x": 1584,
+          "height": 214,
+          "sublevel": 1,
+          "layer": "BACKGROUND"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\fhd\\deck_fill.tga",
+          "part": "deck_fill",
+          "coords": [
+            0,
+            0.125,
+            0,
+            0.8359375
+          ],
+          "width": 32,
+          "y": 860,
+          "x": 1840,
+          "height": 214,
+          "sublevel": 1,
+          "layer": "BACKGROUND"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\fhd\\deck_cap_left.tga",
+          "part": "deck_cap_left",
+          "coords": [
+            0,
+            0.75,
+            0,
+            0.8359375
+          ],
+          "width": 48,
+          "y": 860,
+          "x": 0,
+          "height": 214,
+          "sublevel": 2,
+          "layer": "BACKGROUND"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\fhd\\deck_cap_right.tga",
+          "part": "deck_cap_right",
+          "coords": [
+            0,
+            0.75,
+            0,
+            0.8359375
+          ],
+          "width": 48,
+          "y": 860,
+          "x": 1872,
+          "height": 214,
+          "sublevel": 2,
+          "layer": "BACKGROUND"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\fhd\\deck_joint.tga",
+          "part": "deck_joint",
+          "coords": [
+            0,
+            1,
+            0,
+            0.8359375
+          ],
+          "width": 16,
+          "y": 860,
+          "x": 430,
+          "height": 214,
+          "sublevel": 0,
+          "layer": "BORDER"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\fhd\\deck_joint.tga",
+          "part": "deck_joint",
+          "coords": [
+            0,
+            1,
+            0,
+            0.8359375
+          ],
+          "width": 16,
+          "y": 860,
+          "x": 869,
+          "height": 214,
+          "sublevel": 0,
+          "layer": "BORDER"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\fhd\\deck_joint.tga",
+          "part": "deck_joint",
+          "coords": [
+            0,
+            1,
+            0,
+            0.8359375
+          ],
+          "width": 16,
+          "y": 860,
+          "x": 1280,
+          "height": 214,
+          "sublevel": 0,
+          "layer": "BORDER"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\fhd\\deck_joint.tga",
+          "part": "deck_joint",
+          "coords": [
+            0,
+            1,
+            0,
+            0.8359375
+          ],
+          "width": 16,
+          "y": 860,
+          "x": 1474,
+          "height": 214,
+          "sublevel": 0,
+          "layer": "BORDER"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\fhd\\rivet.tga",
+          "part": "rivet",
+          "coords": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "width": 8,
+          "y": 868,
+          "x": 434,
+          "height": 8,
+          "sublevel": 0,
+          "layer": "ARTWORK"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\fhd\\rivet.tga",
+          "part": "rivet",
+          "coords": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "width": 8,
+          "y": 1058,
+          "x": 434,
+          "height": 8,
+          "sublevel": 0,
+          "layer": "ARTWORK"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\fhd\\rivet.tga",
+          "part": "rivet",
+          "coords": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "width": 8,
+          "y": 868,
+          "x": 873,
+          "height": 8,
+          "sublevel": 0,
+          "layer": "ARTWORK"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\fhd\\rivet.tga",
+          "part": "rivet",
+          "coords": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "width": 8,
+          "y": 1058,
+          "x": 873,
+          "height": 8,
+          "sublevel": 0,
+          "layer": "ARTWORK"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\fhd\\rivet.tga",
+          "part": "rivet",
+          "coords": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "width": 8,
+          "y": 868,
+          "x": 1284,
+          "height": 8,
+          "sublevel": 0,
+          "layer": "ARTWORK"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\fhd\\rivet.tga",
+          "part": "rivet",
+          "coords": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "width": 8,
+          "y": 1058,
+          "x": 1284,
+          "height": 8,
+          "sublevel": 0,
+          "layer": "ARTWORK"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\fhd\\rivet.tga",
+          "part": "rivet",
+          "coords": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "width": 8,
+          "y": 868,
+          "x": 1478,
+          "height": 8,
+          "sublevel": 0,
+          "layer": "ARTWORK"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\fhd\\rivet.tga",
+          "part": "rivet",
+          "coords": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "width": 8,
+          "y": 1058,
+          "x": 1478,
+          "height": 8,
+          "sublevel": 0,
+          "layer": "ARTWORK"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\fhd\\deck_crest.tga",
+          "part": "deck_crest",
+          "coords": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "width": 128,
+          "y": 903,
+          "x": 1703,
+          "height": 128,
+          "sublevel": 1,
+          "layer": "BORDER"
+        }
+      ],
+      "bars": [
+        {
+          "id": 1,
+          "hit_rect_frame": [
+            60.314285714,
+            801.314285714,
+            659.685714286,
+            850.685714286
+          ],
+          "buttons": [
+            {
+              "full_button": [
+                60.314285714,
+                801.314285714,
+                109.685714286,
+                850.685714286
+              ],
+              "onyx_alpha": [
+                61.0,
+                802.0,
+                109.0,
+                850.0
+              ]
+            },
+            {
+              "full_button": [
+                110.314285714,
+                801.314285714,
+                159.685714286,
+                850.685714286
+              ],
+              "onyx_alpha": [
+                111.0,
+                802.0,
+                159.0,
+                850.0
+              ]
+            },
+            {
+              "full_button": [
+                160.314285714,
+                801.314285714,
+                209.685714286,
+                850.685714286
+              ],
+              "onyx_alpha": [
+                161.0,
+                802.0,
+                209.0,
+                850.0
+              ]
+            },
+            {
+              "full_button": [
+                210.314285714,
+                801.314285714,
+                259.685714286,
+                850.685714286
+              ],
+              "onyx_alpha": [
+                211.0,
+                802.0,
+                259.0,
+                850.0
+              ]
+            },
+            {
+              "full_button": [
+                260.314285714,
+                801.314285714,
+                309.685714286,
+                850.685714286
+              ],
+              "onyx_alpha": [
+                261.0,
+                802.0,
+                309.0,
+                850.0
+              ]
+            },
+            {
+              "full_button": [
+                310.314285714,
+                801.314285714,
+                359.685714286,
+                850.685714286
+              ],
+              "onyx_alpha": [
+                311.0,
+                802.0,
+                359.0,
+                850.0
+              ]
+            },
+            {
+              "full_button": [
+                360.314285714,
+                801.314285714,
+                409.685714286,
+                850.685714286
+              ],
+              "onyx_alpha": [
+                361.0,
+                802.0,
+                409.0,
+                850.0
+              ]
+            },
+            {
+              "full_button": [
+                410.314285714,
+                801.314285714,
+                459.685714286,
+                850.685714286
+              ],
+              "onyx_alpha": [
+                411.0,
+                802.0,
+                459.0,
+                850.0
+              ]
+            },
+            {
+              "full_button": [
+                460.314285714,
+                801.314285714,
+                509.685714286,
+                850.685714286
+              ],
+              "onyx_alpha": [
+                461.0,
+                802.0,
+                509.0,
+                850.0
+              ]
+            },
+            {
+              "full_button": [
+                510.314285714,
+                801.314285714,
+                559.685714286,
+                850.685714286
+              ],
+              "onyx_alpha": [
+                511.0,
+                802.0,
+                559.0,
+                850.0
+              ]
+            },
+            {
+              "full_button": [
+                560.314285714,
+                801.314285714,
+                609.685714286,
+                850.685714286
+              ],
+              "onyx_alpha": [
+                561.0,
+                802.0,
+                609.0,
+                850.0
+              ]
+            },
+            {
+              "full_button": [
+                610.314285714,
+                801.314285714,
+                659.685714286,
+                850.685714286
+              ],
+              "onyx_alpha": [
+                611.0,
+                802.0,
+                659.0,
+                850.0
+              ]
+            }
+          ],
+          "onyx_alpha_union": [
+            61.0,
+            802.0,
+            659.0,
+            850.0
+          ]
+        },
+        {
+          "id": 2,
+          "hit_rect_frame": [
+            660.314285714,
+            801.314285714,
+            1259.685714286,
+            850.685714286
+          ],
+          "buttons": [
+            {
+              "full_button": [
+                660.314285714,
+                801.314285714,
+                709.685714286,
+                850.685714286
+              ],
+              "onyx_alpha": [
+                661.0,
+                802.0,
+                709.0,
+                850.0
+              ]
+            },
+            {
+              "full_button": [
+                710.314285714,
+                801.314285714,
+                759.685714286,
+                850.685714286
+              ],
+              "onyx_alpha": [
+                711.0,
+                802.0,
+                759.0,
+                850.0
+              ]
+            },
+            {
+              "full_button": [
+                760.314285714,
+                801.314285714,
+                809.685714286,
+                850.685714286
+              ],
+              "onyx_alpha": [
+                761.0,
+                802.0,
+                809.0,
+                850.0
+              ]
+            },
+            {
+              "full_button": [
+                810.314285714,
+                801.314285714,
+                859.685714286,
+                850.685714286
+              ],
+              "onyx_alpha": [
+                811.0,
+                802.0,
+                859.0,
+                850.0
+              ]
+            },
+            {
+              "full_button": [
+                860.314285714,
+                801.314285714,
+                909.685714286,
+                850.685714286
+              ],
+              "onyx_alpha": [
+                861.0,
+                802.0,
+                909.0,
+                850.0
+              ]
+            },
+            {
+              "full_button": [
+                910.314285714,
+                801.314285714,
+                959.685714286,
+                850.685714286
+              ],
+              "onyx_alpha": [
+                911.0,
+                802.0,
+                959.0,
+                850.0
+              ]
+            },
+            {
+              "full_button": [
+                960.314285714,
+                801.314285714,
+                1009.685714286,
+                850.685714286
+              ],
+              "onyx_alpha": [
+                961.0,
+                802.0,
+                1009.0,
+                850.0
+              ]
+            },
+            {
+              "full_button": [
+                1010.314285714,
+                801.314285714,
+                1059.685714286,
+                850.685714286
+              ],
+              "onyx_alpha": [
+                1011.0,
+                802.0,
+                1059.0,
+                850.0
+              ]
+            },
+            {
+              "full_button": [
+                1060.314285714,
+                801.314285714,
+                1109.685714286,
+                850.685714286
+              ],
+              "onyx_alpha": [
+                1061.0,
+                802.0,
+                1109.0,
+                850.0
+              ]
+            },
+            {
+              "full_button": [
+                1110.314285714,
+                801.314285714,
+                1159.685714286,
+                850.685714286
+              ],
+              "onyx_alpha": [
+                1111.0,
+                802.0,
+                1159.0,
+                850.0
+              ]
+            },
+            {
+              "full_button": [
+                1160.314285714,
+                801.314285714,
+                1209.685714286,
+                850.685714286
+              ],
+              "onyx_alpha": [
+                1161.0,
+                802.0,
+                1209.0,
+                850.0
+              ]
+            },
+            {
+              "full_button": [
+                1210.314285714,
+                801.314285714,
+                1259.685714286,
+                850.685714286
+              ],
+              "onyx_alpha": [
+                1211.0,
+                802.0,
+                1259.0,
+                850.0
+              ]
+            }
+          ],
+          "onyx_alpha_union": [
+            661.0,
+            802.0,
+            1259.0,
+            850.0
+          ]
+        },
+        {
+          "id": 3,
+          "hit_rect_frame": [
+            1260.314285714,
+            801.314285714,
+            1859.685714286,
+            850.685714286
+          ],
+          "buttons": [
+            {
+              "full_button": [
+                1260.314285714,
+                801.314285714,
+                1309.685714286,
+                850.685714286
+              ],
+              "onyx_alpha": [
+                1261.0,
+                802.0,
+                1309.0,
+                850.0
+              ]
+            },
+            {
+              "full_button": [
+                1310.314285714,
+                801.314285714,
+                1359.685714286,
+                850.685714286
+              ],
+              "onyx_alpha": [
+                1311.0,
+                802.0,
+                1359.0,
+                850.0
+              ]
+            },
+            {
+              "full_button": [
+                1360.314285714,
+                801.314285714,
+                1409.685714286,
+                850.685714286
+              ],
+              "onyx_alpha": [
+                1361.0,
+                802.0,
+                1409.0,
+                850.0
+              ]
+            },
+            {
+              "full_button": [
+                1410.314285714,
+                801.314285714,
+                1459.685714286,
+                850.685714286
+              ],
+              "onyx_alpha": [
+                1411.0,
+                802.0,
+                1459.0,
+                850.0
+              ]
+            },
+            {
+              "full_button": [
+                1460.314285714,
+                801.314285714,
+                1509.685714286,
+                850.685714286
+              ],
+              "onyx_alpha": [
+                1461.0,
+                802.0,
+                1509.0,
+                850.0
+              ]
+            },
+            {
+              "full_button": [
+                1510.314285714,
+                801.314285714,
+                1559.685714286,
+                850.685714286
+              ],
+              "onyx_alpha": [
+                1511.0,
+                802.0,
+                1559.0,
+                850.0
+              ]
+            },
+            {
+              "full_button": [
+                1560.314285714,
+                801.314285714,
+                1609.685714286,
+                850.685714286
+              ],
+              "onyx_alpha": [
+                1561.0,
+                802.0,
+                1609.0,
+                850.0
+              ]
+            },
+            {
+              "full_button": [
+                1610.314285714,
+                801.314285714,
+                1659.685714286,
+                850.685714286
+              ],
+              "onyx_alpha": [
+                1611.0,
+                802.0,
+                1659.0,
+                850.0
+              ]
+            },
+            {
+              "full_button": [
+                1660.314285714,
+                801.314285714,
+                1709.685714286,
+                850.685714286
+              ],
+              "onyx_alpha": [
+                1661.0,
+                802.0,
+                1709.0,
+                850.0
+              ]
+            },
+            {
+              "full_button": [
+                1710.314285714,
+                801.314285714,
+                1759.685714286,
+                850.685714286
+              ],
+              "onyx_alpha": [
+                1711.0,
+                802.0,
+                1759.0,
+                850.0
+              ]
+            },
+            {
+              "full_button": [
+                1760.314285714,
+                801.314285714,
+                1809.685714286,
+                850.685714286
+              ],
+              "onyx_alpha": [
+                1761.0,
+                802.0,
+                1809.0,
+                850.0
+              ]
+            },
+            {
+              "full_button": [
+                1810.314285714,
+                801.314285714,
+                1859.685714286,
+                850.685714286
+              ],
+              "onyx_alpha": [
+                1811.0,
+                802.0,
+                1859.0,
+                850.0
+              ]
+            }
+          ],
+          "onyx_alpha_union": [
+            1261.0,
+            802.0,
+            1859.0,
+            850.0
+          ]
+        }
+      ],
+      "onyx_alpha_union": [
+        61.0,
+        802.0,
+        1859.0,
+        850.0
+      ],
+      "synthetic_inset_comparison": {
+        "native_hit_rect_insets": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "game_observed": false,
+        "bar1_hit_rect_frame": [
+          64.702857143,
+          805.702857143,
+          655.297142857,
+          846.297142857
+        ],
+        "bar1_onyx_alpha_left": 61.0,
+        "current_surround_gap_left": -2.0,
+        "negative_gap_means_skin_overlap": true
+      },
+      "current_harness_surround_outer": [
+        52,
+        793,
+        1868,
+        859
+      ],
+      "current_harness_surround_inner": [
+        58,
+        799,
+        1862,
+        853
+      ],
+      "current_harness_gap_from_onyx": [
+        3.0,
+        3.0,
+        3.0,
+        3.0
+      ],
+      "desired_surround_outer": [
+        55.0,
+        796.0,
+        1865.0,
+        856.0
+      ],
+      "desired_surround_inner": [
+        61.0,
+        802.0,
+        1859.0,
+        850.0
+      ]
+    },
+    "qhd": {
+      "screen": [
+        2560,
+        1440
+      ],
+      "border": 8,
+      "part_sizes": {
+        "band": 144,
+        "border": 8,
+        "gap": 2,
+        "edge": 64,
+        "cap": 64,
+        "crest": 160,
+        "joint": 20,
+        "rivet": 10,
+        "deck": 248,
+        "fill": 256
+      },
+      "panels": {
+        "chat1": {
+          "outer": [
+            0,
+            1186,
+            618,
+            1410
+          ],
+          "inner": [
+            8,
+            1194,
+            610,
+            1402
+          ]
+        },
+        "chat2": {
+          "outer": [
+            620,
+            1186,
+            1238,
+            1410
+          ],
+          "inner": [
+            628,
+            1194,
+            1230,
+            1402
+          ]
+        },
+        "action": {
+          "outer": [
+            1240,
+            1186,
+            1714,
+            1410
+          ],
+          "inner": [
+            1248,
+            1194,
+            1706,
+            1402
+          ]
+        },
+        "minimap": {
+          "outer": [
+            1716,
+            1186,
+            1940,
+            1410
+          ],
+          "inner": [
+            1724,
+            1194,
+            1932,
+            1402
+          ]
+        },
+        "chat3": {
+          "outer": [
+            1942,
+            1186,
+            2560,
+            1410
+          ],
+          "inner": [
+            1950,
+            1194,
+            2552,
+            1402
+          ]
+        }
+      },
+      "ribbon": [
+        0,
+        1174,
+        2560,
+        1186
+      ],
+      "status": [
+        0,
+        1410,
+        2560,
+        1434
+      ],
+      "upper": [
+        237,
+        1118,
+        2323,
+        1174
+      ],
+      "aux": [
+        474,
+        1056,
+        936,
+        1112
+      ],
+      "joints": [
+        619,
+        1239,
+        1715,
+        1941
+      ],
+      "surface_bounds": {
+        "top": 1042,
+        "upper": {
+          "y": 1118,
+          "x": 237,
+          "height": 56,
+          "width": 2086
+        },
+        "split": 1186,
+        "active": "devil",
+        "family": "devil",
+        "preset": "qhd",
+        "bottom": 1434,
+        "width": 2560
+      },
+      "composition_placements": [
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\qhd\\band_fill.tga",
+          "part": "band_fill",
+          "coords": [
+            0,
+            1,
+            0,
+            0.5625
+          ],
+          "width": 256,
+          "y": 1042,
+          "x": 64,
+          "height": 144,
+          "sublevel": 1,
+          "layer": "BACKGROUND"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\qhd\\band_fill.tga",
+          "part": "band_fill",
+          "coords": [
+            0,
+            1,
+            0,
+            0.5625
+          ],
+          "width": 256,
+          "y": 1042,
+          "x": 320,
+          "height": 144,
+          "sublevel": 1,
+          "layer": "BACKGROUND"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\qhd\\band_fill.tga",
+          "part": "band_fill",
+          "coords": [
+            0,
+            1,
+            0,
+            0.5625
+          ],
+          "width": 256,
+          "y": 1042,
+          "x": 576,
+          "height": 144,
+          "sublevel": 1,
+          "layer": "BACKGROUND"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\qhd\\band_fill.tga",
+          "part": "band_fill",
+          "coords": [
+            0,
+            1,
+            0,
+            0.5625
+          ],
+          "width": 256,
+          "y": 1042,
+          "x": 832,
+          "height": 144,
+          "sublevel": 1,
+          "layer": "BACKGROUND"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\qhd\\band_fill.tga",
+          "part": "band_fill",
+          "coords": [
+            0,
+            1,
+            0,
+            0.5625
+          ],
+          "width": 256,
+          "y": 1042,
+          "x": 1088,
+          "height": 144,
+          "sublevel": 1,
+          "layer": "BACKGROUND"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\qhd\\band_fill.tga",
+          "part": "band_fill",
+          "coords": [
+            0,
+            1,
+            0,
+            0.5625
+          ],
+          "width": 256,
+          "y": 1042,
+          "x": 1344,
+          "height": 144,
+          "sublevel": 1,
+          "layer": "BACKGROUND"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\qhd\\band_fill.tga",
+          "part": "band_fill",
+          "coords": [
+            0,
+            1,
+            0,
+            0.5625
+          ],
+          "width": 256,
+          "y": 1042,
+          "x": 1600,
+          "height": 144,
+          "sublevel": 1,
+          "layer": "BACKGROUND"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\qhd\\band_fill.tga",
+          "part": "band_fill",
+          "coords": [
+            0,
+            1,
+            0,
+            0.5625
+          ],
+          "width": 256,
+          "y": 1042,
+          "x": 1856,
+          "height": 144,
+          "sublevel": 1,
+          "layer": "BACKGROUND"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\qhd\\band_fill.tga",
+          "part": "band_fill",
+          "coords": [
+            0,
+            1,
+            0,
+            0.5625
+          ],
+          "width": 256,
+          "y": 1042,
+          "x": 2112,
+          "height": 144,
+          "sublevel": 1,
+          "layer": "BACKGROUND"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\qhd\\band_fill.tga",
+          "part": "band_fill",
+          "coords": [
+            0,
+            0.5,
+            0,
+            0.5625
+          ],
+          "width": 128,
+          "y": 1042,
+          "x": 2368,
+          "height": 144,
+          "sublevel": 1,
+          "layer": "BACKGROUND"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\qhd\\band_cap_left.tga",
+          "part": "band_cap_left",
+          "coords": [
+            0,
+            1,
+            0,
+            0.5625
+          ],
+          "width": 64,
+          "y": 1042,
+          "x": 0,
+          "height": 144,
+          "sublevel": 2,
+          "layer": "BACKGROUND"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\qhd\\band_cap_right.tga",
+          "part": "band_cap_right",
+          "coords": [
+            0,
+            1,
+            0,
+            0.5625
+          ],
+          "width": 64,
+          "y": 1042,
+          "x": 2496,
+          "height": 144,
+          "sublevel": 2,
+          "layer": "BACKGROUND"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\qhd\\deck_fill.tga",
+          "part": "deck_fill",
+          "coords": [
+            0,
+            1,
+            0,
+            0.96875
+          ],
+          "width": 256,
+          "y": 1186,
+          "x": 64,
+          "height": 248,
+          "sublevel": 1,
+          "layer": "BACKGROUND"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\qhd\\deck_fill.tga",
+          "part": "deck_fill",
+          "coords": [
+            0,
+            1,
+            0,
+            0.96875
+          ],
+          "width": 256,
+          "y": 1186,
+          "x": 320,
+          "height": 248,
+          "sublevel": 1,
+          "layer": "BACKGROUND"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\qhd\\deck_fill.tga",
+          "part": "deck_fill",
+          "coords": [
+            0,
+            1,
+            0,
+            0.96875
+          ],
+          "width": 256,
+          "y": 1186,
+          "x": 576,
+          "height": 248,
+          "sublevel": 1,
+          "layer": "BACKGROUND"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\qhd\\deck_fill.tga",
+          "part": "deck_fill",
+          "coords": [
+            0,
+            1,
+            0,
+            0.96875
+          ],
+          "width": 256,
+          "y": 1186,
+          "x": 832,
+          "height": 248,
+          "sublevel": 1,
+          "layer": "BACKGROUND"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\qhd\\deck_fill.tga",
+          "part": "deck_fill",
+          "coords": [
+            0,
+            1,
+            0,
+            0.96875
+          ],
+          "width": 256,
+          "y": 1186,
+          "x": 1088,
+          "height": 248,
+          "sublevel": 1,
+          "layer": "BACKGROUND"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\qhd\\deck_fill.tga",
+          "part": "deck_fill",
+          "coords": [
+            0,
+            1,
+            0,
+            0.96875
+          ],
+          "width": 256,
+          "y": 1186,
+          "x": 1344,
+          "height": 248,
+          "sublevel": 1,
+          "layer": "BACKGROUND"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\qhd\\deck_fill.tga",
+          "part": "deck_fill",
+          "coords": [
+            0,
+            1,
+            0,
+            0.96875
+          ],
+          "width": 256,
+          "y": 1186,
+          "x": 1600,
+          "height": 248,
+          "sublevel": 1,
+          "layer": "BACKGROUND"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\qhd\\deck_fill.tga",
+          "part": "deck_fill",
+          "coords": [
+            0,
+            1,
+            0,
+            0.96875
+          ],
+          "width": 256,
+          "y": 1186,
+          "x": 1856,
+          "height": 248,
+          "sublevel": 1,
+          "layer": "BACKGROUND"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\qhd\\deck_fill.tga",
+          "part": "deck_fill",
+          "coords": [
+            0,
+            1,
+            0,
+            0.96875
+          ],
+          "width": 256,
+          "y": 1186,
+          "x": 2112,
+          "height": 248,
+          "sublevel": 1,
+          "layer": "BACKGROUND"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\qhd\\deck_fill.tga",
+          "part": "deck_fill",
+          "coords": [
+            0,
+            0.5,
+            0,
+            0.96875
+          ],
+          "width": 128,
+          "y": 1186,
+          "x": 2368,
+          "height": 248,
+          "sublevel": 1,
+          "layer": "BACKGROUND"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\qhd\\deck_cap_left.tga",
+          "part": "deck_cap_left",
+          "coords": [
+            0,
+            1,
+            0,
+            0.96875
+          ],
+          "width": 64,
+          "y": 1186,
+          "x": 0,
+          "height": 248,
+          "sublevel": 2,
+          "layer": "BACKGROUND"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\qhd\\deck_cap_right.tga",
+          "part": "deck_cap_right",
+          "coords": [
+            0,
+            1,
+            0,
+            0.96875
+          ],
+          "width": 64,
+          "y": 1186,
+          "x": 2496,
+          "height": 248,
+          "sublevel": 2,
+          "layer": "BACKGROUND"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\qhd\\deck_joint.tga",
+          "part": "deck_joint",
+          "coords": [
+            0,
+            0.625,
+            0,
+            0.96875
+          ],
+          "width": 20,
+          "y": 1186,
+          "x": 609,
+          "height": 248,
+          "sublevel": 0,
+          "layer": "BORDER"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\qhd\\deck_joint.tga",
+          "part": "deck_joint",
+          "coords": [
+            0,
+            0.625,
+            0,
+            0.96875
+          ],
+          "width": 20,
+          "y": 1186,
+          "x": 1229,
+          "height": 248,
+          "sublevel": 0,
+          "layer": "BORDER"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\qhd\\deck_joint.tga",
+          "part": "deck_joint",
+          "coords": [
+            0,
+            0.625,
+            0,
+            0.96875
+          ],
+          "width": 20,
+          "y": 1186,
+          "x": 1705,
+          "height": 248,
+          "sublevel": 0,
+          "layer": "BORDER"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\qhd\\deck_joint.tga",
+          "part": "deck_joint",
+          "coords": [
+            0,
+            0.625,
+            0,
+            0.96875
+          ],
+          "width": 20,
+          "y": 1186,
+          "x": 1931,
+          "height": 248,
+          "sublevel": 0,
+          "layer": "BORDER"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\qhd\\rivet.tga",
+          "part": "rivet",
+          "coords": [
+            0,
+            0.625,
+            0,
+            0.625
+          ],
+          "width": 10,
+          "y": 1196,
+          "x": 614,
+          "height": 10,
+          "sublevel": 0,
+          "layer": "ARTWORK"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\qhd\\rivet.tga",
+          "part": "rivet",
+          "coords": [
+            0,
+            0.625,
+            0,
+            0.625
+          ],
+          "width": 10,
+          "y": 1414,
+          "x": 614,
+          "height": 10,
+          "sublevel": 0,
+          "layer": "ARTWORK"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\qhd\\rivet.tga",
+          "part": "rivet",
+          "coords": [
+            0,
+            0.625,
+            0,
+            0.625
+          ],
+          "width": 10,
+          "y": 1196,
+          "x": 1234,
+          "height": 10,
+          "sublevel": 0,
+          "layer": "ARTWORK"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\qhd\\rivet.tga",
+          "part": "rivet",
+          "coords": [
+            0,
+            0.625,
+            0,
+            0.625
+          ],
+          "width": 10,
+          "y": 1414,
+          "x": 1234,
+          "height": 10,
+          "sublevel": 0,
+          "layer": "ARTWORK"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\qhd\\rivet.tga",
+          "part": "rivet",
+          "coords": [
+            0,
+            0.625,
+            0,
+            0.625
+          ],
+          "width": 10,
+          "y": 1196,
+          "x": 1710,
+          "height": 10,
+          "sublevel": 0,
+          "layer": "ARTWORK"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\qhd\\rivet.tga",
+          "part": "rivet",
+          "coords": [
+            0,
+            0.625,
+            0,
+            0.625
+          ],
+          "width": 10,
+          "y": 1414,
+          "x": 1710,
+          "height": 10,
+          "sublevel": 0,
+          "layer": "ARTWORK"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\qhd\\rivet.tga",
+          "part": "rivet",
+          "coords": [
+            0,
+            0.625,
+            0,
+            0.625
+          ],
+          "width": 10,
+          "y": 1196,
+          "x": 1936,
+          "height": 10,
+          "sublevel": 0,
+          "layer": "ARTWORK"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\qhd\\rivet.tga",
+          "part": "rivet",
+          "coords": [
+            0,
+            0.625,
+            0,
+            0.625
+          ],
+          "width": 10,
+          "y": 1414,
+          "x": 1936,
+          "height": 10,
+          "sublevel": 0,
+          "layer": "ARTWORK"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\qhd\\deck_crest.tga",
+          "part": "deck_crest",
+          "coords": [
+            0,
+            0.625,
+            0,
+            0.625
+          ],
+          "width": 160,
+          "y": 1230,
+          "x": 2264,
+          "height": 160,
+          "sublevel": 1,
+          "layer": "BORDER"
+        }
+      ],
+      "bars": [
+        {
+          "id": 1,
+          "hit_rect_frame": [
+            236.2,
+            1117.2,
+            931.8,
+            1174.8
+          ],
+          "buttons": [
+            {
+              "full_button": [
+                236.2,
+                1117.2,
+                293.8,
+                1174.8
+              ],
+              "onyx_alpha": [
+                237.0,
+                1118.0,
+                293.0,
+                1174.0
+              ]
+            },
+            {
+              "full_button": [
+                294.2,
+                1117.2,
+                351.8,
+                1174.8
+              ],
+              "onyx_alpha": [
+                295.0,
+                1118.0,
+                351.0,
+                1174.0
+              ]
+            },
+            {
+              "full_button": [
+                352.2,
+                1117.2,
+                409.8,
+                1174.8
+              ],
+              "onyx_alpha": [
+                353.0,
+                1118.0,
+                409.0,
+                1174.0
+              ]
+            },
+            {
+              "full_button": [
+                410.2,
+                1117.2,
+                467.8,
+                1174.8
+              ],
+              "onyx_alpha": [
+                411.0,
+                1118.0,
+                467.0,
+                1174.0
+              ]
+            },
+            {
+              "full_button": [
+                468.2,
+                1117.2,
+                525.8,
+                1174.8
+              ],
+              "onyx_alpha": [
+                469.0,
+                1118.0,
+                525.0,
+                1174.0
+              ]
+            },
+            {
+              "full_button": [
+                526.2,
+                1117.2,
+                583.8,
+                1174.8
+              ],
+              "onyx_alpha": [
+                527.0,
+                1118.0,
+                583.0,
+                1174.0
+              ]
+            },
+            {
+              "full_button": [
+                584.2,
+                1117.2,
+                641.8,
+                1174.8
+              ],
+              "onyx_alpha": [
+                585.0,
+                1118.0,
+                641.0,
+                1174.0
+              ]
+            },
+            {
+              "full_button": [
+                642.2,
+                1117.2,
+                699.8,
+                1174.8
+              ],
+              "onyx_alpha": [
+                643.0,
+                1118.0,
+                699.0,
+                1174.0
+              ]
+            },
+            {
+              "full_button": [
+                700.2,
+                1117.2,
+                757.8,
+                1174.8
+              ],
+              "onyx_alpha": [
+                701.0,
+                1118.0,
+                757.0,
+                1174.0
+              ]
+            },
+            {
+              "full_button": [
+                758.2,
+                1117.2,
+                815.8,
+                1174.8
+              ],
+              "onyx_alpha": [
+                759.0,
+                1118.0,
+                815.0,
+                1174.0
+              ]
+            },
+            {
+              "full_button": [
+                816.2,
+                1117.2,
+                873.8,
+                1174.8
+              ],
+              "onyx_alpha": [
+                817.0,
+                1118.0,
+                873.0,
+                1174.0
+              ]
+            },
+            {
+              "full_button": [
+                874.2,
+                1117.2,
+                931.8,
+                1174.8
+              ],
+              "onyx_alpha": [
+                875.0,
+                1118.0,
+                931.0,
+                1174.0
+              ]
+            }
+          ],
+          "onyx_alpha_union": [
+            237.0,
+            1118.0,
+            931.0,
+            1174.0
+          ]
+        },
+        {
+          "id": 2,
+          "hit_rect_frame": [
+            932.2,
+            1117.2,
+            1627.8,
+            1174.8
+          ],
+          "buttons": [
+            {
+              "full_button": [
+                932.2,
+                1117.2,
+                989.8,
+                1174.8
+              ],
+              "onyx_alpha": [
+                933.0,
+                1118.0,
+                989.0,
+                1174.0
+              ]
+            },
+            {
+              "full_button": [
+                990.2,
+                1117.2,
+                1047.8,
+                1174.8
+              ],
+              "onyx_alpha": [
+                991.0,
+                1118.0,
+                1047.0,
+                1174.0
+              ]
+            },
+            {
+              "full_button": [
+                1048.2,
+                1117.2,
+                1105.8,
+                1174.8
+              ],
+              "onyx_alpha": [
+                1049.0,
+                1118.0,
+                1105.0,
+                1174.0
+              ]
+            },
+            {
+              "full_button": [
+                1106.2,
+                1117.2,
+                1163.8,
+                1174.8
+              ],
+              "onyx_alpha": [
+                1107.0,
+                1118.0,
+                1163.0,
+                1174.0
+              ]
+            },
+            {
+              "full_button": [
+                1164.2,
+                1117.2,
+                1221.8,
+                1174.8
+              ],
+              "onyx_alpha": [
+                1165.0,
+                1118.0,
+                1221.0,
+                1174.0
+              ]
+            },
+            {
+              "full_button": [
+                1222.2,
+                1117.2,
+                1279.8,
+                1174.8
+              ],
+              "onyx_alpha": [
+                1223.0,
+                1118.0,
+                1279.0,
+                1174.0
+              ]
+            },
+            {
+              "full_button": [
+                1280.2,
+                1117.2,
+                1337.8,
+                1174.8
+              ],
+              "onyx_alpha": [
+                1281.0,
+                1118.0,
+                1337.0,
+                1174.0
+              ]
+            },
+            {
+              "full_button": [
+                1338.2,
+                1117.2,
+                1395.8,
+                1174.8
+              ],
+              "onyx_alpha": [
+                1339.0,
+                1118.0,
+                1395.0,
+                1174.0
+              ]
+            },
+            {
+              "full_button": [
+                1396.2,
+                1117.2,
+                1453.8,
+                1174.8
+              ],
+              "onyx_alpha": [
+                1397.0,
+                1118.0,
+                1453.0,
+                1174.0
+              ]
+            },
+            {
+              "full_button": [
+                1454.2,
+                1117.2,
+                1511.8,
+                1174.8
+              ],
+              "onyx_alpha": [
+                1455.0,
+                1118.0,
+                1511.0,
+                1174.0
+              ]
+            },
+            {
+              "full_button": [
+                1512.2,
+                1117.2,
+                1569.8,
+                1174.8
+              ],
+              "onyx_alpha": [
+                1513.0,
+                1118.0,
+                1569.0,
+                1174.0
+              ]
+            },
+            {
+              "full_button": [
+                1570.2,
+                1117.2,
+                1627.8,
+                1174.8
+              ],
+              "onyx_alpha": [
+                1571.0,
+                1118.0,
+                1627.0,
+                1174.0
+              ]
+            }
+          ],
+          "onyx_alpha_union": [
+            933.0,
+            1118.0,
+            1627.0,
+            1174.0
+          ]
+        },
+        {
+          "id": 3,
+          "hit_rect_frame": [
+            1628.2,
+            1117.2,
+            2323.8,
+            1174.8
+          ],
+          "buttons": [
+            {
+              "full_button": [
+                1628.2,
+                1117.2,
+                1685.8,
+                1174.8
+              ],
+              "onyx_alpha": [
+                1629.0,
+                1118.0,
+                1685.0,
+                1174.0
+              ]
+            },
+            {
+              "full_button": [
+                1686.2,
+                1117.2,
+                1743.8,
+                1174.8
+              ],
+              "onyx_alpha": [
+                1687.0,
+                1118.0,
+                1743.0,
+                1174.0
+              ]
+            },
+            {
+              "full_button": [
+                1744.2,
+                1117.2,
+                1801.8,
+                1174.8
+              ],
+              "onyx_alpha": [
+                1745.0,
+                1118.0,
+                1801.0,
+                1174.0
+              ]
+            },
+            {
+              "full_button": [
+                1802.2,
+                1117.2,
+                1859.8,
+                1174.8
+              ],
+              "onyx_alpha": [
+                1803.0,
+                1118.0,
+                1859.0,
+                1174.0
+              ]
+            },
+            {
+              "full_button": [
+                1860.2,
+                1117.2,
+                1917.8,
+                1174.8
+              ],
+              "onyx_alpha": [
+                1861.0,
+                1118.0,
+                1917.0,
+                1174.0
+              ]
+            },
+            {
+              "full_button": [
+                1918.2,
+                1117.2,
+                1975.8,
+                1174.8
+              ],
+              "onyx_alpha": [
+                1919.0,
+                1118.0,
+                1975.0,
+                1174.0
+              ]
+            },
+            {
+              "full_button": [
+                1976.2,
+                1117.2,
+                2033.8,
+                1174.8
+              ],
+              "onyx_alpha": [
+                1977.0,
+                1118.0,
+                2033.0,
+                1174.0
+              ]
+            },
+            {
+              "full_button": [
+                2034.2,
+                1117.2,
+                2091.8,
+                1174.8
+              ],
+              "onyx_alpha": [
+                2035.0,
+                1118.0,
+                2091.0,
+                1174.0
+              ]
+            },
+            {
+              "full_button": [
+                2092.2,
+                1117.2,
+                2149.8,
+                1174.8
+              ],
+              "onyx_alpha": [
+                2093.0,
+                1118.0,
+                2149.0,
+                1174.0
+              ]
+            },
+            {
+              "full_button": [
+                2150.2,
+                1117.2,
+                2207.8,
+                1174.8
+              ],
+              "onyx_alpha": [
+                2151.0,
+                1118.0,
+                2207.0,
+                1174.0
+              ]
+            },
+            {
+              "full_button": [
+                2208.2,
+                1117.2,
+                2265.8,
+                1174.8
+              ],
+              "onyx_alpha": [
+                2209.0,
+                1118.0,
+                2265.0,
+                1174.0
+              ]
+            },
+            {
+              "full_button": [
+                2266.2,
+                1117.2,
+                2323.8,
+                1174.8
+              ],
+              "onyx_alpha": [
+                2267.0,
+                1118.0,
+                2323.0,
+                1174.0
+              ]
+            }
+          ],
+          "onyx_alpha_union": [
+            1629.0,
+            1118.0,
+            2323.0,
+            1174.0
+          ]
+        }
+      ],
+      "onyx_alpha_union": [
+        237.0,
+        1118.0,
+        2323.0,
+        1174.0
+      ],
+      "synthetic_inset_comparison": {
+        "native_hit_rect_insets": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "game_observed": false,
+        "bar1_hit_rect_frame": [
+          241.32,
+          1122.32,
+          926.68,
+          1169.68
+        ],
+        "bar1_onyx_alpha_left": 237.0,
+        "current_surround_gap_left": -2.0,
+        "negative_gap_means_skin_overlap": true
+      },
+      "current_harness_surround_outer": [
+        226,
+        1107,
+        2334,
+        1185
+      ],
+      "current_harness_surround_inner": [
+        234,
+        1115,
+        2326,
+        1177
+      ],
+      "current_harness_gap_from_onyx": [
+        3.0,
+        3.0,
+        3.0,
+        3.0
+      ],
+      "desired_surround_outer": [
+        229.0,
+        1110.0,
+        2331.0,
+        1182.0
+      ],
+      "desired_surround_inner": [
+        237.0,
+        1118.0,
+        2323.0,
+        1174.0
+      ]
+    },
+    "uhd": {
+      "screen": [
+        3840,
+        2160
+      ],
+      "border": 12,
+      "part_sizes": {
+        "band": 204,
+        "border": 12,
+        "gap": 2,
+        "edge": 64,
+        "cap": 96,
+        "crest": 224,
+        "joint": 32,
+        "rivet": 16,
+        "deck": 332,
+        "fill": 256
+      },
+      "panels": {
+        "chat1": {
+          "outer": [
+            0,
+            1820,
+            953,
+            2124
+          ],
+          "inner": [
+            12,
+            1832,
+            941,
+            2112
+          ]
+        },
+        "chat2": {
+          "outer": [
+            955,
+            1820,
+            1908,
+            2124
+          ],
+          "inner": [
+            967,
+            1832,
+            1896,
+            2112
+          ]
+        },
+        "action": {
+          "outer": [
+            1910,
+            1820,
+            2579,
+            2124
+          ],
+          "inner": [
+            1922,
+            1832,
+            2567,
+            2112
+          ]
+        },
+        "minimap": {
+          "outer": [
+            2581,
+            1820,
+            2885,
+            2124
+          ],
+          "inner": [
+            2593,
+            1832,
+            2873,
+            2112
+          ]
+        },
+        "chat3": {
+          "outer": [
+            2887,
+            1820,
+            3840,
+            2124
+          ],
+          "inner": [
+            2899,
+            1832,
+            3828,
+            2112
+          ]
+        }
+      },
+      "ribbon": [
+        0,
+        1804,
+        3840,
+        1820
+      ],
+      "status": [
+        0,
+        2124,
+        3840,
+        2152
+      ],
+      "upper": [
+        445,
+        1724,
+        3395,
+        1804
+      ],
+      "aux": [
+        760,
+        1636,
+        1414,
+        1716
+      ],
+      "joints": [
+        954,
+        1909,
+        2580,
+        2886
+      ],
+      "surface_bounds": {
+        "top": 1616,
+        "upper": {
+          "y": 1724,
+          "x": 445,
+          "height": 80,
+          "width": 2950
+        },
+        "split": 1820,
+        "active": "devil",
+        "family": "devil",
+        "preset": "uhd",
+        "bottom": 2152,
+        "width": 3840
+      },
+      "composition_placements": [
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\uhd\\band_fill.tga",
+          "part": "band_fill",
+          "coords": [
+            0,
+            1,
+            0,
+            0.796875
+          ],
+          "width": 256,
+          "y": 1616,
+          "x": 96,
+          "height": 204,
+          "sublevel": 1,
+          "layer": "BACKGROUND"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\uhd\\band_fill.tga",
+          "part": "band_fill",
+          "coords": [
+            0,
+            1,
+            0,
+            0.796875
+          ],
+          "width": 256,
+          "y": 1616,
+          "x": 352,
+          "height": 204,
+          "sublevel": 1,
+          "layer": "BACKGROUND"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\uhd\\band_fill.tga",
+          "part": "band_fill",
+          "coords": [
+            0,
+            1,
+            0,
+            0.796875
+          ],
+          "width": 256,
+          "y": 1616,
+          "x": 608,
+          "height": 204,
+          "sublevel": 1,
+          "layer": "BACKGROUND"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\uhd\\band_fill.tga",
+          "part": "band_fill",
+          "coords": [
+            0,
+            1,
+            0,
+            0.796875
+          ],
+          "width": 256,
+          "y": 1616,
+          "x": 864,
+          "height": 204,
+          "sublevel": 1,
+          "layer": "BACKGROUND"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\uhd\\band_fill.tga",
+          "part": "band_fill",
+          "coords": [
+            0,
+            1,
+            0,
+            0.796875
+          ],
+          "width": 256,
+          "y": 1616,
+          "x": 1120,
+          "height": 204,
+          "sublevel": 1,
+          "layer": "BACKGROUND"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\uhd\\band_fill.tga",
+          "part": "band_fill",
+          "coords": [
+            0,
+            1,
+            0,
+            0.796875
+          ],
+          "width": 256,
+          "y": 1616,
+          "x": 1376,
+          "height": 204,
+          "sublevel": 1,
+          "layer": "BACKGROUND"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\uhd\\band_fill.tga",
+          "part": "band_fill",
+          "coords": [
+            0,
+            1,
+            0,
+            0.796875
+          ],
+          "width": 256,
+          "y": 1616,
+          "x": 1632,
+          "height": 204,
+          "sublevel": 1,
+          "layer": "BACKGROUND"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\uhd\\band_fill.tga",
+          "part": "band_fill",
+          "coords": [
+            0,
+            1,
+            0,
+            0.796875
+          ],
+          "width": 256,
+          "y": 1616,
+          "x": 1888,
+          "height": 204,
+          "sublevel": 1,
+          "layer": "BACKGROUND"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\uhd\\band_fill.tga",
+          "part": "band_fill",
+          "coords": [
+            0,
+            1,
+            0,
+            0.796875
+          ],
+          "width": 256,
+          "y": 1616,
+          "x": 2144,
+          "height": 204,
+          "sublevel": 1,
+          "layer": "BACKGROUND"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\uhd\\band_fill.tga",
+          "part": "band_fill",
+          "coords": [
+            0,
+            1,
+            0,
+            0.796875
+          ],
+          "width": 256,
+          "y": 1616,
+          "x": 2400,
+          "height": 204,
+          "sublevel": 1,
+          "layer": "BACKGROUND"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\uhd\\band_fill.tga",
+          "part": "band_fill",
+          "coords": [
+            0,
+            1,
+            0,
+            0.796875
+          ],
+          "width": 256,
+          "y": 1616,
+          "x": 2656,
+          "height": 204,
+          "sublevel": 1,
+          "layer": "BACKGROUND"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\uhd\\band_fill.tga",
+          "part": "band_fill",
+          "coords": [
+            0,
+            1,
+            0,
+            0.796875
+          ],
+          "width": 256,
+          "y": 1616,
+          "x": 2912,
+          "height": 204,
+          "sublevel": 1,
+          "layer": "BACKGROUND"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\uhd\\band_fill.tga",
+          "part": "band_fill",
+          "coords": [
+            0,
+            1,
+            0,
+            0.796875
+          ],
+          "width": 256,
+          "y": 1616,
+          "x": 3168,
+          "height": 204,
+          "sublevel": 1,
+          "layer": "BACKGROUND"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\uhd\\band_fill.tga",
+          "part": "band_fill",
+          "coords": [
+            0,
+            1,
+            0,
+            0.796875
+          ],
+          "width": 256,
+          "y": 1616,
+          "x": 3424,
+          "height": 204,
+          "sublevel": 1,
+          "layer": "BACKGROUND"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\uhd\\band_fill.tga",
+          "part": "band_fill",
+          "coords": [
+            0,
+            0.25,
+            0,
+            0.796875
+          ],
+          "width": 64,
+          "y": 1616,
+          "x": 3680,
+          "height": 204,
+          "sublevel": 1,
+          "layer": "BACKGROUND"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\uhd\\band_cap_left.tga",
+          "part": "band_cap_left",
+          "coords": [
+            0,
+            0.75,
+            0,
+            0.796875
+          ],
+          "width": 96,
+          "y": 1616,
+          "x": 0,
+          "height": 204,
+          "sublevel": 2,
+          "layer": "BACKGROUND"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\uhd\\band_cap_right.tga",
+          "part": "band_cap_right",
+          "coords": [
+            0,
+            0.75,
+            0,
+            0.796875
+          ],
+          "width": 96,
+          "y": 1616,
+          "x": 3744,
+          "height": 204,
+          "sublevel": 2,
+          "layer": "BACKGROUND"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\uhd\\deck_fill.tga",
+          "part": "deck_fill",
+          "coords": [
+            0,
+            1,
+            0,
+            0.6484375
+          ],
+          "width": 256,
+          "y": 1820,
+          "x": 96,
+          "height": 332,
+          "sublevel": 1,
+          "layer": "BACKGROUND"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\uhd\\deck_fill.tga",
+          "part": "deck_fill",
+          "coords": [
+            0,
+            1,
+            0,
+            0.6484375
+          ],
+          "width": 256,
+          "y": 1820,
+          "x": 352,
+          "height": 332,
+          "sublevel": 1,
+          "layer": "BACKGROUND"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\uhd\\deck_fill.tga",
+          "part": "deck_fill",
+          "coords": [
+            0,
+            1,
+            0,
+            0.6484375
+          ],
+          "width": 256,
+          "y": 1820,
+          "x": 608,
+          "height": 332,
+          "sublevel": 1,
+          "layer": "BACKGROUND"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\uhd\\deck_fill.tga",
+          "part": "deck_fill",
+          "coords": [
+            0,
+            1,
+            0,
+            0.6484375
+          ],
+          "width": 256,
+          "y": 1820,
+          "x": 864,
+          "height": 332,
+          "sublevel": 1,
+          "layer": "BACKGROUND"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\uhd\\deck_fill.tga",
+          "part": "deck_fill",
+          "coords": [
+            0,
+            1,
+            0,
+            0.6484375
+          ],
+          "width": 256,
+          "y": 1820,
+          "x": 1120,
+          "height": 332,
+          "sublevel": 1,
+          "layer": "BACKGROUND"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\uhd\\deck_fill.tga",
+          "part": "deck_fill",
+          "coords": [
+            0,
+            1,
+            0,
+            0.6484375
+          ],
+          "width": 256,
+          "y": 1820,
+          "x": 1376,
+          "height": 332,
+          "sublevel": 1,
+          "layer": "BACKGROUND"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\uhd\\deck_fill.tga",
+          "part": "deck_fill",
+          "coords": [
+            0,
+            1,
+            0,
+            0.6484375
+          ],
+          "width": 256,
+          "y": 1820,
+          "x": 1632,
+          "height": 332,
+          "sublevel": 1,
+          "layer": "BACKGROUND"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\uhd\\deck_fill.tga",
+          "part": "deck_fill",
+          "coords": [
+            0,
+            1,
+            0,
+            0.6484375
+          ],
+          "width": 256,
+          "y": 1820,
+          "x": 1888,
+          "height": 332,
+          "sublevel": 1,
+          "layer": "BACKGROUND"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\uhd\\deck_fill.tga",
+          "part": "deck_fill",
+          "coords": [
+            0,
+            1,
+            0,
+            0.6484375
+          ],
+          "width": 256,
+          "y": 1820,
+          "x": 2144,
+          "height": 332,
+          "sublevel": 1,
+          "layer": "BACKGROUND"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\uhd\\deck_fill.tga",
+          "part": "deck_fill",
+          "coords": [
+            0,
+            1,
+            0,
+            0.6484375
+          ],
+          "width": 256,
+          "y": 1820,
+          "x": 2400,
+          "height": 332,
+          "sublevel": 1,
+          "layer": "BACKGROUND"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\uhd\\deck_fill.tga",
+          "part": "deck_fill",
+          "coords": [
+            0,
+            1,
+            0,
+            0.6484375
+          ],
+          "width": 256,
+          "y": 1820,
+          "x": 2656,
+          "height": 332,
+          "sublevel": 1,
+          "layer": "BACKGROUND"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\uhd\\deck_fill.tga",
+          "part": "deck_fill",
+          "coords": [
+            0,
+            1,
+            0,
+            0.6484375
+          ],
+          "width": 256,
+          "y": 1820,
+          "x": 2912,
+          "height": 332,
+          "sublevel": 1,
+          "layer": "BACKGROUND"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\uhd\\deck_fill.tga",
+          "part": "deck_fill",
+          "coords": [
+            0,
+            1,
+            0,
+            0.6484375
+          ],
+          "width": 256,
+          "y": 1820,
+          "x": 3168,
+          "height": 332,
+          "sublevel": 1,
+          "layer": "BACKGROUND"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\uhd\\deck_fill.tga",
+          "part": "deck_fill",
+          "coords": [
+            0,
+            1,
+            0,
+            0.6484375
+          ],
+          "width": 256,
+          "y": 1820,
+          "x": 3424,
+          "height": 332,
+          "sublevel": 1,
+          "layer": "BACKGROUND"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\uhd\\deck_fill.tga",
+          "part": "deck_fill",
+          "coords": [
+            0,
+            0.25,
+            0,
+            0.6484375
+          ],
+          "width": 64,
+          "y": 1820,
+          "x": 3680,
+          "height": 332,
+          "sublevel": 1,
+          "layer": "BACKGROUND"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\uhd\\deck_cap_left.tga",
+          "part": "deck_cap_left",
+          "coords": [
+            0,
+            0.75,
+            0,
+            0.6484375
+          ],
+          "width": 96,
+          "y": 1820,
+          "x": 0,
+          "height": 332,
+          "sublevel": 2,
+          "layer": "BACKGROUND"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\uhd\\deck_cap_right.tga",
+          "part": "deck_cap_right",
+          "coords": [
+            0,
+            0.75,
+            0,
+            0.6484375
+          ],
+          "width": 96,
+          "y": 1820,
+          "x": 3744,
+          "height": 332,
+          "sublevel": 2,
+          "layer": "BACKGROUND"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\uhd\\deck_joint.tga",
+          "part": "deck_joint",
+          "coords": [
+            0,
+            1,
+            0,
+            0.6484375
+          ],
+          "width": 32,
+          "y": 1820,
+          "x": 938,
+          "height": 332,
+          "sublevel": 0,
+          "layer": "BORDER"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\uhd\\deck_joint.tga",
+          "part": "deck_joint",
+          "coords": [
+            0,
+            1,
+            0,
+            0.6484375
+          ],
+          "width": 32,
+          "y": 1820,
+          "x": 1893,
+          "height": 332,
+          "sublevel": 0,
+          "layer": "BORDER"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\uhd\\deck_joint.tga",
+          "part": "deck_joint",
+          "coords": [
+            0,
+            1,
+            0,
+            0.6484375
+          ],
+          "width": 32,
+          "y": 1820,
+          "x": 2564,
+          "height": 332,
+          "sublevel": 0,
+          "layer": "BORDER"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\uhd\\deck_joint.tga",
+          "part": "deck_joint",
+          "coords": [
+            0,
+            1,
+            0,
+            0.6484375
+          ],
+          "width": 32,
+          "y": 1820,
+          "x": 2870,
+          "height": 332,
+          "sublevel": 0,
+          "layer": "BORDER"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\uhd\\rivet.tga",
+          "part": "rivet",
+          "coords": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "width": 16,
+          "y": 1836,
+          "x": 946,
+          "height": 16,
+          "sublevel": 0,
+          "layer": "ARTWORK"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\uhd\\rivet.tga",
+          "part": "rivet",
+          "coords": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "width": 16,
+          "y": 2120,
+          "x": 946,
+          "height": 16,
+          "sublevel": 0,
+          "layer": "ARTWORK"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\uhd\\rivet.tga",
+          "part": "rivet",
+          "coords": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "width": 16,
+          "y": 1836,
+          "x": 1901,
+          "height": 16,
+          "sublevel": 0,
+          "layer": "ARTWORK"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\uhd\\rivet.tga",
+          "part": "rivet",
+          "coords": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "width": 16,
+          "y": 2120,
+          "x": 1901,
+          "height": 16,
+          "sublevel": 0,
+          "layer": "ARTWORK"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\uhd\\rivet.tga",
+          "part": "rivet",
+          "coords": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "width": 16,
+          "y": 1836,
+          "x": 2572,
+          "height": 16,
+          "sublevel": 0,
+          "layer": "ARTWORK"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\uhd\\rivet.tga",
+          "part": "rivet",
+          "coords": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "width": 16,
+          "y": 2120,
+          "x": 2572,
+          "height": 16,
+          "sublevel": 0,
+          "layer": "ARTWORK"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\uhd\\rivet.tga",
+          "part": "rivet",
+          "coords": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "width": 16,
+          "y": 1836,
+          "x": 2878,
+          "height": 16,
+          "sublevel": 0,
+          "layer": "ARTWORK"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\uhd\\rivet.tga",
+          "part": "rivet",
+          "coords": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "width": 16,
+          "y": 2120,
+          "x": 2878,
+          "height": 16,
+          "sublevel": 0,
+          "layer": "ARTWORK"
+        },
+        {
+          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts\\uhd\\deck_crest.tga",
+          "part": "deck_crest",
+          "coords": [
+            0,
+            0.875,
+            0,
+            0.875
+          ],
+          "width": 224,
+          "y": 1874,
+          "x": 3394,
+          "height": 224,
+          "sublevel": 1,
+          "layer": "BORDER"
+        }
+      ],
+      "bars": [
+        {
+          "id": 1,
+          "hit_rect_frame": [
+            443.857142857,
+            1722.857142857,
+            1428.142857143,
+            1805.142857143
+          ],
+          "buttons": [
+            {
+              "full_button": [
+                443.857142857,
+                1722.857142857,
+                526.142857143,
+                1805.142857143
+              ],
+              "onyx_alpha": [
+                445.0,
+                1724.0,
+                525.0,
+                1804.0
+              ]
+            },
+            {
+              "full_button": [
+                525.857142857,
+                1722.857142857,
+                608.142857143,
+                1805.142857143
+              ],
+              "onyx_alpha": [
+                527.0,
+                1724.0,
+                607.0,
+                1804.0
+              ]
+            },
+            {
+              "full_button": [
+                607.857142857,
+                1722.857142857,
+                690.142857143,
+                1805.142857143
+              ],
+              "onyx_alpha": [
+                609.0,
+                1724.0,
+                689.0,
+                1804.0
+              ]
+            },
+            {
+              "full_button": [
+                689.857142857,
+                1722.857142857,
+                772.142857143,
+                1805.142857143
+              ],
+              "onyx_alpha": [
+                691.0,
+                1724.0,
+                771.0,
+                1804.0
+              ]
+            },
+            {
+              "full_button": [
+                771.857142857,
+                1722.857142857,
+                854.142857143,
+                1805.142857143
+              ],
+              "onyx_alpha": [
+                773.0,
+                1724.0,
+                853.0,
+                1804.0
+              ]
+            },
+            {
+              "full_button": [
+                853.857142857,
+                1722.857142857,
+                936.142857143,
+                1805.142857143
+              ],
+              "onyx_alpha": [
+                855.0,
+                1724.0,
+                935.0,
+                1804.0
+              ]
+            },
+            {
+              "full_button": [
+                935.857142857,
+                1722.857142857,
+                1018.142857143,
+                1805.142857143
+              ],
+              "onyx_alpha": [
+                937.0,
+                1724.0,
+                1017.0,
+                1804.0
+              ]
+            },
+            {
+              "full_button": [
+                1017.857142857,
+                1722.857142857,
+                1100.142857143,
+                1805.142857143
+              ],
+              "onyx_alpha": [
+                1019.0,
+                1724.0,
+                1099.0,
+                1804.0
+              ]
+            },
+            {
+              "full_button": [
+                1099.857142857,
+                1722.857142857,
+                1182.142857143,
+                1805.142857143
+              ],
+              "onyx_alpha": [
+                1101.0,
+                1724.0,
+                1181.0,
+                1804.0
+              ]
+            },
+            {
+              "full_button": [
+                1181.857142857,
+                1722.857142857,
+                1264.142857143,
+                1805.142857143
+              ],
+              "onyx_alpha": [
+                1183.0,
+                1724.0,
+                1263.0,
+                1804.0
+              ]
+            },
+            {
+              "full_button": [
+                1263.857142857,
+                1722.857142857,
+                1346.142857143,
+                1805.142857143
+              ],
+              "onyx_alpha": [
+                1265.0,
+                1724.0,
+                1345.0,
+                1804.0
+              ]
+            },
+            {
+              "full_button": [
+                1345.857142857,
+                1722.857142857,
+                1428.142857143,
+                1805.142857143
+              ],
+              "onyx_alpha": [
+                1347.0,
+                1724.0,
+                1427.0,
+                1804.0
+              ]
+            }
+          ],
+          "onyx_alpha_union": [
+            445.0,
+            1724.0,
+            1427.0,
+            1804.0
+          ]
+        },
+        {
+          "id": 2,
+          "hit_rect_frame": [
+            1427.857142857,
+            1722.857142857,
+            2412.142857143,
+            1805.142857143
+          ],
+          "buttons": [
+            {
+              "full_button": [
+                1427.857142857,
+                1722.857142857,
+                1510.142857143,
+                1805.142857143
+              ],
+              "onyx_alpha": [
+                1429.0,
+                1724.0,
+                1509.0,
+                1804.0
+              ]
+            },
+            {
+              "full_button": [
+                1509.857142857,
+                1722.857142857,
+                1592.142857143,
+                1805.142857143
+              ],
+              "onyx_alpha": [
+                1511.0,
+                1724.0,
+                1591.0,
+                1804.0
+              ]
+            },
+            {
+              "full_button": [
+                1591.857142857,
+                1722.857142857,
+                1674.142857143,
+                1805.142857143
+              ],
+              "onyx_alpha": [
+                1593.0,
+                1724.0,
+                1673.0,
+                1804.0
+              ]
+            },
+            {
+              "full_button": [
+                1673.857142857,
+                1722.857142857,
+                1756.142857143,
+                1805.142857143
+              ],
+              "onyx_alpha": [
+                1675.0,
+                1724.0,
+                1755.0,
+                1804.0
+              ]
+            },
+            {
+              "full_button": [
+                1755.857142857,
+                1722.857142857,
+                1838.142857143,
+                1805.142857143
+              ],
+              "onyx_alpha": [
+                1757.0,
+                1724.0,
+                1837.0,
+                1804.0
+              ]
+            },
+            {
+              "full_button": [
+                1837.857142857,
+                1722.857142857,
+                1920.142857143,
+                1805.142857143
+              ],
+              "onyx_alpha": [
+                1839.0,
+                1724.0,
+                1919.0,
+                1804.0
+              ]
+            },
+            {
+              "full_button": [
+                1919.857142857,
+                1722.857142857,
+                2002.142857143,
+                1805.142857143
+              ],
+              "onyx_alpha": [
+                1921.0,
+                1724.0,
+                2001.0,
+                1804.0
+              ]
+            },
+            {
+              "full_button": [
+                2001.857142857,
+                1722.857142857,
+                2084.142857143,
+                1805.142857143
+              ],
+              "onyx_alpha": [
+                2003.0,
+                1724.0,
+                2083.0,
+                1804.0
+              ]
+            },
+            {
+              "full_button": [
+                2083.857142857,
+                1722.857142857,
+                2166.142857143,
+                1805.142857143
+              ],
+              "onyx_alpha": [
+                2085.0,
+                1724.0,
+                2165.0,
+                1804.0
+              ]
+            },
+            {
+              "full_button": [
+                2165.857142857,
+                1722.857142857,
+                2248.142857143,
+                1805.142857143
+              ],
+              "onyx_alpha": [
+                2167.0,
+                1724.0,
+                2247.0,
+                1804.0
+              ]
+            },
+            {
+              "full_button": [
+                2247.857142857,
+                1722.857142857,
+                2330.142857143,
+                1805.142857143
+              ],
+              "onyx_alpha": [
+                2249.0,
+                1724.0,
+                2329.0,
+                1804.0
+              ]
+            },
+            {
+              "full_button": [
+                2329.857142857,
+                1722.857142857,
+                2412.142857143,
+                1805.142857143
+              ],
+              "onyx_alpha": [
+                2331.0,
+                1724.0,
+                2411.0,
+                1804.0
+              ]
+            }
+          ],
+          "onyx_alpha_union": [
+            1429.0,
+            1724.0,
+            2411.0,
+            1804.0
+          ]
+        },
+        {
+          "id": 3,
+          "hit_rect_frame": [
+            2411.857142857,
+            1722.857142857,
+            3396.142857143,
+            1805.142857143
+          ],
+          "buttons": [
+            {
+              "full_button": [
+                2411.857142857,
+                1722.857142857,
+                2494.142857143,
+                1805.142857143
+              ],
+              "onyx_alpha": [
+                2413.0,
+                1724.0,
+                2493.0,
+                1804.0
+              ]
+            },
+            {
+              "full_button": [
+                2493.857142857,
+                1722.857142857,
+                2576.142857143,
+                1805.142857143
+              ],
+              "onyx_alpha": [
+                2495.0,
+                1724.0,
+                2575.0,
+                1804.0
+              ]
+            },
+            {
+              "full_button": [
+                2575.857142857,
+                1722.857142857,
+                2658.142857143,
+                1805.142857143
+              ],
+              "onyx_alpha": [
+                2577.0,
+                1724.0,
+                2657.0,
+                1804.0
+              ]
+            },
+            {
+              "full_button": [
+                2657.857142857,
+                1722.857142857,
+                2740.142857143,
+                1805.142857143
+              ],
+              "onyx_alpha": [
+                2659.0,
+                1724.0,
+                2739.0,
+                1804.0
+              ]
+            },
+            {
+              "full_button": [
+                2739.857142857,
+                1722.857142857,
+                2822.142857143,
+                1805.142857143
+              ],
+              "onyx_alpha": [
+                2741.0,
+                1724.0,
+                2821.0,
+                1804.0
+              ]
+            },
+            {
+              "full_button": [
+                2821.857142857,
+                1722.857142857,
+                2904.142857143,
+                1805.142857143
+              ],
+              "onyx_alpha": [
+                2823.0,
+                1724.0,
+                2903.0,
+                1804.0
+              ]
+            },
+            {
+              "full_button": [
+                2903.857142857,
+                1722.857142857,
+                2986.142857143,
+                1805.142857143
+              ],
+              "onyx_alpha": [
+                2905.0,
+                1724.0,
+                2985.0,
+                1804.0
+              ]
+            },
+            {
+              "full_button": [
+                2985.857142857,
+                1722.857142857,
+                3068.142857143,
+                1805.142857143
+              ],
+              "onyx_alpha": [
+                2987.0,
+                1724.0,
+                3067.0,
+                1804.0
+              ]
+            },
+            {
+              "full_button": [
+                3067.857142857,
+                1722.857142857,
+                3150.142857143,
+                1805.142857143
+              ],
+              "onyx_alpha": [
+                3069.0,
+                1724.0,
+                3149.0,
+                1804.0
+              ]
+            },
+            {
+              "full_button": [
+                3149.857142857,
+                1722.857142857,
+                3232.142857143,
+                1805.142857143
+              ],
+              "onyx_alpha": [
+                3151.0,
+                1724.0,
+                3231.0,
+                1804.0
+              ]
+            },
+            {
+              "full_button": [
+                3231.857142857,
+                1722.857142857,
+                3314.142857143,
+                1805.142857143
+              ],
+              "onyx_alpha": [
+                3233.0,
+                1724.0,
+                3313.0,
+                1804.0
+              ]
+            },
+            {
+              "full_button": [
+                3313.857142857,
+                1722.857142857,
+                3396.142857143,
+                1805.142857143
+              ],
+              "onyx_alpha": [
+                3315.0,
+                1724.0,
+                3395.0,
+                1804.0
+              ]
+            }
+          ],
+          "onyx_alpha_union": [
+            2413.0,
+            1724.0,
+            3395.0,
+            1804.0
+          ]
+        }
+      ],
+      "onyx_alpha_union": [
+        445.0,
+        1724.0,
+        3395.0,
+        1804.0
+      ],
+      "synthetic_inset_comparison": {
+        "native_hit_rect_insets": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "game_observed": false,
+        "bar1_hit_rect_frame": [
+          451.171428571,
+          1730.171428571,
+          1420.828571429,
+          1797.828571429
+        ],
+        "bar1_onyx_alpha_left": 445.0,
+        "current_surround_gap_left": -4.0,
+        "negative_gap_means_skin_overlap": true
+      },
+      "current_harness_surround_outer": [
+        430,
+        1709,
+        3410,
+        1819
+      ],
+      "current_harness_surround_inner": [
+        442,
+        1721,
+        3398,
+        1807
+      ],
+      "current_harness_gap_from_onyx": [
+        3.0,
+        3.0,
+        3.0,
+        3.0
+      ],
+      "desired_surround_outer": [
+        433.0,
+        1712.0,
+        3407.0,
+        1816.0
+      ],
+      "desired_surround_inner": [
+        445.0,
+        1724.0,
+        3395.0,
+        1804.0
+      ]
+    }
+  }
+}
