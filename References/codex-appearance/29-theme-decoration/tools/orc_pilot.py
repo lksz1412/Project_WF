@@ -255,7 +255,10 @@ def run(capture=None):
             status[name]=round(float(lum.max()-lum.min()),3)
         assert max(status.values())<=40
         records.append(dict(preset=preset,screen=[w,h],dominos_outer=[ox,oy,ox2,oy2],protected_overlap_pixels=0,alpha_diff=fixed,upper_body_clear_fraction=clear,status_luma_spread=status))
-    (HERE/'ornaments.json').write_text(json.dumps(dict(schema='devil-forever-ornaments/1',themes={'orc':manifest}),indent=2)+'\n',encoding='utf8')
+    manifest_path=HERE/'ornaments.json'
+    catalogue=json.loads(manifest_path.read_text(encoding='utf8')) if manifest_path.exists() else dict(schema='devil-forever-ornaments/1',themes={})
+    catalogue['themes']['orc']=manifest
+    manifest_path.write_text(json.dumps(catalogue,indent=2)+'\n',encoding='utf8')
     (OUT/'checks.json').write_text(json.dumps(records,indent=2)+'\n',encoding='utf8')
 
 
