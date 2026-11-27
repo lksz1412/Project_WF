@@ -83,6 +83,20 @@ def frame_parts(preset, idx):
         if name=='deck_joint':
             mask=src.getchannel("A").crop((0,b,w,b+1)).getbbox()
             joint_left, joint_right=mask[0],mask[2]-1
+            # Sample the corner's edge reflection on the bevel and more softly
+            # across the hammered face. Keep the opposite edge in shadow.
+            across=np.clip((np.arange(w)-joint_left)/(joint_right-joint_left),0,1)[:,None]
+            bevel=np.asarray(rim,dtype=float)[:max(2,b//3)]
+            ridge=bevel.mean(axis=2).argmax(axis=0)
+            highlight=bevel[ridge,np.arange(period)]
+            ridge_position=.079+.038*ridge/max(1,bevel.shape[0]-1)
+            reflection=(.71*np.exp(-((across-ridge_position)/.060)**2)
+                        +.21*np.exp(-((across-.32)/.22)**2)
+                        +.14*np.exp(-((across-.90)/.05)**2))
+            surface=np.asarray(divider,dtype=float)
+            upright=np.rint(surface+(highlight[None,:,:]-surface)*reflection[:,:,None])
+            upright[[joint_left,joint_right]]*=.55
+            upright=np.uint8(np.clip(upright,0,255))
         px=im.load()
         for y in range(h):
             for x in range(w):
@@ -115,10 +129,8 @@ def frame_parts(preset, idx):
                         col=divider_px[y%period,x]
                         if y>=status_y:
                             col=tuple(round(channel*.55) for channel in col)
-                        elif x==joint_left+1:
-                            col=tuple(round((channel+edge)*.5) for channel,edge in zip(col,rim_px[y%period,1]))
-                        elif x in (joint_left,joint_right):
-                            col=tuple(round(channel*.55) for channel in col)
+                        else:
+                            col=tuple(upright[x,y%period])
                 elif name=='rivet':
                     col=stud.getpixel((x,y))
                 elif name.startswith('surround_'):
