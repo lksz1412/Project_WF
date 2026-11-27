@@ -494,6 +494,25 @@ def joints_and_rivets_sit_on_the_panel_boundaries():
 
 
 @case
+def orc_studs_center_on_horizontal_rail_intersections():
+    for preset in PRESETS:
+        lua = session()
+        ship(lua, "orc", preset, part_names(lua))
+        apply(lua, "orc", preset)
+        placed = visible_parts(lua)
+        sizes = lua.globals().DevilForever_Composition.parts.sizes[preset]
+        chat = GEOMETRY[preset]["items"]["chat1"]
+        upper = -chat["y"] + sizes.border / 2
+        lower = -chat["y"] + chat["height"] - sizes.border / 2
+        joints = [p["x"] + p["width"] / 2 for p in placed if p["part"] == "deck_joint"]
+        studs = [(p["x"] + p["width"] / 2, p["y"] + p["height"] / 2)
+                 for p in placed if p["part"] == "rivet"]
+        eq(len(joints), 4, "%s orc panel dividers" % preset)
+        eq(sorted(studs), sorted((x,y) for x in joints for y in (upper,lower)),
+           "%s orc studs on all eight rail intersections" % preset)
+
+
+@case
 def surround_is_bar_rectangle_plus_even_margin():
     for preset in PRESETS:
         lua = session()

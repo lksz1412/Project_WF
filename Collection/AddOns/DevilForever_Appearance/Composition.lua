@@ -295,10 +295,15 @@ function Composition:GetPartsPlan()
     joints[#joints + 1] = centre
     place(list, active, preset, "deck_joint", round(centre - sizes.joint / 2), split, sizes.joint, sizes.deck, "BORDER", 0)
   end
+  local upperRivetY, lowerRivetY = split + sizes.rivet, bottom - 2 * sizes.rivet
+  if active == "orc" then
+    upperRivetY = round(split + (sizes.border - sizes.rivet) / 2)
+    lowerRivetY = round(panels[1].bottom - (sizes.border + sizes.rivet) / 2)
+  end
   for _, centre in ipairs(joints) do
     local x = round(centre - sizes.rivet / 2)
-    place(list, active, preset, "rivet", x, split + sizes.rivet, sizes.rivet, sizes.rivet, "ARTWORK", 0)
-    place(list, active, preset, "rivet", x, bottom - 2 * sizes.rivet, sizes.rivet, sizes.rivet, "ARTWORK", 0)
+    place(list, active, preset, "rivet", x, upperRivetY, sizes.rivet, sizes.rivet, "ARTWORK", 0)
+    place(list, active, preset, "rivet", x, lowerRivetY, sizes.rivet, sizes.rivet, "ARTWORK", 0)
   end
   if shipped.deck_crest and known(partPath(active, preset, "deck_crest")) then
     for _, panel in ipairs(panels) do
