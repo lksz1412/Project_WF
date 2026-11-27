@@ -18,7 +18,6 @@ import final_runtime as runtime
 BASE = "9313a13a"
 THEME = runtime.APPEARANCE / "Themes/orc"
 GEOM = json.loads((HERE / "geometry.json").read_text(encoding="utf8"))["presets"]
-ATLAS = Image.open(HERE / "artwork/orc-horn-bindings.png").convert("RGBA")
 RAILS = Image.open(HERE / "artwork/orc-pauldron-rails.png").convert("RGBA")
 SIZES = runtime.hud_parts.spec(runtime.hud_parts.load_parts())
 OUT = HERE / "orc-pilot"
@@ -30,13 +29,6 @@ def old(path):
     data = subprocess.check_output(["git", "-C", str(ROOT), "show", BASE + ":" + rel])
     with Image.open(io.BytesIO(data)) as im:
         return im.convert("RGBA")
-
-
-def paint_cell(row, column):
-    w, h = ATLAS.size
-    im = ATLAS.crop((column*w//2, row*h//3, (column+1)*w//2, (row+1)*h//3))
-    im.putalpha(im.getchannel("A").point(lambda n: n if n >= 12 else 0))
-    return im.crop(im.getbbox())
 
 
 def metal(x, y, depth, period, phase):
@@ -108,44 +100,18 @@ def frame_parts(preset, idx):
     return before,after
 
 
-def sloped_rail(idx,side,width,height,border):
-    # Three independent paintings. Sample each at uniform scale before laying it along
-    # the descending rail; retain the native pixel thickness of each painted column.
-    right=side=='right'
-    mid=RAILS.width//2
-    bounds=(0,325,585,RAILS.height)
-    cell=RAILS.crop((0 if right else mid,bounds[idx],mid if right else RAILS.width,bounds[idx+1]))
-    cell.putalpha(cell.getchannel('A').point(lambda a:a if a>=16 else 0))
-    cell=cell.crop(cell.getbbox())
-    if right:cell=ImageOps.mirror(cell)
-    # Keep a substantial iron socket at 1080p instead of shrinking five plates into 55px.
-    if idx==0:cell=cell.crop((round(.46*cell.width),0,cell.width,cell.height))
-    scale=3
-    sw,sh=width*scale,height*scale
-    # End at the socket just inside its round tip so its cut face mates to the bar.
-    cell=cell.crop((0,0,round(cell.width*.978),cell.height))
-    strip=cell.resize((sw,round(cell.height*sw/cell.width)),Image.Resampling.LANCZOS)
-    out=Image.new("RGBA",(sw,(height+border)*scale))
-    opaque=np.asarray(strip.getchannel('A'))>=128
-    occupied=np.flatnonzero(opaque.any(axis=0))
-    contour=np.interp(np.arange(sw),occupied,opaque[:,occupied].argmax(axis=0))
-    radius=max(scale,round(sw*.027))
-    weights=np.hanning(2*radius+1)
-    contour=np.convolve(np.pad(contour,radius,mode='edge'),weights/weights.sum(),mode='valid')
-    for x in range(sw):
-        t=x/max(1,sw-1)
-        # Follow the datum of the painted bevel instead of registering each scratch
-        # to the outline. This preserves the overlapping plates and rounded fasteners.
-        y=round((sh-3*scale)*(1-t)**1.7+2*scale-contour[x])
-        out.alpha_composite(strip.crop((x,0,x+1,strip.height)),(x,y))
-    tusk=paint_cell(idx,0 if right else 1)
-    if right:tusk=ImageOps.mirror(tusk)
-    tusk=tusk.crop((0,0,tusk.width,round(tusk.height*.56))).rotate(-33,Image.Resampling.BICUBIC,expand=True)
-    tusk=tusk.crop(tusk.getbbox())
-    tusk=ImageOps.contain(tusk,((28,65,94)[idx]*scale,(25,42,57)[idx]*scale),Image.Resampling.LANCZOS)
-    out.alpha_composite(tusk,((1,4,8)[idx]*scale,sh+scale-tusk.height))
-    out=out.resize((width,height+border),Image.Resampling.LANCZOS)
-    return ImageOps.mirror(out) if right else out
+def rail_at_bar(side, width, height, border):
+    # The source on the right has its broad socket on the right and fits the left bar end.
+    mid = RAILS.width // 2
+    x0, x1 = (mid, RAILS.width) if side == "left" else (0, mid)
+    artwork = RAILS.crop((x0, 325, x1, 585))
+    bounds = artwork.getchannel("A").point(lambda alpha: 255 if alpha >= 32 else 0).getbbox()
+    artwork = artwork.crop(bounds)
+    native_height = round(artwork.height * width / artwork.width)
+    fitting = artwork.resize((width, native_height), Image.Resampling.LANCZOS)
+    layer = Image.new("RGBA", (width, height + border))
+    layer.alpha_composite(fitting, (0, height + 1 - native_height))
+    return layer
 
 
 def clamps(preset,idx,after):
@@ -155,7 +121,7 @@ def clamps(preset,idx,after):
     supported=min(width,(160,214,320)[idx])
     entries=[]; layers=[]; proposals=[]
     for side in ('left','right'):
-        full=sloped_rail(idx,side,width,height,b)
+        full=rail_at_bar(side,width,height,b)
         left=side=='left'
         box=(0,0,supported,full.height) if left else (width-supported,0,width,full.height)
         layer=full.crop(box)
