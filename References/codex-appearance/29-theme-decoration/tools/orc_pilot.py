@@ -19,6 +19,7 @@ BASE = "9313a13a"
 THEME = runtime.APPEARANCE / "Themes/orc"
 GEOM = json.loads((HERE / "geometry.json").read_text(encoding="utf8"))["presets"]
 RAILS = Image.open(HERE / "artwork/orc-pauldron-rails.png").convert("RGBA")
+POST = Image.open(HERE / "artwork/orc-upright-plates.png").convert("RGBA")
 SIZES = runtime.hud_parts.spec(runtime.hud_parts.load_parts())
 OUT = HERE / "orc-pilot"
 OUT.mkdir(exist_ok=True)
@@ -40,7 +41,7 @@ def metal(x, y, depth, period, phase):
     return tuple(round(min(240,max(0, c+weight*(ridge+relief)))) for c,weight in ((42,1.15),(31,.94),(27,.80)))+(255,)
 
 
-def iron_surfaces(border, joint):
+def iron_surfaces(border, status_height):
     # Unroll a section of the approved plate's worn edge and underlying face.
     # Both samples stay inside the steel, clear of the leather and brass studs.
     sheet = np.asarray(RAILS)
@@ -57,18 +58,26 @@ def iron_surfaces(border, joint):
 
     period = 64 if border == 6 else 128
     rim = tile(swatch,period,border)
-    # Only the horizontal rails catch the full worn bevel. The upright shows
-    # the dark face of the same plate, with a narrow side bevel inside its mask.
-    divider = tile(swatch.crop((0,18,swatch.width,swatch.height)),period,joint)
-    return rim,divider
+    # A continuous inset iron ribbon behind the status text. Work within the
+    # status band's existing opacity and keep its brightest lip below text white.
+    patina = tile(swatch.crop((0,18,swatch.width,swatch.height)),period,status_height)
+    grain = np.asarray(patina.convert("L"),dtype=float)
+    low, high = np.percentile(grain,[3,97])
+    tone = 32 + 17*np.clip((grain-low)/max(1,high-low),0,1)
+    tone[0] = 25
+    tone[-2] = 27
+    tone[-1] = 59
+    status = np.uint8(tone[:,:,None] + [5,1,-2])
+    return rim,Image.fromarray(status)
 
 
 def frame_parts(preset, idx):
     v = GEOM[preset]; b = v["border"]; W = v["screen"][0]
     sizes = SIZES[preset]; cap=v["part_sizes"]["cap"]
-    rim, divider = iron_surfaces(b, sizes["deck_joint"]["width"])
+    status_y=v["status"][1]-v["surface_bounds"]["split"]
+    rim, status_strip = iron_surfaces(b,v["status"][3]-v["status"][1])
     period = rim.width
-    rim_px, divider_px = rim.load(), divider.load()
+    rim_px, status_px = rim.load(), status_strip.load()
     stud_size = sizes["rivet"]
     stud = RAILS.crop((322,513,354,545)).resize(
         (stud_size["width"],stud_size["height"]),Image.Resampling.LANCZOS)
@@ -79,24 +88,12 @@ def frame_parts(preset, idx):
             after[name]=im
             continue
         size=sizes[name]; w=size["width"];h=size["height"];src=im.copy()
-        status_y=v["status"][1]-v["surface_bounds"]["split"]
         if name=='deck_joint':
             mask=src.getchannel("A").crop((0,b,w,b+1)).getbbox()
             joint_left, joint_right=mask[0],mask[2]-1
-            # Sample the corner's edge reflection on the bevel and more softly
-            # across the hammered face. Keep the opposite edge in shadow.
-            across=np.clip((np.arange(w)-joint_left)/(joint_right-joint_left),0,1)[:,None]
-            bevel=np.asarray(rim,dtype=float)[:max(2,b//3)]
-            ridge=bevel.mean(axis=2).argmax(axis=0)
-            highlight=bevel[ridge,np.arange(period)]
-            ridge_position=.079+.038*ridge/max(1,bevel.shape[0]-1)
-            reflection=(.71*np.exp(-((across-ridge_position)/.060)**2)
-                        +.21*np.exp(-((across-.32)/.22)**2)
-                        +.14*np.exp(-((across-.90)/.05)**2))
-            surface=np.asarray(divider,dtype=float)
-            upright=np.rint(surface+(highlight[None,:,:]-surface)*reflection[:,:,None])
-            upright[[joint_left,joint_right]]*=.55
-            upright=np.uint8(np.clip(upright,0,255))
+            bounds=POST.getchannel("A").point(lambda a: 255 if a>=192 else 0).getbbox()
+            upright=POST.crop(bounds).convert("RGB").resize(
+                (joint_right-joint_left+1,status_y-2*b),Image.Resampling.LANCZOS)
         px=im.load()
         for y in range(h):
             for x in range(w):
@@ -117,20 +114,19 @@ def frame_parts(preset, idx):
                         cross=x if 'left' in name else w-1-x
                         col=rim_px[y%period,cross]
                     elif start<=y<h:
-                        val=round(4*math.cos(math.tau*coord/32+idx))
-                        col=(36+val,27+val,23+val,255)
+                        col=status_px[coord%period,y-start]
                     else:
                         continue
                 elif name=='deck_joint':
                     if y<b or status_y-b<=y<status_y:
                         # Let the cross rails read as continuous above and below the upright.
                         col=rim_px[(period//2+x)%period,y if y<b else status_y-1-y]
+                    elif y>=status_y:
+                        col=status_px[x%period,y-status_y]
+                    elif joint_left<=x<=joint_right:
+                        col=upright.getpixel((x-joint_left,y-b))
                     else:
-                        col=divider_px[y%period,x]
-                        if y>=status_y:
-                            col=tuple(round(channel*.55) for channel in col)
-                        else:
-                            col=tuple(upright[x,y%period])
+                        continue
                 elif name=='rivet':
                     col=stud.getpixel((x,y))
                 elif name.startswith('surround_'):
