@@ -25,14 +25,14 @@ def verify(output,appearance):
         row=dict(check=name,passed=bool(condition),**values);rows.append(row)
         if not condition:failures.append(row)
     files,problems=draw.runtime.hud_parts.check(str(appearance),draw.PARTS,appearance==draw.APPEARANCE)
-    gate("part-format-catalogue",files==(660 if appearance==draw.APPEARANCE else 48) and not problems,files=files,problems=problems)
+    gate("part-format-catalogue",files==(660 if appearance==draw.APPEARANCE else 48 if draw.THEME=="devil" else 51) and not problems,files=files,problems=problems)
     records=json.loads((output/"sources.json").read_text(encoding="utf8"))
     catalogue=json.loads((output/"generated-tga-sha256.json").read_text(encoding="utf8"))
     mismatch=[p for p,h in catalogue.items() if draw.digest((appearance/p).read_bytes())!=h]
-    gate("actual-TGA-equals-generated",len(catalogue)==54 and not mismatch,files=len(catalogue),mismatches=mismatch)
+    gate("actual-TGA-equals-generated",len(catalogue)==(54 if draw.THEME=="devil" else 57) and not mismatch,files=len(catalogue),mismatches=mismatch)
     manifest=json.loads((output/"ornaments.json").read_text(encoding="utf8"))
-    declared={e["file"] for entries in manifest["themes"]["devil"].values() for e in entries}
-    disk={p.relative_to(appearance).as_posix() for p in (appearance/"Themes/devil/Ornaments").rglob("*.tga")}
+    declared={e["file"] for entries in manifest["themes"][draw.THEME].values() for e in entries}
+    disk={p.relative_to(appearance).as_posix() for p in (appearance/f"Themes/{draw.THEME}/Ornaments").rglob("*.tga")}
     gate("manifest-disk-exact",declared==disk and len(declared)==6,declared=sorted(declared),disk=sorted(disk))
     gate("independent-paintings",len({r["source_sha256"] for r in records})==3)
     for record in records:
@@ -42,10 +42,10 @@ def verify(output,appearance):
         gate(preset+"-source-hash",draw.digest((draw.ROOT/record["source"]).read_bytes())==record["source_sha256"])
         gate(preset+"-material-uniform-scales",all(max(abs(e) for e in f["rounding_error"])<=.500001 for f in record["materials"]["fits"]),fits=record["materials"]["fits"])
         for name in draw.PARTS["required"]:
-            errors,art=draw.runtime.hud_parts.read_tga(appearance/f"Themes/devil/Parts/{preset}/{name}.tga")
+            errors,art=draw.runtime.hud_parts.read_tga(appearance/f"Themes/{draw.THEME}/Parts/{preset}/{name}.tga")
             assert not errors
             expected=np.array(draw.frozen_alpha(preset,name));actual=np.array(art.getchannel("A"))
-            if name in ("deck_fill","deck_cap_left","deck_cap_right"):
+            if draw.THEME=="devil" and name in ("deck_fill","deck_cap_left","deck_cap_right"):
                 size=draw.SIZES[preset][name]
                 expected[status_y:size["height"],:size["width"]]=255
             if name.startswith("band_cap"):region=(slice(sizes["band"]-b,sizes["band"]),slice(0,sizes["cap"]))
@@ -57,7 +57,10 @@ def verify(output,appearance):
                 gate(preset+"-chat-background-"+name,chat_background_matches(art),expected_rgba=list(draw.CHAT_BACKGROUND)+[92])
                 s=draw.SIZES[preset][name];pixels=np.array(art)[:s["height"],:s["width"],:3]
                 status_alpha=actual[status_y:s["height"],:s["width"]]
-                gate(preset+"-status-opaque-"+name,np.all(status_alpha==255),nonopaque_pixels=int(np.count_nonzero(status_alpha!=255)))
+                if draw.THEME=="devil":
+                    gate(preset+"-status-opaque-"+name,np.all(status_alpha==255),nonopaque_pixels=int(np.count_nonzero(status_alpha!=255)))
+                else:
+                    gate(preset+"-status-fixed-"+name,np.array_equal(status_alpha,expected[status_y:s["height"],:s["width"]]),alpha_values=list(map(int,np.unique(status_alpha))))
                 luma=pixels[status_y:-1]@np.array([.299,.587,.114]);span=float(luma.max()-luma.min())
                 gate(preset+"-status-contrast-"+name,span<=40,luminance_range=span)
             if name=="rivet":
@@ -66,18 +69,37 @@ def verify(output,appearance):
         layer,placed,surround,plan=draw.actual_layer(preset,appearance)
         sx1,sy1,sx2,sy2=v["status"]
         status_alpha=np.asarray(layer)[sy1-top:sy2-top,sx1:sx2,3]
-        gate(preset+"-actual-status-opaque",np.all(status_alpha==255),box=v["status"],nonopaque_pixels=int(np.count_nonzero(status_alpha!=255)))
+        if draw.THEME=="devil":
+            gate(preset+"-actual-status-opaque",np.all(status_alpha==255),box=v["status"],nonopaque_pixels=int(np.count_nonzero(status_alpha!=255)))
+        else:
+            gate(preset+"-actual-status-filled",np.all(status_alpha>=162) and np.all(status_alpha[-1]==255),box=v["status"],alpha_values=list(map(int,np.unique(status_alpha))))
+        crests=[p for p in placed if p["part"]=="deck_crest"]
+        crest_mask=np.zeros(layer.size[::-1],dtype=bool)
+        if draw.THEME!="devil":
+            path=appearance/f"Themes/{draw.THEME}/Parts/{preset}/deck_crest.tga"
+            current=path.read_bytes()
+            relative=f"Collection/AddOns/DevilForever_Appearance/Themes/{draw.THEME}/Parts/{preset}/deck_crest.tga"
+            original=draw.subprocess.check_output(["git","-C",str(draw.ROOT),"show","9313a13a:"+relative])
+            errors,crest=draw.runtime.hud_parts.read_tga(path);assert not errors
+            gate(preset+"-crest-original-bytes",current==original,sha256=draw.digest(current))
+            gate(preset+"-crest-one-Lua-placement",len(crests)==1)
+            c=crests[0];alpha=np.asarray(crest.getchannel("A"))[:int(c["height"]),:int(c["width"])]
+            cx,cy=int(c["x"]),int(c["y"])-top
+            crest_mask[cy:cy+alpha.shape[0],cx:cx+alpha.shape[1]]=alpha>0
+            proof=draw.runtime.verify_crest(draw.THEME,preset,c,b,draw.runtime.parts.GEOMETRY[preset]["items"]["chat3"])
+            gate(preset+"-crest-source-70pct-and-alpha55",proof["source_pixels_match"] and max(crest.getchannel("A").getextrema())<=55,**proof)
         for key in ("chat1","chat2","chat3"):
             x1,y1,x2,y2=v["panels"][key]["inner"]
             pane=np.asarray(layer)[y1-top:y2-top,x1:x2]
-            gate(preset+"-actual-chat-background-"+key,np.all(pane==list(draw.CHAT_BACKGROUND)+[92]),pixels=pane.shape[0]*pane.shape[1],expected_rgba=list(draw.CHAT_BACKGROUND)+[92])
+            clear=~crest_mask[y1-top:y2-top,x1:x2]
+            gate(preset+"-actual-chat-background-"+key,np.all(pane[clear]==list(draw.CHAT_BACKGROUND)+[92]),pixels=int(clear.sum()),expected_rgba=list(draw.CHAT_BACKGROUND)+[92],crest_pixels=int((~clear).sum()))
         outer=surround["groups"][0]["outer"];got=[int(outer[k]) for k in ("x1","y1","x2","y2")]
         gate(preset+"-Lua-outer",got==v["desired_surround_outer"],actual=got)
         gate(preset+"-Lua-frozen-bounds",plan["bounds"]["top"]==top and plan["bounds"]["split"]==split and plan["bounds"]["width"]==W)
         # The additional-art mask is independent of the underlying translucent panes.
         overlay=Image.new("RGBA",layer.size)
         manifest=json.loads((output/"ornaments.json").read_text(encoding="utf8"))
-        for entry in manifest["themes"]["devil"][preset]:
+        for entry in manifest["themes"][draw.THEME][preset]:
             errors,art=draw.runtime.hud_parts.read_tga(appearance/entry["file"]);assert not errors
             x=entry["offset"][0]+(W if entry["anchor"].endswith("right") else 0);y=split+entry["offset"][1]
             cut=art.crop((0,0,entry["width"],entry["height"]));overlay.alpha_composite(cut,(x,y-top))
@@ -173,7 +195,7 @@ def verify(output,appearance):
         for name in ("deck_fill","deck_joint","rivet","surround_edge_top","surround_edge_left"):
             groups={}
             for theme in draw.runtime.hud_parts.THEMES:
-                path=(appearance if theme=="devil" else draw.APPEARANCE)/f"Themes/{theme}/Parts/{preset}/{name}.tga"
+                path=(appearance if theme==draw.THEME else draw.APPEARANCE)/f"Themes/{theme}/Parts/{preset}/{name}.tga"
                 errors,art=draw.runtime.hud_parts.read_tga(path);assert not errors
                 groups.setdefault(draw.digest(art.getchannel("A").tobytes()),[]).append(theme)
             exceptions=["orc","tauren"]+(["devil"] if name=="deck_fill" else [])
@@ -183,18 +205,21 @@ def verify(output,appearance):
     draw.save_json(output/"common-alpha.json",common)
     if appearance==draw.APPEARANCE:
         before=json.loads((output/"manifest-before.json").read_text(encoding="utf8"));after=json.loads((draw.REFERENCE/"ornaments.json").read_text(encoding="utf8"))
-        gate("other-manifest-rows",{k:v for k,v in before["themes"].items() if k!="devil"}=={k:v for k,v in after["themes"].items() if k!="devil"})
-        gate("shared-devil-manifest",after["themes"]["devil"]==json.loads((output/"ornaments.json").read_text(encoding="utf8"))["themes"]["devil"])
+        owned=(draw.THEME,) if draw.THEME=="devil" else ("horde","alliance")
+        gate("other-manifest-rows",{k:v for k,v in before["themes"].items() if k not in owned}=={k:v for k,v in after["themes"].items() if k not in owned})
+        gate("shared-"+draw.THEME+"-manifest",after["themes"][draw.THEME]==json.loads((output/"ornaments.json").read_text(encoding="utf8"))["themes"][draw.THEME])
     report=dict(game_observed=False,measurements=rows,failed=failures,passed=len(rows)-len(failures),total=len(rows))
     draw.save_json(output/"checks.json",report)
-    print(f"Devil redraw checks={len(rows)} passed={len(rows)-len(failures)} failed={len(failures)} actual_Lua_Apply=True game_observed=False",flush=True)
+    print(f"{draw.THEME} redraw checks={len(rows)} passed={len(rows)-len(failures)} failed={len(failures)} actual_Lua_Apply=True game_observed=False",flush=True)
     for row in failures:print("FAIL "+json.dumps(row,ensure_ascii=False),flush=True)
     if failures:raise AssertionError(f"{len(failures)} redraw gates failed; see {output/'checks.json'}")
     return report
 
 
 def main():
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument("--stage",type=Path);args=parser.parse_args()
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument("--stage",type=Path)
+    parser.add_argument("--theme",choices=("devil","horde","alliance"),default="devil")
+    args=parser.parse_args();draw.configure(args.theme)
     output=args.stage.resolve() if args.stage else draw.HERE
     verify(output,output/"appearance" if args.stage else draw.APPEARANCE)
 

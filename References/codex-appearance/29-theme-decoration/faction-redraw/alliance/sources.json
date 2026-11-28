@@ -1,0 +1,597 @@
+[
+  {
+    "preset": "fhd",
+    "source": "References/codex-appearance/29-theme-decoration/artwork/faction-redraw/alliance/fhd-paint.png",
+    "source_sha256": "4e54a37c044ec21c2ae86f7cea8383ac4b803919b88687d3cba74cd2f75e9757",
+    "supports": {
+      "left": {
+        "source_box": [
+          224,
+          95,
+          558,
+          480
+        ],
+        "uniform_scale": 0.16467065868263472,
+        "scaled_size": [
+          55,
+          63
+        ],
+        "top_edge_trim": 0,
+        "size": [
+          55,
+          63
+        ]
+      },
+      "right": {
+        "source_box": [
+          978,
+          95,
+          1312,
+          480
+        ],
+        "uniform_scale": 0.16467065868263472,
+        "scaled_size": [
+          55,
+          63
+        ],
+        "top_edge_trim": 0,
+        "size": [
+          55,
+          63
+        ]
+      }
+    },
+    "materials": {
+      "crops": {
+        "rail": [
+          56,
+          565,
+          985,
+          646
+        ],
+        "status": [
+          56,
+          717,
+          985,
+          816
+        ],
+        "post": [
+          1068,
+          548,
+          1166,
+          954
+        ],
+        "stud": [
+          1274,
+          618,
+          1447,
+          792
+        ]
+      },
+      "status_contrast_scale": 0.2471866259025564,
+      "fits": [
+        {
+          "label": "rail",
+          "source_size": [
+            913,
+            77
+          ],
+          "uniform_scale": 0.07792207792207792,
+          "resized_size": [
+            71,
+            6
+          ],
+          "rounding_error": [
+            -0.1428571428571388,
+            0.0
+          ]
+        },
+        {
+          "label": "status",
+          "source_size": [
+            869,
+            89
+          ],
+          "uniform_scale": 0.24719101123595505,
+          "resized_size": [
+            215,
+            22
+          ],
+          "rounding_error": [
+            0.19101123595507374,
+            0.0
+          ]
+        },
+        {
+          "label": "divider-post",
+          "source_size": [
+            94,
+            402
+          ],
+          "uniform_scale": 0.14893617021276595,
+          "resized_size": [
+            14,
+            60
+          ],
+          "rounding_error": [
+            0.0,
+            0.1276595744680904
+          ]
+        },
+        {
+          "label": "divider-foot",
+          "source_size": [
+            94,
+            101
+          ],
+          "uniform_scale": 0.14893617021276595,
+          "resized_size": [
+            14,
+            15
+          ],
+          "rounding_error": [
+            0.0,
+            -0.0425531914893611
+          ]
+        },
+        {
+          "label": "outer-wall",
+          "source_size": [
+            94,
+            402
+          ],
+          "uniform_scale": 0.06382978723404255,
+          "resized_size": [
+            6,
+            26
+          ],
+          "rounding_error": [
+            8.881784197001252e-16,
+            0.3404255319148959
+          ]
+        },
+        {
+          "label": "round-stud",
+          "source_size": [
+            173,
+            173
+          ],
+          "uniform_scale": 0.046242774566473986,
+          "resized_size": [
+            8,
+            8
+          ],
+          "rounding_error": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "rail_low_frequency_lighting_correction": [
+        -96.34190453834114,
+        35.08171361502349
+      ],
+      "joint_rim_blend_phases": [
+        37,
+        2
+      ]
+    },
+    "proposals": [],
+    "joint_rim_phase": 48,
+    "chat_background_rgba": [
+      11,
+      20,
+      34,
+      92
+    ],
+    "status_background_alpha": 162
+  },
+  {
+    "preset": "qhd",
+    "source": "References/codex-appearance/29-theme-decoration/artwork/faction-redraw/alliance/qhd-paint.png",
+    "source_sha256": "93bf78cd88dddcef509c5eacb0efb7401693956c3303779f4f5a4a73c1f1734e",
+    "supports": {
+      "left": {
+        "source_box": [
+          50,
+          255,
+          727,
+          481
+        ],
+        "uniform_scale": 0.33825701624815363,
+        "scaled_size": [
+          229,
+          76
+        ],
+        "top_edge_trim": 0,
+        "size": [
+          229,
+          76
+        ]
+      },
+      "right": {
+        "source_box": [
+          808,
+          255,
+          1484,
+          481
+        ],
+        "uniform_scale": 0.33875739644970415,
+        "scaled_size": [
+          229,
+          77
+        ],
+        "top_edge_trim": 1,
+        "size": [
+          229,
+          76
+        ]
+      }
+    },
+    "materials": {
+      "crops": {
+        "rail": [
+          52,
+          563,
+          986,
+          648
+        ],
+        "status": [
+          52,
+          718,
+          986,
+          816
+        ],
+        "post": [
+          1072,
+          550,
+          1166,
+          952
+        ],
+        "stud": [
+          1272,
+          616,
+          1447,
+          796
+        ]
+      },
+      "status_contrast_scale": 0.16559754567005996,
+      "fits": [
+        {
+          "label": "rail",
+          "source_size": [
+            918,
+            81
+          ],
+          "uniform_scale": 0.09876543209876543,
+          "resized_size": [
+            91,
+            8
+          ],
+          "rounding_error": [
+            0.3333333333333428,
+            0.0
+          ]
+        },
+        {
+          "label": "status",
+          "source_size": [
+            874,
+            88
+          ],
+          "uniform_scale": 0.2727272727272727,
+          "resized_size": [
+            238,
+            24
+          ],
+          "rounding_error": [
+            -0.36363636363634555,
+            0.0
+          ]
+        },
+        {
+          "label": "divider-post",
+          "source_size": [
+            90,
+            398
+          ],
+          "uniform_scale": 0.2,
+          "resized_size": [
+            18,
+            80
+          ],
+          "rounding_error": [
+            0.0,
+            0.3999999999999915
+          ]
+        },
+        {
+          "label": "divider-foot",
+          "source_size": [
+            90,
+            100
+          ],
+          "uniform_scale": 0.2,
+          "resized_size": [
+            18,
+            20
+          ],
+          "rounding_error": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "label": "outer-wall",
+          "source_size": [
+            90,
+            398
+          ],
+          "uniform_scale": 0.08888888888888889,
+          "resized_size": [
+            8,
+            35
+          ],
+          "rounding_error": [
+            0.0,
+            -0.37777777777778
+          ]
+        },
+        {
+          "label": "round-stud",
+          "source_size": [
+            175,
+            175
+          ],
+          "uniform_scale": 0.05714285714285714,
+          "resized_size": [
+            10,
+            10
+          ],
+          "rounding_error": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "rail_low_frequency_lighting_correction": [
+        -85.46085225885224,
+        35.66848717948717
+      ],
+      "joint_rim_blend_phases": [
+        52,
+        30
+      ]
+    },
+    "proposals": [
+      {
+        "file": "qhd-proposal-join-left.png",
+        "x": 214,
+        "y": 1110,
+        "width": 15,
+        "height": 76,
+        "side": "left"
+      },
+      {
+        "file": "qhd-proposal-join-right.png",
+        "x": 2331,
+        "y": 1110,
+        "width": 15,
+        "height": 76,
+        "side": "right"
+      }
+    ],
+    "joint_rim_phase": 17,
+    "chat_background_rgba": [
+      11,
+      20,
+      34,
+      92
+    ],
+    "status_background_alpha": 162
+  },
+  {
+    "preset": "uhd",
+    "source": "References/codex-appearance/29-theme-decoration/artwork/faction-redraw/alliance/uhd-paint.png",
+    "source_sha256": "66f4a2a86641e239647aa8684eeb0197e4173f08b4115da71dcd6a88cda3bb52",
+    "supports": {
+      "left": {
+        "source_box": [
+          52,
+          317,
+          728,
+          485
+        ],
+        "uniform_scale": 0.6405325443786982,
+        "scaled_size": [
+          433,
+          108
+        ],
+        "top_edge_trim": 0,
+        "size": [
+          433,
+          108
+        ]
+      },
+      "right": {
+        "source_box": [
+          807,
+          317,
+          1484,
+          486
+        ],
+        "uniform_scale": 0.6395864106351551,
+        "scaled_size": [
+          433,
+          108
+        ],
+        "top_edge_trim": 0,
+        "size": [
+          433,
+          108
+        ]
+      }
+    },
+    "materials": {
+      "crops": {
+        "rail": [
+          52,
+          562,
+          987,
+          645
+        ],
+        "status": [
+          53,
+          715,
+          987,
+          816
+        ],
+        "post": [
+          1069,
+          544,
+          1169,
+          956
+        ],
+        "stud": [
+          1270,
+          615,
+          1448,
+          797
+        ]
+      },
+      "status_contrast_scale": 0.15577473333825254,
+      "fits": [
+        {
+          "label": "rail",
+          "source_size": [
+            919,
+            79
+          ],
+          "uniform_scale": 0.1518987341772152,
+          "resized_size": [
+            140,
+            12
+          ],
+          "rounding_error": [
+            0.40506329113924266,
+            0.0
+          ]
+        },
+        {
+          "label": "status",
+          "source_size": [
+            874,
+            91
+          ],
+          "uniform_scale": 0.3076923076923077,
+          "resized_size": [
+            269,
+            28
+          ],
+          "rounding_error": [
+            0.07692307692303757,
+            0.0
+          ]
+        },
+        {
+          "label": "divider-post",
+          "source_size": [
+            96,
+            408
+          ],
+          "uniform_scale": 0.2708333333333333,
+          "resized_size": [
+            26,
+            110
+          ],
+          "rounding_error": [
+            0.0,
+            -0.4999999999999858
+          ]
+        },
+        {
+          "label": "divider-foot",
+          "source_size": [
+            96,
+            102
+          ],
+          "uniform_scale": 0.2708333333333333,
+          "resized_size": [
+            26,
+            28
+          ],
+          "rounding_error": [
+            0.0,
+            0.37500000000000355
+          ]
+        },
+        {
+          "label": "outer-wall",
+          "source_size": [
+            96,
+            408
+          ],
+          "uniform_scale": 0.125,
+          "resized_size": [
+            12,
+            51
+          ],
+          "rounding_error": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "label": "round-stud",
+          "source_size": [
+            178,
+            178
+          ],
+          "uniform_scale": 0.0898876404494382,
+          "resized_size": [
+            16,
+            16
+          ],
+          "rounding_error": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "rail_low_frequency_lighting_correction": [
+        -95.28732698412702,
+        42.80256190476186
+      ],
+      "joint_rim_blend_phases": [
+        56,
+        19
+      ]
+    },
+    "proposals": [
+      {
+        "file": "uhd-proposal-join-left.png",
+        "x": 320,
+        "y": 1712,
+        "width": 113,
+        "height": 108,
+        "side": "left"
+      },
+      {
+        "file": "uhd-proposal-join-right.png",
+        "x": 3407,
+        "y": 1712,
+        "width": 113,
+        "height": 108,
+        "side": "right"
+      }
+    ],
+    "joint_rim_phase": 14,
+    "chat_background_rgba": [
+      11,
+      20,
+      34,
+      92
+    ],
+    "status_background_alpha": 162
+  }
+]

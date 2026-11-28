@@ -1,0 +1,3409 @@
+{
+  "game_observed": false,
+  "measurements": [
+    {
+      "check": "part-format-catalogue",
+      "passed": true,
+      "files": 660,
+      "problems": []
+    },
+    {
+      "check": "actual-TGA-equals-generated",
+      "passed": true,
+      "files": 57,
+      "mismatches": []
+    },
+    {
+      "check": "manifest-disk-exact",
+      "passed": true,
+      "declared": [
+        "Themes/horde/Ornaments/fhd/end_left.tga",
+        "Themes/horde/Ornaments/fhd/end_right.tga",
+        "Themes/horde/Ornaments/qhd/end_left.tga",
+        "Themes/horde/Ornaments/qhd/end_right.tga",
+        "Themes/horde/Ornaments/uhd/end_left.tga",
+        "Themes/horde/Ornaments/uhd/end_right.tga"
+      ],
+      "disk": [
+        "Themes/horde/Ornaments/fhd/end_left.tga",
+        "Themes/horde/Ornaments/fhd/end_right.tga",
+        "Themes/horde/Ornaments/qhd/end_left.tga",
+        "Themes/horde/Ornaments/qhd/end_right.tga",
+        "Themes/horde/Ornaments/uhd/end_left.tga",
+        "Themes/horde/Ornaments/uhd/end_right.tga"
+      ]
+    },
+    {
+      "check": "independent-paintings",
+      "passed": true
+    },
+    {
+      "check": "fhd-source-hash",
+      "passed": true
+    },
+    {
+      "check": "fhd-material-uniform-scales",
+      "passed": true,
+      "fits": [
+        {
+          "label": "rail",
+          "source_size": [
+            914,
+            77
+          ],
+          "uniform_scale": 0.07792207792207792,
+          "resized_size": [
+            71,
+            6
+          ],
+          "rounding_error": [
+            -0.22077922077922096,
+            0.0
+          ]
+        },
+        {
+          "label": "status",
+          "source_size": [
+            870,
+            87
+          ],
+          "uniform_scale": 0.25287356321839083,
+          "resized_size": [
+            220,
+            22
+          ],
+          "rounding_error": [
+            -2.842170943040401e-14,
+            -3.552713678800501e-15
+          ]
+        },
+        {
+          "label": "divider-post",
+          "source_size": [
+            91,
+            402
+          ],
+          "uniform_scale": 0.15384615384615385,
+          "resized_size": [
+            14,
+            62
+          ],
+          "rounding_error": [
+            0.0,
+            0.1538461538461533
+          ]
+        },
+        {
+          "label": "divider-foot",
+          "source_size": [
+            91,
+            101
+          ],
+          "uniform_scale": 0.15384615384615385,
+          "resized_size": [
+            14,
+            16
+          ],
+          "rounding_error": [
+            0.0,
+            0.4615384615384599
+          ]
+        },
+        {
+          "label": "outer-wall",
+          "source_size": [
+            91,
+            402
+          ],
+          "uniform_scale": 0.06593406593406594,
+          "resized_size": [
+            6,
+            27
+          ],
+          "rounding_error": [
+            0.0,
+            0.49450549450549275
+          ]
+        },
+        {
+          "label": "round-stud",
+          "source_size": [
+            178,
+            178
+          ],
+          "uniform_scale": 0.0449438202247191,
+          "resized_size": [
+            8,
+            8
+          ],
+          "rounding_error": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "check": "fhd-alpha-band_cap_left",
+      "passed": true,
+      "different_pixels": 0
+    },
+    {
+      "check": "fhd-alpha-band_cap_right",
+      "passed": true,
+      "different_pixels": 0
+    },
+    {
+      "check": "fhd-alpha-band_fill",
+      "passed": true,
+      "different_pixels": 0
+    },
+    {
+      "check": "fhd-body-empty",
+      "passed": true
+    },
+    {
+      "check": "fhd-alpha-deck_cap_left",
+      "passed": true,
+      "different_pixels": 0
+    },
+    {
+      "check": "fhd-chat-background-deck_cap_left",
+      "passed": true,
+      "expected_rgba": [
+        26,
+        15,
+        11,
+        92
+      ]
+    },
+    {
+      "check": "fhd-status-fixed-deck_cap_left",
+      "passed": true,
+      "alpha_values": [
+        162,
+        255
+      ]
+    },
+    {
+      "check": "fhd-status-contrast-deck_cap_left",
+      "passed": true,
+      "luminance_range": 38.066999999999986
+    },
+    {
+      "check": "fhd-alpha-deck_cap_right",
+      "passed": true,
+      "different_pixels": 0
+    },
+    {
+      "check": "fhd-chat-background-deck_cap_right",
+      "passed": true,
+      "expected_rgba": [
+        26,
+        15,
+        11,
+        92
+      ]
+    },
+    {
+      "check": "fhd-status-fixed-deck_cap_right",
+      "passed": true,
+      "alpha_values": [
+        162,
+        255
+      ]
+    },
+    {
+      "check": "fhd-status-contrast-deck_cap_right",
+      "passed": true,
+      "luminance_range": 38.066999999999986
+    },
+    {
+      "check": "fhd-alpha-deck_fill",
+      "passed": true,
+      "different_pixels": 0
+    },
+    {
+      "check": "fhd-chat-background-deck_fill",
+      "passed": true,
+      "expected_rgba": [
+        26,
+        15,
+        11,
+        92
+      ]
+    },
+    {
+      "check": "fhd-status-fixed-deck_fill",
+      "passed": true,
+      "alpha_values": [
+        162,
+        255
+      ]
+    },
+    {
+      "check": "fhd-status-contrast-deck_fill",
+      "passed": true,
+      "luminance_range": 38.066999999999986
+    },
+    {
+      "check": "fhd-alpha-deck_joint",
+      "passed": true,
+      "different_pixels": 0
+    },
+    {
+      "check": "fhd-alpha-rivet",
+      "passed": true,
+      "different_pixels": 0
+    },
+    {
+      "check": "fhd-round-rivet",
+      "passed": true
+    },
+    {
+      "check": "fhd-alpha-surround_corner_tl",
+      "passed": true,
+      "different_pixels": 0
+    },
+    {
+      "check": "fhd-alpha-surround_corner_tr",
+      "passed": true,
+      "different_pixels": 0
+    },
+    {
+      "check": "fhd-alpha-surround_corner_bl",
+      "passed": true,
+      "different_pixels": 0
+    },
+    {
+      "check": "fhd-alpha-surround_corner_br",
+      "passed": true,
+      "different_pixels": 0
+    },
+    {
+      "check": "fhd-alpha-surround_edge_top",
+      "passed": true,
+      "different_pixels": 0
+    },
+    {
+      "check": "fhd-alpha-surround_edge_bottom",
+      "passed": true,
+      "different_pixels": 0
+    },
+    {
+      "check": "fhd-alpha-surround_edge_left",
+      "passed": true,
+      "different_pixels": 0
+    },
+    {
+      "check": "fhd-alpha-surround_edge_right",
+      "passed": true,
+      "different_pixels": 0
+    },
+    {
+      "check": "fhd-actual-status-filled",
+      "passed": true,
+      "box": [
+        0,
+        1052,
+        1920,
+        1074
+      ],
+      "alpha_values": [
+        162,
+        255
+      ]
+    },
+    {
+      "check": "fhd-crest-original-bytes",
+      "passed": true,
+      "sha256": "b56e983e991cae5486ad635369c435ad936a009ad4960aa7a9229d8592c4c9a3"
+    },
+    {
+      "check": "fhd-crest-one-Lua-placement",
+      "passed": true
+    },
+    {
+      "check": "fhd-crest-source-70pct-and-alpha55",
+      "passed": true,
+      "resized_full_size": [
+        97,
+        128
+      ],
+      "visible_crop": [
+        0,
+        0,
+        68,
+        90
+      ],
+      "visible_fraction": [
+        0.7,
+        0.7
+      ],
+      "part_alpha_bbox": [
+        61,
+        38,
+        128,
+        128
+      ],
+      "source_pixels_match": true,
+      "inside_chat3_frame": true
+    },
+    {
+      "check": "fhd-actual-chat-background-chat1",
+      "passed": true,
+      "pixels": 76500,
+      "expected_rgba": [
+        26,
+        15,
+        11,
+        92
+      ],
+      "crest_pixels": 0
+    },
+    {
+      "check": "fhd-actual-chat-background-chat2",
+      "passed": true,
+      "pixels": 76500,
+      "expected_rgba": [
+        26,
+        15,
+        11,
+        92
+      ],
+      "crest_pixels": 0
+    },
+    {
+      "check": "fhd-actual-chat-background-chat3",
+      "passed": true,
+      "pixels": 72110,
+      "expected_rgba": [
+        26,
+        15,
+        11,
+        92
+      ],
+      "crest_pixels": 4390
+    },
+    {
+      "check": "fhd-Lua-outer",
+      "passed": true,
+      "actual": [
+        55,
+        796,
+        1865,
+        856
+      ]
+    },
+    {
+      "check": "fhd-Lua-frozen-bounds",
+      "passed": true
+    },
+    {
+      "check": "fhd-ornament-canvas-end_left",
+      "passed": true
+    },
+    {
+      "check": "fhd-ornament-padding-end_left",
+      "passed": true
+    },
+    {
+      "check": "fhd-ornament-box-end_left",
+      "passed": true,
+      "actual": [
+        0,
+        796,
+        55,
+        860
+      ],
+      "allowed": [
+        0,
+        736,
+        160,
+        878
+      ]
+    },
+    {
+      "check": "fhd-ornament-canvas-end_right",
+      "passed": true
+    },
+    {
+      "check": "fhd-ornament-padding-end_right",
+      "passed": true
+    },
+    {
+      "check": "fhd-ornament-box-end_right",
+      "passed": true,
+      "actual": [
+        1865,
+        796,
+        1920,
+        860
+      ],
+      "allowed": [
+        1760,
+        736,
+        1920,
+        878
+      ]
+    },
+    {
+      "check": "fhd-support-disjoint-left",
+      "passed": true,
+      "duplicate_pixels": 0
+    },
+    {
+      "check": "fhd-support-reconstructed-left",
+      "passed": true,
+      "rgba_different_pixels": 0
+    },
+    {
+      "check": "fhd-opaque-contact-left",
+      "passed": true,
+      "side_pixels": 60,
+      "connected_opaque_gap_rows": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "gap_corner_alpha": [
+        250,
+        250,
+        253,
+        231
+      ]
+    },
+    {
+      "check": "fhd-chat-foot-left",
+      "passed": true,
+      "opaque_pixels": 55
+    },
+    {
+      "check": "fhd-support-disjoint-right",
+      "passed": true,
+      "duplicate_pixels": 0
+    },
+    {
+      "check": "fhd-support-reconstructed-right",
+      "passed": true,
+      "rgba_different_pixels": 0
+    },
+    {
+      "check": "fhd-opaque-contact-right",
+      "passed": true,
+      "side_pixels": 60,
+      "connected_opaque_gap_rows": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "gap_corner_alpha": [
+        248,
+        248,
+        250,
+        233
+      ]
+    },
+    {
+      "check": "fhd-chat-foot-right",
+      "passed": true,
+      "opaque_pixels": 55
+    },
+    {
+      "check": "fhd-protected-0",
+      "passed": true,
+      "overlap_pixels": 0,
+      "box": [
+        55,
+        796,
+        1865,
+        856
+      ]
+    },
+    {
+      "check": "fhd-protected-1",
+      "passed": true,
+      "overlap_pixels": 0,
+      "box": [
+        260,
+        748,
+        658,
+        796
+      ]
+    },
+    {
+      "check": "fhd-protected-2",
+      "passed": true,
+      "overlap_pixels": 0,
+      "box": [
+        0,
+        1052,
+        1920,
+        1074
+      ]
+    },
+    {
+      "check": "fhd-protected-3",
+      "passed": true,
+      "overlap_pixels": 0,
+      "box": [
+        6,
+        866,
+        431,
+        1046
+      ]
+    },
+    {
+      "check": "fhd-protected-4",
+      "passed": true,
+      "overlap_pixels": 0,
+      "box": [
+        445,
+        866,
+        870,
+        1046
+      ]
+    },
+    {
+      "check": "fhd-protected-5",
+      "passed": true,
+      "overlap_pixels": 0,
+      "box": [
+        884,
+        866,
+        1281,
+        1046
+      ]
+    },
+    {
+      "check": "fhd-protected-6",
+      "passed": true,
+      "overlap_pixels": 0,
+      "box": [
+        1295,
+        866,
+        1475,
+        1046
+      ]
+    },
+    {
+      "check": "fhd-protected-7",
+      "passed": true,
+      "overlap_pixels": 0,
+      "box": [
+        1489,
+        866,
+        1914,
+        1046
+      ]
+    },
+    {
+      "check": "fhd-combined-body-empty",
+      "passed": true,
+      "transparent_fraction": 0.980212976721149
+    },
+    {
+      "check": "fhd-actual-cap-tile-seams",
+      "passed": true,
+      "measurements": [
+        {
+          "x": 48,
+          "y": [
+            854,
+            860
+          ],
+          "difference": 3.375,
+          "limit": 12.5
+        },
+        {
+          "x": 304,
+          "y": [
+            854,
+            860
+          ],
+          "difference": 2.0833333333333335,
+          "limit": 12.5
+        },
+        {
+          "x": 560,
+          "y": [
+            854,
+            860
+          ],
+          "difference": 2.0833333333333335,
+          "limit": 12.5
+        },
+        {
+          "x": 816,
+          "y": [
+            854,
+            860
+          ],
+          "difference": 2.0833333333333335,
+          "limit": 12.5
+        },
+        {
+          "x": 1072,
+          "y": [
+            854,
+            860
+          ],
+          "difference": 2.0833333333333335,
+          "limit": 12.5
+        },
+        {
+          "x": 1328,
+          "y": [
+            854,
+            860
+          ],
+          "difference": 2.0833333333333335,
+          "limit": 12.5
+        },
+        {
+          "x": 1584,
+          "y": [
+            854,
+            860
+          ],
+          "difference": 2.0833333333333335,
+          "limit": 12.5
+        },
+        {
+          "x": 1840,
+          "y": [
+            854,
+            860
+          ],
+          "difference": 2.0833333333333335,
+          "limit": 12.5
+        },
+        {
+          "x": 1872,
+          "y": [
+            854,
+            860
+          ],
+          "difference": 2.25,
+          "limit": 12.5
+        },
+        {
+          "x": 48,
+          "y": [
+            860,
+            866
+          ],
+          "difference": 3.375,
+          "limit": 12.333333333333332
+        },
+        {
+          "x": 304,
+          "y": [
+            860,
+            866
+          ],
+          "difference": 3.375,
+          "limit": 12.333333333333332
+        },
+        {
+          "x": 560,
+          "y": [
+            860,
+            866
+          ],
+          "difference": 3.375,
+          "limit": 12.333333333333332
+        },
+        {
+          "x": 816,
+          "y": [
+            860,
+            866
+          ],
+          "difference": 3.375,
+          "limit": 12.333333333333332
+        },
+        {
+          "x": 1072,
+          "y": [
+            860,
+            866
+          ],
+          "difference": 3.375,
+          "limit": 12.333333333333332
+        },
+        {
+          "x": 1328,
+          "y": [
+            860,
+            866
+          ],
+          "difference": 3.375,
+          "limit": 12.333333333333332
+        },
+        {
+          "x": 1584,
+          "y": [
+            860,
+            866
+          ],
+          "difference": 3.375,
+          "limit": 12.333333333333332
+        },
+        {
+          "x": 1840,
+          "y": [
+            860,
+            866
+          ],
+          "difference": 3.375,
+          "limit": 12.333333333333332
+        },
+        {
+          "x": 1872,
+          "y": [
+            860,
+            866
+          ],
+          "difference": 2.25,
+          "limit": 12.333333333333332
+        }
+      ]
+    },
+    {
+      "check": "fhd-actual-corner-seams",
+      "passed": true,
+      "measurements": [
+        {
+          "corner": "surround_corner_tl",
+          "axis": "x",
+          "difference": 0.0,
+          "limit": 12.333333333333332
+        },
+        {
+          "corner": "surround_corner_tl",
+          "axis": "y",
+          "difference": 0.0,
+          "limit": 12.5
+        },
+        {
+          "corner": "surround_corner_tr",
+          "axis": "x",
+          "difference": 6.25,
+          "limit": 12.333333333333332
+        },
+        {
+          "corner": "surround_corner_tr",
+          "axis": "y",
+          "difference": 0.0,
+          "limit": 12.5
+        },
+        {
+          "corner": "surround_corner_bl",
+          "axis": "x",
+          "difference": 0.0,
+          "limit": 12.333333333333332
+        },
+        {
+          "corner": "surround_corner_bl",
+          "axis": "y",
+          "difference": 4.875,
+          "limit": 12.5
+        },
+        {
+          "corner": "surround_corner_br",
+          "axis": "x",
+          "difference": 6.25,
+          "limit": 12.333333333333332
+        },
+        {
+          "corner": "surround_corner_br",
+          "axis": "y",
+          "difference": 4.875,
+          "limit": 12.5
+        }
+      ]
+    },
+    {
+      "check": "fhd-actual-joint-rail-seams",
+      "passed": true,
+      "measurements": [
+        {
+          "x": 431,
+          "y": [
+            860,
+            866
+          ],
+          "difference": 6.375,
+          "limit": 12.333333333333332
+        },
+        {
+          "x": 445,
+          "y": [
+            860,
+            866
+          ],
+          "difference": 3.6666666666666665,
+          "limit": 12.333333333333332
+        },
+        {
+          "x": 870,
+          "y": [
+            860,
+            866
+          ],
+          "difference": 5.5,
+          "limit": 12.333333333333332
+        },
+        {
+          "x": 884,
+          "y": [
+            860,
+            866
+          ],
+          "difference": 5.25,
+          "limit": 12.333333333333332
+        },
+        {
+          "x": 1281,
+          "y": [
+            860,
+            866
+          ],
+          "difference": 0.6666666666666666,
+          "limit": 12.333333333333332
+        },
+        {
+          "x": 1295,
+          "y": [
+            860,
+            866
+          ],
+          "difference": 4.916666666666667,
+          "limit": 12.333333333333332
+        },
+        {
+          "x": 1475,
+          "y": [
+            860,
+            866
+          ],
+          "difference": 2.2083333333333335,
+          "limit": 12.333333333333332
+        },
+        {
+          "x": 1489,
+          "y": [
+            860,
+            866
+          ],
+          "difference": 5.666666666666667,
+          "limit": 12.333333333333332
+        },
+        {
+          "x": 431,
+          "y": [
+            1046,
+            1052
+          ],
+          "difference": 6.375,
+          "limit": 12.333333333333332
+        },
+        {
+          "x": 445,
+          "y": [
+            1046,
+            1052
+          ],
+          "difference": 3.6666666666666665,
+          "limit": 12.333333333333332
+        },
+        {
+          "x": 870,
+          "y": [
+            1046,
+            1052
+          ],
+          "difference": 5.5,
+          "limit": 12.333333333333332
+        },
+        {
+          "x": 884,
+          "y": [
+            1046,
+            1052
+          ],
+          "difference": 5.25,
+          "limit": 12.333333333333332
+        },
+        {
+          "x": 1281,
+          "y": [
+            1046,
+            1052
+          ],
+          "difference": 0.6666666666666666,
+          "limit": 12.333333333333332
+        },
+        {
+          "x": 1295,
+          "y": [
+            1046,
+            1052
+          ],
+          "difference": 4.916666666666667,
+          "limit": 12.333333333333332
+        },
+        {
+          "x": 1475,
+          "y": [
+            1046,
+            1052
+          ],
+          "difference": 2.2083333333333335,
+          "limit": 12.333333333333332
+        },
+        {
+          "x": 1489,
+          "y": [
+            1046,
+            1052
+          ],
+          "difference": 5.666666666666667,
+          "limit": 12.333333333333332
+        }
+      ]
+    },
+    {
+      "check": "fhd-outline-full-four-sides",
+      "passed": true,
+      "nonopaque": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "thickness": 6
+    },
+    {
+      "check": "fhd-no-pet-frame",
+      "passed": true
+    },
+    {
+      "check": "qhd-source-hash",
+      "passed": true
+    },
+    {
+      "check": "qhd-material-uniform-scales",
+      "passed": true,
+      "fits": [
+        {
+          "label": "rail",
+          "source_size": [
+            918,
+            80
+          ],
+          "uniform_scale": 0.1,
+          "resized_size": [
+            92,
+            8
+          ],
+          "rounding_error": [
+            0.19999999999998863,
+            0.0
+          ]
+        },
+        {
+          "label": "status",
+          "source_size": [
+            873,
+            88
+          ],
+          "uniform_scale": 0.2727272727272727,
+          "resized_size": [
+            238,
+            24
+          ],
+          "rounding_error": [
+            -0.09090909090906507,
+            0.0
+          ]
+        },
+        {
+          "label": "divider-post",
+          "source_size": [
+            100,
+            404
+          ],
+          "uniform_scale": 0.18,
+          "resized_size": [
+            18,
+            73
+          ],
+          "rounding_error": [
+            0.0,
+            0.28000000000000114
+          ]
+        },
+        {
+          "label": "divider-foot",
+          "source_size": [
+            100,
+            101
+          ],
+          "uniform_scale": 0.18,
+          "resized_size": [
+            18,
+            18
+          ],
+          "rounding_error": [
+            0.0,
+            -0.17999999999999972
+          ]
+        },
+        {
+          "label": "outer-wall",
+          "source_size": [
+            100,
+            404
+          ],
+          "uniform_scale": 0.08,
+          "resized_size": [
+            8,
+            32
+          ],
+          "rounding_error": [
+            0.0,
+            -0.3200000000000003
+          ]
+        },
+        {
+          "label": "round-stud",
+          "source_size": [
+            181,
+            181
+          ],
+          "uniform_scale": 0.055248618784530384,
+          "resized_size": [
+            10,
+            10
+          ],
+          "rounding_error": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "check": "qhd-alpha-band_cap_left",
+      "passed": true,
+      "different_pixels": 0
+    },
+    {
+      "check": "qhd-alpha-band_cap_right",
+      "passed": true,
+      "different_pixels": 0
+    },
+    {
+      "check": "qhd-alpha-band_fill",
+      "passed": true,
+      "different_pixels": 0
+    },
+    {
+      "check": "qhd-body-empty",
+      "passed": true
+    },
+    {
+      "check": "qhd-alpha-deck_cap_left",
+      "passed": true,
+      "different_pixels": 0
+    },
+    {
+      "check": "qhd-chat-background-deck_cap_left",
+      "passed": true,
+      "expected_rgba": [
+        26,
+        15,
+        11,
+        92
+      ]
+    },
+    {
+      "check": "qhd-status-fixed-deck_cap_left",
+      "passed": true,
+      "alpha_values": [
+        162,
+        255
+      ]
+    },
+    {
+      "check": "qhd-status-contrast-deck_cap_left",
+      "passed": true,
+      "luminance_range": 38.046
+    },
+    {
+      "check": "qhd-alpha-deck_cap_right",
+      "passed": true,
+      "different_pixels": 0
+    },
+    {
+      "check": "qhd-chat-background-deck_cap_right",
+      "passed": true,
+      "expected_rgba": [
+        26,
+        15,
+        11,
+        92
+      ]
+    },
+    {
+      "check": "qhd-status-fixed-deck_cap_right",
+      "passed": true,
+      "alpha_values": [
+        162,
+        255
+      ]
+    },
+    {
+      "check": "qhd-status-contrast-deck_cap_right",
+      "passed": true,
+      "luminance_range": 38.046
+    },
+    {
+      "check": "qhd-alpha-deck_fill",
+      "passed": true,
+      "different_pixels": 0
+    },
+    {
+      "check": "qhd-chat-background-deck_fill",
+      "passed": true,
+      "expected_rgba": [
+        26,
+        15,
+        11,
+        92
+      ]
+    },
+    {
+      "check": "qhd-status-fixed-deck_fill",
+      "passed": true,
+      "alpha_values": [
+        162,
+        255
+      ]
+    },
+    {
+      "check": "qhd-status-contrast-deck_fill",
+      "passed": true,
+      "luminance_range": 38.046
+    },
+    {
+      "check": "qhd-alpha-deck_joint",
+      "passed": true,
+      "different_pixels": 0
+    },
+    {
+      "check": "qhd-alpha-rivet",
+      "passed": true,
+      "different_pixels": 0
+    },
+    {
+      "check": "qhd-round-rivet",
+      "passed": true
+    },
+    {
+      "check": "qhd-alpha-surround_corner_tl",
+      "passed": true,
+      "different_pixels": 0
+    },
+    {
+      "check": "qhd-alpha-surround_corner_tr",
+      "passed": true,
+      "different_pixels": 0
+    },
+    {
+      "check": "qhd-alpha-surround_corner_bl",
+      "passed": true,
+      "different_pixels": 0
+    },
+    {
+      "check": "qhd-alpha-surround_corner_br",
+      "passed": true,
+      "different_pixels": 0
+    },
+    {
+      "check": "qhd-alpha-surround_edge_top",
+      "passed": true,
+      "different_pixels": 0
+    },
+    {
+      "check": "qhd-alpha-surround_edge_bottom",
+      "passed": true,
+      "different_pixels": 0
+    },
+    {
+      "check": "qhd-alpha-surround_edge_left",
+      "passed": true,
+      "different_pixels": 0
+    },
+    {
+      "check": "qhd-alpha-surround_edge_right",
+      "passed": true,
+      "different_pixels": 0
+    },
+    {
+      "check": "qhd-actual-status-filled",
+      "passed": true,
+      "box": [
+        0,
+        1410,
+        2560,
+        1434
+      ],
+      "alpha_values": [
+        162,
+        255
+      ]
+    },
+    {
+      "check": "qhd-crest-original-bytes",
+      "passed": true,
+      "sha256": "4ab89f49fc7bb58d08a69cf659f1e99d2775b2e3f930b44adbf9f822d6a02927"
+    },
+    {
+      "check": "qhd-crest-one-Lua-placement",
+      "passed": true
+    },
+    {
+      "check": "qhd-crest-source-70pct-and-alpha55",
+      "passed": true,
+      "resized_full_size": [
+        121,
+        160
+      ],
+      "visible_crop": [
+        0,
+        0,
+        85,
+        112
+      ],
+      "visible_fraction": [
+        0.7,
+        0.7
+      ],
+      "part_alpha_bbox": [
+        76,
+        48,
+        160,
+        160
+      ],
+      "source_pixels_match": true,
+      "inside_chat3_frame": true
+    },
+    {
+      "check": "qhd-actual-chat-background-chat1",
+      "passed": true,
+      "pixels": 125216,
+      "expected_rgba": [
+        26,
+        15,
+        11,
+        92
+      ],
+      "crest_pixels": 0
+    },
+    {
+      "check": "qhd-actual-chat-background-chat2",
+      "passed": true,
+      "pixels": 125216,
+      "expected_rgba": [
+        26,
+        15,
+        11,
+        92
+      ],
+      "crest_pixels": 0
+    },
+    {
+      "check": "qhd-actual-chat-background-chat3",
+      "passed": true,
+      "pixels": 118440,
+      "expected_rgba": [
+        26,
+        15,
+        11,
+        92
+      ],
+      "crest_pixels": 6776
+    },
+    {
+      "check": "qhd-Lua-outer",
+      "passed": true,
+      "actual": [
+        229,
+        1110,
+        2331,
+        1182
+      ]
+    },
+    {
+      "check": "qhd-Lua-frozen-bounds",
+      "passed": true
+    },
+    {
+      "check": "qhd-ornament-canvas-end_left",
+      "passed": true
+    },
+    {
+      "check": "qhd-ornament-padding-end_left",
+      "passed": true
+    },
+    {
+      "check": "qhd-ornament-box-end_left",
+      "passed": true,
+      "actual": [
+        0,
+        1110,
+        214,
+        1186
+      ],
+      "allowed": [
+        0,
+        1042,
+        214,
+        1210
+      ]
+    },
+    {
+      "check": "qhd-ornament-canvas-end_right",
+      "passed": true
+    },
+    {
+      "check": "qhd-ornament-padding-end_right",
+      "passed": true
+    },
+    {
+      "check": "qhd-ornament-box-end_right",
+      "passed": true,
+      "actual": [
+        2346,
+        1110,
+        2560,
+        1186
+      ],
+      "allowed": [
+        2346,
+        1042,
+        2560,
+        1210
+      ]
+    },
+    {
+      "check": "qhd-support-disjoint-left",
+      "passed": true,
+      "duplicate_pixels": 0
+    },
+    {
+      "check": "qhd-support-reconstructed-left",
+      "passed": true,
+      "rgba_different_pixels": 0
+    },
+    {
+      "check": "qhd-opaque-contact-left",
+      "passed": true,
+      "side_pixels": 72,
+      "connected_opaque_gap_rows": [
+        8,
+        8,
+        8,
+        7
+      ],
+      "gap_corner_alpha": [
+        249,
+        250,
+        252,
+        115
+      ]
+    },
+    {
+      "check": "qhd-chat-foot-left",
+      "passed": true,
+      "opaque_pixels": 228
+    },
+    {
+      "check": "qhd-support-disjoint-right",
+      "passed": true,
+      "duplicate_pixels": 0
+    },
+    {
+      "check": "qhd-support-reconstructed-right",
+      "passed": true,
+      "rgba_different_pixels": 0
+    },
+    {
+      "check": "qhd-opaque-contact-right",
+      "passed": true,
+      "side_pixels": 72,
+      "connected_opaque_gap_rows": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "gap_corner_alpha": [
+        244,
+        242,
+        248,
+        189
+      ]
+    },
+    {
+      "check": "qhd-chat-foot-right",
+      "passed": true,
+      "opaque_pixels": 229
+    },
+    {
+      "check": "qhd-protected-0",
+      "passed": true,
+      "overlap_pixels": 0,
+      "box": [
+        229,
+        1110,
+        2331,
+        1182
+      ]
+    },
+    {
+      "check": "qhd-protected-1",
+      "passed": true,
+      "overlap_pixels": 0,
+      "box": [
+        474,
+        1056,
+        936,
+        1112
+      ]
+    },
+    {
+      "check": "qhd-protected-2",
+      "passed": true,
+      "overlap_pixels": 0,
+      "box": [
+        0,
+        1410,
+        2560,
+        1434
+      ]
+    },
+    {
+      "check": "qhd-protected-3",
+      "passed": true,
+      "overlap_pixels": 0,
+      "box": [
+        8,
+        1194,
+        610,
+        1402
+      ]
+    },
+    {
+      "check": "qhd-protected-4",
+      "passed": true,
+      "overlap_pixels": 0,
+      "box": [
+        628,
+        1194,
+        1230,
+        1402
+      ]
+    },
+    {
+      "check": "qhd-protected-5",
+      "passed": true,
+      "overlap_pixels": 0,
+      "box": [
+        1248,
+        1194,
+        1706,
+        1402
+      ]
+    },
+    {
+      "check": "qhd-protected-6",
+      "passed": true,
+      "overlap_pixels": 0,
+      "box": [
+        1724,
+        1194,
+        1932,
+        1402
+      ]
+    },
+    {
+      "check": "qhd-protected-7",
+      "passed": true,
+      "overlap_pixels": 0,
+      "box": [
+        1950,
+        1194,
+        2552,
+        1402
+      ]
+    },
+    {
+      "check": "qhd-combined-body-empty",
+      "passed": true,
+      "transparent_fraction": 0.9447372561359345
+    },
+    {
+      "check": "qhd-actual-cap-tile-seams",
+      "passed": true,
+      "measurements": [
+        {
+          "x": 64,
+          "y": [
+            1178,
+            1186
+          ],
+          "difference": 0.5625,
+          "limit": 12.25
+        },
+        {
+          "x": 320,
+          "y": [
+            1178,
+            1186
+          ],
+          "difference": 1.75,
+          "limit": 12.25
+        },
+        {
+          "x": 576,
+          "y": [
+            1178,
+            1186
+          ],
+          "difference": 1.75,
+          "limit": 12.25
+        },
+        {
+          "x": 832,
+          "y": [
+            1178,
+            1186
+          ],
+          "difference": 1.75,
+          "limit": 12.25
+        },
+        {
+          "x": 1088,
+          "y": [
+            1178,
+            1186
+          ],
+          "difference": 1.75,
+          "limit": 12.25
+        },
+        {
+          "x": 1344,
+          "y": [
+            1178,
+            1186
+          ],
+          "difference": 1.75,
+          "limit": 12.25
+        },
+        {
+          "x": 1600,
+          "y": [
+            1178,
+            1186
+          ],
+          "difference": 1.75,
+          "limit": 12.25
+        },
+        {
+          "x": 1856,
+          "y": [
+            1178,
+            1186
+          ],
+          "difference": 1.75,
+          "limit": 12.25
+        },
+        {
+          "x": 2112,
+          "y": [
+            1178,
+            1186
+          ],
+          "difference": 1.75,
+          "limit": 12.25
+        },
+        {
+          "x": 2368,
+          "y": [
+            1178,
+            1186
+          ],
+          "difference": 0.5625,
+          "limit": 12.25
+        },
+        {
+          "x": 2496,
+          "y": [
+            1178,
+            1186
+          ],
+          "difference": 0.5625,
+          "limit": 12.25
+        },
+        {
+          "x": 64,
+          "y": [
+            1186,
+            1194
+          ],
+          "difference": 0.5625,
+          "limit": 12.375
+        },
+        {
+          "x": 320,
+          "y": [
+            1186,
+            1194
+          ],
+          "difference": 0.5625,
+          "limit": 12.375
+        },
+        {
+          "x": 576,
+          "y": [
+            1186,
+            1194
+          ],
+          "difference": 0.5625,
+          "limit": 12.375
+        },
+        {
+          "x": 832,
+          "y": [
+            1186,
+            1194
+          ],
+          "difference": 0.5625,
+          "limit": 12.375
+        },
+        {
+          "x": 1088,
+          "y": [
+            1186,
+            1194
+          ],
+          "difference": 0.5625,
+          "limit": 12.375
+        },
+        {
+          "x": 1344,
+          "y": [
+            1186,
+            1194
+          ],
+          "difference": 0.5625,
+          "limit": 12.375
+        },
+        {
+          "x": 1600,
+          "y": [
+            1186,
+            1194
+          ],
+          "difference": 0.5625,
+          "limit": 12.375
+        },
+        {
+          "x": 1856,
+          "y": [
+            1186,
+            1194
+          ],
+          "difference": 0.5625,
+          "limit": 12.375
+        },
+        {
+          "x": 2112,
+          "y": [
+            1186,
+            1194
+          ],
+          "difference": 0.5625,
+          "limit": 12.375
+        },
+        {
+          "x": 2368,
+          "y": [
+            1186,
+            1194
+          ],
+          "difference": 0.5625,
+          "limit": 12.375
+        },
+        {
+          "x": 2496,
+          "y": [
+            1186,
+            1194
+          ],
+          "difference": 0.5625,
+          "limit": 12.375
+        }
+      ]
+    },
+    {
+      "check": "qhd-actual-corner-seams",
+      "passed": true,
+      "measurements": [
+        {
+          "corner": "surround_corner_tl",
+          "axis": "x",
+          "difference": 0.0,
+          "limit": 12.375
+        },
+        {
+          "corner": "surround_corner_tl",
+          "axis": "y",
+          "difference": 0.0,
+          "limit": 12.5
+        },
+        {
+          "corner": "surround_corner_tr",
+          "axis": "x",
+          "difference": 4.46875,
+          "limit": 12.375
+        },
+        {
+          "corner": "surround_corner_tr",
+          "axis": "y",
+          "difference": 0.0,
+          "limit": 12.5
+        },
+        {
+          "corner": "surround_corner_bl",
+          "axis": "x",
+          "difference": 0.0,
+          "limit": 12.375
+        },
+        {
+          "corner": "surround_corner_bl",
+          "axis": "y",
+          "difference": 4.90625,
+          "limit": 12.5
+        },
+        {
+          "corner": "surround_corner_br",
+          "axis": "x",
+          "difference": 4.46875,
+          "limit": 12.375
+        },
+        {
+          "corner": "surround_corner_br",
+          "axis": "y",
+          "difference": 4.90625,
+          "limit": 12.5
+        }
+      ]
+    },
+    {
+      "check": "qhd-actual-joint-rail-seams",
+      "passed": true,
+      "measurements": [
+        {
+          "x": 610,
+          "y": [
+            1186,
+            1194
+          ],
+          "difference": 3.15625,
+          "limit": 12.375
+        },
+        {
+          "x": 628,
+          "y": [
+            1186,
+            1194
+          ],
+          "difference": 2.65625,
+          "limit": 12.375
+        },
+        {
+          "x": 1230,
+          "y": [
+            1186,
+            1194
+          ],
+          "difference": 2.8125,
+          "limit": 12.375
+        },
+        {
+          "x": 1248,
+          "y": [
+            1186,
+            1194
+          ],
+          "difference": 3.28125,
+          "limit": 12.375
+        },
+        {
+          "x": 1706,
+          "y": [
+            1186,
+            1194
+          ],
+          "difference": 3.34375,
+          "limit": 12.375
+        },
+        {
+          "x": 1724,
+          "y": [
+            1186,
+            1194
+          ],
+          "difference": 2.03125,
+          "limit": 12.375
+        },
+        {
+          "x": 1932,
+          "y": [
+            1186,
+            1194
+          ],
+          "difference": 3.5,
+          "limit": 12.375
+        },
+        {
+          "x": 1950,
+          "y": [
+            1186,
+            1194
+          ],
+          "difference": 3.5,
+          "limit": 12.375
+        },
+        {
+          "x": 610,
+          "y": [
+            1402,
+            1410
+          ],
+          "difference": 3.15625,
+          "limit": 12.375
+        },
+        {
+          "x": 628,
+          "y": [
+            1402,
+            1410
+          ],
+          "difference": 2.65625,
+          "limit": 12.375
+        },
+        {
+          "x": 1230,
+          "y": [
+            1402,
+            1410
+          ],
+          "difference": 2.8125,
+          "limit": 12.375
+        },
+        {
+          "x": 1248,
+          "y": [
+            1402,
+            1410
+          ],
+          "difference": 3.28125,
+          "limit": 12.375
+        },
+        {
+          "x": 1706,
+          "y": [
+            1402,
+            1410
+          ],
+          "difference": 3.34375,
+          "limit": 12.375
+        },
+        {
+          "x": 1724,
+          "y": [
+            1402,
+            1410
+          ],
+          "difference": 2.03125,
+          "limit": 12.375
+        },
+        {
+          "x": 1932,
+          "y": [
+            1402,
+            1410
+          ],
+          "difference": 3.5,
+          "limit": 12.375
+        },
+        {
+          "x": 1950,
+          "y": [
+            1402,
+            1410
+          ],
+          "difference": 3.5,
+          "limit": 12.375
+        }
+      ]
+    },
+    {
+      "check": "qhd-outline-full-four-sides",
+      "passed": true,
+      "nonopaque": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "thickness": 8
+    },
+    {
+      "check": "qhd-no-pet-frame",
+      "passed": true
+    },
+    {
+      "check": "uhd-source-hash",
+      "passed": true
+    },
+    {
+      "check": "uhd-material-uniform-scales",
+      "passed": true,
+      "fits": [
+        {
+          "label": "rail",
+          "source_size": [
+            918,
+            75
+          ],
+          "uniform_scale": 0.16,
+          "resized_size": [
+            147,
+            12
+          ],
+          "rounding_error": [
+            0.12000000000000455,
+            0.0
+          ]
+        },
+        {
+          "label": "status",
+          "source_size": [
+            874,
+            90
+          ],
+          "uniform_scale": 0.3111111111111111,
+          "resized_size": [
+            272,
+            28
+          ],
+          "rounding_error": [
+            0.08888888888890278,
+            0.0
+          ]
+        },
+        {
+          "label": "divider-post",
+          "source_size": [
+            107,
+            408
+          ],
+          "uniform_scale": 0.24299065420560748,
+          "resized_size": [
+            26,
+            99
+          ],
+          "rounding_error": [
+            0.0,
+            -0.1401869158878526
+          ]
+        },
+        {
+          "label": "divider-foot",
+          "source_size": [
+            107,
+            102
+          ],
+          "uniform_scale": 0.24299065420560748,
+          "resized_size": [
+            26,
+            25
+          ],
+          "rounding_error": [
+            0.0,
+            0.21495327102803685
+          ]
+        },
+        {
+          "label": "outer-wall",
+          "source_size": [
+            107,
+            408
+          ],
+          "uniform_scale": 0.11214953271028037,
+          "resized_size": [
+            12,
+            46
+          ],
+          "rounding_error": [
+            0.0,
+            0.24299065420560595
+          ]
+        },
+        {
+          "label": "round-stud",
+          "source_size": [
+            181,
+            181
+          ],
+          "uniform_scale": 0.08839779005524862,
+          "resized_size": [
+            16,
+            16
+          ],
+          "rounding_error": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "check": "uhd-alpha-band_cap_left",
+      "passed": true,
+      "different_pixels": 0
+    },
+    {
+      "check": "uhd-alpha-band_cap_right",
+      "passed": true,
+      "different_pixels": 0
+    },
+    {
+      "check": "uhd-alpha-band_fill",
+      "passed": true,
+      "different_pixels": 0
+    },
+    {
+      "check": "uhd-body-empty",
+      "passed": true
+    },
+    {
+      "check": "uhd-alpha-deck_cap_left",
+      "passed": true,
+      "different_pixels": 0
+    },
+    {
+      "check": "uhd-chat-background-deck_cap_left",
+      "passed": true,
+      "expected_rgba": [
+        26,
+        15,
+        11,
+        92
+      ]
+    },
+    {
+      "check": "uhd-status-fixed-deck_cap_left",
+      "passed": true,
+      "alpha_values": [
+        162,
+        255
+      ]
+    },
+    {
+      "check": "uhd-status-contrast-deck_cap_left",
+      "passed": true,
+      "luminance_range": 37.626
+    },
+    {
+      "check": "uhd-alpha-deck_cap_right",
+      "passed": true,
+      "different_pixels": 0
+    },
+    {
+      "check": "uhd-chat-background-deck_cap_right",
+      "passed": true,
+      "expected_rgba": [
+        26,
+        15,
+        11,
+        92
+      ]
+    },
+    {
+      "check": "uhd-status-fixed-deck_cap_right",
+      "passed": true,
+      "alpha_values": [
+        162,
+        255
+      ]
+    },
+    {
+      "check": "uhd-status-contrast-deck_cap_right",
+      "passed": true,
+      "luminance_range": 37.626
+    },
+    {
+      "check": "uhd-alpha-deck_fill",
+      "passed": true,
+      "different_pixels": 0
+    },
+    {
+      "check": "uhd-chat-background-deck_fill",
+      "passed": true,
+      "expected_rgba": [
+        26,
+        15,
+        11,
+        92
+      ]
+    },
+    {
+      "check": "uhd-status-fixed-deck_fill",
+      "passed": true,
+      "alpha_values": [
+        162,
+        255
+      ]
+    },
+    {
+      "check": "uhd-status-contrast-deck_fill",
+      "passed": true,
+      "luminance_range": 37.626
+    },
+    {
+      "check": "uhd-alpha-deck_joint",
+      "passed": true,
+      "different_pixels": 0
+    },
+    {
+      "check": "uhd-alpha-rivet",
+      "passed": true,
+      "different_pixels": 0
+    },
+    {
+      "check": "uhd-round-rivet",
+      "passed": true
+    },
+    {
+      "check": "uhd-alpha-surround_corner_tl",
+      "passed": true,
+      "different_pixels": 0
+    },
+    {
+      "check": "uhd-alpha-surround_corner_tr",
+      "passed": true,
+      "different_pixels": 0
+    },
+    {
+      "check": "uhd-alpha-surround_corner_bl",
+      "passed": true,
+      "different_pixels": 0
+    },
+    {
+      "check": "uhd-alpha-surround_corner_br",
+      "passed": true,
+      "different_pixels": 0
+    },
+    {
+      "check": "uhd-alpha-surround_edge_top",
+      "passed": true,
+      "different_pixels": 0
+    },
+    {
+      "check": "uhd-alpha-surround_edge_bottom",
+      "passed": true,
+      "different_pixels": 0
+    },
+    {
+      "check": "uhd-alpha-surround_edge_left",
+      "passed": true,
+      "different_pixels": 0
+    },
+    {
+      "check": "uhd-alpha-surround_edge_right",
+      "passed": true,
+      "different_pixels": 0
+    },
+    {
+      "check": "uhd-actual-status-filled",
+      "passed": true,
+      "box": [
+        0,
+        2124,
+        3840,
+        2152
+      ],
+      "alpha_values": [
+        162,
+        255
+      ]
+    },
+    {
+      "check": "uhd-crest-original-bytes",
+      "passed": true,
+      "sha256": "742babb61e5df5b0ce01b97446770fea4ffdaf1edf1f779ae304bd46438d0f1f"
+    },
+    {
+      "check": "uhd-crest-one-Lua-placement",
+      "passed": true
+    },
+    {
+      "check": "uhd-crest-source-70pct-and-alpha55",
+      "passed": true,
+      "resized_full_size": [
+        169,
+        224
+      ],
+      "visible_crop": [
+        0,
+        0,
+        118,
+        157
+      ],
+      "visible_fraction": [
+        0.7,
+        0.7
+      ],
+      "part_alpha_bbox": [
+        108,
+        67,
+        224,
+        224
+      ],
+      "source_pixels_match": true,
+      "inside_chat3_frame": true
+    },
+    {
+      "check": "uhd-actual-chat-background-chat1",
+      "passed": true,
+      "pixels": 260120,
+      "expected_rgba": [
+        26,
+        15,
+        11,
+        92
+      ],
+      "crest_pixels": 0
+    },
+    {
+      "check": "uhd-actual-chat-background-chat2",
+      "passed": true,
+      "pixels": 260120,
+      "expected_rgba": [
+        26,
+        15,
+        11,
+        92
+      ],
+      "crest_pixels": 0
+    },
+    {
+      "check": "uhd-actual-chat-background-chat3",
+      "passed": true,
+      "pixels": 247040,
+      "expected_rgba": [
+        26,
+        15,
+        11,
+        92
+      ],
+      "crest_pixels": 13080
+    },
+    {
+      "check": "uhd-Lua-outer",
+      "passed": true,
+      "actual": [
+        433,
+        1712,
+        3407,
+        1816
+      ]
+    },
+    {
+      "check": "uhd-Lua-frozen-bounds",
+      "passed": true
+    },
+    {
+      "check": "uhd-ornament-canvas-end_left",
+      "passed": true
+    },
+    {
+      "check": "uhd-ornament-padding-end_left",
+      "passed": true
+    },
+    {
+      "check": "uhd-ornament-box-end_left",
+      "passed": true,
+      "actual": [
+        0,
+        1716,
+        320,
+        1820
+      ],
+      "allowed": [
+        0,
+        1616,
+        320,
+        1856
+      ]
+    },
+    {
+      "check": "uhd-ornament-canvas-end_right",
+      "passed": true
+    },
+    {
+      "check": "uhd-ornament-padding-end_right",
+      "passed": true
+    },
+    {
+      "check": "uhd-ornament-box-end_right",
+      "passed": true,
+      "actual": [
+        3520,
+        1714,
+        3840,
+        1820
+      ],
+      "allowed": [
+        3520,
+        1616,
+        3840,
+        1856
+      ]
+    },
+    {
+      "check": "uhd-support-disjoint-left",
+      "passed": true,
+      "duplicate_pixels": 0
+    },
+    {
+      "check": "uhd-support-reconstructed-left",
+      "passed": true,
+      "rgba_different_pixels": 0
+    },
+    {
+      "check": "uhd-opaque-contact-left",
+      "passed": true,
+      "side_pixels": 100,
+      "connected_opaque_gap_rows": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "gap_corner_alpha": [
+        251,
+        248,
+        252,
+        221
+      ]
+    },
+    {
+      "check": "uhd-chat-foot-left",
+      "passed": true,
+      "opaque_pixels": 433
+    },
+    {
+      "check": "uhd-support-disjoint-right",
+      "passed": true,
+      "duplicate_pixels": 0
+    },
+    {
+      "check": "uhd-support-reconstructed-right",
+      "passed": true,
+      "rgba_different_pixels": 0
+    },
+    {
+      "check": "uhd-opaque-contact-right",
+      "passed": true,
+      "side_pixels": 102,
+      "connected_opaque_gap_rows": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "gap_corner_alpha": [
+        232,
+        230,
+        234,
+        154
+      ]
+    },
+    {
+      "check": "uhd-chat-foot-right",
+      "passed": true,
+      "opaque_pixels": 433
+    },
+    {
+      "check": "uhd-protected-0",
+      "passed": true,
+      "overlap_pixels": 0,
+      "box": [
+        433,
+        1712,
+        3407,
+        1816
+      ]
+    },
+    {
+      "check": "uhd-protected-1",
+      "passed": true,
+      "overlap_pixels": 0,
+      "box": [
+        760,
+        1636,
+        1414,
+        1716
+      ]
+    },
+    {
+      "check": "uhd-protected-2",
+      "passed": true,
+      "overlap_pixels": 0,
+      "box": [
+        0,
+        2124,
+        3840,
+        2152
+      ]
+    },
+    {
+      "check": "uhd-protected-3",
+      "passed": true,
+      "overlap_pixels": 0,
+      "box": [
+        12,
+        1832,
+        941,
+        2112
+      ]
+    },
+    {
+      "check": "uhd-protected-4",
+      "passed": true,
+      "overlap_pixels": 0,
+      "box": [
+        967,
+        1832,
+        1896,
+        2112
+      ]
+    },
+    {
+      "check": "uhd-protected-5",
+      "passed": true,
+      "overlap_pixels": 0,
+      "box": [
+        1922,
+        1832,
+        2567,
+        2112
+      ]
+    },
+    {
+      "check": "uhd-protected-6",
+      "passed": true,
+      "overlap_pixels": 0,
+      "box": [
+        2593,
+        1832,
+        2873,
+        2112
+      ]
+    },
+    {
+      "check": "uhd-protected-7",
+      "passed": true,
+      "overlap_pixels": 0,
+      "box": [
+        2899,
+        1832,
+        3828,
+        2112
+      ]
+    },
+    {
+      "check": "uhd-combined-body-empty",
+      "passed": true,
+      "transparent_fraction": 0.9355114295401417
+    },
+    {
+      "check": "uhd-actual-cap-tile-seams",
+      "passed": true,
+      "measurements": [
+        {
+          "x": 96,
+          "y": [
+            1808,
+            1820
+          ],
+          "difference": 3.2291666666666665,
+          "limit": 13.875
+        },
+        {
+          "x": 352,
+          "y": [
+            1808,
+            1820
+          ],
+          "difference": 3.2291666666666665,
+          "limit": 13.875
+        },
+        {
+          "x": 608,
+          "y": [
+            1808,
+            1820
+          ],
+          "difference": 4.854166666666667,
+          "limit": 13.875
+        },
+        {
+          "x": 864,
+          "y": [
+            1808,
+            1820
+          ],
+          "difference": 4.854166666666667,
+          "limit": 13.875
+        },
+        {
+          "x": 1120,
+          "y": [
+            1808,
+            1820
+          ],
+          "difference": 4.854166666666667,
+          "limit": 13.875
+        },
+        {
+          "x": 1376,
+          "y": [
+            1808,
+            1820
+          ],
+          "difference": 4.854166666666667,
+          "limit": 13.875
+        },
+        {
+          "x": 1632,
+          "y": [
+            1808,
+            1820
+          ],
+          "difference": 4.854166666666667,
+          "limit": 13.875
+        },
+        {
+          "x": 1888,
+          "y": [
+            1808,
+            1820
+          ],
+          "difference": 4.854166666666667,
+          "limit": 13.875
+        },
+        {
+          "x": 2144,
+          "y": [
+            1808,
+            1820
+          ],
+          "difference": 4.854166666666667,
+          "limit": 13.875
+        },
+        {
+          "x": 2400,
+          "y": [
+            1808,
+            1820
+          ],
+          "difference": 4.854166666666667,
+          "limit": 13.875
+        },
+        {
+          "x": 2656,
+          "y": [
+            1808,
+            1820
+          ],
+          "difference": 4.854166666666667,
+          "limit": 13.875
+        },
+        {
+          "x": 2912,
+          "y": [
+            1808,
+            1820
+          ],
+          "difference": 4.854166666666667,
+          "limit": 13.875
+        },
+        {
+          "x": 3168,
+          "y": [
+            1808,
+            1820
+          ],
+          "difference": 4.854166666666667,
+          "limit": 13.875
+        },
+        {
+          "x": 3424,
+          "y": [
+            1808,
+            1820
+          ],
+          "difference": 3.2291666666666665,
+          "limit": 13.875
+        },
+        {
+          "x": 3680,
+          "y": [
+            1808,
+            1820
+          ],
+          "difference": 3.2291666666666665,
+          "limit": 13.875
+        },
+        {
+          "x": 3744,
+          "y": [
+            1808,
+            1820
+          ],
+          "difference": 3.2291666666666665,
+          "limit": 13.875
+        },
+        {
+          "x": 96,
+          "y": [
+            1820,
+            1832
+          ],
+          "difference": 3.2291666666666665,
+          "limit": 13.708333333333332
+        },
+        {
+          "x": 352,
+          "y": [
+            1820,
+            1832
+          ],
+          "difference": 3.2291666666666665,
+          "limit": 13.708333333333332
+        },
+        {
+          "x": 608,
+          "y": [
+            1820,
+            1832
+          ],
+          "difference": 3.2291666666666665,
+          "limit": 13.708333333333332
+        },
+        {
+          "x": 864,
+          "y": [
+            1820,
+            1832
+          ],
+          "difference": 3.2291666666666665,
+          "limit": 13.708333333333332
+        },
+        {
+          "x": 1120,
+          "y": [
+            1820,
+            1832
+          ],
+          "difference": 3.2291666666666665,
+          "limit": 13.708333333333332
+        },
+        {
+          "x": 1376,
+          "y": [
+            1820,
+            1832
+          ],
+          "difference": 3.2291666666666665,
+          "limit": 13.708333333333332
+        },
+        {
+          "x": 1632,
+          "y": [
+            1820,
+            1832
+          ],
+          "difference": 3.2291666666666665,
+          "limit": 13.708333333333332
+        },
+        {
+          "x": 1888,
+          "y": [
+            1820,
+            1832
+          ],
+          "difference": 3.2291666666666665,
+          "limit": 13.708333333333332
+        },
+        {
+          "x": 2144,
+          "y": [
+            1820,
+            1832
+          ],
+          "difference": 3.2291666666666665,
+          "limit": 13.708333333333332
+        },
+        {
+          "x": 2400,
+          "y": [
+            1820,
+            1832
+          ],
+          "difference": 3.2291666666666665,
+          "limit": 13.708333333333332
+        },
+        {
+          "x": 2656,
+          "y": [
+            1820,
+            1832
+          ],
+          "difference": 3.2291666666666665,
+          "limit": 13.708333333333332
+        },
+        {
+          "x": 2912,
+          "y": [
+            1820,
+            1832
+          ],
+          "difference": 3.2291666666666665,
+          "limit": 13.708333333333332
+        },
+        {
+          "x": 3168,
+          "y": [
+            1820,
+            1832
+          ],
+          "difference": 3.2291666666666665,
+          "limit": 13.708333333333332
+        },
+        {
+          "x": 3424,
+          "y": [
+            1820,
+            1832
+          ],
+          "difference": 3.2291666666666665,
+          "limit": 13.708333333333332
+        },
+        {
+          "x": 3680,
+          "y": [
+            1820,
+            1832
+          ],
+          "difference": 3.2291666666666665,
+          "limit": 13.708333333333332
+        },
+        {
+          "x": 3744,
+          "y": [
+            1820,
+            1832
+          ],
+          "difference": 3.2291666666666665,
+          "limit": 13.708333333333332
+        }
+      ]
+    },
+    {
+      "check": "uhd-actual-corner-seams",
+      "passed": true,
+      "measurements": [
+        {
+          "corner": "surround_corner_tl",
+          "axis": "x",
+          "difference": 0.0,
+          "limit": 13.75
+        },
+        {
+          "corner": "surround_corner_tl",
+          "axis": "y",
+          "difference": 0.0,
+          "limit": 13.75
+        },
+        {
+          "corner": "surround_corner_tr",
+          "axis": "x",
+          "difference": 4.4375,
+          "limit": 13.75
+        },
+        {
+          "corner": "surround_corner_tr",
+          "axis": "y",
+          "difference": 0.0,
+          "limit": 13.75
+        },
+        {
+          "corner": "surround_corner_bl",
+          "axis": "x",
+          "difference": 0.0,
+          "limit": 13.75
+        },
+        {
+          "corner": "surround_corner_bl",
+          "axis": "y",
+          "difference": 4.75,
+          "limit": 13.708333333333332
+        },
+        {
+          "corner": "surround_corner_br",
+          "axis": "x",
+          "difference": 4.4375,
+          "limit": 13.75
+        },
+        {
+          "corner": "surround_corner_br",
+          "axis": "y",
+          "difference": 4.75,
+          "limit": 13.708333333333332
+        }
+      ]
+    },
+    {
+      "check": "uhd-actual-joint-rail-seams",
+      "passed": true,
+      "measurements": [
+        {
+          "x": 941,
+          "y": [
+            1820,
+            1832
+          ],
+          "difference": 3.7291666666666665,
+          "limit": 13.708333333333332
+        },
+        {
+          "x": 967,
+          "y": [
+            1820,
+            1832
+          ],
+          "difference": 4.375,
+          "limit": 13.708333333333332
+        },
+        {
+          "x": 1896,
+          "y": [
+            1820,
+            1832
+          ],
+          "difference": 2.75,
+          "limit": 13.708333333333332
+        },
+        {
+          "x": 1922,
+          "y": [
+            1820,
+            1832
+          ],
+          "difference": 3.0416666666666665,
+          "limit": 13.708333333333332
+        },
+        {
+          "x": 2567,
+          "y": [
+            1820,
+            1832
+          ],
+          "difference": 3.4791666666666665,
+          "limit": 13.708333333333332
+        },
+        {
+          "x": 2593,
+          "y": [
+            1820,
+            1832
+          ],
+          "difference": 5.020833333333333,
+          "limit": 13.708333333333332
+        },
+        {
+          "x": 2873,
+          "y": [
+            1820,
+            1832
+          ],
+          "difference": 3.4375,
+          "limit": 13.708333333333332
+        },
+        {
+          "x": 2899,
+          "y": [
+            1820,
+            1832
+          ],
+          "difference": 5.020833333333333,
+          "limit": 13.708333333333332
+        },
+        {
+          "x": 941,
+          "y": [
+            2112,
+            2124
+          ],
+          "difference": 3.7291666666666665,
+          "limit": 13.75
+        },
+        {
+          "x": 967,
+          "y": [
+            2112,
+            2124
+          ],
+          "difference": 4.375,
+          "limit": 13.75
+        },
+        {
+          "x": 1896,
+          "y": [
+            2112,
+            2124
+          ],
+          "difference": 2.75,
+          "limit": 13.75
+        },
+        {
+          "x": 1922,
+          "y": [
+            2112,
+            2124
+          ],
+          "difference": 3.0416666666666665,
+          "limit": 13.75
+        },
+        {
+          "x": 2567,
+          "y": [
+            2112,
+            2124
+          ],
+          "difference": 3.4791666666666665,
+          "limit": 13.75
+        },
+        {
+          "x": 2593,
+          "y": [
+            2112,
+            2124
+          ],
+          "difference": 5.020833333333333,
+          "limit": 13.75
+        },
+        {
+          "x": 2873,
+          "y": [
+            2112,
+            2124
+          ],
+          "difference": 3.4375,
+          "limit": 13.75
+        },
+        {
+          "x": 2899,
+          "y": [
+            2112,
+            2124
+          ],
+          "difference": 5.020833333333333,
+          "limit": 13.75
+        }
+      ]
+    },
+    {
+      "check": "uhd-outline-full-four-sides",
+      "passed": true,
+      "nonopaque": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "thickness": 12
+    },
+    {
+      "check": "uhd-no-pet-frame",
+      "passed": true
+    },
+    {
+      "check": "other-themes-Lua-presets",
+      "passed": true,
+      "mismatches": [],
+      "files": 758
+    },
+    {
+      "check": "fhd-common-alpha-deck_fill",
+      "passed": true,
+      "groups": {
+        "bed460086471670636ed145cf0ddca5da346a6482e11e9af085470b7b4458672": [
+          "devil",
+          "orc",
+          "tauren"
+        ],
+        "5a8b855b5a73ba2381f7093c276af04a014218c6ff53877ca13f40ca58186bb6": [
+          "alliance",
+          "horde",
+          "human",
+          "dwarf",
+          "gnome",
+          "nightelf",
+          "troll",
+          "undead",
+          "skyborne",
+          "skyborne-horde"
+        ]
+      }
+    },
+    {
+      "check": "fhd-common-alpha-deck_joint",
+      "passed": true,
+      "groups": {
+        "c552b656fdb7531eb9438e3b9808099e3aa6ffb913da5f91687a4d15920a7635": [
+          "devil",
+          "alliance",
+          "horde",
+          "human",
+          "dwarf",
+          "gnome",
+          "nightelf",
+          "orc",
+          "troll",
+          "undead",
+          "skyborne",
+          "skyborne-horde"
+        ],
+        "3d758b7c82c3d758b414ab0debdb12ccd271c2a05f5bcc9d36c9688b2b34e120": [
+          "tauren"
+        ]
+      }
+    },
+    {
+      "check": "fhd-common-alpha-rivet",
+      "passed": true,
+      "groups": {
+        "aa8e8c700f3479443e2a4cdcf9f165a293038de5e3a213107dcc19b45e1e640a": [
+          "devil",
+          "alliance",
+          "horde",
+          "human",
+          "dwarf",
+          "gnome",
+          "nightelf",
+          "orc",
+          "tauren",
+          "troll",
+          "undead",
+          "skyborne",
+          "skyborne-horde"
+        ]
+      }
+    },
+    {
+      "check": "fhd-common-alpha-surround_edge_top",
+      "passed": true,
+      "groups": {
+        "05ff0ed087ee3574b855c183c8cba21b7316f5be668ede6732ca9087c3106e00": [
+          "devil",
+          "alliance",
+          "horde",
+          "human",
+          "dwarf",
+          "gnome",
+          "nightelf",
+          "orc",
+          "tauren",
+          "troll",
+          "undead",
+          "skyborne",
+          "skyborne-horde"
+        ]
+      }
+    },
+    {
+      "check": "fhd-common-alpha-surround_edge_left",
+      "passed": true,
+      "groups": {
+        "b4cc7bce0639b4c6d4c463d06b7ba62c2e35514c3f87082832b838a910a94c9b": [
+          "devil",
+          "alliance",
+          "horde",
+          "human",
+          "dwarf",
+          "gnome",
+          "nightelf",
+          "orc",
+          "tauren",
+          "troll",
+          "undead",
+          "skyborne",
+          "skyborne-horde"
+        ]
+      }
+    },
+    {
+      "check": "qhd-common-alpha-deck_fill",
+      "passed": true,
+      "groups": {
+        "ee1e2640bba97929fb636513b9a4dd1f72bd8071a82dbb158d25abe7eea464b7": [
+          "devil",
+          "orc",
+          "tauren"
+        ],
+        "8b83df29df05aedaa5de0f92aa87d0a84ba83d503c1835420a2d139af08af5d1": [
+          "alliance",
+          "horde",
+          "human",
+          "dwarf",
+          "gnome",
+          "nightelf",
+          "troll",
+          "undead",
+          "skyborne",
+          "skyborne-horde"
+        ]
+      }
+    },
+    {
+      "check": "qhd-common-alpha-deck_joint",
+      "passed": true,
+      "groups": {
+        "38422fe39e9486c4e4bbcc3160f6d962d88dc8cbbfb82e9dc11bc60fbb75ebc8": [
+          "devil",
+          "alliance",
+          "horde",
+          "human",
+          "dwarf",
+          "gnome",
+          "nightelf",
+          "orc",
+          "troll",
+          "undead",
+          "skyborne",
+          "skyborne-horde"
+        ],
+        "0979fa17fe257f7f53ecb57e296901cef0ee8809a11135cbb9ce2d2fbbdb80fa": [
+          "tauren"
+        ]
+      }
+    },
+    {
+      "check": "qhd-common-alpha-rivet",
+      "passed": true,
+      "groups": {
+        "14ed758777ced8dddc300b0ea190c01c151a9f4053187a0fc023581c5de5e23c": [
+          "devil",
+          "alliance",
+          "horde",
+          "human",
+          "dwarf",
+          "gnome",
+          "nightelf",
+          "orc",
+          "tauren",
+          "troll",
+          "undead",
+          "skyborne",
+          "skyborne-horde"
+        ]
+      }
+    },
+    {
+      "check": "qhd-common-alpha-surround_edge_top",
+      "passed": true,
+      "groups": {
+        "9f56cda75fefeab90f6fa5d5ddc9601544b121732c5ecccab32e631060453a5d": [
+          "devil",
+          "alliance",
+          "horde",
+          "human",
+          "dwarf",
+          "gnome",
+          "nightelf",
+          "orc",
+          "tauren",
+          "troll",
+          "undead",
+          "skyborne",
+          "skyborne-horde"
+        ]
+      }
+    },
+    {
+      "check": "qhd-common-alpha-surround_edge_left",
+      "passed": true,
+      "groups": {
+        "9f56cda75fefeab90f6fa5d5ddc9601544b121732c5ecccab32e631060453a5d": [
+          "devil",
+          "alliance",
+          "horde",
+          "human",
+          "dwarf",
+          "gnome",
+          "nightelf",
+          "orc",
+          "tauren",
+          "troll",
+          "undead",
+          "skyborne",
+          "skyborne-horde"
+        ]
+      }
+    },
+    {
+      "check": "uhd-common-alpha-deck_fill",
+      "passed": true,
+      "groups": {
+        "31f667fa2bfd4a1e4baaf9bfa2bc3394bcc33d5cbfa69143b3cb4258f3a8a180": [
+          "devil",
+          "orc",
+          "tauren"
+        ],
+        "decefe484309efeba5c49d48cb2a55b9c7bfaf7140d7b1125d4753b98aac5683": [
+          "alliance",
+          "horde",
+          "human",
+          "dwarf",
+          "gnome",
+          "nightelf",
+          "troll",
+          "undead",
+          "skyborne",
+          "skyborne-horde"
+        ]
+      }
+    },
+    {
+      "check": "uhd-common-alpha-deck_joint",
+      "passed": true,
+      "groups": {
+        "955ddc85b06950d672b60e4cb53436d8454a2ac91c28e3736ce3b91780cf49bd": [
+          "devil",
+          "alliance",
+          "horde",
+          "human",
+          "dwarf",
+          "gnome",
+          "nightelf",
+          "orc",
+          "troll",
+          "undead",
+          "skyborne",
+          "skyborne-horde"
+        ],
+        "6d388ae8a6898272d55becea1f10109c259a87e020c00c60f281b6771ad14476": [
+          "tauren"
+        ]
+      }
+    },
+    {
+      "check": "uhd-common-alpha-rivet",
+      "passed": true,
+      "groups": {
+        "516b3adb016a28589507247dbc470497fb31b62058abcf9d0b0f31a374b20ee0": [
+          "devil",
+          "alliance",
+          "horde",
+          "human",
+          "dwarf",
+          "gnome",
+          "nightelf",
+          "orc",
+          "tauren",
+          "troll",
+          "undead",
+          "skyborne",
+          "skyborne-horde"
+        ]
+      }
+    },
+    {
+      "check": "uhd-common-alpha-surround_edge_top",
+      "passed": true,
+      "groups": {
+        "c350cfc7a8ade63ec0772bd192f8d38d98042286cacd625d16448527cdb76431": [
+          "devil",
+          "alliance",
+          "horde",
+          "human",
+          "dwarf",
+          "gnome",
+          "nightelf",
+          "orc",
+          "tauren",
+          "troll",
+          "undead",
+          "skyborne",
+          "skyborne-horde"
+        ]
+      }
+    },
+    {
+      "check": "uhd-common-alpha-surround_edge_left",
+      "passed": true,
+      "groups": {
+        "f290d9b4577f8001d7e35a07a210793767a20db4ddcdd74151492697efe77146": [
+          "devil",
+          "alliance",
+          "horde",
+          "human",
+          "dwarf",
+          "gnome",
+          "nightelf",
+          "orc",
+          "tauren",
+          "troll",
+          "undead",
+          "skyborne",
+          "skyborne-horde"
+        ]
+      }
+    },
+    {
+      "check": "other-manifest-rows",
+      "passed": true
+    },
+    {
+      "check": "shared-horde-manifest",
+      "passed": true
+    }
+  ],
+  "failed": [],
+  "passed": 220,
+  "total": 220
+}

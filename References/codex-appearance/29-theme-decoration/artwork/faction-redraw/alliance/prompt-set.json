@@ -1,0 +1,123 @@
+{
+  "tool": "ImageGen",
+  "concept": "477eb062",
+  "geometry": "9313a13a",
+  "approved_devil": "d4bcae92",
+  "theme": "alliance",
+  "role_order": [
+    "geometry stencil",
+    "Alliance original sculpture, material, and colours"
+  ],
+  "presets": {
+    "fhd": {
+      "prompt": "Use case: sketch-to-render. Deliver one orthographic, premium Warcraft fantasy game-interface production sprite atlas in RGBA, 1536 by 1024 landscape. Paint the silhouette stencil, image 1. Its six gray islands are the absolute trace-and-keep boundaries. Replace gray INSIDE those six areas with a completely NEW original painting, using the style reference images for observation only. Remove all stencil background to real transparent alpha. The islands must stay in exactly their shown positions, dimensions and proportions, facing/handedness and baseline. No shadows outside the forms, no labels, numbers, typography, watermark or extra shapes. Do not draw the assembled UI or reproduce the layout, frames or pet bar of the style references.\nTop row: two separate, SOLID, smoothly sloping metal shoulders, no holes, frame windows, arch openings, projection, crossbars or rails spanning them. LEFT part: its tall vertical mounting face touches the INNER RIGHT side, low toe and folded edge run outward to LEFT. RIGHT part: tall mounting face on its LEFT, low toe running to RIGHT. Both mount flush at 90 degrees; bottom is solid and perfectly horizontal. Preserve the guide's concave sweep and sufficient mass at the low outer toe. Separate hand-painted pieces, individually drawn highlights/wear, coordinated design. No mirroring of pixels. Standing texture lit from above-left, readable bevels when seen small in an MMO HUD; high-end hand-painted Blizzard-like metal with restrained believable material grain and modeled planar light.\nBottom four parts remain isolated: top horizontal rail x58..982 y565..646; lower flat, low-contrast status strip x58..982 y719..813; an upright post x1071..1164 y551..950; perfectly round domed stud x1275..1447 y618..790. Keep all four fully filled edge to edge. Full-length rail and post have calm continuous shaft surfaces and fine longitudinal edge detail for tiling. No centered gem, interruptions, end-caps with unique symbols, oblong screws or text on the strips. A narrow physical highlight at the last metal lip finishes the lower status strip.\n\nImage 2 is the canonical Alliance finished concept. Its own wide flowing SILVER STEEL casting, burnished silver planes and low relief of three narrow swept leaf or feather blades at the OUTSIDE end of each shoulder, pin-thin antique-gold inlay, and deep midnight navy-blue recesses are definitive. Preserve the whole sculptural and colour composition, not just its colours. Draw tapered, discernible raised silver leaves (three elongated flame-shaped incisions/leaves, pressed into the shoulder) near the low outer quarter on both ends, following the metal curve tangentially. They sit within the metal and catch light off their top edges like the reference, not standing foliage, not gold leaves; the left and right engraving each sweep from the outer toe inward. Long broad silky brushed silver faces, soft convex highlight against a slate shadow, with the fine GOLD hairline following the NAVY inset edge continuously on the two corners, rail and vertical post. Lower primary rail is silver, its inner edge a continuous fine gold line; post has the same silver raised edges and a fine gold inner bevel. The darker status strip is muted midnight navy with a restrained silvery/gilt lower lip; fine grain, very low contrast across its field. Stud is a simple silver dome. This is a dignified Alliance silversmith's work. No high-fantasy filigree overload, no gold border as thick as the silver slab, blue glow, shield, lion, crest, gems or decorative ends on the rails. Do not mimic the Devil's pitted blacksmith iron; preserve original Alliance smooth steel.\n\nThis is the independent FHD 1920x1080 painting, each native shoulder 55 wide by 64 high. Their REQUIRED outer bounding rectangles on this guide are (225,96)–(555,480) and (981,96)–(1311,480). These are compact and almost upright. Simpler, bold modeling; keep the small identity visible at 55 pixels. Do not normalize them to another resolution. Keep mounting faces full height, toe and base at the guide's outermost straight edge. All objects shown front-on, PNG with truly empty transparent interstices.",
+      "reference_files": [
+        "References/codex-appearance/29-theme-decoration/artwork/devil-redraw/fhd-guide.png",
+        "claude-images/concept-masters/alliance-whole.png"
+      ],
+      "native": [
+        55,
+        64
+      ],
+      "paint": "fhd-paint.png",
+      "output_filename": "exec-46b6128a-4755-40d6-86c8-7a75640ad3c5.png",
+      "accepted_paint_sha256": "4e54a37c044ec21c2ae86f7cea8383ac4b803919b88687d3cba74cd2f75e9757",
+      "source_size": [
+        1536,
+        1024
+      ],
+      "guide_sha256": "e817917a07e5d7e630c8395b35e3b598e871e28762db4ee01c0c64574f565eda",
+      "measured_native_heights_before_pack": [
+        63,
+        63
+      ],
+      "fully_transparent_pixels": 1131319
+    },
+    "qhd": {
+      "prompt": "Use case: sketch-to-render. Deliver one orthographic, premium Warcraft fantasy game-interface production sprite atlas in RGBA, 1536 by 1024 landscape. Paint the silhouette stencil, image 1. Its six gray islands are the absolute trace-and-keep boundaries. Replace gray INSIDE those six areas with a completely NEW original painting, using the style reference images for observation only. Remove all stencil background to real transparent alpha. The islands must stay in exactly their shown positions, dimensions and proportions, facing/handedness and baseline. No shadows outside the forms, no labels, numbers, typography, watermark or extra shapes. Do not draw the assembled UI or reproduce the layout, frames or pet bar of the style references.\nTop row: two separate, SOLID, smoothly sloping metal shoulders, no holes, frame windows, arch openings, projection, crossbars or rails spanning them. LEFT part: its tall vertical mounting face touches the INNER RIGHT side, low toe and folded edge run outward to LEFT. RIGHT part: tall mounting face on its LEFT, low toe running to RIGHT. Both mount flush at 90 degrees; bottom is solid and perfectly horizontal. Preserve the guide's concave sweep and sufficient mass at the low outer toe. Separate hand-painted pieces, individually drawn highlights/wear, coordinated design. No mirroring of pixels. Standing texture lit from above-left, readable bevels when seen small in an MMO HUD; high-end hand-painted Blizzard-like metal with restrained believable material grain and modeled planar light.\nBottom four parts remain isolated: top horizontal rail x58..982 y565..646; lower flat, low-contrast status strip x58..982 y719..813; an upright post x1071..1164 y551..950; perfectly round domed stud x1275..1447 y618..790. Keep all four fully filled edge to edge. Full-length rail and post have calm continuous shaft surfaces and fine longitudinal edge detail for tiling. No centered gem, interruptions, end-caps with unique symbols, oblong screws or text on the strips. A narrow physical highlight at the last metal lip finishes the lower status strip.\n\nImage 2 is the canonical Alliance finished concept. Its own wide flowing SILVER STEEL casting, burnished silver planes and low relief of three narrow swept leaf or feather blades at the OUTSIDE end of each shoulder, pin-thin antique-gold inlay, and deep midnight navy-blue recesses are definitive. Preserve the whole sculptural and colour composition, not just its colours. Draw tapered, discernible raised silver leaves (three elongated flame-shaped incisions/leaves, pressed into the shoulder) near the low outer quarter on both ends, following the metal curve tangentially. They sit within the metal and catch light off their top edges like the reference, not standing foliage, not gold leaves; the left and right engraving each sweep from the outer toe inward. Long broad silky brushed silver faces, soft convex highlight against a slate shadow, with the fine GOLD hairline following the NAVY inset edge continuously on the two corners, rail and vertical post. Lower primary rail is silver, its inner edge a continuous fine gold line; post has the same silver raised edges and a fine gold inner bevel. The darker status strip is muted midnight navy with a restrained silvery/gilt lower lip; fine grain, very low contrast across its field. Stud is a simple silver dome. This is a dignified Alliance silversmith's work. No high-fantasy filigree overload, no gold border as thick as the silver slab, blue glow, shield, lion, crest, gems or decorative ends on the rails. Do not mimic the Devil's pitted blacksmith iron; preserve original Alliance smooth steel.\n\nThis is the independent QHD 2560x1440 painting, each native shoulder 229 wide by 76 high. Their REQUIRED outer bounding rectangles on this guide are (54,257)–(726,480) and (810,257)–(1482,480). These are medium low, elegant sweep, with a broad rise near the vertical face. The drawing lives natively at 229 pixels wide. Do not normalize them to another resolution. Keep mounting faces full height, toe and base at the guide's outermost straight edge. All objects shown front-on, PNG with truly empty transparent interstices.",
+      "reference_files": [
+        "References/codex-appearance/29-theme-decoration/artwork/devil-redraw/qhd-guide.png",
+        "claude-images/concept-masters/alliance-whole.png"
+      ],
+      "native": [
+        229,
+        76
+      ],
+      "paint": "qhd-paint.png",
+      "output_filename": "exec-b8503e78-76cb-43d1-a284-0755acdfd8e5.png",
+      "accepted_paint_sha256": "93bf78cd88dddcef509c5eacb0efb7401693956c3303779f4f5a4a73c1f1734e",
+      "source_size": [
+        1536,
+        1024
+      ],
+      "guide_sha256": "616008655ca9dde1f92918198b51d2d5202479997d92dced373d59dddb90e272",
+      "measured_native_heights_before_pack": [
+        76,
+        77
+      ],
+      "fully_transparent_pixels": 1157828
+    },
+    "uhd": {
+      "prompt": "Use case: sketch-to-render. Deliver one orthographic, premium Warcraft fantasy game-interface production sprite atlas in RGBA, 1536 by 1024 landscape. Paint the silhouette stencil, image 1. Its six gray islands are the absolute trace-and-keep boundaries. Replace gray INSIDE those six areas with a completely NEW original painting, using the style reference images for observation only. Remove all stencil background to real transparent alpha. The islands must stay in exactly their shown positions, dimensions and proportions, facing/handedness and baseline. No shadows outside the forms, no labels, numbers, typography, watermark or extra shapes. Do not draw the assembled UI or reproduce the layout, frames or pet bar of the style references.\nTop row: two separate, SOLID, smoothly sloping metal shoulders, no holes, frame windows, arch openings, projection, crossbars or rails spanning them. LEFT part: its tall vertical mounting face touches the INNER RIGHT side, low toe and folded edge run outward to LEFT. RIGHT part: tall mounting face on its LEFT, low toe running to RIGHT. Both mount flush at 90 degrees; bottom is solid and perfectly horizontal. Preserve the guide's concave sweep and sufficient mass at the low outer toe. Separate hand-painted pieces, individually drawn highlights/wear, coordinated design. No mirroring of pixels. Standing texture lit from above-left, readable bevels when seen small in an MMO HUD; high-end hand-painted Blizzard-like metal with restrained believable material grain and modeled planar light.\nBottom four parts remain isolated: top horizontal rail x58..982 y565..646; lower flat, low-contrast status strip x58..982 y719..813; an upright post x1071..1164 y551..950; perfectly round domed stud x1275..1447 y618..790. Keep all four fully filled edge to edge. Full-length rail and post have calm continuous shaft surfaces and fine longitudinal edge detail for tiling. No centered gem, interruptions, end-caps with unique symbols, oblong screws or text on the strips. A narrow physical highlight at the last metal lip finishes the lower status strip.\n\nImage 2 is the canonical Alliance finished concept. Its own wide flowing SILVER STEEL casting, burnished silver planes and low relief of three narrow swept leaf or feather blades at the OUTSIDE end of each shoulder, pin-thin antique-gold inlay, and deep midnight navy-blue recesses are definitive. Preserve the whole sculptural and colour composition, not just its colours. Draw tapered, discernible raised silver leaves (three elongated flame-shaped incisions/leaves, pressed into the shoulder) near the low outer quarter on both ends, following the metal curve tangentially. They sit within the metal and catch light off their top edges like the reference, not standing foliage, not gold leaves; the left and right engraving each sweep from the outer toe inward. Long broad silky brushed silver faces, soft convex highlight against a slate shadow, with the fine GOLD hairline following the NAVY inset edge continuously on the two corners, rail and vertical post. Lower primary rail is silver, its inner edge a continuous fine gold line; post has the same silver raised edges and a fine gold inner bevel. The darker status strip is muted midnight navy with a restrained silvery/gilt lower lip; fine grain, very low contrast across its field. Stud is a simple silver dome. This is a dignified Alliance silversmith's work. No high-fantasy filigree overload, no gold border as thick as the silver slab, blue glow, shield, lion, crest, gems or decorative ends on the rails. Do not mimic the Devil's pitted blacksmith iron; preserve original Alliance smooth steel.\n\nThis is the independent UHD 3840x2160 painting, each native shoulder 433 wide by 108 high. Their REQUIRED outer bounding rectangles on this guide are (54,312)–(726,480) and (810,312)–(1482,480). These are long low architectural sweep, 4.0:1. The silhouette still rises to the full-height square end; give its broad face rich, subtly varied material. Do not normalize them to another resolution. Keep mounting faces full height, toe and base at the guide's outermost straight edge. All objects shown front-on, PNG with truly empty transparent interstices.",
+      "reference_files": [
+        "References/codex-appearance/29-theme-decoration/artwork/devil-redraw/uhd-guide.png",
+        "claude-images/concept-masters/alliance-whole.png"
+      ],
+      "native": [
+        433,
+        108
+      ],
+      "paint": "uhd-paint.png",
+      "output_filename": "exec-61e0800f-a813-4eda-b3e2-071c50fa02c3.png",
+      "accepted_paint_sha256": "66f4a2a86641e239647aa8684eeb0197e4173f08b4115da71dcd6a88cda3bb52",
+      "source_size": [
+        1536,
+        1024
+      ],
+      "geometry_passes": [
+        {
+          "input_kind": "concept and guide",
+          "output_filename": "exec-669229a6-6261-4439-8881-85c970f0b487.png",
+          "output_sha256": "fa568177448fe123dd52be9271e7fddc2c98564ce67a0f27da6dfee4c2cd150d",
+          "placed_heights": [
+            114,
+            113
+          ],
+          "decision": "repaint tall mount at native proportion"
+        },
+        {
+          "input_kind": "same UHD painting and guide",
+          "input_generated_name": "exec-669229a6-6261-4439-8881-85c970f0b487.png",
+          "prompt": "Use case: precise-object-edit. Edit the hand-painted Alliance six-part transparent production sprite atlas, image 2, guided by the exact placement silhouette in image 1. Keep proportions of each sculpted leaf, the silver surface with broad highlights, three silver relief leaves visible at both outside low ends, hairline antique-gold inlay, deep navy groove and all four lower parts. Keep the silver rail and silver post narrow gold lines. Match these six cut-out positions on the 1536×1024 canvas with actual alpha transparency.\nOnly change: re-sculpt the upper portion of the two top shoulders to slightly lower the tall square face, and re-draw the edge tangent. Present bounds about 676 wide x 178 high; target exactly 672–680 wide x 168–170 high, 4:1. Lower the top of the inner contact edge by about 7 pixels without narrowing the body and without moving the bottom. Ensure no art over the stencil top limit. Both pristine, square vertical inner contact faces stand at the same height; left wedge rises on its right edge and right wedge rises on its left. Each is grounded on a perfectly straight bottom running to the low outer tip. It is a quiet, heavy silver architectural curve, paired, crafted to the existing guide. Preserve clearly modeled leaf detail at the low screen-side toes like the previous sheet. Flat front elevation, World of Warcraft polished, brushed silver with softly worn dark silver in recesses. The negative space is completely transparent, no shadows off islands; no extra shapes/text, badges or a background. Keep the original separate status trim, rail, post, round stud. Four-to-one is the measured within-sprite width / height, not sheet aspect.",
+          "output_filename": "exec-0884e6b8-e302-4054-ac5e-2836d8d96fad.png",
+          "output_sha256": "3af2e274054161ad42fd98c0c5f90cf0e8cbbc357add1cd7b0603d8457b243ef",
+          "placed_heights": [
+            103,
+            103
+          ],
+          "decision": "height below chosen visual fit; repaint the mounting edge"
+        },
+        {
+          "input_kind": "fixed UHD stencil plus same UHD newly painted pass(es)",
+          "input_generated_names": [
+            "exec-669229a6-6261-4439-8881-85c970f0b487.png",
+            "exec-0884e6b8-e302-4054-ac5e-2836d8d96fad.png"
+          ],
+          "prompt": "Use case: precise-object-edit. A production front-facing hand-painted Warcraft Alliance sprite atlas. Paint the final corrected Alliance geometry with the six stencil island positions of image 1. Images 2 and 3 are TWO PREVIOUS VERSIONS OF THIS SAME UHD PAINTING, identical silver materials, navy face with hairline yellow-gold inlay, three elegant raised silver feather-leaves at each outside low end, rail, navy status plate, post, round stud. Keep the four bottom sprites matched. The only adjustment is the tall end of each silver shoulder in the upper row. Split the difference between image 2 and image 3 at the inner vertical contact face and along the curved shoulder. Left high end on the RIGHT; right high end on the LEFT. Precisely halfway: second reference's top is at y=308; third reference's top is at y=324. On this 1536×1024 sheet set the top face of the final metal exactly at y=316 for both sides. Base stays fixed at y=485. From y=316 through 485 yields height 169; each shoulder is 676 wide, aspect exactly 4:1. The flat bottom isn't moved. Keep same paint finish and slightly irregular highlights; the two outside feet still have all three large raised silver leaves. No additions, extra color, writing, badges, labels, or shadows outside the artwork. Transparent RGBA, negative space fully transparent. Entire purpose of this revision is the halfway height, 169 (not 178, not 161).",
+          "output_filename": "exec-61e0800f-a813-4eda-b3e2-071c50fa02c3.png",
+          "output_sha256": "66f4a2a86641e239647aa8684eeb0197e4173f08b4115da71dcd6a88cda3bb52",
+          "decision": "selected for packaging"
+        }
+      ],
+      "guide_sha256": "34462ee3d595f2fa2fda95ec5110c40a8b0ca72126b1b8270e5b8a3c61d4dcf0",
+      "measured_native_heights_before_pack": [
+        108,
+        108
+      ],
+      "fully_transparent_pixels": 1169109
+    }
+  },
+  "concept_repository_path": "References/codex-appearance/22/racial-masters/alliance-whole.png",
+  "concept_sha256": "16caa59b2935adfa862a356a516cd1020516b6dde7bbba39d08d44808b971ee0",
+  "geometry_sha256": "dcb09f0e1c7c64516e3f7630f77b4ce5a9e1be08f285103a635c04f2e27e44ac"
+}

@@ -1,0 +1,97 @@
+{
+  "schema": "devil-forever-ornaments/1",
+  "themes": {
+    "horde": {
+      "fhd": [
+        {
+          "anchor": "end_left",
+          "file": "Themes/horde/Ornaments/fhd/end_left.tga",
+          "width": 55,
+          "height": 64,
+          "canvas": [
+            64,
+            64
+          ],
+          "offset": [
+            0,
+            -64
+          ]
+        },
+        {
+          "anchor": "end_right",
+          "file": "Themes/horde/Ornaments/fhd/end_right.tga",
+          "width": 55,
+          "height": 64,
+          "canvas": [
+            64,
+            64
+          ],
+          "offset": [
+            -55,
+            -64
+          ]
+        }
+      ],
+      "qhd": [
+        {
+          "anchor": "end_left",
+          "file": "Themes/horde/Ornaments/qhd/end_left.tga",
+          "width": 214,
+          "height": 76,
+          "canvas": [
+            256,
+            128
+          ],
+          "offset": [
+            0,
+            -76
+          ]
+        },
+        {
+          "anchor": "end_right",
+          "file": "Themes/horde/Ornaments/qhd/end_right.tga",
+          "width": 214,
+          "height": 76,
+          "canvas": [
+            256,
+            128
+          ],
+          "offset": [
+            -214,
+            -76
+          ]
+        }
+      ],
+      "uhd": [
+        {
+          "anchor": "end_left",
+          "file": "Themes/horde/Ornaments/uhd/end_left.tga",
+          "width": 320,
+          "height": 104,
+          "canvas": [
+            512,
+            128
+          ],
+          "offset": [
+            0,
+            -104
+          ]
+        },
+        {
+          "anchor": "end_right",
+          "file": "Themes/horde/Ornaments/uhd/end_right.tga",
+          "width": 320,
+          "height": 106,
+          "canvas": [
+            512,
+            128
+          ],
+          "offset": [
+            -320,
+            -106
+          ]
+        }
+      ]
+    }
+  }
+}

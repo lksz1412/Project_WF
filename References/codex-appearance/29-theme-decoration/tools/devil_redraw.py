@@ -28,6 +28,18 @@ PRESETS = ("fhd", "qhd", "uhd")
 LIMITS = dict(fhd=160, qhd=214, uhd=320)
 RESAMPLE = Image.Resampling.LANCZOS
 CHAT_BACKGROUND = (17, 19, 20)
+THEME = "devil"
+
+
+def configure(theme="devil"):
+    """Select independent art, masks and output without changing the default Devil entry point."""
+    global THEME, HERE, ARTWORK, CHAT_BACKGROUND
+    if theme not in ("devil", "horde", "alliance"):
+        raise ValueError(theme)
+    THEME = theme
+    HERE = REFERENCE / ("devil-redraw" if theme == "devil" else "faction-redraw/" + theme)
+    ARTWORK = REFERENCE / "artwork" / ("devil-redraw" if theme == "devil" else "faction-redraw/" + theme)
+    CHAT_BACKGROUND = {"devil": (17, 19, 20), "horde": (26, 15, 11), "alliance": (11, 20, 34)}[theme]
 
 
 def digest(data):
@@ -39,7 +51,7 @@ def save_json(path, value):
 
 
 def frozen_alpha(preset, name):
-    path = f"Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/{preset}/{name}.tga"
+    path = f"Collection/AddOns/DevilForever_Appearance/Themes/{THEME}/Parts/{preset}/{name}.tga"
     data = subprocess.check_output(["git", "-C", str(ROOT), "show", "9313a13a:" + path])
     with Image.open(io.BytesIO(data)) as source:
         return source.getchannel("A")
@@ -129,7 +141,20 @@ def materials(source, preset):
     r = boxes["rail"]
     fits=[]
     rail = source.crop((r[0]+8, r[1]+2, r[2]-8, r[3]-2))
-    rim = periodic(scale_to(rail,"y",b,fits,"rail"),64)
+    scaled_rail = scale_to(rail,"y",b,fits,"rail")
+    rail_lighting = None
+    if THEME == "alliance":
+        # Remove only the broad lengthwise light spot; retain the painted bevel and grain.
+        colour=np.array(scaled_rail.convert("RGB"),dtype=float)
+        luminance=colour@np.array([.299,.587,.114])
+        smooth=np.stack([np.convolve(np.pad(row,(4,4),mode="reflect"),np.ones(9)/9,mode="valid") for row in luminance])
+        grain=np.clip(luminance-smooth,-6,6)
+        grain-=grain.mean(axis=1,keepdims=True)
+        correction=luminance.mean(axis=1,keepdims=True)+grain-luminance
+        colour=np.clip(np.rint(colour+correction[:,:,None]),0,255).astype("uint8")
+        scaled_rail=Image.fromarray(colour)
+        rail_lighting=[float(correction.min()),float(correction.max())]
+    rim = periodic(scaled_rail,64)
     s = boxes["status"]
     status_source = source.crop((s[0]+30,s[1]+5,s[2]-30,s[3]-5))
     v=GEOMETRY[preset]; status_h=v["status"][3]-v["status"][1]
@@ -147,7 +172,10 @@ def materials(source, preset):
     post=source.crop((p[0]+2,p[1]+2,p[2]-2,p[3]-2)).convert("RGB")
     stud=source.crop(boxes["stud"]).convert("RGB")
     square=min(stud.size);cx=(stud.width-square)//2;cy=(stud.height-square)//2;stud=stud.crop((cx,cy,cx+square,cy+square))
-    return rim,status,flat,post,stud,dict(crops={k:list(v) for k,v in boxes.items()},status_contrast_scale=compression,fits=fits)
+    record=dict(crops={k:list(v) for k,v in boxes.items()},status_contrast_scale=compression,fits=fits)
+    if rail_lighting is not None:
+        record["rail_low_frequency_lighting_correction"]=rail_lighting
+    return rim,status,flat,post,stud,record
 
 
 def produce(preset, appearance, output):
@@ -170,12 +198,19 @@ def produce(preset, appearance, output):
     stud_pixels=np.array(scale_to(stud,"x",sizes["rivet"],fits,"round-stud"))
     seam_columns=[(x-b-2)%64 for x in v["joints"]]+[(x+b+1)%64 for x in v["joints"]]
     joint_phase=min(range(64),key=lambda k:max(float(np.abs(rim[:,k].astype(float)-rim[:,x].astype(float)).mean()) for x in seam_columns))
+    joint_profile=rim[:,joint_phase]
+    if THEME=="alliance":
+        faces=rim[:,seam_columns].transpose(1,0,2).astype(float)
+        distance=np.abs(faces[:,None]-faces[None,:]).mean(axis=(2,3))
+        first,last=np.unravel_index(distance.argmax(),distance.shape)
+        joint_profile=np.rint((faces[first]+faces[last])/2).astype("uint8")
+        material_record["joint_rim_blend_phases"]=[seam_columns[first],seam_columns[last]]
     cap_ownership={}
     for name in PARTS["required"]:
         spec=SIZES[preset][name];w,h=spec["width"],spec["height"]
         alpha=frozen_alpha(preset,name)
         pixels=np.zeros((alpha.height,alpha.width,4),dtype="uint8");pixels[:,:,3]=np.array(alpha)
-        if name in ("deck_fill","deck_cap_left","deck_cap_right"):
+        if THEME == "devil" and name in ("deck_fill","deck_cap_left","deck_cap_right"):
             pixels[status_y:h,:w,3]=255
         if name.startswith("band_"):
             pixels[:,:,3]=0
@@ -195,15 +230,22 @@ def produce(preset, appearance, output):
                     elif y>=status_y:colour=status[y-status_y,sx%64]
                     elif (name=="deck_cap_left" and x<b) or (name=="deck_cap_right" and x>=w-b):colour=wall_pixels[y-b,x%b]
                 elif name=="deck_joint":
-                    if y<b:colour=rim[y,joint_phase]
-                    elif status_y-b<=y<status_y:colour=rim[status_y-1-y,joint_phase]
+                    if y<b:colour=joint_profile[y]
+                    elif status_y-b<=y<status_y:colour=joint_profile[status_y-1-y]
                     elif y>=status_y:colour=foot_pixels[y-status_y,x-(w-post_width)//2]
                     else:colour=post_pixels[y-b,x-(w-post_width)//2]
                 elif name=="rivet":colour=stud_pixels[y,x]
                 elif name.startswith("surround_"):
                     xx=w-1-x if name.endswith(("_right","_tr","_br")) else x
                     yy=h-1-y if name.endswith(("_bottom","_bl","_br")) else y
-                    if "corner" in name:colour=rim[min(xx,yy),0]
+                    if "corner" in name:
+                        phase=0
+                        if THEME=="alliance":
+                            outer=v["desired_surround_outer"]
+                            horizontal=int(outer[2]-outer[0]-2*b-1)%64 if name.endswith(("_tr","_br")) else 0
+                            vertical=int(outer[3]-outer[1]-2*b-1)%64 if name.endswith(("_bl","_br")) else 0
+                            phase=horizontal if xx>=yy else vertical
+                        colour=rim[min(xx,yy),phase]
                     elif name.endswith(("_top","_bottom")):colour=rim[yy,x%64]
                     else:colour=rim[xx,y%64]
                 pixels[y,x,:3]=colour
@@ -217,7 +259,14 @@ def produce(preset, appearance, output):
             own.paste(crop.crop((0,0,cap,free_height)),(x0,0))
             cap_ownership[side]=own
             image.alpha_composite(crop.crop((0,0,cap,free_height)),(0,band-art.height))
-        write_tga(appearance/f"Themes/devil/Parts/{preset}/{name}.tga",image)
+        write_tga(appearance/f"Themes/{THEME}/Parts/{preset}/{name}.tga",image)
+    if THEME != "devil":
+        relative = f"Collection/AddOns/DevilForever_Appearance/Themes/{THEME}/Parts/{preset}/deck_crest.tga"
+        original = subprocess.check_output(["git", "-C", str(ROOT), "show", "9313a13a:" + relative])
+        current = (ROOT / relative).read_bytes()
+        assert current == original, "crest changed from fixed original: " + relative
+        target = appearance / f"Themes/{THEME}/Parts/{preset}/deck_crest.tga"
+        target.write_bytes(current)
     entries=[];proposals=[]
     for side in ("left","right"):
         art=full_support[side];owned=np.array(cap_ownership[side].getchannel("A"))>0
@@ -226,7 +275,7 @@ def produce(preset, appearance, output):
         official=Image.fromarray(remaining).crop((x0,0,x0+limit,art.height))
         canvas=Image.new("RGBA",(1<<(limit-1).bit_length(),1<<(art.height-1).bit_length()))
         canvas.paste(official)
-        path=appearance/f"Themes/devil/Ornaments/{preset}/end_{side}.tga";write_tga(path,canvas)
+        path=appearance/f"Themes/{THEME}/Ornaments/{preset}/end_{side}.tga";write_tga(path,canvas)
         entries.append(dict(anchor="end_"+side,file=path.relative_to(appearance).as_posix(),width=limit,height=art.height,
                             canvas=list(canvas.size),offset=[0 if side=="left" else -limit,-art.height]))
         extra=native_width-limit
@@ -238,16 +287,16 @@ def produce(preset, appearance, output):
                                   y=split-art.height,width=extra,height=art.height,side=side))
     return entries,dict(preset=preset,source=source_path.relative_to(ROOT).as_posix(),source_sha256=digest(source_path.read_bytes()),
                         supports=support_records,materials=material_record,proposals=proposals,joint_rim_phase=joint_phase,
-                        chat_background_rgba=list(CHAT_BACKGROUND)+[92],status_background_alpha=255)
+                        chat_background_rgba=list(CHAT_BACKGROUND)+[92],status_background_alpha=255 if THEME=="devil" else 162)
 
 
 def actual_layer(preset, appearance=APPEARANCE):
-    placed,surround,plan=runtime.runtime("devil",preset)
+    placed,surround,plan=runtime.runtime(THEME,preset)
     v=GEOMETRY[preset];top=v["surface_bounds"]["top"]
     result=Image.new("RGBA",(v["screen"][0],v["screen"][1]-top))
     ordered=sorted(placed,key=lambda p:(p["frame"]=="DevilForever_CompositionSurround",{"BACKGROUND":0,"BORDER":1,"ARTWORK":2}[p["layer"]],p["sublevel"]))
     for p in ordered:
-        errors,art=runtime.hud_parts.read_tga(appearance/f"Themes/devil/Parts/{preset}/{p['part']}.tga")
+        errors,art=runtime.hud_parts.read_tga(appearance/f"Themes/{THEME}/Parts/{preset}/{p['part']}.tga")
         assert not errors
         assert abs(p["width"]-(p["coords"][1]-p["coords"][0])*art.width)<1e-6
         assert abs(p["height"]-(p["coords"][3]-p["coords"][2])*art.height)<1e-6
@@ -255,8 +304,9 @@ def actual_layer(preset, appearance=APPEARANCE):
     return result,placed,surround,plan
 
 
-def render_scene(preset, mode="complete", background=None, appearance=APPEARANCE, output=HERE, buttons=True):
+def render_scene(preset, mode="complete", background=None, appearance=APPEARANCE, output=None, buttons=True):
     """Return a footer RGBA image; background may be a full-screen or footer-sized PIL image."""
+    output = HERE if output is None else output
     v=GEOMETRY[preset];top=v["surface_bounds"]["top"];split=v["surface_bounds"]["split"]
     layer,placed,surround,plan=actual_layer(preset,appearance)
     if background is None:background=Image.new("RGBA",layer.size,"#33373a")
@@ -274,7 +324,7 @@ def render_scene(preset, mode="complete", background=None, appearance=APPEARANCE
                 draw.rectangle((x,y,x+p-1,y+p-1),fill=(43,48,53,255));result.alpha_composite(normal,(x,y))
     if mode in ("official","complete"):
         manifest=json.loads((output/"ornaments.json").read_text(encoding="utf8"))
-        for e in manifest["themes"]["devil"][preset]:
+        for e in manifest["themes"][THEME][preset]:
             errors,art=runtime.hud_parts.read_tga(appearance/e["file"]);assert not errors
             x=e["offset"][0]+(v["screen"][0] if e["anchor"].endswith("right") else 0)
             result.alpha_composite(art.crop((0,0,e["width"],e["height"])),(x,split+e["offset"][1]-top))
@@ -294,6 +344,10 @@ def previews(appearance,output):
             for mode in ("parts","official","complete"):
                 render_scene(preset,mode,Image.new("RGBA",actual.size,colour),appearance,output).convert("RGB").save(output/f"{preset}-{mode}-{light}.png")
         base=Image.open(output/f"{preset}-complete-dark.png")
+        if THEME=="alliance" and preset=="uhd":
+            split=GEOMETRY[preset]["surface_bounds"]["split"]-GEOMETRY[preset]["surface_bounds"]["top"]
+            border=GEOMETRY[preset]["border"]
+            base.crop((1600,split-border,2240,split+border)).save(output/"uhd-rail-center-1x.png")
         width=GEOMETRY[preset]["screen"][0];outer=int(GEOMETRY[preset]["desired_surround_outer"][0]);cropw=max(320,outer+125)
         font=ImageFont.truetype("C:/Windows/Fonts/malgun.ttf",18)
         mobile=Image.new("RGB",(cropw,2*(min(240,base.height)+35)),"#33373a");draw=ImageDraw.Draw(mobile)
@@ -307,11 +361,14 @@ def previews(appearance,output):
     save_json(output/"runtime.json",records)
 
 
-def boundary_snapshot():
+def boundary_snapshot(owned=None):
     targets=[p for p in APPEARANCE.rglob("*") if p.is_file() and (p.suffix==".lua" or "/Themes/" in p.as_posix())]
     targets+=list((ROOT/"Collection/AddOns/!DevilForever_Core/Presets").glob("*.lua"))
+    if owned is None:
+        owned = (THEME,) if THEME == "devil" else ("horde", "alliance")
     return {p.relative_to(ROOT).as_posix():digest(p.read_bytes()) for p in targets
-            if not any(s in p.as_posix() for s in ("/Themes/devil/Parts/","/Themes/devil/Ornaments/"))}
+            if p.name == "deck_crest.tga" or not any(s in p.as_posix() for theme in owned
+                for s in (f"/Themes/{theme}/Parts/",f"/Themes/{theme}/Ornaments/"))}
 
 
 def build():
@@ -320,14 +377,14 @@ def build():
     save_json(output/"boundary-before.json",boundary_snapshot())
     manifest=json.loads((REFERENCE/"ornaments.json").read_text(encoding="utf8"))
     save_json(output/"manifest-before.json",manifest)
-    new_manifest=dict(schema="devil-forever-ornaments/1",themes={"devil":{}});records=[]
+    new_manifest=dict(schema="devil-forever-ornaments/1",themes={THEME:{}});records=[]
     for preset in PRESETS:
-        entries,record=produce(preset,appearance,output);new_manifest["themes"]["devil"][preset]=entries;records.append(record)
+        entries,record=produce(preset,appearance,output);new_manifest["themes"][THEME][preset]=entries;records.append(record)
     save_json(output/"sources.json",records);save_json(output/"ornaments.json",new_manifest)
     save_json(output/"generated-tga-sha256.json",{p.relative_to(appearance).as_posix():digest(p.read_bytes()) for p in appearance.rglob("*.tga")})
     files,problems=runtime.hud_parts.check(str(appearance),PARTS,False)
     save_json(output/"stage-parts-check.json",dict(files=files,problems=problems))
-    assert files==48 and not problems,problems
+    assert files==(48 if THEME=="devil" else 51) and not problems,problems
     previews(appearance,output)
     print("STAGE",output,flush=True)
 
@@ -335,34 +392,52 @@ def build():
 def install(stage):
     spec=importlib.util.spec_from_file_location("devil_redraw_verify",Path(__file__).with_name("devil_redraw_verify.py"))
     verify=importlib.util.module_from_spec(spec);spec.loader.exec_module(verify)
+    verify.draw.configure(THEME)
     verify.verify(stage,stage/"appearance")
     backup=Path(tempfile.mkdtemp(prefix="before-install-",dir=HERE/"stages"))
-    sources=list((stage/"appearance/Themes/devil").rglob("*.tga"))
+    sources=list((stage/f"appearance/Themes/{THEME}").rglob("*.tga"))
     for source in sources:
         relative=source.relative_to(stage/"appearance");target=APPEARANCE/relative
         assert target.is_file(),"expected existing product: "+str(target)
         dest=backup/relative;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(target,dest)
     shared=REFERENCE/"ornaments.json";shutil.copy2(shared,backup/"ornaments.json")
+    protected_before=boundary_snapshot((THEME,))
+    save_json(backup/"install-boundary-before.json",protected_before)
+    manifest_before=json.loads(shared.read_text(encoding="utf8"))
     try:
         for source in sources:shutil.copy2(source,APPEARANCE/source.relative_to(stage/"appearance"))
         manifest=json.loads(shared.read_text(encoding="utf8"));new=json.loads((stage/"ornaments.json").read_text(encoding="utf8"))
-        manifest["themes"]["devil"]=new["themes"]["devil"];save_json(shared,manifest)
+        manifest["themes"][THEME]=new["themes"][THEME];save_json(shared,manifest)
         for name in ("sources.json","ornaments.json","boundary-before.json","manifest-before.json","generated-tga-sha256.json"):
             shutil.copy2(stage/name,HERE/name)
         for source in stage.glob("*.png"):shutil.copy2(source,HERE/source.name)
         previews(APPEARANCE,HERE)
         verify.verify(HERE,APPEARANCE)
+        protected_after=boundary_snapshot((THEME,))
+        changed=[p for p in set(protected_before)|set(protected_after) if protected_before.get(p)!=protected_after.get(p)]
+        manifest_after=json.loads(shared.read_text(encoding="utf8"))
+        manifest_unchanged={k:v for k,v in manifest_before["themes"].items() if k!=THEME}=={k:v for k,v in manifest_after["themes"].items() if k!=THEME}
+        save_json(HERE/"install-scope.json",dict(theme=THEME,protected_files=len(protected_before),changed=changed,other_manifest_rows_unchanged=manifest_unchanged,backup=str(backup)))
+        assert not changed and manifest_unchanged,"installation changed a non-target file or manifest row"
     except Exception:
         for source in sources:shutil.copy2(backup/source.relative_to(stage/"appearance"),APPEARANCE/source.relative_to(stage/"appearance"))
         shutil.copy2(backup/"ornaments.json",shared)
         save_json(HERE/"installation.json",dict(stage=str(stage),backup=str(backup),product_restored_after_error=True))
         raise
     save_json(HERE/"installation.json",dict(stage=str(stage),backup=str(backup),source_sha256=digest((stage/"sources.json").read_bytes()),product_restored_after_error=False))
-    print("INSTALLED Devil Parts=48 Ornaments=6; other themes/Lua untouched; game_observed=False",flush=True)
+    print(f"INSTALLED {THEME} Parts={48 if THEME=='devil' else 51} Ornaments=6; other themes/Lua untouched; game_observed=False",flush=True)
 
 
 def main():
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument("--install",type=Path);args=parser.parse_args()
+    global HERE
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument("--install",type=Path)
+    parser.add_argument("--theme",choices=("devil","horde","alliance"),default="devil")
+    parser.add_argument("--output",type=Path,help="isolated build root; never changes the paint inputs")
+    args=parser.parse_args();configure(args.theme)
+    if args.output:
+        if args.install:
+            parser.error("--output is for isolated builds; install uses the theme's regular output")
+        HERE=args.output.resolve()
     if args.install:install(args.install.resolve())
     else:build()
 

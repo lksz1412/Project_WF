@@ -11,7 +11,6 @@ from preview import preset_definition
 
 
 PROJECT = Path(__file__).resolve().parents[1]
-OUT = PROJECT / "devil-redraw"
 GEOMETRY = json.loads((PROJECT / "geometry.json").read_text(encoding="utf-8"))["presets"]
 CAPTURE_HASH = "06c06919c26519ff9ccee68ee8c6635923cb2077204f6c55624a96aba9e386d0"
 # The capture contributes backdrop and addon contents inside the painted frame.
@@ -93,7 +92,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--capture", required=True, type=Path)
     parser.add_argument("--font", type=Path, default=Path("C:/Windows/Fonts/malgun.ttf"))
+    parser.add_argument("--theme", choices=("devil", "horde", "alliance"), default="devil")
     args = parser.parse_args()
+    devil_redraw.configure(args.theme)
+    output = devil_redraw.HERE
     digest = hashlib.sha256(args.capture.read_bytes()).hexdigest()
     if digest != CAPTURE_HASH:
         raise ValueError("The ability samples are registered to the archived R219 capture.")
@@ -110,9 +112,9 @@ def main():
                 raise ValueError(f"{preset} footer size {frame.size}, expected {size}")
             add_demo_content(frame, source, geometry, preset, args.font)
             name = f"{preset}-gameplay-sample.png"
-            frame.save(OUT / name)
+            frame.save(output / name)
             item = {"preset": preset, "file": name, "size": list(frame.size),
-                    "sha256": hashlib.sha256((OUT / name).read_bytes()).hexdigest()}
+                    "sha256": hashlib.sha256((output / name).read_bytes()).hexdigest()}
             if preset == "uhd":
                 left, y, right, _ = map(int, geometry["desired_surround_outer"])
                 top = geometry["surface_bounds"]["top"]
@@ -124,8 +126,13 @@ def main():
                                       ("right", right - 12 * border, width)):
                     box = (x1, y1, x2, y2)
                     filename = f"{preset}-gameplay-{side}-1x.png"
-                    frame.crop(box).save(OUT / filename)
+                    frame.crop(box).save(output / filename)
                     item["native_corner_crops"][side] = {"file": filename, "box_in_footer": box}
+                if args.theme != "devil":
+                    box = (width - 480, max(0, frame.height - 220), width, frame.height)
+                    filename = "uhd-gameplay-footer-right-1x.png"
+                    frame.crop(box).save(output / filename)
+                    item["footer_right_crop"] = {"file": filename, "box_in_footer": box}
             rows.append(item)
     provenance = {"kind": "layout simulation over an excerpt of a user-provided game capture",
                   "capture": args.capture.name, "capture_sha256": digest, "wall_crop": WALL,
@@ -133,7 +140,7 @@ def main():
                   "lower_action": "Onyx texture, preset bars 4 and 5, including dfTail, clipped to action.inner",
                   "chat": "typeset sample text in fixed native panes",
                   "scope": "preview only; no game file or game session used", "files": rows}
-    (OUT / "gameplay-preview.json").write_text(
+    (output / "gameplay-preview.json").write_text(
         json.dumps(provenance, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print("complete gameplay-background simulations:", ", ".join(row["file"] for row in rows))
 
