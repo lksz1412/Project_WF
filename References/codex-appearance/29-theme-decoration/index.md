@@ -4,7 +4,7 @@
 
 477eb062 원화의 닳은 흑철 면과 은회색 모서리를 바탕으로 세 해상도를 각각 새로 그렸다. 좌우 금속 어깨는 도미노스 외벽에서 바깥 채팅 윗틀로 낮아진다. 데빌의 제작·검수 근거와 사용자가 고를 최신 그림은 [데빌 작업 기록](Codex/results/Step%2094%20%E2%80%94%20데빌%20세%20해상도%20재작화%20견본.md)에 있다. 외관 판정은 사용자에게 남아 있다.
 
-데빌 채팅창은 477eb062 원본의 검정 `#111314`를 사용한다. 세 창의 불투명도는 92/255다. [원본 채팅창과 수정 전후](devil-redraw/fhd-chat-black-reference.png) · [현재 UHD 하단](devil-redraw/uhd-gameplay-sample.png)
+데빌 채팅창은 원본의 검정 `#111314`이고 불투명도는 92/255다. 상태띠는 타우렌 확정본과 데빌 원본의 맨 아래 줄까지 별도로 대조했다. [두 원본](devil-redraw/uhd-status-originals-1x.png) · [데빌 상태띠 비교](devil-redraw/uhd-status-base-comparison-1x.png) · [R34 채팅 색 비교](devil-redraw/fhd-chat-black-reference.png)
 
 ## 오크와 타우렌 · 승인한 견본
 

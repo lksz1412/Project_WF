@@ -99,3 +99,43 @@ master 후속에 따라 과거판을 영구 고정하는2개 비교는 일반 ve
 증거 기록의 첫 시도는 text Git blob의 LF와 작업파일 CRLF를 바이트 비교해 AssertionError가 났다. 제품 픽셀 검사는 통과했고 JSON은 이 시점에 쓰지 않았다. 원인을 직접 hash·줄바꿈으로 확인한 뒤 R33 보존은 작업 전 실파일 SHA, 등록은 실제 교체 전 사본 바이트로 재대조하고 Git 텍스트 비교만 줄바꿈을 정규화했다. TGA는 원바이트·원픽셀 기준을 유지했다. 재실행 rc=0, `R34 compared=54 changed=9 unchanged=45 alpha_diff=0 RGB_outside_A92=0 legacy_rejected=9 actual_chats=9 original_samples=9 R33_preserved=2`.
 
 최종 `python -X utf8 Collection/tools/hud_parts.py --check` → rc=0, `part files=660 problems=0 shipped table compared=True`. 증거·검사 원 출력은 새 scratch `devil-r34-evidence-b2yeixab/{evidence,hud_parts}.log`. UHD 어두운 전체를 직접 열어 검정 반투명 바닥과 기존 금속/구획 보존을 확인했다. 자체검수1회 완료, 현재 일반199/199·실제제품 해시54개 일치. 코드 수정은 CHAT_BACKGROUND 상수1개뿐이고 검사 코드는 그대로다. master의 gameplay·비교·계획·대장·상위index, 타우렌·다른테마·원화·설치게임 변경 없음. 무관 시험 반복·삭제·stage·commit·push·helper 없음. 다음은 같은 B의 국소 검수다.
+
+## R35 · 미확정 상태띠 불투명 시험 이력
+
+출발 HEAD `3805adf0476e39163fd93afe1f9ea8a4a92ef688`. 총괄의 미확정 R35 시험으로 기존9개 deck_fill/deck_cap_left/right의 유효 폭과 정확한 상태띠 줄만 alpha255로 만들었다. 데빌255는 사용자의 확정 선택이 아니며 R36에서 기본 제품을 R34로 복원한다. 채팅 #111314/92, 전체 RGB와 마지막1px 금속선, padding, joint 등은 유지했던 시험이다. 실제 승인 오크 aca43980·타우렌2c1e73df의18개 해당 TGA 상태 부분이 모두255이고 당시 현 제품과 바이트 같음을 직접 확인했다. 데빌9개는162/255였으며 직전3805와 같았다.
+
+| 곳 | 유형·찾은 방법 | 영향도·처리 |
+|---|---|---|
+| produce()의 frozen alpha→RGB 배정 | 같은 값·호출/피호출: 전체 코드+status/alpha 검색 | 함께 고침. 3개 부품의 [status_y:height,0:width]만255, RGB 생성 경로 보존. |
+| verify 고정알파·13테마 공통알파·실제 Lua layer | 소비자·잠근 시험: 전체 코드 정독 | 함께 고침. 기대 mask의 정확한 상태 사각형만255. 공통 alpha는 deck_fill에만 devil 예외, 나머지 검사는 유지. 실제 상태 전폭255 검사 추가. |
+| 9313 마스크·geometry·새 paint·기존 material | 입력 생산자·이웃 규칙 | 확인만. 원본·RGB·배치·계약 변경 없음. |
+| 9개 TGA/기술 PNG·메타·작업 index | 생성 사본·연결 표면 | 정규 build/install로 재생성. gameplay와 사용자 비교 PNG는 master 소유. |
+| 다른45개 Devil·오크/타우렌·Lua/프리셋/등록·R33/R34 근거 | 경계·기록·쌍둥이 | 보존·실측. 직전54개와 전후 RGB0·범위 밖 alpha0, R33/R34 파일 hash 유지. 과거판 비교는 이번 status-fill-diff.json 이력만. |
+
+읽기: R35 발주·추가 메시지 전체, 현재 두 계획 각1–22(R35 윗부분 지정), devil_redraw.py1–368(1–195/196–368), verify.py1–193, 현재 작업 index·work_log 전문. 발주문 appearance29 1–165와 영향/범위/git 안전/실행검증 원본은 앞서 전문을 읽은 동일 세션의 내용을 계속 적용한다. 타우렌 work_log115–162의 취소 후 authoritative status-only 항목, 승인 Git 코드 Orc frame_parts73–150·Tauren frame_parts145–231을 직접 읽고 각 승인 TGA 상태 줄18개를 대조했다. 다른 작업자의 문서·미추적물은 보존한다.
+
+정규 생성 `python -X utf8 References/codex-appearance/29-theme-decoration/tools/devil_redraw.py` → rc=0, 새 `stages/paint-v8a9wvef`; 동일 도구 `--install References/codex-appearance/29-theme-decoration/devil-redraw/stages/paint-v8a9wvef` → rc=0, 격리209/209·실제제품211/211, `INSTALLED Devil Parts=48 Ornaments=6; other themes/Lua untouched; game_observed=False`. 원 출력 scratch `devil-r35-build-09n7ref_/{build,install}.log`. 제품 반영 직후 master에게 알렸다.
+
+전후 검사1회 `status-fill-diff.json` → rc=0, `R35 compared=54 changed=9 unchanged=45 RGB_diff=0 alpha_outside_status=0 joints_identical=3 legacy_rejected=9 full_status_alpha=255 presets=3 chat_rgba=17,19,20,92 R33_R34_preserved=4`. 알파 변경은 정확한9개 상태 영역의28320픽셀뿐이며 패딩·맨 아래1px RGBA·전체54개 RGB는 같다. 이전162 부품9개는 새 불투명 검사에서 모두 검출된다. 각 부품은 9313 원본 마스크의 정확한 상태 사각형만255로 바꾼 기대값과 전체 알파가 같다. 실제 Lua 상태 직사각형은 FHD 42240 / QHD 61440 / UHD 107520픽셀 모두255이며, 검정/흰 배경 합성 RGB 차이도0이다. 공동 기둥3개 바이트 동일, R34 세 채팅 전체 #111314/92 유지, R33/R34 JSON·비교PNG4개 실파일 SHA 동일.
+
+최종 `python -X utf8 Collection/tools/hud_parts.py --check` → rc=0, `part files=660 problems=0 shipped table compared=True`. 전후/부품 원 출력 scratch `devil-r35-check-tu3p7gjw/{pixels,hud_parts}.log`. 도구 변경 diff와 새 기대값·공통알파 조건을 읽고 UHD 어두운 전체에서 끝까지 채운 상태띠·기존 금속/채팅 보존을 직접 확인했다. 자체검수1회, 생성/설치/검사 실패 없음. 일반 검증은 deck_fill만 devil 공통알파 예외로 두며 모든 개별 고정알파 검사를 그대로 실행한다. master의 `uhd-status-finish-1x.png`, `uhd-gameplay-sample.png`는 읽기 링크만 추가했고 제작/수정하지 않았다. 과거판 고정 비교는 이번 증거에만 있으며 정규 검사에는 넣지 않았다. 다른 테마·Lua/geometry·등록·실게임·과거 기록 변경·삭제·stage·commit·push·helper 없음. 동일 B의 국소 검수로 반환한다.
+
+## R36 · 미확정 시험의 활성 제품 복원
+
+R35 진입 당시 실제 git status에는 소유 제품·도구·정규 기술 출력 변경이 없었고, 해당9개 TGA는3805adf0와 바이트 같음을 그때 확인했다. 현재 HEAD도 `3805adf0476e39163fd93afe1f9ea8a4a92ef688`다. R35는 데빌255의 사용자 승인으로 보지 않는다. 현재 복원 기준은 R34: 채팅 #111314/92, 기존 흑철 상태띠162와 맨 아래1px255다.
+
+복원 전 현재 제품54개·도구2개·정규 기술 출력43개(총99개), 작업 index/work_log 및 R35 측정 사본을 `stages/r36-before-restore-j13xmzb2`에 저장했다. 이 안의 `restore-manifest.json`은 복원 전 SHA·기준 Git SHA·정확한 대상 목록을 담는다. 기존 `stages/paint-v8a9wvef`와 `status-fill-diff.json`, master의 R35 비교 PNG는 그대로 보존한다.
+
+| 곳 | 유형·찾은 방법 | 영향도·처리 |
+|---|---|---|
+| 제품54·도구2·정규 출력43 | 같은 값/호출/소비자/생성 사본: R35 diff와 명시 whitelist 대조 | R35 차이가 있는37개만 복원(제품9·도구2·기술26). 입력 생산자인 원화·마스크·geometry는 읽기만. |
+| index/work_log·R35 stage·측정 | 현재 표면·이력·복원점 | index/work_log를 과거판으로 되돌리지 않고 R35 미확정·R36 현재 기준을 기록. 시험 자료 보존. |
+| master gameplay·비교 PNG·문서·다른테마/Lua | 범위·이웃·호출측·잠근 시험 | 변경하지 않음. master가 게임 배경만 후속 갱신. 실제 복원 뒤 기존 검증 경로와54개 제품/도구/기술출력 대조. |
+
+첫 보관 명령은 Devil 폴더 전체 TGA를 세어 역사 Composition까지 포함한 개수가54가 아니어서 쓰기 전에 중지했다. 제품 범위를 Parts/Ornaments로 좁혀 재실행해99개 사본과37개 복원 대상을 확보했다. 삭제·git reset/checkout·stage·commit 없이 명시 파일에 Git3805 내용만 쓰며, 현재 SHA가 사본과 다르면 복원을 진행하지 않는다.
+
+복원 실행 rc=0, `RESTORED targets=37 products=9 tools=2 technical=26; R35 snapshot and comparison evidence preserved`. R35 사본99개의 저장 SHA를 현재와 먼저 대조하고, 그 중 기준과 다른37개만 명시 경로로 복원했다. index/work_log는 복원 대상에서 빼고 이력과 현재 기준을 고쳤다. 텍스트는 기존 CRLF 여부를 유지했고 바이너리는 Git 원바이트로 복원했다.
+
+복원된 정규 `python -X utf8 References/codex-appearance/29-theme-decoration/tools/devil_redraw_verify.py` → rc=0, `Devil redraw checks=199 passed=199 failed=0 actual_Lua_Apply=True game_observed=False`. 이어 기준판 실제 대조 → `RESTORE R34 product_bytes=54/54 tools_bytes=2/2 technical=43/43 mismatches=0 status=162+bottom255 chat=17,19,20,92 preserved_R35=True`. 기술 PNG34개는 원바이트, JSON9개는 LF/CRLF만 정규화해 내용 동일이며 실제 제품54개와 두 도구는 Git 원바이트 동일하다. 실제 부품 검사660개 문제0, 세 해상도 fill/caps 상태 몸통162·마지막1px255, 실제 Lua 세 채팅 전체 #111314/92를 다시 확인했다.
+
+판정과 정확한37개 목록은 위 stage의 `restoration-verdict.json`, 원 출력은 새 OS scratch `devil-r36-verify-ptx4u42d/{verify,restore}.log`다. R35 기존 stage·status-fill-diff.json·신규 비교 PNG와 R33/R34 근거를 해시로 보존 확인했다. master gameplay·gameplay-preview.json·계획·상위index·타우렌 등은 복원/수정하지 않았다. 읽은 범위는 R36 발주 전체, 현재 index 전문과 work_log의 R35/R36 부분, R35 자기 수정 diff·기준3805의 실제99개 파일이다. 현재는 복원만 완료했으며 별도 상태띠 선택을 진행하지 않는다. 삭제·git reset/checkout·stage·commit·push 없음.
