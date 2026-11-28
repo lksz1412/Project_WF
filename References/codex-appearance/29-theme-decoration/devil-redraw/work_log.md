@@ -56,3 +56,24 @@
 최신 원배율 자체 확인은 FHD 어두운 전체, QHD 양끝, UHD 어두운 전체·양끝·밝은 전체다. 삼각 배경 없이 실제 버튼과 새 금속이 보인다. 기본/공식/연결 제안의 상태 구분을 index에 적었다. 사용자 미술 승인·게임 관측은 미완이며 다음은 같은 검수 B의 독립 검토다.
 
 마지막 모바일 표기만 FHD `공식 end`, QHD·UHD `제안 포함`으로 구분해 실제 `devil_redraw.previews(APPEARANCE,HERE)`를 다시 실행했다(rc=0, 세 PREVIEW 경로 출력). 부품·source·manifest·고정 알파·검사 대상 픽셀은 바뀌지 않았다. 원배율 설명이 320px 모바일 카드 폭 안에 들어가도록 짧게 표시했다.
+
+## R33 · 채팅 바탕 국소 수정
+
+2026-11-28 · 출발 HEAD `88d47a8298b1db481a82f605c3bd9d521517ca21`. 제품·소유 도구는 clean이며 master의 계획/대장, 타우렌 작업기록 및 기존 미추적물은 보존한다. 기존9개 바닥 TGA의 alpha92 픽셀은 FHD RGB(32,32,32), QHD(33,33,33), UHD(34,33,33)였으며 9313a13a 알파 차이는 모두0이다. 사용자는 채팅창에 옅게 색이 깔리는 반투명 바탕을 요청했다. 같은 장면을 비교한 총괄이 정확한 쇳빛 #625E5B=(98,94,91)를 골랐고, 오크와 같은 불투명도 92/255를 적용했다.
+
+| 연결된 곳 | 유형·찾는 방법 | 영향도·처리 |
+|---|---|---|
+| produce()의 deck_fill/deck_cap RGB | 같은 값·규칙: flat/alpha92/바닥 검색, 생성 함수 전문 | 함께 고침. 기존 status에서 추출하는 flat과 band ribbon은 유지하고 바닥 alpha92에만 별도 지정색. |
+| devil_redraw_verify.py | 파싱·잠근 검사·호출자: TGA 재독→actual_layer→검사 전문 | 함께 고침. 지정색 검사·88d47a82 대비54개 제품의 제한된9개만 변경되는 회귀 검사를 추가. |
+| 새 paint·frozen_alpha·geometry·actual Lua | 입력 생산자/피호출자: 기존 계약과 현재 실제 출력 대조 | 확인만. 새 이미지·마스크·좌표·시그니처 변경 없음. |
+| 기본/공식/완성 PNG, sources·해시·checks, 작업 index | 생성 사본·소비 표면 | 함께 재생성. master 소유 gameplay/비교 PNG는 손대지 않음. |
+| 다른45개 Devil 제품, 다른12종, Lua/프리셋, 공용 manifest | 경계·이웃 규칙·쌍둥이 | 확인만. 바이트/픽셀 대조. 다른 색 지정 사본은 없음(도구2개·작업 index에서 flat/92/625E5B 검색). |
+| 기존 work_log 이력·상위 index·master 계획/대장 | 기록/참조 | 과거 이력 보존, 현재 절만 추가. 상위 index와 계획/대장은 읽기만. |
+
+새 작업 읽기: 이번 발주 전체; 현재 마스터·세부계획 각1–20(R33 지시 부분 지정 읽기), appearance29 1–165(1–68/69–165), 현재 도구 devil_redraw.py 1–364(1–195/196–364)·verify.py 1–182, 이 work_log 1–58과 작업 index 1–43, 상위 index 전체(오크 #1A0F0B·alpha92 포함). 지정 영향 정책1–65·실행검증1–46·전문정독1–57·git safety 전문을 읽었다. 잘린 합본 출력의 실행검증·git safety는 따로 전문을 다시 열었다. 원본9313 알파와 실제9개 TGA를 직접 재독했다.
+
+R33 정규 실행: `python -X utf8 References/codex-appearance/29-theme-decoration/tools/devil_redraw.py` → rc=0, 새 격리 `stages/paint-7occ1l81`; 같은 도구 `--install References/codex-appearance/29-theme-decoration/devil-redraw/stages/paint-7occ1l81` → rc=0, 실제 제품 검사201/201 후 설치 완료. 설치 직후 master에게 canonical 경로와 상태를 알렸다. RGB 변경은9개 TGA의 기존alpha92 총256464픽셀뿐이다. 다른45개 Devil 제품·전체54개 alpha·허용 mask 밖 RGB 차이는0이며 다른12테마·Lua·프리셋 hash 차이0이다. ribbon의 기존 flat 추출과 상태띠·테두리·기둥·코너·장식·배치·원화는 유지했다. 실제 세 채팅의 전체 픽셀 수는 창당 FHD 76500 / QHD 125216 / UHD 260120이며 모두 RGBA(98,94,91,92)다. UHD 중성 어두운 전체를 직접 열어 바탕이 옅게 깔리고 기존 금속과 좌표가 유지되는 모습 확인했다.
+
+master 후속에 따라 과거판을 영구 고정하는2개 비교는 일반 verify에서 제거하고 `chat-tint-diff.json`에 기준 전체리비전과 측정값을 보존했다. 작업 당시 전후 검사 진입은 위 설치 명령이었으며, 당시 검사 코드·판정과 Git 기준을 이 이력으로 남긴다. 기존9개 색은 신규 타깃 검사에 모두 실패함을 확인했고, 현재9개 지정색+실제9개 채팅창 검사18개는 일반 검증에 유지한다. 코드의 새 if·변수 선언은 줄을 분리해 표시했다. 이 후속은 검사/표시 변경뿐이라 그림은 다시 생성하지 않았다.
+
+최종 실행: `python -X utf8 References/codex-appearance/29-theme-decoration/tools/devil_redraw_verify.py` → rc=0, `Devil redraw checks=199 passed=199 failed=0 actual_Lua_Apply=True game_observed=False`; `python -X utf8 Collection/tools/hud_parts.py --check` → rc=0, `part files=660 problems=0 shipped table compared=True`. 원 출력은 새 OS scratch `devil-r33-final-r7i29q3l/{verify,hud_parts}.log`. 무관한18/8 시험은 반복하지 않았다. master 소유 gameplay·비교 PNG·상위 index·계획/대장과 타우렌 파일 미편집. 삭제·stage·commit·push·게임 변경 없음. 다음은 동일 B의 국소 재검이다.

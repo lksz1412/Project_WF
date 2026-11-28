@@ -13,6 +13,12 @@ def difference(a,b):
     return float(np.abs(np.asarray(a,dtype=float)-np.asarray(b,dtype=float)).mean())
 
 
+def chat_background_matches(image):
+    pixels=np.asarray(image)
+    mask=pixels[:,:,3]==92
+    return bool(mask.any() and np.all(pixels[mask,:3]==draw.CHAT_BACKGROUND))
+
+
 def verify(output,appearance):
     failures=[];rows=[]
     def gate(name,condition,**values):
@@ -45,6 +51,7 @@ def verify(output,appearance):
             count=int(np.count_nonzero(actual[region]!=expected[region]));gate(preset+"-alpha-"+name,count==0,different_pixels=count)
             if name=="band_fill":gate(preset+"-body-empty",np.count_nonzero(actual[:body_end])==0)
             if name in ("deck_fill","deck_cap_left","deck_cap_right"):
+                gate(preset+"-chat-background-"+name,chat_background_matches(art),expected_rgba=list(draw.CHAT_BACKGROUND)+[92])
                 s=draw.SIZES[preset][name];pixels=np.array(art)[:s["height"],:s["width"],:3]
                 luma=pixels[status_y:-1]@np.array([.299,.587,.114]);span=float(luma.max()-luma.min())
                 gate(preset+"-status-contrast-"+name,span<=40,luminance_range=span)
@@ -52,6 +59,10 @@ def verify(output,appearance):
                 a=actual[:sizes["rivet"],:sizes["rivet"]]
                 gate(preset+"-round-rivet",np.array_equal(a,a.T) and np.array_equal(a,a[::-1]) and np.array_equal(a,a[:,::-1]))
         layer,placed,surround,plan=draw.actual_layer(preset,appearance)
+        for key in ("chat1","chat2","chat3"):
+            x1,y1,x2,y2=v["panels"][key]["inner"]
+            pane=np.asarray(layer)[y1-top:y2-top,x1:x2]
+            gate(preset+"-actual-chat-background-"+key,np.all(pane==list(draw.CHAT_BACKGROUND)+[92]),pixels=pane.shape[0]*pane.shape[1],expected_rgba=list(draw.CHAT_BACKGROUND)+[92])
         outer=surround["groups"][0]["outer"];got=[int(outer[k]) for k in ("x1","y1","x2","y2")]
         gate(preset+"-Lua-outer",got==v["desired_surround_outer"],actual=got)
         gate(preset+"-Lua-frozen-bounds",plan["bounds"]["top"]==top and plan["bounds"]["split"]==split and plan["bounds"]["width"]==W)

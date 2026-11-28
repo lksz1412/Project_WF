@@ -168,6 +168,16 @@
       "different_pixels": 0
     },
     {
+      "check": "fhd-chat-background-deck_cap_left",
+      "passed": true,
+      "expected_rgba": [
+        98,
+        94,
+        91,
+        92
+      ]
+    },
+    {
       "check": "fhd-status-contrast-deck_cap_left",
       "passed": true,
       "luminance_range": 23.113999999999994
@@ -178,6 +188,16 @@
       "different_pixels": 0
     },
     {
+      "check": "fhd-chat-background-deck_cap_right",
+      "passed": true,
+      "expected_rgba": [
+        98,
+        94,
+        91,
+        92
+      ]
+    },
+    {
       "check": "fhd-status-contrast-deck_cap_right",
       "passed": true,
       "luminance_range": 22.412999999999997
@@ -186,6 +206,16 @@
       "check": "fhd-alpha-deck_fill",
       "passed": true,
       "different_pixels": 0
+    },
+    {
+      "check": "fhd-chat-background-deck_fill",
+      "passed": true,
+      "expected_rgba": [
+        98,
+        94,
+        91,
+        92
+      ]
     },
     {
       "check": "fhd-status-contrast-deck_fill",
@@ -245,6 +275,39 @@
       "check": "fhd-alpha-surround_edge_right",
       "passed": true,
       "different_pixels": 0
+    },
+    {
+      "check": "fhd-actual-chat-background-chat1",
+      "passed": true,
+      "pixels": 76500,
+      "expected_rgba": [
+        98,
+        94,
+        91,
+        92
+      ]
+    },
+    {
+      "check": "fhd-actual-chat-background-chat2",
+      "passed": true,
+      "pixels": 76500,
+      "expected_rgba": [
+        98,
+        94,
+        91,
+        92
+      ]
+    },
+    {
+      "check": "fhd-actual-chat-background-chat3",
+      "passed": true,
+      "pixels": 76500,
+      "expected_rgba": [
+        98,
+        94,
+        91,
+        92
+      ]
     },
     {
       "check": "fhd-Lua-outer",
@@ -983,6 +1046,16 @@
       "different_pixels": 0
     },
     {
+      "check": "qhd-chat-background-deck_cap_left",
+      "passed": true,
+      "expected_rgba": [
+        98,
+        94,
+        91,
+        92
+      ]
+    },
+    {
       "check": "qhd-status-contrast-deck_cap_left",
       "passed": true,
       "luminance_range": 16.000000000000004
@@ -993,6 +1066,16 @@
       "different_pixels": 0
     },
     {
+      "check": "qhd-chat-background-deck_cap_right",
+      "passed": true,
+      "expected_rgba": [
+        98,
+        94,
+        91,
+        92
+      ]
+    },
+    {
       "check": "qhd-status-contrast-deck_cap_right",
       "passed": true,
       "luminance_range": 16.000000000000004
@@ -1001,6 +1084,16 @@
       "check": "qhd-alpha-deck_fill",
       "passed": true,
       "different_pixels": 0
+    },
+    {
+      "check": "qhd-chat-background-deck_fill",
+      "passed": true,
+      "expected_rgba": [
+        98,
+        94,
+        91,
+        92
+      ]
     },
     {
       "check": "qhd-status-contrast-deck_fill",
@@ -1060,6 +1153,39 @@
       "check": "qhd-alpha-surround_edge_right",
       "passed": true,
       "different_pixels": 0
+    },
+    {
+      "check": "qhd-actual-chat-background-chat1",
+      "passed": true,
+      "pixels": 125216,
+      "expected_rgba": [
+        98,
+        94,
+        91,
+        92
+      ]
+    },
+    {
+      "check": "qhd-actual-chat-background-chat2",
+      "passed": true,
+      "pixels": 125216,
+      "expected_rgba": [
+        98,
+        94,
+        91,
+        92
+      ]
+    },
+    {
+      "check": "qhd-actual-chat-background-chat3",
+      "passed": true,
+      "pixels": 125216,
+      "expected_rgba": [
+        98,
+        94,
+        91,
+        92
+      ]
     },
     {
       "check": "qhd-Lua-outer",
@@ -1834,6 +1960,16 @@
       "different_pixels": 0
     },
     {
+      "check": "uhd-chat-background-deck_cap_left",
+      "passed": true,
+      "expected_rgba": [
+        98,
+        94,
+        91,
+        92
+      ]
+    },
+    {
       "check": "uhd-status-contrast-deck_cap_left",
       "passed": true,
       "luminance_range": 26.772
@@ -1844,6 +1980,16 @@
       "different_pixels": 0
     },
     {
+      "check": "uhd-chat-background-deck_cap_right",
+      "passed": true,
+      "expected_rgba": [
+        98,
+        94,
+        91,
+        92
+      ]
+    },
+    {
       "check": "uhd-status-contrast-deck_cap_right",
       "passed": true,
       "luminance_range": 26.772
@@ -1852,6 +1998,16 @@
       "check": "uhd-alpha-deck_fill",
       "passed": true,
       "different_pixels": 0
+    },
+    {
+      "check": "uhd-chat-background-deck_fill",
+      "passed": true,
+      "expected_rgba": [
+        98,
+        94,
+        91,
+        92
+      ]
     },
     {
       "check": "uhd-status-contrast-deck_fill",
@@ -1911,6 +2067,39 @@
       "check": "uhd-alpha-surround_edge_right",
       "passed": true,
       "different_pixels": 0
+    },
+    {
+      "check": "uhd-actual-chat-background-chat1",
+      "passed": true,
+      "pixels": 260120,
+      "expected_rgba": [
+        98,
+        94,
+        91,
+        92
+      ]
+    },
+    {
+      "check": "uhd-actual-chat-background-chat2",
+      "passed": true,
+      "pixels": 260120,
+      "expected_rgba": [
+        98,
+        94,
+        91,
+        92
+      ]
+    },
+    {
+      "check": "uhd-actual-chat-background-chat3",
+      "passed": true,
+      "pixels": 260120,
+      "expected_rgba": [
+        98,
+        94,
+        91,
+        92
+      ]
     },
     {
       "check": "uhd-Lua-outer",
@@ -2987,6 +3176,6 @@
     }
   ],
   "failed": [],
-  "passed": 181,
-  "total": 181
+  "passed": 199,
+  "total": 199
 }

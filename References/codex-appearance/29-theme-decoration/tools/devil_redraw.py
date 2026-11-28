@@ -27,6 +27,7 @@ SIZES = runtime.hud_parts.spec(PARTS)
 PRESETS = ("fhd", "qhd", "uhd")
 LIMITS = dict(fhd=160, qhd=214, uhd=320)
 RESAMPLE = Image.Resampling.LANCZOS
+CHAT_BACKGROUND = (98, 94, 91)
 
 
 def digest(data):
@@ -185,6 +186,8 @@ def produce(preset, appearance, output):
                 if name.startswith("band_"):
                     colour=rim[y-(h-b),sx%64] if y>=h-b else flat
                 elif name.startswith(("deck_fill","deck_cap")):
+                    if pixels[y,x,3]==92:
+                        colour=CHAT_BACKGROUND
                     if y<b:colour=rim[y,sx%64]
                     elif status_y-b<=y<status_y:colour=rim[status_y-1-y,sx%64]
                     elif y>=status_y:colour=status[y-status_y,sx%64]
@@ -232,7 +235,8 @@ def produce(preset, appearance, output):
             proposals.append(dict(file=filename,x=limit if side=="left" else width-native_width,
                                   y=split-art.height,width=extra,height=art.height,side=side))
     return entries,dict(preset=preset,source=source_path.relative_to(ROOT).as_posix(),source_sha256=digest(source_path.read_bytes()),
-                        supports=support_records,materials=material_record,proposals=proposals,joint_rim_phase=joint_phase)
+                        supports=support_records,materials=material_record,proposals=proposals,joint_rim_phase=joint_phase,
+                        chat_background_rgba=list(CHAT_BACKGROUND)+[92])
 
 
 def actual_layer(preset, appearance=APPEARANCE):
