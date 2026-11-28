@@ -77,3 +77,25 @@ R33 정규 실행: `python -X utf8 References/codex-appearance/29-theme-decorati
 master 후속에 따라 과거판을 영구 고정하는2개 비교는 일반 verify에서 제거하고 `chat-tint-diff.json`에 기준 전체리비전과 측정값을 보존했다. 작업 당시 전후 검사 진입은 위 설치 명령이었으며, 당시 검사 코드·판정과 Git 기준을 이 이력으로 남긴다. 기존9개 색은 신규 타깃 검사에 모두 실패함을 확인했고, 현재9개 지정색+실제9개 채팅창 검사18개는 일반 검증에 유지한다. 코드의 새 if·변수 선언은 줄을 분리해 표시했다. 이 후속은 검사/표시 변경뿐이라 그림은 다시 생성하지 않았다.
 
 최종 실행: `python -X utf8 References/codex-appearance/29-theme-decoration/tools/devil_redraw_verify.py` → rc=0, `Devil redraw checks=199 passed=199 failed=0 actual_Lua_Apply=True game_observed=False`; `python -X utf8 Collection/tools/hud_parts.py --check` → rc=0, `part files=660 problems=0 shipped table compared=True`. 원 출력은 새 OS scratch `devil-r33-final-r7i29q3l/{verify,hud_parts}.log`. 무관한18/8 시험은 반복하지 않았다. master 소유 gameplay·비교 PNG·상위 index·계획/대장과 타우렌 파일 미편집. 삭제·stage·commit·push·게임 변경 없음. 다음은 동일 B의 국소 재검이다.
+
+## R34 · 원본 검정 계열 채팅 바탕
+
+출발 HEAD `951b9c4c376236be74473ea026dd0dcf7276d4a9`. 사용자는 원본처럼 검정 계열 반투명 바탕을 요청했고, 총괄이 원래 채팅 면에서 RGB(17,19,20)를 골랐다. 작업 A는 그 값만 상수에 반영하며 9313a13a의 alpha92를 유지한다. 직접 읽은 477eb062의 FHD/QHD/UHD 각 Composition deck에서 중심 (231,256)·(690,256)의33×33 표본 전체는 (17,19,20,200), (1812,256)은 (18,18,20,208)로 확인했다. 옛 RGB 이미지를 재료로 이식하지 않는다.
+
+| 곳 | 유형·찾은 방법 | 영향도·처리 |
+|---|---|---|
+| CHAT_BACKGROUND→produce() | 같은 값·호출·피호출: 도구 전문+CHAT_BACKGROUND/flat/alpha92 검색 | 함께 고침. 상수만(17,19,20), 기존 ribbon flat과 다른 분기 유지. |
+| 정규 verify→실제 Lua layer→부품 재독 | 소비자·잠근 시험: 검사 전문 | 확인만. 상수를 읽는 지정색9개·실제 채팅9개 검사가 새 값과 옛 색 거부를 확인함. 검사 코드 변경 없음. |
+| 새 paint·geometry·Git9313 마스크 | 입력 생산자·이웃 규칙 | 확인만. 원화·형상·알파·좌표 불변. |
+| 실제9개 TGA·기술 PNG·sources/해시/checks·작업 index | 생성 사본·표면 | 재생성. 전용가지 제품만, master gameplay/비교그림은 제외. |
+| R33 JSON/비교 PNG·다른45개 Devil 제품·다른테마·Lua/프리셋/등록 | 과거 기록·경계·쌍둥이 | 보존·실측. R34 전후 대조는 chat-black-diff.json에만 남기며 과거판을 일반 검사에 고정하지 않음. |
+
+새 작업 읽기: 발주 전체, 현재 두 계획의 R34 윗부분 각1–18, appearance29 1–165(1–68/69–165), devil_redraw.py 1–368(1–195/196–368), verify.py 1–193(1–90/91–193), 자신의 index·work_log 전문. 지정 영향·실행검증·전문정독·git 안전·범위 정책은 같은 세션에서 읽은 원본을 계속 적용했고 범위 원본1–83을 다시 읽었다. 477 원본 표본9개 및 R33 보존 파일 두 개의 SHA를 직접 확인했다. master의 수정 문서·타우렌 기존 수정과 미추적물은 보존한다.
+
+정규 실행 `python -X utf8 References/codex-appearance/29-theme-decoration/tools/devil_redraw.py` → rc=0, 새 `stages/paint-413_ncns`; 동일 도구 `--install References/codex-appearance/29-theme-decoration/devil-redraw/stages/paint-413_ncns` → rc=0, 격리197/197·실제 제품199/199, `INSTALLED Devil Parts=48 Ornaments=6; other themes/Lua untouched; game_observed=False`. 원 출력 scratch는 `devil-r34-build-v38sr70r/{build,install}.log`다. 제품 반영 직후 master에게 최신 경로를 알렸다.
+
+한 번의 R34 전후 증거 `chat-black-diff.json`: 951b9c4c와 실제54개 제품 비교→변경9개/불변45개, 모든 alpha 차이0, 기존alpha92 밖 RGB 차이0. 세 채팅 전체 RGBA(17,19,20,92), 이전 회색은 지정색 검사9개 모두 실패, 9313 고정 알파 일치. R33 JSON·비교 PNG는 작업 전 실제 SHA와 바이트가 같다. 공용 등록은 교체 전 사본과 바이트 동일, Git 내용도 줄바꿈 정규화 뒤 동일하다. 다른테마·Lua·프리셋 812개 차이0은 실제 일반 검사에서 확인했다. 과거판 전체 비교는 일반 검사 코드에 넣지 않았다.
+
+증거 기록의 첫 시도는 text Git blob의 LF와 작업파일 CRLF를 바이트 비교해 AssertionError가 났다. 제품 픽셀 검사는 통과했고 JSON은 이 시점에 쓰지 않았다. 원인을 직접 hash·줄바꿈으로 확인한 뒤 R33 보존은 작업 전 실파일 SHA, 등록은 실제 교체 전 사본 바이트로 재대조하고 Git 텍스트 비교만 줄바꿈을 정규화했다. TGA는 원바이트·원픽셀 기준을 유지했다. 재실행 rc=0, `R34 compared=54 changed=9 unchanged=45 alpha_diff=0 RGB_outside_A92=0 legacy_rejected=9 actual_chats=9 original_samples=9 R33_preserved=2`.
+
+최종 `python -X utf8 Collection/tools/hud_parts.py --check` → rc=0, `part files=660 problems=0 shipped table compared=True`. 증거·검사 원 출력은 새 scratch `devil-r34-evidence-b2yeixab/{evidence,hud_parts}.log`. UHD 어두운 전체를 직접 열어 검정 반투명 바닥과 기존 금속/구획 보존을 확인했다. 자체검수1회 완료, 현재 일반199/199·실제제품 해시54개 일치. 코드 수정은 CHAT_BACKGROUND 상수1개뿐이고 검사 코드는 그대로다. master의 gameplay·비교·계획·대장·상위index, 타우렌·다른테마·원화·설치게임 변경 없음. 무관 시험 반복·삭제·stage·commit·push·helper 없음. 다음은 같은 B의 국소 검수다.

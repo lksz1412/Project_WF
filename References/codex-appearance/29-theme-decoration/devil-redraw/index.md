@@ -2,7 +2,9 @@
 
 이 그림은 제품 Lua 배치와 실제 TGA를 읽어 만든 합성이다. 게임 갈무리가 아니다. 새 외관의 사용자 승인과 게임 필터링·글 가독성·장식 층 연결은 미확인이다.
 
-R33 채팅 바탕은 세 해상도 공통으로 지정된 쇳빛 회색 `#625E5B`(RGB 98,94,91), 알파 92/255를 적용했다. 공용 바닥 부품의 반투명 내부만 바꿨으며, 실제 Lua 합성의 세 채팅창 전체가 RGBA(98,94,91,92)다. [이번 전후 픽셀 대조](chat-tint-diff.json)는 `88d47a82` 대비 9개 TGA만 변경, 모든 알파와 허용 영역 밖 RGB 차이0을 담은 R33 이력이다. 이 과거판 비교로 후속 미술 변경을 잠그지 않는다.
+현재 R34 채팅 바탕은 원본의 검정 계열 `#111314`(RGB 17,19,20), 알파 92/255다. 사용자는 검정 계열 반투명을 요청했고 정확한 RGB는 총괄이 477eb062 원래 채팅 1·2의 면에서 골랐다. 세 해상도 실제 Lua 합성의 세 채팅창 전체가 RGBA(17,19,20,92)다. [R34 전후 측정](chat-black-diff.json)은 `951b9c4c` 대비 54개 제품 중 9개 TGA의 기존 alpha92 내부만 변경, 모든 알파·그 밖 RGB 차이0과 원본 표본을 담은 이번 이력이다. 일반 검사에 과거판을 고정하지 않는다.
+
+R33의 밝은 쇳빛 `#625E5B`(RGB 98,94,91)는 R34에서 검정으로 교정된 이전 판이다. [R33 당시 픽셀 대조](chat-tint-diff.json)와 [당시 비교 그림](fhd-chat-tint-compare.png)은 보존한다. 현재 견본은 아래 R34 생성물이다.
 
 - [UHD 하단 · 연결 제안 포함 · 어두운 바탕](uhd-complete-dark.png) · [밝은 바탕](uhd-complete-light.png) · [양끝 1:1](uhd-mobile-complete-1x.png)
 - [QHD 하단 · 연결 제안 포함](qhd-complete-dark.png) · [밝은 바탕](qhd-complete-light.png) · [양끝 1:1](qhd-mobile-complete-1x.png)
@@ -22,7 +24,7 @@ R33 채팅 바탕은 세 해상도 공통으로 지정된 쇳빛 회색 `#625E5B
 | QHD | 각 229×76 | 214 | 좌 [214,1110,229,1186), 우 [2331,1110,2346,1186) | 1140 / 1140 |
 | UHD | 각 433×108 | 320 | 좌 [320,1712,433,1820), 우 [3407,1712,3520,1820) | 10256 / 10222 |
 
-새 원화는 [FHD](../artwork/devil-redraw/fhd-paint.png), [QHD](../artwork/devil-redraw/qhd-paint.png), [UHD](../artwork/devil-redraw/uhd-paint.png) 각각 한 장이다. 다른 해상도 그림이나 구판 RGB를 입력으로 쓰지 않는다. Git `9313a13a`에서 고정 알파만 읽는다. 가로대·상태띠는 두께 기준, 기둥은 폭 기준으로 등비 축소하고, 필요한 길이는 새 그림의 자체 몸통을 반복한다. 지원체는 등비 축소 후 QHD 위쪽1px, UHD 위쪽4/3px만 마감했다. 실제 bbox·축척·해시·셀은 [sources.json](sources.json)에 있다.
+새 원화는 [FHD](../artwork/devil-redraw/fhd-paint.png), [QHD](../artwork/devil-redraw/qhd-paint.png), [UHD](../artwork/devil-redraw/uhd-paint.png) 각각 한 장이다. 다른 해상도 그림이나 구판 래스터 픽셀을 재질로 입력하지 않는다. R34의 단색 RGB는 원본 표본에서 고른 지정값이다. Git `9313a13a`에서 고정 알파만 읽는다. 가로대·상태띠는 두께 기준, 기둥은 폭 기준으로 등비 축소하고, 필요한 길이는 새 그림의 자체 몸통을 반복한다. 지원체는 등비 축소 후 QHD 위쪽1px, UHD 위쪽4/3px만 마감했다. 실제 bbox·축척·해시·셀은 [sources.json](sources.json)에 있다.
 
 ## 재현과 검사
 
@@ -38,7 +40,7 @@ python -X utf8 References/codex-appearance/29-theme-decoration/tools/devil_redra
 
 생성은 격리 stage에 먼저 쓰고 검사 후 제품 48+6장과 공용 manifest의 devil 행만 교체한다. stage·교체 전 사본은 이 폴더 `.gitignore`의 `/stages/`로 제외한다. 교체 중 예외가 나면 전용 가지의 54장과 공용 manifest를 직전 사본으로 복구하고 예외를 다시 보고한다. 게임 경로에는 쓰지 않는다. 해당 예외 분기는 이번 정상 실행에서 발생하지 않았다.
 
-R33 실행 결과: 실제 제품 부품 검사 `part files=660 problems=0 shipped table compared=True`, 자체 검사 `checks=199 passed=199 failed=0 actual_Lua_Apply=True game_observed=False` — 모두 rc=0. 지정색 부품9개와 실제 채팅창9개의 검사를 계속 적용한다. 배치 시험18/18·준비 표면 시험8/8은 앞선 동일 배치의 통과 기록이며, 이번 바탕 RGB 국소 수정에서는 재실행하지 않았다. [픽셀 검사](checks.json) · [13테마 공통 알파와 승인 예외](common-alpha.json) · [실제 Lua 결과](runtime.json) · [제품 TGA 해시 54개](generated-tga-sha256.json) · [작업 기록](work_log.md).
+R34 실행 결과: 실제 제품 부품 검사 `part files=660 problems=0 shipped table compared=True`, 자체 검사 `checks=199 passed=199 failed=0 actual_Lua_Apply=True game_observed=False` — 모두 rc=0. 지정색 부품9개와 실제 채팅창9개의 검사를 계속 적용한다. 배치 시험18/18·준비 표면 시험8/8은 앞선 동일 배치의 통과 기록이며, 이번 바탕 RGB 국소 수정에서는 재실행하지 않았다. [픽셀 검사](checks.json) · [13테마 공통 알파와 승인 예외](common-alpha.json) · [실제 Lua 결과](runtime.json) · [제품 TGA 해시 54개](generated-tga-sha256.json) · [작업 기록](work_log.md).
 
 고정 영역의 알파 차이·보호 영역 침범·공식 end 허용 상자 초과·지원체 픽셀 중복은 각각 0이다. 합성 후 위 몸통 완전 투명 비율 FHD 98.03%, QHD 94.39%, UHD 93.14%. 지정 상태띠 부품의 최대 밝기 범위는 각각 23.114 / 16.000 / 26.772로 40 이하다. 도미노스 측면의 alpha≥150 접촉 줄은 좌/우 각각 FHD 60/59, QHD 72/72, UHD 104/104이며 바로 아래4px를 연결된 불투명 덩어리로 잇는다. 다른 테마·Lua·프리셋 등 812개 파일의 해시 차이는 0이다. 수치는 이번 합성에서 측정했다.
 

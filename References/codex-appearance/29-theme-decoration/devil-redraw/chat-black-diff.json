@@ -1,0 +1,462 @@
+{
+  "request": "R34",
+  "historical_evidence_only": true,
+  "baseline_revision": "951b9c4c376236be74473ea026dd0dcf7276d4a9",
+  "target_rgba": [
+    17,
+    19,
+    20,
+    92
+  ],
+  "colour_selection": "Black requested by user; exact RGB selected by master from original chat face",
+  "original_477_samples": [
+    {
+      "preset": "fhd",
+      "file": "Collection/AddOns/DevilForever_Appearance/Themes/devil/Composition/fhd_deck.tga",
+      "ref": "477eb062",
+      "sha256": "8c018f8a79245b1e1f7280941e0e46566376725c2384f61f6f5dadecb281b69f",
+      "samples": [
+        {
+          "centre": [
+            231,
+            256
+          ],
+          "size": [
+            33,
+            33
+          ],
+          "rgba": [
+            [
+              17,
+              19,
+              20,
+              200
+            ]
+          ]
+        },
+        {
+          "centre": [
+            690,
+            256
+          ],
+          "size": [
+            33,
+            33
+          ],
+          "rgba": [
+            [
+              17,
+              19,
+              20,
+              200
+            ]
+          ]
+        },
+        {
+          "centre": [
+            1812,
+            256
+          ],
+          "size": [
+            33,
+            33
+          ],
+          "rgba": [
+            [
+              18,
+              18,
+              20,
+              208
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "preset": "qhd",
+      "file": "Collection/AddOns/DevilForever_Appearance/Themes/devil/Composition/qhd_deck.tga",
+      "ref": "477eb062",
+      "sha256": "9827e591be0397df6eb5b5a76f19196dccaa139c82813f33db75f53c81415917",
+      "samples": [
+        {
+          "centre": [
+            231,
+            256
+          ],
+          "size": [
+            33,
+            33
+          ],
+          "rgba": [
+            [
+              17,
+              19,
+              20,
+              200
+            ]
+          ]
+        },
+        {
+          "centre": [
+            690,
+            256
+          ],
+          "size": [
+            33,
+            33
+          ],
+          "rgba": [
+            [
+              17,
+              19,
+              20,
+              200
+            ]
+          ]
+        },
+        {
+          "centre": [
+            1812,
+            256
+          ],
+          "size": [
+            33,
+            33
+          ],
+          "rgba": [
+            [
+              18,
+              18,
+              20,
+              208
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "preset": "uhd",
+      "file": "Collection/AddOns/DevilForever_Appearance/Themes/devil/Composition/uhd_deck.tga",
+      "ref": "477eb062",
+      "sha256": "183e42816437eded6bf824ee85f4a91ea5012e155c01e8083eecffe4524faaf5",
+      "samples": [
+        {
+          "centre": [
+            231,
+            256
+          ],
+          "size": [
+            33,
+            33
+          ],
+          "rgba": [
+            [
+              17,
+              19,
+              20,
+              200
+            ]
+          ]
+        },
+        {
+          "centre": [
+            690,
+            256
+          ],
+          "size": [
+            33,
+            33
+          ],
+          "rgba": [
+            [
+              17,
+              19,
+              20,
+              200
+            ]
+          ]
+        },
+        {
+          "centre": [
+            1812,
+            256
+          ],
+          "size": [
+            33,
+            33
+          ],
+          "rgba": [
+            [
+              18,
+              18,
+              20,
+              208
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "alpha_reference": "9313a13a fixed Parts alpha",
+  "compared_products": 54,
+  "changed_products": [
+    "Themes/devil/Parts/fhd/deck_cap_left.tga",
+    "Themes/devil/Parts/fhd/deck_cap_right.tga",
+    "Themes/devil/Parts/fhd/deck_fill.tga",
+    "Themes/devil/Parts/qhd/deck_cap_left.tga",
+    "Themes/devil/Parts/qhd/deck_cap_right.tga",
+    "Themes/devil/Parts/qhd/deck_fill.tga",
+    "Themes/devil/Parts/uhd/deck_cap_left.tga",
+    "Themes/devil/Parts/uhd/deck_cap_right.tga",
+    "Themes/devil/Parts/uhd/deck_fill.tga"
+  ],
+  "unchanged_products": 45,
+  "alpha_difference": 0,
+  "rgb_difference_outside_old_alpha92": 0,
+  "legacy_tint_rejected": 9,
+  "changed_parts": [
+    {
+      "file": "Themes/devil/Parts/fhd/deck_cap_left.tga",
+      "changed_rgb_pixels": 7560,
+      "rgba": [
+        [
+          17,
+          19,
+          20,
+          92
+        ]
+      ],
+      "frozen_9313_alpha_difference": 0
+    },
+    {
+      "file": "Themes/devil/Parts/fhd/deck_cap_right.tga",
+      "changed_rgb_pixels": 7560,
+      "rgba": [
+        [
+          17,
+          19,
+          20,
+          92
+        ]
+      ],
+      "frozen_9313_alpha_difference": 0
+    },
+    {
+      "file": "Themes/devil/Parts/fhd/deck_fill.tga",
+      "changed_rgb_pixels": 46080,
+      "rgba": [
+        [
+          17,
+          19,
+          20,
+          92
+        ]
+      ],
+      "frozen_9313_alpha_difference": 0
+    },
+    {
+      "file": "Themes/devil/Parts/qhd/deck_cap_left.tga",
+      "changed_rgb_pixels": 11648,
+      "rgba": [
+        [
+          17,
+          19,
+          20,
+          92
+        ]
+      ],
+      "frozen_9313_alpha_difference": 0
+    },
+    {
+      "file": "Themes/devil/Parts/qhd/deck_cap_right.tga",
+      "changed_rgb_pixels": 11648,
+      "rgba": [
+        [
+          17,
+          19,
+          20,
+          92
+        ]
+      ],
+      "frozen_9313_alpha_difference": 0
+    },
+    {
+      "file": "Themes/devil/Parts/qhd/deck_fill.tga",
+      "changed_rgb_pixels": 53248,
+      "rgba": [
+        [
+          17,
+          19,
+          20,
+          92
+        ]
+      ],
+      "frozen_9313_alpha_difference": 0
+    },
+    {
+      "file": "Themes/devil/Parts/uhd/deck_cap_left.tga",
+      "changed_rgb_pixels": 23520,
+      "rgba": [
+        [
+          17,
+          19,
+          20,
+          92
+        ]
+      ],
+      "frozen_9313_alpha_difference": 0
+    },
+    {
+      "file": "Themes/devil/Parts/uhd/deck_cap_right.tga",
+      "changed_rgb_pixels": 23520,
+      "rgba": [
+        [
+          17,
+          19,
+          20,
+          92
+        ]
+      ],
+      "frozen_9313_alpha_difference": 0
+    },
+    {
+      "file": "Themes/devil/Parts/uhd/deck_fill.tga",
+      "changed_rgb_pixels": 71680,
+      "rgba": [
+        [
+          17,
+          19,
+          20,
+          92
+        ]
+      ],
+      "frozen_9313_alpha_difference": 0
+    }
+  ],
+  "actual_chat_panels": [
+    {
+      "preset": "fhd",
+      "panel": "chat1",
+      "pixels": 76500,
+      "rgba": [
+        [
+          17,
+          19,
+          20,
+          92
+        ]
+      ]
+    },
+    {
+      "preset": "fhd",
+      "panel": "chat2",
+      "pixels": 76500,
+      "rgba": [
+        [
+          17,
+          19,
+          20,
+          92
+        ]
+      ]
+    },
+    {
+      "preset": "fhd",
+      "panel": "chat3",
+      "pixels": 76500,
+      "rgba": [
+        [
+          17,
+          19,
+          20,
+          92
+        ]
+      ]
+    },
+    {
+      "preset": "qhd",
+      "panel": "chat1",
+      "pixels": 125216,
+      "rgba": [
+        [
+          17,
+          19,
+          20,
+          92
+        ]
+      ]
+    },
+    {
+      "preset": "qhd",
+      "panel": "chat2",
+      "pixels": 125216,
+      "rgba": [
+        [
+          17,
+          19,
+          20,
+          92
+        ]
+      ]
+    },
+    {
+      "preset": "qhd",
+      "panel": "chat3",
+      "pixels": 125216,
+      "rgba": [
+        [
+          17,
+          19,
+          20,
+          92
+        ]
+      ]
+    },
+    {
+      "preset": "uhd",
+      "panel": "chat1",
+      "pixels": 260120,
+      "rgba": [
+        [
+          17,
+          19,
+          20,
+          92
+        ]
+      ]
+    },
+    {
+      "preset": "uhd",
+      "panel": "chat2",
+      "pixels": 260120,
+      "rgba": [
+        [
+          17,
+          19,
+          20,
+          92
+        ]
+      ]
+    },
+    {
+      "preset": "uhd",
+      "panel": "chat3",
+      "pixels": 260120,
+      "rgba": [
+        [
+          17,
+          19,
+          20,
+          92
+        ]
+      ]
+    }
+  ],
+  "preserved_r33_sha256": {
+    "chat-tint-diff.json": "893597cb74d229169206e1bc1dec12721434e530979f89643756f6e188f5ad2a",
+    "fhd-chat-tint-compare.png": "8bc39fcf6dd50ff502a3eb75e17cb5c8e9ae847fbac69074264e44aec07f790d"
+  },
+  "shared_registration_byte_identical_to_before_install": true,
+  "shared_registration_normalized_git_content_identical": true,
+  "game_observed": false
+}

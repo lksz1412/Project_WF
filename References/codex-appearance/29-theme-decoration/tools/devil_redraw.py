@@ -27,7 +27,7 @@ SIZES = runtime.hud_parts.spec(PARTS)
 PRESETS = ("fhd", "qhd", "uhd")
 LIMITS = dict(fhd=160, qhd=214, uhd=320)
 RESAMPLE = Image.Resampling.LANCZOS
-CHAT_BACKGROUND = (98, 94, 91)
+CHAT_BACKGROUND = (17, 19, 20)
 
 
 def digest(data):
