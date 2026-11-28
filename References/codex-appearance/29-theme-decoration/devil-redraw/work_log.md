@@ -139,3 +139,23 @@ R35 진입 당시 실제 git status에는 소유 제품·도구·정규 기술 �
 복원된 정규 `python -X utf8 References/codex-appearance/29-theme-decoration/tools/devil_redraw_verify.py` → rc=0, `Devil redraw checks=199 passed=199 failed=0 actual_Lua_Apply=True game_observed=False`. 이어 기준판 실제 대조 → `RESTORE R34 product_bytes=54/54 tools_bytes=2/2 technical=43/43 mismatches=0 status=162+bottom255 chat=17,19,20,92 preserved_R35=True`. 기술 PNG34개는 원바이트, JSON9개는 LF/CRLF만 정규화해 내용 동일이며 실제 제품54개와 두 도구는 Git 원바이트 동일하다. 실제 부품 검사660개 문제0, 세 해상도 fill/caps 상태 몸통162·마지막1px255, 실제 Lua 세 채팅 전체 #111314/92를 다시 확인했다.
 
 판정과 정확한37개 목록은 위 stage의 `restoration-verdict.json`, 원 출력은 새 OS scratch `devil-r36-verify-ptx4u42d/{verify,restore}.log`다. R35 기존 stage·status-fill-diff.json·신규 비교 PNG와 R33/R34 근거를 해시로 보존 확인했다. master gameplay·gameplay-preview.json·계획·상위index·타우렌 등은 복원/수정하지 않았다. 읽은 범위는 R36 발주 전체, 현재 index 전문과 work_log의 R35/R36 부분, R35 자기 수정 diff·기준3805의 실제99개 파일이다. 현재는 복원만 완료했으며 별도 상태띠 선택을 진행하지 않는다. 삭제·git reset/checkout·stage·commit·push 없음.
+
+## R39 · 명시 결정에 따른 데빌 상태띠 불투명 적용
+
+출발 HEAD `2133601d36828aaa85eb8d25d119798582327aa2`, 소유 제품·두 도구·정규 출력은 clean이다. 사용자 원문 “하단 상태띠 불투명으로 바꾸라니까 반영안해?”의 대상은 데빌이다. 이번 R39는 명시 결정이며 R35 미확정 시험·R36 복원과 구분한다. 기존 어두운 RGB와 마지막1px, 채팅 #111314/92는 유지하고3부품×3해상도 상태띠만255로 한다.
+
+| 곳 | 유형·찾은 방법 | 영향도·처리 |
+|---|---|---|
+| 보존 R35 두 도구↔현재 두 도구 | 같은 규칙·쌍둥이·호출/피호출: 전문과 실제 diff 대조 | 함께 고침. 차이는 정확한 상태 mask255·관련 검사·deck_fill 공통알파 예외뿐이고 R39 범위와 일치. 다른 분기 유지. |
+| 기존 paint·frozen_alpha·geometry | 입력 생산자·이웃 규칙 | 확인만. 새 그림·원화 수정·RGB 이식·배치 변경 없음. |
+| build→stage 검사→install→actual_layer | 소비·정상 호출·잠근 시험 | 기존 진입점으로 실제 실행. 제품54개 재독,9개 alpha만 변경되는 전후 대조. |
+| 제품9개·기술 출력·현재 index | 생성 사본·전달 표면 | 함께 갱신. 제안/공식/기본 구분 유지, 명시 R39 현재값 표시. |
+| R35·R36 보관·다른45개/12테마·Lua/프리셋·master 문서/PNG | 이력·경계 | 보존·비교. 과거211 통과를 새 실행으로 세지 않으며 master 파일은 수정하지 않음. |
+
+읽기: R39 발주 전체, 현재 두 도구1–368/1–193, work_log1–끝(1–80/81–끝), 현재 index 전문, R36 보관 도구의 실제 diff 전부. 큰 합본의 잘린 render_scene/previews245–307을 별도로 다시 읽었다. 실행검증 원본1–46을 다시 읽고, 같은 세션에서 전문을 읽은 영향·정독·git 안전·범위 원본과 기존 발주문을 계속 적용한다. R35 코드를 통째로 덮어쓰지 않고 대조한 국소 변경만 적용한다. HEAD213의 clean 상태가 이번 복원점이며 정상 설치는 별도 before-install 사본도 만든다.
+
+실행 `python -X utf8 References/codex-appearance/29-theme-decoration/tools/devil_redraw.py` → rc=0, 새 `stages/paint-6v6u3j_c`; 동일 도구 `--install References/codex-appearance/29-theme-decoration/devil-redraw/stages/paint-6v6u3j_c` → rc=0, 격리209/209·실제제품211/211, `INSTALLED Devil Parts=48 Ornaments=6; other themes/Lua untouched; game_observed=False`. raw scratch `devil-r39-build-nieybabu/{build,install}.log`. 제품 반영 시점 master에 즉시 알렸다. 이전 실행 숫자를 새 판정으로 복사하지 않았다.
+
+전후 측정 `status-r39-diff.json` → rc=0, `R39 compared=54 changed=9 unchanged=45 RGB_diff=0 alpha_outside_status=0 alpha_changed=28320 full_status=255 presets=3 chats=9 legacy_rejected=9 R35_reproduced=54`. 직전2133601d와 실제54개 TGA를 비교해9개 상태 알파만 바뀌고 전체 RGB/마지막1px RGBA와 나머지45개는 같다. 실제 Lua 상태 전체는 FHD42240/QHD61440/UHD107520픽셀 모두255, 검정·흰 배경 합성 차이0, 세 채팅×3프리셋 전부(17,19,20,92)다. 실제 새 생성 TGA54개는 보존 R35 stage와 바이트 동일, 두 도구도 검토한 보관 R35 변경과 동일하므로 기존 원화로 재현된다. R35측정·R36 대안/보관은 손대지 않고 새로운 R39 근거를 분리했다.
+
+`python -X utf8 Collection/tools/hud_parts.py --check` → rc=0, `part files=660 problems=0 shipped table compared=True`; 전후·부품 raw scratch `devil-r39-check-f3idt08_/{pixels,hud_parts}.log`. R39 변경 diff와 UHD 어두운 정규 전체를 확인해 자체검수1회 완료. 새 PNG는 기본/공식/완성 중성 합성으로 구분하고 실제 게임 관측으로 쓰지 않는다. 실제 변경 제품9개·도구2개·기술 출력26개(21PNG+5JSON)와 작업 index/work_log·R39전후JSON을 넘긴다. 생성·설치·검사 실패 없음. master의 gameplay*.png/json·uhd-status-finish-1x.png·계획/대장/상위index, 타우렌/다른테마/Lua/geometry/실게임 경로 미변경. commit/push/helper/삭제/타인 staging 없음. 다음은 같은 B의 국소 검수다.

@@ -178,6 +178,11 @@
       ]
     },
     {
+      "check": "fhd-status-opaque-deck_cap_left",
+      "passed": true,
+      "nonopaque_pixels": 0
+    },
+    {
       "check": "fhd-status-contrast-deck_cap_left",
       "passed": true,
       "luminance_range": 23.113999999999994
@@ -198,6 +203,11 @@
       ]
     },
     {
+      "check": "fhd-status-opaque-deck_cap_right",
+      "passed": true,
+      "nonopaque_pixels": 0
+    },
+    {
       "check": "fhd-status-contrast-deck_cap_right",
       "passed": true,
       "luminance_range": 22.412999999999997
@@ -216,6 +226,11 @@
         20,
         92
       ]
+    },
+    {
+      "check": "fhd-status-opaque-deck_fill",
+      "passed": true,
+      "nonopaque_pixels": 0
     },
     {
       "check": "fhd-status-contrast-deck_fill",
@@ -275,6 +290,17 @@
       "check": "fhd-alpha-surround_edge_right",
       "passed": true,
       "different_pixels": 0
+    },
+    {
+      "check": "fhd-actual-status-opaque",
+      "passed": true,
+      "box": [
+        0,
+        1052,
+        1920,
+        1074
+      ],
+      "nonopaque_pixels": 0
     },
     {
       "check": "fhd-actual-chat-background-chat1",
@@ -1056,6 +1082,11 @@
       ]
     },
     {
+      "check": "qhd-status-opaque-deck_cap_left",
+      "passed": true,
+      "nonopaque_pixels": 0
+    },
+    {
       "check": "qhd-status-contrast-deck_cap_left",
       "passed": true,
       "luminance_range": 16.000000000000004
@@ -1076,6 +1107,11 @@
       ]
     },
     {
+      "check": "qhd-status-opaque-deck_cap_right",
+      "passed": true,
+      "nonopaque_pixels": 0
+    },
+    {
       "check": "qhd-status-contrast-deck_cap_right",
       "passed": true,
       "luminance_range": 16.000000000000004
@@ -1094,6 +1130,11 @@
         20,
         92
       ]
+    },
+    {
+      "check": "qhd-status-opaque-deck_fill",
+      "passed": true,
+      "nonopaque_pixels": 0
     },
     {
       "check": "qhd-status-contrast-deck_fill",
@@ -1153,6 +1194,17 @@
       "check": "qhd-alpha-surround_edge_right",
       "passed": true,
       "different_pixels": 0
+    },
+    {
+      "check": "qhd-actual-status-opaque",
+      "passed": true,
+      "box": [
+        0,
+        1410,
+        2560,
+        1434
+      ],
+      "nonopaque_pixels": 0
     },
     {
       "check": "qhd-actual-chat-background-chat1",
@@ -1970,6 +2022,11 @@
       ]
     },
     {
+      "check": "uhd-status-opaque-deck_cap_left",
+      "passed": true,
+      "nonopaque_pixels": 0
+    },
+    {
       "check": "uhd-status-contrast-deck_cap_left",
       "passed": true,
       "luminance_range": 26.772
@@ -1990,6 +2047,11 @@
       ]
     },
     {
+      "check": "uhd-status-opaque-deck_cap_right",
+      "passed": true,
+      "nonopaque_pixels": 0
+    },
+    {
       "check": "uhd-status-contrast-deck_cap_right",
       "passed": true,
       "luminance_range": 26.772
@@ -2008,6 +2070,11 @@
         20,
         92
       ]
+    },
+    {
+      "check": "uhd-status-opaque-deck_fill",
+      "passed": true,
+      "nonopaque_pixels": 0
     },
     {
       "check": "uhd-status-contrast-deck_fill",
@@ -2067,6 +2134,17 @@
       "check": "uhd-alpha-surround_edge_right",
       "passed": true,
       "different_pixels": 0
+    },
+    {
+      "check": "uhd-actual-status-opaque",
+      "passed": true,
+      "box": [
+        0,
+        2124,
+        3840,
+        2152
+      ],
+      "nonopaque_pixels": 0
     },
     {
       "check": "uhd-actual-chat-background-chat1",
@@ -2843,8 +2921,12 @@
       "check": "fhd-common-alpha-deck_fill",
       "passed": true,
       "groups": {
-        "5a8b855b5a73ba2381f7093c276af04a014218c6ff53877ca13f40ca58186bb6": [
+        "bed460086471670636ed145cf0ddca5da346a6482e11e9af085470b7b4458672": [
           "devil",
+          "orc",
+          "tauren"
+        ],
+        "5a8b855b5a73ba2381f7093c276af04a014218c6ff53877ca13f40ca58186bb6": [
           "alliance",
           "horde",
           "human",
@@ -2855,10 +2937,6 @@
           "undead",
           "skyborne",
           "skyborne-horde"
-        ],
-        "bed460086471670636ed145cf0ddca5da346a6482e11e9af085470b7b4458672": [
-          "orc",
-          "tauren"
         ]
       }
     },
@@ -2952,8 +3030,12 @@
       "check": "qhd-common-alpha-deck_fill",
       "passed": true,
       "groups": {
-        "8b83df29df05aedaa5de0f92aa87d0a84ba83d503c1835420a2d139af08af5d1": [
+        "ee1e2640bba97929fb636513b9a4dd1f72bd8071a82dbb158d25abe7eea464b7": [
           "devil",
+          "orc",
+          "tauren"
+        ],
+        "8b83df29df05aedaa5de0f92aa87d0a84ba83d503c1835420a2d139af08af5d1": [
           "alliance",
           "horde",
           "human",
@@ -2964,10 +3046,6 @@
           "undead",
           "skyborne",
           "skyborne-horde"
-        ],
-        "ee1e2640bba97929fb636513b9a4dd1f72bd8071a82dbb158d25abe7eea464b7": [
-          "orc",
-          "tauren"
         ]
       }
     },
@@ -3061,8 +3139,12 @@
       "check": "uhd-common-alpha-deck_fill",
       "passed": true,
       "groups": {
-        "decefe484309efeba5c49d48cb2a55b9c7bfaf7140d7b1125d4753b98aac5683": [
+        "31f667fa2bfd4a1e4baaf9bfa2bc3394bcc33d5cbfa69143b3cb4258f3a8a180": [
           "devil",
+          "orc",
+          "tauren"
+        ],
+        "decefe484309efeba5c49d48cb2a55b9c7bfaf7140d7b1125d4753b98aac5683": [
           "alliance",
           "horde",
           "human",
@@ -3073,10 +3155,6 @@
           "undead",
           "skyborne",
           "skyborne-horde"
-        ],
-        "31f667fa2bfd4a1e4baaf9bfa2bc3394bcc33d5cbfa69143b3cb4258f3a8a180": [
-          "orc",
-          "tauren"
         ]
       }
     },
@@ -3176,6 +3254,6 @@
     }
   ],
   "failed": [],
-  "passed": 199,
-  "total": 199
+  "passed": 211,
+  "total": 211
 }

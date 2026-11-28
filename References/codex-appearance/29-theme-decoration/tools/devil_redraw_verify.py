@@ -45,6 +45,9 @@ def verify(output,appearance):
             errors,art=draw.runtime.hud_parts.read_tga(appearance/f"Themes/devil/Parts/{preset}/{name}.tga")
             assert not errors
             expected=np.array(draw.frozen_alpha(preset,name));actual=np.array(art.getchannel("A"))
+            if name in ("deck_fill","deck_cap_left","deck_cap_right"):
+                size=draw.SIZES[preset][name]
+                expected[status_y:size["height"],:size["width"]]=255
             if name.startswith("band_cap"):region=(slice(sizes["band"]-b,sizes["band"]),slice(0,sizes["cap"]))
             elif name=="band_fill":region=(slice(body_end,sizes["band"]),slice(0,256))
             else:region=(slice(None),slice(None))
@@ -53,12 +56,17 @@ def verify(output,appearance):
             if name in ("deck_fill","deck_cap_left","deck_cap_right"):
                 gate(preset+"-chat-background-"+name,chat_background_matches(art),expected_rgba=list(draw.CHAT_BACKGROUND)+[92])
                 s=draw.SIZES[preset][name];pixels=np.array(art)[:s["height"],:s["width"],:3]
+                status_alpha=actual[status_y:s["height"],:s["width"]]
+                gate(preset+"-status-opaque-"+name,np.all(status_alpha==255),nonopaque_pixels=int(np.count_nonzero(status_alpha!=255)))
                 luma=pixels[status_y:-1]@np.array([.299,.587,.114]);span=float(luma.max()-luma.min())
                 gate(preset+"-status-contrast-"+name,span<=40,luminance_range=span)
             if name=="rivet":
                 a=actual[:sizes["rivet"],:sizes["rivet"]]
                 gate(preset+"-round-rivet",np.array_equal(a,a.T) and np.array_equal(a,a[::-1]) and np.array_equal(a,a[:,::-1]))
         layer,placed,surround,plan=draw.actual_layer(preset,appearance)
+        sx1,sy1,sx2,sy2=v["status"]
+        status_alpha=np.asarray(layer)[sy1-top:sy2-top,sx1:sx2,3]
+        gate(preset+"-actual-status-opaque",np.all(status_alpha==255),box=v["status"],nonopaque_pixels=int(np.count_nonzero(status_alpha!=255)))
         for key in ("chat1","chat2","chat3"):
             x1,y1,x2,y2=v["panels"][key]["inner"]
             pane=np.asarray(layer)[y1-top:y2-top,x1:x2]
@@ -168,8 +176,9 @@ def verify(output,appearance):
                 path=(appearance if theme=="devil" else draw.APPEARANCE)/f"Themes/{theme}/Parts/{preset}/{name}.tga"
                 errors,art=draw.runtime.hud_parts.read_tga(path);assert not errors
                 groups.setdefault(draw.digest(art.getchannel("A").tobytes()),[]).append(theme)
-            regular=[digest for digest,themes in groups.items() if any(t not in ("orc","tauren") for t in themes)]
-            common.append(dict(preset=preset,part=name,groups=groups,approved_exceptions=["orc","tauren"] if len(groups)>1 else []))
+            exceptions=["orc","tauren"]+(["devil"] if name=="deck_fill" else [])
+            regular=[digest for digest,themes in groups.items() if any(t not in exceptions for t in themes)]
+            common.append(dict(preset=preset,part=name,groups=groups,approved_exceptions=exceptions if len(groups)>1 else []))
             gate(preset+"-common-alpha-"+name,len(regular)==1,groups=groups)
     draw.save_json(output/"common-alpha.json",common)
     if appearance==draw.APPEARANCE:

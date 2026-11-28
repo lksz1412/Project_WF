@@ -175,6 +175,8 @@ def produce(preset, appearance, output):
         spec=SIZES[preset][name];w,h=spec["width"],spec["height"]
         alpha=frozen_alpha(preset,name)
         pixels=np.zeros((alpha.height,alpha.width,4),dtype="uint8");pixels[:,:,3]=np.array(alpha)
+        if name in ("deck_fill","deck_cap_left","deck_cap_right"):
+            pixels[status_y:h,:w,3]=255
         if name.startswith("band_"):
             pixels[:,:,3]=0
             pixels[h-b-4:h-b,:w,3]=88;pixels[h-b:h,:w,3]=255
@@ -236,7 +238,7 @@ def produce(preset, appearance, output):
                                   y=split-art.height,width=extra,height=art.height,side=side))
     return entries,dict(preset=preset,source=source_path.relative_to(ROOT).as_posix(),source_sha256=digest(source_path.read_bytes()),
                         supports=support_records,materials=material_record,proposals=proposals,joint_rim_phase=joint_phase,
-                        chat_background_rgba=list(CHAT_BACKGROUND)+[92])
+                        chat_background_rgba=list(CHAT_BACKGROUND)+[92],status_background_alpha=255)
 
 
 def actual_layer(preset, appearance=APPEARANCE):

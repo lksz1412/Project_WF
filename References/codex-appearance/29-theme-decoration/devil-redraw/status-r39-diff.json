@@ -1,0 +1,281 @@
+{
+  "request": "R39",
+  "user_decision": "Devil status band opaque",
+  "baseline_revision": "2133601d36828aaa85eb8d25d119798582327aa2",
+  "compared_products": 54,
+  "changed_products": [
+    "Themes/devil/Parts/fhd/deck_cap_left.tga",
+    "Themes/devil/Parts/fhd/deck_cap_right.tga",
+    "Themes/devil/Parts/fhd/deck_fill.tga",
+    "Themes/devil/Parts/qhd/deck_cap_left.tga",
+    "Themes/devil/Parts/qhd/deck_cap_right.tga",
+    "Themes/devil/Parts/qhd/deck_fill.tga",
+    "Themes/devil/Parts/uhd/deck_cap_left.tga",
+    "Themes/devil/Parts/uhd/deck_cap_right.tga",
+    "Themes/devil/Parts/uhd/deck_fill.tga"
+  ],
+  "unchanged_products": 45,
+  "RGB_changed_pixels": 0,
+  "alpha_changed_pixels": 28320,
+  "alpha_difference_outside_status": 0,
+  "legacy_translucent_rejected": 9,
+  "changed_parts": [
+    {
+      "file": "Themes/devil/Parts/fhd/deck_cap_left.tga",
+      "status_rows": [
+        192,
+        214
+      ],
+      "valid_width": 48,
+      "alpha_changed": 1008,
+      "last_row_RGBA_unchanged": true
+    },
+    {
+      "file": "Themes/devil/Parts/fhd/deck_cap_right.tga",
+      "status_rows": [
+        192,
+        214
+      ],
+      "valid_width": 48,
+      "alpha_changed": 1008,
+      "last_row_RGBA_unchanged": true
+    },
+    {
+      "file": "Themes/devil/Parts/fhd/deck_fill.tga",
+      "status_rows": [
+        192,
+        214
+      ],
+      "valid_width": 256,
+      "alpha_changed": 5376,
+      "last_row_RGBA_unchanged": true
+    },
+    {
+      "file": "Themes/devil/Parts/qhd/deck_cap_left.tga",
+      "status_rows": [
+        224,
+        248
+      ],
+      "valid_width": 64,
+      "alpha_changed": 1472,
+      "last_row_RGBA_unchanged": true
+    },
+    {
+      "file": "Themes/devil/Parts/qhd/deck_cap_right.tga",
+      "status_rows": [
+        224,
+        248
+      ],
+      "valid_width": 64,
+      "alpha_changed": 1472,
+      "last_row_RGBA_unchanged": true
+    },
+    {
+      "file": "Themes/devil/Parts/qhd/deck_fill.tga",
+      "status_rows": [
+        224,
+        248
+      ],
+      "valid_width": 256,
+      "alpha_changed": 5888,
+      "last_row_RGBA_unchanged": true
+    },
+    {
+      "file": "Themes/devil/Parts/uhd/deck_cap_left.tga",
+      "status_rows": [
+        304,
+        332
+      ],
+      "valid_width": 96,
+      "alpha_changed": 2592,
+      "last_row_RGBA_unchanged": true
+    },
+    {
+      "file": "Themes/devil/Parts/uhd/deck_cap_right.tga",
+      "status_rows": [
+        304,
+        332
+      ],
+      "valid_width": 96,
+      "alpha_changed": 2592,
+      "last_row_RGBA_unchanged": true
+    },
+    {
+      "file": "Themes/devil/Parts/uhd/deck_fill.tga",
+      "status_rows": [
+        304,
+        332
+      ],
+      "valid_width": 256,
+      "alpha_changed": 6912,
+      "last_row_RGBA_unchanged": true
+    }
+  ],
+  "actual_Lua": [
+    {
+      "preset": "fhd",
+      "status_box": [
+        0,
+        1052,
+        1920,
+        1074
+      ],
+      "status_pixels": 42240,
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "black_white_RGBA_difference": 0,
+      "chats": [
+        {
+          "panel": "chat1",
+          "rgba": [
+            [
+              17,
+              19,
+              20,
+              92
+            ]
+          ]
+        },
+        {
+          "panel": "chat2",
+          "rgba": [
+            [
+              17,
+              19,
+              20,
+              92
+            ]
+          ]
+        },
+        {
+          "panel": "chat3",
+          "rgba": [
+            [
+              17,
+              19,
+              20,
+              92
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "preset": "qhd",
+      "status_box": [
+        0,
+        1410,
+        2560,
+        1434
+      ],
+      "status_pixels": 61440,
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "black_white_RGBA_difference": 0,
+      "chats": [
+        {
+          "panel": "chat1",
+          "rgba": [
+            [
+              17,
+              19,
+              20,
+              92
+            ]
+          ]
+        },
+        {
+          "panel": "chat2",
+          "rgba": [
+            [
+              17,
+              19,
+              20,
+              92
+            ]
+          ]
+        },
+        {
+          "panel": "chat3",
+          "rgba": [
+            [
+              17,
+              19,
+              20,
+              92
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "preset": "uhd",
+      "status_box": [
+        0,
+        2124,
+        3840,
+        2152
+      ],
+      "status_pixels": 107520,
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "black_white_RGBA_difference": 0,
+      "chats": [
+        {
+          "panel": "chat1",
+          "rgba": [
+            [
+              17,
+              19,
+              20,
+              92
+            ]
+          ]
+        },
+        {
+          "panel": "chat2",
+          "rgba": [
+            [
+              17,
+              19,
+              20,
+              92
+            ]
+          ]
+        },
+        {
+          "panel": "chat3",
+          "rgba": [
+            [
+              17,
+              19,
+              20,
+              92
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "reproduces_R35_product_files": 54,
+  "reuses_reviewed_R35_code": [
+    true,
+    true
+  ],
+  "preserved_history": {
+    "chat-tint-diff.json": {
+      "content_unchanged": true,
+      "actual_sha256": "893597cb74d229169206e1bc1dec12721434e530979f89643756f6e188f5ad2a"
+    },
+    "chat-black-diff.json": {
+      "content_unchanged": true,
+      "actual_sha256": "52388ad30b068a0fb54c67275308c00e8f2749f7df25bf1217dae4ab334db6f2"
+    },
+    "status-fill-diff.json": {
+      "content_unchanged": true,
+      "actual_sha256": "7eb7b6b6d132378366652ce47c9b36cb1c061f8e4dd22fd2453d3aea993cc94a"
+    }
+  },
+  "shared_registration_unchanged": true,
+  "game_observed": false
+}
