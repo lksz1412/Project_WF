@@ -4,111 +4,146 @@
   "geometry": "9313a13a",
   "approved_devil": "d4bcae92",
   "theme": "horde",
+  "previous_product": "9a03bc2f",
+  "revision": "R42",
   "role_order": [
-    "geometry stencil",
-    "original Devil silhouette and folded metal",
-    "accepted Orc palette, no shape transfer"
+    "fresh guide for this theme and resolution",
+    "original Devil folded metal",
+    "original Horde iron and oxblood color",
+    "approved Orc worn hide and iron palette"
   ],
   "presets": {
     "fhd": {
-      "prompt": "Use case: sketch-to-render. Deliver one orthographic, premium Warcraft fantasy game-interface production sprite atlas in RGBA, 1536 by 1024 landscape. Paint the silhouette stencil, image 1. Its six gray islands are the absolute trace-and-keep boundaries. Replace gray INSIDE those six areas with a completely NEW original painting, using the style reference images for observation only. Remove all stencil background to real transparent alpha. The islands must stay in exactly their shown positions, dimensions and proportions, facing/handedness and baseline. No shadows outside the forms, no labels, numbers, typography, watermark or extra shapes. Do not draw the assembled UI or reproduce the layout, frames or pet bar of the style references.\nTop row: two separate, SOLID, smoothly sloping metal shoulders, no holes, frame windows, arch openings, projection, crossbars or rails spanning them. LEFT part: its tall vertical mounting face touches the INNER RIGHT side, low toe and folded edge run outward to LEFT. RIGHT part: tall mounting face on its LEFT, low toe running to RIGHT. Both mount flush at 90 degrees; bottom is solid and perfectly horizontal. Preserve the guide's concave sweep and sufficient mass at the low outer toe. Separate hand-painted pieces, individually drawn highlights/wear, coordinated design. No mirroring of pixels. Standing texture lit from above-left, readable bevels when seen small in an MMO HUD; high-end hand-painted Blizzard-like metal with restrained believable material grain and modeled planar light.\nBottom four parts remain isolated: top horizontal rail x58..982 y565..646; lower flat, low-contrast status strip x58..982 y719..813; an upright post x1071..1164 y551..950; perfectly round domed stud x1275..1447 y618..790. Keep all four fully filled edge to edge. Full-length rail and post have calm continuous shaft surfaces and fine longitudinal edge detail for tiling. No centered gem, interruptions, end-caps with unique symbols, oblong screws or text on the strips. A narrow physical highlight at the last metal lip finishes the lower status strip.\n\nImage 2 is the original neutral Devil blacksmith frame: preserve its silhouette and second folded metal return where the long outside toe meets the rail, same clean uncomplicated casting. Image 3 shows the accepted Orc palette and wear ONLY. Newly paint the Devil geometry in the old Orgrimmar Horde palette. Blackened forged iron on broad upper planes, an obvious oxblood-red / dried red-ochre inset or red-brown oxide facet that runs under the iron sweep, smoked metal recess, warm desaturated bronze/copper gently catching thin worn edges. Red should read as red-brown across the main facet, not orange rust speckles on a gray sprite. The outer foot has a distinguishable return of the folded red-iron sheet. Lower rail and post carry the same charcoal-iron, warm worn bevels and narrow oxblood groove; the second long status rail is a dark, low-contrast red-brown, fine leather-like grain and dark raised edge. Stud is weathered dark copper/iron. Match the uninterrupted shape of the approved Devil design; no overlapping Orc armor panels, leather straps crossing the faces, spikes, horns, weapons, badges, skulls, Horde emblem, ornamental rivet rows or large patterned plates. This is a restrained faction frame where the faction identity comes from the colour arrangement.\n\nThis is the independent FHD 1920x1080 painting, each native shoulder 55 wide by 64 high. Their REQUIRED outer bounding rectangles on this guide are (225,96)–(555,480) and (981,96)–(1311,480). These are compact and almost upright. Simpler, bold modeling; keep the small identity visible at 55 pixels. Do not normalize them to another resolution. Keep mounting faces full height, toe and base at the guide's outermost straight edge. All objects shown front-on, PNG with truly empty transparent interstices.",
+      "prompt": "Use case: sketch-to-render. New premium hand-painted Warcraft fantasy MMO HUD hardware, transparent orthographic production sprite atlas. Render at 1536×1024, landscape 3:2. Image 1 is our EXACT placement/size diagram. Turn each of its SIX material-shaped islands into real painted sculptural hardware within its outline and at its existing location. Transparent everywhere outside those six islands, including upper empty half, with absolutely no ambient shadow outside the silhouette. Use the other images as visual references for the physical painting, never copy their HUD layout, never add a window or raised pet box. Each top piece has a solid horizontal underside at y480; LEFT sprite's tall square mounting face is on its RIGHT, RIGHT sprite's tall square mounting face on its LEFT. Keep both facing inward, touching the inner vertical cut-face all the way down, and the low screen-end return pointing outwards. Independently paint the two sides with a consistent light source (upper left). The narrow keys in the guide are material boundaries, not patterns to trace. Translate them into physical relief, real cast shadows, softened highlights, directed workmanship and varying local wear. No text, letters, labels, symbols, scenic background, floating casts, buttons, holes or frames.\n\nSmall-screen 1920x1080 drawing. Upper cells approx x225–554 and 981–1310, baseline y479. Each about 330w x375h on the atlas, <=1.16H/W. At native size only 55x64 total: simplify, a single bold group of three clearly separated volumes; own brushwork for each side.\n\nOriginal DEVIL steel silhouette and the material authority of old Orgrimmar, a tough guard forged for the Horde. Images 2–4: original Devil folding one broad steel mass back over another at the outside end; original warm Horde close forged metal and red hide; approved Orc dark iron and worn leather color ONLY. Do not copy the Orc lamellar pauldron design or add horns. Both shoulders are a HEAVY single FORGED BLACK IRON cheek, wider broad facet to catch dull burnished light above; a dark, tall chamfered FRONT face below, and a pronounced diagonal second fold which tucks behind the upper face at the low OUTSIDE end. A strong broad patch of deep weathered dried-oxblood hide emerges from under the plate at the square joint; read the compressed turned edge, small folds and overlap shadows. Show one or two credible recessed aged-bronze round upset rivets pinning the hide, nested in the form, with a small cast shadow. Forged grey charcoal is visibly lighter on the upper chisel plane and nearly black on the front; metal edge rubbed to warm pewter, occasional warm oxidised red on worn steel. Big cut steel planes and occlusion communicate the silhouette in greyscale, not texture noise. Old clan smithwork; no chrome, Iron Horde machinery or skulls. The eye must immediately see weight, metal, red hide and the outside folded joint together.\nLower islands exactly as the diagram: upper horizontal sample at x58..982,y565..645 = continuous hammered warm iron rail, broad planar bevel, central RECESSED oxblood red-brown leather edge spanning a quarter of thickness, thin rubbed pewter rim and black undercut; long even lighting, readable colors, no rivets, decorative repeats or dramatic hot spot. The other full-width horizontal slim rectangle x58..982,y719..813 = deep, matte dried blood red-brown tanned hide for the status band with slight edge wear, solid quiet surface and faint natural grain, straight dark iron edges. Vertical sample x1071..1163,y551..949 = one slender dark forged post clasping a clearly red hide inlay with two diagonal plate junctions; no repeating grille. One round stud x1275..1447,y618..790 = a single raised aged bronze/blackened iron rivet with a broad worn crown, seen exactly round from front. No lettering, machine serrations or weapons.\n\nDeliver exactly two upper shoulders and four lower samples, all against genuine transparent alpha. Other references supply only the art, not the diagram boundaries. Respect the armature and make the forms readable at gameplay scale.\nNew, independent painting for this resolution.",
       "reference_files": [
-        "References/codex-appearance/29-theme-decoration/artwork/devil-redraw/fhd-guide.png",
+        "References/codex-appearance/29-theme-decoration/artwork/faction-redraw/horde/fhd-guide.png",
         "claude-images/concept-masters/devil-whole.png",
-        "References/codex-appearance/29-theme-decoration/Codex/results/compare-34.2/orc-accepted-left.png"
+        "claude-images/concept-masters/horde-whole.png",
+        "References/codex-appearance/29-theme-decoration/artwork/orc-pauldron-rails.png"
       ],
       "native": [
         55,
         64
       ],
       "paint": "fhd-paint.png",
-      "output_filename": "exec-89cb7e13-9fdc-4a47-9ab1-b0bd2fa1c2c4.png",
-      "accepted_paint_sha256": "0f77fb1d2964ee3f61fe33e8ffc1f560166bbad73b02ae8212c7c42f15974aca",
+      "output_filename": "exec-575fd10e-bbc1-4520-b12e-215464ea7bd7.png",
+      "accepted_paint_sha256": "d8008ef92bf0eb28e6a855192face18dcb4e77492b577e2b9441bb591e531cbb",
       "source_size": [
         1536,
         1024
       ],
-      "guide_sha256": "e817917a07e5d7e630c8395b35e3b598e871e28762db4ee01c0c64574f565eda",
+      "guide_sha256": "0123e9f6d3bd26929496970e9b315d9947223e824ba20f492b40cc75b780fe9c",
       "measured_native_heights_before_pack": [
-        65,
-        65
+        61,
+        61
       ],
-      "fully_transparent_pixels": 1181682
+      "fully_transparent_pixels": 1072661
     },
     "qhd": {
-      "prompt": "Use case: sketch-to-render. Deliver one orthographic, premium Warcraft fantasy game-interface production sprite atlas in RGBA, 1536 by 1024 landscape. Paint the silhouette stencil, image 1. Its six gray islands are the absolute trace-and-keep boundaries. Replace gray INSIDE those six areas with a completely NEW original painting, using the style reference images for observation only. Remove all stencil background to real transparent alpha. The islands must stay in exactly their shown positions, dimensions and proportions, facing/handedness and baseline. No shadows outside the forms, no labels, numbers, typography, watermark or extra shapes. Do not draw the assembled UI or reproduce the layout, frames or pet bar of the style references.\nTop row: two separate, SOLID, smoothly sloping metal shoulders, no holes, frame windows, arch openings, projection, crossbars or rails spanning them. LEFT part: its tall vertical mounting face touches the INNER RIGHT side, low toe and folded edge run outward to LEFT. RIGHT part: tall mounting face on its LEFT, low toe running to RIGHT. Both mount flush at 90 degrees; bottom is solid and perfectly horizontal. Preserve the guide's concave sweep and sufficient mass at the low outer toe. Separate hand-painted pieces, individually drawn highlights/wear, coordinated design. No mirroring of pixels. Standing texture lit from above-left, readable bevels when seen small in an MMO HUD; high-end hand-painted Blizzard-like metal with restrained believable material grain and modeled planar light.\nBottom four parts remain isolated: top horizontal rail x58..982 y565..646; lower flat, low-contrast status strip x58..982 y719..813; an upright post x1071..1164 y551..950; perfectly round domed stud x1275..1447 y618..790. Keep all four fully filled edge to edge. Full-length rail and post have calm continuous shaft surfaces and fine longitudinal edge detail for tiling. No centered gem, interruptions, end-caps with unique symbols, oblong screws or text on the strips. A narrow physical highlight at the last metal lip finishes the lower status strip.\n\nImage 2 is the original neutral Devil blacksmith frame: preserve its silhouette and second folded metal return where the long outside toe meets the rail, same clean uncomplicated casting. Image 3 shows the accepted Orc palette and wear ONLY. Newly paint the Devil geometry in the old Orgrimmar Horde palette. Blackened forged iron on broad upper planes, an obvious oxblood-red / dried red-ochre inset or red-brown oxide facet that runs under the iron sweep, smoked metal recess, warm desaturated bronze/copper gently catching thin worn edges. Red should read as red-brown across the main facet, not orange rust speckles on a gray sprite. The outer foot has a distinguishable return of the folded red-iron sheet. Lower rail and post carry the same charcoal-iron, warm worn bevels and narrow oxblood groove; the second long status rail is a dark, low-contrast red-brown, fine leather-like grain and dark raised edge. Stud is weathered dark copper/iron. Match the uninterrupted shape of the approved Devil design; no overlapping Orc armor panels, leather straps crossing the faces, spikes, horns, weapons, badges, skulls, Horde emblem, ornamental rivet rows or large patterned plates. This is a restrained faction frame where the faction identity comes from the colour arrangement.\n\nThis is the independent QHD 2560x1440 painting, each native shoulder 229 wide by 76 high. Their REQUIRED outer bounding rectangles on this guide are (54,257)–(726,480) and (810,257)–(1482,480). These are medium low, elegant sweep, with a broad rise near the vertical face. The drawing lives natively at 229 pixels wide. Do not normalize them to another resolution. Keep mounting faces full height, toe and base at the guide's outermost straight edge. All objects shown front-on, PNG with truly empty transparent interstices.",
+      "prompt": "Use case: sketch-to-render. New premium hand-painted Warcraft fantasy MMO HUD hardware, transparent orthographic production sprite atlas. Render at 1536×1024, landscape 3:2. Image 1 is our EXACT placement/size diagram. Turn each of its SIX material-shaped islands into real painted sculptural hardware within its outline and at its existing location. Transparent everywhere outside those six islands, including upper empty half, with absolutely no ambient shadow outside the silhouette. Use the other images as visual references for the physical painting, never copy their HUD layout, never add a window or raised pet box. Each top piece has a solid horizontal underside at y480; LEFT sprite's tall square mounting face is on its RIGHT, RIGHT sprite's tall square mounting face on its LEFT. Keep both facing inward, touching the inner vertical cut-face all the way down, and the low screen-end return pointing outwards. Independently paint the two sides with a consistent light source (upper left). The narrow keys in the guide are material boundaries, not patterns to trace. Translate them into physical relief, real cast shadows, softened highlights, directed workmanship and varying local wear. No text, letters, labels, symbols, scenic background, floating casts, buttons, holes or frames.\n\n2560x1440 drawing. Upper cells x54–725 and 810–1481, original baseline y479. Each top piece 672w by about 216–222h (native 229w x up to 76h), maximum aspect height/width 0.332; medium horizontal shoulders, use long joined planes.\n\nOriginal DEVIL steel silhouette and the material authority of old Orgrimmar, a tough guard forged for the Horde. Images 2–4: original Devil folding one broad steel mass back over another at the outside end; original warm Horde close forged metal and red hide; approved Orc dark iron and worn leather color ONLY. Do not copy the Orc lamellar pauldron design or add horns. Both shoulders are a HEAVY single FORGED BLACK IRON cheek, wider broad facet to catch dull burnished light above; a dark, tall chamfered FRONT face below, and a pronounced diagonal second fold which tucks behind the upper face at the low OUTSIDE end. A strong broad patch of deep weathered dried-oxblood hide emerges from under the plate at the square joint; read the compressed turned edge, small folds and overlap shadows. Show one or two credible recessed aged-bronze round upset rivets pinning the hide, nested in the form, with a small cast shadow. Forged grey charcoal is visibly lighter on the upper chisel plane and nearly black on the front; metal edge rubbed to warm pewter, occasional warm oxidised red on worn steel. Big cut steel planes and occlusion communicate the silhouette in greyscale, not texture noise. Old clan smithwork; no chrome, Iron Horde machinery or skulls. The eye must immediately see weight, metal, red hide and the outside folded joint together.\nLower islands exactly as the diagram: upper horizontal sample at x58..982,y565..645 = continuous hammered warm iron rail, broad planar bevel, central RECESSED oxblood red-brown leather edge spanning a quarter of thickness, thin rubbed pewter rim and black undercut; long even lighting, readable colors, no rivets, decorative repeats or dramatic hot spot. The other full-width horizontal slim rectangle x58..982,y719..813 = deep, matte dried blood red-brown tanned hide for the status band with slight edge wear, solid quiet surface and faint natural grain, straight dark iron edges. Vertical sample x1071..1163,y551..949 = one slender dark forged post clasping a clearly red hide inlay with two diagonal plate junctions; no repeating grille. One round stud x1275..1447,y618..790 = a single raised aged bronze/blackened iron rivet with a broad worn crown, seen exactly round from front. No lettering, machine serrations or weapons.\n\nDeliver exactly two upper shoulders and four lower samples, all against genuine transparent alpha. Other references supply only the art, not the diagram boundaries. Respect the armature and make the forms readable at gameplay scale.\nNew, independent painting for this resolution.",
       "reference_files": [
-        "References/codex-appearance/29-theme-decoration/artwork/devil-redraw/qhd-guide.png",
+        "References/codex-appearance/29-theme-decoration/artwork/faction-redraw/horde/qhd-guide.png",
         "claude-images/concept-masters/devil-whole.png",
-        "References/codex-appearance/29-theme-decoration/Codex/results/compare-34.2/orc-accepted-left.png"
+        "claude-images/concept-masters/horde-whole.png",
+        "References/codex-appearance/29-theme-decoration/artwork/orc-pauldron-rails.png"
       ],
       "native": [
         229,
         76
       ],
       "paint": "qhd-paint.png",
-      "output_filename": "exec-026b8478-1b79-4967-a116-38dd5fd94d7b.png",
-      "accepted_paint_sha256": "aa88197fb09ff5db1cb9403bcce7e4de66c165db36cd4c3e5ea274b77e44993e",
+      "output_filename": "exec-3d634028-18bc-47af-ba23-bd1ce56434b8.png",
+      "accepted_paint_sha256": "a16d5acc0d9d48af2edda2a2baa3cc369ec033f0040b8e42995a940cd5f198b3",
       "source_size": [
         1536,
         1024
       ],
-      "guide_sha256": "616008655ca9dde1f92918198b51d2d5202479997d92dced373d59dddb90e272",
+      "guide_sha256": "02b5fab6dcb6bcaa9cb5a9c9a095eaec22d8bc6a1f6dd47fdb73b5e3a66cdd9c",
       "measured_native_heights_before_pack": [
-        77,
+        76,
         77
       ],
-      "fully_transparent_pixels": 1143653
+      "fully_transparent_pixels": 1001415
     },
     "uhd": {
-      "prompt": "Use case: sketch-to-render. Deliver one orthographic, premium Warcraft fantasy game-interface production sprite atlas in RGBA, 1536 by 1024 landscape. Paint the silhouette stencil, image 1. Its six gray islands are the absolute trace-and-keep boundaries. Replace gray INSIDE those six areas with a completely NEW original painting, using the style reference images for observation only. Remove all stencil background to real transparent alpha. The islands must stay in exactly their shown positions, dimensions and proportions, facing/handedness and baseline. No shadows outside the forms, no labels, numbers, typography, watermark or extra shapes. Do not draw the assembled UI or reproduce the layout, frames or pet bar of the style references.\nTop row: two separate, SOLID, smoothly sloping metal shoulders, no holes, frame windows, arch openings, projection, crossbars or rails spanning them. LEFT part: its tall vertical mounting face touches the INNER RIGHT side, low toe and folded edge run outward to LEFT. RIGHT part: tall mounting face on its LEFT, low toe running to RIGHT. Both mount flush at 90 degrees; bottom is solid and perfectly horizontal. Preserve the guide's concave sweep and sufficient mass at the low outer toe. Separate hand-painted pieces, individually drawn highlights/wear, coordinated design. No mirroring of pixels. Standing texture lit from above-left, readable bevels when seen small in an MMO HUD; high-end hand-painted Blizzard-like metal with restrained believable material grain and modeled planar light.\nBottom four parts remain isolated: top horizontal rail x58..982 y565..646; lower flat, low-contrast status strip x58..982 y719..813; an upright post x1071..1164 y551..950; perfectly round domed stud x1275..1447 y618..790. Keep all four fully filled edge to edge. Full-length rail and post have calm continuous shaft surfaces and fine longitudinal edge detail for tiling. No centered gem, interruptions, end-caps with unique symbols, oblong screws or text on the strips. A narrow physical highlight at the last metal lip finishes the lower status strip.\n\nImage 2 is the original neutral Devil blacksmith frame: preserve its silhouette and second folded metal return where the long outside toe meets the rail, same clean uncomplicated casting. Image 3 shows the accepted Orc palette and wear ONLY. Newly paint the Devil geometry in the old Orgrimmar Horde palette. Blackened forged iron on broad upper planes, an obvious oxblood-red / dried red-ochre inset or red-brown oxide facet that runs under the iron sweep, smoked metal recess, warm desaturated bronze/copper gently catching thin worn edges. Red should read as red-brown across the main facet, not orange rust speckles on a gray sprite. The outer foot has a distinguishable return of the folded red-iron sheet. Lower rail and post carry the same charcoal-iron, warm worn bevels and narrow oxblood groove; the second long status rail is a dark, low-contrast red-brown, fine leather-like grain and dark raised edge. Stud is weathered dark copper/iron. Match the uninterrupted shape of the approved Devil design; no overlapping Orc armor panels, leather straps crossing the faces, spikes, horns, weapons, badges, skulls, Horde emblem, ornamental rivet rows or large patterned plates. This is a restrained faction frame where the faction identity comes from the colour arrangement.\n\nThis is the independent UHD 3840x2160 painting, each native shoulder 433 wide by 108 high. Their REQUIRED outer bounding rectangles on this guide are (54,312)–(726,480) and (810,312)–(1482,480). These are long low architectural sweep, 4.0:1. The silhouette still rises to the full-height square end; give its broad face rich, subtly varied material. Do not normalize them to another resolution. Keep mounting faces full height, toe and base at the guide's outermost straight edge. All objects shown front-on, PNG with truly empty transparent interstices.",
+      "prompt": "Use case: sketch-to-render. New premium hand-painted Warcraft fantasy MMO HUD hardware, transparent orthographic production sprite atlas. Render at 1536×1024, landscape 3:2. Image 1 is our EXACT placement/size diagram. Turn each of its SIX material-shaped islands into real painted sculptural hardware within its outline and at its existing location. Transparent everywhere outside those six islands, including upper empty half, with absolutely no ambient shadow outside the silhouette. Use the other images as visual references for the physical painting, never copy their HUD layout, never add a window or raised pet box. Each top piece has a solid horizontal underside at y480; LEFT sprite's tall square mounting face is on its RIGHT, RIGHT sprite's tall square mounting face on its LEFT. Keep both facing inward, touching the inner vertical cut-face all the way down, and the low screen-end return pointing outwards. Independently paint the two sides with a consistent light source (upper left). The narrow keys in the guide are material boundaries, not patterns to trace. Translate them into physical relief, real cast shadows, softened highlights, directed workmanship and varying local wear. No text, letters, labels, symbols, scenic background, floating casts, buttons, holes or frames.\n\n3840x2160 drawing. Upper cells occupy x54–725 and 810–1481; baseline y479; exact visual width 672, maximum opaque height 165–168 on the sheet (native 433w by up to 108h). Very wide, low, but with substantial weight at the outside end. Do not increase their height; use the width for the main design.\n\nOriginal DEVIL steel silhouette and the material authority of old Orgrimmar, a tough guard forged for the Horde. Images 2–4: original Devil folding one broad steel mass back over another at the outside end; original warm Horde close forged metal and red hide; approved Orc dark iron and worn leather color ONLY. Do not copy the Orc lamellar pauldron design or add horns. Both shoulders are a HEAVY single FORGED BLACK IRON cheek, wider broad facet to catch dull burnished light above; a dark, tall chamfered FRONT face below, and a pronounced diagonal second fold which tucks behind the upper face at the low OUTSIDE end. A strong broad patch of deep weathered dried-oxblood hide emerges from under the plate at the square joint; read the compressed turned edge, small folds and overlap shadows. Show one or two credible recessed aged-bronze round upset rivets pinning the hide, nested in the form, with a small cast shadow. Forged grey charcoal is visibly lighter on the upper chisel plane and nearly black on the front; metal edge rubbed to warm pewter, occasional warm oxidised red on worn steel. Big cut steel planes and occlusion communicate the silhouette in greyscale, not texture noise. Old clan smithwork; no chrome, Iron Horde machinery or skulls. The eye must immediately see weight, metal, red hide and the outside folded joint together.\nLower islands exactly as the diagram: upper horizontal sample at x58..982,y565..645 = continuous hammered warm iron rail, broad planar bevel, central RECESSED oxblood red-brown leather edge spanning a quarter of thickness, thin rubbed pewter rim and black undercut; long even lighting, readable colors, no rivets, decorative repeats or dramatic hot spot. The other full-width horizontal slim rectangle x58..982,y719..813 = deep, matte dried blood red-brown tanned hide for the status band with slight edge wear, solid quiet surface and faint natural grain, straight dark iron edges. Vertical sample x1071..1163,y551..949 = one slender dark forged post clasping a clearly red hide inlay with two diagonal plate junctions; no repeating grille. One round stud x1275..1447,y618..790 = a single raised aged bronze/blackened iron rivet with a broad worn crown, seen exactly round from front. No lettering, machine serrations or weapons.\n\nDeliver exactly two upper shoulders and four lower samples, all against genuine transparent alpha. Other references supply only the art, not the diagram boundaries. Respect the armature and make the forms readable at gameplay scale.",
       "reference_files": [
-        "References/codex-appearance/29-theme-decoration/artwork/devil-redraw/uhd-guide.png",
+        "References/codex-appearance/29-theme-decoration/artwork/faction-redraw/horde/uhd-guide.png",
         "claude-images/concept-masters/devil-whole.png",
-        "References/codex-appearance/29-theme-decoration/Codex/results/compare-34.2/orc-accepted-left.png"
+        "claude-images/concept-masters/horde-whole.png",
+        "References/codex-appearance/29-theme-decoration/artwork/orc-pauldron-rails.png"
       ],
       "native": [
         433,
         108
       ],
       "paint": "uhd-paint.png",
-      "output_filename": "exec-66bb0d52-7bec-414c-9560-a7712e29016a.png",
-      "accepted_paint_sha256": "10779102b78f091e6783de2577d2786bede2a8ec7422c49668f5b683f4a0054c",
+      "output_filename": "exec-328c9ac4-7f02-4526-9a6c-0c3983402a6a.png",
+      "accepted_paint_sha256": "5f0412144787fd0f7806ff5e4df392ff0c7fcb063ede3e863ff47dc13f6cffa9",
       "source_size": [
         1536,
         1024
       ],
+      "guide_sha256": "2e4dab887f7496def34e052ba99a2bfa464179e5956f3929d6fb998656d6cf55",
+      "measured_native_heights_before_pack": [
+        102,
+        102
+      ],
+      "fully_transparent_pixels": 1103720,
       "geometry_passes": [
         {
           "input_kind": "concept and guide",
-          "output_filename": "exec-50dd6774-296f-437c-8434-50a937d0d8a6.png",
-          "output_sha256": "2f60483eb6e8ca3b883c88712218a1fbea7c33eeea558e80bf706b2d91641f89",
-          "placed_heights": [
-            118,
-            118
+          "reference_files": [
+            "References/codex-appearance/29-theme-decoration/artwork/faction-redraw/horde/uhd-guide.png",
+            "claude-images/concept-masters/devil-whole.png",
+            "claude-images/concept-masters/horde-whole.png",
+            "References/codex-appearance/29-theme-decoration/artwork/orc-pauldron-rails.png"
           ],
-          "decision": "repaint tall mount at native proportion"
+          "output_filename": "exec-32d03a89-bfba-4b4f-9a57-c251618be860.png",
+          "output_sha256": "9674a960ca8fd9e09b6b200455bb76215422fc21d37fc09763b2afa046e108b7",
+          "placed_heights": [
+            112,
+            111
+          ],
+          "decision": "The native tops measure 112/111px in a 108px envelope. Redraw to preserve the upper bevel."
         },
         {
-          "input_kind": "fixed UHD stencil plus same UHD newly painted pass(es)",
-          "input_generated_names": [
-            "exec-50dd6774-296f-437c-8434-50a937d0d8a6.png"
+          "input_kind": "local edit of the same-resolution newly painted candidate",
+          "prompt": "Use case: precise-object-edit. Paint a geometry refinement of IMAGE 1, the new 1536×1024 transparent Warcraft Horde SIX-sprite atlas. Image 2 is the exact position stencil. Keep the large folded forged-iron outside toe, the bright broad face, the dark return, the oxblood tucked leather and existing rivet; these are the defining design. The two upper shoulders in image 1 currently run y310–489 and are four native pixels too tall. REPAINT their horizontal bottom edge up to y477–479 and at the inner square faces let the crown crest only at y317–321. Target top sprite W 683–694 pixels by H 158–164 pixels, height NEVER above 0.248 times width (4.05:1 minimum width:height). The low ends should remain substantial downturned steel. No change of orientation, no crop or scale of the full canvas, original 1536×1024 canvas remains. Center-facing vertical edge straight top to bottom and flat base. Outside the six pieces is entirely transparent RGBA; no illustration of a background, labels, cast shadow or visible guide. Preserve lower four distinct materials in the very same position with the same consistent light.",
+          "reference_files": [
+            "exec-32d03a89-bfba-4b4f-9a57-c251618be860.png",
+            "References/codex-appearance/29-theme-decoration/artwork/faction-redraw/horde/uhd-guide.png"
           ],
-          "prompt": "Use case: precise-object-edit. Freshly repaint a production RGBA detachable HUD atlas. Image 1 is the EXACT six sprite silhouettes. Image 2 is the same resolution's newly painted Horde material treatment and separated pieces. The design of all six including red oxide facet, worn black iron, warm edge, two main shoulders and four lower strips is correct. One geometry correction: the two shoulders in image 2 are 680 wide by 186 tall. They must be exactly 672 wide by 168 tall: 4.00:1 bottom-flat side-profile, or 680 x 170 if necessary. On this 1536×1024 canvas, move the top of the two tallest mounting faces DOWN about 18 pixels to y=312 (y=314 acceptable), and keep entire solid bottom horizontal baseline at y=480. Independently sculpt new entirely smooth concave upper facets within this measured silhouette. Trace the upper boundary of stencil 1 on the inside. Every row ABOVE pixel 310 is completely transparent. Lower the right mounting end of the LEFT wedge, and left mounting end of the RIGHT wedge; keep the toes, rail and oxide colour continuity. Leave the gap in the middle and keep the lower rail/status/post/stud unchanged. Cast metal, photopainted silver-bronze wear on charcoal iron and oxblood inner facet, classic Orgrimmar. No labels, no panel, no shadow outside pieces, real transparent background, six separated sprites EXACTLY as on first guide. The 4:1 shoulder ratio is essential. Do not add extra borders or a background.",
-          "output_filename": "exec-66bb0d52-7bec-414c-9560-a7712e29016a.png",
-          "output_sha256": "10779102b78f091e6783de2577d2786bede2a8ec7422c49668f5b683f4a0054c",
-          "decision": "selected for packaging"
+          "output_filename": "exec-ea10ffce-b701-4d2c-b939-fc49bcd1dea1.png",
+          "output_sha256": "becf4c662495494973021ae0b7f30de236eb1dd2952fc75f81a5e1da18af5660",
+          "placed_heights": [
+            99,
+            98
+          ],
+          "decision": "Height fits; last contact row at the inner left shoe has no pixel at alpha >=150 across eight columns. Preserve its painted underside and redraw the shoe."
+        },
+        {
+          "input_kind": "local edit of the same-resolution newly painted candidate",
+          "prompt": "Use case: precise-object-edit. Delivery is a genuine transparent 1536×1024 RGBA World of Warcraft hardware sprite atlas. This is a strictly local repair to the two upper Horde pieces in the supplied freshly painted atlas. Keep the artwork, left/right orientation, colors, leather, hammered bright brow, dark front, rivets, outside folded steel and four lower samples. On EACH upper shoulder repaint its bottom rim as A REAL OPAQUE FLAT IRON PLINTH, continuously touching the baseline, ending in a tiny perfectly squared mounting heel at the TALL INNER VERTICAL CUT: inner right on left sprite, inner left on right sprite. Give the bottom strip 5-7 atlas pixels of solid iron and let the last inner 42 atlas pixels of heel seat 2 atlas pixels lower than the central sole; the inner edge and the lowest baseline must meet at a crisp ninety-degree corner with solid material in the final 16-by-8 pixels right into that corner, no chamfer, round, shadow, air or faint alpha at either inner-bottom socket. The square foot must ground on the bar under it. A thin warm edge glint may run along the upper surface of this sole. Keep the base flat everywhere else; no large bulge or tab, no change to top/design or layout, keep original laid-out shoulder width about 690 pixels and height within 157–171 pixels. Image 1's upper two bounding boxes approximate x51..744 and x791..1484, baseline y486, crest y329. The entire outside remains actual transparent alpha with no shadow. No extra parts. Lower four islands unchanged. Repaint only this functional corner precisely.",
+          "reference_files": [
+            "exec-ea10ffce-b701-4d2c-b939-fc49bcd1dea1.png"
+          ],
+          "output_filename": "exec-328c9ac4-7f02-4526-9a6c-0c3983402a6a.png",
+          "output_sha256": "5f0412144787fd0f7806ff5e4df392ff0c7fcb063ede3e863ff47dc13f6cffa9",
+          "placed_heights": [
+            102,
+            102
+          ],
+          "decision": "Retain. Both 433px wide native shoulders keep all four opaque contact rows; the final row has 433/432 opaque pixels."
         }
-      ],
-      "guide_sha256": "34462ee3d595f2fa2fda95ec5110c40a8b0ca72126b1b8270e5b8a3c61d4dcf0",
-      "measured_native_heights_before_pack": [
-        104,
-        106
-      ],
-      "fully_transparent_pixels": 1191836
+      ]
     }
   },
   "concept_repository_path": "References/codex-appearance/22/racial-masters/devil-whole.png",
   "concept_sha256": "3180dd87484f55212b90b05cf80cbee3dfdaf3991ff2644b019ad84408e228e6",
-  "geometry_sha256": "dcb09f0e1c7c64516e3f7630f77b4ce5a9e1be08f285103a635c04f2e27e44ac"
+  "geometry_sha256": "dcb09f0e1c7c64516e3f7630f77b4ce5a9e1be08f285103a635c04f2e27e44ac",
+  "colour_references": {
+    "References/codex-appearance/22/racial-masters/horde-whole.png": "cd4911bce92663764c2136e67c31227ac291c5715e2ae1fc5126fa690a7258e1",
+    "References/codex-appearance/29-theme-decoration/artwork/orc-pauldron-rails.png": "778509bedf3034ba39cd118f989882e1d152c14d6fa05cecf259acfe875e8902"
+  }
 }

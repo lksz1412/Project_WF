@@ -1,0 +1,252 @@
+{
+  "request": "R42",
+  "baseline": "9a03bc2f",
+  "runs": [
+    {
+      "theme": "horde",
+      "preset": "fhd",
+      "old_source_sha256": "0f77fb1d2964ee3f61fe33e8ffc1f560166bbad73b02ae8212c7c42f15974aca",
+      "new_source_sha256": "d8008ef92bf0eb28e6a855192face18dcb4e77492b577e2b9441bb591e531cbb",
+      "source_changed": true,
+      "protected_base_rgba_different": {
+        "chat1": 0,
+        "chat2": 0,
+        "action": 0,
+        "minimap": 0,
+        "chat3": 0,
+        "Onyx_inner": 0
+      },
+      "images": {
+        "gameplay-sample": {
+          "size": [
+            1920,
+            344
+          ],
+          "different_pixels": 111554,
+          "sha256": "77c81f749b46c705a71cc83a1564721c7712fb7fabf26941e8790330b704267a"
+        },
+        "complete-dark": {
+          "size": [
+            1920,
+            344
+          ],
+          "different_pixels": 111750,
+          "sha256": "ae4789eced1a1779aef6e968cfc2a3550d076263475538377a407eb2c7cfecc7"
+        },
+        "actual-parts-rgba": {
+          "size": [
+            1920,
+            344
+          ],
+          "different_pixels": 111072,
+          "sha256": "15ec657094502cc05df80a0266002945c9e41a9e23a065faec89da9292cf8f7c"
+        }
+      }
+    },
+    {
+      "theme": "horde",
+      "preset": "qhd",
+      "old_source_sha256": "aa88197fb09ff5db1cb9403bcce7e4de66c165db36cd4c3e5ea274b77e44993e",
+      "new_source_sha256": "a16d5acc0d9d48af2edda2a2baa3cc369ec033f0040b8e42995a940cd5f198b3",
+      "source_changed": true,
+      "protected_base_rgba_different": {
+        "chat1": 0,
+        "chat2": 0,
+        "action": 0,
+        "minimap": 0,
+        "chat3": 0,
+        "Onyx_inner": 0
+      },
+      "images": {
+        "gameplay-sample": {
+          "size": [
+            2560,
+            398
+          ],
+          "different_pixels": 186627,
+          "sha256": "f5764bb1e25b90f5290b2b5d69cf05ff22c7d0d3a6230837100e08c33f716d16"
+        },
+        "complete-dark": {
+          "size": [
+            2560,
+            398
+          ],
+          "different_pixels": 186773,
+          "sha256": "1900fe8f845aa45a5b7f77bba490fa47e5ae6c574e3c5db3336b09f142b9fb2d"
+        },
+        "actual-parts-rgba": {
+          "size": [
+            2560,
+            398
+          ],
+          "different_pixels": 172322,
+          "sha256": "347b29c8f2e2143222aabb22b85864ebb2c2f15c43e0f444a6f3d25d3d0d3da5"
+        }
+      }
+    },
+    {
+      "theme": "horde",
+      "preset": "uhd",
+      "old_source_sha256": "10779102b78f091e6783de2577d2786bede2a8ec7422c49668f5b683f4a0054c",
+      "new_source_sha256": "5f0412144787fd0f7806ff5e4df392ff0c7fcb063ede3e863ff47dc13f6cffa9",
+      "source_changed": true,
+      "protected_base_rgba_different": {
+        "chat1": 0,
+        "chat2": 0,
+        "action": 0,
+        "minimap": 0,
+        "chat3": 0,
+        "Onyx_inner": 0
+      },
+      "images": {
+        "gameplay-sample": {
+          "size": [
+            3840,
+            544
+          ],
+          "different_pixels": 381474,
+          "sha256": "b13b3776792cd0b087d3faefacd23d9bdb16689d13584aca79779621dafd2064"
+        },
+        "complete-dark": {
+          "size": [
+            3840,
+            544
+          ],
+          "different_pixels": 381668,
+          "sha256": "bad07a12d3a97ce8385db0f45ea73217fdc18af8fb20c9fb7c4533076b279189"
+        },
+        "actual-parts-rgba": {
+          "size": [
+            3840,
+            544
+          ],
+          "different_pixels": 341885,
+          "sha256": "8e7628296052b8f3fb28f47f497c33461ac5209293aea54be090f35d61e61966"
+        }
+      }
+    },
+    {
+      "theme": "alliance",
+      "preset": "fhd",
+      "old_source_sha256": "4e54a37c044ec21c2ae86f7cea8383ac4b803919b88687d3cba74cd2f75e9757",
+      "new_source_sha256": "053d8c63d3adfd5dcda034fb078fc26b26fad286d7964d67529c72806d46ea15",
+      "source_changed": true,
+      "protected_base_rgba_different": {
+        "chat1": 0,
+        "chat2": 0,
+        "action": 0,
+        "minimap": 0,
+        "chat3": 0,
+        "Onyx_inner": 0
+      },
+      "images": {
+        "gameplay-sample": {
+          "size": [
+            1920,
+            344
+          ],
+          "different_pixels": 111233,
+          "sha256": "b28ef6417a5da78a36175f63afab3a0ad4cb0718c41ee17bf7d57ed364a69cd8"
+        },
+        "complete-dark": {
+          "size": [
+            1920,
+            344
+          ],
+          "different_pixels": 111442,
+          "sha256": "e2540a236d7803cf7a0d1684a6deaa548f419b7d57cf3c0fa602a865b47fee67"
+        },
+        "actual-parts-rgba": {
+          "size": [
+            1920,
+            344
+          ],
+          "different_pixels": 110776,
+          "sha256": "0988851c3636a795c1ba084cbe1af71473c962f34569fd4fbb7ba91dfbb52067"
+        }
+      }
+    },
+    {
+      "theme": "alliance",
+      "preset": "qhd",
+      "old_source_sha256": "93bf78cd88dddcef509c5eacb0efb7401693956c3303779f4f5a4a73c1f1734e",
+      "new_source_sha256": "279bbef44bff686347693f1a8ab2e5996439335a04ba5c80616d7f6569fd998f",
+      "source_changed": true,
+      "protected_base_rgba_different": {
+        "chat1": 0,
+        "chat2": 0,
+        "action": 0,
+        "minimap": 0,
+        "chat3": 0,
+        "Onyx_inner": 0
+      },
+      "images": {
+        "gameplay-sample": {
+          "size": [
+            2560,
+            398
+          ],
+          "different_pixels": 186335,
+          "sha256": "ea04740001b279a1b5f1931c363fb42ed586baad1e83794962ba58e70a06f643"
+        },
+        "complete-dark": {
+          "size": [
+            2560,
+            398
+          ],
+          "different_pixels": 186535,
+          "sha256": "990fb3fdf894603f30eea199b0f982d2e069257e39058d5ca17819875aa0e5dd"
+        },
+        "actual-parts-rgba": {
+          "size": [
+            2560,
+            398
+          ],
+          "different_pixels": 172351,
+          "sha256": "a16735b90c7f6ebe1a09fff4b216d1e5a960510fdbf4163f50e8f0ad3184e480"
+        }
+      }
+    },
+    {
+      "theme": "alliance",
+      "preset": "uhd",
+      "old_source_sha256": "66f4a2a86641e239647aa8684eeb0197e4173f08b4115da71dcd6a88cda3bb52",
+      "new_source_sha256": "228614055ad9c2399607ec65e74e85b96bb11c97f1ff72b01e3336a0f799f89a",
+      "source_changed": true,
+      "protected_base_rgba_different": {
+        "chat1": 0,
+        "chat2": 0,
+        "action": 0,
+        "minimap": 0,
+        "chat3": 0,
+        "Onyx_inner": 0
+      },
+      "images": {
+        "gameplay-sample": {
+          "size": [
+            3840,
+            544
+          ],
+          "different_pixels": 383767,
+          "sha256": "ba611d7642cd7ab85c0d76d706d5388f25d1efc2b2bced0b6201a38f59b7f32d"
+        },
+        "complete-dark": {
+          "size": [
+            3840,
+            544
+          ],
+          "different_pixels": 383998,
+          "sha256": "cd9fe1978ddbbb477dcce789126aa0d231a4c53c3eab9de73e939d9d66712c95"
+        },
+        "actual-parts-rgba": {
+          "size": [
+            3840,
+            544
+          ],
+          "different_pixels": 341981,
+          "sha256": "bbdf0494e64edcdcb88b21bb425ddab2520249e1888aa19184e84ae53709ad2a"
+        }
+      }
+    }
+  ]
+}

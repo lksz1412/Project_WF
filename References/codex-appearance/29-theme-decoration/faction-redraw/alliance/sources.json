@@ -2,161 +2,185 @@
   {
     "preset": "fhd",
     "source": "References/codex-appearance/29-theme-decoration/artwork/faction-redraw/alliance/fhd-paint.png",
-    "source_sha256": "4e54a37c044ec21c2ae86f7cea8383ac4b803919b88687d3cba74cd2f75e9757",
+    "source_sha256": "053d8c63d3adfd5dcda034fb078fc26b26fad286d7964d67529c72806d46ea15",
     "supports": {
       "left": {
         "source_box": [
-          224,
-          95,
-          558,
-          480
+          177,
+          82,
+          562,
+          484
         ],
-        "uniform_scale": 0.16467065868263472,
+        "uniform_scale": 0.14285714285714285,
         "scaled_size": [
           55,
-          63
+          57
         ],
         "top_edge_trim": 0,
         "size": [
           55,
-          63
+          57
         ]
       },
       "right": {
         "source_box": [
-          978,
-          95,
-          1312,
-          480
+          975,
+          83,
+          1359,
+          484
         ],
-        "uniform_scale": 0.16467065868263472,
+        "uniform_scale": 0.14322916666666666,
         "scaled_size": [
           55,
-          63
+          57
         ],
         "top_edge_trim": 0,
         "size": [
           55,
-          63
+          57
         ]
       }
     },
     "materials": {
       "crops": {
         "rail": [
-          56,
-          565,
+          54,
+          562,
           985,
-          646
+          651
         ],
         "status": [
-          56,
-          717,
+          50,
+          715,
           985,
-          816
+          823
         ],
         "post": [
-          1068,
-          548,
-          1166,
-          954
+          1052,
+          544,
+          1179,
+          963
         ],
         "stud": [
-          1274,
-          618,
-          1447,
-          792
+          1261,
+          613,
+          1452,
+          805
         ]
       },
-      "status_contrast_scale": 0.2471866259025564,
+      "status_contrast_scale": 0.26502444501788913,
       "fits": [
         {
           "label": "rail",
           "source_size": [
-            913,
-            77
+            915,
+            85
           ],
-          "uniform_scale": 0.07792207792207792,
+          "uniform_scale": 0.07058823529411765,
           "resized_size": [
-            71,
+            65,
             6
           ],
           "rounding_error": [
-            -0.1428571428571388,
+            0.4117647058823479,
             0.0
           ]
         },
         {
           "label": "status",
           "source_size": [
-            869,
-            89
+            875,
+            98
           ],
-          "uniform_scale": 0.24719101123595505,
+          "uniform_scale": 0.22448979591836735,
           "resized_size": [
-            215,
+            196,
             22
           ],
           "rounding_error": [
-            0.19101123595507374,
+            -0.4285714285714164,
             0.0
           ]
         },
         {
           "label": "divider-post",
           "source_size": [
-            94,
-            402
+            123,
+            415
           ],
-          "uniform_scale": 0.14893617021276595,
+          "uniform_scale": 0.11382113821138211,
           "resized_size": [
             14,
-            60
+            47
           ],
           "rounding_error": [
             0.0,
-            0.1276595744680904
+            -0.23577235772357596
+          ],
+          "preserved_end_rows": [
+            13,
+            15
+          ],
+          "repeated_shaft_rows": [
+            16,
+            31
           ]
         },
         {
           "label": "divider-foot",
           "source_size": [
-            94,
-            101
+            123,
+            125
           ],
-          "uniform_scale": 0.14893617021276595,
+          "uniform_scale": 0.11382113821138211,
           "resized_size": [
             14,
-            15
+            14
           ],
           "rounding_error": [
             0.0,
-            -0.0425531914893611
+            -0.22764227642276325
+          ],
+          "preserved_end_rows": [
+            4,
+            4
+          ],
+          "repeated_shaft_rows": [
+            5,
+            9
           ]
         },
         {
           "label": "outer-wall",
           "source_size": [
-            94,
-            402
+            123,
+            415
           ],
-          "uniform_scale": 0.06382978723404255,
+          "uniform_scale": 0.04878048780487805,
           "resized_size": [
             6,
-            26
+            20
           ],
           "rounding_error": [
-            8.881784197001252e-16,
-            0.3404255319148959
+            0.0,
+            -0.24390243902439224
+          ],
+          "preserved_end_rows": [
+            6,
+            6
+          ],
+          "repeated_shaft_rows": [
+            7,
+            13
           ]
         },
         {
           "label": "round-stud",
           "source_size": [
-            173,
-            173
+            191,
+            191
           ],
-          "uniform_scale": 0.046242774566473986,
+          "uniform_scale": 0.041884816753926704,
           "resized_size": [
             8,
             8
@@ -168,16 +192,16 @@
         }
       ],
       "rail_low_frequency_lighting_correction": [
-        -96.34190453834114,
-        35.08171361502349
+        -55.225875213675266,
+        26.254124786324738
       ],
       "joint_rim_blend_phases": [
-        37,
-        2
+        0,
+        61
       ]
     },
     "proposals": [],
-    "joint_rim_phase": 48,
+    "joint_rim_phase": 62,
     "chat_background_rgba": [
       11,
       20,
@@ -189,161 +213,185 @@
   {
     "preset": "qhd",
     "source": "References/codex-appearance/29-theme-decoration/artwork/faction-redraw/alliance/qhd-paint.png",
-    "source_sha256": "93bf78cd88dddcef509c5eacb0efb7401693956c3303779f4f5a4a73c1f1734e",
+    "source_sha256": "279bbef44bff686347693f1a8ab2e5996439335a04ba5c80616d7f6569fd998f",
     "supports": {
       "left": {
         "source_box": [
-          50,
-          255,
-          727,
-          481
+          47,
+          254,
+          758,
+          482
         ],
-        "uniform_scale": 0.33825701624815363,
+        "uniform_scale": 0.32208157524613223,
         "scaled_size": [
           229,
-          76
+          73
         ],
         "top_edge_trim": 0,
         "size": [
           229,
-          76
+          73
         ]
       },
       "right": {
         "source_box": [
-          808,
-          255,
-          1484,
-          481
+          779,
+          254,
+          1490,
+          482
         ],
-        "uniform_scale": 0.33875739644970415,
+        "uniform_scale": 0.32208157524613223,
         "scaled_size": [
           229,
-          77
+          73
         ],
-        "top_edge_trim": 1,
+        "top_edge_trim": 0,
         "size": [
           229,
-          76
+          73
         ]
       }
     },
     "materials": {
       "crops": {
         "rail": [
-          52,
-          563,
+          56,
+          560,
           986,
-          648
+          651
         ],
         "status": [
-          52,
-          718,
+          56,
+          716,
           986,
-          816
+          818
         ],
         "post": [
-          1072,
-          550,
-          1166,
-          952
+          1057,
+          544,
+          1173,
+          954
         ],
         "stud": [
-          1272,
-          616,
+          1264,
+          615,
           1447,
-          796
+          801
         ]
       },
-      "status_contrast_scale": 0.16559754567005996,
+      "status_contrast_scale": 0.2632180484459745,
       "fits": [
         {
           "label": "rail",
           "source_size": [
-            918,
-            81
+            914,
+            87
           ],
-          "uniform_scale": 0.09876543209876543,
+          "uniform_scale": 0.09195402298850575,
           "resized_size": [
-            91,
+            84,
             8
           ],
           "rounding_error": [
-            0.3333333333333428,
+            -0.04597701149425859,
             0.0
           ]
         },
         {
           "label": "status",
           "source_size": [
-            874,
-            88
+            870,
+            92
           ],
-          "uniform_scale": 0.2727272727272727,
+          "uniform_scale": 0.2608695652173913,
           "resized_size": [
-            238,
+            227,
             24
           ],
           "rounding_error": [
-            -0.36363636363634555,
+            0.043478260869562746,
             0.0
           ]
         },
         {
           "label": "divider-post",
           "source_size": [
-            90,
-            398
+            112,
+            406
           ],
-          "uniform_scale": 0.2,
+          "uniform_scale": 0.16071428571428573,
           "resized_size": [
             18,
-            80
+            65
           ],
           "rounding_error": [
             0.0,
-            0.3999999999999915
+            -0.25
+          ],
+          "preserved_end_rows": [
+            18,
+            21
+          ],
+          "repeated_shaft_rows": [
+            23,
+            42
           ]
         },
         {
           "label": "divider-foot",
           "source_size": [
-            90,
-            100
+            112,
+            122
           ],
-          "uniform_scale": 0.2,
+          "uniform_scale": 0.16071428571428573,
           "resized_size": [
             18,
             20
           ],
           "rounding_error": [
             0.0,
-            0.0
+            0.39285714285714235
+          ],
+          "preserved_end_rows": [
+            6,
+            6
+          ],
+          "repeated_shaft_rows": [
+            7,
+            13
           ]
         },
         {
           "label": "outer-wall",
           "source_size": [
-            90,
-            398
+            112,
+            406
           ],
-          "uniform_scale": 0.08888888888888889,
+          "uniform_scale": 0.07142857142857142,
           "resized_size": [
             8,
-            35
+            29
           ],
           "rounding_error": [
             0.0,
-            -0.37777777777778
+            0.0
+          ],
+          "preserved_end_rows": [
+            8,
+            9
+          ],
+          "repeated_shaft_rows": [
+            10,
+            19
           ]
         },
         {
           "label": "round-stud",
           "source_size": [
-            175,
-            175
+            183,
+            183
           ],
-          "uniform_scale": 0.05714285714285714,
+          "uniform_scale": 0.0546448087431694,
           "resized_size": [
             10,
             10
@@ -355,33 +403,33 @@
         }
       ],
       "rail_low_frequency_lighting_correction": [
-        -85.46085225885224,
-        35.66848717948717
+        -50.98961772486771,
+        29.055382275132274
       ],
       "joint_rim_blend_phases": [
-        52,
-        30
+        11,
+        52
       ]
     },
     "proposals": [
       {
         "file": "qhd-proposal-join-left.png",
         "x": 214,
-        "y": 1110,
+        "y": 1113,
         "width": 15,
-        "height": 76,
+        "height": 73,
         "side": "left"
       },
       {
         "file": "qhd-proposal-join-right.png",
         "x": 2331,
-        "y": 1110,
+        "y": 1113,
         "width": 15,
-        "height": 76,
+        "height": 73,
         "side": "right"
       }
     ],
-    "joint_rim_phase": 17,
+    "joint_rim_phase": 16,
     "chat_background_rgba": [
       11,
       20,
@@ -393,16 +441,16 @@
   {
     "preset": "uhd",
     "source": "References/codex-appearance/29-theme-decoration/artwork/faction-redraw/alliance/uhd-paint.png",
-    "source_sha256": "66f4a2a86641e239647aa8684eeb0197e4173f08b4115da71dcd6a88cda3bb52",
+    "source_sha256": "228614055ad9c2399607ec65e74e85b96bb11c97f1ff72b01e3336a0f799f89a",
     "supports": {
       "left": {
         "source_box": [
-          52,
-          317,
-          728,
-          485
+          48,
+          311,
+          732,
+          481
         ],
-        "uniform_scale": 0.6405325443786982,
+        "uniform_scale": 0.6330409356725146,
         "scaled_size": [
           433,
           108
@@ -415,72 +463,72 @@
       },
       "right": {
         "source_box": [
-          807,
-          317,
-          1484,
-          486
+          804,
+          312,
+          1488,
+          481
         ],
-        "uniform_scale": 0.6395864106351551,
+        "uniform_scale": 0.6330409356725146,
         "scaled_size": [
           433,
-          108
+          107
         ],
         "top_edge_trim": 0,
         "size": [
           433,
-          108
+          107
         ]
       }
     },
     "materials": {
       "crops": {
         "rail": [
-          52,
-          562,
-          987,
-          645
+          53,
+          563,
+          986,
+          646
         ],
         "status": [
           53,
-          715,
-          987,
-          816
+          716,
+          986,
+          817
         ],
         "post": [
-          1069,
+          1063,
           544,
-          1169,
-          956
+          1170,
+          955
         ],
         "stud": [
-          1270,
-          615,
-          1448,
-          797
+          1268,
+          617,
+          1450,
+          801
         ]
       },
-      "status_contrast_scale": 0.15577473333825254,
+      "status_contrast_scale": 0.18173731306165197,
       "fits": [
         {
           "label": "rail",
           "source_size": [
-            919,
+            917,
             79
           ],
           "uniform_scale": 0.1518987341772152,
           "resized_size": [
-            140,
+            139,
             12
           ],
           "rounding_error": [
-            0.40506329113924266,
+            -0.29113924050633955,
             0.0
           ]
         },
         {
           "label": "status",
           "source_size": [
-            874,
+            873,
             91
           ],
           "uniform_scale": 0.3076923076923077,
@@ -489,65 +537,89 @@
             28
           ],
           "rounding_error": [
-            0.07692307692303757,
+            0.3846153846153584,
             0.0
           ]
         },
         {
           "label": "divider-post",
           "source_size": [
-            96,
-            408
+            103,
+            407
           ],
-          "uniform_scale": 0.2708333333333333,
+          "uniform_scale": 0.2524271844660194,
           "resized_size": [
             26,
-            110
+            103
           ],
           "rounding_error": [
             0.0,
-            -0.4999999999999858
+            0.26213592233010274
+          ],
+          "preserved_end_rows": [
+            29,
+            33
+          ],
+          "repeated_shaft_rows": [
+            36,
+            67
           ]
         },
         {
           "label": "divider-foot",
           "source_size": [
-            96,
-            102
+            103,
+            123
           ],
-          "uniform_scale": 0.2708333333333333,
+          "uniform_scale": 0.2524271844660194,
           "resized_size": [
             26,
-            28
+            31
           ],
           "rounding_error": [
             0.0,
-            0.37500000000000355
+            -0.04854368932038966
+          ],
+          "preserved_end_rows": [
+            9,
+            10
+          ],
+          "repeated_shaft_rows": [
+            11,
+            20
           ]
         },
         {
           "label": "outer-wall",
           "source_size": [
-            96,
-            408
+            103,
+            407
           ],
-          "uniform_scale": 0.125,
+          "uniform_scale": 0.11650485436893204,
           "resized_size": [
             12,
-            51
+            47
           ],
           "rounding_error": [
             0.0,
-            0.0
+            -0.4174757281553383
+          ],
+          "preserved_end_rows": [
+            13,
+            15
+          ],
+          "repeated_shaft_rows": [
+            16,
+            31
           ]
         },
         {
           "label": "round-stud",
           "source_size": [
-            178,
-            178
+            182,
+            182
           ],
-          "uniform_scale": 0.0898876404494382,
+          "uniform_scale": 0.08791208791208792,
           "resized_size": [
             16,
             16
@@ -559,8 +631,8 @@
         }
       ],
       "rail_low_frequency_lighting_correction": [
-        -95.28732698412702,
-        42.80256190476186
+        -55.62450839328537,
+        33.209131095123894
       ],
       "joint_rim_blend_phases": [
         56,
@@ -579,13 +651,13 @@
       {
         "file": "uhd-proposal-join-right.png",
         "x": 3407,
-        "y": 1712,
+        "y": 1713,
         "width": 113,
-        "height": 108,
+        "height": 107,
         "side": "right"
       }
     ],
-    "joint_rim_phase": 14,
+    "joint_rim_phase": 45,
     "chat_background_rgba": [
       11,
       20,

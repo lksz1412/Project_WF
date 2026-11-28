@@ -47,3 +47,36 @@ QHD 초기 검사에서 레일 반복축 명도차43.9(한도24), 이후 모서�
 `devil_redraw.py --output <새 격리 경로>`를 theme 인자 없이 실행하고 `devil_redraw_verify.py --stage <생성 stage>` → 모두 rc0, 격리209/209. 승인 Devil54TGA·34기술PNG와 격리 산출은 모두 바이트 동일했다. raw `horde/stages/default-devil-h99sh1ui/{build,verify}.log`, 판정 `devil-compatibility.json`. 예전 Devil 경계/manifest 스냅샷과 그림은 덮지 않았다. 쓰지 않게 된 periodic의 start 인자와 gameplay OUT 상수만 제거했다.
 
 최종 도구3개 diff·실제 그림·sources/checks/등록·해시를 대조해 자체검수1회 완료. 기본/공식/별도 연결 제안을 구분하고 실게임 관측False를 유지한다. 최종 제품 변경은 호드54장·얼라54장, crest6장과 다른11테마·Lua·프리셋은 동일하다. 현재 두 theme 검사 각220/220·공용 부품660 오류0, 보호 침범/공식 상자 초과/지원체 중복0. 산출·원화 해시 대조와 정확한 변경 목록은 `delivery-check.json`이다. 추가 승인·실게임 확인은 총괄 후속이며 커밋·스테이징·push·helper·삭제 없음. 다음은 같은 검수 B의 직렬 검수다.
+
+## R42 · 두 진영 외관 반려 뒤 재작화
+
+사용자 “다시. 둘다 테마가 잘 안 살았어”. 출발 `9a03bc2fb83f8a38fce8883a5f32047269b9691c`, 승인 데빌은 `d4bcae92`, 고정 구획은 `9313a13a`다. 위 R41 기록은 당시 기술 통과 기록이며 외관 승인이 아니다. R42 시작 때 A 소유 제품·세 도구·기술 결과는 Git9a03과 같았다. master의 계획·대장·Step, 타우렌 로그와 미추적 반려 자료는 보존한다. 테마별 새 원화3장이 준비됐다는 총괄 통지 뒤에만 해당 테마를 생성·검사·설치한다.
+
+| 곳 | 유형·확인 방법 | 영향도·처리 |
+|---|---|---|
+| 새 여섯 원화·기하 가이드·prompt-set | 입력 생산자·계약: 원문·실제 bbox와 해시 | 확인만. master 소유. 원본 RGB는 새 해상도별 원화만 사용, 임의 교체/회화 생성 없음. |
+| devil_redraw·verify·gameplay 세 도구 | 같은 규칙·호출/피호출·기존 시험: 전문과 관련 theme/경로/알파 검색 | 필요한 경우만 함께 고침. 정상 진입·등비 패킹·162/255 상태띠·92 채팅·70% 문양·고정 보호/이음 검사를 유지한다. |
+| 두 진영 Parts/Ornaments·manifest 두 행 | 생성 사본·등록 | 새 stage 통과 후 정상 설치. 단일 진영만 제외한 직전·직후812파일 및 다른 manifest 행 검사로 나머지 진영도 보호한다. |
+| faction-redraw의 정규 그림·sources/checks·delivery-check·index | 소비자·사용자 표면·사본 | 함께 갱신. 실제 R42 제품/원화 해시와 정합, 새 판정은 새 실행에서만 기록한다. |
+| R41 rail-finish-diff·devil-compatibility·이전 work_log | 지난 측정·쌍둥이 이력 | 영향 없음(역사). 그대로 보존하고 R41 자료임을 표기한다. 9a03 실물과 새 결과 비교는 별도 R42 측정으로 둔다. |
+| 게임 Lua/프리셋·기하·다른11테마·문양6장 | 이웃 규칙·보호 영역 | 확인만. Git9a03 및 고정 원문 대조, 수정·실게임 설치 없음. |
+
+재개 읽기: 대화 AGENTS와 R42 발주 전체, 두 발주문1–81/1–165, R41/R42 Step94 전문, 세부계획 현재 R42 포함1–끝, work_log1–49·index1–42, 세 도구1–445/1–227/1–149와 가이드 도구 전문, 입력 prompt-set의 실제 schema·preset 레코드. 영향·실행검증·범위·정독·Git 보호 원본 전문을 다시 읽었다. R42 원화 준비 통지 전에는 구판 그림을 새 그림으로 처리하거나 제품 생성 gate를 실행하지 않는다.
+
+R42 세로부품 보완 영향: 총괄의 두 `uhd-material-detail-1x.png`와 실제 post 원화·extend_post 호출을 대조했다. native 폭의 절반만 끝으로 보존하던 기존 길이 구성에서 더 큰 끝 장식 일부가 반복 shaft에 들어간 것이 원인이다. 두 진영에만 원화 위28%·가운데35–65%·아래32%를 고르고 끝은 한 번, 무장식 가운데만 반복한다. 짧은 divider-foot은 같은 가운데 평면 재료를 쓴다. 함께 고침=extend_post와 foot 호출·생성된 deck_joint/양쪽 deck_cap의 세로 RGB·기술 결과. 확인만=고정 알파/폭/높이·스터드·어깨/레일·문양·Devil 및 다른 테마. 생성 전후57장씩의 픽셀 차이를 이 범위와 대조하고 실제 1:1 기둥에서 잎/끝쇠가 중간에 반복되지 않는지 확인한다.
+
+### R42 실행·복구와 최종 결과
+
+호드 첫 UHD `becf4c662495…`는 마지막 연결행이 비어 stage217/218이었다(`horde/stages/r42-run-n_frrhqn/install.log`). 작업 A가 접점8열만 보고 하단1행을 자른 후보는218/218·제품220/220을 통과해 임시 적용됐으나, 전체 끝행433열 중219열 alpha≥150·89열≥220의 유효 밑면까지 잘랐음을 다시 측정했다. 이 후보는 최종으로 사용하지 않는다. 사전 보관 후 자기 호드 제품57장·기술 출력51개만 Git9a03으로 국소 복원했고, 제품57개 해시 차이0을 확인했다. 사본·판정은 `horde/stages/r42-before-invalid-restore-rhse12fa/`에 있다. 임시 하단트림 코드도 전부 제거했다. 총괄은 이후 밑면을 새로 그린 `5f0412144787…` 원화를 제공했다. 최종 UHD는 좌우433×102, 하단 절삭0, 실제4px 접촉 [8,8,8,8]이다. 첫 후보의 검사 숫자는 최종 새 원화 검사와 구분한다.
+
+얼라는 준비 통지 뒤 `alliance/stages/paint-f839bsx5`로 정상 생성·설치·R219 합성을 먼저 확인했다. 이후 총괄의 기둥 반복 지적에 같은 A가 국소 보완했다. 최종 생성·설치 명령은 `python -X utf8 References/codex-appearance/29-theme-decoration/tools/devil_redraw.py --theme <theme>` 및 동일 도구 `--theme <theme> --install <STAGE>`다. 최종 STAGE=호드 `faction-redraw/horde/stages/paint-id5efpdg`, 얼라 `faction-redraw/alliance/stages/paint-1w6u40ux`(둘 다29번 폴더 아래). 각 rc0, 격리218/218·실제제품220/220, `actual_Lua_Apply=True game_observed=False`. raw=호드 `horde/stages/r42-post-erdyn7gw/{build,install}.log`, 얼라 `alliance/stages/r42-post-j1s1c9mu/{build,install}.log`.
+
+세로 보완 전후 각57개 실제 TGA를 대조했다. 양 테마 모두 deck_joint·deck_cap_left/right의3해상도9장 RGB만 바뀌었고, 세로/foot 영역 밖 RGB 차이0·전체 알파 차이0이다(`*/post-finish-diff.json`). 실제 기둥을 같은 위치에서 발췌해 확인했다: 얼라 가운데의 은빛 점 반복0·아래 세 잎1회, 호드 중간 사선 쇠 반복0·위/아래 끝 각1회. 기둥/외벽 하단의 끝 장식은 채팅 아래 금속선 위에서 온전히 끝나고 상태띠 foot에는 무장식 같은 재료만 둔다. 고정폭·높이·알파·스터드·어깨·가로 레일은 보완에서 바뀌지 않았다. 임시 확인 발췌는 `horde/stages/r42-post-gameplay-ren2p3o8/*-post-inspection-4x.png`이고 제품은 native TGA다.
+
+`python -X utf8 References/codex-appearance/29-theme-decoration/tools/preview_devil_gameplay.py --theme <theme> --capture D:/Projects/Project_WF/outputs/capital-hud-477-931/claude-images/play-screens/R219_2026-11-25_2218_installed-7c64e649_0.webp`를 각각 새로 실행했다. 두 진영 각3해상도 gameplay-sample·UHD 좌우·우하단 원배율과 crop 해시가 갱신됐고 rc0이다. raw `horde/stages/r42-post-gameplay-ren2p3o8/{horde,alliance}.log`. 원화와 최종 UHD의 넓고 접힌 면·가죽/남색·금선·기둥 끝·상태띠를 직접 열어 확인했다. 총괄의 모바일 비교/원화 자체는 수정하지 않았다.
+
+최종 새 시험: `python -X utf8 Collection/tools/hud_parts.py --check` → rc0, `part files=660 problems=0 shipped table compared=True`; `python -X utf8 Collection/tests/composition/parts.py` → rc0, `lupa=2.8 cases=18 passed=18 failed=0`; `python -X utf8 Collection/tests/composition/run.py` → rc0, `lupa=2.8 cases=8 passed=8 failed=0`. raw `horde/stages/r42-final-tests-c5izjcem/{hud_parts,parts,run}.log`. 최종 설치별 `install-scope.json`:812개 비대상 파일 차이0·다른 manifest 행 보존true. 사본은 각 installation.json의 backup 경로에 있다.
+
+Devil 기본 호출도 새 격리 경로에서 `devil_redraw.py --output <격리 root>`와 `devil_redraw_verify.py --stage <생성 STAGE>`로 실제 재실행했다. rc0·209/209, 승인54TGA·34기술PNG 바이트 차이0. `devil-compatibility-r42.json`, raw `horde/stages/r42-default-7mr0codm/{build,verify}.log`. 예전 Devil 기록과 R41 compatibility/rail-finish-diff는 그대로 보존했다.
+
+최종 전후 측정 `delivery-check.json`은 R42/기준9a03, 제품702경로 중 변경108(호드54·얼라54), 지정 밖0·기존 crest6장 동일·다른 manifest 행 동일·새 독립 원화6장 해시 일치다. `r42-vs-r41.json`은6개 실제 원화·기본 부품/완성/게임배경 이미지를 같은 크기로 대조했고, 다섯 창 내부와 Onyx 내부 RGBA 차이0을 새로 측정했다. 이 파일들의 이미지 SHA는 기둥 보완 뒤 최종 출력으로 갱신했다. 기존 숫자를 새 판정으로 옮기지 않았다. 최종 소유 변경은 도구1개·두 진영 제품/등록·기술 결과와 index/work_log다. master 문서·다른11테마·Lua·프리셋·실게임 경로 미변경, commit/stage/push/helper/삭제 없음. 최종 diff·기록과 실제 결과를 대조해 자체검수1회 후 같은 B로 넘긴다. 외관 승인·실게임 필터링/가독성·장식 층 연결은 후속이다.

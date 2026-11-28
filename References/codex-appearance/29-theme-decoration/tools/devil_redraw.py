@@ -101,6 +101,22 @@ def periodic(source, width):
 def extend_post(source, width, height, fits, label):
     scaled=scale_to(source,"x",width,fits,label)
     pixels=np.array(scaled.convert("RGB"));edge=min(max(1,width//2),max(1,(len(pixels)-2)//4))
+    if THEME!="devil":
+        upper=max(1,round(len(pixels)*.28));lower=max(1,round(len(pixels)*.32))
+        shaft_start=round(len(pixels)*.35);shaft_end=round(len(pixels)*.65)
+        if upper+lower>height or shaft_end<=shaft_start:
+            raise ValueError("post end faces do not fit: "+label)
+        shaft=pixels[shaft_start:shaft_end].copy().astype(float)
+        reach=min(5,len(shaft)//3);joint=(shaft[0]+shaft[-1])/2
+        for y in range(reach):
+            weight=(1-(y+.5)/reach)**2
+            shaft[y]=shaft[y]*(1-weight)+joint*weight
+            shaft[-1-y]=shaft[-1-y]*(1-weight)+joint*weight
+        shaft=np.clip(np.rint(shaft),0,255).astype("uint8")
+        middle=shaft[np.arange(height-upper-lower)%len(shaft)]
+        fits[-1]["preserved_end_rows"]=[upper,lower]
+        fits[-1]["repeated_shaft_rows"]=[shaft_start,shaft_end]
+        return np.concatenate((pixels[:upper],middle,pixels[-lower:]))
     if height<=len(pixels):
         # Preserve both original end faces and cut only the intervening shaft length.
         middle=max(0,height-2*edge)
@@ -193,7 +209,8 @@ def produce(preset, appearance, output):
     post_width=2*b+2
     fits=material_record["fits"]
     post_pixels=extend_post(post,post_width,status_y-2*b,fits,"divider-post")
-    foot_pixels=extend_post(post.crop((0,post.height*3//4,post.width,post.height)),post_width,sizes["deck"]-status_y,fits,"divider-foot")
+    foot_source=post.crop((0,post.height*3//4,post.width,post.height)) if THEME=="devil" else post.crop((0,round(post.height*.35),post.width,round(post.height*.65)))
+    foot_pixels=extend_post(foot_source,post_width,sizes["deck"]-status_y,fits,"divider-foot")
     wall_pixels=extend_post(post,b,status_y-2*b,fits,"outer-wall")
     stud_pixels=np.array(scale_to(stud,"x",sizes["rivet"],fits,"round-stud"))
     seam_columns=[(x-b-2)%64 for x in v["joints"]]+[(x+b+1)%64 for x in v["joints"]]
