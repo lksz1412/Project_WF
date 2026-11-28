@@ -1,0 +1,73 @@
+{
+  "tool": "ImageGen",
+  "reference_roles": {
+    "guide": "fresh geometry stencil for this preset from 9313a13a",
+    "devil_whole": "477eb062 visual concept only"
+  },
+  "presets": {
+    "fhd": {
+      "guide": "fhd-guide.png",
+      "concept": "../../../22/racial-masters/devil-whole.png",
+      "transparent_background": true,
+      "prompt": "Use case: sketch-to-render, transparent raster game sprite atlas. Paint entirely NEW high quality Warcraft-style interface materials on image 1, a grey technical silhouette stencil. Image 2 is a visual concept reference for the neutral Devil frame ONLY, especially its corner transition, chunky patinated iron, dark recess and worn silver edge. Do not transfer any pixels, carry over its layout or draw a complete HUD. Follow the art and restraint of its blacksmith-forged fantasy interface, not a modern industrial or shiny sci-fi style.\n\nMatch the exact 1536 by 1024 LANDSCAPE arrangement, facing directions, proportion, bounding corners and spacing of the six islands in image 1. Replace grey by original, expertly hand-painted metal. Erase the dark grey guide background to genuinely transparent alpha. All six objects must remain separate with transparent space between. Orthographic front elevation, no perspective, no drop shadows behind the objects. No typography, letters, borders around the sheet, labels or captions.\n\nTop row: exactly two solid load-bearing metal shoulder brackets for the LEFT and RIGHT ends of a single action bar. On the LEFT piece the high square vertical contact face is on its RIGHT and the long low toe points LEFT. On the RIGHT piece the high face is on its LEFT, toe points RIGHT. Each piece's bottom edge sits flat on the rail. Follow the concave upper sweep in the guide, with the upper and lower facets flowing into a beautiful broad crest near the square face and a distinctive turned edge at the low toe. All enclosed silhouette is solid artwork, no rectangular opening, no hole and no extra horizontal lintel above the curved shoulder. Match the original's forged silver-grey worn chamfer against dark charcoal iron with a very restrained brown-oxide fleck at the lip. Use crisp, broad material planes, crafted shadow, tiny asymmetric wear and a soft upper-left light. Both sides share the same casting design but hand-paint the highlights and wear individually.\n\nFour lower islands, where the guide places them: (1) a long horizontal hammered charcoal-iron rail, its raised top bevel subtly silver grey and a narrow dark return along the foot, uninterrupted long metal; (2) a separate much darker, near-even, low contrast matte charcoal-black flat status rail, hints of fine grain, no bright edges in its central face; (3) the single vertical uprighting post in the same worn silver-and-black iron with beveled side edges and the same patina, straight clean centre suitable for repetition; (4) one small round iron stud with a shallow domed face lit from upper left and a fine darker ring at its foot. None of the bars have screws, motifs, lettering, cuts or chevrons. No skulls, horns, orc plates, gold, navy, spikes, red glow, gear wheels, flowers, logos, neon or ornament invented for a faction.\n\nFHD / 1920-by-1080. Each native shoulder is just 55 wide and 64 high. The two silhouettes are compact upright scoops; keep their top and side square and use a single, clear curved metal plane with a second folded lip at the foot. Make the material read even at this small footprint.",
+      "generation_result": "exec-54843009-5cad-4ad3-aa29-701a2b7914e7.png",
+      "paint": "fhd-paint.png",
+      "paint_sha256": "7fa0c0131a7995cf54c83cd03e3e53c859566294902eef7f05d8203e34007a3d",
+      "paint_size": [
+        1536,
+        1024
+      ],
+      "guide_sha256": "e817917a07e5d7e630c8395b35e3b598e871e28762db4ee01c0c64574f565eda",
+      "native_footprint": [
+        55,
+        64
+      ],
+      "transparent_pixels": 1169060,
+      "matte_coverage_pixels": 354086
+    },
+    "qhd": {
+      "guide": "qhd-guide.png",
+      "concept": "../../../22/racial-masters/devil-whole.png",
+      "transparent_background": true,
+      "prompt": "Use case: sketch-to-render, transparent raster game sprite atlas. Paint entirely NEW high quality Warcraft-style interface materials on image 1, a grey technical silhouette stencil. Image 2 is a visual concept reference for the neutral Devil frame ONLY, especially its corner transition, chunky patinated iron, dark recess and worn silver edge. Do not transfer any pixels, carry over its layout or draw a complete HUD. Follow the art and restraint of its blacksmith-forged fantasy interface, not a modern industrial or shiny sci-fi style.\n\nMatch the exact 1536 by 1024 LANDSCAPE arrangement, facing directions, proportion, bounding corners and spacing of the six islands in image 1. Replace grey by original, expertly hand-painted metal. Erase the dark grey guide background to genuinely transparent alpha. All six objects must remain separate with transparent space between. Orthographic front elevation, no perspective, no drop shadows behind the objects. No typography, letters, borders around the sheet, labels or captions.\n\nTop row: exactly two solid load-bearing metal shoulder brackets for the LEFT and RIGHT ends of a single action bar. On the LEFT piece the high square vertical contact face is on its RIGHT and the long low toe points LEFT. On the RIGHT piece the high face is on its LEFT, toe points RIGHT. Each piece's bottom edge sits flat on the rail. Follow the concave upper sweep in the guide, with the upper and lower facets flowing into a beautiful broad crest near the square face and a distinctive turned edge at the low toe. All enclosed silhouette is solid artwork, no rectangular opening, no hole and no extra horizontal lintel above the curved shoulder. Match the original's forged silver-grey worn chamfer against dark charcoal iron with a very restrained brown-oxide fleck at the lip. Use crisp, broad material planes, crafted shadow, tiny asymmetric wear and a soft upper-left light. Both sides share the same casting design but hand-paint the highlights and wear individually.\n\nFour lower islands, where the guide places them: (1) a long horizontal hammered charcoal-iron rail, its raised top bevel subtly silver grey and a narrow dark return along the foot, uninterrupted long metal; (2) a separate much darker, near-even, low contrast matte charcoal-black flat status rail, hints of fine grain, no bright edges in its central face; (3) the single vertical uprighting post in the same worn silver-and-black iron with beveled side edges and the same patina, straight clean centre suitable for repetition; (4) one small round iron stud with a shallow domed face lit from upper left and a fine darker ring at its foot. None of the bars have screws, motifs, lettering, cuts or chevrons. No skulls, horns, orc plates, gold, navy, spikes, red glow, gear wheels, flowers, logos, neon or ornament invented for a faction.\n\nQHD / 2560-by-1440. Each native shoulder is 229 wide and 76 high. Paint two intermediate-length broad curving metal shoulders. Make a deliberate shallow rolling face with a crisp squared high mounting end. Let a single dark folded-under facet emerge near the low outer foot. Keep medium-scale wear legible.",
+      "generation_result": "exec-2f7a0f74-4ad5-484b-8dc9-74dcc0bfeee9.png",
+      "paint": "qhd-paint.png",
+      "paint_sha256": "f31a8240b71eb215f25f62a7583c76e5ae0197eaf8727040e98e597d9f85636d",
+      "paint_size": [
+        1536,
+        1024
+      ],
+      "guide_sha256": "616008655ca9dde1f92918198b51d2d5202479997d92dced373d59dddb90e272",
+      "native_footprint": [
+        229,
+        76
+      ],
+      "transparent_pixels": 1107628,
+      "matte_coverage_pixels": 386625
+    },
+    "uhd": {
+      "guide": "uhd-guide.png",
+      "concept": "../../../22/racial-masters/devil-whole.png",
+      "transparent_background": true,
+      "prompt": "Use case: sketch-to-render, transparent raster game sprite atlas. Paint entirely NEW high quality Warcraft-style interface materials on image 1, a grey technical silhouette stencil. Image 2 is a visual concept reference for the neutral Devil frame ONLY, especially its corner transition, chunky patinated iron, dark recess and worn silver edge. Do not transfer any pixels, carry over its layout or draw a complete HUD. Follow the art and restraint of its blacksmith-forged fantasy interface, not a modern industrial or shiny sci-fi style.\n\nMatch the exact 1536 by 1024 LANDSCAPE arrangement, facing directions, proportion, bounding corners and spacing of the six islands in image 1. Replace grey by original, expertly hand-painted metal. Erase the dark grey guide background to genuinely transparent alpha. All six objects must remain separate with transparent space between. Orthographic front elevation, no perspective, no drop shadows behind the objects. No typography, letters, borders around the sheet, labels or captions.\n\nTop row: exactly two solid load-bearing metal shoulder brackets for the LEFT and RIGHT ends of a single action bar. On the LEFT piece the high square vertical contact face is on its RIGHT and the long low toe points LEFT. On the RIGHT piece the high face is on its LEFT, toe points RIGHT. Each piece's bottom edge sits flat on the rail. Follow the concave upper sweep in the guide, with the upper and lower facets flowing into a beautiful broad crest near the square face and a distinctive turned edge at the low toe. All enclosed silhouette is solid artwork, no rectangular opening, no hole and no extra horizontal lintel above the curved shoulder. Match the original's forged silver-grey worn chamfer against dark charcoal iron with a very restrained brown-oxide fleck at the lip. Use crisp, broad material planes, crafted shadow, tiny asymmetric wear and a soft upper-left light. Both sides share the same casting design but hand-paint the highlights and wear individually.\n\nFour lower islands, where the guide places them: (1) a long horizontal hammered charcoal-iron rail, its raised top bevel subtly silver grey and a narrow dark return along the foot, uninterrupted long metal; (2) a separate much darker, near-even, low contrast matte charcoal-black flat status rail, hints of fine grain, no bright edges in its central face; (3) the single vertical uprighting post in the same worn silver-and-black iron with beveled side edges and the same patina, straight clean centre suitable for repetition; (4) one small round iron stud with a shallow domed face lit from upper left and a fine darker ring at its foot. None of the bars have screws, motifs, lettering, cuts or chevrons. No skulls, horns, orc plates, gold, navy, spikes, red glow, gear wheels, flowers, logos, neon or ornament invented for a faction.\n\nUHD / 3840-by-2160. Each native shoulder is 433 wide and 108 high. Paint two long, low, sweeping forged elbows. Give each sweep a wide continuous charcoal-steel plane lit gently from above, with a second beveled return that turns down at the outer foot. Carefully painted changes of plane and sparse edge nicks should carry the original artwork's presence at game scale.",
+      "generation_result": "exec-3305c786-b8a2-458d-a4e1-697e5946b10c.png",
+      "paint": "uhd-paint.png",
+      "paint_sha256": "f36bf040bb52908e10e74f207485e0a564074b877db202b3ef4e27a1f1f0d9b1",
+      "paint_size": [
+        1536,
+        1024
+      ],
+      "guide_sha256": "34462ee3d595f2fa2fda95ec5110c40a8b0ca72126b1b8270e5b8a3c61d4dcf0",
+      "native_footprint": [
+        433,
+        108
+      ],
+      "transparent_pixels": 1177054,
+      "matte_coverage_pixels": 330816
+    }
+  },
+  "concept_git_commit": "477eb062",
+  "concept_sha256": "3180dd87484f55212b90b05cf80cbee3dfdaf3991ff2644b019ad84408e228e6",
+  "geometry_git_commit": "9313a13a",
+  "geometry_sha256": "dcb09f0e1c7c64516e3f7630f77b4ce5a9e1be08f285103a635c04f2e27e44ac"
+}

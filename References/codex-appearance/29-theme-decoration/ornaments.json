@@ -354,63 +354,33 @@
       ]
     },
     "devil": {
-      "uhd": [
-        {
-          "anchor": "end_left",
-          "file": "Themes/devil/Ornaments/uhd/end_left.tga",
-          "width": 96,
-          "height": 12,
-          "canvas": [
-            128,
-            16
-          ],
-          "offset": [
-            0,
-            0
-          ]
-        },
-        {
-          "anchor": "end_right",
-          "file": "Themes/devil/Ornaments/uhd/end_right.tga",
-          "width": 96,
-          "height": 12,
-          "canvas": [
-            128,
-            16
-          ],
-          "offset": [
-            -96,
-            0
-          ]
-        }
-      ],
       "fhd": [
         {
           "anchor": "end_left",
           "file": "Themes/devil/Ornaments/fhd/end_left.tga",
-          "width": 48,
-          "height": 6,
+          "width": 55,
+          "height": 64,
           "canvas": [
             64,
-            8
+            64
           ],
           "offset": [
             0,
-            0
+            -64
           ]
         },
         {
           "anchor": "end_right",
           "file": "Themes/devil/Ornaments/fhd/end_right.tga",
-          "width": 48,
-          "height": 6,
+          "width": 55,
+          "height": 63,
           "canvas": [
             64,
-            8
+            64
           ],
           "offset": [
-            -48,
-            0
+            -55,
+            -63
           ]
         }
       ],
@@ -418,29 +388,59 @@
         {
           "anchor": "end_left",
           "file": "Themes/devil/Ornaments/qhd/end_left.tga",
-          "width": 64,
-          "height": 8,
+          "width": 214,
+          "height": 76,
           "canvas": [
-            64,
-            8
+            256,
+            128
           ],
           "offset": [
             0,
-            0
+            -76
           ]
         },
         {
           "anchor": "end_right",
           "file": "Themes/devil/Ornaments/qhd/end_right.tga",
-          "width": 64,
-          "height": 8,
+          "width": 214,
+          "height": 76,
           "canvas": [
-            64,
-            8
+            256,
+            128
           ],
           "offset": [
-            -64,
-            0
+            -214,
+            -76
+          ]
+        }
+      ],
+      "uhd": [
+        {
+          "anchor": "end_left",
+          "file": "Themes/devil/Ornaments/uhd/end_left.tga",
+          "width": 320,
+          "height": 108,
+          "canvas": [
+            512,
+            128
+          ],
+          "offset": [
+            0,
+            -108
+          ]
+        },
+        {
+          "anchor": "end_right",
+          "file": "Themes/devil/Ornaments/uhd/end_right.tga",
+          "width": 320,
+          "height": 108,
+          "canvas": [
+            512,
+            128
+          ],
+          "offset": [
+            -320,
+            -108
           ]
         }
       ]

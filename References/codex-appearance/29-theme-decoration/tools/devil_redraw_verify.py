@@ -1,0 +1,182 @@
+"""Measure new Devil parts, alpha contracts, source identity and actual Lua composites."""
+import argparse
+import json
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+
+import devil_redraw as draw
+
+
+def difference(a,b):
+    return float(np.abs(np.asarray(a,dtype=float)-np.asarray(b,dtype=float)).mean())
+
+
+def verify(output,appearance):
+    failures=[];rows=[]
+    def gate(name,condition,**values):
+        row=dict(check=name,passed=bool(condition),**values);rows.append(row)
+        if not condition:failures.append(row)
+    files,problems=draw.runtime.hud_parts.check(str(appearance),draw.PARTS,appearance==draw.APPEARANCE)
+    gate("part-format-catalogue",files==(660 if appearance==draw.APPEARANCE else 48) and not problems,files=files,problems=problems)
+    records=json.loads((output/"sources.json").read_text(encoding="utf8"))
+    catalogue=json.loads((output/"generated-tga-sha256.json").read_text(encoding="utf8"))
+    mismatch=[p for p,h in catalogue.items() if draw.digest((appearance/p).read_bytes())!=h]
+    gate("actual-TGA-equals-generated",len(catalogue)==54 and not mismatch,files=len(catalogue),mismatches=mismatch)
+    manifest=json.loads((output/"ornaments.json").read_text(encoding="utf8"))
+    declared={e["file"] for entries in manifest["themes"]["devil"].values() for e in entries}
+    disk={p.relative_to(appearance).as_posix() for p in (appearance/"Themes/devil/Ornaments").rglob("*.tga")}
+    gate("manifest-disk-exact",declared==disk and len(declared)==6,declared=sorted(declared),disk=sorted(disk))
+    gate("independent-paintings",len({r["source_sha256"] for r in records})==3)
+    for record in records:
+        preset=record["preset"];v=draw.GEOMETRY[preset];sizes=v["part_sizes"];b=sizes["border"]
+        top=v["surface_bounds"]["top"];split=v["surface_bounds"]["split"];W=v["screen"][0]
+        status_y=v["status"][1]-split;body_end=sizes["band"]-b-4
+        gate(preset+"-source-hash",draw.digest((draw.ROOT/record["source"]).read_bytes())==record["source_sha256"])
+        gate(preset+"-material-uniform-scales",all(max(abs(e) for e in f["rounding_error"])<=.500001 for f in record["materials"]["fits"]),fits=record["materials"]["fits"])
+        for name in draw.PARTS["required"]:
+            errors,art=draw.runtime.hud_parts.read_tga(appearance/f"Themes/devil/Parts/{preset}/{name}.tga")
+            assert not errors
+            expected=np.array(draw.frozen_alpha(preset,name));actual=np.array(art.getchannel("A"))
+            if name.startswith("band_cap"):region=(slice(sizes["band"]-b,sizes["band"]),slice(0,sizes["cap"]))
+            elif name=="band_fill":region=(slice(body_end,sizes["band"]),slice(0,256))
+            else:region=(slice(None),slice(None))
+            count=int(np.count_nonzero(actual[region]!=expected[region]));gate(preset+"-alpha-"+name,count==0,different_pixels=count)
+            if name=="band_fill":gate(preset+"-body-empty",np.count_nonzero(actual[:body_end])==0)
+            if name in ("deck_fill","deck_cap_left","deck_cap_right"):
+                s=draw.SIZES[preset][name];pixels=np.array(art)[:s["height"],:s["width"],:3]
+                luma=pixels[status_y:-1]@np.array([.299,.587,.114]);span=float(luma.max()-luma.min())
+                gate(preset+"-status-contrast-"+name,span<=40,luminance_range=span)
+            if name=="rivet":
+                a=actual[:sizes["rivet"],:sizes["rivet"]]
+                gate(preset+"-round-rivet",np.array_equal(a,a.T) and np.array_equal(a,a[::-1]) and np.array_equal(a,a[:,::-1]))
+        layer,placed,surround,plan=draw.actual_layer(preset,appearance)
+        outer=surround["groups"][0]["outer"];got=[int(outer[k]) for k in ("x1","y1","x2","y2")]
+        gate(preset+"-Lua-outer",got==v["desired_surround_outer"],actual=got)
+        gate(preset+"-Lua-frozen-bounds",plan["bounds"]["top"]==top and plan["bounds"]["split"]==split and plan["bounds"]["width"]==W)
+        # The additional-art mask is independent of the underlying translucent panes.
+        overlay=Image.new("RGBA",layer.size)
+        manifest=json.loads((output/"ornaments.json").read_text(encoding="utf8"))
+        for entry in manifest["themes"]["devil"][preset]:
+            errors,art=draw.runtime.hud_parts.read_tga(appearance/entry["file"]);assert not errors
+            x=entry["offset"][0]+(W if entry["anchor"].endswith("right") else 0);y=split+entry["offset"][1]
+            cut=art.crop((0,0,entry["width"],entry["height"]));overlay.alpha_composite(cut,(x,y-top))
+            a=np.array(art.getchannel("A"));h,w=entry["height"],entry["width"]
+            gate(preset+"-ornament-canvas-"+entry["anchor"],list(art.size)==entry["canvas"]==[1<<(w-1).bit_length(),1<<(h-1).bit_length()])
+            gate(preset+"-ornament-padding-"+entry["anchor"],not a[h:].any() and not a[:h,w:].any())
+            allowed_x=(0,draw.LIMITS[preset]) if entry["anchor"].endswith("left") else (W-draw.LIMITS[preset],W)
+            gate(preset+"-ornament-box-"+entry["anchor"],allowed_x[0]<=x and x+w<=allowed_x[1] and y>=top and y+h<=split+3*b,
+                 actual=[x,y,x+w,y+h],allowed=[allowed_x[0],top,allowed_x[1],split+3*b])
+        for entry in record["proposals"]:overlay.alpha_composite(Image.open(output/entry["file"]).convert("RGBA"),(entry["x"],entry["y"]-top))
+        # Include the matching native-position cap artwork in protection and ownership checks.
+        for side in ("left","right"):
+            art=Image.open(output/f"{preset}-support-{side}.png").convert("RGBA");native=np.array(art)
+            x0=0 if side=="left" else W-art.width;y0=split-art.height
+            free=art.height-b-4;cx=0 if side=="left" else art.width-sizes["cap"]
+            owned=Image.new("RGBA",art.size);owned.paste(art.crop((cx,0,cx+sizes["cap"],free)),(cx,0))
+            capmask=np.array(owned.getchannel("A"))>0
+            before=np.array(overlay.getchannel("A"))[y0-top:split-top,x0:x0+art.width]
+            gate(preset+"-support-disjoint-"+side,not np.any((before>0)&capmask),duplicate_pixels=int(np.count_nonzero((before>0)&capmask)))
+            overlay.alpha_composite(owned,(x0,y0-top))
+            rebuilt=np.array(overlay)[y0-top:split-top,x0:x0+art.width]
+            gate(preset+"-support-reconstructed-"+side,np.array_equal(rebuilt,native),rgba_different_pixels=int(np.count_nonzero(np.any(rebuilt!=native,axis=2))))
+            face=native[:,-1 if side=="left" else 0,3]
+            y_start=max(0,int(v["desired_surround_outer"][1])-y0);y_end=int(v["desired_surround_outer"][3])-y0
+            face_count=int(np.count_nonzero(face[y_start:y_end]>=150))
+            gap=native[y_end:,:,3]>=150
+            contact_gap=gap[:,-8:] if side=="left" else gap[:,:8]
+            # The antialiased bottom corner may round in by one pixel; follow its opaque mass.
+            connected=np.zeros(contact_gap.shape,dtype=bool);pending=[(0,x) for x in range(contact_gap.shape[1]) if contact_gap[0,x]]
+            while pending:
+                gy,gx=pending.pop()
+                if not (0<=gy<contact_gap.shape[0] and 0<=gx<contact_gap.shape[1]) or connected[gy,gx] or not contact_gap[gy,gx]:continue
+                connected[gy,gx]=True;pending.extend(((gy-1,gx),(gy+1,gx),(gy,gx-1),(gy,gx+1)))
+            gate(preset+"-opaque-contact-"+side,face_count>=8 and len(gap)>=4 and all(connected.any(axis=1)),side_pixels=face_count,
+                 connected_opaque_gap_rows=list(map(int,connected.sum(axis=1))),gap_corner_alpha=list(map(int,face[y_end:])))
+            foot=int(np.count_nonzero(native[-1,:,3]>=150));gate(preset+"-chat-foot-"+side,foot>=8,opaque_pixels=foot)
+        a=np.array(overlay.getchannel("A"));protected=[list(map(int,v["desired_surround_outer"])),v["aux"],v["status"]]
+        for panel in v["panels"].values():protected.append(panel["inner"])
+        for i,box in enumerate(protected):
+            x1,y1,x2,y2=map(int,box);count=int(np.count_nonzero(a[max(0,y1-top):max(0,y2-top),x1:x2]))
+            gate(preset+f"-protected-{i}",count==0,overlap_pixels=count,box=box)
+        body=a[:body_end];mask=np.ones(body.shape,dtype=bool)
+        x1,y1,x2,y2=map(int,v["desired_surround_outer"]);mask[max(0,y1-top):min(body_end,y2-top),x1:x2]=False
+        empty=float(np.mean(body[mask]==0));gate(preset+"-combined-body-empty",empty>=.75,transparent_fraction=empty)
+        # Measure actual cap/fill joins, repetitions, joint shoulders and corner/edge joins.
+        actual=np.array(layer);seams=[]
+        positions=[sizes["cap"]]+list(range(sizes["cap"]+256,W-sizes["cap"],256))+[W-sizes["cap"]]
+        for y1,y2 in ((split-top-b,split-top),(split-top,split-top+b)):
+            band=actual[y1:y2]
+            local=np.abs(np.diff(band.astype(float),axis=1)).mean(axis=(0,2));threshold=float(np.median(local)*2+8)
+            for x in positions:
+                d=difference(band[:,x-1],band[:,x]);seams.append(dict(x=x,y=[y1+top,y2+top],difference=d,limit=threshold))
+        gate(preset+"-actual-cap-tile-seams",all(s["difference"]<=s["limit"] for s in seams),measurements=seams)
+        corner_rows=[]
+        for p in placed:
+            if not p["part"].startswith("surround_corner"):continue
+            x,y=int(p["x"]),int(p["y"])-top
+            right=p["part"].endswith(("tr","br"));bottom=p["part"].endswith(("bl","br"))
+            for axis in ("x","y"):
+                if axis=="x":
+                    edge=x-1 if right else x+b;inside=x if right else x+b-1
+                    one,two=actual[y:y+b,inside],actual[y:y+b,edge]
+                    strip=actual[y:y+b,x-64:x] if right else actual[y:y+b,x+b:x+b+64]
+                    neighbours=np.abs(np.diff(strip.astype(float),axis=1)).mean(axis=(0,2))
+                else:
+                    edge=y-1 if bottom else y+b;inside=y if bottom else y+b-1
+                    one,two=actual[inside,x:x+b],actual[edge,x:x+b]
+                    length=min(64,int(v["desired_surround_outer"][3]-v["desired_surround_outer"][1])-2*b)
+                    strip=actual[y-length:y,x:x+b] if bottom else actual[y+b:y+b+length,x:x+b]
+                    neighbours=np.abs(np.diff(strip.astype(float),axis=0)).mean(axis=(1,2))
+                d=difference(one,two);limit=float(np.median(neighbours)*2+8)
+                corner_rows.append(dict(corner=p["part"],axis=axis,difference=d,limit=limit))
+        gate(preset+"-actual-corner-seams",all(s["difference"]<=s["limit"] for s in corner_rows),measurements=corner_rows)
+        joint_seams=[]
+        for cy1,cy2 in ((split-top,split-top+b),(v["status"][1]-top-b,v["status"][1]-top)):
+            strip=actual[cy1:cy2];local=np.abs(np.diff(strip.astype(float),axis=1)).mean(axis=(0,2));limit=float(np.median(local)*2+8)
+            for centre in v["joints"]:
+                for x in (centre-b-1,centre+b+1):
+                    d=difference(strip[:,x-1],strip[:,x]);joint_seams.append(dict(x=x,y=[cy1+top,cy2+top],difference=d,limit=limit))
+        gate(preset+"-actual-joint-rail-seams",all(s["difference"]<=s["limit"] for s in joint_seams),measurements=joint_seams)
+        la=np.array(layer.getchannel("A"));ox1,oy1,ox2,oy2=map(int,v["desired_surround_outer"])
+        sides=[la[oy1-top:oy1-top+b,ox1+b:ox2-b],la[oy2-top-b:oy2-top,ox1+b:ox2-b],
+               la[oy1-top+b:oy2-top-b,ox1:ox1+b],la[oy1-top+b:oy2-top-b,ox2-b:ox2]]
+        gate(preset+"-outline-full-four-sides",all(np.all(s==255) for s in sides),nonopaque=[int(np.count_nonzero(s!=255)) for s in sides],thickness=b)
+        pet=np.array(layer.getchannel("A")).copy()
+        pet[int(v["desired_surround_outer"][1])-top:int(v["desired_surround_outer"][3])-top,int(v["desired_surround_outer"][0]):int(v["desired_surround_outer"][2])]=0
+        gate(preset+"-no-pet-frame",not np.any(pet[int(v["aux"][1])-top:int(v["aux"][3])-top,int(v["aux"][0]):int(v["aux"][2])]))
+    boundary=json.loads((output/"boundary-before.json").read_text(encoding="utf8"));current=draw.boundary_snapshot()
+    mismatch=[p for p,h in boundary.items() if current.get(p)!=h]
+    gate("other-themes-Lua-presets",not mismatch,mismatches=mismatch,files=len(boundary))
+    common=[]
+    for preset in draw.PRESETS:
+        for name in ("deck_fill","deck_joint","rivet","surround_edge_top","surround_edge_left"):
+            groups={}
+            for theme in draw.runtime.hud_parts.THEMES:
+                path=(appearance if theme=="devil" else draw.APPEARANCE)/f"Themes/{theme}/Parts/{preset}/{name}.tga"
+                errors,art=draw.runtime.hud_parts.read_tga(path);assert not errors
+                groups.setdefault(draw.digest(art.getchannel("A").tobytes()),[]).append(theme)
+            regular=[digest for digest,themes in groups.items() if any(t not in ("orc","tauren") for t in themes)]
+            common.append(dict(preset=preset,part=name,groups=groups,approved_exceptions=["orc","tauren"] if len(groups)>1 else []))
+            gate(preset+"-common-alpha-"+name,len(regular)==1,groups=groups)
+    draw.save_json(output/"common-alpha.json",common)
+    if appearance==draw.APPEARANCE:
+        before=json.loads((output/"manifest-before.json").read_text(encoding="utf8"));after=json.loads((draw.REFERENCE/"ornaments.json").read_text(encoding="utf8"))
+        gate("other-manifest-rows",{k:v for k,v in before["themes"].items() if k!="devil"}=={k:v for k,v in after["themes"].items() if k!="devil"})
+        gate("shared-devil-manifest",after["themes"]["devil"]==json.loads((output/"ornaments.json").read_text(encoding="utf8"))["themes"]["devil"])
+    report=dict(game_observed=False,measurements=rows,failed=failures,passed=len(rows)-len(failures),total=len(rows))
+    draw.save_json(output/"checks.json",report)
+    print(f"Devil redraw checks={len(rows)} passed={len(rows)-len(failures)} failed={len(failures)} actual_Lua_Apply=True game_observed=False",flush=True)
+    for row in failures:print("FAIL "+json.dumps(row,ensure_ascii=False),flush=True)
+    if failures:raise AssertionError(f"{len(failures)} redraw gates failed; see {output/'checks.json'}")
+    return report
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument("--stage",type=Path);args=parser.parse_args()
+    output=args.stage.resolve() if args.stage else draw.HERE
+    verify(output,output/"appearance" if args.stage else draw.APPEARANCE)
+
+
+if __name__=="__main__":main()
