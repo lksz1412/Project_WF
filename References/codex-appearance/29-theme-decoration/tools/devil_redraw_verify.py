@@ -45,6 +45,8 @@ def verify(output,appearance):
             errors,art=draw.runtime.hud_parts.read_tga(appearance/f"Themes/{draw.THEME}/Parts/{preset}/{name}.tga")
             assert not errors
             expected=np.array(draw.frozen_alpha(preset,name));actual=np.array(art.getchannel("A"))
+            if draw.THEME == "alliance" and name == "rivet":
+                expected[:] = 0
             if draw.THEME=="devil" and name in ("deck_fill","deck_cap_left","deck_cap_right"):
                 size=draw.SIZES[preset][name]
                 expected[status_y:size["height"],:size["width"]]=255
@@ -65,8 +67,24 @@ def verify(output,appearance):
                 gate(preset+"-status-contrast-"+name,span<=40,luminance_range=span)
             if name=="rivet":
                 a=actual[:sizes["rivet"],:sizes["rivet"]]
-                gate(preset+"-round-rivet",np.array_equal(a,a.T) and np.array_equal(a,a[::-1]) and np.array_equal(a,a[:,::-1]))
+                if draw.THEME == "alliance":
+                    gate(preset+"-rivet-empty-rgba",not np.asarray(art).any())
+                else:
+                    gate(preset+"-round-rivet",np.array_equal(a,a.T) and np.array_equal(a,a[::-1]) and np.array_equal(a,a[:,::-1]))
         layer,placed,surround,plan=draw.actual_layer(preset,appearance)
+        if draw.THEME == "alliance":
+            rivets = [p for p in placed if p["part"] == "rivet"]
+            without_rivets = Image.new("RGBA",layer.size)
+            ordered = sorted(placed,key=lambda p:(p["frame"]=="DevilForever_CompositionSurround",{"BACKGROUND":0,"BORDER":1,"ARTWORK":2}[p["layer"]],p["sublevel"]))
+            for placement in ordered:
+                if placement["part"] == "rivet":
+                    continue
+                errors,part = draw.runtime.hud_parts.read_tga(appearance/f"Themes/alliance/Parts/{preset}/{placement['part']}.tga")
+                assert not errors
+                cut = part.crop((0,0,int(placement["width"]),int(placement["height"])))
+                without_rivets.alpha_composite(cut,(int(placement["x"]),int(placement["y"])-top))
+            count = int(np.count_nonzero(np.any(np.asarray(layer)!=np.asarray(without_rivets),axis=2)))
+            gate(preset+"-actual-rivets-absent",len(rivets)==8 and count==0,placements=len(rivets),different_pixels=count)
         sx1,sy1,sx2,sy2=v["status"]
         status_alpha=np.asarray(layer)[sy1-top:sy2-top,sx1:sx2,3]
         if draw.THEME=="devil":
@@ -187,6 +205,40 @@ def verify(output,appearance):
         pet=np.array(layer.getchannel("A")).copy()
         pet[int(v["desired_surround_outer"][1])-top:int(v["desired_surround_outer"][3])-top,int(v["desired_surround_outer"][0]):int(v["desired_surround_outer"][2])]=0
         gate(preset+"-no-pet-frame",not np.any(pet[int(v["aux"][1])-top:int(v["aux"][3])-top,int(v["aux"][0]):int(v["aux"][2])]))
+    if draw.THEME == "horde":
+        transfer=json.loads((draw.HERE/"palette-transfer.json").read_text(encoding="utf8"))
+        source_proof=[]
+        for record in transfer["records"]:
+            original=draw.ROOT/record["source"]
+            tinted=draw.ROOT/record["output"]
+            a=np.asarray(Image.open(original).convert("RGBA"));b=np.asarray(Image.open(tinted).convert("RGBA"))
+            source_proof.append(draw.digest(original.read_bytes())==record["source_sha256"] and draw.digest(tinted.read_bytes())==record["output_sha256"] and np.array_equal(a[:,:,3],b[:,:,3]))
+        gate("horde-approved-devil-source-alpha",len(source_proof)==3 and all(source_proof))
+        shape=[]
+        for relative in catalogue:
+            path=Path(relative)
+            if path.stem == "deck_crest":
+                continue
+            preset=path.parts[3];name=path.stem
+            approved_path="Collection/AddOns/DevilForever_Appearance/"+relative.replace("Themes/horde/","Themes/devil/")
+            data=draw.subprocess.check_output(["git","-C",str(draw.ROOT),"show","d4bcae92:"+approved_path])
+            original=np.asarray(Image.open(draw.io.BytesIO(data)).convert("RGBA"))
+            actual=np.asarray(Image.open(appearance/relative).convert("RGBA"))
+            expected=original[:,:,3].copy()
+            mask=(expected>=220)&(actual[:,:,3]>=220)
+            if name in ("deck_fill","deck_cap_left","deck_cap_right"):
+                v=draw.GEOMETRY[preset];start=v["status"][1]-v["surface_bounds"]["split"]
+                expected=np.asarray(draw.frozen_alpha(preset,name))
+                mask[start:]=False
+            one=original[:,:,:3]@np.array([.299,.587,.114]);two=actual[:,:,:3]@np.array([.299,.587,.114])
+            delta=abs(one[mask]-two[mask])
+            correlation=float(np.corrcoef(one[mask],two[mask])[0,1]) if mask.sum()>1 else 1.
+            shape.append(dict(file=relative,alpha_different_pixels=int(np.count_nonzero(expected!=actual[:,:,3])),
+                              max_luminance_error=float(delta.max()) if len(delta) else 0.,luminance_correlation=correlation))
+        gate("horde-approved-devil-native-alpha",len(shape)==54 and all(r["alpha_different_pixels"]==0 for r in shape),files=len(shape))
+        gate("horde-approved-devil-native-shading",all(r["max_luminance_error"]<=3 and r["luminance_correlation"]>=.999 for r in shape),max_luminance_error=max(r["max_luminance_error"] for r in shape),minimum_correlation=min(r["luminance_correlation"] for r in shape))
+        draw.save_json(output/"approved-devil-shape.json",dict(revision="d4bcae92",source_alpha_matches=source_proof,parts=shape,
+                       status_alpha="Horde fixed 162 with final metal line 255; excluded from metal luminance comparison"))
     boundary=json.loads((output/"boundary-before.json").read_text(encoding="utf8"));current=draw.boundary_snapshot()
     mismatch=[p for p,h in boundary.items() if current.get(p)!=h]
     gate("other-themes-Lua-presets",not mismatch,mismatches=mismatch,files=len(boundary))
@@ -198,7 +250,11 @@ def verify(output,appearance):
                 path=(appearance if theme==draw.THEME else draw.APPEARANCE)/f"Themes/{theme}/Parts/{preset}/{name}.tga"
                 errors,art=draw.runtime.hud_parts.read_tga(path);assert not errors
                 groups.setdefault(draw.digest(art.getchannel("A").tobytes()),[]).append(theme)
-            exceptions=["orc","tauren"]+(["devil"] if name=="deck_fill" else [])
+            exceptions=["orc","tauren"]+(["devil"] if name=="deck_fill" else [])+(["alliance"] if name=="rivet" else [])
+            if name == "rivet":
+                path=(appearance if draw.THEME=="alliance" else draw.APPEARANCE)/f"Themes/alliance/Parts/{preset}/rivet.tga"
+                errors,empty_rivet=draw.runtime.hud_parts.read_tga(path)
+                gate(preset+"-alliance-rivet-empty-rgba",not errors and not np.asarray(empty_rivet).any())
             regular=[digest for digest,themes in groups.items() if any(t not in exceptions for t in themes)]
             common.append(dict(preset=preset,part=name,groups=groups,approved_exceptions=exceptions if len(groups)>1 else []))
             gate(preset+"-common-alpha-"+name,len(regular)==1,groups=groups)

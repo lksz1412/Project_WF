@@ -1,13 +1,19 @@
 {
-  "request": "R42",
-  "baseline": "9a03bc2f",
+  "request": "R44-R45",
+  "baseline": "R43 final saved by r44-r45-start.json",
+  "baseline_head": "5e77cde5",
   "product_paths": 702,
   "changed_products": 108,
   "changed_horde": 54,
   "changed_alliance": 54,
   "outside_owned_changes": [],
   "other_manifest_rows_unchanged": true,
-  "independent_paintings": 6,
+  "crests_preserved": 6,
+  "unique_source_files": 6,
+  "source_modes": {
+    "horde": "palette conversion of d4bcae92 independent Devil sources; identity pixels and alpha",
+    "alliance": "three independent R45 paintings; rivet is empty"
+  },
   "source_hashes_match": true,
   "game_observed": false,
   "changed_paths": [

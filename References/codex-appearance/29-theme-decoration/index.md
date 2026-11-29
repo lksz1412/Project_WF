@@ -1,8 +1,8 @@
 # 도미노스에서 채팅 윗틀로 내려오는 테마 견본
 
-## 호드·얼라이언스 · 2026-11-29
+## 얼라이언스 원화와 호드 배색 · 2026-11-29
 
-호드는 겹친 흑철 아래 눌린 적갈색 가죽과 놋쇠 스터드를, 얼라이언스는 넓은 은빛 어깨에 뻗은 세 잎 양각과 금으로 두른 남색 홈을 그렸다. 두 진영의 하단 전체를 세 해상도에서 다시 제작했다. [호드 직전판과 이번 판](faction-redraw/horde/uhd-before-after-1x.png) · [얼라이언스 직전판과 이번 판](faction-redraw/alliance/uhd-before-after-1x.png) [호드 UHD](faction-redraw/horde/uhd-gameplay-sample.png) · [얼라이언스 UHD](faction-redraw/alliance/uhd-gameplay-sample.png) · [두 진영 해상도별 견본과 원배율 비교](<Codex/results/Step 94 — 호드와 얼라이언스.md>)
+얼라이언스는 `477eb062`의 은빛 받침, 세 잎과 남색 안쪽의 금테를 실제 도미노스·채팅에 맞췄다. 호드는 승인 데빌의 형태와 쇳결에 옛 오그리마의 색을 입혔다. [얼라이언스 원화와 현재 코너](faction-redraw/alliance/uhd-concept-comparison-1x.png) · [스터드를 뺀 기둥과 상태띠](faction-redraw/alliance/uhd-material-detail-1x.png) · [승인 데빌과 호드 배색](faction-redraw/horde/uhd-devil-colour-1x.png) · [얼라이언스 UHD 하단](faction-redraw/alliance/uhd-gameplay-sample.png) · [호드 UHD 하단](faction-redraw/horde/uhd-gameplay-sample.png) · [해상도별 견본과 작업 기록](<Codex/results/Step 94 — 호드와 얼라이언스.md>)
 
 ## 데빌 · 2026-11-28 재작화
 

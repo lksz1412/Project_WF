@@ -1,0 +1,49 @@
+{
+  "request": "R43",
+  "before_backup": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\faction-redraw\\alliance\\stages\\r43-before-stud-1qzivefs",
+  "stage": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\faction-redraw\\alliance\\stages\\paint-3j2619uj",
+  "files_compared": 57,
+  "changed_products": 3,
+  "unchanged_products": 54,
+  "alpha_changed_pixels": 0,
+  "source_changes": [
+    {
+      "preset": "fhd",
+      "source_sha256": "85d7720cddaf069b861469b142e16bd14b0f8ed34c005450844a5a75ffa3984c",
+      "rgba_changed_pixels": 28058,
+      "outside_stud_cell_changed": 0,
+      "alpha_changed_pixels": 0
+    },
+    {
+      "preset": "qhd",
+      "source_sha256": "f156aaf75979e64ad32e2ff40db6f02dc6155c7ffcbcbb1187eb965e73b4ffa9",
+      "rgba_changed_pixels": 26676,
+      "outside_stud_cell_changed": 0,
+      "alpha_changed_pixels": 0
+    },
+    {
+      "preset": "uhd",
+      "source_sha256": "5b1c6fe53c1264187bcb3e9d8cd082cd7584fdcacfaf7f631b6db79cc58c6311",
+      "rgba_changed_pixels": 25436,
+      "outside_stud_cell_changed": 0,
+      "alpha_changed_pixels": 0
+    }
+  ],
+  "product_changes": [
+    {
+      "file": "Themes/alliance/Parts/fhd/rivet.tga",
+      "rgba_changed_pixels": 52,
+      "alpha_changed_pixels": 0
+    },
+    {
+      "file": "Themes/alliance/Parts/qhd/rivet.tga",
+      "rgba_changed_pixels": 88,
+      "alpha_changed_pixels": 0
+    },
+    {
+      "file": "Themes/alliance/Parts/uhd/rivet.tga",
+      "rgba_changed_pixels": 208,
+      "alpha_changed_pixels": 0
+    }
+  ]
+}

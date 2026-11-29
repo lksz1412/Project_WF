@@ -2,206 +2,184 @@
   {
     "preset": "fhd",
     "source": "References/codex-appearance/29-theme-decoration/artwork/faction-redraw/alliance/fhd-paint.png",
-    "source_sha256": "053d8c63d3adfd5dcda034fb078fc26b26fad286d7964d67529c72806d46ea15",
+    "source_sha256": "1aa2336afb8bf7f27c6cf92f0bade74f5e27dabe15401e3901e545c363d22875",
     "supports": {
       "left": {
         "source_box": [
-          177,
-          82,
-          562,
-          484
+          225,
+          115,
+          551,
+          480
         ],
-        "uniform_scale": 0.14285714285714285,
+        "uniform_scale": 0.1687116564417178,
         "scaled_size": [
           55,
-          57
+          62
         ],
         "top_edge_trim": 0,
         "size": [
           55,
-          57
+          62
         ]
       },
       "right": {
         "source_box": [
-          975,
-          83,
-          1359,
-          484
+          985,
+          115,
+          1311,
+          480
         ],
-        "uniform_scale": 0.14322916666666666,
+        "uniform_scale": 0.1687116564417178,
         "scaled_size": [
           55,
-          57
+          62
         ],
         "top_edge_trim": 0,
         "size": [
           55,
-          57
+          62
         ]
       }
     },
     "materials": {
       "crops": {
         "rail": [
-          54,
-          562,
+          56,
+          564,
           985,
-          651
+          646
         ],
         "status": [
-          50,
-          715,
+          56,
+          719,
           985,
-          823
+          815
         ],
         "post": [
-          1052,
-          544,
-          1179,
-          963
-        ],
-        "stud": [
-          1261,
-          613,
-          1452,
-          805
+          1071,
+          548,
+          1165,
+          953
         ]
       },
-      "status_contrast_scale": 0.26502444501788913,
+      "status_contrast_scale": 0.35270094672359387,
       "fits": [
         {
           "label": "rail",
           "source_size": [
-            915,
-            85
+            913,
+            78
           ],
-          "uniform_scale": 0.07058823529411765,
+          "uniform_scale": 0.07692307692307693,
           "resized_size": [
-            65,
+            70,
             6
           ],
           "rounding_error": [
-            0.4117647058823479,
+            -0.2307692307692406,
             0.0
           ]
         },
         {
           "label": "status",
           "source_size": [
-            875,
-            98
+            869,
+            86
           ],
-          "uniform_scale": 0.22448979591836735,
+          "uniform_scale": 0.2558139534883721,
           "resized_size": [
-            196,
+            222,
             22
           ],
           "rounding_error": [
-            -0.4285714285714164,
+            -0.30232558139536536,
             0.0
           ]
         },
         {
           "label": "divider-post",
           "source_size": [
-            123,
-            415
+            90,
+            401
           ],
-          "uniform_scale": 0.11382113821138211,
+          "uniform_scale": 0.15555555555555556,
           "resized_size": [
             14,
-            47
+            62
           ],
           "rounding_error": [
             0.0,
-            -0.23577235772357596
+            -0.37777777777778
           ],
           "preserved_end_rows": [
-            13,
-            15
+            17,
+            20
           ],
           "repeated_shaft_rows": [
-            16,
-            31
+            22,
+            40
           ]
         },
         {
           "label": "divider-foot",
           "source_size": [
-            123,
-            125
+            90,
+            121
           ],
-          "uniform_scale": 0.11382113821138211,
+          "uniform_scale": 0.15555555555555556,
           "resized_size": [
             14,
-            14
+            19
           ],
           "rounding_error": [
             0.0,
-            -0.22764227642276325
+            0.17777777777777715
           ],
           "preserved_end_rows": [
-            4,
-            4
+            5,
+            6
           ],
           "repeated_shaft_rows": [
-            5,
-            9
+            7,
+            12
           ]
         },
         {
           "label": "outer-wall",
           "source_size": [
-            123,
-            415
+            90,
+            401
           ],
-          "uniform_scale": 0.04878048780487805,
+          "uniform_scale": 0.06666666666666667,
           "resized_size": [
             6,
-            20
+            27
           ],
           "rounding_error": [
             0.0,
-            -0.24390243902439224
+            0.2666666666666657
           ],
           "preserved_end_rows": [
-            6,
-            6
+            8,
+            9
           ],
           "repeated_shaft_rows": [
-            7,
-            13
-          ]
-        },
-        {
-          "label": "round-stud",
-          "source_size": [
-            191,
-            191
-          ],
-          "uniform_scale": 0.041884816753926704,
-          "resized_size": [
-            8,
-            8
-          ],
-          "rounding_error": [
-            0.0,
-            0.0
+            9,
+            18
           ]
         }
       ],
       "rail_low_frequency_lighting_correction": [
-        -55.225875213675266,
-        26.254124786324738
+        -54.14484444444446,
+        33.63571111111109
       ],
       "joint_rim_blend_phases": [
-        0,
-        61
+        61,
+        15
       ]
     },
     "proposals": [],
-    "joint_rim_phase": 62,
+    "joint_rim_phase": 13,
     "chat_background_rgba": [
       11,
       20,
@@ -213,87 +191,81 @@
   {
     "preset": "qhd",
     "source": "References/codex-appearance/29-theme-decoration/artwork/faction-redraw/alliance/qhd-paint.png",
-    "source_sha256": "279bbef44bff686347693f1a8ab2e5996439335a04ba5c80616d7f6569fd998f",
+    "source_sha256": "e2fdfa63f840493e0cdeb772c476a58b20db024db41d3ffc9681b11c2bccb7c4",
     "supports": {
       "left": {
         "source_box": [
-          47,
-          254,
-          758,
-          482
+          56,
+          268,
+          722,
+          484
         ],
-        "uniform_scale": 0.32208157524613223,
+        "uniform_scale": 0.34384384384384387,
         "scaled_size": [
           229,
-          73
+          74
         ],
         "top_edge_trim": 0,
         "size": [
           229,
-          73
+          74
         ]
       },
       "right": {
         "source_box": [
-          779,
-          254,
-          1490,
-          482
+          814,
+          268,
+          1480,
+          484
         ],
-        "uniform_scale": 0.32208157524613223,
+        "uniform_scale": 0.34384384384384387,
         "scaled_size": [
           229,
-          73
+          74
         ],
         "top_edge_trim": 0,
         "size": [
           229,
-          73
+          74
         ]
       }
     },
     "materials": {
       "crops": {
         "rail": [
-          56,
-          560,
-          986,
-          651
+          55,
+          565,
+          985,
+          646
         ],
         "status": [
-          56,
-          716,
-          986,
-          818
+          55,
+          718,
+          985,
+          815
         ],
         "post": [
-          1057,
-          544,
-          1173,
-          954
-        ],
-        "stud": [
-          1264,
-          615,
-          1447,
-          801
+          1071,
+          549,
+          1164,
+          951
         ]
       },
-      "status_contrast_scale": 0.2632180484459745,
+      "status_contrast_scale": 0.3516206938031479,
       "fits": [
         {
           "label": "rail",
           "source_size": [
             914,
-            87
+            77
           ],
-          "uniform_scale": 0.09195402298850575,
+          "uniform_scale": 0.1038961038961039,
           "resized_size": [
-            84,
+            95,
             8
           ],
           "rounding_error": [
-            -0.04597701149425859,
+            0.03896103896103398,
             0.0
           ]
         },
@@ -301,113 +273,97 @@
           "label": "status",
           "source_size": [
             870,
-            92
+            87
           ],
-          "uniform_scale": 0.2608695652173913,
+          "uniform_scale": 0.27586206896551724,
           "resized_size": [
-            227,
+            240,
             24
           ],
           "rounding_error": [
-            0.043478260869562746,
+            0.0,
             0.0
           ]
         },
         {
           "label": "divider-post",
           "source_size": [
-            112,
-            406
+            89,
+            398
           ],
-          "uniform_scale": 0.16071428571428573,
+          "uniform_scale": 0.20224719101123595,
           "resized_size": [
             18,
-            65
+            80
           ],
           "rounding_error": [
             0.0,
-            -0.25
+            -0.49438202247191043
           ],
           "preserved_end_rows": [
-            18,
-            21
+            22,
+            26
           ],
           "repeated_shaft_rows": [
-            23,
-            42
+            28,
+            52
           ]
         },
         {
           "label": "divider-foot",
           "source_size": [
-            112,
-            122
+            89,
+            120
           ],
-          "uniform_scale": 0.16071428571428573,
+          "uniform_scale": 0.20224719101123595,
           "resized_size": [
             18,
-            20
+            24
           ],
           "rounding_error": [
             0.0,
-            0.39285714285714235
+            -0.2696629213483135
           ],
           "preserved_end_rows": [
-            6,
-            6
+            7,
+            8
           ],
           "repeated_shaft_rows": [
-            7,
-            13
+            8,
+            16
           ]
         },
         {
           "label": "outer-wall",
           "source_size": [
-            112,
-            406
+            89,
+            398
           ],
-          "uniform_scale": 0.07142857142857142,
+          "uniform_scale": 0.0898876404494382,
           "resized_size": [
             8,
-            29
+            36
           ],
           "rounding_error": [
             0.0,
-            0.0
+            0.22471910112359694
           ],
           "preserved_end_rows": [
-            8,
-            9
+            10,
+            12
           ],
           "repeated_shaft_rows": [
-            10,
-            19
-          ]
-        },
-        {
-          "label": "round-stud",
-          "source_size": [
-            183,
-            183
-          ],
-          "uniform_scale": 0.0546448087431694,
-          "resized_size": [
-            10,
-            10
-          ],
-          "rounding_error": [
-            0.0,
-            0.0
+            13,
+            23
           ]
         }
       ],
       "rail_low_frequency_lighting_correction": [
-        -50.98961772486771,
-        29.055382275132274
+        -53.806426900584825,
+        29.923573099415165
       ],
       "joint_rim_blend_phases": [
-        11,
+        13,
         52
       ]
     },
@@ -415,21 +371,21 @@
       {
         "file": "qhd-proposal-join-left.png",
         "x": 214,
-        "y": 1113,
+        "y": 1112,
         "width": 15,
-        "height": 73,
+        "height": 74,
         "side": "left"
       },
       {
         "file": "qhd-proposal-join-right.png",
         "x": 2331,
-        "y": 1113,
+        "y": 1112,
         "width": 15,
-        "height": 73,
+        "height": 74,
         "side": "right"
       }
     ],
-    "joint_rim_phase": 16,
+    "joint_rim_phase": 10,
     "chat_background_rgba": [
       11,
       20,
@@ -441,223 +397,201 @@
   {
     "preset": "uhd",
     "source": "References/codex-appearance/29-theme-decoration/artwork/faction-redraw/alliance/uhd-paint.png",
-    "source_sha256": "228614055ad9c2399607ec65e74e85b96bb11c97f1ff72b01e3336a0f799f89a",
+    "source_sha256": "79f5543d381596106a7c78b267d3d53db172f90bb6f8b3877d1271fcaa94dc32",
     "supports": {
       "left": {
         "source_box": [
-          48,
-          311,
-          732,
+          60,
+          321,
+          720,
           481
         ],
-        "uniform_scale": 0.6330409356725146,
+        "uniform_scale": 0.656060606060606,
         "scaled_size": [
           433,
-          108
+          105
         ],
         "top_edge_trim": 0,
         "size": [
           433,
-          108
+          105
         ]
       },
       "right": {
         "source_box": [
-          804,
-          312,
-          1488,
+          816,
+          321,
+          1477,
           481
         ],
-        "uniform_scale": 0.6330409356725146,
+        "uniform_scale": 0.6550680786686838,
         "scaled_size": [
           433,
-          107
+          105
         ],
         "top_edge_trim": 0,
         "size": [
           433,
-          107
+          105
         ]
       }
     },
     "materials": {
       "crops": {
         "rail": [
-          53,
+          58,
           563,
-          986,
+          983,
           646
         ],
         "status": [
-          53,
-          716,
-          986,
-          817
+          58,
+          717,
+          983,
+          815
         ],
         "post": [
-          1063,
-          544,
-          1170,
-          955
-        ],
-        "stud": [
-          1268,
-          617,
-          1450,
-          801
+          1071,
+          549,
+          1165,
+          952
         ]
       },
-      "status_contrast_scale": 0.18173731306165197,
+      "status_contrast_scale": 0.3459609064175749,
       "fits": [
         {
           "label": "rail",
           "source_size": [
-            917,
+            909,
             79
           ],
           "uniform_scale": 0.1518987341772152,
           "resized_size": [
-            139,
+            138,
             12
           ],
           "rounding_error": [
-            -0.29113924050633955,
+            -0.07594936708861155,
             0.0
           ]
         },
         {
           "label": "status",
           "source_size": [
-            873,
-            91
+            865,
+            88
           ],
-          "uniform_scale": 0.3076923076923077,
+          "uniform_scale": 0.3181818181818182,
           "resized_size": [
-            269,
+            275,
             28
           ],
           "rounding_error": [
-            0.3846153846153584,
+            -0.22727272727274794,
             0.0
           ]
         },
         {
           "label": "divider-post",
           "source_size": [
-            103,
-            407
+            90,
+            399
           ],
-          "uniform_scale": 0.2524271844660194,
+          "uniform_scale": 0.28888888888888886,
           "resized_size": [
             26,
-            103
+            115
           ],
           "rounding_error": [
-            0.0,
-            0.26213592233010274
+            3.552713678800501e-15,
+            -0.2666666666666515
           ],
           "preserved_end_rows": [
-            29,
-            33
+            32,
+            37
           ],
           "repeated_shaft_rows": [
-            36,
-            67
+            40,
+            75
           ]
         },
         {
           "label": "divider-foot",
           "source_size": [
-            103,
-            123
+            90,
+            119
           ],
-          "uniform_scale": 0.2524271844660194,
+          "uniform_scale": 0.28888888888888886,
           "resized_size": [
             26,
-            31
+            34
           ],
           "rounding_error": [
-            0.0,
-            -0.04854368932038966
+            3.552713678800501e-15,
+            -0.3777777777777729
           ],
           "preserved_end_rows": [
-            9,
-            10
+            10,
+            11
           ],
           "repeated_shaft_rows": [
-            11,
-            20
+            12,
+            22
           ]
         },
         {
           "label": "outer-wall",
           "source_size": [
-            103,
-            407
+            90,
+            399
           ],
-          "uniform_scale": 0.11650485436893204,
+          "uniform_scale": 0.13333333333333333,
           "resized_size": [
             12,
-            47
+            53
           ],
           "rounding_error": [
             0.0,
-            -0.4174757281553383
+            -0.19999999999999574
           ],
           "preserved_end_rows": [
-            13,
-            15
+            15,
+            17
           ],
           "repeated_shaft_rows": [
-            16,
-            31
-          ]
-        },
-        {
-          "label": "round-stud",
-          "source_size": [
-            182,
-            182
-          ],
-          "uniform_scale": 0.08791208791208792,
-          "resized_size": [
-            16,
-            16
-          ],
-          "rounding_error": [
-            0.0,
-            0.0
+            19,
+            34
           ]
         }
       ],
       "rail_low_frequency_lighting_correction": [
-        -55.62450839328537,
-        33.209131095123894
+        -58.735344605475035,
+        25.538359903381632
       ],
       "joint_rim_blend_phases": [
-        56,
-        19
+        7,
+        33
       ]
     },
     "proposals": [
       {
         "file": "uhd-proposal-join-left.png",
         "x": 320,
-        "y": 1712,
+        "y": 1715,
         "width": 113,
-        "height": 108,
+        "height": 105,
         "side": "left"
       },
       {
         "file": "uhd-proposal-join-right.png",
         "x": 3407,
-        "y": 1713,
+        "y": 1715,
         "width": 113,
-        "height": 107,
+        "height": 105,
         "side": "right"
       }
     ],
-    "joint_rim_phase": 45,
+    "joint_rim_phase": 26,
     "chat_background_rgba": [
       11,
       20,

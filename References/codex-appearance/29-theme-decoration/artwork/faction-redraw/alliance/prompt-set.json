@@ -2,120 +2,138 @@
   "tool": "ImageGen",
   "concept": "477eb062",
   "geometry": "9313a13a",
-  "approved_devil": "d4bcae92",
   "theme": "alliance",
-  "previous_product": "9a03bc2f",
-  "revision": "R42",
+  "revision": "R45",
+  "previous_product": "5e77cde5",
+  "preferred_product": "9a03bc2f",
+  "requested_changes": [
+    "R44 all Alliance studs removed at every preset",
+    "R45 original Alliance casting refitted to the actual no-pet arrangement"
+  ],
   "role_order": [
-    "fresh guide for this theme and resolution",
-    "original Alliance sculpture, color and material"
+    "This resolution's independently constructed location and silhouette guide, based on nineteen heights of the original shoulder",
+    "Unscaled 477eb062 upper-left casting close-up",
+    "Unscaled 477eb062 leaf relief close-up",
+    "Complete 477eb062 Alliance original from the Claude-side copy"
+  ],
+  "master_reference": "References/codex-appearance/22/racial-masters/alliance-whole.png",
+  "supplied_claude_copy": "D:/Projects/Project_WF/outputs/capital-hud-477-931/claude-images/concept-masters/alliance-whole.png",
+  "concept_sha256": "16caa59b2935adfa862a356a516cd1020516b6dde7bbba39d08d44808b971ee0",
+  "geometry_sha256": "dcb09f0e1c7c64516e3f7630f77b4ce5a9e1be08f285103a635c04f2e27e44ac",
+  "reference_sources": [
+    {
+      "repository_path": "References/codex-appearance/29-theme-decoration/artwork/faction-redraw/references/alliance-477-relief.png",
+      "sha256": "f5921e63aeadfa3ef14c7e444e9be79cc68d99b41b96be52890428c6fb529d52",
+      "master_at_477eb062": "References/codex-appearance/22/racial-masters/alliance-whole.png",
+      "master_sha256": "16caa59b2935adfa862a356a516cd1020516b6dde7bbba39d08d44808b971ee0",
+      "claude_copy": "claude-images/concept-masters/alliance-whole.png",
+      "crop_xyxy": [
+        65,
+        235,
+        245,
+        320
+      ],
+      "matte_srgb": "#292b2e"
+    },
+    {
+      "repository_path": "References/codex-appearance/29-theme-decoration/artwork/faction-redraw/references/alliance-477-shoulder.png",
+      "sha256": "4806e6b1af49c82702c8bf95d620dc46f2c8ae132ceda8bfa390ea1d415eca1b",
+      "master_at_477eb062": "References/codex-appearance/22/racial-masters/alliance-whole.png",
+      "master_sha256": "16caa59b2935adfa862a356a516cd1020516b6dde7bbba39d08d44808b971ee0",
+      "claude_copy": "claude-images/concept-masters/alliance-whole.png",
+      "crop_xyxy": [
+        0,
+        90,
+        405,
+        345
+      ],
+      "matte_srgb": "#27292d"
+    }
   ],
   "presets": {
     "fhd": {
-      "prompt": "Use case: sketch-to-render. New premium hand-painted Warcraft fantasy MMO HUD hardware, transparent orthographic production sprite atlas. Render at 1536×1024, landscape 3:2. Image 1 is our EXACT placement/size diagram. Turn each of its SIX material-shaped islands into real painted sculptural hardware within its outline and at its existing location. Transparent everywhere outside those six islands, including upper empty half, with absolutely no ambient shadow outside the silhouette. Use the other images as visual references for the physical painting, never copy their HUD layout, never add a window or raised pet box. Each top piece has a solid horizontal underside at y480; LEFT sprite's tall square mounting face is on its RIGHT, RIGHT sprite's tall square mounting face on its LEFT. Keep both facing inward, touching the inner vertical cut-face all the way down, and the low screen-end return pointing outwards. Independently paint the two sides with a consistent light source (upper left). The narrow keys in the guide are material boundaries, not patterns to trace. Translate them into physical relief, real cast shadows, softened highlights, directed workmanship and varying local wear. No text, letters, labels, symbols, scenic background, floating casts, buttons, holes or frames.\n\nSmall-screen 1920x1080 drawing. Upper cells approx x225–554 and 981–1310, baseline y479. Each about 330w x375h on the atlas, <=1.16H/W. At native size only 55x64 total: simplify, a single bold group of three clearly separated volumes; own brushwork for each side.\n\nPreserve the sculpture of the Alliance master, image 2. Crown-armour quality Stormwind silversmithing of the royal Alliance. The original is recognizable by the WIDE softly convex cool steel shoulder with a single cluster of THREE SCULPTED SILVER LAUREL LEAVES growing from it at each screen end, a satin midnight-blue recessed top panel, and one hairline of old gold that follows around that recess. These make one object, in clear distinct planes. They are integral royal silverwork, not pasted-on decorations. Upper two shoulders: around two thirds of the visible surface is a substantial cast silver ogee cheek and broad lower return, not a thin shiny bevel. Toward the higher inner square side the blue is a generous visible restrained heraldic navy pocket; model the blue felt/enamel surface, sunken into the metal, one fine continuous antique-gold fillet tracing its edge. Away from the socket the SILVER body fans outward into its low return. On its broad low OUTER half boldly model three lanceolate bay leaves overlapping and converging into one stem, with distinct thickness, faceted midribs, lifted curved tips, and dark, individual contact shadows. Their grouping fills approx 35–40% of each shoulder's width and 30–40% of its height in that area, and reads in greyscale; avoid plain three incised scratches, fish scales or a wing decal. Broad soft blue-silver top light, charcoal steel front return underneath, a few brushed satin tool tracks, no harsh chrome starbursts, no gem, lion bust or crown.\nLower left upper rail x58..982 y565..645 = one softly convex brushed silver moulding with a narrow clearly royal-navy inlay through the length (about 25% of thickness), one fine antique gold inner fillet, darkened steel underside. Its reflectance constant along entire length; no spots, no repetitive emblems or screws. Lower left status slab x58..982,y719..813 = uninterrupted deep heraldic navy, fine textile or blue enamel patina, whisper of twin metallic edging at perimeter, quiet centre for small white text. Vertical post x1071..1163,y551..949 = navy channel edged in antique gold within a fine silver structural column, a restrained leaf-shaped silver terminal at the foot, no figures. Single true round flush stud x1275..1447,y618..790 = satin silver boss with a slender antique-gold collar, frontal view. Do not build a whole UI, no modern or sci-fi styling.\n\nDeliver exactly two upper shoulders and four lower samples, all against genuine transparent alpha. Other references supply only the art, not the diagram boundaries. Respect the armature and make the forms readable at gameplay scale.\nNew, independent painting for this resolution. Keep any foliage to exactly three long tapered LAUREL BLADES cast in the body if the theme is Alliance. The silver group is a single continuous three-bladed low relief, not a branch of additional small leaves.",
-      "reference_files": [
-        "References/codex-appearance/29-theme-decoration/artwork/faction-redraw/alliance/fhd-guide.png",
-        "claude-images/concept-masters/alliance-whole.png"
+      "paint": "fhd-paint.png",
+      "output_filename": "exec-144a7291-21d9-4c6d-aacf-85cfe66fb487.png",
+      "source_size": [
+        1536,
+        1024
       ],
       "native": [
         55,
         64
       ],
-      "paint": "fhd-paint.png",
-      "output_filename": "exec-31de5739-eb8a-47f6-a5fe-376d37b6b844.png",
-      "accepted_paint_sha256": "053d8c63d3adfd5dcda034fb078fc26b26fad286d7964d67529c72806d46ea15",
+      "measured_native_heights_before_pack": [
+        62,
+        62
+      ],
+      "accepted_paint_sha256": "1aa2336afb8bf7f27c6cf92f0bade74f5e27dabe15401e3901e545c363d22875",
+      "guide_sha256": "bea004d61bc6af6cd36a1ed54abb9ecfedf91e2bd222be85f65826a3dee5054d",
+      "unused_lower_right_max_alpha": 1,
+      "fully_transparent_pixels": 1146588,
+      "reference_files": [
+        "References/codex-appearance/29-theme-decoration/artwork/faction-redraw/alliance/fhd-guide.png",
+        "References/codex-appearance/29-theme-decoration/artwork/faction-redraw/references/alliance-477-shoulder.png",
+        "References/codex-appearance/29-theme-decoration/artwork/faction-redraw/references/alliance-477-relief.png",
+        "References/codex-appearance/22/racial-masters/alliance-whole.png"
+      ],
+      "prompt": "Produce a new finely painted World of Warcraft Alliance game UI texture atlas on TRANSPARENT background, 1536x1024 landscape. Five separate, accurately registered physical pieces, no text. The first input is the mandatory sprite register for THIS resolution. The next images are the actual approved ORIGINAL artwork. The client's art direction is a faithful refit of that original casting. Do an observational material painting of the same object, like a restorer matching the existing five-branch bezel in a museum; the original has all the decoration already wanted.\n\nKey recognition: image 2 has a broad dark satin silver cast shelf UNDER the blue action-button opening. The silver upper face bends up sharply at the active inner wall; it rounds down and outward into a true long, low roll with a near-black forward-facing apron. The midnight blue and thin aged-gold wire belong INSIDE the button opening, not below the silver shoulder. At the extreme inboard edge of each top sprite image 1 allows ONLY a tiny open navy inner bevel and a single antique-gold fillet curving into the adjoining action-bar wall. Keep that sliver no wider than the diagram; there is no blue wedge or extra window inside either shoulder. Silver is a plentiful softly convex, highlighted CAST surface, with fine stippled grain, patina in the recesses, an unbroken slightly worn long silver highlight where the face rolls over onto the dark front. The lower front apron is graphite, the lip subtly reflects light. Never carve out a blue triangle underneath. No extra cell, badge, seam for a second plate, white chrome rolled cable or extra gold stripes. The small cast relief from image 3 is three shallow clustered tapering leaves cut in silver-on-silver, with narrow shadow cuts separating them. This is the same distinctive sweeping leaf relief as the original. On the left the tips start higher toward the exterior left and descend toward a common root on the right ALONG the silver shelf, just at the foot of the curved rise. Reflect the arrangement on the right. Directional top-left studio light for both. Distinct leaves, not scratches, not parallel diagonals and not a new crest.\n\nTwo top hardware sprites must follow image 1's width, height, curved profile and right-angle cutoffs, bottom y479, separately centered x390/x1146. Left one faces the center with a tall SQUARE vertical right end; right one is the reverse. Both have uninterrupted completely solid feet all the way across from the outer corner to the very bottom of the inner vertical wall, no cast shadow or aura outside each silhouette. A straight y479 baseline. Distant outer ends have real height and an integrated rounded silver top, no knife tips. Natural broad silver underside merges visually into the chat frame. Do not copy the obsolete top pet bar, or draw a HUD mock-up. The final live action buttons and panels will be supplied in-engine.\n\nThe remaining three drawn components must register to image 1 exactly, with the rest of the atlas perfectly transparent. A long straight horizontal rectangular casting x58..981 y565..645: satin dark silver on top, blackened front roll below, a single hair-thin antique-gold edge along the bottom/inside edge. A quiet low contrast blue-charcoal graphite status fascia x58..981 y719..812, retaining the worn cool metal lip of the original. A thin upright uninterrupted divider x1071..1163 y551..949, exactly like the lower panel joints in the last reference: a narrow dark steel web and fine natural aged gold edge catching light, deep midnight blue bordering the inner edge; square ends, same cross-section up and down, no crosswise bands and no punctures. Across all pieces no studs, screws, rivets, round dots, bolts, sockets or medallions anywhere. The area x1240 onward in the lower half is fully empty. Neutral clear transparency outside the five pieces, no surrounding cast shadows, completely opaque filled material inside. Orthographic game asset lighting, craftsmanship at the same scale and finish as the actual original.\n\nFHD 1920x1080, compact near-square end casting. Each top physical piece is only 55 wide and at most 64 high. For each, paint in the compact 320x360 allocation of image 1; don't turn it into a wide strip. Use the simple human-sized curve of the attached original. Leaves are small but actually readable; one gold inner corner, one broad silver rolled face and the dark apron can read at 55px.",
+      "former_r43_source_sha256": "85d7720cddaf069b861469b142e16bd14b0f8ed34c005450844a5a75ffa3984c"
+    },
+    "qhd": {
+      "paint": "qhd-paint.png",
+      "output_filename": "exec-1200e4f2-63a6-4f28-92de-4884b8afc7d0.png",
       "source_size": [
         1536,
         1024
-      ],
-      "guide_sha256": "71b7829dde9e978b6364bcea49f3278cf52147de71fc221e68d8a4f1e3e6d980",
-      "measured_native_heights_before_pack": [
-        57,
-        57
-      ],
-      "fully_transparent_pixels": 1036909
-    },
-    "qhd": {
-      "prompt": "Use case: sketch-to-render. New premium hand-painted Warcraft fantasy MMO HUD hardware, transparent orthographic production sprite atlas. Render at 1536×1024, landscape 3:2. Image 1 is our EXACT placement/size diagram. Turn each of its SIX material-shaped islands into real painted sculptural hardware within its outline and at its existing location. Transparent everywhere outside those six islands, including upper empty half, with absolutely no ambient shadow outside the silhouette. Use the other images as visual references for the physical painting, never copy their HUD layout, never add a window or raised pet box. Each top piece has a solid horizontal underside at y480; LEFT sprite's tall square mounting face is on its RIGHT, RIGHT sprite's tall square mounting face on its LEFT. Keep both facing inward, touching the inner vertical cut-face all the way down, and the low screen-end return pointing outwards. Independently paint the two sides with a consistent light source (upper left). The narrow keys in the guide are material boundaries, not patterns to trace. Translate them into physical relief, real cast shadows, softened highlights, directed workmanship and varying local wear. No text, letters, labels, symbols, scenic background, floating casts, buttons, holes or frames.\n\n2560x1440 drawing. Upper cells x54–725 and 810–1481, original baseline y479. Each top piece 672w by about 216–222h (native 229w x up to 76h), maximum aspect height/width 0.332; medium horizontal shoulders, use long joined planes.\n\nPreserve the sculpture of the Alliance master, image 2. Crown-armour quality Stormwind silversmithing of the royal Alliance. The original is recognizable by the WIDE softly convex cool steel shoulder with a single cluster of THREE SCULPTED SILVER LAUREL LEAVES growing from it at each screen end, a satin midnight-blue recessed top panel, and one hairline of old gold that follows around that recess. These make one object, in clear distinct planes. They are integral royal silverwork, not pasted-on decorations. Upper two shoulders: around two thirds of the visible surface is a substantial cast silver ogee cheek and broad lower return, not a thin shiny bevel. Toward the higher inner square side the blue is a generous visible restrained heraldic navy pocket; model the blue felt/enamel surface, sunken into the metal, one fine continuous antique-gold fillet tracing its edge. Away from the socket the SILVER body fans outward into its low return. On its broad low OUTER half boldly model three lanceolate bay leaves overlapping and converging into one stem, with distinct thickness, faceted midribs, lifted curved tips, and dark, individual contact shadows. Their grouping fills approx 35–40% of each shoulder's width and 30–40% of its height in that area, and reads in greyscale; avoid plain three incised scratches, fish scales or a wing decal. Broad soft blue-silver top light, charcoal steel front return underneath, a few brushed satin tool tracks, no harsh chrome starbursts, no gem, lion bust or crown.\nLower left upper rail x58..982 y565..645 = one softly convex brushed silver moulding with a narrow clearly royal-navy inlay through the length (about 25% of thickness), one fine antique gold inner fillet, darkened steel underside. Its reflectance constant along entire length; no spots, no repetitive emblems or screws. Lower left status slab x58..982,y719..813 = uninterrupted deep heraldic navy, fine textile or blue enamel patina, whisper of twin metallic edging at perimeter, quiet centre for small white text. Vertical post x1071..1163,y551..949 = navy channel edged in antique gold within a fine silver structural column, a restrained leaf-shaped silver terminal at the foot, no figures. Single true round flush stud x1275..1447,y618..790 = satin silver boss with a slender antique-gold collar, frontal view. Do not build a whole UI, no modern or sci-fi styling.\n\nDeliver exactly two upper shoulders and four lower samples, all against genuine transparent alpha. Other references supply only the art, not the diagram boundaries. Respect the armature and make the forms readable at gameplay scale.\nNew, independent painting for this resolution. Keep any foliage to exactly three long tapered LAUREL BLADES cast in the body if the theme is Alliance. The silver group is a single continuous three-bladed low relief, not a branch of additional small leaves.",
-      "reference_files": [
-        "References/codex-appearance/29-theme-decoration/artwork/faction-redraw/alliance/qhd-guide.png",
-        "claude-images/concept-masters/alliance-whole.png"
       ],
       "native": [
         229,
         76
       ],
-      "paint": "qhd-paint.png",
-      "output_filename": "exec-a34e44e9-d61d-4b92-a688-8dfdadb55cc2.png",
-      "accepted_paint_sha256": "279bbef44bff686347693f1a8ab2e5996439335a04ba5c80616d7f6569fd998f",
+      "measured_native_heights_before_pack": [
+        74,
+        74
+      ],
+      "accepted_paint_sha256": "e2fdfa63f840493e0cdeb772c476a58b20db024db41d3ffc9681b11c2bccb7c4",
+      "guide_sha256": "8188626fb870c900ae4501c273678dc320357ea57901b6c4500fdff1141bb19c",
+      "unused_lower_right_max_alpha": 1,
+      "fully_transparent_pixels": 1149009,
+      "reference_files": [
+        "References/codex-appearance/29-theme-decoration/artwork/faction-redraw/alliance/qhd-guide.png",
+        "References/codex-appearance/29-theme-decoration/artwork/faction-redraw/references/alliance-477-shoulder.png",
+        "References/codex-appearance/29-theme-decoration/artwork/faction-redraw/references/alliance-477-relief.png",
+        "References/codex-appearance/22/racial-masters/alliance-whole.png"
+      ],
+      "prompt": "Produce a new finely painted World of Warcraft Alliance game UI texture atlas on TRANSPARENT background, 1536x1024 landscape. Five separate, accurately registered physical pieces, no text. The first input is the mandatory sprite register for THIS resolution. The next images are the actual approved ORIGINAL artwork. The client's art direction is a faithful refit of that original casting. Do an observational material painting of the same object, like a restorer matching the existing five-branch bezel in a museum; the original has all the decoration already wanted.\n\nKey recognition: image 2 has a broad dark satin silver cast shelf UNDER the blue action-button opening. The silver upper face bends up sharply at the active inner wall; it rounds down and outward into a true long, low roll with a near-black forward-facing apron. The midnight blue and thin aged-gold wire belong INSIDE the button opening, not below the silver shoulder. At the extreme inboard edge of each top sprite image 1 allows ONLY a tiny open navy inner bevel and a single antique-gold fillet curving into the adjoining action-bar wall. Keep that sliver no wider than the diagram; there is no blue wedge or extra window inside either shoulder. Silver is a plentiful softly convex, highlighted CAST surface, with fine stippled grain, patina in the recesses, an unbroken slightly worn long silver highlight where the face rolls over onto the dark front. The lower front apron is graphite, the lip subtly reflects light. Never carve out a blue triangle underneath. No extra cell, badge, seam for a second plate, white chrome rolled cable or extra gold stripes. The small cast relief from image 3 is three shallow clustered tapering leaves cut in silver-on-silver, with narrow shadow cuts separating them. This is the same distinctive sweeping leaf relief as the original. On the left the tips start higher toward the exterior left and descend toward a common root on the right ALONG the silver shelf, just at the foot of the curved rise. Reflect the arrangement on the right. Directional top-left studio light for both. Distinct leaves, not scratches, not parallel diagonals and not a new crest.\n\nTwo top hardware sprites must follow image 1's width, height, curved profile and right-angle cutoffs, bottom y479, separately centered x390/x1146. Left one faces the center with a tall SQUARE vertical right end; right one is the reverse. Both have uninterrupted completely solid feet all the way across from the outer corner to the very bottom of the inner vertical wall, no cast shadow or aura outside each silhouette. A straight y479 baseline. Distant outer ends have real height and an integrated rounded silver top, no knife tips. Natural broad silver underside merges visually into the chat frame. Do not copy the obsolete top pet bar, or draw a HUD mock-up. The final live action buttons and panels will be supplied in-engine.\n\nThe remaining three drawn components must register to image 1 exactly, with the rest of the atlas perfectly transparent. A long straight horizontal rectangular casting x58..981 y565..645: satin dark silver on top, blackened front roll below, a single hair-thin antique-gold edge along the bottom/inside edge. A quiet low contrast blue-charcoal graphite status fascia x58..981 y719..812, retaining the worn cool metal lip of the original. A thin upright uninterrupted divider x1071..1163 y551..949, exactly like the lower panel joints in the last reference: a narrow dark steel web and fine natural aged gold edge catching light, deep midnight blue bordering the inner edge; square ends, same cross-section up and down, no crosswise bands and no punctures. Across all pieces no studs, screws, rivets, round dots, bolts, sockets or medallions anywhere. The area x1240 onward in the lower half is fully empty. Neutral clear transparency outside the five pieces, no surrounding cast shadows, completely opaque filled material inside. Orthographic game asset lighting, craftsmanship at the same scale and finish as the actual original.\n\nQHD 2560x1440 native variant of the original. Each top physical piece is 229 pixels wide and at most 76 pixels high. Use this resolution's 660 by about 210 drawing slot from the stencil and its late rounded rise. Independently model the bevel, three tiny relief leaves and lower fascia at this scale.",
+      "former_r43_source_sha256": "f156aaf75979e64ad32e2ff40db6f02dc6155c7ffcbcbb1187eb965e73b4ffa9"
+    },
+    "uhd": {
+      "paint": "uhd-paint.png",
+      "output_filename": "exec-4f577537-090e-427c-a3aa-92675ea3dd74.png",
       "source_size": [
         1536,
         1024
-      ],
-      "guide_sha256": "5fd812bc1759d4120677eebe54787ad3ea8600c08514ffdd39cdd7f6e121502b",
-      "measured_native_heights_before_pack": [
-        73,
-        73
-      ],
-      "fully_transparent_pixels": 1037538
-    },
-    "uhd": {
-      "prompt": "Use case: sketch-to-render. New premium hand-painted Warcraft fantasy MMO HUD hardware, transparent orthographic production sprite atlas. Render at 1536×1024, landscape 3:2. Image 1 is our EXACT placement/size diagram. Turn each of its SIX material-shaped islands into real painted sculptural hardware within its outline and at its existing location. Transparent everywhere outside those six islands, including upper empty half, with absolutely no ambient shadow outside the silhouette. Use the other images as visual references for the physical painting, never copy their HUD layout, never add a window or raised pet box. Each top piece has a solid horizontal underside at y480; LEFT sprite's tall square mounting face is on its RIGHT, RIGHT sprite's tall square mounting face on its LEFT. Keep both facing inward, touching the inner vertical cut-face all the way down, and the low screen-end return pointing outwards. Independently paint the two sides with a consistent light source (upper left). The narrow keys in the guide are material boundaries, not patterns to trace. Translate them into physical relief, real cast shadows, softened highlights, directed workmanship and varying local wear. No text, letters, labels, symbols, scenic background, floating casts, buttons, holes or frames.\n\n3840x2160 drawing. Upper cells occupy x54–725 and 810–1481; baseline y479; exact visual width 672, maximum opaque height 165–168 on the sheet (native 433w by up to 108h). Very wide, low, but with substantial weight at the outside end. Do not increase their height; use the width for the main design.\n\nPreserve the sculpture of the Alliance master, image 2. Crown-armour quality Stormwind silversmithing of the royal Alliance. The original is recognizable by the WIDE softly convex cool steel shoulder with a single cluster of THREE SCULPTED SILVER LAUREL LEAVES growing from it at each screen end, a satin midnight-blue recessed top panel, and one hairline of old gold that follows around that recess. These make one object, in clear distinct planes. They are integral royal silverwork, not pasted-on decorations. Upper two shoulders: around two thirds of the visible surface is a substantial cast silver ogee cheek and broad lower return, not a thin shiny bevel. Toward the higher inner square side the blue is a generous visible restrained heraldic navy pocket; model the blue felt/enamel surface, sunken into the metal, one fine continuous antique-gold fillet tracing its edge. Away from the socket the SILVER body fans outward into its low return. On its broad low OUTER half boldly model three lanceolate bay leaves overlapping and converging into one stem, with distinct thickness, faceted midribs, lifted curved tips, and dark, individual contact shadows. Their grouping fills approx 35–40% of each shoulder's width and 30–40% of its height in that area, and reads in greyscale; avoid plain three incised scratches, fish scales or a wing decal. Broad soft blue-silver top light, charcoal steel front return underneath, a few brushed satin tool tracks, no harsh chrome starbursts, no gem, lion bust or crown.\nLower left upper rail x58..982 y565..645 = one softly convex brushed silver moulding with a narrow clearly royal-navy inlay through the length (about 25% of thickness), one fine antique gold inner fillet, darkened steel underside. Its reflectance constant along entire length; no spots, no repetitive emblems or screws. Lower left status slab x58..982,y719..813 = uninterrupted deep heraldic navy, fine textile or blue enamel patina, whisper of twin metallic edging at perimeter, quiet centre for small white text. Vertical post x1071..1163,y551..949 = navy channel edged in antique gold within a fine silver structural column, a restrained leaf-shaped silver terminal at the foot, no figures. Single true round flush stud x1275..1447,y618..790 = satin silver boss with a slender antique-gold collar, frontal view. Do not build a whole UI, no modern or sci-fi styling.\n\nDeliver exactly two upper shoulders and four lower samples, all against genuine transparent alpha. Other references supply only the art, not the diagram boundaries. Respect the armature and make the forms readable at gameplay scale.",
-      "reference_files": [
-        "References/codex-appearance/29-theme-decoration/artwork/faction-redraw/alliance/uhd-guide.png",
-        "claude-images/concept-masters/alliance-whole.png"
       ],
       "native": [
         433,
         108
       ],
-      "paint": "uhd-paint.png",
-      "output_filename": "exec-1061a8f3-3452-4c64-82ed-a768995b4333.png",
-      "accepted_paint_sha256": "228614055ad9c2399607ec65e74e85b96bb11c97f1ff72b01e3336a0f799f89a",
-      "source_size": [
-        1536,
-        1024
-      ],
-      "guide_sha256": "0547d52f3b6ba850562daf933f0b3ccc787ff18696f86c080762a934f52ff789",
       "measured_native_heights_before_pack": [
-        108,
-        107
+        105,
+        105
       ],
-      "fully_transparent_pixels": 1129294,
-      "geometry_passes": [
-        {
-          "input_kind": "concept and guide",
-          "reference_files": [
-            "References/codex-appearance/29-theme-decoration/artwork/faction-redraw/alliance/uhd-guide.png",
-            "claude-images/concept-masters/alliance-whole.png"
-          ],
-          "output_filename": "exec-65c0c04d-7e4c-479c-9638-70e63a948b0e.png",
-          "output_sha256": "2e936aa0514dc9b6f2b8591dcfb63af761939d3cc570a89c7701e8e93bf1d742",
-          "placed_heights": [
-            107,
-            106
-          ],
-          "decision": "Dimensions fit. Return the broad silver sprig to the original single flowing fan rather than a leafy branch."
-        },
-        {
-          "input_kind": "local edit of the same-resolution newly painted candidate",
-          "prompt": "Use case: precise-object-edit. At native 1536×1024 refine only the stamped ornamental casting on each upper end of image 1. The six pieces, outer dimensions/alpha, location and metal/blue/gold assembly are already correct. Image 2 is the original Alliance art that the user selected; look closely at the three long sweeping raised silver leaves on its outside cheeks. On each top cheek, forge exactly THREE elongated tapered silver willow/laurel leaf blades beside one another as a SINGLE low embossed relief rising smoothly out of the broad convex steel, their tips pointing out and up, flowing from a shared inward root. Deep hand-chased shadow along one side, fine central ridge reflected, ends disappear INTO the casting. A single fan of three, not a branch with smaller secondary leaves around it. Let the fan still span 1/3 of a cap, genuinely visible when small. Keep broad satin steel, blue recess, hairline of gold, dark lower face and the vertical material sample EXACTLY as the first candidate. Keep both upper mounts facing inward; exact left/right shoulder W about 681 pixels, H 164–168 on the sheet; no taller. All remaining pixels outside these six materials are genuinely transparent. No full UI, type or shadows outside the sprites.",
-          "reference_files": [
-            "exec-65c0c04d-7e4c-479c-9638-70e63a948b0e.png",
-            "claude-images/concept-masters/alliance-whole.png"
-          ],
-          "output_filename": "exec-1061a8f3-3452-4c64-82ed-a768995b4333.png",
-          "output_sha256": "228614055ad9c2399607ec65e74e85b96bb11c97f1ff72b01e3336a0f799f89a",
-          "placed_heights": [
-            108,
-            107
-          ],
-          "decision": "Retain. Sculpted silver fan follows the original broad metal cheek and the navy-gold top channel."
-        }
-      ]
+      "accepted_paint_sha256": "79f5543d381596106a7c78b267d3d53db172f90bb6f8b3877d1271fcaa94dc32",
+      "guide_sha256": "4169b9dd3e1aa744ca0439a758e7fb2b3c336e3b0e646ab721b06010182f33e1",
+      "unused_lower_right_max_alpha": 2,
+      "fully_transparent_pixels": 1236389,
+      "reference_files": [
+        "References/codex-appearance/29-theme-decoration/artwork/faction-redraw/alliance/uhd-guide.png",
+        "References/codex-appearance/29-theme-decoration/artwork/faction-redraw/references/alliance-477-shoulder.png",
+        "References/codex-appearance/29-theme-decoration/artwork/faction-redraw/references/alliance-477-relief.png",
+        "References/codex-appearance/22/racial-masters/alliance-whole.png"
+      ],
+      "prompt": "Produce a new finely painted World of Warcraft Alliance game UI texture atlas on TRANSPARENT background, 1536x1024 landscape. Five separate, accurately registered physical pieces, no text. The first input is the mandatory sprite register for THIS resolution. The next images are the actual approved ORIGINAL artwork. The client's art direction is a faithful refit of that original casting. Do an observational material painting of the same object, like a restorer matching the existing five-branch bezel in a museum; the original has all the decoration already wanted.\n\nKey recognition: image 2 has a broad dark satin silver cast shelf UNDER the blue action-button opening. The silver upper face bends up sharply at the active inner wall; it rounds down and outward into a true long, low roll with a near-black forward-facing apron. The midnight blue and thin aged-gold wire belong INSIDE the button opening, not below the silver shoulder. At the extreme inboard edge of each top sprite image 1 allows ONLY a tiny open navy inner bevel and a single antique-gold fillet curving into the adjoining action-bar wall. Keep that sliver no wider than the diagram; there is no blue wedge or extra window inside either shoulder. Silver is a plentiful softly convex, highlighted CAST surface, with fine stippled grain, patina in the recesses, an unbroken slightly worn long silver highlight where the face rolls over onto the dark front. The lower front apron is graphite, the lip subtly reflects light. Never carve out a blue triangle underneath. No extra cell, badge, seam for a second plate, white chrome rolled cable or extra gold stripes. The small cast relief from image 3 is three shallow clustered tapering leaves cut in silver-on-silver, with narrow shadow cuts separating them. This is the same distinctive sweeping leaf relief as the original. On the left the tips start higher toward the exterior left and descend toward a common root on the right ALONG the silver shelf, just at the foot of the curved rise. Reflect the arrangement on the right. Directional top-left studio light for both. Distinct leaves, not scratches, not parallel diagonals and not a new crest.\n\nTwo top hardware sprites must follow image 1's width, height, curved profile and right-angle cutoffs, bottom y479, separately centered x390/x1146. Left one faces the center with a tall SQUARE vertical right end; right one is the reverse. Both have uninterrupted completely solid feet all the way across from the outer corner to the very bottom of the inner vertical wall, no cast shadow or aura outside each silhouette. A straight y479 baseline. Distant outer ends have real height and an integrated rounded silver top, no knife tips. Natural broad silver underside merges visually into the chat frame. Do not copy the obsolete top pet bar, or draw a HUD mock-up. The final live action buttons and panels will be supplied in-engine.\n\nThe remaining three drawn components must register to image 1 exactly, with the rest of the atlas perfectly transparent. A long straight horizontal rectangular casting x58..981 y565..645: satin dark silver on top, blackened front roll below, a single hair-thin antique-gold edge along the bottom/inside edge. A quiet low contrast blue-charcoal graphite status fascia x58..981 y719..812, retaining the worn cool metal lip of the original. A thin upright uninterrupted divider x1071..1163 y551..949, exactly like the lower panel joints in the last reference: a narrow dark steel web and fine natural aged gold edge catching light, deep midnight blue bordering the inner edge; square ends, same cross-section up and down, no crosswise bands and no punctures. Across all pieces no studs, screws, rivets, round dots, bolts, sockets or medallions anywhere. The area x1240 onward in the lower half is fully empty. Neutral clear transparency outside the five pieces, no surrounding cast shadows, completely opaque filled material inside. Orthographic game asset lighting, craftsmanship at the same scale and finish as the actual original.\n\nUHD 3840x2160 native refit. Each long top shoulder will display at 433 pixels wide and no more than 108 high. In the atlas use the exact broad, low 660x160 outline in image 1, right and left, not the tall antique master aspect. The long low outside run gives way to a compact steep cast return next to the buttons.",
+      "former_r43_source_sha256": "5b1c6fe53c1264187bcb3e9d8cd082cd7584fdcacfaf7f631b6db79cc58c6311"
     }
-  },
-  "concept_repository_path": "References/codex-appearance/22/racial-masters/alliance-whole.png",
-  "concept_sha256": "16caa59b2935adfa862a356a516cd1020516b6dde7bbba39d08d44808b971ee0",
-  "geometry_sha256": "dcb09f0e1c7c64516e3f7630f77b4ce5a9e1be08f285103a635c04f2e27e44ac"
+  }
 }

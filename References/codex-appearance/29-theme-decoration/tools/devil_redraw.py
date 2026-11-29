@@ -101,7 +101,7 @@ def periodic(source, width):
 def extend_post(source, width, height, fits, label):
     scaled=scale_to(source,"x",width,fits,label)
     pixels=np.array(scaled.convert("RGB"));edge=min(max(1,width//2),max(1,(len(pixels)-2)//4))
-    if THEME!="devil":
+    if THEME=="alliance":
         upper=max(1,round(len(pixels)*.28));lower=max(1,round(len(pixels)*.32))
         shaft_start=round(len(pixels)*.35);shaft_end=round(len(pixels)*.65)
         if upper+lower>height or shaft_end<=shaft_start:
@@ -153,7 +153,9 @@ def support(source, cell, native_width, native_height):
 def materials(source, preset):
     b = GEOMETRY[preset]["border"]
     boxes = {"rail": bbox(source, (45,535,1000,670)), "status": bbox(source,(45,690,1000,880)),
-             "post": bbox(source,(1030,540,1210,970)), "stud": bbox(source,(1240,550,1495,900))}
+             "post": bbox(source,(1030,540,1210,970))}
+    if THEME != "alliance":
+        boxes["stud"] = bbox(source,(1240,550,1495,900))
     r = boxes["rail"]
     fits=[]
     rail = source.crop((r[0]+8, r[1]+2, r[2]-8, r[3]-2))
@@ -186,8 +188,10 @@ def materials(source, preset):
     flat=pixels[np.abs(pixels.astype(float)-median).sum(axis=1).argmin()]
     p=boxes["post"]
     post=source.crop((p[0]+2,p[1]+2,p[2]-2,p[3]-2)).convert("RGB")
-    stud=source.crop(boxes["stud"]).convert("RGB")
-    square=min(stud.size);cx=(stud.width-square)//2;cy=(stud.height-square)//2;stud=stud.crop((cx,cy,cx+square,cy+square))
+    stud = None
+    if THEME != "alliance":
+        stud=source.crop(boxes["stud"]).convert("RGB")
+        square=min(stud.size);cx=(stud.width-square)//2;cy=(stud.height-square)//2;stud=stud.crop((cx,cy,cx+square,cy+square))
     record=dict(crops={k:list(v) for k,v in boxes.items()},status_contrast_scale=compression,fits=fits)
     if rail_lighting is not None:
         record["rail_low_frequency_lighting_correction"]=rail_lighting
@@ -209,12 +213,15 @@ def produce(preset, appearance, output):
     post_width=2*b+2
     fits=material_record["fits"]
     post_pixels=extend_post(post,post_width,status_y-2*b,fits,"divider-post")
-    foot_source=post.crop((0,post.height*3//4,post.width,post.height)) if THEME=="devil" else post.crop((0,round(post.height*.35),post.width,round(post.height*.65)))
+    foot_source=post.crop((0,post.height*3//4,post.width,post.height)) if THEME!="alliance" else post.crop((0,round(post.height*.35),post.width,round(post.height*.65)))
     foot_pixels=extend_post(foot_source,post_width,sizes["deck"]-status_y,fits,"divider-foot")
     wall_pixels=extend_post(post,b,status_y-2*b,fits,"outer-wall")
-    stud_pixels=np.array(scale_to(stud,"x",sizes["rivet"],fits,"round-stud"))
+    stud_pixels = None if THEME == "alliance" else np.array(scale_to(stud,"x",sizes["rivet"],fits,"round-stud"))
     seam_columns=[(x-b-2)%64 for x in v["joints"]]+[(x+b+1)%64 for x in v["joints"]]
     joint_phase=min(range(64),key=lambda k:max(float(np.abs(rim[:,k].astype(float)-rim[:,x].astype(float)).mean()) for x in seam_columns))
+    if THEME == "horde":
+        approved = json.loads((REFERENCE/"devil-redraw/sources.json").read_text(encoding="utf8"))
+        joint_phase = next(record["joint_rim_phase"] for record in approved if record["preset"]==preset)
     joint_profile=rim[:,joint_phase]
     if THEME=="alliance":
         faces=rim[:,seam_columns].transpose(1,0,2).astype(float)
@@ -227,6 +234,8 @@ def produce(preset, appearance, output):
         spec=SIZES[preset][name];w,h=spec["width"],spec["height"]
         alpha=frozen_alpha(preset,name)
         pixels=np.zeros((alpha.height,alpha.width,4),dtype="uint8");pixels[:,:,3]=np.array(alpha)
+        if THEME == "alliance" and name == "rivet":
+            pixels[:] = 0
         if THEME == "devil" and name in ("deck_fill","deck_cap_left","deck_cap_right"):
             pixels[status_y:h,:w,3]=255
         if name.startswith("band_"):

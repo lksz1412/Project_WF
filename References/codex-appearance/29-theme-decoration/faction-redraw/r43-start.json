@@ -1,0 +1,2781 @@
+{
+  "request": "R43",
+  "state": "prepared; no R43 source released or product generated",
+  "baseline": "5e77cde549a384a0fb2e483e23092ab8cffbfd73",
+  "preferred_revision": "9a03bc2fb83f8a38fce8883a5f32047269b9691c",
+  "rejected_revision": "5e77cde549a384a0fb2e483e23092ab8cffbfd73",
+  "product_paths": 702,
+  "owned_paths": 114,
+  "baseline_mismatches": [],
+  "product_sha256": {
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/fhd/end_left.tga": "57b23f9e8c68164e4d1a58706cc8e857344b8ecfea461c12bba6d9cf9a67c9bb",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/fhd/end_right.tga": "16330b8521c9ef9eed1a75f4f7235470ef23e9aef3cbfca5acbc8d5c3fad8dd7",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/qhd/end_left.tga": "0ba180b3f299e2db24bfa20aa20bdfe6dc0c7203183bf18cb431d5f70ea93f21",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/qhd/end_right.tga": "2104b7f0fcdcecaf0a7c047e2b80fcdf92c7de0cc00935f68a8327fc9eac2a7e",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/uhd/end_left.tga": "c28a138b725c1b62b73891d7166c286d64b18bf1b358d4fc0d1e747b2313120a",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/uhd/end_right.tga": "3d82b3086612fa414f2bb7f54b5e239b167b2ba8a4be804de0cb2e9c1aa537f4",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/fhd/band_cap_left.tga": "3671151a97f53b0ac3e34c53c64fde5ae5b22d432ae201c8e7623d4d1504e67d",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/fhd/band_cap_right.tga": "e787869d983c0233aada4f360e790b8dcdfd68c570c4180e8c7ec72fae084481",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/fhd/band_fill.tga": "965974ffab7147b91357277f74765c4a651d30a22d8befbfd3a06d0fb7a2d56a",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/fhd/deck_cap_left.tga": "f9a88e78037e94f47a32a33c0aa3125a36331406c14c602f62c7a205ffa721ae",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/fhd/deck_cap_right.tga": "8f1ebafa11e0c46606be177d330a7117bdc340e2999f3594ea063872dda3e96b",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/fhd/deck_crest.tga": "a320841395da7c78bd0ea642e92b92573b4e4a9a84bd9671270e3230514c7dce",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/fhd/deck_fill.tga": "8a087f4a3a4d0c467b4924bd8ceec118d7629431bf305c98c60b917135fbe5a5",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/fhd/deck_joint.tga": "3c57edbd013c26b4aad3838a31245143368defc05d017d2745bd2ccfbd61535e",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/fhd/rivet.tga": "5ea78b07ef542b2a379d3bc2313a7cab9a0ba668f1578ba264af4d5e0d2ccf7e",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/fhd/surround_corner_bl.tga": "ba1eb1a858a132fa12ebc25503a0e0674b30929771097ac19f0e9e133c73e476",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/fhd/surround_corner_br.tga": "22f57ba5ad873255306cbb032f3051a2c72683f11682945c669797dbc5cbb2c7",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/fhd/surround_corner_tl.tga": "95bb45890d8a39afc5277cbfc82b54d9f454f95b7ce238653b2f0e1cf404118f",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/fhd/surround_corner_tr.tga": "3c5238bd9a4462246b957de754cbd59c3c6eae5b1962a0ac7bace868778e1d36",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/fhd/surround_edge_bottom.tga": "a55865ed79bd27632ea39607ffbf5f6f57013fe73eae4267d55c57e21e5c4438",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/fhd/surround_edge_left.tga": "083169c8e9abb220de5095662da4a80103713c94d37904a59732896036dbddd5",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/fhd/surround_edge_right.tga": "c2bbafa002a0f53ed5e469b025e7b7d87c39ee8141752c5ca3acf26bfde834f4",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/fhd/surround_edge_top.tga": "d026c6b7dc3fd3f0ae4981877ac4690aae2a1c961652b0e068b86c32776c4ac6",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/qhd/band_cap_left.tga": "55fe292977564fe9b3cb8e89568ef90009b89a591aeaf43603dbe2ee434f7f60",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/qhd/band_cap_right.tga": "8a7ff20581ce3319afc4ba8c1764366a64852167e71c008ac6475428981e95c6",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/qhd/band_fill.tga": "9f5dee7a26c34f6403ac2a41a3f3fa2ec5cb2317a568940247b2b89bb62a3058",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/qhd/deck_cap_left.tga": "ee1aad188f452784a6a5e4190e1145bda789e7c87dcb4b6cb55e4070bf137860",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/qhd/deck_cap_right.tga": "3637f6636a1d1a4652a1e8029375830e6b88d7587c0b5916861fab4d59b65646",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/qhd/deck_crest.tga": "27b9d79a8a94a28789296eef100fe29df9598ebb96c137f06e3d13bb1f7f171d",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/qhd/deck_fill.tga": "7440ca5af32cf429c984011adfdc7731f7bb61048766fce2818eb16d13ae52f9",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/qhd/deck_joint.tga": "cf04939c5d745c4eaef1a62b56303c7fe86f7b930c95a616e56a86c088c64d69",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/qhd/rivet.tga": "bc2c7314331711ea2fad613318e8464c551048aca5f6b378b045fa93f172fd1c",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/qhd/surround_corner_bl.tga": "1dcbbd0814535978aee10a61e05643ebc56733a007dc7e90ca6b585368ca4ccd",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/qhd/surround_corner_br.tga": "a7a6938095415ec23fff2a4195cc66e18bf08b8364d3aaeaae84340377cee162",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/qhd/surround_corner_tl.tga": "29e4676a188315a2a86250fd9cbba8e011bda979eb260dc7408fba8a1236d9b5",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/qhd/surround_corner_tr.tga": "db144d38e8604b8eb5cb50083eab4bbcf9cad9f76352c48db50aed7392db418a",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/qhd/surround_edge_bottom.tga": "29d6cfa2cb6abdd3bcb8acc57e82c8876518cc2045343065a709af3c833fb6a5",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/qhd/surround_edge_left.tga": "21befcc9991bcb6dded64749db073aafd5bb57886d57efff1c98a9fbe4dab521",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/qhd/surround_edge_right.tga": "3fd7160fd11b8ee4fe3f868927680438df37fa208974015d98e61aa27175d6f0",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/qhd/surround_edge_top.tga": "384ca86295dc31e4cb2d2f608dc58b63fc11c65972298a115d56ca4cc332b57a",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/uhd/band_cap_left.tga": "c5069ddfa1911737b021e226884a37e79e9844068b2a456d30752a4380108ece",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/uhd/band_cap_right.tga": "0bf3e032dc42fd0b74ded8b4bb3949070cdc7546ea6167efe4ba20443445279a",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/uhd/band_fill.tga": "0334fd78a29b2b450d39140fd83f13be23497d7ecc9e49059a8a07c31ae282d8",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/uhd/deck_cap_left.tga": "e3db3e3797c7fd89d6d0a7695e64ea19af34276cad7e1fd44b70a37a5322b41b",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/uhd/deck_cap_right.tga": "528a17099f5da505dd15e3a85e7a32d668564bf8204b53ddb19b2f8b6df5c140",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/uhd/deck_crest.tga": "182770738c0bfb1f7320a74fa97bd6b4ced2efeba39003a5973e21ed51989f7c",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/uhd/deck_fill.tga": "fd983dd3296adb9b22ad4251e6ce910b7c082b57c256ff11ddec848e5bdd752e",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/uhd/deck_joint.tga": "692709e3606bddedd3fff5ba2c5135a01bd7ef1d61e77186e5e0629d88c7c236",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/uhd/rivet.tga": "3a82f85404131ebb4e0ff05b88aa9b73758d7c11f391edd2641c8af7b4dcfcf6",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/uhd/surround_corner_bl.tga": "6cfac3131e014b7b5218cf0bdd91285ba54f4c906914e3105f86d2f12de6cdd4",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/uhd/surround_corner_br.tga": "6bdd0b2735954d8acefb2a18f1c4a5ff392fdca81c16542c51e9bd92fd2bb3de",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/uhd/surround_corner_tl.tga": "2e260c963be56bede09fa2fb849dc7ce19cf25d8bd42c836a82f0437173c581c",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/uhd/surround_corner_tr.tga": "510916c8473d77694e224302880a82531af68d02ac73c3e71f7956c5ed748f1b",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/uhd/surround_edge_bottom.tga": "97c524c0e19d39c762636c46a07f0c8e4c400ed4e10a9f400d1bf9cb5291d866",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/uhd/surround_edge_left.tga": "99252ccc08bb70a4e2c1a2b40219321ed42f200a2ece873ceb2b16e552b5014e",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/uhd/surround_edge_right.tga": "710782b279d081ba5c98df92383535dbf32b7f112e15b3506a092234c328174d",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/uhd/surround_edge_top.tga": "07e86a01544a160dcefd11bfeeed68024696afb745b128a42a527337fdae0dbe",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil/Ornaments/fhd/end_left.tga": "131082f8fca5768d68dc60b1e400437c69dee8a0a4a7280ffbd60b1a7ce69528",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil/Ornaments/fhd/end_right.tga": "89b5007df1c83efc255a29f6fd0498e2fccdf246e5feb266dd3bdc54a65c84a3",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil/Ornaments/qhd/end_left.tga": "ca2562c38ef43d396a20a28e6a8c0df378bd45b4bf570a429ca1acbf6a4914e2",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil/Ornaments/qhd/end_right.tga": "ba32ad592f4257ff48ae77c7da1e813dbc1c77064f504756241464f4d0c0e236",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil/Ornaments/uhd/end_left.tga": "47ae03b7c6bb1f8f63631912ca7f8815594e69bdc096644b4ecc4d2b8cf3c5d2",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil/Ornaments/uhd/end_right.tga": "6de3a7cf93dd5d237aa5339a10f1f67131a950903fdfde41284a2143bc77b97e",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/fhd/band_cap_left.tga": "a943d54a593b5d2892c5546d0a09160b023a3203b72f031c918f82e375f1c012",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/fhd/band_cap_right.tga": "14fe9fb6c2cecd96ac372eb0a89bd34738a13f57597653842207e44506e353ef",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/fhd/band_fill.tga": "b7eab0e7054e734ca83b91769b8fa0cd0a3a72101adc6280e90b062faa7475a1",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/fhd/deck_cap_left.tga": "a0850326c430627c5fed8063e97bced68d11122831845401c408561d9a2391f8",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/fhd/deck_cap_right.tga": "135910a52df11feb825f27f3f7d1ab259aeae6f44c84f0cce70f25d1b0e5020b",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/fhd/deck_fill.tga": "732da8d2692253a508dcb8a43674165c7053d83519048feadb609885066a020d",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/fhd/deck_joint.tga": "3cd298f7005264bcf578199722cfc3febae32a2a81c81a3ab9c81821d77965f3",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/fhd/rivet.tga": "ec6ac03031aaded49e635ba735b69bfa4aa5092aed0e0b275f30ddc0b08f0443",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/fhd/surround_corner_bl.tga": "175648607f88c98e7e08e3ab90be74b58f0b3350ff066959bcf999782793c831",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/fhd/surround_corner_br.tga": "38328ceb10d0d8968376f9ed3e79e7b4a866b903fc7c82d7acaeb131a7b2d18a",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/fhd/surround_corner_tl.tga": "f5806697eed5d7385fa52a84f4f868161371ceeeff5c58eabe08b947e6138a6c",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/fhd/surround_corner_tr.tga": "ada4c2e991cb6860d5e53bf2831981e1901d2ce8404cfbf0589c9b915ed0fb40",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/fhd/surround_edge_bottom.tga": "52c1179002c580411ac178995ef82686898576895fcd0d4254c9f8f403d1a5b1",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/fhd/surround_edge_left.tga": "7d3f6afa4cccc7e2577ac96073c0f30ceed6a92debda7ac3a36ffd496d69e0c3",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/fhd/surround_edge_right.tga": "693b2007e96380839402e103bde9812e0699f3eb342e62ff6ef0cb74830b126f",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/fhd/surround_edge_top.tga": "0a4c5584fd5eda9ef8447221a68f1ad8c56d25748a2e1b0181faf8faa8a4725d",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/qhd/band_cap_left.tga": "6aa4dc7dcd3657eeb3f7ff59939acb4cfd2f3b32f28a9178b956ba7cfa04688f",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/qhd/band_cap_right.tga": "802664668974fd00b14cc851e09779507af98db08e48795ea59e0929307654be",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/qhd/band_fill.tga": "645ddd897edffb0497aa29636a093208052fbdc58f4cb3ac2b557a5d23e5e154",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/qhd/deck_cap_left.tga": "9befc2c9e11a2d30c0d662676415ef52587194a8c0c650ba5fb0fdf77185d106",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/qhd/deck_cap_right.tga": "80e8f67d7ae06e2866898635aaf17adf9b4c1ad41845b8a5e0fb1e5be6d21178",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/qhd/deck_fill.tga": "535ad53677e4df8ac92b2683c4d9373adacc3fbd7303f0191407b90916732bc5",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/qhd/deck_joint.tga": "fa42f4fac87d192cd6c65d0ab948fdb93b2bea7bbb1c5563dec13850c0c15343",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/qhd/rivet.tga": "b57c4d79415d6fea37b297fb51b4075096cc937c24b9b69d33b430ad8a9bf215",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/qhd/surround_corner_bl.tga": "f30def8b645350518db75171da2090efe9094b534aec2491643e889dd21118cf",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/qhd/surround_corner_br.tga": "d9ab35a5e936bbe4f6915861a68e362f4612674d570ad47110be02d591b9a1a5",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/qhd/surround_corner_tl.tga": "3d8b0f92a8094b405cdfad20bf2ba45e9e633ac5178c6af69be9b32076efe4d8",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/qhd/surround_corner_tr.tga": "1111075f46beb4e0fbd37b752646cbbb6c019e4bd72c2a13a2668665fb7bc373",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/qhd/surround_edge_bottom.tga": "1d49c95343628fdf5fe0a73bfbe97277db99a1f837e637230554a6e26367d3f7",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/qhd/surround_edge_left.tga": "d500b3076b221e1ec00796d6e9d0c16e7d70a5b96568e0d991e71d3acb50da75",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/qhd/surround_edge_right.tga": "1171ff7ca04e78048bb76d21cff12f5129c16b869a571ea845604d2d12a1b0ec",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/qhd/surround_edge_top.tga": "ea1af64f8fde4147dd818d74192ff2ea7afa63ebbf877c53bdc6f74ba1bf3dcc",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/uhd/band_cap_left.tga": "b9c9ed8faa846715fafd6ce33684a18400627c883a020b2adb9637e597f34b74",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/uhd/band_cap_right.tga": "e04da937ba97b2dffeb0756b3b4a3d1321ab74d97fac61b783996fae1b8ae4b8",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/uhd/band_fill.tga": "22beb0a3bf4dcad9b83ddfd4f1ce62ddb9517cb168a70bd10cde82afa853c334",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/uhd/deck_cap_left.tga": "396b4ae0ecc00d1bbf510ef15289b79ea76218eb1d467e2643c16cd4c82b808e",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/uhd/deck_cap_right.tga": "82a8aab1bbe6b319423d561aa1b8b851a88cf0f15453592d46a3111f062bc333",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/uhd/deck_fill.tga": "1f35d2a5203e066934627cefaf4d689daf78fa00f4e0867fd1522029a0839bba",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/uhd/deck_joint.tga": "789440108728ed444ee81222e5899188a1dd0c89468f448d113a5abc5f11a3c8",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/uhd/rivet.tga": "c6c9620ec49a50dd5764a135eca2069c7f574bf2ba4f32451e78f5b4859fb663",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/uhd/surround_corner_bl.tga": "379711b4909ae0aa787bc2f0b05d23c288876d6ddc6cf1f7bb445060e0a5283f",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/uhd/surround_corner_br.tga": "9353bf276e17c6854993bfe5954d03f13532d35161c131cf111ccefda8612a77",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/uhd/surround_corner_tl.tga": "e3f6637ae3e48254a58689376e0ed8c4e0317b80c48359dc4e6ab537e2269beb",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/uhd/surround_corner_tr.tga": "0a53d584df6f8472f14b30252d51ba1494b3386bf1f00bfcbc4e757fd443934d",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/uhd/surround_edge_bottom.tga": "b10fd2da8ce10846bde4fc97a43c629b271f5ec49a7f6ee698bf752060d8d769",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/uhd/surround_edge_left.tga": "8100b2b30f68b55e200f07604a4fe9904e9fe7fc1115f6609cfd9203ed4ecb10",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/uhd/surround_edge_right.tga": "bcbf15de8fc211b9c9bfb5f7d2f43c7728388102b7e72fdbf85afcd0c914b935",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil/Parts/uhd/surround_edge_top.tga": "461985a68accf2a38f34e8a1454438356b141fdefb5d0fcf372c72a703aa7ca8",
+    "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/fhd/band_cap_left.tga": "dc6fcce26a1e04ee218213a5cc21b3aeafc5dded27be2ba0db05335597614a9f",
+    "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/fhd/band_cap_right.tga": "8d1899f04361a203aafcb4d9ee6712144dd29254f3eefe0c1085770fd51e1b1e",
+    "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/fhd/band_fill.tga": "4b26cd44039973152e001dad1008963070e6ce03cad93d826b9f1f28e2f1d2d2",
+    "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/fhd/deck_cap_left.tga": "1efb24d41c455d0e28ec54a2c3fb8d6a90629ad12cabf85550234f95d9f9080d",
+    "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/fhd/deck_cap_right.tga": "e44214d7f2681ab2fef57ad89c6c4a914acd5fabd3937e44f017282292b57374",
+    "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/fhd/deck_crest.tga": "3f11ecc025d1fff5c909fd5d80ceecdd801ae04fc1007f1fd1d0cc5747c5f289",
+    "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/fhd/deck_fill.tga": "ddb97aa69e51b1d9eb179c774619c72d3ddf17fa271709b2fc1083ef46b222de",
+    "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/fhd/deck_joint.tga": "b4266735c3cff6d7e2610efa7883eda6ea75065d19ddbe1f483fd7479a5f65d2",
+    "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/fhd/rivet.tga": "c0efb384d45dc8ea83d903e95c06080aae6af7a5d3354f81d641288d9c2eee5c",
+    "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/fhd/surround_corner_bl.tga": "aa4f4877417a5dbcb23bf54db5eff9752eefa8a12ec7135f821bf34ed397690f",
+    "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/fhd/surround_corner_br.tga": "2847f0da0fbf5a4766eed5d41e00fc015e8eddf49e5de0354d61c06aa8537d01",
+    "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/fhd/surround_corner_tl.tga": "8665e4237c023f8ff268a7e897491a80ab0ef62fc72eaf9461d3f87a4efd1954",
+    "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/fhd/surround_corner_tr.tga": "a025fa6ca49e935e904ab9756b2ceebc0c64459d4247b79182dc5a102c23c282",
+    "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/fhd/surround_edge_bottom.tga": "36f762d3566ca82b2d7ed6d5693b03b751132913fdafb6e4d6cf23cf5438587e",
+    "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/fhd/surround_edge_left.tga": "d75ae3e0202b8c5bd5c4777f1284c2f91cdd1677d8206b6df588f11bd66a9a50",
+    "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/fhd/surround_edge_right.tga": "1d63e0ec46f4a231d67268633d60d9e88141d46fe31f31a2e963e6b88433f4a3",
+    "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/fhd/surround_edge_top.tga": "d0f3118d892cc630209748bf38b877280c737b213f47eb93b0c4679a7a09ecd4",
+    "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/qhd/band_cap_left.tga": "c3038d8b7d99c21372232f68ea3e69b46091473cb0d16a0ddc14ff8d92cbca44",
+    "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/qhd/band_cap_right.tga": "5247fcc5f952a8d5fb5caaacaf7761b71b4d6b4ee94d26ae16cd8a4fbb03ad51",
+    "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/qhd/band_fill.tga": "56e4a4422c2c8e645e670df2871017e2ccd08cc3303a53671b195f6bc5b1cca5",
+    "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/qhd/deck_cap_left.tga": "528ab504d320c1e71c69a37074f7ea241551e580f6f47aac02accfce144285e7",
+    "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/qhd/deck_cap_right.tga": "ba1dace6538c4e5018fc8e3ae965bc63bafb1edfc136d1659eb7c9f99c11f332",
+    "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/qhd/deck_crest.tga": "989372a4b74efb77e53d8801b33f8bda4987456f6bb76f6e891326a5be7e9779",
+    "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/qhd/deck_fill.tga": "074b1230391b6bbb724e1201da468bf648e17648d063aba5ffbbcdea2b7f3e5f",
+    "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/qhd/deck_joint.tga": "416bd0165c84110489bb4b54037e642835d5850c73a8c924a2becbe7c79912f3",
+    "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/qhd/rivet.tga": "929f6cdb93a86f9bf60cfd8ece924dee7fbf03f0b34a187a57c499c3b3360da5",
+    "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/qhd/surround_corner_bl.tga": "4076e14d8fbc80eb943133e4cad95046e144e48e3949fcf63df03caf4b0516e4",
+    "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/qhd/surround_corner_br.tga": "64d609ac9ab5cf16b702e3ec92348e5521466f88fb3ba2568c11826525ad6f3e",
+    "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/qhd/surround_corner_tl.tga": "5c2ab32938636ce819640c16ff8b0d9009fa8a3e1fa34207bb12ddbd3607ca06",
+    "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/qhd/surround_corner_tr.tga": "5ee2c035c07dac255d94f411598b94c0400ed4fe3e2e3519a2326985b2564193",
+    "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/qhd/surround_edge_bottom.tga": "c717bb42f2d4e32b8acad65615d1ae2556b60226f28e145ea07b5144aa5881e1",
+    "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/qhd/surround_edge_left.tga": "8059f5e5f55b64260e1e47c93874c6402ccb64df9bcc63f1a65bc5ad03cb2faf",
+    "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/qhd/surround_edge_right.tga": "b9df332f53a4aff183ae6d7b89e9019ac1c2f7c085b12bb4c0813a54a53c6bad",
+    "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/qhd/surround_edge_top.tga": "f21ca95cd7bc86cbf80387749d061e0ff2fde39ca57153850cbe2dfe6384aad4",
+    "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/uhd/band_cap_left.tga": "e7f30363ed564abd68f6e8f7bb876dccbbb8a91ee79d2b1267975d6572daf943",
+    "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/uhd/band_cap_right.tga": "19b0b45f3e12a727091702565e8d2259ddae74384abd3d7afa98c03e2e9b8889",
+    "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/uhd/band_fill.tga": "9ec278cc32b1e087c58d93f1af6d4ac820bae1143851033343945bbeb4e228ef",
+    "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/uhd/deck_cap_left.tga": "032d6b403f74630320ce987ee3e27af71abfaa3f5d765b66045b601ed2eec1cb",
+    "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/uhd/deck_cap_right.tga": "9bc968e6aa7b42fa0be77e421d126c6aa5906d12ba16af475ad9de3d61cc4e54",
+    "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/uhd/deck_crest.tga": "b8792fe486fe439eeb11a44ba72174221567610e32547ad1d6cfbec0380c71d8",
+    "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/uhd/deck_fill.tga": "301865928454a7cfa9d919ca7311a06885fe28b1b0d073542a1717488099e1ec",
+    "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/uhd/deck_joint.tga": "4753e6f78505f0070dc0439d6672f2389debc04e2aa94705d8d3af3267915e46",
+    "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/uhd/rivet.tga": "219e1390f959c206dc2b9e6786455361ed83edcfa4a1a4b1aa900f341451ea81",
+    "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/uhd/surround_corner_bl.tga": "2dfc9e9c74bdf0599f1c7897a815351ff21ba7de3e76ea2e344dd90c0759e4ca",
+    "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/uhd/surround_corner_br.tga": "3f07485be8b871217950dff387293dda1708ef553499539280878dba9065e851",
+    "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/uhd/surround_corner_tl.tga": "cee1fdc22909037888c2fbdcb27d8d109ed1a6579280080f1348a0000dd1141f",
+    "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/uhd/surround_corner_tr.tga": "ea4a286e7ceff5ea38dad280872fd895be421fe36f376769661554df98e12939",
+    "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/uhd/surround_edge_bottom.tga": "e6656fe72113c0eb0f85607422f7d78f61d2ca3352194c7230b2be9fa194813b",
+    "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/uhd/surround_edge_left.tga": "f68ca7c319e61ab824b4e22ae1e2b06579982aed46d0350cb21c6b803b815a38",
+    "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/uhd/surround_edge_right.tga": "43cabd4d1436ac67a03dc8892d4ee7a3a942293b873703b2d1f2fb64815bded8",
+    "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/uhd/surround_edge_top.tga": "da596ca2738acea84db57f90b0c2763e2217613ddaceb2d79954f4015a9a6300",
+    "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/fhd/band_cap_left.tga": "237854ab9578bfb0a658eaaa4cd33a4ae7399dbbc4f42badee7d3669cd036445",
+    "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/fhd/band_cap_right.tga": "2ccd979764b7a8733bdc2cb13099459a24d6c5450d4d323d5aa65ef3262460ee",
+    "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/fhd/band_fill.tga": "a87fc9892c4ebb55812c10bdad782fd2bc13fca61fd7a47c720360ed6b3610b4",
+    "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/fhd/deck_cap_left.tga": "72e16d28b2c5d627e06b2bac1b605d61af7e7ab7635f9b0e0b35e3f7cfda0428",
+    "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/fhd/deck_cap_right.tga": "70a7232c63e70cd819f2e1f2dab0b53da6bdfec28b999e265e715d9f26528afb",
+    "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/fhd/deck_crest.tga": "42a63390d6d16072839df06cdde05d48c393438039ffbd965deb3cb4e1b11846",
+    "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/fhd/deck_fill.tga": "5a58a22c056df46120536d1225fcf2a7a8da714553c64a06f7f19ef6a12c7bbc",
+    "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/fhd/deck_joint.tga": "6a04e52a0b3d79de9ee0266ad5b1ffcdcbd222203e7ae61c3303faa09c419aac",
+    "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/fhd/rivet.tga": "2eb5c62ce0ba291f14ffc497df51fea7af397b04408029b2a9c84e47bb09163d",
+    "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/fhd/surround_corner_bl.tga": "2724d4b524f56c6ff676a8f8043ed8ea3a53afdda101773bf36876d789a5f961",
+    "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/fhd/surround_corner_br.tga": "63c30124827250adf84ff545412ecbc5f51b3019b5879d3fa7a8a207489befb0",
+    "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/fhd/surround_corner_tl.tga": "0455279e3583c6233fa523ffa97be9cae3f3ab9c8519e8e6b0967004d9d4a022",
+    "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/fhd/surround_corner_tr.tga": "796bdc7a883d1cbe471e2393d66b18da4178cd8ac896afbcdfeccc88cb4caadc",
+    "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/fhd/surround_edge_bottom.tga": "42186a96190e8b30418e4b10cbcf4dc540d74fecca01376678e49d4471d0a017",
+    "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/fhd/surround_edge_left.tga": "26fa5bc2ee27d8e3ce662180b471630953fbfe2a6a6db07c744dd7d1abe923e7",
+    "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/fhd/surround_edge_right.tga": "73a7b140570525acfceba854695bd8fa4470158e497015be182310c2e6fb1eb9",
+    "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/fhd/surround_edge_top.tga": "fc9b896c626cee65672442387b7457cdb56c9e589371a17a6ab429bf60fcae9a",
+    "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/qhd/band_cap_left.tga": "26704194b56c311c4afda7d7f1e189aef81b471d0badcb80028663898e221952",
+    "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/qhd/band_cap_right.tga": "e2c446e9c5d174fab56c0d5c1c10e7191623a082a76957c89f6faf5486e3a454",
+    "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/qhd/band_fill.tga": "a561c8ca2fa2f018bb0635f89985c5105e3a32cec5079aa75ce30186e0ccf5cd",
+    "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/qhd/deck_cap_left.tga": "693f2da6f448808540d000cfe037cb8f9bfeacea4f4ea7f6437b1bc5775eee7b",
+    "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/qhd/deck_cap_right.tga": "eb524090e93e7f8a2007a409c3d25d60b58f32d868bcf7298261860eb049be37",
+    "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/qhd/deck_crest.tga": "3a0144fd5bcc6522f3f8e08f30e6297e96c06cc1db0d503e5a09c8955cb06f6e",
+    "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/qhd/deck_fill.tga": "2a57132f5fa86e014222e0688f181599090054cbeb94514918e21b7a8ed4600e",
+    "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/qhd/deck_joint.tga": "89ae1506ba9dc9600175bfba10462eaa786e3317c953199e4a8fc58cca64ebb3",
+    "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/qhd/rivet.tga": "7b6e25399a61ad37ac7f239fbb1979e994c467f22a4142d356e3f173115d9128",
+    "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/qhd/surround_corner_bl.tga": "9033004173fbd5ecf8110d59cc7df8098715eb6d3850aeeab89537f82c0efa5b",
+    "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/qhd/surround_corner_br.tga": "824d99a4caa3221673363a7f5cd2a101302a37082c2c07d0428f0c7ea0cd88b0",
+    "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/qhd/surround_corner_tl.tga": "d38b2b9766325deb223fd2abab6d200cc8429be163aa06ba6f48f0164502fd9f",
+    "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/qhd/surround_corner_tr.tga": "c9fadd6dc32faec694a27eec306fa08defe83a0463c6d0e77c7db71b764c3c02",
+    "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/qhd/surround_edge_bottom.tga": "ffe914f76d330ffd86f07cc474ba7e8b373aac4c746a8ec72b428fbccb1a378a",
+    "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/qhd/surround_edge_left.tga": "2190cb553a528b22913267ad441d6fda136c708962c795bc617dbe0ede8344bc",
+    "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/qhd/surround_edge_right.tga": "c2558e9d6a5333c8a57f5c4c1630c7c65d98d772fe5251be539c412a1ad5141c",
+    "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/qhd/surround_edge_top.tga": "ab7fefd9b64ab74e4c430d11a6696ff53c9a3f1c028e5431b015168b197ffd04",
+    "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/uhd/band_cap_left.tga": "2dda709eabb7bb4144d673042aab850e8a2d71ed377cdd4e3fa93fa4a1009d0a",
+    "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/uhd/band_cap_right.tga": "d0ad4e80247b3b888781bd32d3a59d814bc816d09ceb9c6a17d58437db7cd908",
+    "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/uhd/band_fill.tga": "211dfc0cd571f0e03b382e17a6dfc02af06c08f14817d0aa691d889ed22934ff",
+    "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/uhd/deck_cap_left.tga": "13aab107a5f9a880a482c1fe0f07ea71c722c61c09cdb49254e69aea6a168fa9",
+    "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/uhd/deck_cap_right.tga": "b46004cf498dc4867a993f2e62ce2fba118615eb483f55aec722d9a9c9f689b8",
+    "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/uhd/deck_crest.tga": "f744fe85a06bc1f0c3503043f29259e5fbe12d7115cf8e12d0badbba67a9c2bc",
+    "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/uhd/deck_fill.tga": "26bf832b24537c6e4fb1f0403d486df6760889dda28f99ff5b291ea7237c0581",
+    "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/uhd/deck_joint.tga": "87c487cae33cf692345fbb41e3f6cc9f77c27b1cfbe3246bfc25441d36e357e1",
+    "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/uhd/rivet.tga": "5b24dcf2316e5556030bdbc931d5394b3dcdaf316098f347dfebda3d18c92e5d",
+    "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/uhd/surround_corner_bl.tga": "f81525645248ed42064f344571e8bc6319a72329cb0a1081c6d357947e71091d",
+    "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/uhd/surround_corner_br.tga": "770ca003ccf1778947ca2b14f56f3923564b10e9057f1d4c84194a1b2bcc579f",
+    "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/uhd/surround_corner_tl.tga": "696f7d4a1bf659466dc55091cf6cdfd08ab6277a3ef263117dfa20e128b242d0",
+    "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/uhd/surround_corner_tr.tga": "cc08e1fbb98b867bcfd0e0ad014ae174ab93b6747de9faab8e9a76000f3c7cf8",
+    "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/uhd/surround_edge_bottom.tga": "ece907e7937ab184798028bc974daae6be39d404572a8786e155411c3fbc0039",
+    "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/uhd/surround_edge_left.tga": "15f6b218b37a8480e1c9712ffa6d023f62ff851553a201116b0f9a684da28fc5",
+    "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/uhd/surround_edge_right.tga": "5552e6c25425dea913f6f510b404a9b8b776f696128e70dd71f6c79602608a47",
+    "Collection/AddOns/DevilForever_Appearance/Themes/gnome/Parts/uhd/surround_edge_top.tga": "2a8efa190f5245c4103d59338351409ab89a2c5d610d2029275c8044d65d16bb",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Ornaments/fhd/end_left.tga": "7c148a5bdcc8f8544f48ff4496542c23d29be3c8f318b25326b00b4a3ab17c38",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Ornaments/fhd/end_right.tga": "0008e07d1dca00b969269103fd41a1a1a76b5adabe1e4193e0b3e1de60e988fc",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Ornaments/qhd/end_left.tga": "dd3f242427f604ce7bcff7da8b0cf5cc8b7332aae6cc2a39ee42dcebb4f31e87",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Ornaments/qhd/end_right.tga": "13f8352a47e66d574d4ba7c5fc3146090626512a960ea9f4a241625a5e84d676",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Ornaments/uhd/end_left.tga": "7c7e112c3f538b27f2997388d7c5b0b98d716fc52332b558e0c623e22f347dac",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Ornaments/uhd/end_right.tga": "00438d303f851e93940aa7e79cfa9f89eef6ef3621138dee4be75c6f60d87097",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/fhd/band_cap_left.tga": "4232e09645b7b56c494d177053cfc6fb3941f3ce2029d9097c78ba18da495783",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/fhd/band_cap_right.tga": "10ecd8e2ce603798fb2af44d22807e5c576c2a316fc415724f38256ec724b658",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/fhd/band_fill.tga": "9f6dc12c33dc3657d685baa429e0d1bbe27629b248f204ef0cd2cd937a906bac",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/fhd/deck_cap_left.tga": "8a387a4440514b3b7e1b9cb3109bcacfb811fe0a332bee4427a4fecfabda2a09",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/fhd/deck_cap_right.tga": "19fdf29ad6d68640decd686735fbc31d1506f77b3a589b0ac2d4c38c1a1df414",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/fhd/deck_crest.tga": "b56e983e991cae5486ad635369c435ad936a009ad4960aa7a9229d8592c4c9a3",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/fhd/deck_fill.tga": "c78eb4ddaec96b6ce57f4a6ab754591c216965f1d2b72334f3c18280a009420e",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/fhd/deck_joint.tga": "d647820ea3d4a71de10a07cf4bb998cea15aad661b3545bc799d5df9cf559995",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/fhd/rivet.tga": "caa069a54db8b1ec9ec78f05a616b589edbb49d39a23f7470dac9ff0b793a680",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/fhd/surround_corner_bl.tga": "79c487a52be1c9936902c01cedf9f1da383e782a72ba6c55ae0bf5c6fb34bbeb",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/fhd/surround_corner_br.tga": "833a371d841ba1476606288bb8db4a373104709b9407ead40898c9727e67bdd6",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/fhd/surround_corner_tl.tga": "78892f68135ab9293b7306d33038238d849fc751696c7290377e6ec92b77d2c5",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/fhd/surround_corner_tr.tga": "bd7cdb9db143492b0d0e4153cae18dd552339b7e454da9c48724d808a693987d",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/fhd/surround_edge_bottom.tga": "84fa3ffa55c5707fc49e8f3f0c58e1e3175602ed03d2e3b5fbc0a43396447f9d",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/fhd/surround_edge_left.tga": "d16477769990b91bb964ad15fb9af59feb9fd38c3c77fcf46ac814e1f433b077",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/fhd/surround_edge_right.tga": "ad17b23d8e6116e17e9f3d72ee713726e1f0a7c1280ed695a32db33784aba223",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/fhd/surround_edge_top.tga": "c13a2d0814e21bc819c59efb1da336ca0971ec87ca6395c849f154be3a6e9e9f",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/qhd/band_cap_left.tga": "cde1cbc9ac3a8f0979846988c1f0d3ec10d66ad18b179e790948c8fa55a2de79",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/qhd/band_cap_right.tga": "d7784f741ab6dd5183826ed4072222f090309b204cad3902d1337ce0ca4e11c5",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/qhd/band_fill.tga": "ece6efdf93a9dbbe74a0ea24541fb6e5d1e6e7f3a15837c5544559c247a206d2",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/qhd/deck_cap_left.tga": "63fdff1cd47f93a0796b1b9e9a5838e95fb11d8aa74d2f29b4c1dad4e1bde1b5",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/qhd/deck_cap_right.tga": "d5c46358e718ae901a19a409f06ddd8e606a81885466c33dafbfa9c10224a521",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/qhd/deck_crest.tga": "4ab89f49fc7bb58d08a69cf659f1e99d2775b2e3f930b44adbf9f822d6a02927",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/qhd/deck_fill.tga": "399a881ca37eddbcff6edbe8dadb61e6ed52981930c12bd4930458d22f413a5b",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/qhd/deck_joint.tga": "55728cfc84fd4ce9395c78e54bc25a713d28ebce673727c6b8e0d6ff81fe9982",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/qhd/rivet.tga": "1c8da49611a603e31e729970e040c5c94e31c1ecf76742b702d69397294c9f02",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/qhd/surround_corner_bl.tga": "da6b639a98bdd7b57a0775c2a3c7211b91963d203c9c5d0502e9a95b2216751d",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/qhd/surround_corner_br.tga": "a07ab3209d35a3237e5344a79f6795c75eaf64f5d78548184a730a74dfdb28b7",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/qhd/surround_corner_tl.tga": "d5dba78053387871bcf44b585cfbc6a44de572f4a7f8bc45dcb3e5693c6aa348",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/qhd/surround_corner_tr.tga": "23402a1bbb4dde53a0ce2ed1d06399092294ca147a0ddcae2d9cae77b1b361ae",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/qhd/surround_edge_bottom.tga": "2b028dfc33d6ec9490154862cecb4a9232023cb5c27f54d1db3e084660eb2cd8",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/qhd/surround_edge_left.tga": "440d43fbc0b5058b6fda4079ba5e35b9b30c1436833288af420fd955844b36a4",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/qhd/surround_edge_right.tga": "02cffa5b96a86531f83edd240c5787df845f4dfe9d269895679ffa99e1fb06c6",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/qhd/surround_edge_top.tga": "4018c465aeff7ff5735f8d7d91247f4d146417d366e30b4e62138b4ff24485b7",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/uhd/band_cap_left.tga": "ced250657c09db61314aea71f57d6797947327b9c290af7d9dc13b86a6755ad0",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/uhd/band_cap_right.tga": "0235ef4708fe0f7bb7669b08def601b31b51603c36c5a4e3aa64c4f0dd51db10",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/uhd/band_fill.tga": "10295ebc0bcb90f82938873ada3a990390177fd6b7f3a5537cfeeaba4e688ad7",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/uhd/deck_cap_left.tga": "fa8ef4a81372502062cfd6c9efb45f41f992fac4e311e90ea52eec8fb3bf7276",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/uhd/deck_cap_right.tga": "d9373a545b7fbe19bc9f381fa81f033f567b70f66a5428f1df6604b110666ff5",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/uhd/deck_crest.tga": "742babb61e5df5b0ce01b97446770fea4ffdaf1edf1f779ae304bd46438d0f1f",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/uhd/deck_fill.tga": "ef214c3e23ebb1bdfcffdfe0380b9c7b80bd6e7cb52eefd404d3ce772c18b493",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/uhd/deck_joint.tga": "d35f32a7cf95aca862d107dc916c725d42292167ac8c39daba930fa88836c453",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/uhd/rivet.tga": "28f9ab2b7bb0503769f14833a029155f47eaf60b72a2c8213832596b0e4ae86f",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/uhd/surround_corner_bl.tga": "e4ebed2e1164a34b27f1c18e061936d7c8cad092b188096b68dc5e954531f835",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/uhd/surround_corner_br.tga": "202432fd998fd57f7fbe93b770ca163c5247e17b9d41d33bb7cb9ef9b8906c4e",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/uhd/surround_corner_tl.tga": "2559a59061936149cae1d515c43523017cf8830901664c6862c6b71538a28b03",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/uhd/surround_corner_tr.tga": "2f711fec129e10ec0784ccbf99260425982338a9f6edb7054adb9d8901c38bba",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/uhd/surround_edge_bottom.tga": "0305e3d3af469ae61be114056fcdd061c990e9d905fb02b38366c3eda7db9f52",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/uhd/surround_edge_left.tga": "305a4e0822f001f17aa1fa24c2a2d1be16a69e5ea8fd795e5874015cba2e7ea6",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/uhd/surround_edge_right.tga": "17538c62b9eb74cd5afb630dc71bafa2e24b4b802d0d3e2bf2ba351db30e4121",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/uhd/surround_edge_top.tga": "7124ef690c598d8c2a582925ccf7be1c510b18a955f3a80deb8747c770e5c065",
+    "Collection/AddOns/DevilForever_Appearance/Themes/human/Parts/fhd/band_cap_left.tga": "d1b9a2363ef151a99cf9f20785d9067e83d7739db36f17daeec89824749943d1",
+    "Collection/AddOns/DevilForever_Appearance/Themes/human/Parts/fhd/band_cap_right.tga": "4e8089f3673f738941b761771a32c4c0343b72fcb118f9677992d7aeb83a932e",
+    "Collection/AddOns/DevilForever_Appearance/Themes/human/Parts/fhd/band_fill.tga": "b3de3101d5a53786537c6909567360e669eb1cccd36b911b86cdf945b1350079",
+    "Collection/AddOns/DevilForever_Appearance/Themes/human/Parts/fhd/deck_cap_left.tga": "38a2ee84e604cd00c155b10f2f730555dba12f3eb8fe97e42cacaf83bdcaed7f",
+    "Collection/AddOns/DevilForever_Appearance/Themes/human/Parts/fhd/deck_cap_right.tga": "0183131625c0bfd7070ec56858681c604c5acdf6b2fb28a3d6dd5b279c920adb",
+    "Collection/AddOns/DevilForever_Appearance/Themes/human/Parts/fhd/deck_crest.tga": "fef6ba223c78b6bef3a9535f6a7d5a450de19df13325f9d492b552d475e4061c",
+    "Collection/AddOns/DevilForever_Appearance/Themes/human/Parts/fhd/deck_fill.tga": "02e7b3fb7baacf0b856c45d144f2daf5eab28f4b455098b7c40bc56a8fc75269",
+    "Collection/AddOns/DevilForever_Appearance/Themes/human/Parts/fhd/deck_joint.tga": "127e466108ad24943c62289699a7e270faf66265fccdbcdc80fcd3b4a91d4dd6",
+    "Collection/AddOns/DevilForever_Appearance/Themes/human/Parts/fhd/rivet.tga": "856ba58800cc42617bbb81d13d5b5f44f50509cb6b9de37b00f183f97b640b81",
+    "Collection/AddOns/DevilForever_Appearance/Themes/human/Parts/fhd/surround_corner_bl.tga": "893c522e41fa89407519be201ab31608033307e06dfe8f875e41f9aebf266bf2",
+    "Collection/AddOns/DevilForever_Appearance/Themes/human/Parts/fhd/surround_corner_br.tga": "1b532aedc7b1aaed52eb5579baf2d8a2fcb66f5a0b13dddf266bca756d5b35ed",
+    "Collection/AddOns/DevilForever_Appearance/Themes/human/Parts/fhd/surround_corner_tl.tga": "3dea3d11e49886a65178027a240f5f2cbc73ff1044bc47d243633e0b4448a6a1",
+    "Collection/AddOns/DevilForever_Appearance/Themes/human/Parts/fhd/surround_corner_tr.tga": "ac5e4d65c49c9268127f6b50f64a970e85db167c843b609ba5c0b8ea77e86433",
+    "Collection/AddOns/DevilForever_Appearance/Themes/human/Parts/fhd/surround_edge_bottom.tga": "7527bda1a3faedde7b79732736cc59105f2fc027863ef9f1644778e11cc6b208",
+    "Collection/AddOns/DevilForever_Appearance/Themes/human/Parts/fhd/surround_edge_left.tga": "8901c2bff87c70b6eb3a55aa4700117d476de6c28fe58c3252e2f9b298db9f48",
+    "Collection/AddOns/DevilForever_Appearance/Themes/human/Parts/fhd/surround_edge_right.tga": "fcbb77448567fc643ec962b7f62c681b9328d98470e84d5c5e58328aa297425f",
+    "Collection/AddOns/DevilForever_Appearance/Themes/human/Parts/fhd/surround_edge_top.tga": "e94d94f6e6cc5f9e2867bffb6aa379423814f8ca60448722c285018e1b074074",
+    "Collection/AddOns/DevilForever_Appearance/Themes/human/Parts/qhd/band_cap_left.tga": "0249714f313030cbbff0e15052f92ce5305ea4425ae323212c716416ea45ddc2",
+    "Collection/AddOns/DevilForever_Appearance/Themes/human/Parts/qhd/band_cap_right.tga": "fa4f475ee12db67a36f400ef7dca7f9ce958be2f4a2afd261b78a449f6faeded",
+    "Collection/AddOns/DevilForever_Appearance/Themes/human/Parts/qhd/band_fill.tga": "8e1f243fb165da95f1ea155bf3f812c9e0b99c6fadd89069e5da611ed9422a5b",
+    "Collection/AddOns/DevilForever_Appearance/Themes/human/Parts/qhd/deck_cap_left.tga": "7a014fd78c6058e80cfeb47995692de5585da6d75c1fabecb41fc87a0eb34bef",
+    "Collection/AddOns/DevilForever_Appearance/Themes/human/Parts/qhd/deck_cap_right.tga": "e980fca3363cea8ce5f2976afce9d0a7ace701028ff789dc8453ddd6d58e026d",
+    "Collection/AddOns/DevilForever_Appearance/Themes/human/Parts/qhd/deck_crest.tga": "b132b1e8cef85062f93951ee0b05119e78139c8e42f7c6e63fba4bd203338d0e",
+    "Collection/AddOns/DevilForever_Appearance/Themes/human/Parts/qhd/deck_fill.tga": "f12c20fb6ddce89fd06bd65eeb84cd746edf6c569be4a39eed9bb0a3769b3b37",
+    "Collection/AddOns/DevilForever_Appearance/Themes/human/Parts/qhd/deck_joint.tga": "22b08447621cb796a99a2ca8ea3f203414d77452e1ddeeeacf601037fb1dd502",
+    "Collection/AddOns/DevilForever_Appearance/Themes/human/Parts/qhd/rivet.tga": "ad32e9cf8566bdbfff7cdcdca1db7084691de6c4f06760df25ffd4cf734eb8e1",
+    "Collection/AddOns/DevilForever_Appearance/Themes/human/Parts/qhd/surround_corner_bl.tga": "767e2c2a55cce3d111b2118b5a2e0c0f3ac9b0ed88996424a248242e4b52345a",
+    "Collection/AddOns/DevilForever_Appearance/Themes/human/Parts/qhd/surround_corner_br.tga": "a0b4f5407f8607e29eb114232887b91df57f710433c9738231cf36ec231613ff",
+    "Collection/AddOns/DevilForever_Appearance/Themes/human/Parts/qhd/surround_corner_tl.tga": "f1058710a3e16e3e8acc66bc9ea4bbcb825642f4e11ffa85acd36b07a4470ec3",
+    "Collection/AddOns/DevilForever_Appearance/Themes/human/Parts/qhd/surround_corner_tr.tga": "bcd3cf44248c15491643aa269072ba137d5f280695a12ae7382cb7325ef2a3d8",
+    "Collection/AddOns/DevilForever_Appearance/Themes/human/Parts/qhd/surround_edge_bottom.tga": "33502443d3b461e5c4379ee58861d0ae4d84ad3c65a3660c3f6c6b2502e49cde",
+    "Collection/AddOns/DevilForever_Appearance/Themes/human/Parts/qhd/surround_edge_left.tga": "242d408382c9aae988052e2830cbd81d6682704af9fe70094725f647b8a58fbe",
+    "Collection/AddOns/DevilForever_Appearance/Themes/human/Parts/qhd/surround_edge_right.tga": "2abb1d4fa150c8187eec17cbb6d98eea55a7fdda20de714e69c33f2f9261adf3",
+    "Collection/AddOns/DevilForever_Appearance/Themes/human/Parts/qhd/surround_edge_top.tga": "be4a9f6d15e6aad6620502ff51b8bd84992aa5e7b2351ff9c103ac711e0f673a",
+    "Collection/AddOns/DevilForever_Appearance/Themes/human/Parts/uhd/band_cap_left.tga": "a45bc4f86d67986e9ad1672c9d766b7c825d396fc73f2c7d90ff1909e4aa7b5b",
+    "Collection/AddOns/DevilForever_Appearance/Themes/human/Parts/uhd/band_cap_right.tga": "94524d705841ceb293c599898159c2df074e40e5bc3e994c51408ab0025cb5a0",
+    "Collection/AddOns/DevilForever_Appearance/Themes/human/Parts/uhd/band_fill.tga": "216379ee9452bc84857442155821e3b66ca1d44d69757e4b0350e91972eab9de",
+    "Collection/AddOns/DevilForever_Appearance/Themes/human/Parts/uhd/deck_cap_left.tga": "6d45d9c7a54a62b6100c7e9cc9642226214d94af540d99a41aea27da25d12289",
+    "Collection/AddOns/DevilForever_Appearance/Themes/human/Parts/uhd/deck_cap_right.tga": "e4fa1f4a5f8e4a1cce98b968463ff476b1088638121855b6892c97d144ad4297",
+    "Collection/AddOns/DevilForever_Appearance/Themes/human/Parts/uhd/deck_crest.tga": "1b5fb2a39f7ae379061fdcd17061c9cc1ad5119c6e8ec3acefcc0b3677b1d695",
+    "Collection/AddOns/DevilForever_Appearance/Themes/human/Parts/uhd/deck_fill.tga": "b93384f9b73fb75ec30168f7b0eda06184b47042df87840f6c8fe22390d11265",
+    "Collection/AddOns/DevilForever_Appearance/Themes/human/Parts/uhd/deck_joint.tga": "5fad844d1167b757e613bfc7216b0930cdc6b6f88c09d7c766d495089f132b66",
+    "Collection/AddOns/DevilForever_Appearance/Themes/human/Parts/uhd/rivet.tga": "ef6b5efbc7687472a86d2240780961cff38133928c2fa515c2018b9638f9e025",
+    "Collection/AddOns/DevilForever_Appearance/Themes/human/Parts/uhd/surround_corner_bl.tga": "9340c6e8ff1f37dac0ad82377c46b4537c5407d895760442e27dce34b7ecb2cd",
+    "Collection/AddOns/DevilForever_Appearance/Themes/human/Parts/uhd/surround_corner_br.tga": "d1de0598d334795b112644cd318ac7a917c342ebb6e3890a4871a176a85bb060",
+    "Collection/AddOns/DevilForever_Appearance/Themes/human/Parts/uhd/surround_corner_tl.tga": "0d42d7e3c09726cba5378a0fff54505e05918a0b97376dd89f883c1cf56cb369",
+    "Collection/AddOns/DevilForever_Appearance/Themes/human/Parts/uhd/surround_corner_tr.tga": "80f432bdbf50efc95fe6d7818fd44168ee05871968a78323a3cd3868a18deada",
+    "Collection/AddOns/DevilForever_Appearance/Themes/human/Parts/uhd/surround_edge_bottom.tga": "f2ea35b7316b988a7e1f8bc383f353ce5f5051731ab6da3b7b59c198ec7d7d22",
+    "Collection/AddOns/DevilForever_Appearance/Themes/human/Parts/uhd/surround_edge_left.tga": "71900587cf48b57ae46b1758dc2d9514c138bad6332e718b35e689a26a07d414",
+    "Collection/AddOns/DevilForever_Appearance/Themes/human/Parts/uhd/surround_edge_right.tga": "f1f94c2ec6c4830601558c3182879b4d7e1a10ede09a8237dff890b0b623e001",
+    "Collection/AddOns/DevilForever_Appearance/Themes/human/Parts/uhd/surround_edge_top.tga": "63eec199ec96879fbc091493b471bd952bacee5c973a78fa869f6fc1469e5ac4",
+    "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/fhd/band_cap_left.tga": "230067de753af2f0e25ff43fc2d1aba3efa50d10f924ad66fad618e1398710b7",
+    "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/fhd/band_cap_right.tga": "ab98b30fa98172bc5cb3d211e59c531f30b7f1bf60e4205121fefb7d63f0a52a",
+    "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/fhd/band_fill.tga": "138ea744b16deb94e2d3e4d0fdaf08a57c61f9dff056b226beba7d719d056adc",
+    "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/fhd/deck_cap_left.tga": "cc1c1aadeb3c5167484a13a7fe0433891e63d474eb8a2c3c1cce227c6b6ee028",
+    "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/fhd/deck_cap_right.tga": "d2b4147feb3f6375dd66a2bb022bf5dbfc5a638b53f3f8def583d3d3ba997ec5",
+    "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/fhd/deck_crest.tga": "04f07829a1a32cf195338309b335a209c828fa81887761cd8e4299d4849fc297",
+    "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/fhd/deck_fill.tga": "0b142a684e48db06bb802c6c04430e00d5a7020d94183a6fb6f622eea189e6a9",
+    "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/fhd/deck_joint.tga": "809794534e2a6b0c7aa1e254eda78ef88f33d44f8114cc936d6fde1c6ea26515",
+    "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/fhd/rivet.tga": "34338ed4ff585faec99ff5bed62f0516bbf596ce3d75907c867a69b08fb2999d",
+    "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/fhd/surround_corner_bl.tga": "f5c4566dcad677dde730dbdec438ed417203881e8000b50bb51efc466a01272f",
+    "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/fhd/surround_corner_br.tga": "a18e8ac8e0a949f72c05fcbefa0e6f5ae8446dfd03ef7c3ca67765f5e5fedafd",
+    "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/fhd/surround_corner_tl.tga": "c10ec5fcdb856ba6202756b72f6deeb36b0815347c345de57617b217e98f0653",
+    "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/fhd/surround_corner_tr.tga": "78cac407a23554e7ea8a5d779625a7a512c68bff7abe0933878552762efc7fda",
+    "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/fhd/surround_edge_bottom.tga": "8e27e2b11a52ee882ae5ddbc36d9ee2993bf3e189273e85a9e12540449c68b3c",
+    "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/fhd/surround_edge_left.tga": "e02d56d2da20bc0ed8c033642e6613f05b4c86b731e78f53a208cbf6513050cb",
+    "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/fhd/surround_edge_right.tga": "19aae189ddfebd4b14740eaa185c6d473a87a5ca39ea871a54b89118e9a53d9c",
+    "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/fhd/surround_edge_top.tga": "e435c596f6648fba13170dec6e0d3cfcbad9300f7aff58a68f70bc4a14c2c320",
+    "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/qhd/band_cap_left.tga": "716dd178b414bdcc93e799edc9ee595cd143a684e5793aaa675525439c3243ac",
+    "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/qhd/band_cap_right.tga": "75e73f5e18ea9a20d46d5fb3d8970a9171828e2be60385fa6e0d452f7d7bad06",
+    "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/qhd/band_fill.tga": "009df150d8e0b46832a76473f51707ca518cfaf9533e6d55cf7b613ab3ce4823",
+    "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/qhd/deck_cap_left.tga": "f6d7c617b6c5b1bb13dcfc7fdf04c09829659f675470f0d71184c7d267d1950c",
+    "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/qhd/deck_cap_right.tga": "f5babb38fb6edfe581cd71277ea45c5f2d3abb4ff570015066f07f366830007f",
+    "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/qhd/deck_crest.tga": "d7f77cf47f21d719a22a07c9bb199c43ca30b3d59391dada6799df54af171a1d",
+    "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/qhd/deck_fill.tga": "3f08e10e21b42e8008da0e705f85fcb3d294a34071bc39e7a8f02d2d8abf6844",
+    "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/qhd/deck_joint.tga": "a42c651b291aaaad65292de5cbdce9d347f7a5bc9e1a1451a179824fe6482785",
+    "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/qhd/rivet.tga": "b67359b8fdf54841935140059370603a3b41174404e9b786a791c85ad0c0fd10",
+    "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/qhd/surround_corner_bl.tga": "a5dbe8db0563b5c61b8e4b102417026050a22ff8a4459304f82772326ff30d56",
+    "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/qhd/surround_corner_br.tga": "91dc924e7621c2723ccd09feb9920455bae2fe6900d62c44d7bdca7595ff73bd",
+    "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/qhd/surround_corner_tl.tga": "2ac28e87001e2525b7ce71964030eab910221073ac48af25214aa250075688cb",
+    "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/qhd/surround_corner_tr.tga": "d85d016b575e0f49a7dd143a8b3eb505fe111bd317420350d055ef3431ea3377",
+    "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/qhd/surround_edge_bottom.tga": "45fcb503c83996e70917912af2ac95e60312f7b8037ee8d074c95e3d8dee6aba",
+    "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/qhd/surround_edge_left.tga": "c2a084b846db1028da7d587c85e80a6756d8b101224493862ce8b1c0490721e1",
+    "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/qhd/surround_edge_right.tga": "14960726921a858cfe4b3a0cc83016d96fc075277f1f1a0f7439832c11ef865a",
+    "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/qhd/surround_edge_top.tga": "6fe528d94461470b5d3ccbd2df82993d259f779d55742f5cbbf45655e7c20d44",
+    "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/uhd/band_cap_left.tga": "8a7e436e2420f6201bdf25168bcd05810fbc34eba619d855054dad26365b9b67",
+    "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/uhd/band_cap_right.tga": "3ec46bd4aa92a2e1de59e922f37c77b99511ea82d4d51204a88fdecf2658613a",
+    "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/uhd/band_fill.tga": "1b5f91bef30b0e7b84e5865f4b314a461d8ae0b305ac1c0cab8690098e2156dc",
+    "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/uhd/deck_cap_left.tga": "ec93463ddb707131fa7dbc7a51cac4ca35df6ec00ad43b7633368888c1a65528",
+    "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/uhd/deck_cap_right.tga": "f4ca807da77ff1e0a1e94648316887612b324b67996d258b1fc34eb1babbdf35",
+    "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/uhd/deck_crest.tga": "c87c10d38644c6340d4ffbfb306407ae24f81c44adf2a203ab5bd241b470d158",
+    "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/uhd/deck_fill.tga": "910e88d206929bd9e32367bb8036102628f1f95d04cb6ee08c5f812b1f2ea3de",
+    "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/uhd/deck_joint.tga": "689d5f2799d0edc830525e66e6d5e27d15f7f49cebef90cf1bff30de906189d4",
+    "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/uhd/rivet.tga": "1d2718133ecd90c63e9372c766f6d247ef97459d4ff421a27e86fe438c319146",
+    "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/uhd/surround_corner_bl.tga": "85e9f1fab67754d77c8b380ee5c04bc5440bf92e7e33b762110188a613adf1e2",
+    "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/uhd/surround_corner_br.tga": "ed7add3fd599a23456f0208944191a7a011467b0848595e88ff1f5037777d4c8",
+    "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/uhd/surround_corner_tl.tga": "5874efa4a468382caf34e0bd534a5afbf5ac1d2e23bc1df6084c11ce7c88ee56",
+    "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/uhd/surround_corner_tr.tga": "f6370992b81d06306c2642ff0e86938d32a9de7d46ac88d07ed47322221eac5e",
+    "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/uhd/surround_edge_bottom.tga": "14999a1355f48a459e034953fbae40e067d0d90e0ef43631d43fe55b3e4ba35a",
+    "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/uhd/surround_edge_left.tga": "c82a1d085f659b86fae47405345fa18e95b6713b9551678c8ca05ae8bd62f46e",
+    "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/uhd/surround_edge_right.tga": "4c4f5c2e956472207a2bc2b400e8afd6bf040641bf530ff257cd8fde8457cac5",
+    "Collection/AddOns/DevilForever_Appearance/Themes/nightelf/Parts/uhd/surround_edge_top.tga": "739736790d674c64132c0ad3de2a44891bfeea16a391e6dfbafbc07e6138ef9a",
+    "Collection/AddOns/DevilForever_Appearance/Themes/orc/Ornaments/fhd/end_left.tga": "ab9f9f5a722e7fe554a1a9e4966456913bab5883c3e82f081feafb399b7351a4",
+    "Collection/AddOns/DevilForever_Appearance/Themes/orc/Ornaments/fhd/end_right.tga": "a955d6a60dd883a62d38fa97d637a05c6a769e430fca453f8437c0ab668f0035",
+    "Collection/AddOns/DevilForever_Appearance/Themes/orc/Ornaments/qhd/end_left.tga": "eb93da58ebce0d77c6c0054f0fd22b606aeb625baf3e089f44917344cecd384f",
+    "Collection/AddOns/DevilForever_Appearance/Themes/orc/Ornaments/qhd/end_right.tga": "e5445ab97a1c0c34a86a32ca6c6cdb2aae038d8fff41a61337791082b1c32461",
+    "Collection/AddOns/DevilForever_Appearance/Themes/orc/Ornaments/uhd/end_left.tga": "4e608039a0f83b820ab51803d206c685cbe34af6bb5869a17fbee55786f5a3d2",
+    "Collection/AddOns/DevilForever_Appearance/Themes/orc/Ornaments/uhd/end_right.tga": "34be584499a2d1d00c8def54d043dfffa9772f0f91fbebb7da9d4236ff4727fb",
+    "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/fhd/band_cap_left.tga": "47606c03f12627348d2ec3534f853bc1aedba9a2a887d2e0c22f9a11fe46d99a",
+    "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/fhd/band_cap_right.tga": "9fc2591a2f3e0fcc542f97a8ba825af6fd212e6e201f5e9460fa3ab1b1a5f713",
+    "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/fhd/band_fill.tga": "77a494be1b90a675dba6f7a7636ed818503b43fd58d8c424e28a59303d19efd3",
+    "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/fhd/deck_cap_left.tga": "53ab644584252e6a808fb606c5c6b07aeb9fa148d00279f7e977baf4d3faad87",
+    "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/fhd/deck_cap_right.tga": "466340aca132fd0ff375f1386057636e4efc00895ae0d784a6f2adef189c8aa8",
+    "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/fhd/deck_crest.tga": "aafb9e1106fa71ecd51c97e3cc3d20d25d18a90de4211661327f78c99207ba8e",
+    "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/fhd/deck_fill.tga": "1c8d71000f99c6adf9a09a6379dab3a7c7d82bd9965789e22b68b2cabf57d569",
+    "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/fhd/deck_joint.tga": "8454c14b26e956c72fe99f5fd047d875982e49ac696614cfef3c098a99010fac",
+    "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/fhd/rivet.tga": "41e2dcb0b7559dbb29b23d902c035a4a4383c7709a80793b96734af18d6447d4",
+    "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/fhd/surround_corner_bl.tga": "aed98e5fac482591a2400c8e5c991b59a67d4e9ca9b7f1abeae5e1bf23709b31",
+    "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/fhd/surround_corner_br.tga": "47834f40e2f21a4e05e375d57e75b86240ed819e8254900e5298147450e6e892",
+    "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/fhd/surround_corner_tl.tga": "50f6dd385945c60769f2ac620db5df03a1853a89728241265d6e569064537761",
+    "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/fhd/surround_corner_tr.tga": "151ef17224b2f48ea4bf0f607da3c650ce97e2b463d25cdb3f3ca5d87eb18ee1",
+    "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/fhd/surround_edge_bottom.tga": "8f346a579a9bd48e3bd0695d884549ba0be11de1d11e7fd36ddad3a7aee6b97e",
+    "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/fhd/surround_edge_left.tga": "ab0b570cef5b7bc3cdf96b1c9b53b763d8bea08d0755dc14eb0e1f851ee8cb87",
+    "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/fhd/surround_edge_right.tga": "121c224ede8daa8c9843f6d747f693bc632251faad10dd3395368f558c5511b2",
+    "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/fhd/surround_edge_top.tga": "ae01deef488f62e3dff77a65586ce5beb4bc79f6cd871dd07008f28d24dc8786",
+    "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/qhd/band_cap_left.tga": "38c09ae207b1a1df14a9d2a2ce49c8246f73b6761d3dfc750ade3d86072b89aa",
+    "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/qhd/band_cap_right.tga": "2f8f4af87629f985acfecb650c593a24687259f52a7646b53d2f79da2bc45534",
+    "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/qhd/band_fill.tga": "47c7eeacb7f6b9ba903078209a663dfec0fa1bb47884957d1ae6d820c36e9356",
+    "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/qhd/deck_cap_left.tga": "16e4ff4f8b590bdd8caf05ef1d6bb13f287c210b720783bd2bbf0ce6b335726b",
+    "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/qhd/deck_cap_right.tga": "cd2f922758b30d073efa9f96a5f903f00f758151697cf95f1011767425bb9e3f",
+    "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/qhd/deck_crest.tga": "42c2a1dc561f47b5598cc9d9842144db5b89b4b022d81e64f78caebfdca7d757",
+    "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/qhd/deck_fill.tga": "251bda625c8c36abdf4be47bfca46e54487d8c38de73e4729977b2b0d793b4ff",
+    "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/qhd/deck_joint.tga": "ea3408e5b09150d779c8d15a0fa93fcf0796b857ae82ea772f2e4214e9fc1135",
+    "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/qhd/rivet.tga": "1f9963129b2aaaa36a937251a44adbba16c687be8250e09c78e2801a47931794",
+    "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/qhd/surround_corner_bl.tga": "c837bc1e358326ece6e1cea8f9f5758b8247f9d0540d405eb1b6be31996afbba",
+    "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/qhd/surround_corner_br.tga": "ac850ed22516a3c0921a3feeb5cea5fb5362fd5dae72ef8ebb6a862d57e562d0",
+    "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/qhd/surround_corner_tl.tga": "675d99d3ddeb8f7a0b02873675b33e60dc129a585e5ef31759531de3869de961",
+    "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/qhd/surround_corner_tr.tga": "77aca2aefa1aad78e421e8c41c69c4dd0740e1eda74a48ce1e95b4496c25e4df",
+    "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/qhd/surround_edge_bottom.tga": "26d9a1dd0db58437300c465ca9caf3a8cfac7cb723556bf5a6722a3fe8b26625",
+    "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/qhd/surround_edge_left.tga": "1f3bab9a6ee63ba13a886f060b2ba86bed3405a10f6067841e50a061f1bbf2d3",
+    "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/qhd/surround_edge_right.tga": "4376ef86aac46b285c5864214e299791a9ef794c557c3af36d8de51a658866bf",
+    "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/qhd/surround_edge_top.tga": "070b77dcdade19388d2ab6340ac06a5d1fede448aa9c38ea5f256ad9acd81a2d",
+    "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/uhd/band_cap_left.tga": "19d4e924ceb20c3d417810b1b0c1efbb70c46058cb3a363bd6b78f68e60abb1d",
+    "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/uhd/band_cap_right.tga": "7f0ac75af12e020a0cd5abd1c3d71f6d3a9b25115318b4ea5603c091048cdb78",
+    "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/uhd/band_fill.tga": "a103fa5742cc0ef21f26e9b17bc8b18179265c9d4a4131bcecabfaded03dc03a",
+    "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/uhd/deck_cap_left.tga": "3a8bb97edd57225d88f6bef2b25bed9fa040f2da517dae6bec51b16f6fab9f63",
+    "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/uhd/deck_cap_right.tga": "f52f717e5f1884806ce6eebe45511fb504b9164038de15d2796e5fd7d72c5e85",
+    "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/uhd/deck_crest.tga": "258c33d4fab07fb8e763fc99d100a43b0c2d320dcd3180be21e2f6a5296accd3",
+    "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/uhd/deck_fill.tga": "ff3c31fa2edc55983f6745db53142067a5a385d4884bf95723106819befecc77",
+    "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/uhd/deck_joint.tga": "b89d669d0a8e686e2bc1446c6c09d8637a90bd404fad7b5172933dc4210ae657",
+    "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/uhd/rivet.tga": "900053beff0e6d059e45a5d54ea1fb753eff14211903e561777b61084ed8ed63",
+    "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/uhd/surround_corner_bl.tga": "1619b0d6f512932dd656605e776e99e2233865ff5b0403a63a22718d9220ec07",
+    "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/uhd/surround_corner_br.tga": "ca2fe24edf2a5de167e53863b4142e0d50025d7265763b1d32fae0233752bc7f",
+    "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/uhd/surround_corner_tl.tga": "796db11edd64bead85a31c97c8f3c9bbc5dedd402c537a2cc08cc5a62cbbfa5c",
+    "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/uhd/surround_corner_tr.tga": "55f127b037156bf4ed57fc77c34a7c3d264def62c64e16176acad96de0337174",
+    "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/uhd/surround_edge_bottom.tga": "5ba1a864c16e2aef01d61684e3d80d96bed3bd6012c2bc7042790ca794e30e5f",
+    "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/uhd/surround_edge_left.tga": "ce927b1def7f132bc4aaeb1cd82cefc7518c365b10db48f50e2b074e249699c0",
+    "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/uhd/surround_edge_right.tga": "2912f76149f7e4514f00031942b39f2c23a0f0d306170112321e58e76368fb7b",
+    "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/uhd/surround_edge_top.tga": "8f2044eb9479aafe7b1d5a9b7b6cb7b5a3929c5ac68ea0045d3667996cd7ac30",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne-horde/Parts/fhd/band_cap_left.tga": "d6949ee41e77966ab1d21b06be62b2820a873eae6a253154f3df72ddf1953f1c",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne-horde/Parts/fhd/band_cap_right.tga": "5edda8c7a3f5675e3fa4d04ea76547b5bda6b72c4c56edf944c1b762f7eb77c3",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne-horde/Parts/fhd/band_fill.tga": "fe43cd60c2d0dd3efeaf39235b0b1b05f7290e423eaa065dda32e7b05b74d486",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne-horde/Parts/fhd/deck_cap_left.tga": "53b159ccad7f626b364465f7ae0cbafc6c44f4ea1e35781b5a509739d526b40d",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne-horde/Parts/fhd/deck_cap_right.tga": "042ef6884f245213458b23025a13603e04cb6c2237f5fe76da2ef4450847e230",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne-horde/Parts/fhd/deck_crest.tga": "a6812584f7261cc66d004397675154517695aba5741eb03fa142582d78dcfb09",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne-horde/Parts/fhd/deck_fill.tga": "18c2d7ca883c551d2242a9de051ec6455560399732979b3450bd7678d11ade47",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne-horde/Parts/fhd/deck_joint.tga": "374c4ee5d8bf3203b1b19f403ede0c7c9df8354848cd2454a3b5e19307bab452",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne-horde/Parts/fhd/rivet.tga": "08209907b4783c389e7efb20fc1fd94dc52fbb13304f38bb26edaa15015454f2",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne-horde/Parts/fhd/surround_corner_bl.tga": "2da3530bc4e51fa478687949ef5f401ad63171f3ea15904d3245f677a854741b",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne-horde/Parts/fhd/surround_corner_br.tga": "37b578a3e2c79e56340fe89957638103dd05d5588c20e60e791c2b359883bda3",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne-horde/Parts/fhd/surround_corner_tl.tga": "3798fb269db1767f42acf70cb8fd790b504f97a38b651c6ae5c3dd066dbdd8b1",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne-horde/Parts/fhd/surround_corner_tr.tga": "5d09b9ea9b9ef8db6e9d8968c338d2fa576a3326b6549fc90d24383d6f32d357",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne-horde/Parts/fhd/surround_edge_bottom.tga": "d309d9c8ad5629e1d38cfb9f0f663dd8652857f0e2224163ecd3afbeaea1603b",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne-horde/Parts/fhd/surround_edge_left.tga": "c9a4cbbeec8c6bd293308403bcab4b8c4880bdeda67acd6fcbe3434e23efe7c5",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne-horde/Parts/fhd/surround_edge_right.tga": "02b95cc172d2aeb7659eb6ec5ae65dcc857b07cf2840efa1779c27caadc96bc8",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne-horde/Parts/fhd/surround_edge_top.tga": "e23af5cca905d76584b5ab0f505113e1bfe9e11b2dcb6092cdf5cfce3c7047aa",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne-horde/Parts/qhd/band_cap_left.tga": "589c294af428b0eb3c06f4308c10975ad7d6e7df3cb5bae2092fd9adccc6df05",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne-horde/Parts/qhd/band_cap_right.tga": "fac7dd50e16ab1cd8b19aa30ce62911a71b296e846a4466e6fa255b2d9b431c4",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne-horde/Parts/qhd/band_fill.tga": "a6d398594c61d5f354b651354bff7381d91512064c705f06c8ea47b8a48596f1",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne-horde/Parts/qhd/deck_cap_left.tga": "a87128963a33ca97f16f73efcba4c91d18c30e2a0e28db0e9691f49015b5c22c",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne-horde/Parts/qhd/deck_cap_right.tga": "ebff9273d86f68a6fe8a6a899fa750ebfa125fa60113eca86c60f1b9f2d635d8",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne-horde/Parts/qhd/deck_crest.tga": "85db73df738945f438a822c83123de8aaf3e19ed93c1e95848dfe4cae8359f34",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne-horde/Parts/qhd/deck_fill.tga": "f1253dd06fab6ec63a7c56ad173c679ef2f37c8dec05966f057d7411ce7dfdef",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne-horde/Parts/qhd/deck_joint.tga": "41f2e4bab631e294580c6b3523070a25842c19217045b274c451599790955b3e",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne-horde/Parts/qhd/rivet.tga": "5af999126f692767919302d6c2efb9d21b4850b258de58fa9974f9bceec85261",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne-horde/Parts/qhd/surround_corner_bl.tga": "a8aeb478914603af7ec1a7b6ead07e97319b6b4b93e66bab31e5b7e43046536c",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne-horde/Parts/qhd/surround_corner_br.tga": "2e0703c67d1a6f6f97287a9d04d8239e70c63bc1910433f0336a992a01fa8833",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne-horde/Parts/qhd/surround_corner_tl.tga": "75a41712d90f956f16257690f5def16192086e16e41389fa0b237dc2050a6220",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne-horde/Parts/qhd/surround_corner_tr.tga": "cb0ec80eee1d3e2f6cd259c66336f7e91cbd735dd2c2f1f6777b02a34ad739bd",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne-horde/Parts/qhd/surround_edge_bottom.tga": "1c8129e9c1eae52f5d3dec052477613e349e5ceb9cae700acc69245547dadb96",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne-horde/Parts/qhd/surround_edge_left.tga": "ea62e83d8a9012f9170c0ef5ed4ab4a2612d24757f444111c9011e5ce13bed41",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne-horde/Parts/qhd/surround_edge_right.tga": "5d800ed28ad4bf9a85fc8d7cadb003d19d79b8513bf71632b1bbe1aba24fb180",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne-horde/Parts/qhd/surround_edge_top.tga": "450d823772695a5fa78201466ffde926f818540393213262b3d4a55295448194",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne-horde/Parts/uhd/band_cap_left.tga": "1d16494a03ef8e5b9f20b0df361ffe46ae70ccddae5d8d6850d0bc1e14b178a0",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne-horde/Parts/uhd/band_cap_right.tga": "6c418ee4fd86ef40921a40b6e36d26506cf04de1a05c16a63e57bb8018c98827",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne-horde/Parts/uhd/band_fill.tga": "095f917a88d327424c82ea9a962125340e866f8b5f9b4ac2c0edaecdf1eabfb3",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne-horde/Parts/uhd/deck_cap_left.tga": "b780dbd71d9fa31139906965b219fd772a6b6784e608660cc0804b7cc6f1e5a6",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne-horde/Parts/uhd/deck_cap_right.tga": "abb7241f881670149fdc5d605af0615b3ad23b0bdeff88c4bb1bd394e425f22e",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne-horde/Parts/uhd/deck_crest.tga": "54ec905b42392c2ef0cf994e16d64e78ec7e0ed13efafda65bd04b90a88d21b8",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne-horde/Parts/uhd/deck_fill.tga": "19a4ded50ff077667fdd693bad141283fc4541f3b1a9cd96f6de2affead74ce2",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne-horde/Parts/uhd/deck_joint.tga": "776ba59536584bad7a28321bcfcfa37f166f65cf8be8a41593505e04c4d8ac04",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne-horde/Parts/uhd/rivet.tga": "51121accc08c2e52c1cf7f83662d2352311660ccb4aa993e8097574585b0089c",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne-horde/Parts/uhd/surround_corner_bl.tga": "3dc4d421b58e2c0d1cf1f7a5858a19bd640cf420d17bcffe14b6fdfe7b7c4165",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne-horde/Parts/uhd/surround_corner_br.tga": "5469a8eb4ccfbabc8cc4582f002d73a2569bea91696563a1672dacd97e978eaa",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne-horde/Parts/uhd/surround_corner_tl.tga": "021a9759bf5ed9c3bf53d1de473e414052a0a633b8f75973d0fa337d1a775410",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne-horde/Parts/uhd/surround_corner_tr.tga": "41096c69dc01faf78bfc005f43098f479849969debf6d22f9761aef0cf42c82c",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne-horde/Parts/uhd/surround_edge_bottom.tga": "ede598de14b51756fb4ff0ef461d07cc87ff309ef3a95926644d99e3a8063068",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne-horde/Parts/uhd/surround_edge_left.tga": "3fd492e10f611f9ec3b4aa74d595457341ce8dca3fb757037699b0f4dddc1657",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne-horde/Parts/uhd/surround_edge_right.tga": "93f34221479f0262daaf630121a9755472b165b7d21f9c72977de494dbd833f1",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne-horde/Parts/uhd/surround_edge_top.tga": "16bac9fd03ae4acb1aa99e39e38d5643f19d1605d2616c5d1faf8f80418530df",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/fhd/band_cap_left.tga": "17b3125ed945573085d4e6f170df3261cb624c24628cdd57cc8b2e0bb46701be",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/fhd/band_cap_right.tga": "2247e23c06bd4ec251062cd1bad4717fa15522af18d1bd511699ace75fcf115b",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/fhd/band_fill.tga": "1eecef75e38798e5b4fbc6b6624e98eac1902585f92cd854ea9f5a09fdb2bbf0",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/fhd/deck_cap_left.tga": "4ca1573f80371565a4db26e11fa41c969e076592bf03bf8e7cd4fbca2e115014",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/fhd/deck_cap_right.tga": "09ac437f7d70e26096e516f22c7a92b87ccb38fb878b96e6639807b5c88fa522",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/fhd/deck_crest.tga": "a6812584f7261cc66d004397675154517695aba5741eb03fa142582d78dcfb09",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/fhd/deck_fill.tga": "3139ac1291c60f00944c852fff8a0781754cb7b1763d9c888d0695bc6bfc3d81",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/fhd/deck_joint.tga": "5665a4528861eb37139b54c0c6b536fdc8f384143cb8b30e0ea13ee27823e0ce",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/fhd/rivet.tga": "093456b5b4ca4f48ff245b93927a70cc5e9a91b31a1ed3e8ead2e2b9b27f0b4e",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/fhd/surround_corner_bl.tga": "5433a20ada972a2e9e0b1f3fca084be4c6a5cacad7c4dc27bb196db7f7aaab51",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/fhd/surround_corner_br.tga": "924b0a4a5f913a02af15b9454b4c4c35f7a863760fb0248350c7f1d6df4f7209",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/fhd/surround_corner_tl.tga": "ea67d717e9d8cfa77e47e1010a74c427c70480dfe43b35e29df8cfa9b2965768",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/fhd/surround_corner_tr.tga": "bcb7df6b70788289ea7af34ed994bc7fab7687c3caf2fb42571bc444bbff1e9c",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/fhd/surround_edge_bottom.tga": "6de85d4b99064c78e3e453a588af74e11609dc274ab1e3c5834ba69b3e877417",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/fhd/surround_edge_left.tga": "61252ed3e593dd5d8a19d019f12a9ed7321135c172f5abe6d21613b41b2238b6",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/fhd/surround_edge_right.tga": "fceedcbdc2cf1a7ea2eb39efad0861286b88815e41f38bd60c9d39ef7b9d598c",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/fhd/surround_edge_top.tga": "6d8468a112e182539b337e6fffa4ba55bd2e98f2ea8e18ac081be0fb903bb901",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/qhd/band_cap_left.tga": "6339f6bae267c1b79b2743cb92e2863750b0ae985234a584c3e83e89036c8005",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/qhd/band_cap_right.tga": "d7025624fd9be55a65edbf239149253187ece2e55a411e2104f81fcdad5b276a",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/qhd/band_fill.tga": "b041ee68b7830b72582af6da854dbd8b0adc49f9f3f976f64805683f0c04f522",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/qhd/deck_cap_left.tga": "445489272355f61dcca5c4be8df7c79956e6dfeb5bcb4c0d9b6f60538061877c",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/qhd/deck_cap_right.tga": "1a0b293fd60defe4741d64e4e554c6914cf545192ebcdfa4c8ee41d39bcd2ff9",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/qhd/deck_crest.tga": "85db73df738945f438a822c83123de8aaf3e19ed93c1e95848dfe4cae8359f34",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/qhd/deck_fill.tga": "5170252f0434f87ac5cf08fddb110b87ea9115547bc1f88081fd2b6830f28aec",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/qhd/deck_joint.tga": "ddca9a88e3c957618e51b86a1928d3fd677123a4b5e64a685aab4d4f3ab6551c",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/qhd/rivet.tga": "1e9e3d064f2223f3ba3e381423b116aa38d13640601b6419a4c320c37e2de966",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/qhd/surround_corner_bl.tga": "b51ff10af7647e52e4930a2943953638215b76c24011dc7e1c128765a591add6",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/qhd/surround_corner_br.tga": "52611edd37c2c939da5b8cff82374cdb5146072c739074c2941a8b0a8e7d584b",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/qhd/surround_corner_tl.tga": "f5188a0f66db902c582c199a5b91f21952797908c09e3812c02834dad4eacebc",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/qhd/surround_corner_tr.tga": "2092575451787cadcd2c17c33091781d8897e27c710aeff573f41a0bbde33f97",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/qhd/surround_edge_bottom.tga": "84420d42aff89c1a5b1ff05c10652c2fd008ed9a39007d257cbaf95139f04323",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/qhd/surround_edge_left.tga": "6b2b43697095d3f5875b0c6df78ea5236245a57a7e90aa6b78efd5ed039d9e19",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/qhd/surround_edge_right.tga": "13ddfaf055f37268c4650dc3987cb1bb3a63c59a5a9cef8daaca028747eaf22f",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/qhd/surround_edge_top.tga": "d4f79bfc3846cc4a5c4300e9cadf5e0794327369a9a91c75cd84b1b6b62cc056",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/uhd/band_cap_left.tga": "16a737a97182648b6162947159b0fe4e264ba7f2e1f4effb2488d86ba113912c",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/uhd/band_cap_right.tga": "18c9c0d73fe30f9d670a1e3a50527aad147a48ab4ab74b28d2edf3645409db9d",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/uhd/band_fill.tga": "0bf16a4e30a7d8ab23cfb8291b4dc81eac9eba5e09348870a3bac1d57b1c4452",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/uhd/deck_cap_left.tga": "55fd6a181655e529dce4733f392cb151efdc2a5785b250b7901f2e14d1bd5ebb",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/uhd/deck_cap_right.tga": "080f4b79dfa61c817fcc2f8384960570b1ecc4b938034e50ce7fdf19f4468890",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/uhd/deck_crest.tga": "54ec905b42392c2ef0cf994e16d64e78ec7e0ed13efafda65bd04b90a88d21b8",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/uhd/deck_fill.tga": "9ead11d849df3727e22a01201854e81b3b7f370e281ff26a24d449d6dc351495",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/uhd/deck_joint.tga": "62b30924687c8fb7aa5dfa9da05a81d17c0b0cdd2766d3e3c012fb8a658a5f15",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/uhd/rivet.tga": "ec4317b92c396481af7bdf80ea6e8ec0b4e4ec7634b9f87b29d404a0077115ee",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/uhd/surround_corner_bl.tga": "6c89a23ec510c07c6b13e4c649bd30e3b1cd502f196cbc54d463673a5f7e29b6",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/uhd/surround_corner_br.tga": "f63baf2734cf05252dcaa313a83d55110a956c3f2fb7f30da11bcf53ca252a70",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/uhd/surround_corner_tl.tga": "463a69bd7291d7aa0aab161fb786107fd22d30406c3d47e463416b0ed13ea716",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/uhd/surround_corner_tr.tga": "0ffbd50c78f429c61cd55654f46faf9bf5455a75d085c8414c467ea71b570f4e",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/uhd/surround_edge_bottom.tga": "7ca629b0be67dd29aa49acf2905859e9cff16801e5bd5a3a1c18579b5177c1b0",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/uhd/surround_edge_left.tga": "6c312a4a14d3695626d0c9843bee6c1b3da34d436578ca0ae651a5a600bf73c4",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/uhd/surround_edge_right.tga": "9e5c3ac4556e60703765ffebf01706d32282f929aca5f68aac716e41a6b7a80e",
+    "Collection/AddOns/DevilForever_Appearance/Themes/skyborne/Parts/uhd/surround_edge_top.tga": "cb20fe24ddae8d02e6aabeac9c461cd08306973357cb2909a741f509ca7c21a6",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Ornaments/fhd/divider1_top.tga": "640fa760ac64f3a683bd67e33561544a73d9e8222b0a65468375e24eec716b94",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Ornaments/fhd/divider2_top.tga": "640fa760ac64f3a683bd67e33561544a73d9e8222b0a65468375e24eec716b94",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Ornaments/fhd/divider3_top.tga": "640fa760ac64f3a683bd67e33561544a73d9e8222b0a65468375e24eec716b94",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Ornaments/fhd/divider4_top.tga": "640fa760ac64f3a683bd67e33561544a73d9e8222b0a65468375e24eec716b94",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Ornaments/fhd/end_left.tga": "240e4cc7888bd1ceb44642b77b177f277831db4c75bb6431702d57d20793e44d",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Ornaments/fhd/end_right.tga": "99a8e84f1fa9db1025fcdc3a79b1233e08d0692a084301cb5addb1fb4cba858d",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Ornaments/qhd/divider1_top.tga": "0df58d75f2c89794145dd2c393f29d718dcebea5c52955a1c9892a394bdc6ea5",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Ornaments/qhd/divider2_top.tga": "0df58d75f2c89794145dd2c393f29d718dcebea5c52955a1c9892a394bdc6ea5",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Ornaments/qhd/divider3_top.tga": "0df58d75f2c89794145dd2c393f29d718dcebea5c52955a1c9892a394bdc6ea5",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Ornaments/qhd/divider4_top.tga": "0df58d75f2c89794145dd2c393f29d718dcebea5c52955a1c9892a394bdc6ea5",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Ornaments/qhd/end_left.tga": "f5ec525543411a72fe4cd84faefa03752518881794445524e29734c5e2e8e86a",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Ornaments/qhd/end_right.tga": "b56e05e2bada3428627bb49ad9f02f3542b076ca185062bdf2a7c49bb078cbf9",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Ornaments/uhd/divider1_top.tga": "4cfdd45f7e8c551beeaa45a343487139cf5e55dd8cc2e0a46a0d10bc0cb81232",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Ornaments/uhd/divider2_top.tga": "4cfdd45f7e8c551beeaa45a343487139cf5e55dd8cc2e0a46a0d10bc0cb81232",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Ornaments/uhd/divider3_top.tga": "4cfdd45f7e8c551beeaa45a343487139cf5e55dd8cc2e0a46a0d10bc0cb81232",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Ornaments/uhd/divider4_top.tga": "4cfdd45f7e8c551beeaa45a343487139cf5e55dd8cc2e0a46a0d10bc0cb81232",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Ornaments/uhd/end_left.tga": "0f54f86c83ff4c2fb86d8a06f996e112035921adfbaaa09d4b419b94f0fd1c43",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Ornaments/uhd/end_right.tga": "1ac7563ffe59f39a586161f818c0e134da279d2f3b9883b9da9b99f3f98b5435",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/fhd/band_cap_left.tga": "923dc7af28e69b8e8114badbcee5e92e72a766c8b1c8e6cf6a6cbfc7dfe744a2",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/fhd/band_cap_right.tga": "4eca21951d791fad944127b46acf43a8b7ba1840575e1d601da954ccaca77fe9",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/fhd/band_fill.tga": "d40edd2665b205822bf61571cb5ca106e2d5776bfbaa4829da61d0152766b64c",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/fhd/deck_cap_left.tga": "3f815b1b746922bfe375326afcc957ab4d8d85ff37bfae415d5d7e74722fe4fe",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/fhd/deck_cap_right.tga": "c55ba6aebfeaf9e8d37284cd1be3ff820a04d6c2b9ad901d0ec7c453ede2735c",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/fhd/deck_crest.tga": "a1e7737a6e7af84cb9addaed9433af1ff15035e9ddc336a8b645fc1a6a9fe1ce",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/fhd/deck_fill.tga": "e612a002a210afcbd89712cf4f2de8da85ebb3ff35e40786eb69005e1c58c63b",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/fhd/deck_joint.tga": "402f59809941a554d6da83217c46f72b93e1b9f076dd4cc914cb2ff987a1b50a",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/fhd/rivet.tga": "66cba4b11fe6b0b614381ba865eb09a52790e08677eb7709d4a319d371fb0118",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/fhd/surround_corner_bl.tga": "19af18e1b9e3e4043ea18774ec36c62177ce4bc4b3085209157334a30bf0b14a",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/fhd/surround_corner_br.tga": "775d57854a23b7d37bec66322ebe00de5a939e7801eb884013a8346a1b3d6761",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/fhd/surround_corner_tl.tga": "31ca084b95d37c5c86ab2c1712cb7ed567ad31764a9e754c0f9b8400d392d14a",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/fhd/surround_corner_tr.tga": "73a11ddb7933fb8867f3bf8f8f43a655dc39e2809c6ad52566a46bcd0e5fbdc7",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/fhd/surround_edge_bottom.tga": "953ad2d836397fba4500ebbacfbe998f06832145b58eacb7fcf8dfb02c577e18",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/fhd/surround_edge_left.tga": "53f6e335de72e686b29c672e54381d1e6eb0ce431ce8fb56f1e6985ce88f84fe",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/fhd/surround_edge_right.tga": "09dcff40f6c0b8c33e99ee3e7baed30ca9429055afa77014783dbbbc4e94239e",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/fhd/surround_edge_top.tga": "746fe4ffc25d29f3a76bfff6177f8fa9561f6da5107481db88a8f4fefa171e5a",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/qhd/band_cap_left.tga": "a77ec888d460a48cfd2b66596cff1739fc509f3d833fbf0d760501c8a5b8aa94",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/qhd/band_cap_right.tga": "a77ec888d460a48cfd2b66596cff1739fc509f3d833fbf0d760501c8a5b8aa94",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/qhd/band_fill.tga": "5c2f8c5f203e366d559f21cd397f24652ed03d7fed25d5b7b68439e90441d390",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/qhd/deck_cap_left.tga": "207e27366b5ce427203f34b06ebe9359b5a7aff15a6234bffe6418f78c8afab9",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/qhd/deck_cap_right.tga": "e093cfb577a10ac5526c199f064153a6523cbe710e114765e65ebb423fec5123",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/qhd/deck_crest.tga": "099c8533b71b2ab494610b4b85564c1a584404c88669f1131873c4658405100a",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/qhd/deck_fill.tga": "64350aecd410203605bc1d291a1e666f00497397f65f8521e0b54c126757810b",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/qhd/deck_joint.tga": "9116a81720b995fe2d278a97f1ac55550e47e74323bd646752fac2620ee739ae",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/qhd/rivet.tga": "931355658e40b0731f501ab383d07a85268a188b090218399c9cca4fab4b60e7",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/qhd/surround_corner_bl.tga": "e37f9fc790196735e217e1e953b81e8ee16c595c91ed68884d5083db283b6eb5",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/qhd/surround_corner_br.tga": "6e2520911fdd767ae7f743df6e45a1cd7bab45d2bff2d84108fd6f8db67a45db",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/qhd/surround_corner_tl.tga": "93ce2677cf880c287bb46db272cd4a512eb62c7852f0655fc734c9787e38e353",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/qhd/surround_corner_tr.tga": "9fffdeef230989ab67f0bf964c87083c168ad3a2d5ab0eb56576661ac433cefe",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/qhd/surround_edge_bottom.tga": "93ca7485b769ce7068d2df0bb3032d6e49ae9ec7619e83807942e33a52844a38",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/qhd/surround_edge_left.tga": "991d17766ad25ae80c78ce5c15ea8e621c8e3743e53d0bc706673c065c96bf8c",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/qhd/surround_edge_right.tga": "04d1dfcbe54d8bd399ae244a0fb4400efa50429cadae54fd33551c41500bbcde",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/qhd/surround_edge_top.tga": "c986e90582ed7d08f9e538087b49175223328d5abde1ed4a7b453feb0d0a5c2f",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/uhd/band_cap_left.tga": "deb2ad995c5cacd73eb34f9a5071d4896024251416040daa32b7fed2e1f255d8",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/uhd/band_cap_right.tga": "8fdb478e104847c76af8d6e6b4c98cdd55ba1fc5dd5ae769fe6757075526076d",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/uhd/band_fill.tga": "eec197366e45f9a56e55257effc13c35838b19025631222e9d76c104345f9e5b",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/uhd/deck_cap_left.tga": "e3cd7c3fe5da29f09e0936c5e00e0d437e92edd3e315c5402640b20e7bcb67d3",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/uhd/deck_cap_right.tga": "2abc217495569dedc6775726e2ddfffcef48d93ddc9bbbaa940a7662d022d6ce",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/uhd/deck_crest.tga": "247877ff598fadd27fddaf8d96e5a19cf1ad6a9bcfcbc9f02e9a4f792337e419",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/uhd/deck_fill.tga": "bde1b07c89b68cadca55a618004a18d4a8118ca83616bb5dfb2c6030648be6d3",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/uhd/deck_joint.tga": "6be4487e301c25c8f0c04e20d6244100f8b7aa0979405c0b30bf35643422c627",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/uhd/rivet.tga": "8802a343773abedbe05b9a85f2627ee487f4c08b381f322f23a94a779675c5dd",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/uhd/surround_corner_bl.tga": "20dbd16f202b9620abf841e8e4f6250b58cd947a93d369b3b0045cf91e4bb90b",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/uhd/surround_corner_br.tga": "236c33326564bcd9548ae471159f901a37f7cb721307b32e68bf83fa6263b410",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/uhd/surround_corner_tl.tga": "0f877947b0c4107ae2ab235e285da00191313bcc01b99d947310cd087b71bec1",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/uhd/surround_corner_tr.tga": "a0917b37462432e1fb2c876eafd05e7d79f1da45444e4b89b8e6348c194b243b",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/uhd/surround_edge_bottom.tga": "729e0ce76b1f8f9686fb2a4da385e22cb7a22e9784f2eb6c2ca5220c5616b450",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/uhd/surround_edge_left.tga": "3b7da9c3da797e3fde3658122aaf3eff5e200822d1df19a6c4aa14718f1d7fb7",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/uhd/surround_edge_right.tga": "f2d22ffd2afd7842d845a738dc96bf6d3786f630499eede836324d76be7c3654",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/uhd/surround_edge_top.tga": "e9ba205a7d244601aa061cde40e02f206e1614a08a93b33f7da95d1cdadb9f63",
+    "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/fhd/band_cap_left.tga": "f9ae49d5d7634d721871fe23b2665c833893feb231a5f72710e7a5a64a73498e",
+    "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/fhd/band_cap_right.tga": "05439ae1ed6cbed426e900f41e6dccfc768ce00eb16cb4f740cd02f6a6303885",
+    "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/fhd/band_fill.tga": "ffd305fb8862635340bc03fbcb8b4fcafc8a07d0bec7b9f1c0af880dce1fbed8",
+    "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/fhd/deck_cap_left.tga": "7c502523bd4d0944eaa1e5656d78ab5d6ab3784029ec6346397ec733f996fea4",
+    "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/fhd/deck_cap_right.tga": "b68eb3a380a0db88230f4b7c3aa2b7605a51ddc9e15f3f277eb68bd68eb99746",
+    "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/fhd/deck_crest.tga": "5486991c71e24c3f62a00e95f86760c25619248b275af768927b474afbedf297",
+    "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/fhd/deck_fill.tga": "c67c12d7dc0125db9a10a0eda5a8bbce5c1e126b0a76f118a40db61caa8d4c02",
+    "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/fhd/deck_joint.tga": "01f18e5fe7ac16628b973f4ce7f2d47eb33d84b7b8c91dff793e96fb9769fde5",
+    "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/fhd/rivet.tga": "3299f7bacfaabf0480c9e419ba248b719965f08d8d9b9e2bd6129892da5419e0",
+    "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/fhd/surround_corner_bl.tga": "59a86d6a7b829fce5aef96da0086be333fcecccc486d633dcc909c188d139a52",
+    "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/fhd/surround_corner_br.tga": "86eafd10c70ff9de51529cc3872ce0bc7458898857cbfe565a2db83dc1fcb169",
+    "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/fhd/surround_corner_tl.tga": "7d6d3b29c2eb3d9530d640ef5c7418ee313101372306216f2ae3467a60c58dbe",
+    "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/fhd/surround_corner_tr.tga": "1e7c5cfbb5e89cf75a3da5261b83076f919e3de0df0f77ba4389ecf2ae75bc68",
+    "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/fhd/surround_edge_bottom.tga": "862d4f88fb0a84d7854683ba5737c3d02a1e11709b990692d56a0a7f728a7b9e",
+    "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/fhd/surround_edge_left.tga": "97289a78dd50be3a67bbdda379c68c09f601dac05221cf8db3c8437414580a5d",
+    "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/fhd/surround_edge_right.tga": "5274d798e438cf3f7160466b521b5991618096d1dbed2aa5385f45304be35186",
+    "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/fhd/surround_edge_top.tga": "bc0064c8dcc7df4ab5f8a34f9129945a59b92c6cd55f9e78240f45ffef7f3e9d",
+    "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/qhd/band_cap_left.tga": "dfe1cb8588c9120ea29091fa91ba722d954cf67c091ce20e3eb4ebc12498556d",
+    "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/qhd/band_cap_right.tga": "375b9f30b1f18641d4dc4843655786863b71b91af7b14a7b1e09bffe9db0588d",
+    "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/qhd/band_fill.tga": "488678a39038b726db26d5d3b0daf908d0f6f644f26a3d0f5d87c00b6586ec5d",
+    "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/qhd/deck_cap_left.tga": "38e0bd98e9cec45f9ed3f69103d8c2e6e8c812fa822a8a525dff8b5864f5e412",
+    "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/qhd/deck_cap_right.tga": "c8e9c1bb5a4bfee1bafbd7dfff034fab6d3c9aa66c40a9cd7e515669422cb792",
+    "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/qhd/deck_crest.tga": "ce27c2b9bfa69c48b73c5e806af6571a5fc077c044c1b14b9d638c41d3257a3f",
+    "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/qhd/deck_fill.tga": "cdcf3c4ff11b1d49d7c9ff00d5425b9846cf1bc5bcaab3516666bc538f121596",
+    "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/qhd/deck_joint.tga": "167db83bc34206ca1a0bdda04c6669f80a3d18287e15493fad9dbbb1727ba66b",
+    "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/qhd/rivet.tga": "c5c6dcc8f83c572615b967675b21730fae067e2359b9db9236fb473e978465ae",
+    "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/qhd/surround_corner_bl.tga": "c1bb38091ed1016d37dd7f582e865758ef9f210e980a26ff7603c6c16bb96f91",
+    "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/qhd/surround_corner_br.tga": "9b093515f0260bac5f205cffc2c8f37c4ea145625fa76a671f36c71ce84311c4",
+    "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/qhd/surround_corner_tl.tga": "e272e54f43e4ad4243ac5d1eecf4b555dbd1795d1dab7ad74a68f69ea4e70d5d",
+    "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/qhd/surround_corner_tr.tga": "f157c3b6e8583514be689c9abc4f1f92856dc5ba2f82da2408df6e71722609a6",
+    "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/qhd/surround_edge_bottom.tga": "fe8a4bcadf0c9f0d1a809465d7b808611e22ebdb856cbba3a6ea3f9bbe060880",
+    "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/qhd/surround_edge_left.tga": "bb7a6756c9e63e40e90f5361185e149dc4ea440454cee891843bd97cdb5018b3",
+    "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/qhd/surround_edge_right.tga": "49d00c2245753257ad66ad7b492e53935bf573a7f8c47b9b02a9f7fd80f9c278",
+    "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/qhd/surround_edge_top.tga": "b8b217633edadaee0a9afd12b36075d60d6101bc8a6165e48eff83f56819fc9e",
+    "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/uhd/band_cap_left.tga": "73924f27c4207dbe0194f81746876e0cdeefe6cd42c724c50ef05603fb8c3e5e",
+    "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/uhd/band_cap_right.tga": "ce1cbb499a3f9b37070c3fd6088eb6aa57021aea5765d845d26e0fbe16c52cb9",
+    "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/uhd/band_fill.tga": "8dd7faae382f6de6d27d1c34a54a3de9184b2e296dd97654ba0a548710931260",
+    "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/uhd/deck_cap_left.tga": "39bc2f38e78b03f27a23c814f23d148d0d201c13b4c6892d04dcb3b896693c5c",
+    "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/uhd/deck_cap_right.tga": "2c2e4e829b7361aa9f2b79d1be7d4f43430d29400569d79935da7602193c5503",
+    "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/uhd/deck_crest.tga": "683b642a900f4455506833153c0e778ea4ff9032011bb8fc57eee21050c676d5",
+    "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/uhd/deck_fill.tga": "ca20e3656bb260e2d8ee6b57a8484d86acb7faac351112316b011d857af5891e",
+    "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/uhd/deck_joint.tga": "64ba37145f1ab12fcdb475b5b2a7db2377b403a8b6f30b38397588a25c0f1930",
+    "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/uhd/rivet.tga": "0c23dadaff3d9ba5ffc64bba0241be935346abc17a35550404e008f67e1214df",
+    "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/uhd/surround_corner_bl.tga": "450ff6fd8301dc0436082b6809b49d91c5c8513e96990ffddd8cbc27f3f3af2c",
+    "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/uhd/surround_corner_br.tga": "1e358bfeef4745b47804d97e64290565c25b2d0afb79aaff9a0a6bb97e4a4058",
+    "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/uhd/surround_corner_tl.tga": "e0f7a74b1d52c1920620ab65329dd4d1a4a0b64beb1d6fea9ce9fdcf1117b0c9",
+    "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/uhd/surround_corner_tr.tga": "da56b30c15365b0f1e5746643922f976178935e8230f813bed5920b32e686679",
+    "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/uhd/surround_edge_bottom.tga": "22bbb3eb65c92e6f4916c8136b46a83a2575a5531d783168d742569cde47a4d5",
+    "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/uhd/surround_edge_left.tga": "dd6e7a662ba7c5ab6441280904bb787b88459c9c58f9e1bd30c556e9b819a833",
+    "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/uhd/surround_edge_right.tga": "2fa677b355dc62518819d7367de242ca1f53e0fdbf8c228ea43431c8468ce9e7",
+    "Collection/AddOns/DevilForever_Appearance/Themes/troll/Parts/uhd/surround_edge_top.tga": "c356b3ad018dfbe56212e6847b96a096fe5c30ea20986e466a75dad74524d718",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/fhd/band_cap_left.tga": "040c8466ab72b8d1760eaaeacc0a1bcc449c275402202644d3fe6dd87772c66e",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/fhd/band_cap_right.tga": "b958b34df7965a73e8786c9085ad27ef824fa88e6f00899f2c4c1cae3a4b4247",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/fhd/band_fill.tga": "684ff52158d824f4579a83ec666a4623ea8e0b6868463eddeca0480e352ca93c",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/fhd/deck_cap_left.tga": "7d75fb1cd1865eac347274e0e34d976855aab9043d39a3aafdc40bf830f701cd",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/fhd/deck_cap_right.tga": "be853d986f618c351d2bf5d143ad52a6736df271cf3750f4983ebdd750f840f0",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/fhd/deck_crest.tga": "88991d981f82119923bf44a46671c9858538a945685de7a9f2615bcb6643cb0b",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/fhd/deck_fill.tga": "d41d408a754d9e6b1e2fe17e7f14de3187578ddf475ab70b44dfbc3b1a6276e0",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/fhd/deck_joint.tga": "dac03acba1b457c4cdd4380338774987f03d3a1c19e0581bb1d3393c07d01dd4",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/fhd/rivet.tga": "129d78726fea608977ff8e4386e8c21f0c33b86abcc3caacb9042f0b39a2e477",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/fhd/surround_corner_bl.tga": "87c5379624854bca3d85dd04079f4d6ab1ffde233dc42171b619d88703c2e3a1",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/fhd/surround_corner_br.tga": "095005afbcd41ef0d9b8f2d98d8a818212afd38cbe8ad63f9758b393402ce9d9",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/fhd/surround_corner_tl.tga": "69d151fe3b0eb077d5759b19c06d8d7caa8044778922f79beaf8bbe1ebb3c1bc",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/fhd/surround_corner_tr.tga": "d1e002f9d75e5fe9fdb38b010f8338a0832eaa3c2250dc33ad3d33f80615b3d7",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/fhd/surround_edge_bottom.tga": "ef4c02c4e5c0bb25934e129acbe3ec4bb21102fb31810a9713bac9da3e68ebfc",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/fhd/surround_edge_left.tga": "badeaced58e078adb10ba40be1dcb806b5ec53f879562443ef5840ed6b925734",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/fhd/surround_edge_right.tga": "76ef755a7f67fdfbc1fcac18f2449f40cd81eca5353bfd07c14f751e286ab4af",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/fhd/surround_edge_top.tga": "572d899d7967cf307e95c6992b8c0f8d175005c2a4205ebc2eeb85e36ca53609",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/qhd/band_cap_left.tga": "4541ebea77b4f6ba9a74e0c84903dc1cff16f83731acac1c22e01a2b118164d3",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/qhd/band_cap_right.tga": "d0d8286d70f0fcfabeb842dff72a9e6e0d06638bbf721fb7fbe5037b1afbfaef",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/qhd/band_fill.tga": "812d2199390cdb2da9aa91690b1e53e3827a10de67068eabc27b76f192365f08",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/qhd/deck_cap_left.tga": "098ed951c1da133e96e0031bb7d7145c7f895276d8dab297316dd669bb409684",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/qhd/deck_cap_right.tga": "746edbebe6b7cd5800ab2c563b5d3820797bb27ef9fc74b4687a009496a408d1",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/qhd/deck_crest.tga": "367a456ff6599781b323b307a9cfccae255da6694021da6c8f5d538a4f62016d",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/qhd/deck_fill.tga": "015009d9e8494a6fc5714a08d4e52c2a736f737b995cc4ce261184c486811579",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/qhd/deck_joint.tga": "300d202e1308a85cb7c0af649d53a2f3c97784a3a840773fbaa849d2b708bd55",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/qhd/rivet.tga": "1ae5c7686e995d8e32427427ff95b6d26743bac34ccdfc716eed6cdefc660fa1",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/qhd/surround_corner_bl.tga": "5edb9b548c79912b32a83a93295a7552251dcb6d0611006cb9902dce0645d4eb",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/qhd/surround_corner_br.tga": "3fdfbc55522ab5ff2935f098673b25cede6062596c9f4653255bd5689b2ce99f",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/qhd/surround_corner_tl.tga": "7a46c5d052354e34453c90676363e114e9a2aaf858624bd2a736c9f2f9892c2a",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/qhd/surround_corner_tr.tga": "56b8d8256324ff29d6b49a624da0e732ff4dd7be48b3346fe87cd83debc59b0e",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/qhd/surround_edge_bottom.tga": "555ec372545b8b40968fabbcab21dfd01cdeea15bea5cb3e5678844bfa9811a7",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/qhd/surround_edge_left.tga": "a9dc3b4d7d74ad39217ad6ed159947fbd94bef8e22c7264b420abe03e2621ea2",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/qhd/surround_edge_right.tga": "e4a4eec0605fb6d1c1c44ea07f7336c130b05bf314dab4793949b076fa6ea3d8",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/qhd/surround_edge_top.tga": "7f358b28b58e0bf985c4b44e165a6371e53cd36e35eeadf0f248726e9809d419",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/uhd/band_cap_left.tga": "a21f646a12c2446505696b5aa3ceef424360cd9407a2caa511d0a45779161169",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/uhd/band_cap_right.tga": "68104f681eb2b4e8a0c74849d3f12f2cd69ddec3749dc3c475248c6569addc33",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/uhd/band_fill.tga": "82643d1e081a36e6a65fbee483b368925c9b6009cda0cff6241ec9806b8f23b6",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/uhd/deck_cap_left.tga": "8e7a6803ae9dcc70d61e9d39684b7f8a31c78e5a0f6a5f2203bd5f4c78a10a59",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/uhd/deck_cap_right.tga": "4dbcc305f954891d0be62bb6584d2ab5f072aa55097315f7d2f78ddce43415e6",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/uhd/deck_crest.tga": "391522c7d32d47c02b787161471ec1e8d263486c9b594860060084a53d7e606f",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/uhd/deck_fill.tga": "c36fc90d4671509548533531c0bd59ccb9fdbfd9ad4ad29651a0d8453b8b7153",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/uhd/deck_joint.tga": "f2fbebb8cb7c53fcad504e0f1fcc013097499e3e2494900ea1958456e8aba364",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/uhd/rivet.tga": "f872383c08ca115886f3bc6f87a41c8b6ca6b1b0414bc27ead3243bb4b7db4c3",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/uhd/surround_corner_bl.tga": "b3381410e789c9ba3b326f6bb9bc666591624097c4764a65ef43b7e3cffea27c",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/uhd/surround_corner_br.tga": "1e7cc71cf4ef06936568ceebe669d8286193607400b6aa9a2f4b104b1ba31628",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/uhd/surround_corner_tl.tga": "1e2660ab6e52cd6e6fa2cd9e9d8e6e5eb69032e6992a672186af3650ec195c92",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/uhd/surround_corner_tr.tga": "10969a1e03e052005745a658c4374dcbe68f6c1d81a4c6927f229fc66ad7d5f1",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/uhd/surround_edge_bottom.tga": "ff629c085ac4ca13feb1b7c5786abd617d74f676e7c6597b6edee6be6378fcf2",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/uhd/surround_edge_left.tga": "2c636fc7f76cd79955f7e6bf1cfb7cbbec8227782756f1484156347fb26c5bc9",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/uhd/surround_edge_right.tga": "93bf13e89b3e0052bcff3725c44432be11ed88c7424fa40fbd3e74542bae34cc",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/uhd/surround_edge_top.tga": "de6db50159db79e732b7c1aa9a3a7e190737f7a0fe9ccdd7bd78fe3057b039c3"
+  },
+  "owned_sha256": {
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/fhd/end_left.tga": "57b23f9e8c68164e4d1a58706cc8e857344b8ecfea461c12bba6d9cf9a67c9bb",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/fhd/end_right.tga": "16330b8521c9ef9eed1a75f4f7235470ef23e9aef3cbfca5acbc8d5c3fad8dd7",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/qhd/end_left.tga": "0ba180b3f299e2db24bfa20aa20bdfe6dc0c7203183bf18cb431d5f70ea93f21",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/qhd/end_right.tga": "2104b7f0fcdcecaf0a7c047e2b80fcdf92c7de0cc00935f68a8327fc9eac2a7e",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/uhd/end_left.tga": "c28a138b725c1b62b73891d7166c286d64b18bf1b358d4fc0d1e747b2313120a",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/uhd/end_right.tga": "3d82b3086612fa414f2bb7f54b5e239b167b2ba8a4be804de0cb2e9c1aa537f4",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/fhd/band_cap_left.tga": "3671151a97f53b0ac3e34c53c64fde5ae5b22d432ae201c8e7623d4d1504e67d",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/fhd/band_cap_right.tga": "e787869d983c0233aada4f360e790b8dcdfd68c570c4180e8c7ec72fae084481",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/fhd/band_fill.tga": "965974ffab7147b91357277f74765c4a651d30a22d8befbfd3a06d0fb7a2d56a",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/fhd/deck_cap_left.tga": "f9a88e78037e94f47a32a33c0aa3125a36331406c14c602f62c7a205ffa721ae",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/fhd/deck_cap_right.tga": "8f1ebafa11e0c46606be177d330a7117bdc340e2999f3594ea063872dda3e96b",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/fhd/deck_crest.tga": "a320841395da7c78bd0ea642e92b92573b4e4a9a84bd9671270e3230514c7dce",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/fhd/deck_fill.tga": "8a087f4a3a4d0c467b4924bd8ceec118d7629431bf305c98c60b917135fbe5a5",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/fhd/deck_joint.tga": "3c57edbd013c26b4aad3838a31245143368defc05d017d2745bd2ccfbd61535e",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/fhd/rivet.tga": "5ea78b07ef542b2a379d3bc2313a7cab9a0ba668f1578ba264af4d5e0d2ccf7e",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/fhd/surround_corner_bl.tga": "ba1eb1a858a132fa12ebc25503a0e0674b30929771097ac19f0e9e133c73e476",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/fhd/surround_corner_br.tga": "22f57ba5ad873255306cbb032f3051a2c72683f11682945c669797dbc5cbb2c7",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/fhd/surround_corner_tl.tga": "95bb45890d8a39afc5277cbfc82b54d9f454f95b7ce238653b2f0e1cf404118f",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/fhd/surround_corner_tr.tga": "3c5238bd9a4462246b957de754cbd59c3c6eae5b1962a0ac7bace868778e1d36",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/fhd/surround_edge_bottom.tga": "a55865ed79bd27632ea39607ffbf5f6f57013fe73eae4267d55c57e21e5c4438",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/fhd/surround_edge_left.tga": "083169c8e9abb220de5095662da4a80103713c94d37904a59732896036dbddd5",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/fhd/surround_edge_right.tga": "c2bbafa002a0f53ed5e469b025e7b7d87c39ee8141752c5ca3acf26bfde834f4",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/fhd/surround_edge_top.tga": "d026c6b7dc3fd3f0ae4981877ac4690aae2a1c961652b0e068b86c32776c4ac6",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/qhd/band_cap_left.tga": "55fe292977564fe9b3cb8e89568ef90009b89a591aeaf43603dbe2ee434f7f60",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/qhd/band_cap_right.tga": "8a7ff20581ce3319afc4ba8c1764366a64852167e71c008ac6475428981e95c6",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/qhd/band_fill.tga": "9f5dee7a26c34f6403ac2a41a3f3fa2ec5cb2317a568940247b2b89bb62a3058",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/qhd/deck_cap_left.tga": "ee1aad188f452784a6a5e4190e1145bda789e7c87dcb4b6cb55e4070bf137860",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/qhd/deck_cap_right.tga": "3637f6636a1d1a4652a1e8029375830e6b88d7587c0b5916861fab4d59b65646",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/qhd/deck_crest.tga": "27b9d79a8a94a28789296eef100fe29df9598ebb96c137f06e3d13bb1f7f171d",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/qhd/deck_fill.tga": "7440ca5af32cf429c984011adfdc7731f7bb61048766fce2818eb16d13ae52f9",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/qhd/deck_joint.tga": "cf04939c5d745c4eaef1a62b56303c7fe86f7b930c95a616e56a86c088c64d69",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/qhd/rivet.tga": "bc2c7314331711ea2fad613318e8464c551048aca5f6b378b045fa93f172fd1c",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/qhd/surround_corner_bl.tga": "1dcbbd0814535978aee10a61e05643ebc56733a007dc7e90ca6b585368ca4ccd",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/qhd/surround_corner_br.tga": "a7a6938095415ec23fff2a4195cc66e18bf08b8364d3aaeaae84340377cee162",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/qhd/surround_corner_tl.tga": "29e4676a188315a2a86250fd9cbba8e011bda979eb260dc7408fba8a1236d9b5",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/qhd/surround_corner_tr.tga": "db144d38e8604b8eb5cb50083eab4bbcf9cad9f76352c48db50aed7392db418a",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/qhd/surround_edge_bottom.tga": "29d6cfa2cb6abdd3bcb8acc57e82c8876518cc2045343065a709af3c833fb6a5",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/qhd/surround_edge_left.tga": "21befcc9991bcb6dded64749db073aafd5bb57886d57efff1c98a9fbe4dab521",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/qhd/surround_edge_right.tga": "3fd7160fd11b8ee4fe3f868927680438df37fa208974015d98e61aa27175d6f0",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/qhd/surround_edge_top.tga": "384ca86295dc31e4cb2d2f608dc58b63fc11c65972298a115d56ca4cc332b57a",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/uhd/band_cap_left.tga": "c5069ddfa1911737b021e226884a37e79e9844068b2a456d30752a4380108ece",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/uhd/band_cap_right.tga": "0bf3e032dc42fd0b74ded8b4bb3949070cdc7546ea6167efe4ba20443445279a",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/uhd/band_fill.tga": "0334fd78a29b2b450d39140fd83f13be23497d7ecc9e49059a8a07c31ae282d8",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/uhd/deck_cap_left.tga": "e3db3e3797c7fd89d6d0a7695e64ea19af34276cad7e1fd44b70a37a5322b41b",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/uhd/deck_cap_right.tga": "528a17099f5da505dd15e3a85e7a32d668564bf8204b53ddb19b2f8b6df5c140",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/uhd/deck_crest.tga": "182770738c0bfb1f7320a74fa97bd6b4ced2efeba39003a5973e21ed51989f7c",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/uhd/deck_fill.tga": "fd983dd3296adb9b22ad4251e6ce910b7c082b57c256ff11ddec848e5bdd752e",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/uhd/deck_joint.tga": "692709e3606bddedd3fff5ba2c5135a01bd7ef1d61e77186e5e0629d88c7c236",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/uhd/rivet.tga": "3a82f85404131ebb4e0ff05b88aa9b73758d7c11f391edd2641c8af7b4dcfcf6",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/uhd/surround_corner_bl.tga": "6cfac3131e014b7b5218cf0bdd91285ba54f4c906914e3105f86d2f12de6cdd4",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/uhd/surround_corner_br.tga": "6bdd0b2735954d8acefb2a18f1c4a5ff392fdca81c16542c51e9bd92fd2bb3de",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/uhd/surround_corner_tl.tga": "2e260c963be56bede09fa2fb849dc7ce19cf25d8bd42c836a82f0437173c581c",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/uhd/surround_corner_tr.tga": "510916c8473d77694e224302880a82531af68d02ac73c3e71f7956c5ed748f1b",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/uhd/surround_edge_bottom.tga": "97c524c0e19d39c762636c46a07f0c8e4c400ed4e10a9f400d1bf9cb5291d866",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/uhd/surround_edge_left.tga": "99252ccc08bb70a4e2c1a2b40219321ed42f200a2ece873ceb2b16e552b5014e",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/uhd/surround_edge_right.tga": "710782b279d081ba5c98df92383535dbf32b7f112e15b3506a092234c328174d",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/uhd/surround_edge_top.tga": "07e86a01544a160dcefd11bfeeed68024696afb745b128a42a527337fdae0dbe",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Ornaments/fhd/end_left.tga": "7c148a5bdcc8f8544f48ff4496542c23d29be3c8f318b25326b00b4a3ab17c38",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Ornaments/fhd/end_right.tga": "0008e07d1dca00b969269103fd41a1a1a76b5adabe1e4193e0b3e1de60e988fc",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Ornaments/qhd/end_left.tga": "dd3f242427f604ce7bcff7da8b0cf5cc8b7332aae6cc2a39ee42dcebb4f31e87",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Ornaments/qhd/end_right.tga": "13f8352a47e66d574d4ba7c5fc3146090626512a960ea9f4a241625a5e84d676",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Ornaments/uhd/end_left.tga": "7c7e112c3f538b27f2997388d7c5b0b98d716fc52332b558e0c623e22f347dac",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Ornaments/uhd/end_right.tga": "00438d303f851e93940aa7e79cfa9f89eef6ef3621138dee4be75c6f60d87097",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/fhd/band_cap_left.tga": "4232e09645b7b56c494d177053cfc6fb3941f3ce2029d9097c78ba18da495783",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/fhd/band_cap_right.tga": "10ecd8e2ce603798fb2af44d22807e5c576c2a316fc415724f38256ec724b658",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/fhd/band_fill.tga": "9f6dc12c33dc3657d685baa429e0d1bbe27629b248f204ef0cd2cd937a906bac",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/fhd/deck_cap_left.tga": "8a387a4440514b3b7e1b9cb3109bcacfb811fe0a332bee4427a4fecfabda2a09",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/fhd/deck_cap_right.tga": "19fdf29ad6d68640decd686735fbc31d1506f77b3a589b0ac2d4c38c1a1df414",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/fhd/deck_crest.tga": "b56e983e991cae5486ad635369c435ad936a009ad4960aa7a9229d8592c4c9a3",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/fhd/deck_fill.tga": "c78eb4ddaec96b6ce57f4a6ab754591c216965f1d2b72334f3c18280a009420e",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/fhd/deck_joint.tga": "d647820ea3d4a71de10a07cf4bb998cea15aad661b3545bc799d5df9cf559995",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/fhd/rivet.tga": "caa069a54db8b1ec9ec78f05a616b589edbb49d39a23f7470dac9ff0b793a680",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/fhd/surround_corner_bl.tga": "79c487a52be1c9936902c01cedf9f1da383e782a72ba6c55ae0bf5c6fb34bbeb",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/fhd/surround_corner_br.tga": "833a371d841ba1476606288bb8db4a373104709b9407ead40898c9727e67bdd6",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/fhd/surround_corner_tl.tga": "78892f68135ab9293b7306d33038238d849fc751696c7290377e6ec92b77d2c5",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/fhd/surround_corner_tr.tga": "bd7cdb9db143492b0d0e4153cae18dd552339b7e454da9c48724d808a693987d",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/fhd/surround_edge_bottom.tga": "84fa3ffa55c5707fc49e8f3f0c58e1e3175602ed03d2e3b5fbc0a43396447f9d",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/fhd/surround_edge_left.tga": "d16477769990b91bb964ad15fb9af59feb9fd38c3c77fcf46ac814e1f433b077",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/fhd/surround_edge_right.tga": "ad17b23d8e6116e17e9f3d72ee713726e1f0a7c1280ed695a32db33784aba223",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/fhd/surround_edge_top.tga": "c13a2d0814e21bc819c59efb1da336ca0971ec87ca6395c849f154be3a6e9e9f",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/qhd/band_cap_left.tga": "cde1cbc9ac3a8f0979846988c1f0d3ec10d66ad18b179e790948c8fa55a2de79",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/qhd/band_cap_right.tga": "d7784f741ab6dd5183826ed4072222f090309b204cad3902d1337ce0ca4e11c5",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/qhd/band_fill.tga": "ece6efdf93a9dbbe74a0ea24541fb6e5d1e6e7f3a15837c5544559c247a206d2",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/qhd/deck_cap_left.tga": "63fdff1cd47f93a0796b1b9e9a5838e95fb11d8aa74d2f29b4c1dad4e1bde1b5",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/qhd/deck_cap_right.tga": "d5c46358e718ae901a19a409f06ddd8e606a81885466c33dafbfa9c10224a521",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/qhd/deck_crest.tga": "4ab89f49fc7bb58d08a69cf659f1e99d2775b2e3f930b44adbf9f822d6a02927",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/qhd/deck_fill.tga": "399a881ca37eddbcff6edbe8dadb61e6ed52981930c12bd4930458d22f413a5b",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/qhd/deck_joint.tga": "55728cfc84fd4ce9395c78e54bc25a713d28ebce673727c6b8e0d6ff81fe9982",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/qhd/rivet.tga": "1c8da49611a603e31e729970e040c5c94e31c1ecf76742b702d69397294c9f02",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/qhd/surround_corner_bl.tga": "da6b639a98bdd7b57a0775c2a3c7211b91963d203c9c5d0502e9a95b2216751d",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/qhd/surround_corner_br.tga": "a07ab3209d35a3237e5344a79f6795c75eaf64f5d78548184a730a74dfdb28b7",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/qhd/surround_corner_tl.tga": "d5dba78053387871bcf44b585cfbc6a44de572f4a7f8bc45dcb3e5693c6aa348",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/qhd/surround_corner_tr.tga": "23402a1bbb4dde53a0ce2ed1d06399092294ca147a0ddcae2d9cae77b1b361ae",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/qhd/surround_edge_bottom.tga": "2b028dfc33d6ec9490154862cecb4a9232023cb5c27f54d1db3e084660eb2cd8",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/qhd/surround_edge_left.tga": "440d43fbc0b5058b6fda4079ba5e35b9b30c1436833288af420fd955844b36a4",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/qhd/surround_edge_right.tga": "02cffa5b96a86531f83edd240c5787df845f4dfe9d269895679ffa99e1fb06c6",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/qhd/surround_edge_top.tga": "4018c465aeff7ff5735f8d7d91247f4d146417d366e30b4e62138b4ff24485b7",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/uhd/band_cap_left.tga": "ced250657c09db61314aea71f57d6797947327b9c290af7d9dc13b86a6755ad0",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/uhd/band_cap_right.tga": "0235ef4708fe0f7bb7669b08def601b31b51603c36c5a4e3aa64c4f0dd51db10",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/uhd/band_fill.tga": "10295ebc0bcb90f82938873ada3a990390177fd6b7f3a5537cfeeaba4e688ad7",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/uhd/deck_cap_left.tga": "fa8ef4a81372502062cfd6c9efb45f41f992fac4e311e90ea52eec8fb3bf7276",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/uhd/deck_cap_right.tga": "d9373a545b7fbe19bc9f381fa81f033f567b70f66a5428f1df6604b110666ff5",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/uhd/deck_crest.tga": "742babb61e5df5b0ce01b97446770fea4ffdaf1edf1f779ae304bd46438d0f1f",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/uhd/deck_fill.tga": "ef214c3e23ebb1bdfcffdfe0380b9c7b80bd6e7cb52eefd404d3ce772c18b493",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/uhd/deck_joint.tga": "d35f32a7cf95aca862d107dc916c725d42292167ac8c39daba930fa88836c453",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/uhd/rivet.tga": "28f9ab2b7bb0503769f14833a029155f47eaf60b72a2c8213832596b0e4ae86f",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/uhd/surround_corner_bl.tga": "e4ebed2e1164a34b27f1c18e061936d7c8cad092b188096b68dc5e954531f835",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/uhd/surround_corner_br.tga": "202432fd998fd57f7fbe93b770ca163c5247e17b9d41d33bb7cb9ef9b8906c4e",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/uhd/surround_corner_tl.tga": "2559a59061936149cae1d515c43523017cf8830901664c6862c6b71538a28b03",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/uhd/surround_corner_tr.tga": "2f711fec129e10ec0784ccbf99260425982338a9f6edb7054adb9d8901c38bba",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/uhd/surround_edge_bottom.tga": "0305e3d3af469ae61be114056fcdd061c990e9d905fb02b38366c3eda7db9f52",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/uhd/surround_edge_left.tga": "305a4e0822f001f17aa1fa24c2a2d1be16a69e5ea8fd795e5874015cba2e7ea6",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/uhd/surround_edge_right.tga": "17538c62b9eb74cd5afb630dc71bafa2e24b4b802d0d3e2bf2ba351db30e4121",
+    "Collection/AddOns/DevilForever_Appearance/Themes/horde/Parts/uhd/surround_edge_top.tga": "7124ef690c598d8c2a582925ccf7be1c510b18a955f3a80deb8747c770e5c065"
+  },
+  "source_records": {
+    "horde": [
+      {
+        "preset": "fhd",
+        "source": "References/codex-appearance/29-theme-decoration/artwork/faction-redraw/horde/fhd-paint.png",
+        "source_sha256": "d8008ef92bf0eb28e6a855192face18dcb4e77492b577e2b9441bb591e531cbb",
+        "supports": {
+          "left": {
+            "source_box": [
+              213,
+              101,
+              557,
+              483
+            ],
+            "uniform_scale": 0.15988372093023256,
+            "scaled_size": [
+              55,
+              61
+            ],
+            "top_edge_trim": 0,
+            "size": [
+              55,
+              61
+            ]
+          },
+          "right": {
+            "source_box": [
+              979,
+              101,
+              1322,
+              483
+            ],
+            "uniform_scale": 0.16034985422740525,
+            "scaled_size": [
+              55,
+              61
+            ],
+            "top_edge_trim": 0,
+            "size": [
+              55,
+              61
+            ]
+          }
+        },
+        "materials": {
+          "crops": {
+            "rail": [
+              54,
+              568,
+              987,
+              654
+            ],
+            "status": [
+              55,
+              712,
+              988,
+              821
+            ],
+            "post": [
+              1062,
+              546,
+              1172,
+              957
+            ],
+            "stud": [
+              1268,
+              616,
+              1449,
+              800
+            ]
+          },
+          "status_contrast_scale": 0.23805794831636648,
+          "fits": [
+            {
+              "label": "rail",
+              "source_size": [
+                917,
+                82
+              ],
+              "uniform_scale": 0.07317073170731707,
+              "resized_size": [
+                67,
+                6
+              ],
+              "rounding_error": [
+                -0.09756097560975263,
+                0.0
+              ]
+            },
+            {
+              "label": "status",
+              "source_size": [
+                873,
+                99
+              ],
+              "uniform_scale": 0.2222222222222222,
+              "resized_size": [
+                194,
+                22
+              ],
+              "rounding_error": [
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "label": "divider-post",
+              "source_size": [
+                106,
+                407
+              ],
+              "uniform_scale": 0.1320754716981132,
+              "resized_size": [
+                14,
+                54
+              ],
+              "rounding_error": [
+                0.0,
+                0.24528301886792292
+              ],
+              "preserved_end_rows": [
+                15,
+                17
+              ],
+              "repeated_shaft_rows": [
+                19,
+                35
+              ]
+            },
+            {
+              "label": "divider-foot",
+              "source_size": [
+                106,
+                123
+              ],
+              "uniform_scale": 0.1320754716981132,
+              "resized_size": [
+                14,
+                16
+              ],
+              "rounding_error": [
+                0.0,
+                -0.24528301886792292
+              ],
+              "preserved_end_rows": [
+                4,
+                5
+              ],
+              "repeated_shaft_rows": [
+                6,
+                10
+              ]
+            },
+            {
+              "label": "outer-wall",
+              "source_size": [
+                106,
+                407
+              ],
+              "uniform_scale": 0.05660377358490566,
+              "resized_size": [
+                6,
+                23
+              ],
+              "rounding_error": [
+                0.0,
+                -0.037735849056605986
+              ],
+              "preserved_end_rows": [
+                6,
+                7
+              ],
+              "repeated_shaft_rows": [
+                8,
+                15
+              ]
+            },
+            {
+              "label": "round-stud",
+              "source_size": [
+                181,
+                181
+              ],
+              "uniform_scale": 0.04419889502762431,
+              "resized_size": [
+                8,
+                8
+              ],
+              "rounding_error": [
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        },
+        "proposals": [],
+        "joint_rim_phase": 5,
+        "chat_background_rgba": [
+          26,
+          15,
+          11,
+          92
+        ],
+        "status_background_alpha": 162
+      },
+      {
+        "preset": "qhd",
+        "source": "References/codex-appearance/29-theme-decoration/artwork/faction-redraw/horde/qhd-paint.png",
+        "source_sha256": "a16d5acc0d9d48af2edda2a2baa3cc369ec033f0040b8e42995a940cd5f198b3",
+        "supports": {
+          "left": {
+            "source_box": [
+              49,
+              250,
+              759,
+              487
+            ],
+            "uniform_scale": 0.32253521126760565,
+            "scaled_size": [
+              229,
+              76
+            ],
+            "top_edge_trim": 0,
+            "size": [
+              229,
+              76
+            ]
+          },
+          "right": {
+            "source_box": [
+              778,
+              250,
+              1486,
+              487
+            ],
+            "uniform_scale": 0.3234463276836158,
+            "scaled_size": [
+              229,
+              77
+            ],
+            "top_edge_trim": 1,
+            "size": [
+              229,
+              76
+            ]
+          }
+        },
+        "materials": {
+          "crops": {
+            "rail": [
+              48,
+              564,
+              990,
+              661
+            ],
+            "status": [
+              51,
+              713,
+              987,
+              827
+            ],
+            "post": [
+              1056,
+              540,
+              1167,
+              963
+            ],
+            "stud": [
+              1258,
+              616,
+              1442,
+              804
+            ]
+          },
+          "status_contrast_scale": 0.2982122957638159,
+          "fits": [
+            {
+              "label": "rail",
+              "source_size": [
+                926,
+                93
+              ],
+              "uniform_scale": 0.08602150537634409,
+              "resized_size": [
+                80,
+                8
+              ],
+              "rounding_error": [
+                0.34408602150537604,
+                0.0
+              ]
+            },
+            {
+              "label": "status",
+              "source_size": [
+                876,
+                104
+              ],
+              "uniform_scale": 0.23076923076923078,
+              "resized_size": [
+                202,
+                24
+              ],
+              "rounding_error": [
+                -0.1538461538461604,
+                0.0
+              ]
+            },
+            {
+              "label": "divider-post",
+              "source_size": [
+                107,
+                419
+              ],
+              "uniform_scale": 0.16822429906542055,
+              "resized_size": [
+                18,
+                70
+              ],
+              "rounding_error": [
+                0.0,
+                -0.4859813084112119
+              ],
+              "preserved_end_rows": [
+                20,
+                22
+              ],
+              "repeated_shaft_rows": [
+                24,
+                46
+              ]
+            },
+            {
+              "label": "divider-foot",
+              "source_size": [
+                107,
+                125
+              ],
+              "uniform_scale": 0.16822429906542055,
+              "resized_size": [
+                18,
+                21
+              ],
+              "rounding_error": [
+                0.0,
+                -0.028037383177569097
+              ],
+              "preserved_end_rows": [
+                6,
+                7
+              ],
+              "repeated_shaft_rows": [
+                7,
+                14
+              ]
+            },
+            {
+              "label": "outer-wall",
+              "source_size": [
+                107,
+                419
+              ],
+              "uniform_scale": 0.07476635514018691,
+              "resized_size": [
+                8,
+                31
+              ],
+              "rounding_error": [
+                8.881784197001252e-16,
+                -0.3271028037383168
+              ],
+              "preserved_end_rows": [
+                9,
+                10
+              ],
+              "repeated_shaft_rows": [
+                11,
+                20
+              ]
+            },
+            {
+              "label": "round-stud",
+              "source_size": [
+                184,
+                184
+              ],
+              "uniform_scale": 0.05434782608695652,
+              "resized_size": [
+                10,
+                10
+              ],
+              "rounding_error": [
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        },
+        "proposals": [
+          {
+            "file": "qhd-proposal-join-left.png",
+            "x": 214,
+            "y": 1110,
+            "width": 15,
+            "height": 76,
+            "side": "left"
+          },
+          {
+            "file": "qhd-proposal-join-right.png",
+            "x": 2331,
+            "y": 1110,
+            "width": 15,
+            "height": 76,
+            "side": "right"
+          }
+        ],
+        "joint_rim_phase": 13,
+        "chat_background_rgba": [
+          26,
+          15,
+          11,
+          92
+        ],
+        "status_background_alpha": 162
+      },
+      {
+        "preset": "uhd",
+        "source": "References/codex-appearance/29-theme-decoration/artwork/faction-redraw/horde/uhd-paint.png",
+        "source_sha256": "5f0412144787fd0f7806ff5e4df392ff0c7fcb063ede3e863ff47dc13f6cffa9",
+        "supports": {
+          "left": {
+            "source_box": [
+              51,
+              328,
+              744,
+              491
+            ],
+            "uniform_scale": 0.6248196248196248,
+            "scaled_size": [
+              433,
+              102
+            ],
+            "top_edge_trim": 0,
+            "size": [
+              433,
+              102
+            ]
+          },
+          "right": {
+            "source_box": [
+              791,
+              328,
+              1484,
+              491
+            ],
+            "uniform_scale": 0.6248196248196248,
+            "scaled_size": [
+              433,
+              102
+            ],
+            "top_edge_trim": 0,
+            "size": [
+              433,
+              102
+            ]
+          }
+        },
+        "materials": {
+          "crops": {
+            "rail": [
+              50,
+              564,
+              988,
+              653
+            ],
+            "status": [
+              51,
+              712,
+              988,
+              821
+            ],
+            "post": [
+              1058,
+              544,
+              1167,
+              959
+            ],
+            "stud": [
+              1270,
+              617,
+              1448,
+              800
+            ]
+          },
+          "status_contrast_scale": 0.19390030462758387,
+          "fits": [
+            {
+              "label": "rail",
+              "source_size": [
+                922,
+                85
+              ],
+              "uniform_scale": 0.1411764705882353,
+              "resized_size": [
+                130,
+                12
+              ],
+              "rounding_error": [
+                -0.16470588235293349,
+                0.0
+              ]
+            },
+            {
+              "label": "status",
+              "source_size": [
+                877,
+                99
+              ],
+              "uniform_scale": 0.2828282828282828,
+              "resized_size": [
+                248,
+                28
+              ],
+              "rounding_error": [
+                -0.04040404040404155,
+                0.0
+              ]
+            },
+            {
+              "label": "divider-post",
+              "source_size": [
+                105,
+                411
+              ],
+              "uniform_scale": 0.24761904761904763,
+              "resized_size": [
+                26,
+                102
+              ],
+              "rounding_error": [
+                0.0,
+                0.22857142857142776
+              ],
+              "preserved_end_rows": [
+                29,
+                33
+              ],
+              "repeated_shaft_rows": [
+                36,
+                66
+              ]
+            },
+            {
+              "label": "divider-foot",
+              "source_size": [
+                105,
+                123
+              ],
+              "uniform_scale": 0.24761904761904763,
+              "resized_size": [
+                26,
+                30
+              ],
+              "rounding_error": [
+                0.0,
+                -0.45714285714285907
+              ],
+              "preserved_end_rows": [
+                8,
+                10
+              ],
+              "repeated_shaft_rows": [
+                10,
+                20
+              ]
+            },
+            {
+              "label": "outer-wall",
+              "source_size": [
+                105,
+                411
+              ],
+              "uniform_scale": 0.11428571428571428,
+              "resized_size": [
+                12,
+                47
+              ],
+              "rounding_error": [
+                0.0,
+                0.028571428571432023
+              ],
+              "preserved_end_rows": [
+                13,
+                15
+              ],
+              "repeated_shaft_rows": [
+                16,
+                31
+              ]
+            },
+            {
+              "label": "round-stud",
+              "source_size": [
+                178,
+                178
+              ],
+              "uniform_scale": 0.0898876404494382,
+              "resized_size": [
+                16,
+                16
+              ],
+              "rounding_error": [
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        },
+        "proposals": [
+          {
+            "file": "uhd-proposal-join-left.png",
+            "x": 320,
+            "y": 1718,
+            "width": 113,
+            "height": 102,
+            "side": "left"
+          },
+          {
+            "file": "uhd-proposal-join-right.png",
+            "x": 3407,
+            "y": 1718,
+            "width": 113,
+            "height": 102,
+            "side": "right"
+          }
+        ],
+        "joint_rim_phase": 60,
+        "chat_background_rgba": [
+          26,
+          15,
+          11,
+          92
+        ],
+        "status_background_alpha": 162
+      }
+    ],
+    "alliance": [
+      {
+        "preset": "fhd",
+        "source": "References/codex-appearance/29-theme-decoration/artwork/faction-redraw/alliance/fhd-paint.png",
+        "source_sha256": "053d8c63d3adfd5dcda034fb078fc26b26fad286d7964d67529c72806d46ea15",
+        "supports": {
+          "left": {
+            "source_box": [
+              177,
+              82,
+              562,
+              484
+            ],
+            "uniform_scale": 0.14285714285714285,
+            "scaled_size": [
+              55,
+              57
+            ],
+            "top_edge_trim": 0,
+            "size": [
+              55,
+              57
+            ]
+          },
+          "right": {
+            "source_box": [
+              975,
+              83,
+              1359,
+              484
+            ],
+            "uniform_scale": 0.14322916666666666,
+            "scaled_size": [
+              55,
+              57
+            ],
+            "top_edge_trim": 0,
+            "size": [
+              55,
+              57
+            ]
+          }
+        },
+        "materials": {
+          "crops": {
+            "rail": [
+              54,
+              562,
+              985,
+              651
+            ],
+            "status": [
+              50,
+              715,
+              985,
+              823
+            ],
+            "post": [
+              1052,
+              544,
+              1179,
+              963
+            ],
+            "stud": [
+              1261,
+              613,
+              1452,
+              805
+            ]
+          },
+          "status_contrast_scale": 0.26502444501788913,
+          "fits": [
+            {
+              "label": "rail",
+              "source_size": [
+                915,
+                85
+              ],
+              "uniform_scale": 0.07058823529411765,
+              "resized_size": [
+                65,
+                6
+              ],
+              "rounding_error": [
+                0.4117647058823479,
+                0.0
+              ]
+            },
+            {
+              "label": "status",
+              "source_size": [
+                875,
+                98
+              ],
+              "uniform_scale": 0.22448979591836735,
+              "resized_size": [
+                196,
+                22
+              ],
+              "rounding_error": [
+                -0.4285714285714164,
+                0.0
+              ]
+            },
+            {
+              "label": "divider-post",
+              "source_size": [
+                123,
+                415
+              ],
+              "uniform_scale": 0.11382113821138211,
+              "resized_size": [
+                14,
+                47
+              ],
+              "rounding_error": [
+                0.0,
+                -0.23577235772357596
+              ],
+              "preserved_end_rows": [
+                13,
+                15
+              ],
+              "repeated_shaft_rows": [
+                16,
+                31
+              ]
+            },
+            {
+              "label": "divider-foot",
+              "source_size": [
+                123,
+                125
+              ],
+              "uniform_scale": 0.11382113821138211,
+              "resized_size": [
+                14,
+                14
+              ],
+              "rounding_error": [
+                0.0,
+                -0.22764227642276325
+              ],
+              "preserved_end_rows": [
+                4,
+                4
+              ],
+              "repeated_shaft_rows": [
+                5,
+                9
+              ]
+            },
+            {
+              "label": "outer-wall",
+              "source_size": [
+                123,
+                415
+              ],
+              "uniform_scale": 0.04878048780487805,
+              "resized_size": [
+                6,
+                20
+              ],
+              "rounding_error": [
+                0.0,
+                -0.24390243902439224
+              ],
+              "preserved_end_rows": [
+                6,
+                6
+              ],
+              "repeated_shaft_rows": [
+                7,
+                13
+              ]
+            },
+            {
+              "label": "round-stud",
+              "source_size": [
+                191,
+                191
+              ],
+              "uniform_scale": 0.041884816753926704,
+              "resized_size": [
+                8,
+                8
+              ],
+              "rounding_error": [
+                0.0,
+                0.0
+              ]
+            }
+          ],
+          "rail_low_frequency_lighting_correction": [
+            -55.225875213675266,
+            26.254124786324738
+          ],
+          "joint_rim_blend_phases": [
+            0,
+            61
+          ]
+        },
+        "proposals": [],
+        "joint_rim_phase": 62,
+        "chat_background_rgba": [
+          11,
+          20,
+          34,
+          92
+        ],
+        "status_background_alpha": 162
+      },
+      {
+        "preset": "qhd",
+        "source": "References/codex-appearance/29-theme-decoration/artwork/faction-redraw/alliance/qhd-paint.png",
+        "source_sha256": "279bbef44bff686347693f1a8ab2e5996439335a04ba5c80616d7f6569fd998f",
+        "supports": {
+          "left": {
+            "source_box": [
+              47,
+              254,
+              758,
+              482
+            ],
+            "uniform_scale": 0.32208157524613223,
+            "scaled_size": [
+              229,
+              73
+            ],
+            "top_edge_trim": 0,
+            "size": [
+              229,
+              73
+            ]
+          },
+          "right": {
+            "source_box": [
+              779,
+              254,
+              1490,
+              482
+            ],
+            "uniform_scale": 0.32208157524613223,
+            "scaled_size": [
+              229,
+              73
+            ],
+            "top_edge_trim": 0,
+            "size": [
+              229,
+              73
+            ]
+          }
+        },
+        "materials": {
+          "crops": {
+            "rail": [
+              56,
+              560,
+              986,
+              651
+            ],
+            "status": [
+              56,
+              716,
+              986,
+              818
+            ],
+            "post": [
+              1057,
+              544,
+              1173,
+              954
+            ],
+            "stud": [
+              1264,
+              615,
+              1447,
+              801
+            ]
+          },
+          "status_contrast_scale": 0.2632180484459745,
+          "fits": [
+            {
+              "label": "rail",
+              "source_size": [
+                914,
+                87
+              ],
+              "uniform_scale": 0.09195402298850575,
+              "resized_size": [
+                84,
+                8
+              ],
+              "rounding_error": [
+                -0.04597701149425859,
+                0.0
+              ]
+            },
+            {
+              "label": "status",
+              "source_size": [
+                870,
+                92
+              ],
+              "uniform_scale": 0.2608695652173913,
+              "resized_size": [
+                227,
+                24
+              ],
+              "rounding_error": [
+                0.043478260869562746,
+                0.0
+              ]
+            },
+            {
+              "label": "divider-post",
+              "source_size": [
+                112,
+                406
+              ],
+              "uniform_scale": 0.16071428571428573,
+              "resized_size": [
+                18,
+                65
+              ],
+              "rounding_error": [
+                0.0,
+                -0.25
+              ],
+              "preserved_end_rows": [
+                18,
+                21
+              ],
+              "repeated_shaft_rows": [
+                23,
+                42
+              ]
+            },
+            {
+              "label": "divider-foot",
+              "source_size": [
+                112,
+                122
+              ],
+              "uniform_scale": 0.16071428571428573,
+              "resized_size": [
+                18,
+                20
+              ],
+              "rounding_error": [
+                0.0,
+                0.39285714285714235
+              ],
+              "preserved_end_rows": [
+                6,
+                6
+              ],
+              "repeated_shaft_rows": [
+                7,
+                13
+              ]
+            },
+            {
+              "label": "outer-wall",
+              "source_size": [
+                112,
+                406
+              ],
+              "uniform_scale": 0.07142857142857142,
+              "resized_size": [
+                8,
+                29
+              ],
+              "rounding_error": [
+                0.0,
+                0.0
+              ],
+              "preserved_end_rows": [
+                8,
+                9
+              ],
+              "repeated_shaft_rows": [
+                10,
+                19
+              ]
+            },
+            {
+              "label": "round-stud",
+              "source_size": [
+                183,
+                183
+              ],
+              "uniform_scale": 0.0546448087431694,
+              "resized_size": [
+                10,
+                10
+              ],
+              "rounding_error": [
+                0.0,
+                0.0
+              ]
+            }
+          ],
+          "rail_low_frequency_lighting_correction": [
+            -50.98961772486771,
+            29.055382275132274
+          ],
+          "joint_rim_blend_phases": [
+            11,
+            52
+          ]
+        },
+        "proposals": [
+          {
+            "file": "qhd-proposal-join-left.png",
+            "x": 214,
+            "y": 1113,
+            "width": 15,
+            "height": 73,
+            "side": "left"
+          },
+          {
+            "file": "qhd-proposal-join-right.png",
+            "x": 2331,
+            "y": 1113,
+            "width": 15,
+            "height": 73,
+            "side": "right"
+          }
+        ],
+        "joint_rim_phase": 16,
+        "chat_background_rgba": [
+          11,
+          20,
+          34,
+          92
+        ],
+        "status_background_alpha": 162
+      },
+      {
+        "preset": "uhd",
+        "source": "References/codex-appearance/29-theme-decoration/artwork/faction-redraw/alliance/uhd-paint.png",
+        "source_sha256": "228614055ad9c2399607ec65e74e85b96bb11c97f1ff72b01e3336a0f799f89a",
+        "supports": {
+          "left": {
+            "source_box": [
+              48,
+              311,
+              732,
+              481
+            ],
+            "uniform_scale": 0.6330409356725146,
+            "scaled_size": [
+              433,
+              108
+            ],
+            "top_edge_trim": 0,
+            "size": [
+              433,
+              108
+            ]
+          },
+          "right": {
+            "source_box": [
+              804,
+              312,
+              1488,
+              481
+            ],
+            "uniform_scale": 0.6330409356725146,
+            "scaled_size": [
+              433,
+              107
+            ],
+            "top_edge_trim": 0,
+            "size": [
+              433,
+              107
+            ]
+          }
+        },
+        "materials": {
+          "crops": {
+            "rail": [
+              53,
+              563,
+              986,
+              646
+            ],
+            "status": [
+              53,
+              716,
+              986,
+              817
+            ],
+            "post": [
+              1063,
+              544,
+              1170,
+              955
+            ],
+            "stud": [
+              1268,
+              617,
+              1450,
+              801
+            ]
+          },
+          "status_contrast_scale": 0.18173731306165197,
+          "fits": [
+            {
+              "label": "rail",
+              "source_size": [
+                917,
+                79
+              ],
+              "uniform_scale": 0.1518987341772152,
+              "resized_size": [
+                139,
+                12
+              ],
+              "rounding_error": [
+                -0.29113924050633955,
+                0.0
+              ]
+            },
+            {
+              "label": "status",
+              "source_size": [
+                873,
+                91
+              ],
+              "uniform_scale": 0.3076923076923077,
+              "resized_size": [
+                269,
+                28
+              ],
+              "rounding_error": [
+                0.3846153846153584,
+                0.0
+              ]
+            },
+            {
+              "label": "divider-post",
+              "source_size": [
+                103,
+                407
+              ],
+              "uniform_scale": 0.2524271844660194,
+              "resized_size": [
+                26,
+                103
+              ],
+              "rounding_error": [
+                0.0,
+                0.26213592233010274
+              ],
+              "preserved_end_rows": [
+                29,
+                33
+              ],
+              "repeated_shaft_rows": [
+                36,
+                67
+              ]
+            },
+            {
+              "label": "divider-foot",
+              "source_size": [
+                103,
+                123
+              ],
+              "uniform_scale": 0.2524271844660194,
+              "resized_size": [
+                26,
+                31
+              ],
+              "rounding_error": [
+                0.0,
+                -0.04854368932038966
+              ],
+              "preserved_end_rows": [
+                9,
+                10
+              ],
+              "repeated_shaft_rows": [
+                11,
+                20
+              ]
+            },
+            {
+              "label": "outer-wall",
+              "source_size": [
+                103,
+                407
+              ],
+              "uniform_scale": 0.11650485436893204,
+              "resized_size": [
+                12,
+                47
+              ],
+              "rounding_error": [
+                0.0,
+                -0.4174757281553383
+              ],
+              "preserved_end_rows": [
+                13,
+                15
+              ],
+              "repeated_shaft_rows": [
+                16,
+                31
+              ]
+            },
+            {
+              "label": "round-stud",
+              "source_size": [
+                182,
+                182
+              ],
+              "uniform_scale": 0.08791208791208792,
+              "resized_size": [
+                16,
+                16
+              ],
+              "rounding_error": [
+                0.0,
+                0.0
+              ]
+            }
+          ],
+          "rail_low_frequency_lighting_correction": [
+            -55.62450839328537,
+            33.209131095123894
+          ],
+          "joint_rim_blend_phases": [
+            56,
+            19
+          ]
+        },
+        "proposals": [
+          {
+            "file": "uhd-proposal-join-left.png",
+            "x": 320,
+            "y": 1712,
+            "width": 113,
+            "height": 108,
+            "side": "left"
+          },
+          {
+            "file": "uhd-proposal-join-right.png",
+            "x": 3407,
+            "y": 1713,
+            "width": 113,
+            "height": 107,
+            "side": "right"
+          }
+        ],
+        "joint_rim_phase": 45,
+        "chat_background_rgba": [
+          11,
+          20,
+          34,
+          92
+        ],
+        "status_background_alpha": 162
+      }
+    ]
+  },
+  "manifest_before": {
+    "schema": "devil-forever-ornaments/1",
+    "themes": {
+      "orc": {
+        "fhd": [
+          {
+            "anchor": "end_left",
+            "file": "Themes/orc/Ornaments/fhd/end_left.tga",
+            "width": 55,
+            "height": 70,
+            "canvas": [
+              64,
+              128
+            ],
+            "offset": [
+              0,
+              -64
+            ]
+          },
+          {
+            "anchor": "end_right",
+            "file": "Themes/orc/Ornaments/fhd/end_right.tga",
+            "width": 55,
+            "height": 70,
+            "canvas": [
+              64,
+              128
+            ],
+            "offset": [
+              -55,
+              -64
+            ]
+          }
+        ],
+        "qhd": [
+          {
+            "anchor": "end_left",
+            "file": "Themes/orc/Ornaments/qhd/end_left.tga",
+            "width": 214,
+            "height": 84,
+            "canvas": [
+              256,
+              128
+            ],
+            "offset": [
+              0,
+              -76
+            ]
+          },
+          {
+            "anchor": "end_right",
+            "file": "Themes/orc/Ornaments/qhd/end_right.tga",
+            "width": 214,
+            "height": 84,
+            "canvas": [
+              256,
+              128
+            ],
+            "offset": [
+              -214,
+              -76
+            ]
+          }
+        ],
+        "uhd": [
+          {
+            "anchor": "end_left",
+            "file": "Themes/orc/Ornaments/uhd/end_left.tga",
+            "width": 320,
+            "height": 120,
+            "canvas": [
+              512,
+              128
+            ],
+            "offset": [
+              0,
+              -108
+            ]
+          },
+          {
+            "anchor": "end_right",
+            "file": "Themes/orc/Ornaments/uhd/end_right.tga",
+            "width": 320,
+            "height": 120,
+            "canvas": [
+              512,
+              128
+            ],
+            "offset": [
+              -320,
+              -108
+            ]
+          }
+        ]
+      },
+      "tauren": {
+        "fhd": [
+          {
+            "anchor": "end_left",
+            "file": "Themes/tauren/Ornaments/fhd/end_left.tga",
+            "width": 55,
+            "height": 70,
+            "canvas": [
+              64,
+              128
+            ],
+            "offset": [
+              0,
+              -64
+            ]
+          },
+          {
+            "anchor": "end_right",
+            "file": "Themes/tauren/Ornaments/fhd/end_right.tga",
+            "width": 55,
+            "height": 70,
+            "canvas": [
+              64,
+              128
+            ],
+            "offset": [
+              -55,
+              -64
+            ]
+          },
+          {
+            "anchor": "divider1_top",
+            "file": "Themes/tauren/Ornaments/fhd/divider1_top.tga",
+            "width": 78,
+            "height": 14,
+            "canvas": [
+              128,
+              16
+            ],
+            "offset": [
+              -39,
+              -4
+            ]
+          },
+          {
+            "anchor": "divider2_top",
+            "file": "Themes/tauren/Ornaments/fhd/divider2_top.tga",
+            "width": 78,
+            "height": 14,
+            "canvas": [
+              128,
+              16
+            ],
+            "offset": [
+              -39,
+              -4
+            ]
+          },
+          {
+            "anchor": "divider3_top",
+            "file": "Themes/tauren/Ornaments/fhd/divider3_top.tga",
+            "width": 78,
+            "height": 14,
+            "canvas": [
+              128,
+              16
+            ],
+            "offset": [
+              -39,
+              -4
+            ]
+          },
+          {
+            "anchor": "divider4_top",
+            "file": "Themes/tauren/Ornaments/fhd/divider4_top.tga",
+            "width": 78,
+            "height": 14,
+            "canvas": [
+              128,
+              16
+            ],
+            "offset": [
+              -39,
+              -4
+            ]
+          }
+        ],
+        "qhd": [
+          {
+            "anchor": "end_left",
+            "file": "Themes/tauren/Ornaments/qhd/end_left.tga",
+            "width": 214,
+            "height": 84,
+            "canvas": [
+              256,
+              128
+            ],
+            "offset": [
+              0,
+              -76
+            ]
+          },
+          {
+            "anchor": "end_right",
+            "file": "Themes/tauren/Ornaments/qhd/end_right.tga",
+            "width": 214,
+            "height": 84,
+            "canvas": [
+              256,
+              128
+            ],
+            "offset": [
+              -214,
+              -76
+            ]
+          },
+          {
+            "anchor": "divider1_top",
+            "file": "Themes/tauren/Ornaments/qhd/divider1_top.tga",
+            "width": 94,
+            "height": 16,
+            "canvas": [
+              128,
+              16
+            ],
+            "offset": [
+              -47,
+              -4
+            ]
+          },
+          {
+            "anchor": "divider2_top",
+            "file": "Themes/tauren/Ornaments/qhd/divider2_top.tga",
+            "width": 94,
+            "height": 16,
+            "canvas": [
+              128,
+              16
+            ],
+            "offset": [
+              -47,
+              -4
+            ]
+          },
+          {
+            "anchor": "divider3_top",
+            "file": "Themes/tauren/Ornaments/qhd/divider3_top.tga",
+            "width": 94,
+            "height": 16,
+            "canvas": [
+              128,
+              16
+            ],
+            "offset": [
+              -47,
+              -4
+            ]
+          },
+          {
+            "anchor": "divider4_top",
+            "file": "Themes/tauren/Ornaments/qhd/divider4_top.tga",
+            "width": 94,
+            "height": 16,
+            "canvas": [
+              128,
+              16
+            ],
+            "offset": [
+              -47,
+              -4
+            ]
+          }
+        ],
+        "uhd": [
+          {
+            "anchor": "end_left",
+            "file": "Themes/tauren/Ornaments/uhd/end_left.tga",
+            "width": 320,
+            "height": 120,
+            "canvas": [
+              512,
+              128
+            ],
+            "offset": [
+              0,
+              -108
+            ]
+          },
+          {
+            "anchor": "end_right",
+            "file": "Themes/tauren/Ornaments/uhd/end_right.tga",
+            "width": 320,
+            "height": 120,
+            "canvas": [
+              512,
+              128
+            ],
+            "offset": [
+              -320,
+              -108
+            ]
+          },
+          {
+            "anchor": "divider1_top",
+            "file": "Themes/tauren/Ornaments/uhd/divider1_top.tga",
+            "width": 126,
+            "height": 22,
+            "canvas": [
+              128,
+              32
+            ],
+            "offset": [
+              -63,
+              -4
+            ]
+          },
+          {
+            "anchor": "divider2_top",
+            "file": "Themes/tauren/Ornaments/uhd/divider2_top.tga",
+            "width": 126,
+            "height": 22,
+            "canvas": [
+              128,
+              32
+            ],
+            "offset": [
+              -63,
+              -4
+            ]
+          },
+          {
+            "anchor": "divider3_top",
+            "file": "Themes/tauren/Ornaments/uhd/divider3_top.tga",
+            "width": 126,
+            "height": 22,
+            "canvas": [
+              128,
+              32
+            ],
+            "offset": [
+              -63,
+              -4
+            ]
+          },
+          {
+            "anchor": "divider4_top",
+            "file": "Themes/tauren/Ornaments/uhd/divider4_top.tga",
+            "width": 126,
+            "height": 22,
+            "canvas": [
+              128,
+              32
+            ],
+            "offset": [
+              -63,
+              -4
+            ]
+          }
+        ]
+      },
+      "devil": {
+        "fhd": [
+          {
+            "anchor": "end_left",
+            "file": "Themes/devil/Ornaments/fhd/end_left.tga",
+            "width": 55,
+            "height": 64,
+            "canvas": [
+              64,
+              64
+            ],
+            "offset": [
+              0,
+              -64
+            ]
+          },
+          {
+            "anchor": "end_right",
+            "file": "Themes/devil/Ornaments/fhd/end_right.tga",
+            "width": 55,
+            "height": 63,
+            "canvas": [
+              64,
+              64
+            ],
+            "offset": [
+              -55,
+              -63
+            ]
+          }
+        ],
+        "qhd": [
+          {
+            "anchor": "end_left",
+            "file": "Themes/devil/Ornaments/qhd/end_left.tga",
+            "width": 214,
+            "height": 76,
+            "canvas": [
+              256,
+              128
+            ],
+            "offset": [
+              0,
+              -76
+            ]
+          },
+          {
+            "anchor": "end_right",
+            "file": "Themes/devil/Ornaments/qhd/end_right.tga",
+            "width": 214,
+            "height": 76,
+            "canvas": [
+              256,
+              128
+            ],
+            "offset": [
+              -214,
+              -76
+            ]
+          }
+        ],
+        "uhd": [
+          {
+            "anchor": "end_left",
+            "file": "Themes/devil/Ornaments/uhd/end_left.tga",
+            "width": 320,
+            "height": 108,
+            "canvas": [
+              512,
+              128
+            ],
+            "offset": [
+              0,
+              -108
+            ]
+          },
+          {
+            "anchor": "end_right",
+            "file": "Themes/devil/Ornaments/uhd/end_right.tga",
+            "width": 320,
+            "height": 108,
+            "canvas": [
+              512,
+              128
+            ],
+            "offset": [
+              -320,
+              -108
+            ]
+          }
+        ]
+      },
+      "horde": {
+        "fhd": [
+          {
+            "anchor": "end_left",
+            "file": "Themes/horde/Ornaments/fhd/end_left.tga",
+            "width": 55,
+            "height": 61,
+            "canvas": [
+              64,
+              64
+            ],
+            "offset": [
+              0,
+              -61
+            ]
+          },
+          {
+            "anchor": "end_right",
+            "file": "Themes/horde/Ornaments/fhd/end_right.tga",
+            "width": 55,
+            "height": 61,
+            "canvas": [
+              64,
+              64
+            ],
+            "offset": [
+              -55,
+              -61
+            ]
+          }
+        ],
+        "qhd": [
+          {
+            "anchor": "end_left",
+            "file": "Themes/horde/Ornaments/qhd/end_left.tga",
+            "width": 214,
+            "height": 76,
+            "canvas": [
+              256,
+              128
+            ],
+            "offset": [
+              0,
+              -76
+            ]
+          },
+          {
+            "anchor": "end_right",
+            "file": "Themes/horde/Ornaments/qhd/end_right.tga",
+            "width": 214,
+            "height": 76,
+            "canvas": [
+              256,
+              128
+            ],
+            "offset": [
+              -214,
+              -76
+            ]
+          }
+        ],
+        "uhd": [
+          {
+            "anchor": "end_left",
+            "file": "Themes/horde/Ornaments/uhd/end_left.tga",
+            "width": 320,
+            "height": 102,
+            "canvas": [
+              512,
+              128
+            ],
+            "offset": [
+              0,
+              -102
+            ]
+          },
+          {
+            "anchor": "end_right",
+            "file": "Themes/horde/Ornaments/uhd/end_right.tga",
+            "width": 320,
+            "height": 102,
+            "canvas": [
+              512,
+              128
+            ],
+            "offset": [
+              -320,
+              -102
+            ]
+          }
+        ]
+      },
+      "alliance": {
+        "fhd": [
+          {
+            "anchor": "end_left",
+            "file": "Themes/alliance/Ornaments/fhd/end_left.tga",
+            "width": 55,
+            "height": 57,
+            "canvas": [
+              64,
+              64
+            ],
+            "offset": [
+              0,
+              -57
+            ]
+          },
+          {
+            "anchor": "end_right",
+            "file": "Themes/alliance/Ornaments/fhd/end_right.tga",
+            "width": 55,
+            "height": 57,
+            "canvas": [
+              64,
+              64
+            ],
+            "offset": [
+              -55,
+              -57
+            ]
+          }
+        ],
+        "qhd": [
+          {
+            "anchor": "end_left",
+            "file": "Themes/alliance/Ornaments/qhd/end_left.tga",
+            "width": 214,
+            "height": 73,
+            "canvas": [
+              256,
+              128
+            ],
+            "offset": [
+              0,
+              -73
+            ]
+          },
+          {
+            "anchor": "end_right",
+            "file": "Themes/alliance/Ornaments/qhd/end_right.tga",
+            "width": 214,
+            "height": 73,
+            "canvas": [
+              256,
+              128
+            ],
+            "offset": [
+              -214,
+              -73
+            ]
+          }
+        ],
+        "uhd": [
+          {
+            "anchor": "end_left",
+            "file": "Themes/alliance/Ornaments/uhd/end_left.tga",
+            "width": 320,
+            "height": 108,
+            "canvas": [
+              512,
+              128
+            ],
+            "offset": [
+              0,
+              -108
+            ]
+          },
+          {
+            "anchor": "end_right",
+            "file": "Themes/alliance/Ornaments/uhd/end_right.tga",
+            "width": 320,
+            "height": 107,
+            "canvas": [
+              512,
+              128
+            ],
+            "offset": [
+              -320,
+              -107
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "scratch": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\faction-redraw\\horde\\stages\\r43-prepare-oii6k8pv",
+  "game_observed": false
+}

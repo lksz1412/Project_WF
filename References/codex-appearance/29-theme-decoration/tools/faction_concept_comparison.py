@@ -1,4 +1,4 @@
-"""Make native-size mobile views of the original art, the previous version, and the current HUD."""
+"""Make native-size mobile comparisons of the original art, the preferred fit and the current HUD."""
 import io
 import json
 import subprocess
@@ -12,7 +12,7 @@ REPOSITORY = ART.parents[2]
 MASTERS = ART.parent / "22" / "racial-masters"
 FONT = Path("C:/Windows/Fonts/malgun.ttf")
 CONCEPT_BOX = (0, 78, 577, 362)
-PREVIOUS = "9a03bc2f"
+PREFERRED = "9a03bc2f"
 
 
 def stack_views(output, views):
@@ -36,19 +36,30 @@ def compare(theme, concept, concept_label, theme_label, geometry):
     output = ART / "faction-redraw" / theme
     with Image.open(MASTERS / f"{concept}-whole.png") as source:
         original = source.convert("RGBA").crop(CONCEPT_BOX)
-    backdrop = Image.new("RGBA", original.size, "#303237")
+    backdrop = Image.new("RGBA", original.size, "#33373a")
     backdrop.alpha_composite(original)
     left = output / "uhd-gameplay-left-1x.png"
     with Image.open(left) as source:
         current = source.convert("RGB")
     relative = left.relative_to(REPOSITORY).as_posix()
-    previous_bytes = subprocess.check_output(["git", "-C", str(REPOSITORY), "show", f"{PREVIOUS}:{relative}"])
-    with Image.open(io.BytesIO(previous_bytes)) as source:
-        previous = source.convert("RGB")
+    preferred_bytes = subprocess.check_output(["git", "-C", str(REPOSITORY), "show", f"{PREFERRED}:{relative}"])
+    with Image.open(io.BytesIO(preferred_bytes)) as source:
+        preferred = source.convert("RGB")
+    preview = json.loads((output / "gameplay-preview.json").read_text(encoding="utf-8"))
+    uhd = next(item for item in preview["files"] if item["preset"] == "uhd")
+    box = uhd["native_corner_crops"]["left"]["box_in_footer"]
+    with Image.open(output / "uhd-complete-dark.png") as source:
+        neutral_corner = source.convert("RGB").crop(box)
     stack_views(output / "uhd-concept-comparison-1x.png",
-                [(concept_label, backdrop.convert("RGB")), (f"{theme_label} · 이번 왼쪽 장식", current)])
-    stack_views(output / "uhd-before-after-1x.png",
-                [(f"{theme_label} · 직전 왼쪽 장식", previous), (f"{theme_label} · 이번 왼쪽 장식", current)])
+                [(concept_label, backdrop.convert("RGB")), (f"{theme_label} · 이번 UHD 코너, 같은 회색 배경", neutral_corner)])
+    stack_views(output / "uhd-preferred-current-1x.png",
+                [(f"{theme_label} · 더 낫다고 하신 판", preferred), (f"{theme_label} · 이번 판", current)])
+    if theme == "horde":
+        with Image.open(ART / "devil-redraw" / "uhd-complete-dark.png") as source:
+            approved = source.convert("RGB").crop(box)
+        stack_views(output / "uhd-devil-colour-1x.png",
+                    [("승인 데빌 · 실제 UHD 부품", approved),
+                     ("호드 · 같은 부품 형상에 오그리마 배색", neutral_corner)])
 
     # The first shared divider runs from the top of the chat to the status strip.
     x = geometry["joints"][0] - current.width // 2
