@@ -199,6 +199,9 @@ def materials(source, preset):
 
 
 def produce(preset, appearance, output):
+    if THEME == "alliance":
+        import alliance_native_pack
+        return alliance_native_pack.produce(preset, appearance, output, sys.modules[__name__])
     source_path=ARTWORK/f"{preset}-paint.png"
     source=Image.open(source_path).convert("RGBA")
     v=GEOMETRY[preset]; sizes=v["part_sizes"]; b=sizes["border"]; cap=sizes["cap"]
@@ -373,7 +376,7 @@ def previews(appearance,output):
         if THEME=="alliance" and preset=="uhd":
             split=GEOMETRY[preset]["surface_bounds"]["split"]-GEOMETRY[preset]["surface_bounds"]["top"]
             border=GEOMETRY[preset]["border"]
-            base.crop((1600,split-border,2240,split+border)).save(output/"uhd-rail-center-1x.png")
+            base.crop((1600,split-border-4,2240,split+border)).save(output/"uhd-rail-center-1x.png")
         width=GEOMETRY[preset]["screen"][0];outer=int(GEOMETRY[preset]["desired_surround_outer"][0]);cropw=max(320,outer+125)
         font=ImageFont.truetype("C:/Windows/Fonts/malgun.ttf",18)
         mobile=Image.new("RGB",(cropw,2*(min(240,base.height)+35)),"#33373a");draw=ImageDraw.Draw(mobile)

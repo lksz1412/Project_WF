@@ -40,7 +40,13 @@ def verify(output,appearance):
         top=v["surface_bounds"]["top"];split=v["surface_bounds"]["split"];W=v["screen"][0]
         status_y=v["status"][1]-split;body_end=sizes["band"]-b-4
         gate(preset+"-source-hash",draw.digest((draw.ROOT/record["source"]).read_bytes())==record["source_sha256"])
-        gate(preset+"-material-uniform-scales",all(max(abs(e) for e in f["rounding_error"])<=.500001 for f in record["materials"]["fits"]),fits=record["materials"]["fits"])
+        if draw.THEME == "alliance":
+            import alliance_native_pack
+            proof = alliance_native_pack.verify_record(record, draw)
+            gate(preset+"-native-materials-one-to-one",proof["passed"],**{k:v for k,v in proof.items() if k!="passed"})
+        else:
+            fits = record["materials"]["fits"]
+            gate(preset+"-material-uniform-scales",bool(fits) and all(max(abs(e) for e in f["rounding_error"])<=.500001 for f in fits),fits=fits)
         for name in draw.PARTS["required"]:
             errors,art=draw.runtime.hud_parts.read_tga(appearance/f"Themes/{draw.THEME}/Parts/{preset}/{name}.tga")
             assert not errors

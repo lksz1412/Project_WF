@@ -1,8 +1,12 @@
 # 도미노스에서 채팅 윗틀로 내려오는 테마 견본
 
-## 얼라이언스 원화와 호드 배색 · 2026-11-29
+## 얼라이언스 하단 전체 · 2026-11-29
 
-얼라이언스는 `477eb062`의 은빛 받침, 세 잎과 남색 안쪽의 금테를 실제 도미노스·채팅에 맞췄다. 호드는 승인 데빌의 형태와 쇳결에 옛 오그리마의 색을 입혔다. [얼라이언스 원화와 현재 코너](faction-redraw/alliance/uhd-concept-comparison-1x.png) · [스터드를 뺀 기둥과 상태띠](faction-redraw/alliance/uhd-material-detail-1x.png) · [승인 데빌과 호드 배색](faction-redraw/horde/uhd-devil-colour-1x.png) · [얼라이언스 UHD 하단](faction-redraw/alliance/uhd-gameplay-sample.png) · [호드 UHD 하단](faction-redraw/horde/uhd-gameplay-sample.png) · [해상도별 견본과 작업 기록](<Codex/results/Step 94 — 호드와 얼라이언스.md>)
+`477eb062` 얼라이언스 전체 원화에서 얇은 금선, 은빛 받침 아래 어두운 면, 굽은 곳의 잎 세 장을 참고했다. `9313a13a`의 단축바·채팅 위치와 두께를 먼저 표시한 뒤 FHD·QHD·UHD 그림을 각각 제작했다. 긴 직선만 반복해 화면 너비를 채운다. [새 UHD 작업 원화](faction-redraw/alliance/uhd-new-casting-1x.png) · [같은 위치의 직전판과 이번 받침](faction-redraw/alliance/uhd-shelf-change-1x.png) · [4K 배치 전체 모형](faction-redraw/alliance/uhd-gameplay-sample.png) · [현재 코드가 그리는 기본 부품](faction-redraw/alliance/uhd-parts-dark.png) · [제작 기록](<Codex/results/Step 94 — 호드와 얼라이언스.md>)
+
+## R45 당시의 얼라이언스와 호드 · 2026-11-29
+
+직전 얼라이언스는 `2f8ec068`에 보관했다. 이때 호드는 승인 데빌의 형태와 쇳결에 옛 오그리마의 색을 입혔다. [승인 데빌과 호드의 배색 비교](faction-redraw/horde/uhd-devil-colour-1x.png) · [호드 UHD 하단](faction-redraw/horde/uhd-gameplay-sample.png)
 
 ## 데빌 · 2026-11-28 재작화
 

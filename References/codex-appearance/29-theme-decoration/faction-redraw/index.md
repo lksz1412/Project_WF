@@ -1,4 +1,4 @@
-# 호드와 얼라이언스 · R45 원화·구획과 배색
+# 호드 R45 · 얼라이언스 R46 원배율 조립
 
 실제 제품 TGA를 Lua `Composition:Apply`의 배치로 합성했다. 게임 장면·예시 글·아이콘을 얹은 시뮬레이션이며 게임 클라이언트 갈무리가 아니다. 미술 최종 승인과 게임 필터링·가독성·장식 층 연계는 후속 확인이다.
 
@@ -12,11 +12,11 @@
 - 호드: [기본 UHD](horde/uhd-parts-dark.png) · [공식 장식 모형](horde/uhd-official-dark.png) · [연결 제안 포함](horde/uhd-complete-dark.png) · [밝은 바탕](horde/uhd-complete-light.png).
 - 얼라이언스: [기본 UHD](alliance/uhd-parts-dark.png) · [공식 장식 모형](alliance/uhd-official-dark.png) · [연결 제안 포함](alliance/uhd-complete-dark.png) · [밝은 바탕](alliance/uhd-complete-light.png) · [중앙 은빛 레일 1:1](alliance/uhd-rail-center-1x.png).
 
-현재는 R44–R45 제품이다. 얼라이언스는 원화의 두꺼운 은면 곡선과 낮은 잎을 유지하고, 남색 안쪽 경계를 금선으로 마감한다. 필수 `rivet.tga`는 규격 그대로 완전히 비워 원형 스터드가 없다. 실제 상하8개 배치를 제외한 재조립과 세 해상도의 모든 픽셀이 같다. 빈 stud 셀의 bbox나 확대·축소는 실행하지 않는다.
+현재 호드는 R45, 얼라이언스는 R46 제품이다. 얼라이언스는 해상도마다 한 물체로 새로 그린 하단에서 양끝·잎·세로기둥과 가로 단면을 1:1 정수 픽셀로 옮긴다. 원화의 두꺼운 은면 곡선과 낮은 잎, 남색 안쪽 금선을 유지한다. 필수 `rivet.tga`는 규격 그대로 완전히 비워 원형 스터드가 없다. 실제 상하8개 배치를 제외한 재조립과 세 해상도의 모든 픽셀이 같다. 빈 stud 셀의 bbox나 확대·축소는 실행하지 않는다.
 
 호드는 승인 `d4bcae92` 데빌의 세 해상도 그림에 승인 오크의 색차만 입힌다. 픽셀 좌표·알파와 재질의 접힘·명암 위치를 유지하며 안쪽은 깊은 적갈, 닳은 테는 회갈, 어두운 면은 흑철이다. [실제 표본 좌표·RGB·해시와 색 처리](horde/palette-transfer.json) · [승인 데빌과 실제54제품 형상·명암 대조](horde/approved-devil-shape.json). 원화 알파 차이0, 명암 반올림 오차 최대0.496/255, native 제품의 최대 명암 차이2.017/255·최소 상관0.999849다. 상태띠 알파는 호드의162/255를 유지한다.
 
-[호드 현재 입력·등비 패킹](horde/sources.json) · [얼라이언스 현재 입력·등비 패킹](alliance/sources.json) · [R45와 직전 R43의 실제 이미지 대조](r45-vs-r43.json) · [R44 스터드 제거 국소 대조](alliance/r44-stud-removal-diff.json).
+[호드 현재 입력·등비 패킹](horde/sources.json) · [얼라이언스 현재 입력·원배율 패킹](alliance/sources.json) · [R45와 직전 R43의 실제 이미지 대조](r45-vs-r43.json) · [R44 스터드 제거 국소 대조](alliance/r44-stud-removal-diff.json).
 
 R41 `9a03bc2f`·반려 R42 `5e77cde5`와 R43은 과거 이력이다. [R42/R41](r42-vs-r41.json)·[R43/앞선 두 판](r43-vs-previous.json), [R43 스터드 교체](alliance/stud-finish-diff.json), 기존 기둥/레일 보완 JSON과 compatibility-r43은 당시 자료이며 현재 제품 검사가 아니다. R43 제품·입력·기술 결과의 사전 보관 위치는 [R44–R45 시작 기록](r44-r45-start.json)에 남겼다.
 
@@ -24,11 +24,23 @@ R41 `9a03bc2f`·반려 R42 `5e77cde5`와 R43은 과거 이력이다. [R42/R41](r
 |---|---|---|
 | 채팅 바탕 RGBA(설정값) | 26,15,11,92 | 11,20,34,92 |
 | 상태띠 알파(9313 고정값) | 몸통162·마지막 금속선255 | 몸통162·마지막 금속선255 |
-| 좌우 어깨 native 크기 FHD/QHD/UHD(실측) | 55×64·63 / 229×76 / 433×108 | 55×62 / 229×74 / 433×105 |
-| 도미노스 외벽 alpha≥150 접촉 줄 L/R(실측) | 60/59 · 72/72 · 104/104 | 58/58 · 70/70 · 101/101 |
-| 합성 후 위 몸통 완전 투명 비율(실측) | 98.03% · 94.39% · 93.14% | 97.43% · 94.06% · 93.32% |
+| 좌우 어깨 native 크기 FHD/QHD/UHD(실측) | 55×64·63 / 229×76 / 433×108 | 55×64 / 229×76 / 433×108 |
+| 도미노스 외벽 alpha≥150 접촉 줄 L/R(실측) | 60/59 · 72/72 · 104/104 | 60/60 · 72/72 · 104/104 |
+| 합성 후 위 몸통 완전 투명 비율(실측) | 98.03% · 94.39% · 93.14% | 98.33% · 97.18% · 97.26% |
 
 기존 문양6장은 `9313a13a`와 바이트 동일하다. 실제 Lua 채팅3 우하단에 원래 문양의 왼쪽·위70%×70%, 최대 알파55로 표시된다. 문양 아래의 바탕색과 합성되므로 그 픽셀의 최종 RGBA는 단색 채팅 바탕과 다르다. 도미노스 전체 외곽·보조 바·다섯 칸 내부·상태 글 영역의 새 어깨 침범은0, 공식 장식 상자 초과·지원체 중복도0이다.
+
+## R46 얼라이언스 현재 판정
+
+세 입력은 FHD `8273e141…`, QHD `031632cb…`, UHD `4ae73baa…`다. [등록 좌표](../artwork/faction-redraw/alliance/native-registration.json)와 [제작판 기준](../artwork/faction-redraw/alliance/native-layout.json)을 읽고, FHD/QHD는 같은 새 원화의 외곽 L마스크와 원래 알파의 최솟값을 쓴다. UHD는 원래 알파다. 8 미만 잔여 알파만0으로 정리한다. 각 입력·외곽 마스크 해시와18개 native crop의 원래/출력 크기·RGBA 해시는 `sources.json`에 있다. 소스 패킹 중 실제 `Image.resize` 호출을 금지하며 세 해상도 시도 횟수0을 측정했다. 고정 알파와 기존 문양은 별도 계약 입력이며 과거 미술 RGB를 새 재료로 쓰지 않는다.
+
+단축바 아래 단면은 surround-bottom 6/8/12행 + band의 보이는4행 + deck-top 6/8/12행으로 같은 원화의 연속16/20/28행이다. 중앙 직선은64 native 폭을 반복하고 타일 끝의8열을 같은 소재로 잇는다. 세로 직선 표본은24/26/32행이며64행 반복 자산의 양끝도 마감한다. 등록된 모서리와 실제 부품의 접점3px 안 RGB만 이음 보정한다. 양끝과 기둥 몸통은 배율1·절삭0이며 [실제 출처·제품 전후 측정](alliance/r46-native-delivery.json)에 기록했다.
+
+현재 새 실행은 정규 stage224/224·실제 제품226/226, 전체 부품660개 문제0·구성 시험18/18·8/8이다. 전체702제품 중 얼라51개만 바뀌고 문양3개·빈 rivet3개 및 다른645제품은 그대로다. 설치 직전·직후812비대상 파일과 다른 manifest 행 차이0이다. 원배율 양쪽4px 간격은 각4행 모두 불투명8픽셀로 연결되고 보호영역 침범·공식상자 초과·장식 중복은0이다.
+
+상태띠는 고정162/끝255, 기둥 발은 전체255를 유지한다. 같은 새 그림의 불투명 어두운 쇳결을 기준으로 RGB 명암을 낮추고 cap·발·밑선에 같은 마감을 적용했다. 알파 차이 때문에 검정/흰 배경에서 발의 명도 차이가 남는다. 이 잔차와 실제 색 연산을 `r46-native-delivery.json`에 분리 기록했으며 투명 발로 숨기지 않았다. 미술 승인과 실게임 필터링·가독성은 미확인이다.
+
+[Devil 기본 호출 재현](alliance/r46-devil-compatibility.json)은212/212·54TGA/34PNG 동일, [Horde 재현](alliance/r46-horde-compatibility.json)은224/224·57TGA/34PNG 동일이다. 이는 새 격리 실행의 호환 검사이며 기존 납품 당시 기록을 덮거나 재인증한 것이 아니다. R45의 `delivery-check.json`·`r45-vs-r43.json`·아래 R45 수치는 당시 이력으로 보존한다.
 
 ## 재현과 판정
 
@@ -42,8 +54,10 @@ python -X utf8 References/codex-appearance/29-theme-decoration/tools/devil_redra
 python -X utf8 References/codex-appearance/29-theme-decoration/tools/preview_devil_gameplay.py --theme horde --capture D:/Projects/Project_WF/outputs/capital-hud-477-931/claude-images/play-screens/R219_2026-11-25_2218_installed-7c64e649_0.webp
 ```
 
-R45의 실제 새 실행에서 정규 stage 검사각224/224, 제품 검사 각각226/226, 전체 부품660개 문제0, 구성 시험18/18·8/8 모두 rc0다. 테마마다 생성한 TGA57장 중 문양3장을 보존했고 실제 변경은 각각54장이다. 각 설치 직전·직후에는 다른 진영까지 포함한812개 비대상 파일과 다른 manifest 행의 차이가0임을 확인했다. 백업과 자세한 raw 출력은 ignored stage에 두고 판정 줄은 [작업 기록](work_log.md)에 남겼다.
+R45 당시 실행에서 정규 stage 검사각224/224, 제품 검사 각각226/226, 전체 부품660개 문제0, 구성 시험18/18·8/8 모두 rc0다. 테마마다 생성한 TGA57장 중 문양3장을 보존했고 실제 변경은 각각54장이다. 각 설치 직전·직후에는 다른 진영까지 포함한812개 비대상 파일과 다른 manifest 행의 차이가0임을 확인했다. 백업과 자세한 raw 출력은 ignored stage에 두고 판정 줄은 [작업 기록](work_log.md)에 남겼다.
 
-[호드 검사](horde/checks.json) · [얼라이언스 검사](alliance/checks.json) · [호드 설치 범위](horde/install-scope.json) · [얼라이언스 설치 범위](alliance/install-scope.json) · [R45 제품·입력 인계 대조](delivery-check.json) · [R45 Devil 기본 호출 재현](devil-compatibility-r45.json).
+[호드 검사](horde/checks.json) · [얼라이언스 R46 검사](alliance/checks.json) · [호드 설치 범위](horde/install-scope.json) · [얼라이언스 설치 범위](alliance/install-scope.json) · [R45 제품·입력 인계 대조](delivery-check.json) · [R45 Devil 기본 호출 재현](devil-compatibility-r45.json).
 
-기본 Devil을 새 격리 경로에 재생성해212/212를 통과했고, 승인54TGA·34기술PNG와 바이트가 같았다. 새로 더한3개 검사는 공통 검사에서 얼라이언스 rivet의 완전 투명성을 확인한다. 게임 폴더·Lua·프리셋은 변경하지 않았다. 얼라이언스 새 어깨는 위/아래 절삭0이며, 호드는 승인 Devil의 기존 상단 마감과 패킹을 그대로 따른다.
+R45 당시 기본 Devil을 새 격리 경로에 재생성해212/212를 통과했고, 승인54TGA·34기술PNG와 바이트가 같았다. 새로 더한3개 검사는 공통 검사에서 얼라이언스 rivet의 완전 투명성을 확인한다. 게임 폴더·Lua·프리셋은 변경하지 않았다. 얼라이언스 새 어깨는 위/아래 절삭0이며, 호드는 승인 Devil의 기존 상단 마감과 패킹을 그대로 따른다.
+
+얼라이언스 현재 원배율 경로는 `devil_redraw.py --theme alliance`가 `alliance_native_pack.py`를 호출한다. 동일한 정규 install/verify/gameplay 명령을 쓰며, 최종 전후 영수증은 `python -X utf8 References/codex-appearance/29-theme-decoration/tools/alliance_native_receipt.py`로 다시 측정한다.
