@@ -253,3 +253,30 @@ R46 인계직전 정합: 생성기474행·검사기289행/새native pack350행·
 `alliance/r47-frame-status-diff.json`: 실제702제품중deck_fill/caps/joint각3해상도12개만변경,허용영역밖0·나머지690제품동일·812비대상파일동일·manifest값동일. 상태RGB/채팅원색·문양·중간기둥의상태위RGBA·원화/등록17파일·R46역사receipt는보존했다. 총괄소유r47-chat-status.json·모바일비교/통제문서와다른테마/게임/Lua는수정하지않았다. R47전후자료는정규검사를과거버전에영구고정하는gate로쓰지않는다.
 
 자체검수1회:수정전native pack350행/생성기474행/검사기289행·현재diff전체·일지전체221행·index63행,지정정책전문과Step R47절/등록3preset을대조했다. 고정geometry JSON은9313과전값동일,실제소비부final_runtime.py1–218행전문및같은문맥의Composition.lua1–604/parts.py1–886/run.py1–247계약을대조했다. 최종pack439행·verify409행의변경단위/호출·필수출처·정확한mask예외·색차8이웃gate와현재index/본R47기록을확인했다. 실제57제품catalogue현재해시모두일치,입력17파일/역사R46receipt불변,index누락링크0이다. 기술gate미해소0,미술승인·실게임필터링/가독성은미검증. 같은B직렬검수로넘긴다. commit/stage/push/helper/삭제/실게임설치없음.
+
+
+## R48 · 얼라이언스 상태띠 전체 불투명
+
+사용자 정정에 따라 기준 `cb17659d`의 얼라이언스 상태 본문을 92에서 255로 바꾼다. 상태 첫 행부터 마지막 금속선까지 같은 RGB를 보존하며, 채팅은 (11,20,34,92), 기둥의 상태 겹침은 RGBA 0을 유지한다. 변경 전 소유 경로는 clean이고, 타인의 계획·기록·비교 도구 및 미추적 파일은 보존한다. 도구와 기술 문서의 사전 사본은 `alliance/stages/r48-run-vm70bpi8/`, 제품 복원본은 정상 설치기가 별도로 만든다.
+
+| 곳 | 유형·찾은 방법 | 영향도·처리 |
+|---|---|---|
+| alliance_native_pack.py | 생산자·동일 값: 전문 및 status/alpha 검색 | 함께 고침. fill·양 cap 9장의 유효 상태 영역 알파만 255, RGB 연산과 joint 0은 유지한다. |
+| devil_redraw_verify.py | 소비자·잠근 시험·호출/피호출: 전문 및 기대값 검색 | 함께 고침. 해당 상태 행의 고정 알파와 common-alpha 기대값을 255로 바꾸고 기존 Devil의 실제 불투명 검사도 Alliance에 적용한다. 채팅 92 검사는 분리 유지한다. |
+| native 원화·등록·9313 마스크 | 입력 생산자·이웃 계약 | 확인만. 그림·정수 좌표·금선·기하·문장·여백은 변경하지 않는다. |
+| 정상 build/install/preview와 sources/checks/index | 호출측·생성 사본·쌍둥이·발표 값 | 함께 재생성. 실제 Lua 제품과 기술 그림의 상태 값이 같도록 정상 경로로 갱신한다. |
+| R47 진단·receipt·명시된 비교 그림 및 다른 테마 | 역사·경계 | 영향 없음. 과거 자료를 고치지 않고, 기준 Git와 실제 제품의 차이를 별도 실행 출력으로 확인한다. 새 중복 영수증은 만들지 않는다. |
+
+재개 읽기: 대화 AGENTS·R48 발주 전문, Step94 R48절 1–14, 지정 영향 65·실행 검증 46·정독 57·Git 보호 81·분업 102행 정책 전문. native pack 1–439, verify 1–409, 생성기 1–474, gameplay 1–149, 기존 일지 1–255 및 index 1–73을 읽었다. 출력에서 잘린 일지 185–234와 정독 정책은 별도로 보완했다. 기존 정상 설치·렌더 호출은 유지하고 현재 57개 산출 중 9개 알파만 달라지는지 실제로 대조한다.
+
+### R48 실행 결과와 자체검수
+
+`python -X utf8 References/codex-appearance/29-theme-decoration/tools/devil_redraw.py --theme alliance` → rc0, 새 stage `alliance/stages/paint-69ppb7ib`. 같은 도구 `--theme alliance --install References/codex-appearance/29-theme-decoration/faction-redraw/alliance/stages/paint-69ppb7ib` → rc0, 격리 `checks=257 passed=257 failed=0`, 실제 `checks=259 passed=259 failed=0 actual_Lua_Apply=True game_observed=False`. 제품 적용 직후 총괄에게 알렸다. 실제57개 산출 해시가 catalogue와 일치하며 정상 설치기의 예외 복원은 작동하지 않았다. 사전 제품 사본은 `alliance/stages/before-install-9sgxahr6`다.
+
+`python -X utf8 References/codex-appearance/29-theme-decoration/tools/preview_devil_gameplay.py --theme alliance --capture D:/Projects/Project_WF/outputs/capital-hud-477-931/claude-images/play-screens/R219_2026-11-25_2218_installed-7c64e649_0.webp` → rc0, `complete gameplay-background simulations: fhd-gameplay-sample.png, qhd-gameplay-sample.png, uhd-gameplay-sample.png`. 3종 및 UHD 양끝·우하단 원배율, 정규 gameplay-preview.json 갱신 직후 총괄에게 경로를 알렸다. 이는 제품의 Lua 배치와 예시 내용을 합성한 그림이며 실게임 관측이 아니다.
+
+필수 명령 `python -X utf8 Collection/tools/hud_parts.py --check` → rc0 `part files=660 problems=0 shipped table compared=True`; `python -X utf8 Collection/tests/composition/parts.py` → rc0 `lupa=2.8 cases=18 passed=18 failed=0`; `python -X utf8 Collection/tests/composition/run.py` → rc0 `lupa=2.8 cases=8 passed=8 failed=0`. 원 출력은 `alliance/stages/r48-run-vm70bpi8/{build,install,gameplay,hud_parts,parts,run}.log`에 있다.
+
+실제 전후 대조 명령 `python -X utf8 References/codex-appearance/29-theme-decoration/faction-redraw/alliance/stages/r48-run-vm70bpi8/scope.py` → rc0: `R48_DIFF products 702 changed 9 unchanged 693 RGB_diff 0 outside_alpha_diff 0 legacy_rejected 9 protected 812 protected_changed 0`. 기준 Git의 기존9장은 새 불투명 조건을 거부함도 확인했다. FHD/QHD/UHD 상태 직사각형은 각각42240/61440/107520픽셀 모두255이며 검정·흰 배경 차이0이다. 마지막 금속선은 이미255여서 실제 변경은 본문 알파92→255뿐이다. 채팅9곳 원색92·joint 상태 RGBA0·금선6경로·모서리·문양 검사는 정상 gate로 확인했다. 첫 보조 대조는 역사 Composition까지 포함한855개를702개와 잘못 비교해 멈췄고, 실제 Parts/Ornaments로 범위를 바로잡았다. 수정 명령의 utf8-sig 인코딩명도 utf-8-sig로 고쳤다. 기록 쓰기의 절대·상대 경로 혼합 오류는 경로 표기만 고쳐 다시 기록했다. 제품 오류나 추가 수정은 없었다. 최종 원 출력은 같은 scratch의 scope-final.log다.
+
+자체검수1회: 두 도구의 최종 diff와 호출 분기, 현재 index·본 R48 기록 및 sources/checks의 현재 값을 대조했다. 생성기는 상태 알파와 설명 값만 바꾸며 RGB 연산은 그대로다. 검사기는 Alliance의 정확한 상태 행만255로 기대하고 joint0·채팅92와 나머지 고정 마스크를 유지한다. FHD/QHD 전체와 UHD 우하단1:1을 직접 열어 상태띠가 배경 없이 채워지고 금선·반투명 채팅·문양이 보존됨을 확인했다. R47 진단·영수증과 명시된 비교 그림, R46 receipt는 수정하지 않았다. 현재 미해소 기술 gate는 없다. 다른 테마·게임/Lua·원화·상위 문서·총괄 비교 파일 수정, 커밋·스테이징·push·helper·삭제는 하지 않았다. 다음은 같은 B의 직렬 검수다.

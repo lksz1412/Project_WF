@@ -133,7 +133,7 @@ def pack_native(preset, appearance, output, pack, attempts):
     status_finish = dict(metal_source_rows=[metal_y,metal_y+8], replaced_exterior_pixels=int((~opaque).sum()),
                          rgb_centre=centre.tolist(), luminance_scale=compression,
                          operation="native RGB centred on opaque dark metal; contrast compressed; RGB finish retained",
-                         alpha_contract="status body92, final metal line255; deck_joint status RGBA0",
+                         alpha_contract="status body255, final metal line255; deck_joint status RGBA0",
                          final_line_rgb=bottom_colour.tolist())
     flat = status[len(status)//2, period//2]
     post_width = 2*border+2
@@ -344,7 +344,7 @@ def pack_native(preset, appearance, output, pack, attempts):
                         value = pixels[y1:y2,column,:3].astype(float)*(1-weight)+endpoint[key]*weight
                         pixels[y1:y2,column,:3] = np.clip(np.rint(value),0,255).astype("uint8")
         if name in ("deck_fill","deck_cap_left","deck_cap_right"):
-            pixels[status_y:h-1,:w,3] = 92
+            pixels[status_y:h-1,:w,3] = 255
             pixels[h-1,:w,3] = 255
         elif name == "deck_joint":
             pixels[status_y:h,:w] = 0
@@ -396,7 +396,7 @@ def pack_native(preset, appearance, output, pack, attempts):
                                      transparent_alpha_cutoff=8, exterior_mask_sha256=native.mask_sha,
                                      bridge_source_rows=[source_split-border-4, source_split+border],
                                      bridge_parts_rows=[border, 4, border]),
-                         chat_background_rgba=list(pack.CHAT_BACKGROUND)+[92], status_background_alpha=92)
+                         chat_background_rgba=list(pack.CHAT_BACKGROUND)+[92], status_background_alpha=255)
 
 
 def verify_record(record, pack):

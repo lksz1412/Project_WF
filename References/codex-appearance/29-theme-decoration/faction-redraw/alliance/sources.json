@@ -678,7 +678,7 @@
         ],
         "luminance_scale": 0.11607709177137789,
         "operation": "native RGB centred on opaque dark metal; contrast compressed; RGB finish retained",
-        "alpha_contract": "status body92, final metal line255; deck_joint status RGBA0",
+        "alpha_contract": "status body255, final metal line255; deck_joint status RGBA0",
         "final_line_rgb": [
           23,
           21,
@@ -753,7 +753,7 @@
       34,
       92
     ],
-    "status_background_alpha": 92
+    "status_background_alpha": 255
   },
   {
     "preset": "qhd",
@@ -1451,7 +1451,7 @@
         ],
         "luminance_scale": 0.15006726229077677,
         "operation": "native RGB centred on opaque dark metal; contrast compressed; RGB finish retained",
-        "alpha_contract": "status body92, final metal line255; deck_joint status RGBA0",
+        "alpha_contract": "status body255, final metal line255; deck_joint status RGBA0",
         "final_line_rgb": [
           31,
           32,
@@ -1526,7 +1526,7 @@
       34,
       92
     ],
-    "status_background_alpha": 92
+    "status_background_alpha": 255
   },
   {
     "preset": "uhd",
@@ -2224,7 +2224,7 @@
         ],
         "luminance_scale": 0.12744593788831182,
         "operation": "native RGB centred on opaque dark metal; contrast compressed; RGB finish retained",
-        "alpha_contract": "status body92, final metal line255; deck_joint status RGBA0",
+        "alpha_contract": "status body255, final metal line255; deck_joint status RGBA0",
         "final_line_rgb": [
           42,
           41,
@@ -2297,6 +2297,6 @@
       34,
       92
     ],
-    "status_background_alpha": 92
+    "status_background_alpha": 255
   }
 ]

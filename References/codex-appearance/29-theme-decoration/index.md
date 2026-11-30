@@ -1,8 +1,12 @@
 # 도미노스에서 채팅 윗틀로 내려오는 테마 견본
 
-## 얼라이언스 채팅 테두리와 상태띠 · 2026-11-30
+## 얼라이언스 상태띠 · 2026-11-30
 
-1번 왼쪽과 3번 오른쪽에서 윗금선이 바깥 세로 테를 돌아 아랫금선으로 이어진다. 상태 글자 뒤에는 채팅창과 같은 농도의 색이 깔리며 네 기둥은 띠 윗변에서 끝난다. 휴대폰용 비교는 같은 게임 배경의 같은 자리를 담았다. [1번 테두리 전후](faction-redraw/alliance/uhd-chat1-rim-comparison-1x.png) · [3번 테두리 전후](faction-redraw/alliance/uhd-chat3-rim-comparison-1x.png) · [상태띠 전후](faction-redraw/alliance/uhd-status-items-comparison-1x.png) · [4K 전체 하단](faction-redraw/alliance/uhd-gameplay-sample.png)
+상태 글자와 네 기둥 아래에는 같은 불투명한 쇳결이 이어진다. 위의 채팅창은 옅은 남색 반투명이다. [상태띠 수정 전후](faction-redraw/alliance/uhd-status-opaque-1x.png) · [4K 하단 전체](faction-redraw/alliance/uhd-gameplay-sample.png)
+
+## 얼라이언스 채팅 테두리 · R47 당시
+
+1번 왼쪽과 3번 오른쪽에서 윗금선이 바깥 세로 테를 돌아 아랫금선으로 이어진다. 이때의 상태띠는 반투명이었다. [1번 테두리 전후](faction-redraw/alliance/uhd-chat1-rim-comparison-1x.png) · [3번 테두리 전후](faction-redraw/alliance/uhd-chat3-rim-comparison-1x.png) · [R47 당시의 상태띠](faction-redraw/alliance/uhd-status-items-comparison-1x.png)
 
 ## 얼라이언스 하단 전체 · 2026-11-29
 

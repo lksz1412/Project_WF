@@ -83,12 +83,9 @@
       ]
     },
     {
-      "check": "fhd-status-fixed-deck_cap_left",
+      "check": "fhd-status-opaque-deck_cap_left",
       "passed": true,
-      "alpha_values": [
-        92,
-        255
-      ]
+      "nonopaque_pixels": 0
     },
     {
       "check": "fhd-status-contrast-deck_cap_left",
@@ -111,12 +108,9 @@
       ]
     },
     {
-      "check": "fhd-status-fixed-deck_cap_right",
+      "check": "fhd-status-opaque-deck_cap_right",
       "passed": true,
-      "alpha_values": [
-        92,
-        255
-      ]
+      "nonopaque_pixels": 0
     },
     {
       "check": "fhd-status-contrast-deck_cap_right",
@@ -139,12 +133,9 @@
       ]
     },
     {
-      "check": "fhd-status-fixed-deck_fill",
+      "check": "fhd-status-opaque-deck_fill",
       "passed": true,
-      "alpha_values": [
-        92,
-        255
-      ]
+      "nonopaque_pixels": 0
     },
     {
       "check": "fhd-status-contrast-deck_fill",
@@ -216,7 +207,7 @@
       "different_pixels": 0
     },
     {
-      "check": "fhd-actual-status-single-92",
+      "check": "fhd-actual-status-opaque",
       "passed": true,
       "box": [
         0,
@@ -224,12 +215,7 @@
         1920,
         1074
       ],
-      "body_alpha_values": [
-        92
-      ],
-      "last_alpha_values": [
-        255
-      ]
+      "nonopaque_pixels": 0
     },
     {
       "check": "fhd-chat-cap-straight-peaks-left",
@@ -1362,12 +1348,9 @@
       ]
     },
     {
-      "check": "qhd-status-fixed-deck_cap_left",
+      "check": "qhd-status-opaque-deck_cap_left",
       "passed": true,
-      "alpha_values": [
-        92,
-        255
-      ]
+      "nonopaque_pixels": 0
     },
     {
       "check": "qhd-status-contrast-deck_cap_left",
@@ -1390,12 +1373,9 @@
       ]
     },
     {
-      "check": "qhd-status-fixed-deck_cap_right",
+      "check": "qhd-status-opaque-deck_cap_right",
       "passed": true,
-      "alpha_values": [
-        92,
-        255
-      ]
+      "nonopaque_pixels": 0
     },
     {
       "check": "qhd-status-contrast-deck_cap_right",
@@ -1418,12 +1398,9 @@
       ]
     },
     {
-      "check": "qhd-status-fixed-deck_fill",
+      "check": "qhd-status-opaque-deck_fill",
       "passed": true,
-      "alpha_values": [
-        92,
-        255
-      ]
+      "nonopaque_pixels": 0
     },
     {
       "check": "qhd-status-contrast-deck_fill",
@@ -1495,7 +1472,7 @@
       "different_pixels": 0
     },
     {
-      "check": "qhd-actual-status-single-92",
+      "check": "qhd-actual-status-opaque",
       "passed": true,
       "box": [
         0,
@@ -1503,12 +1480,7 @@
         2560,
         1434
       ],
-      "body_alpha_values": [
-        92
-      ],
-      "last_alpha_values": [
-        255
-      ]
+      "nonopaque_pixels": 0
     },
     {
       "check": "qhd-chat-cap-straight-peaks-left",
@@ -2773,12 +2745,9 @@
       ]
     },
     {
-      "check": "uhd-status-fixed-deck_cap_left",
+      "check": "uhd-status-opaque-deck_cap_left",
       "passed": true,
-      "alpha_values": [
-        92,
-        255
-      ]
+      "nonopaque_pixels": 0
     },
     {
       "check": "uhd-status-contrast-deck_cap_left",
@@ -2801,12 +2770,9 @@
       ]
     },
     {
-      "check": "uhd-status-fixed-deck_cap_right",
+      "check": "uhd-status-opaque-deck_cap_right",
       "passed": true,
-      "alpha_values": [
-        92,
-        255
-      ]
+      "nonopaque_pixels": 0
     },
     {
       "check": "uhd-status-contrast-deck_cap_right",
@@ -2829,12 +2795,9 @@
       ]
     },
     {
-      "check": "uhd-status-fixed-deck_fill",
+      "check": "uhd-status-opaque-deck_fill",
       "passed": true,
-      "alpha_values": [
-        92,
-        255
-      ]
+      "nonopaque_pixels": 0
     },
     {
       "check": "uhd-status-contrast-deck_fill",
@@ -2906,7 +2869,7 @@
       "different_pixels": 0
     },
     {
-      "check": "uhd-actual-status-single-92",
+      "check": "uhd-actual-status-opaque",
       "passed": true,
       "box": [
         0,
@@ -2914,12 +2877,7 @@
         3840,
         2152
       ],
-      "body_alpha_values": [
-        92
-      ],
-      "last_alpha_values": [
-        255
-      ]
+      "nonopaque_pixels": 0
     },
     {
       "check": "uhd-chat-cap-straight-peaks-left",
@@ -4436,11 +4394,9 @@
       "groups": {
         "bed460086471670636ed145cf0ddca5da346a6482e11e9af085470b7b4458672": [
           "devil",
+          "alliance",
           "orc",
           "tauren"
-        ],
-        "51c4dab2f3e429a75ec9abc54b2f0a93cc7bb0c943b3bbffcd413575c60edf60": [
-          "alliance"
         ],
         "5a8b855b5a73ba2381f7093c276af04a014218c6ff53877ca13f40ca58186bb6": [
           "horde",
@@ -4561,11 +4517,9 @@
       "groups": {
         "ee1e2640bba97929fb636513b9a4dd1f72bd8071a82dbb158d25abe7eea464b7": [
           "devil",
+          "alliance",
           "orc",
           "tauren"
-        ],
-        "e0c96df24b59f99cd77e93748332f5ee93f01859967516c1250424ae68026c3d": [
-          "alliance"
         ],
         "8b83df29df05aedaa5de0f92aa87d0a84ba83d503c1835420a2d139af08af5d1": [
           "horde",
@@ -4686,11 +4640,9 @@
       "groups": {
         "31f667fa2bfd4a1e4baaf9bfa2bc3394bcc33d5cbfa69143b3cb4258f3a8a180": [
           "devil",
+          "alliance",
           "orc",
           "tauren"
-        ],
-        "8849ed83c00df1e2e5fe5e90561c7fb2d21e8bf553fd2c3e748d429dd0e7473d": [
-          "alliance"
         ],
         "decefe484309efeba5c49d48cb2a55b9c7bfaf7140d7b1125d4753b98aac5683": [
           "horde",

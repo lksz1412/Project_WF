@@ -145,7 +145,7 @@ def verify(output,appearance):
                 if name == "rivet":
                     expected[:] = 0
                 elif name in ("deck_fill","deck_cap_left","deck_cap_right"):
-                    expected[status_y:size["height"]-1,:size["width"]]=92
+                    expected[status_y:size["height"]-1,:size["width"]]=255
                     expected[size["height"]-1,:size["width"]]=255
                 elif name == "deck_joint":
                     expected[status_y:size["height"],:size["width"]]=0
@@ -162,7 +162,7 @@ def verify(output,appearance):
                 gate(preset+"-chat-background-"+name,chat_background_matches(art,status_y if draw.THEME=="alliance" else None),expected_rgba=list(draw.CHAT_BACKGROUND)+[92])
                 s=draw.SIZES[preset][name];pixels=np.array(art)[:s["height"],:s["width"],:3]
                 status_alpha=actual[status_y:s["height"],:s["width"]]
-                if draw.THEME=="devil":
+                if draw.THEME in ("devil","alliance"):
                     gate(preset+"-status-opaque-"+name,np.all(status_alpha==255),nonopaque_pixels=int(np.count_nonzero(status_alpha!=255)))
                 else:
                     gate(preset+"-status-fixed-"+name,np.array_equal(status_alpha,expected[status_y:s["height"],:s["width"]]),alpha_values=list(map(int,np.unique(status_alpha))))
@@ -190,10 +190,8 @@ def verify(output,appearance):
             gate(preset+"-actual-rivets-absent",len(rivets)==8 and count==0,placements=len(rivets),different_pixels=count)
         sx1,sy1,sx2,sy2=v["status"]
         status_alpha=np.asarray(layer)[sy1-top:sy2-top,sx1:sx2,3]
-        if draw.THEME=="devil":
+        if draw.THEME in ("devil","alliance"):
             gate(preset+"-actual-status-opaque",np.all(status_alpha==255),box=v["status"],nonopaque_pixels=int(np.count_nonzero(status_alpha!=255)))
-        elif draw.THEME=="alliance":
-            gate(preset+"-actual-status-single-92",np.all(status_alpha[:-1]==92) and np.all(status_alpha[-1]==255),box=v["status"],body_alpha_values=list(map(int,np.unique(status_alpha[:-1]))),last_alpha_values=list(map(int,np.unique(status_alpha[-1]))))
         else:
             gate(preset+"-actual-status-filled",np.all(status_alpha>=162) and np.all(status_alpha[-1]==255),box=v["status"],alpha_values=list(map(int,np.unique(status_alpha))))
         if draw.THEME=="alliance":
@@ -372,7 +370,7 @@ def verify(output,appearance):
                 size=draw.SIZES[preset][name]
                 start=draw.GEOMETRY[preset]["status"][1]-draw.GEOMETRY[preset]["surface_bounds"]["split"]
                 if name=="deck_fill":
-                    expected[start:size["height"]-1,:size["width"]]=92
+                    expected[start:size["height"]-1,:size["width"]]=255
                     expected[size["height"]-1,:size["width"]]=255
                 else:
                     expected[start:size["height"],:size["width"]]=0

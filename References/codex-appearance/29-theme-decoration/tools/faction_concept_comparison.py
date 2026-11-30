@@ -99,17 +99,21 @@ def alliance_assembly(geometry):
 
 
 def alliance_chat_status(geometry):
-    """Compare both outside chat rims and the status row over the same gameplay capture."""
+    """Compare the rim repair and the opaque status strip over the same gameplay capture."""
     output = ART / "faction-redraw/alliance"
     sample = output / "uhd-gameplay-sample.png"
-    previous = subprocess.check_output(
-        ["git", "-C", str(REPOSITORY), "show", "9cdd53c5:" + sample.relative_to(REPOSITORY).as_posix()]
-    )
-    with Image.open(io.BytesIO(previous)) as source:
-        before = source.convert("RGB")
+    relative = sample.relative_to(REPOSITORY).as_posix()
+
+    def archived_footer(revision):
+        data = subprocess.check_output(["git", "-C", str(REPOSITORY), "show", f"{revision}:{relative}"])
+        with Image.open(io.BytesIO(data)) as source:
+            return source.convert("RGB")
+
+    before = archived_footer("9cdd53c5")
+    joined = archived_footer("cb17659d")
     with Image.open(sample) as source:
-        after = source.convert("RGB")
-    if before.size != after.size:
+        current = source.convert("RGB")
+    if before.size != joined.size or joined.size != current.size:
         raise ValueError("Alliance comparison needs identical footer geometry.")
 
     top = geometry["surface_bounds"]["top"]
@@ -124,15 +128,18 @@ def alliance_chat_status(geometry):
         box = (x, rim_y - border, x + mobile_width, status_y + 2)
         stack_views(output / f"uhd-{name}-rim-comparison-1x.png",
                     [(f"수정 전 · {label}", before.crop(box)),
-                     (f"수정 후 · {label}", after.crop(box))])
+                     (f"수정 후 · {label}", joined.crop(box))])
 
-    views = []
+    rim_views, opaque_views = [], []
     post = geometry["joints"][0]
     for label, x in (("상태 글자 아래", 0), ("1·2번 사이 기둥 아래", post - mobile_width // 2)):
         box = (x, status_y - 3 * border, x + mobile_width, bottom + 3)
-        views.extend([(f"수정 전 · {label}", before.crop(box)),
-                      (f"수정 후 · {label}", after.crop(box))])
-    stack_views(output / "uhd-status-items-comparison-1x.png", views)
+        rim_views.extend([(f"수정 전 · {label}", before.crop(box)),
+                          (f"수정 후 · {label}", joined.crop(box))])
+        opaque_views.extend([(f"직전 반투명 · {label}", joined.crop(box)),
+                             (f"현재 불투명 · {label}", current.crop(box))])
+    stack_views(output / "uhd-status-items-comparison-1x.png", rim_views)
+    stack_views(output / "uhd-status-opaque-1x.png", opaque_views)
 
 
 if __name__ == "__main__":

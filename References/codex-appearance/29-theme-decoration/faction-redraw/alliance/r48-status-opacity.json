@@ -1,0 +1,91 @@
+{
+  "compared_to": "cb17659d",
+  "theme": "alliance",
+  "observed_in_game": false,
+  "extraction": "Shipped TGA, production Composition:Apply frame/UV order and each physical status rectangle. Black and white backdrops compared after compositing.",
+  "changed_tga": [
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/fhd/deck_cap_left.tga",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/fhd/deck_cap_right.tga",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/fhd/deck_fill.tga",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/qhd/deck_cap_left.tga",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/qhd/deck_cap_right.tga",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/qhd/deck_fill.tga",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/uhd/deck_cap_left.tga",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/uhd/deck_cap_right.tga",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/uhd/deck_fill.tga"
+  ],
+  "unchanged_tga_count": 693,
+  "presets": {
+    "fhd": {
+      "screen": [
+        1920,
+        1080
+      ],
+      "status_box": [
+        0,
+        1052,
+        1920,
+        1074
+      ],
+      "lua_placements": 97,
+      "fully_opaque_pixels": 42240,
+      "total_pixels": 42240,
+      "body_pixels_changed_from_92_to_255": 40320,
+      "changed_rgb_pixels_full_layer": 0,
+      "max_background_response_black_to_white": 0,
+      "changed_pixels_outside_status": 0,
+      "changed_pixels_inside_chat_windows": 0,
+      "gameplay_preview_changes_outside_status": 0
+    },
+    "qhd": {
+      "screen": [
+        2560,
+        1440
+      ],
+      "status_box": [
+        0,
+        1410,
+        2560,
+        1434
+      ],
+      "lua_placements": 109,
+      "fully_opaque_pixels": 61440,
+      "total_pixels": 61440,
+      "body_pixels_changed_from_92_to_255": 58880,
+      "changed_rgb_pixels_full_layer": 0,
+      "max_background_response_black_to_white": 0,
+      "changed_pixels_outside_status": 0,
+      "changed_pixels_inside_chat_windows": 0,
+      "gameplay_preview_changes_outside_status": 0
+    },
+    "uhd": {
+      "screen": [
+        3840,
+        2160
+      ],
+      "status_box": [
+        0,
+        2124,
+        3840,
+        2152
+      ],
+      "lua_placements": 149,
+      "fully_opaque_pixels": 107520,
+      "total_pixels": 107520,
+      "body_pixels_changed_from_92_to_255": 103680,
+      "changed_rgb_pixels_full_layer": 0,
+      "max_background_response_black_to_white": 0,
+      "changed_pixels_outside_status": 0,
+      "changed_pixels_inside_chat_windows": 0,
+      "gameplay_preview_changes_outside_status": 0
+    }
+  },
+  "mobile_comparison": {
+    "name": "uhd-status-opaque-1x.png",
+    "size": [
+      384,
+      412
+    ],
+    "matches_native_gameplay_crops": true
+  }
+}
