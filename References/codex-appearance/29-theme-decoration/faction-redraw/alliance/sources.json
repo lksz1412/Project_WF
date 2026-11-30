@@ -119,48 +119,25 @@
         {
           "label": "status",
           "source_box": [
-            780,
-            672,
-            844,
-            694
+            100,
+            674,
+            356,
+            690
           ],
           "source_size": [
-            64,
-            22
+            256,
+            16
           ],
           "output_size": [
-            64,
-            22
+            256,
+            16
           ],
           "scale": [
             1,
             1
           ],
           "operation": "integer-crop",
-          "rgba_sha256": "8402475b48bf1c598223f8db214fabd0a8714879ad7c438b092f1df81657b02d"
-        },
-        {
-          "label": "status-metal",
-          "source_box": [
-            780,
-            684,
-            844,
-            692
-          ],
-          "source_size": [
-            64,
-            8
-          ],
-          "output_size": [
-            64,
-            8
-          ],
-          "scale": [
-            1,
-            1
-          ],
-          "operation": "integer-crop",
-          "rgba_sha256": "95ba3001f803a9f83aaf136b1f927f5bb906f2d7e51acbd48dfd1015d54eaa34"
+          "rgba_sha256": "4db6f65c52885c8d0d6cbe822b2b245daa7bebc497b8a5940c3da0f457925fa1"
         },
         {
           "label": "divider-post",
@@ -666,23 +643,59 @@
         1482
       ],
       "status_finish": {
-        "metal_source_rows": [
-          684,
-          692
+        "source_box": [
+          100,
+          674,
+          356,
+          690
         ],
-        "replaced_exterior_pixels": 0,
+        "native_row_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          14,
+          2
+        ],
+        "horizontal_period": 256,
         "rgb_centre": [
-          52.0,
-          52.0,
-          51.0
+          85.0,
+          81.0,
+          79.0
         ],
-        "luminance_scale": 0.11607709177137789,
-        "operation": "native RGB centred on opaque dark metal; contrast compressed; RGB finish retained",
+        "operation": "native worn silver 256-column scanlines; retain chroma/grain; shaded native face under text with edge reflections",
+        "shaded_sample_rgb": [
+          85.0,
+          81.0,
+          79.0
+        ],
+        "shaded_sample_source": [
+          116,
+          678
+        ],
+        "final_line_source_y": 676,
+        "final_line_operation": "one native silver reflection scanline; wrap seam finish only",
         "alpha_contract": "status body255, final metal line255; deck_joint status RGBA0",
-        "final_line_rgb": [
-          23,
-          21,
-          19
+        "band_shadow_rgb": [
+          53,
+          53,
+          52
         ]
       }
     },
@@ -892,48 +905,25 @@
         {
           "label": "status",
           "source_box": [
-            650,
-            704,
-            714,
-            728
+            100,
+            705,
+            356,
+            727
           ],
           "source_size": [
-            64,
-            24
+            256,
+            22
           ],
           "output_size": [
-            64,
-            24
+            256,
+            22
           ],
           "scale": [
             1,
             1
           ],
           "operation": "integer-crop",
-          "rgba_sha256": "74973f1528b3ed84ac152ba9e382f65dd444ede73caab7aa65a7b56f0bbd7d0d"
-        },
-        {
-          "label": "status-metal",
-          "source_box": [
-            650,
-            718,
-            714,
-            726
-          ],
-          "source_size": [
-            64,
-            8
-          ],
-          "output_size": [
-            64,
-            8
-          ],
-          "scale": [
-            1,
-            1
-          ],
-          "operation": "integer-crop",
-          "rgba_sha256": "5c6d71a745d6fecbf4620f60a1c57dcb6d65fff889d85957cf21efe502b550d7"
+          "rgba_sha256": "9501a1308e16addeaf84974560a047f8d7d074cba43c324beb8e74ae4488921f"
         },
         {
           "label": "divider-post",
@@ -1439,23 +1429,61 @@
         1479
       ],
       "status_finish": {
-        "metal_source_rows": [
-          718,
-          726
+        "source_box": [
+          100,
+          705,
+          356,
+          727
         ],
-        "replaced_exterior_pixels": 64,
+        "native_row_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          2,
+          3,
+          20,
+          1
+        ],
+        "horizontal_period": 256,
         "rgb_centre": [
-          38.0,
-          38.0,
-          37.0
+          92.0,
+          79.0,
+          72.0
         ],
-        "luminance_scale": 0.15006726229077677,
-        "operation": "native RGB centred on opaque dark metal; contrast compressed; RGB finish retained",
+        "operation": "native worn silver 256-column scanlines; retain chroma/grain; shaded native face under text with edge reflections",
+        "shaded_sample_rgb": [
+          92.0,
+          79.0,
+          72.0
+        ],
+        "shaded_sample_source": [
+          317,
+          707
+        ],
+        "final_line_source_y": 706,
+        "final_line_operation": "one native silver reflection scanline; wrap seam finish only",
         "alpha_contract": "status body255, final metal line255; deck_joint status RGBA0",
-        "final_line_rgb": [
-          31,
-          32,
-          29
+        "band_shadow_rgb": [
+          37,
+          38,
+          37
         ]
       }
     },
@@ -1665,48 +1693,25 @@
         {
           "label": "status",
           "source_box": [
-            653,
+            100,
             784,
-            717,
-            812
+            356,
+            811
           ],
           "source_size": [
-            64,
-            28
+            256,
+            27
           ],
           "output_size": [
-            64,
-            28
+            256,
+            27
           ],
           "scale": [
             1,
             1
           ],
           "operation": "integer-crop",
-          "rgba_sha256": "8e579d548f628816af230d8d98e4827f15a8d7e4cacdba1daf636625172897da"
-        },
-        {
-          "label": "status-metal",
-          "source_box": [
-            653,
-            802,
-            717,
-            810
-          ],
-          "source_size": [
-            64,
-            8
-          ],
-          "output_size": [
-            64,
-            8
-          ],
-          "scale": [
-            1,
-            1
-          ],
-          "operation": "integer-crop",
-          "rgba_sha256": "7e511b886a8cde32b6bebbc01840f3ab2a5f914a807d1d49a6aa8b440b795ffb"
+          "rgba_sha256": "241750c7a7e762073d3891b5f4f290846c45040f4457f77f4c21b5f212a6f11a"
         },
         {
           "label": "divider-post",
@@ -2212,23 +2217,65 @@
         1476
       ],
       "status_finish": {
-        "metal_source_rows": [
-          802,
-          810
+        "source_box": [
+          100,
+          784,
+          356,
+          811
         ],
-        "replaced_exterior_pixels": 42,
+        "native_row_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          2,
+          25,
+          7
+        ],
+        "horizontal_period": 256,
         "rgb_centre": [
-          48.0,
-          46.0,
-          44.0
+          86.0,
+          81.0,
+          77.0
         ],
-        "luminance_scale": 0.12744593788831182,
-        "operation": "native RGB centred on opaque dark metal; contrast compressed; RGB finish retained",
+        "operation": "native worn silver 256-column scanlines; retain chroma/grain; shaded native face under text with edge reflections",
+        "shaded_sample_rgb": [
+          86.0,
+          81.0,
+          77.0
+        ],
+        "shaded_sample_source": [
+          104,
+          795
+        ],
+        "final_line_source_y": 791,
+        "final_line_operation": "one native silver reflection scanline; wrap seam finish only",
         "alpha_contract": "status body255, final metal line255; deck_joint status RGBA0",
-        "final_line_rgb": [
-          42,
-          41,
-          39
+        "band_shadow_rgb": [
+          48,
+          46,
+          44
         ]
       }
     },

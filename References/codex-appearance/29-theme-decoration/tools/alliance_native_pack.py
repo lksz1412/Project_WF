@@ -112,30 +112,38 @@ def pack_native(preset, appearance, output, pack, attempts):
     upper = repeat_strip(np.array(native.crop("surround-top", (rail_x, source_top, rail_x+period, source_top+border)).convert("RGB")), 1)
     floor = repeat_strip(np.array(native.crop("deck-bottom", (rail_x, source_floor, rail_x+period, source_status)).convert("RGB")), 1)
     status_height = sizes["deck"]-status_y
-    status_art = np.array(native.crop("status", (rail_x, source_status, rail_x+period, source_status+status_height)))
-    metal_y = registration.get("status_metal_y", source_status+status_height-10)
-    metal = np.array(native.crop("status-metal", (rail_x, metal_y, rail_x+period, metal_y+8)))
-    assert np.all(metal[:, :, 3] >= 150), "status metal sample includes exterior shadow"
-    status_rgb = status_art[:, :, :3].astype(float)
-    opaque = status_art[:, :, 3] >= 150
-    replacement = metal[np.arange(status_height) % 8, :, :3]
-    status_rgb[~opaque] = replacement[~opaque]
-    metal_rgb = metal[:, :, :3].astype(float)
-    centre = np.median(metal_rgb.reshape(-1, 3), axis=0)
-    luma = status_rgb @ np.array([.299, .587, .114])
-    compression = min(1., 28/max(1., float(luma.max()-luma.min())))
-    status_rgb = centre + (status_rgb-np.median(status_rgb.reshape(-1,3),axis=0))*compression
-    status = repeat_strip(np.clip(np.rint(status_rgb),0,255).astype("uint8"), 1)
-    bottom_pixels = metal[-1, :, :3]
-    bottom_median = np.median(bottom_pixels,axis=0)
-    bottom_colour = bottom_pixels[np.abs(bottom_pixels.astype(float)-bottom_median).sum(axis=1).argmin()]
-    status[-1] = bottom_colour
-    status_finish = dict(metal_source_rows=[metal_y,metal_y+8], replaced_exterior_pixels=int((~opaque).sum()),
-                         rgb_centre=centre.tolist(), luminance_scale=compression,
-                         operation="native RGB centred on opaque dark metal; contrast compressed; RGB finish retained",
+    status_period = 256
+    silver_boxes = {"fhd": (100,674,356,690), "qhd": (100,705,356,727), "uhd": (100,784,356,811)}
+    status_art = np.array(native.crop("status", silver_boxes[preset]))
+    assert np.all(status_art[:, :, 3] >= 150), "silver material includes exterior shadow"
+    silver = status_art[:, :, :3].astype(float)
+    # Preserve both native bevel faces; repeat only native interior scanlines when needed.
+    centre_row = {"fhd": 2, "qhd": 1, "uhd": 7}[preset]
+    middle = np.arange(2, len(silver)-2)
+    rows = np.r_[0,1,middle[np.arange(status_height-4)%len(middle)],len(silver)-2,len(silver)-1]
+    rows[-1] = centre_row
+    body = silver[rows]
+    row_mean = body.mean(axis=1,keepdims=True)
+    weights = np.array([.299,.587,.114])
+    candidates = silver[2:-2].reshape(-1,3)
+    sample_index = int(np.abs(candidates@weights-82).argmin())
+    centre = candidates[sample_index]
+    source_y = body @ weights
+    mean_y = row_mean @ weights
+    y = np.arange(status_height)[:,None]
+    edge_reflection = 16*np.exp(-y/1.2)+8*np.exp(-(status_height-2-y)/1.2)
+    target_y = float(centre@weights)+edge_reflection+9*np.tanh((source_y-mean_y)/14)
+    colour = body+(target_y-source_y)[:,:,None]
+    status = repeat_strip(np.clip(np.rint(colour),0,255).astype("uint8"), 1)
+    status[-1] = repeat_strip(np.rint(silver[centre_row:centre_row+1]).astype("uint8"),1)[0]
+    status_finish = dict(source_box=list(silver_boxes[preset]), native_row_indices=rows.tolist(),
+                         horizontal_period=status_period, rgb_centre=centre.tolist(),
+                         operation="native worn silver 256-column scanlines; retain chroma/grain; shaded native face under text with edge reflections",
+                         shaded_sample_rgb=centre.tolist(), shaded_sample_source=[silver_boxes[preset][0]+sample_index%256,silver_boxes[preset][1]+2+sample_index//256],
+                         final_line_source_y=silver_boxes[preset][1]+centre_row, final_line_operation="one native silver reflection scanline; wrap seam finish only",
                          alpha_contract="status body255, final metal line255; deck_joint status RGBA0",
-                         final_line_rgb=bottom_colour.tolist())
-    flat = status[len(status)//2, period//2]
+                         band_shadow_rgb={"fhd":[53,53,52],"qhd":[37,38,37],"uhd":[48,46,44]}[preset])
+    flat = np.array(status_finish["band_shadow_rgb"],dtype="uint8")
     post_width = 2*border+2
     post = np.array(native.crop("divider-post", (post_x-post_width//2, source_split, post_x+post_width//2, source_split+sizes["deck"])).convert("RGB"))
     caps = {
@@ -299,14 +307,13 @@ def pack_native(preset, appearance, output, pack, attempts):
                 phase = (np.arange(w)+cap) % period
                 pixels[:border, :w, :3] = cross[border+4:, phase]
                 pixels[status_y-border:status_y, :w, :3] = floor[:, phase]
-                pixels[status_y:h, :w, :3] = status[:, phase]
+                pixels[status_y:h, :w, :3] = status[:, (np.arange(w)+cap)%status_period]
             else:
                 side = "right" if name.endswith("right") else "left"
                 pixels[:h, :w, :3] = caps[side]
                 mask = pixels[:h, :w, 3] == 92
                 pixels[:h, :w, :3][mask] = pack.CHAT_BACKGROUND
-                phase = (np.arange(w)+(width-cap if side=="right" else 0)) % period
-                pixels[status_y:h, :w, :3] = status[:,phase]
+                pixels[status_y:h, :w, :3] = status[:,(np.arange(w)+(width-cap if side=="right" else 0))%status_period]
         elif name == "deck_joint":
             offset = (w-post_width)//2
             pixels[:h, offset:offset+post_width, :3] = post
@@ -403,7 +410,7 @@ def verify_record(record, pack):
     native = NativeSource(record["preset"], pack)
     rows = record["materials"]["native_crops"]
     required = {"end-left", "end-right", "crossbeam-section", "divider-post", "left-wall", "right-wall",
-                "status", "status-metal", "deck-bottom", "surround-top", "surround-side-left", "surround-side-right",
+                "status", "deck-bottom", "surround-top", "surround-side-left", "surround-side-right",
                 "surround-corner-tl", "surround-corner-tr", "surround-corner-bl", "surround-corner-br",
                 "band-base-left", "band-base-right", "chat-wall-left", "chat-wall-right",
                 "chat-corner-tl", "chat-corner-tr", "chat-corner-bl", "chat-corner-br"}
@@ -430,6 +437,13 @@ def verify_record(record, pack):
     for label, size in expected.items():
         if label not in by_label or by_label[label]["output_size"] != size:
             failures.append(label+" native extent differs")
+    finish = record["materials"]["status_finish"]
+    status_height = v["status"][3]-v["status"][1]
+    if finish["horizontal_period"] != 256 or by_label["status"]["source_size"][0] != 256:
+        failures.append("status requires 256 unique native columns")
+    indices = finish["native_row_indices"]
+    if len(indices) != status_height or any(not 0 <= y < by_label["status"]["source_size"][1] for y in indices):
+        failures.append("status native scanline mapping differs")
     if record["native"].get("exterior_mask_sha256") != native.mask_sha:
         failures.append("exterior mask hash differs")
     if record["native"]["bridge_parts_rows"] != [border, 4, border]:

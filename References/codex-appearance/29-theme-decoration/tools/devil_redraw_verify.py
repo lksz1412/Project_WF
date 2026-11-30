@@ -195,6 +195,31 @@ def verify(output,appearance):
         else:
             gate(preset+"-actual-status-filled",np.all(status_alpha>=162) and np.all(status_alpha[-1]==255),box=v["status"],alpha_values=list(map(int,np.unique(status_alpha))))
         if draw.THEME=="alliance":
+            errors,fill=draw.runtime.hud_parts.read_tga(appearance/f"Themes/alliance/Parts/{preset}/deck_fill.tga")
+            assert not errors
+            source=np.asarray(fill)[status_y:sizes["deck"],:256]
+            expected_strip=source[:,(np.arange(W)-sizes["cap"])%256]
+            strip=np.asarray(layer)[sy1-top:sy2-top,sx1:sx2]
+            grain=source[:-1,:,:3].astype(float)
+            grain_rms=float(np.std(grain-grain.mean(axis=1,keepdims=True)))
+            repeat64=float(np.abs(grain[:,:192]-grain[:,64:]).mean())
+            differences=np.abs(np.diff(strip[:,:,:3].astype(float),axis=1)).mean(axis=(0,2))
+            positions=[sizes["cap"]]+list(range(sizes["cap"]+256,W-sizes["cap"],256))+[W-sizes["cap"]]
+            limit=float(np.median(differences)*2+8)
+            seams=[dict(x=x,difference=float(differences[x-1])) for x in positions]
+            text_mask=Image.new("L",(W,len(strip)))
+            font=draw.ImageFont.truetype("C:/Windows/Fonts/malgun.ttf",max(10,round(len(strip)*.57)))
+            draw.ImageDraw.Draw(text_mask).text((b*2,len(strip)//2),"가방     내구도     시계     지연",fill=255,font=font,anchor="lm")
+            rgb=strip[:,:,:3].astype(float)/255
+            linear=np.where(rgb<=.04045,rgb/12.92,((rgb+.055)/1.055)**2.4)
+            foreground=np.array([225,217,203])/255
+            foreground=np.where(foreground<=.04045,foreground/12.92,((foreground+.055)/1.055)**2.4)
+            weights=np.array([.2126,.7152,.0722])
+            contrast=(float(foreground@weights)+.05)/(linear@weights+.05)
+            contrast_values=np.quantile(contrast[np.asarray(text_mask)>=128],[0,.05,.5])
+            gate(preset+"-actual-status-native-silver",np.array_equal(strip,expected_strip) and grain_rms>.5 and repeat64>.1 and all(r["difference"]<=limit for r in seams) and contrast_values[0]>=4.5,
+                 period=256,global_phase_matches=bool(np.array_equal(strip,expected_strip)),grain_rms=grain_rms,shift64_difference=repeat64,seam_limit=limit,seams=seams,
+                 sample_text_rgb=[225,217,203],sample_text_contrast_min_p05_median=contrast_values.tolist())
             frames=alliance_chat_frame(layer,preset,appearance)
             for frame in frames:
                 gate(preset+"-chat-cap-straight-peaks-"+frame["side"],all(r["different_peak_columns"]==0 and r["different_gold_peak_columns"]==0 for r in frame["peaks"]),measurements=frame["peaks"])

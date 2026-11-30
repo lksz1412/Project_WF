@@ -1,0 +1,197 @@
+{
+  "theme": "alliance",
+  "compared_to": "d95df57b",
+  "observed_in_game": false,
+  "unchanged_tga_count": 693,
+  "changed_products": [
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/fhd/deck_cap_left.tga",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/fhd/deck_cap_right.tga",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/fhd/deck_fill.tga",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/qhd/deck_cap_left.tga",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/qhd/deck_cap_right.tga",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/qhd/deck_fill.tga",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/uhd/deck_cap_left.tga",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/uhd/deck_cap_right.tga",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/uhd/deck_fill.tga"
+  ],
+  "presets": {
+    "fhd": {
+      "screen": [
+        1920,
+        1080
+      ],
+      "status_box": [
+        0,
+        1052,
+        1920,
+        1074
+      ],
+      "lua_placements": 97,
+      "unchanged_alpha_pixels": 660480,
+      "fully_opaque_status_pixels": 42240,
+      "changed_rgb_pixels_inside_status": 42240,
+      "changed_pixels_outside_status": 0,
+      "gameplay_changed_pixels_outside_status": 0,
+      "black_to_white_backdrop_difference": 0,
+      "metal": {
+        "independent_native_reference_box": [
+          780,
+          676,
+          844,
+          682
+        ],
+        "reference_median_rgb": [
+          116.0,
+          109.0,
+          101.0
+        ],
+        "prior_median_rgb": [
+          53.0,
+          53.0,
+          52.0
+        ],
+        "current_median_rgb": [
+          85.0,
+          81.0,
+          79.0
+        ],
+        "prior_rgb_distance": 97.5,
+        "current_rgb_distance": 47.21,
+        "prior_horizontal_luminance_std": 0.6,
+        "current_horizontal_luminance_std": 4.51,
+        "text_contrast_min_p05_median": [
+          4.83,
+          4.98,
+          5.6
+        ],
+        "body_luminance_range": 34.03,
+        "seamless_phase_px": 256,
+        "seams_tested": 9,
+        "paint_sha256": "8273e141e9e9cfdd8f5319f590285757093213988e33f86ec91b70ede8dee027"
+      }
+    },
+    "qhd": {
+      "screen": [
+        2560,
+        1440
+      ],
+      "status_box": [
+        0,
+        1410,
+        2560,
+        1434
+      ],
+      "lua_placements": 109,
+      "unchanged_alpha_pixels": 1018880,
+      "fully_opaque_status_pixels": 61440,
+      "changed_rgb_pixels_inside_status": 61440,
+      "changed_pixels_outside_status": 0,
+      "gameplay_changed_pixels_outside_status": 0,
+      "black_to_white_backdrop_difference": 0,
+      "metal": {
+        "independent_native_reference_box": [
+          650,
+          706,
+          714,
+          711
+        ],
+        "reference_median_rgb": [
+          82.5,
+          73.0,
+          67.0
+        ],
+        "prior_median_rgb": [
+          38.0,
+          38.0,
+          37.0
+        ],
+        "current_median_rgb": [
+          84.0,
+          82.0,
+          80.0
+        ],
+        "prior_rgb_distance": 64.07,
+        "current_rgb_distance": 15.88,
+        "prior_horizontal_luminance_std": 0.48,
+        "current_horizontal_luminance_std": 3.09,
+        "text_contrast_min_p05_median": [
+          5.06,
+          5.21,
+          5.53
+        ],
+        "body_luminance_range": 32.06,
+        "seamless_phase_px": 256,
+        "seams_tested": 11,
+        "paint_sha256": "031632cbe8f6b21774cae457b5de8784d48c05ecc3e705ae2cb629badc0db771"
+      }
+    },
+    "uhd": {
+      "screen": [
+        3840,
+        2160
+      ],
+      "status_box": [
+        0,
+        2124,
+        3840,
+        2152
+      ],
+      "lua_placements": 149,
+      "unchanged_alpha_pixels": 2088960,
+      "fully_opaque_status_pixels": 107520,
+      "changed_rgb_pixels_inside_status": 107520,
+      "changed_pixels_outside_status": 0,
+      "gameplay_changed_pixels_outside_status": 0,
+      "black_to_white_backdrop_difference": 0,
+      "metal": {
+        "independent_native_reference_box": [
+          653,
+          792,
+          717,
+          800
+        ],
+        "reference_median_rgb": [
+          113.0,
+          104.0,
+          98.0
+        ],
+        "prior_median_rgb": [
+          48.0,
+          46.0,
+          44.0
+        ],
+        "current_median_rgb": [
+          86.0,
+          82.0,
+          78.0
+        ],
+        "prior_rgb_distance": 102.49,
+        "current_rgb_distance": 40.16,
+        "prior_horizontal_luminance_std": 0.52,
+        "current_horizontal_luminance_std": 4.51,
+        "text_contrast_min_p05_median": [
+          4.99,
+          5.12,
+          5.57
+        ],
+        "body_luminance_range": 33.38,
+        "seamless_phase_px": 256,
+        "seams_tested": 16,
+        "paint_sha256": "4ae73baaac7d751e481911042f36bb7bdfb4e4876703612d5177cffec07362b6"
+      }
+    }
+  },
+  "methods": {
+    "reference": "Diffuse painted silver beneath each native chat rim, selected before comparison. Median RGB distance uses Euclidean RGB; grain is median per-row standard deviation in horizontal luminance.",
+    "contrast": "sRGB relative luminance of the sample text (225,217,203) against the original surface at every antialiased glyph position.",
+    "actual": "Original production Lua placements, physical texture UVs and shipped TGA. Demo chat & status text drawn on the same saved capture."
+  },
+  "mobile_comparison": {
+    "file": "uhd-status-material-1x.png",
+    "size": [
+      384,
+      291
+    ],
+    "reference_and_both_status_crops_match_native": true
+  }
+}

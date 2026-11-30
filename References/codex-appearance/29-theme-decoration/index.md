@@ -2,7 +2,7 @@
 
 ## 얼라이언스 상태띠 · 2026-11-30
 
-상태 글자와 네 기둥 아래에는 같은 불투명한 쇳결이 이어진다. 위의 채팅창은 옅은 남색 반투명이다. [상태띠 수정 전후](faction-redraw/alliance/uhd-status-opaque-1x.png) · [4K 하단 전체](faction-redraw/alliance/uhd-gameplay-sample.png)
+단축바 아래 은빛 받침과 상태띠의 색·표면결을 같은 4K 장면에서 원배율로 비교할 수 있다. 상태 글자와 네 기둥 아래는 불투명하고, 위쪽 채팅 바탕에는 옅은 남색이 비친다. [받침과 상태띠 전후](faction-redraw/alliance/uhd-status-material-1x.png) · [4K 하단 전체](faction-redraw/alliance/uhd-gameplay-sample.png) · [R48 당시 불투명도 전후](faction-redraw/alliance/uhd-status-opaque-1x.png)
 
 ## 얼라이언스 채팅 테두리 · R47 당시
 

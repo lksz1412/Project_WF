@@ -280,3 +280,36 @@ R46 인계직전 정합: 생성기474행·검사기289행/새native pack350행·
 실제 전후 대조 명령 `python -X utf8 References/codex-appearance/29-theme-decoration/faction-redraw/alliance/stages/r48-run-vm70bpi8/scope.py` → rc0: `R48_DIFF products 702 changed 9 unchanged 693 RGB_diff 0 outside_alpha_diff 0 legacy_rejected 9 protected 812 protected_changed 0`. 기준 Git의 기존9장은 새 불투명 조건을 거부함도 확인했다. FHD/QHD/UHD 상태 직사각형은 각각42240/61440/107520픽셀 모두255이며 검정·흰 배경 차이0이다. 마지막 금속선은 이미255여서 실제 변경은 본문 알파92→255뿐이다. 채팅9곳 원색92·joint 상태 RGBA0·금선6경로·모서리·문양 검사는 정상 gate로 확인했다. 첫 보조 대조는 역사 Composition까지 포함한855개를702개와 잘못 비교해 멈췄고, 실제 Parts/Ornaments로 범위를 바로잡았다. 수정 명령의 utf8-sig 인코딩명도 utf-8-sig로 고쳤다. 기록 쓰기의 절대·상대 경로 혼합 오류는 경로 표기만 고쳐 다시 기록했다. 제품 오류나 추가 수정은 없었다. 최종 원 출력은 같은 scratch의 scope-final.log다.
 
 자체검수1회: 두 도구의 최종 diff와 호출 분기, 현재 index·본 R48 기록 및 sources/checks의 현재 값을 대조했다. 생성기는 상태 알파와 설명 값만 바꾸며 RGB 연산은 그대로다. 검사기는 Alliance의 정확한 상태 행만255로 기대하고 joint0·채팅92와 나머지 고정 마스크를 유지한다. FHD/QHD 전체와 UHD 우하단1:1을 직접 열어 상태띠가 배경 없이 채워지고 금선·반투명 채팅·문양이 보존됨을 확인했다. R47 진단·영수증과 명시된 비교 그림, R46 receipt는 수정하지 않았다. 현재 미해소 기술 gate는 없다. 다른 테마·게임/Lua·원화·상위 문서·총괄 비교 파일 수정, 커밋·스테이징·push·helper·삭제는 하지 않았다. 다음은 같은 B의 직렬 검수다.
+
+
+## R49 · 상태띠에 같은 은빛 금속 재질
+
+기준 `d95df57b`. 사용자 지적에 따라 상태띠만 바로 위 프레임과 같은 닳은 은빛 면·가로결로 바꾼다. 알파255, 채팅92, 금선·문장·기둥의 상태 RGBA0은 고정한다. 시작 때 소유 경로는 clean이며 다른 사람의 통제문서와 미추적 자료는 보존한다. 원화 세 장과 Claude477 원화, 총괄의 baseline.png를 직접 열어 금속색·하단 챔퍼의 가로 마모를 확인했다. 기존 어두운8행 중앙값/64반복/대비28 압축은 상태띠에서 교체한다.
+
+| 곳 | 유형·찾은 방법 | 영향도·처리 |
+|---|---|---|
+| native pack 상태 재질·flat | 생산자·동일값·피호출: 전문/현재 diff 및 period/status/flat 검색 | 함께 고침. 각자 새 원화의 은빛256열 원배율 표면을 상태 전용 주기로 쓴다. 위 ribbon의 기존 shadow RGB는 상태 재질과 분리해 보존한다. |
+| verifier 및 native 출처 기록 | 소비자·잠근 시험: 전문과 상태/반복/alpha 사용처 | 함께 고침. 256열 상태 출처·이음·실제 합성 전폭255·대비40을 검사한다. 과거 판 영구 잠금은 넣지 않는다. |
+| 새 R46 그림·등록·고정mask | 입력 생산자·쌍둥이·이웃 계약 | 확인만. 원화·배율·좌표·알파·금선·부품 이름 그대로, 같은 해상도의 실제 쇳결만 쓴다. |
+| 정상 build/install/gameplay·sources/checks·index | 호출측·파생 사본·사용자 표면 | 함께 갱신. 기존 진입점과 제품 실제 Lua 배치로 재생성한다. |
+| R46–R48 receipt/비교·master 문서와 비교도구·다른 제품 | 역사·보호 경계 | 확인만. 9개 상태 RGB 밖은 기준판과 동일, 알파는 전부 동일하게 대조한다. 새 종합 영수증과 상태 카드는 총괄 소유다. |
+
+읽기: R49 발주·추가 실물 지적과 Step94 R49절1–14, master R49절1–4·세부 R49절1–4·대장R49행57, 두 발주문1–81/1–165를 읽었다(발주29의 잘린75–102행 별도 보완). 앞서 같은 세션에서 전문 읽은 지정 정책65/46/57/81/102행, native pack439·verify407·정규 생성474·gameplay149행, 기존 일지와 현재 index 전문을 이번 변경 목록과 다시 대조했다. 상태와 rail의 별도 주기·cap 위상·band shadow 소비를 확인했다.
+
+### R49 실제 실행·최종 결과
+
+첫 stage `paint-ezq1kyqc`는260/260·실제262/262로 정상 적용했지만, 총괄이 글자 뒤의 밝은 면에서 대비가 낮음을 실측했다. 외관과 기술 통과를 구별하고 같은 A가 보완했다. 최종은 native 중간면에서 Y≈82인 실제 RGB 표본 F(116,678)=85/81/79, Q(317,707)=92/79/72, U(104,795)=86/81/77을 고른다. 원본의 색차·256열 가로 마모는 남기고 글자 행은 그늘진 은면, 여유 모서리는 은빛 반사로 마감한다. 전체 밝기배율이나 어두운8행 타일은 쓰지 않는다. 최하단 행은 실제 은판 F676/Q706/U791행을 무배율로 가져오며 256열 이음만 마감했다. 금색 새 줄은 만들지 않았다.
+
+소스 사각형은 F[100,674,356,690], Q[100,705,356,727], U[100,784,356,811]다. 가로256열은 고유한 실제 원화 픽셀이고, 높이 부족6/2/1행은 native 가운데 행만 정수 반복한다. 위·아래 끝은 한 번이며 최종 reflection 행과 native_row_indices가 실제 처리와 같도록 정리했다. 모든 패킹 resize 시도0, 필수 native 출처는23개다. rail 주기64는 다른 부품에서 계속 쓰므로 보존하고 상태는 별도256주기·화면 x 위상으로 fill/cap 전체를 맞춘다. 불필요해진 cap phase 한 줄은 제거했다. 기존 band shadow RGB F53/53/52·Q37/38/37·U48/46/44를 분리 보존했으며 실제 위 band 제품 바이트 차이0이다.
+
+최종 `python -X utf8 References/codex-appearance/29-theme-decoration/tools/devil_redraw.py --theme alliance` → rc0, stage `alliance/stages/paint-fn1u_7wv`. 같은 도구 `--theme alliance --install References/codex-appearance/29-theme-decoration/faction-redraw/alliance/stages/paint-fn1u_7wv` → rc0, 격리 `checks=260 passed=260 failed=0`·실제 `checks=262 passed=262 failed=0 actual_Lua_Apply=True game_observed=False`, `INSTALLED alliance Parts=51 Ornaments=6; other themes/Lua untouched; game_observed=False`. 마지막 재생성은 scanline 출처의 최하단 인덱스 표시만 바로잡았고 보완판과 실제57TGA는 동일하다. 정상 설치 사전 사본은 `alliance/stages/before-install-n49ulhr1`이다.
+
+일반 장면 명령 `python -X utf8 References/codex-appearance/29-theme-decoration/tools/preview_devil_gameplay.py --theme alliance --capture D:/Projects/Project_WF/outputs/capital-hud-477-931/claude-images/play-screens/R219_2026-11-25_2218_installed-7c64e649_0.webp` → rc0. F/Q/U gameplay-sample과 UHD 양끝·우하단1:1, gameplay-preview.json을 갱신하고 제품/견본 반영 때 총괄에게 즉시 알렸다. 첫 디버그 status-inspect.png가 stage 복사에 따라 정규 폴더로 들어갔으므로, 총괄 지시에 따라 이번 실행의 한 장만 own scratch `status-inspect-from-regular.png`로 옮겼다. 다음 stage에는 디버그 PNG를 넣지 않았다. 과거 자료 정리·삭제는 없었다.
+
+필수 명령 `python -X utf8 Collection/tools/hud_parts.py --check` → rc0 `part files=660 problems=0 shipped table compared=True`; `python -X utf8 Collection/tests/composition/parts.py` → rc0 `lupa=2.8 cases=18 passed=18 failed=0`; `python -X utf8 Collection/tests/composition/run.py` → rc0 `lupa=2.8 cases=8 passed=8 failed=0`. 원 출력은 `alliance/stages/r49-run-qa1wzlxj/{build-final,install-final,gameplay-final,hud_parts,parts,run}.log`다. 가독성 보완판의 제품은 이 시험 때와 최종 설치 때 동일하다.
+
+보조 대조 `python -X utf8 References/codex-appearance/29-theme-decoration/faction-redraw/alliance/stages/r49-run-qa1wzlxj/scope.py` → rc0 `R49_DIFF products702 changed9 other693_same alpha_diff0 status_outside_RGBA_diff0 black_white_diff0 protected812_changed0 history_preserved`. 원 출력 scope.log. 기존 R46–R48 receipt/비교 자료를 재작성하지 않았고 신규 r49-status-material.json·모바일 카드·상위 문서는 총괄 소유로 건드리지 않았다.
+
+최종 본문 명도 폭 F34.028/Q32.056/U33.376≤40. 실제 예시 글자 #E1D9CB의 glyph 픽셀 대비 최소4.827/5.075/4.985, 하위5%4.972/5.220/5.111, 중앙값5.564/5.559/5.579다. 검사에는 최소4.5 조건을 포함했다. 상태 가로 마모 RMS4.416/3.327/4.313, 64열 이동 차이4.329/3.707/5.352로 옛64열 반복과 다르다. 실제 cap/타일/부분 끝 이음 최대1.152/1.292/1.190≤허용10.121/10.222/9.881. 채팅9곳·기둥 상태0·상태 전폭255·금선6경로와 나머지 고정 검사는 유지했다.
+
+자체검수1회: 소유 두 도구의 최종 diff·호출/반환·native 출처와 실제23개 재료를 대조하고 현재 index/본 R49 기록·catalogue57해시·sources/checks의 실제 상태를 확인했다. FHD 전체·UHD 우하단1:1 및 글자 아래 원배율을 직접 열어 금속 마모와 반사·읽히는 글자, 채팅/금선/문양 보존을 확인했다. 같은 그림의 기하·알파와 다른 테마/게임/Lua는 고치지 않았다. 남은 기술 gate 실패는 없으며 미술 확정과 실게임 글꼴/필터링·가독성은 미검증이다. 커밋·스테이징·push·helper·삭제·외부 설치 없음. 같은 B의 직렬 검수로 넘긴다.

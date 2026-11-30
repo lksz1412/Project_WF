@@ -99,7 +99,7 @@ def alliance_assembly(geometry):
 
 
 def alliance_chat_status(geometry):
-    """Compare the rim repair and the opaque status strip over the same gameplay capture."""
+    """Compare the chat rims, opacity and metal finish at their native gameplay size."""
     output = ART / "faction-redraw/alliance"
     sample = output / "uhd-gameplay-sample.png"
     relative = sample.relative_to(REPOSITORY).as_posix()
@@ -111,9 +111,10 @@ def alliance_chat_status(geometry):
 
     before = archived_footer("9cdd53c5")
     joined = archived_footer("cb17659d")
+    opaque = archived_footer("d95df57b")
     with Image.open(sample) as source:
         current = source.convert("RGB")
-    if before.size != joined.size or joined.size != current.size:
+    if any(frame.size != current.size for frame in (before, joined, opaque)):
         raise ValueError("Alliance comparison needs identical footer geometry.")
 
     top = geometry["surface_bounds"]["top"]
@@ -137,9 +138,17 @@ def alliance_chat_status(geometry):
         rim_views.extend([(f"수정 전 · {label}", before.crop(box)),
                           (f"수정 후 · {label}", joined.crop(box))])
         opaque_views.extend([(f"직전 반투명 · {label}", joined.crop(box)),
-                             (f"현재 불투명 · {label}", current.crop(box))])
+                             (f"현재 불투명 · {label}", opaque.crop(box))])
     stack_views(output / "uhd-status-items-comparison-1x.png", rim_views)
     stack_views(output / "uhd-status-opaque-1x.png", opaque_views)
+
+    shoulder_left = round(geometry["desired_surround_outer"][0]) - mobile_width + 12
+    shoulder = (shoulder_left, rim_y - 52, shoulder_left + mobile_width, rim_y + border + 9)
+    status = (0, status_y - 2 * border, mobile_width, bottom + 3)
+    stack_views(output / "uhd-status-material-1x.png",
+                [("기준 · 단축바를 받치는 은빛 프레임", current.crop(shoulder)),
+                 ("직전 · 채팅창 아래 상태띠", opaque.crop(status)),
+                 ("수정 · 같은 위치의 상태띠", current.crop(status))])
 
 
 if __name__ == "__main__":
