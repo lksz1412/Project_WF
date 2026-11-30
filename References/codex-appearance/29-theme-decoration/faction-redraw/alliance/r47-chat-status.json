@@ -1,0 +1,514 @@
+{
+  "compared_to_commit": "9cdd53c5",
+  "theme": "alliance",
+  "game_observed": false,
+  "production_path": "DevilForever_Composition:Apply",
+  "composition": "RGBA from on-disk TGA and Lua frame, texture coordinates and layer order. Input painting and other themes have no changed pixels.",
+  "gold_definition": "In the opaque physical outside chat border, red minus blue above 30 and red above 67. Straight wall excludes two border widths at each rounded corner. Top-to-bottom connection follows 8 adjacent pixels in the metal rim only, from cap+9 to the same bottom column via both outside turns.",
+  "art_file_count": 702,
+  "changed_art_files": [
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/fhd/deck_cap_left.tga",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/fhd/deck_cap_right.tga",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/fhd/deck_fill.tga",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/fhd/deck_joint.tga",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/qhd/deck_cap_left.tga",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/qhd/deck_cap_right.tga",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/qhd/deck_fill.tga",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/qhd/deck_joint.tga",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/uhd/deck_cap_left.tga",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/uhd/deck_cap_right.tga",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/uhd/deck_fill.tga",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/uhd/deck_joint.tga"
+  ],
+  "unchanged_art_count": 690,
+  "mobile_comparisons": [
+    {
+      "file": "uhd-chat1-rim-comparison-1x.png",
+      "native_size": [
+        384,
+        708
+      ],
+      "crop_rectangles_in_footer": [
+        [
+          0,
+          192,
+          384,
+          510
+        ]
+      ],
+      "before_and_after_native_pixels_match": true
+    },
+    {
+      "file": "uhd-chat3-rim-comparison-1x.png",
+      "native_size": [
+        384,
+        708
+      ],
+      "crop_rectangles_in_footer": [
+        [
+          3456,
+          192,
+          3840,
+          510
+        ]
+      ],
+      "before_and_after_native_pixels_match": true
+    },
+    {
+      "file": "uhd-status-items-comparison-1x.png",
+      "native_size": [
+        384,
+        412
+      ],
+      "crop_rectangles_in_footer": [
+        [
+          0,
+          472,
+          384,
+          539
+        ],
+        [
+          762,
+          472,
+          1146,
+          539
+        ]
+      ],
+      "before_and_after_native_pixels_match": true
+    }
+  ],
+  "presets": {
+    "fhd": {
+      "placements_from_production_lua": 97,
+      "old": {
+        "status_body_alpha_histogram": {
+          "162": 39144,
+          "255": 1176
+        },
+        "status_final_trim_alpha": {
+          "255": 1920
+        },
+        "status_body_background_response_white_minus_black": {
+          "0": 1176,
+          "93": 39144
+        },
+        "status_body_rgb_channels_agree_on_response": true,
+        "status_text_area_alpha": {
+          "162": 2898
+        },
+        "outside_rims": {
+          "left": {
+            "cap_fill_seam_x": 48,
+            "floor_samples_x": [
+              40,
+              44,
+              47,
+              48,
+              52,
+              56
+            ],
+            "floor_peak_rows_relative_to_trim": [
+              1,
+              1,
+              2,
+              2,
+              2,
+              2
+            ],
+            "floor_peak_range_px": 1,
+            "outer_wall_straight_rows": 168,
+            "outer_wall_rows_with_gold": 168,
+            "continuous_gold_from_top_around_outer_wall_to_bottom": false
+          },
+          "right": {
+            "cap_fill_seam_x": 1872,
+            "floor_samples_x": [
+              1864,
+              1868,
+              1871,
+              1872,
+              1876,
+              1880
+            ],
+            "floor_peak_rows_relative_to_trim": [
+              2,
+              2,
+              2,
+              2,
+              1,
+              1
+            ],
+            "floor_peak_range_px": 1,
+            "outer_wall_straight_rows": 168,
+            "outer_wall_rows_with_gold": 168,
+            "continuous_gold_from_top_around_outer_wall_to_bottom": false
+          }
+        }
+      },
+      "current": {
+        "status_body_alpha_histogram": {
+          "92": 40320
+        },
+        "status_final_trim_alpha": {
+          "255": 1920
+        },
+        "status_body_background_response_white_minus_black": {
+          "163": 40320
+        },
+        "status_body_rgb_channels_agree_on_response": true,
+        "status_text_area_alpha": {
+          "92": 2898
+        },
+        "outside_rims": {
+          "left": {
+            "cap_fill_seam_x": 48,
+            "floor_samples_x": [
+              40,
+              44,
+              47,
+              48,
+              52,
+              56
+            ],
+            "floor_peak_rows_relative_to_trim": [
+              2,
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "floor_peak_range_px": 0,
+            "outer_wall_straight_rows": 168,
+            "outer_wall_rows_with_gold": 168,
+            "continuous_gold_from_top_around_outer_wall_to_bottom": true
+          },
+          "right": {
+            "cap_fill_seam_x": 1872,
+            "floor_samples_x": [
+              1864,
+              1868,
+              1871,
+              1872,
+              1876,
+              1880
+            ],
+            "floor_peak_rows_relative_to_trim": [
+              2,
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "floor_peak_range_px": 0,
+            "outer_wall_straight_rows": 168,
+            "outer_wall_rows_with_gold": 168,
+            "continuous_gold_from_top_around_outer_wall_to_bottom": true
+          }
+        }
+      },
+      "changed_pixels": 43632,
+      "changed_pixels_outside_chat_ends_and_status_row": 0,
+      "functional_panel_interior_changes_vs_previous": {
+        "chat1": 0,
+        "chat2": 0,
+        "action": 0,
+        "minimap": 0,
+        "chat3": 0
+      },
+      "gameplay_preview_changed_pixels": 43392,
+      "published_gameplay_preview_changes_outside_updated_art": 0,
+      "published_transparent_preview_matches_rebuilt_tgas": true,
+      "crest_bytes_match_9313a13a": true
+    },
+    "qhd": {
+      "placements_from_production_lua": 109,
+      "old": {
+        "status_body_alpha_histogram": {
+          "162": 57224,
+          "255": 1656
+        },
+        "status_final_trim_alpha": {
+          "255": 2560
+        },
+        "status_body_background_response_white_minus_black": {
+          "0": 1656,
+          "93": 57224
+        },
+        "status_body_rgb_channels_agree_on_response": true,
+        "status_text_area_alpha": {
+          "162": 4232
+        },
+        "outside_rims": {
+          "left": {
+            "cap_fill_seam_x": 64,
+            "floor_samples_x": [
+              56,
+              60,
+              63,
+              64,
+              68,
+              72
+            ],
+            "floor_peak_rows_relative_to_trim": [
+              1,
+              1,
+              3,
+              3,
+              3,
+              3
+            ],
+            "floor_peak_range_px": 2,
+            "outer_wall_straight_rows": 192,
+            "outer_wall_rows_with_gold": 192,
+            "continuous_gold_from_top_around_outer_wall_to_bottom": false
+          },
+          "right": {
+            "cap_fill_seam_x": 2496,
+            "floor_samples_x": [
+              2488,
+              2492,
+              2495,
+              2496,
+              2500,
+              2504
+            ],
+            "floor_peak_rows_relative_to_trim": [
+              3,
+              3,
+              3,
+              3,
+              1,
+              1
+            ],
+            "floor_peak_range_px": 2,
+            "outer_wall_straight_rows": 192,
+            "outer_wall_rows_with_gold": 192,
+            "continuous_gold_from_top_around_outer_wall_to_bottom": false
+          }
+        }
+      },
+      "current": {
+        "status_body_alpha_histogram": {
+          "92": 58880
+        },
+        "status_final_trim_alpha": {
+          "255": 2560
+        },
+        "status_body_background_response_white_minus_black": {
+          "163": 58880
+        },
+        "status_body_rgb_channels_agree_on_response": true,
+        "status_text_area_alpha": {
+          "92": 4232
+        },
+        "outside_rims": {
+          "left": {
+            "cap_fill_seam_x": 64,
+            "floor_samples_x": [
+              56,
+              60,
+              63,
+              64,
+              68,
+              72
+            ],
+            "floor_peak_rows_relative_to_trim": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ],
+            "floor_peak_range_px": 0,
+            "outer_wall_straight_rows": 192,
+            "outer_wall_rows_with_gold": 192,
+            "continuous_gold_from_top_around_outer_wall_to_bottom": true
+          },
+          "right": {
+            "cap_fill_seam_x": 2496,
+            "floor_samples_x": [
+              2488,
+              2492,
+              2495,
+              2496,
+              2500,
+              2504
+            ],
+            "floor_peak_rows_relative_to_trim": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ],
+            "floor_peak_range_px": 0,
+            "outer_wall_straight_rows": 192,
+            "outer_wall_rows_with_gold": 192,
+            "continuous_gold_from_top_around_outer_wall_to_bottom": true
+          }
+        }
+      },
+      "changed_pixels": 64252,
+      "changed_pixels_outside_chat_ends_and_status_row": 0,
+      "functional_panel_interior_changes_vs_previous": {
+        "chat1": 0,
+        "chat2": 0,
+        "action": 0,
+        "minimap": 0,
+        "chat3": 0
+      },
+      "gameplay_preview_changed_pixels": 63986,
+      "published_gameplay_preview_changes_outside_updated_art": 0,
+      "published_transparent_preview_matches_rebuilt_tgas": true,
+      "crest_bytes_match_9313a13a": true
+    },
+    "uhd": {
+      "placements_from_production_lua": 149,
+      "old": {
+        "status_body_alpha_histogram": {
+          "162": 100872,
+          "255": 2808
+        },
+        "status_final_trim_alpha": {
+          "255": 3840
+        },
+        "status_body_background_response_white_minus_black": {
+          "0": 2808,
+          "93": 100872
+        },
+        "status_body_rgb_channels_agree_on_response": true,
+        "status_text_area_alpha": {
+          "162": 7452
+        },
+        "outside_rims": {
+          "left": {
+            "cap_fill_seam_x": 96,
+            "floor_samples_x": [
+              88,
+              92,
+              95,
+              96,
+              100,
+              104
+            ],
+            "floor_peak_rows_relative_to_trim": [
+              3,
+              3,
+              5,
+              5,
+              5,
+              5
+            ],
+            "floor_peak_range_px": 2,
+            "outer_wall_straight_rows": 256,
+            "outer_wall_rows_with_gold": 0,
+            "continuous_gold_from_top_around_outer_wall_to_bottom": false
+          },
+          "right": {
+            "cap_fill_seam_x": 3744,
+            "floor_samples_x": [
+              3736,
+              3740,
+              3743,
+              3744,
+              3748,
+              3752
+            ],
+            "floor_peak_rows_relative_to_trim": [
+              5,
+              5,
+              5,
+              5,
+              3,
+              3
+            ],
+            "floor_peak_range_px": 2,
+            "outer_wall_straight_rows": 256,
+            "outer_wall_rows_with_gold": 0,
+            "continuous_gold_from_top_around_outer_wall_to_bottom": false
+          }
+        }
+      },
+      "current": {
+        "status_body_alpha_histogram": {
+          "92": 103680
+        },
+        "status_final_trim_alpha": {
+          "255": 3840
+        },
+        "status_body_background_response_white_minus_black": {
+          "163": 103680
+        },
+        "status_body_rgb_channels_agree_on_response": true,
+        "status_text_area_alpha": {
+          "92": 7452
+        },
+        "outside_rims": {
+          "left": {
+            "cap_fill_seam_x": 96,
+            "floor_samples_x": [
+              88,
+              92,
+              95,
+              96,
+              100,
+              104
+            ],
+            "floor_peak_rows_relative_to_trim": [
+              5,
+              5,
+              5,
+              5,
+              5,
+              5
+            ],
+            "floor_peak_range_px": 0,
+            "outer_wall_straight_rows": 256,
+            "outer_wall_rows_with_gold": 256,
+            "continuous_gold_from_top_around_outer_wall_to_bottom": true
+          },
+          "right": {
+            "cap_fill_seam_x": 3744,
+            "floor_samples_x": [
+              3736,
+              3740,
+              3743,
+              3744,
+              3748,
+              3752
+            ],
+            "floor_peak_rows_relative_to_trim": [
+              5,
+              5,
+              5,
+              5,
+              5,
+              5
+            ],
+            "floor_peak_range_px": 0,
+            "outer_wall_straight_rows": 256,
+            "outer_wall_rows_with_gold": 256,
+            "continuous_gold_from_top_around_outer_wall_to_bottom": true
+          }
+        }
+      },
+      "changed_pixels": 115002,
+      "changed_pixels_outside_chat_ends_and_status_row": 0,
+      "functional_panel_interior_changes_vs_previous": {
+        "chat1": 0,
+        "chat2": 0,
+        "action": 0,
+        "minimap": 0,
+        "chat3": 0
+      },
+      "gameplay_preview_changed_pixels": 114704,
+      "published_gameplay_preview_changes_outside_updated_art": 0,
+      "published_transparent_preview_matches_rebuilt_tgas": true,
+      "crest_bytes_match_9313a13a": true
+    }
+  }
+}

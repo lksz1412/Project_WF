@@ -98,6 +98,43 @@ def alliance_assembly(geometry):
                      ("이번 얼라이언스 · 단축바 아래에서 이어지는 받침", current.convert("RGB").crop(box))])
 
 
+def alliance_chat_status(geometry):
+    """Compare both outside chat rims and the status row over the same gameplay capture."""
+    output = ART / "faction-redraw/alliance"
+    sample = output / "uhd-gameplay-sample.png"
+    previous = subprocess.check_output(
+        ["git", "-C", str(REPOSITORY), "show", "9cdd53c5:" + sample.relative_to(REPOSITORY).as_posix()]
+    )
+    with Image.open(io.BytesIO(previous)) as source:
+        before = source.convert("RGB")
+    with Image.open(sample) as source:
+        after = source.convert("RGB")
+    if before.size != after.size:
+        raise ValueError("Alliance comparison needs identical footer geometry.")
+
+    top = geometry["surface_bounds"]["top"]
+    border = geometry["border"]
+    rim_y = geometry["surface_bounds"]["split"] - top
+    status_y, bottom = geometry["status"][1] - top, geometry["status"][3] - top
+    width = before.width
+    mobile_width = 384
+
+    for name, label, x in (("chat1", "1번 채팅창 왼쪽", 0),
+                           ("chat3", "3번 채팅창 오른쪽", width - mobile_width)):
+        box = (x, rim_y - border, x + mobile_width, status_y + 2)
+        stack_views(output / f"uhd-{name}-rim-comparison-1x.png",
+                    [(f"수정 전 · {label}", before.crop(box)),
+                     (f"수정 후 · {label}", after.crop(box))])
+
+    views = []
+    post = geometry["joints"][0]
+    for label, x in (("상태 글자 아래", 0), ("1·2번 사이 기둥 아래", post - mobile_width // 2)):
+        box = (x, status_y - 3 * border, x + mobile_width, bottom + 3)
+        views.extend([(f"수정 전 · {label}", before.crop(box)),
+                      (f"수정 후 · {label}", after.crop(box))])
+    stack_views(output / "uhd-status-items-comparison-1x.png", views)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--theme", choices=("alliance", "horde"))
@@ -108,3 +145,4 @@ if __name__ == "__main__":
     if requested in (None, "alliance"):
         compare("alliance", "alliance", "얼라이언스 원화 · 은빛 잎새와 금선", "얼라이언스", uhd)
         alliance_assembly(uhd)
+        alliance_chat_status(uhd)

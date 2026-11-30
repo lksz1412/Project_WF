@@ -219,3 +219,37 @@ R46 예비 실제 실행: `alliance_native_preview.py --preset uhd --capture <R2
 상태띠/발RGB는같은원화불투명쇳결로낮은대비마감,바탕162·발255·끝255를보존했다. 그래서같은RGB라도배경에따른발명도차이는남는다. 실제양옆접점의RGB평균절대차는 fhd 검정mean/max 19.11/19.70, 흰색 73.89/74.37; qhd 검정mean/max 14.46/15.15, 흰색 78.54/78.99; uhd 검정mean/max 16.72/17.15, 흰색 76.28/76.73이다(0–255수치·마지막금속행제외). 이차이를alpha변경이나투명발로감추지않았다. 현재기술통과이며사용자미술승인·실게임필터링/가독성은미검증이다. 작업A는커밋/스테이징/push/helper/삭제/실게임설치없음. 다음은같은B직렬검수다.
 
 R46 인계직전 정합: 생성기474행·검사기289행/새native pack350행·preview50행·receipt83행·현재index63행을 대조했다. catalogue57개 현재 SHA 모두일치, gameplay3개 파일의 현재SHA일치, index누락링크0. 실제r46receipt의702/변경51/범위밖0과226/226이현재제품에맞는다. 외곽mask/등록/그림은총괄소유입력을읽기만했으며직전실패판은ignored scratch에서보존했다. 전체R46자체검수1회결과미해소기술gate없음,고정alpha에따른발잔차·미술승인·실게임관측한계는위에별도기록했다.
+
+
+## R47 · 바깥 채팅 금선과 상태 본문92
+
+기준9cdd53c5. 기존소유도구·제품clean,총괄계획/Step/대장·타우렌기록과미추적과거자료는보존한다. 전체702제품·원화/등록·narrow비대상·manifest시작해시는alliance/r47-start.json,바꾸기전파일사본은그backup에있다. 기존R46receipt/과거판정은덮지않는다.
+
+| 곳 | 유형·찾은 방법 | 영향도·처리 |
+|---|---|---|
+| native pack caps/fill/joint·같은border/status규칙 | 실제원화/제품·pack전문과status/alpha/caps검색 | 함께고침. straight구간전체를fill등록단면·세계x위상으로잇고native곡선/세로금선은고정b안정수이동. status본문92/끝255, 상태 첫 행부터 기둥 겹침 RGBA 0. |
+| devil_redraw_verify | 소비자·잠근시험·동일92규칙: 전문 | 함께고침. chat과statusrow분리,Alliance해당상태영역만frozen예외·합성92/끝255·금선전구간/곡선연결적극검사. 다른테마조건보존. |
+| native 등록/각3원화·고정geometry/Composition/runtime | 입력생산자·호출/피호출·같은좌표 | 확인만. 자기해상도raw1:1,확대축소/새미술/원본수정없음. 필요한등록수치만허용. |
+| 정상build/install/previews·현재sources/checks/index | 호출측·생성사본·쌍둥이·사용자표면 | 함께재생성. 57중허용부품만변경,설치전후812·다른행보존. gameplay는기존정규호출. |
+| r46-native-delivery·과거finish-diff·master통제문서/모바일·다른12테마/Lua | 역사·이웃규칙·범위 | 영향없음/확인만. 과거receipt보존,현재R47별도측정. commit/stage/push/helper/삭제없음. |
+
+읽기:대화AGENTS/현재R47발주·Step94 R47절1–15,지정정독57/영향65/실행46/Git보호81/분업102/검수139행원본전문(잘린검수76–105행별도보완),native pack350행·생성기474행·검사기289행·work_log221행과등록3preset을전문대조했다. 소비부/geometry는고정두께/실제한텍셀배치/status/채팅경계와대조한다. 원인은cap원본가로선의y가source_split기준인데fill하단은별도status_y등록을써1/2/2행어긋나고,UHDouter wall금선이12폭밖에있어chat평탄막으로덮인것이다. 기존3열봉합은전체직선높이불일치를해결하지못하므로교체한다.
+
+
+### R47 실제 실행·최종 결과
+
+가로 직선은 cap 끝3열 혼합 대신 top/floor의 등록한 전체단면·화면x위상을cap의직선전체에적용했다. 양쪽외벽은동일해상도native원화의왼쪽F49/Q48/U46,오른쪽F1482/Q1479/U1476에서각6/8/12열을무배율로옮겼다. 첫native모서리부분+3px접점혼합만으로는실제금선경로4곳이끊겨247/251이었다(`paint-lg24ws4j`). 총괄이같은쇳면과native금색/명암으로폭안작은1/4원마감을허용한뒤반경3/5/9px곡선으로두단면을연결했다. `paint-u1e5w8nz`248/251·`paint-kct7sflw`250/251은실패판으로미설치. 마지막QHD왼벽의source55열이기존8폭밖에있어y+13한행이끊겼으므로표본을48..56으로정수이동해해결했다. 금색임계치나경계/알파gate는낮추지않았다. 각원화/마스크/등록17파일은시작과동일하다.
+
+초기시안에서deck_joint상하를평균단면으로덮은4줄은총괄이기존기둥곡선보존을지시해제거했다. 최종은상태첫행부터기둥겹침RGBA0이며,그위RGBA는9cdd53c5와세해상도전픽셀차이0이다. 바깥capRGB와status알파이외의다른부품을다시칠하지않았다. 상태재질RGB는fill/caps모두직전과같고본문알파만162→92,끝1행255를보존한다. source.status_finish의이전‘alpha unchanged’문구도RGB마감보존과최종본문92/기둥0계약으로구분했다.
+
+최종 `python -X utf8 References/codex-appearance/29-theme-decoration/tools/devil_redraw.py --theme alliance`→rc0,STAGE=`alliance/stages/paint-b9s82j3c`. `devil_redraw_verify.py --theme alliance --stage <STAGE>`→rc0 `alliance redraw checks=257 passed=257 failed=0 actual_Lua_Apply=True game_observed=False`. 같은생성기 `--theme alliance --install <STAGE>`→rc0·격리257/257·실제259/259 `INSTALLED alliance Parts=51 Ornaments=6; other themes/Lua untouched; game_observed=False`. raw=`alliance/stages/r47-run-cg1c8zdz/{verify-full-path,install}.log`. 정상설치사본=`alliance/stages/before-install-71n85kw0`. 이번정상설치에서는예외복원분기가작동하지않았다. 작업트리제품반영직후총괄에게통보했다.
+
+새검사는A92의chat/status행을분리하고Alliance의정확한부품·유효폭·상태행만frozen예외로검사한다. common-alpha에서도Alliance deck_fill/deck_joint를그룹예외로두되전체알파를해당상태행만바꾼기준과별도엄격대조한다(나머지영역skip없음). 실제status본문은F40320/Q58880/U103680픽셀모두92,맨끝전체행255이며왼쪽글자영역도92다. joint의상태구간은RGBA전부0이다. 새기준은직전162바탕/255발12부품을모두거부함을전후측정으로확인했다.
+
+각cap직선전체의밝기peak와R−B색차peak행이fill등록표본과오차0이며,바깥세로금선은F168/168·Q192/192·U256/256행양쪽모두보인다. 각모서리와cap+12폭의안쪽3번째열위→벽→아래경로를실제제품의R−B>30/R>60/A255·8이웃으로추적해6/6연결이다. QHD은빛하이라이트만으로통과하지않는다. 새벽/모서리6재질을필수출처검사에추가해현재24개nativecrop좌표/크기/RGBA해시와resize시도0을검사한다. 최종일반 `devil_redraw_verify.py --theme alliance`→rc0·259/259(raw verify-native-final.log).
+
+`python -X utf8 References/codex-appearance/29-theme-decoration/tools/preview_devil_gameplay.py --theme alliance --capture D:/Projects/Project_WF/outputs/capital-hud-477-931/claude-images/play-screens/R219_2026-11-25_2218_installed-7c64e649_0.webp`→rc0,3해상도gameplay전체/UHD양끝/우하단1:1갱신. UHD중성전체및F/Q/U게임배경전체를직접열어바깥금선계단/단절과네발의짙은사각형이없어지고기둥원래곡선/채팅/문양이유지됨을확인했다. 게임갈무리나클라이언트관측은아니다. `Collection/tools/hud_parts.py --check`→rc0 `part files=660 problems=0 shipped table compared=True`; `Collection/tests/composition/parts.py`→rc0 `lupa=2.8 cases=18 passed=18 failed=0`; `Collection/tests/composition/run.py`→rc0 `lupa=2.8 cases=8 passed=8 failed=0`. 모두python -X utf8로실행했고raw는같은scratch의gameplay/hud_parts/parts/run.log다. Devil/Horde격리호환은총괄담당으로정해중복실행하지않았고총괄의결과를작업A자체실행으로세지않는다.
+
+`alliance/r47-frame-status-diff.json`: 실제702제품중deck_fill/caps/joint각3해상도12개만변경,허용영역밖0·나머지690제품동일·812비대상파일동일·manifest값동일. 상태RGB/채팅원색·문양·중간기둥의상태위RGBA·원화/등록17파일·R46역사receipt는보존했다. 총괄소유r47-chat-status.json·모바일비교/통제문서와다른테마/게임/Lua는수정하지않았다. R47전후자료는정규검사를과거버전에영구고정하는gate로쓰지않는다.
+
+자체검수1회:수정전native pack350행/생성기474행/검사기289행·현재diff전체·일지전체221행·index63행,지정정책전문과Step R47절/등록3preset을대조했다. 고정geometry JSON은9313과전값동일,실제소비부final_runtime.py1–218행전문및같은문맥의Composition.lua1–604/parts.py1–886/run.py1–247계약을대조했다. 최종pack439행·verify409행의변경단위/호출·필수출처·정확한mask예외·색차8이웃gate와현재index/본R47기록을확인했다. 실제57제품catalogue현재해시모두일치,입력17파일/역사R46receipt불변,index누락링크0이다. 기술gate미해소0,미술승인·실게임필터링/가독성은미검증. 같은B직렬검수로넘긴다. commit/stage/push/helper/삭제/실게임설치없음.

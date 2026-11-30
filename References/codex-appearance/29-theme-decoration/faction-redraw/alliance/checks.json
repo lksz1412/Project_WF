@@ -45,7 +45,7 @@
       "check": "fhd-native-materials-one-to-one",
       "passed": true,
       "failures": [],
-      "native_materials": 18,
+      "native_materials": 24,
       "resampling_attempts": 0
     },
     {
@@ -86,7 +86,7 @@
       "check": "fhd-status-fixed-deck_cap_left",
       "passed": true,
       "alpha_values": [
-        162,
+        92,
         255
       ]
     },
@@ -114,7 +114,7 @@
       "check": "fhd-status-fixed-deck_cap_right",
       "passed": true,
       "alpha_values": [
-        162,
+        92,
         255
       ]
     },
@@ -142,7 +142,7 @@
       "check": "fhd-status-fixed-deck_fill",
       "passed": true,
       "alpha_values": [
-        162,
+        92,
         255
       ]
     },
@@ -150,6 +150,10 @@
       "check": "fhd-status-contrast-deck_fill",
       "passed": true,
       "luminance_range": 27.885999999999996
+    },
+    {
+      "check": "fhd-status-joint-rgba-empty",
+      "passed": true
     },
     {
       "check": "fhd-alpha-deck_joint",
@@ -212,7 +216,7 @@
       "different_pixels": 0
     },
     {
-      "check": "fhd-actual-status-filled",
+      "check": "fhd-actual-status-single-92",
       "passed": true,
       "box": [
         0,
@@ -220,10 +224,420 @@
         1920,
         1074
       ],
-      "alpha_values": [
-        162,
+      "body_alpha_values": [
+        92
+      ],
+      "last_alpha_values": [
         255
       ]
+    },
+    {
+      "check": "fhd-chat-cap-straight-peaks-left",
+      "passed": true,
+      "measurements": [
+        {
+          "edge": "top",
+          "columns": 36,
+          "different_gold_peak_columns": 0,
+          "different_peak_columns": 0,
+          "maximum_peak_offset": 0,
+          "actual_peak_rows": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "expected_peak_rows": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ]
+        },
+        {
+          "edge": "bottom",
+          "columns": 36,
+          "different_gold_peak_columns": 0,
+          "different_peak_columns": 0,
+          "maximum_peak_offset": 0,
+          "actual_peak_rows": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "expected_peak_rows": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "check": "fhd-chat-outer-vertical-gold-left",
+      "passed": true,
+      "visible_rows": 168,
+      "total_rows": 168
+    },
+    {
+      "check": "fhd-chat-outer-corners-gold-left",
+      "passed": true,
+      "measurements": [
+        {
+          "corner": "tl",
+          "connected": true,
+          "gold_pixels": 49
+        },
+        {
+          "corner": "bl",
+          "connected": true,
+          "gold_pixels": 59
+        }
+      ]
+    },
+    {
+      "check": "fhd-chat-cap-full-gold-path-left",
+      "passed": true,
+      "window_width": 60,
+      "seed_column": 57,
+      "connectivity": 8,
+      "red_minus_blue_above": 30,
+      "red_above": 60,
+      "alpha": 255
+    },
+    {
+      "check": "fhd-chat-cap-straight-peaks-right",
+      "passed": true,
+      "measurements": [
+        {
+          "edge": "top",
+          "columns": 36,
+          "different_gold_peak_columns": 0,
+          "different_peak_columns": 0,
+          "maximum_peak_offset": 0,
+          "actual_peak_rows": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "expected_peak_rows": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ]
+        },
+        {
+          "edge": "bottom",
+          "columns": 36,
+          "different_gold_peak_columns": 0,
+          "different_peak_columns": 0,
+          "maximum_peak_offset": 0,
+          "actual_peak_rows": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "expected_peak_rows": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "check": "fhd-chat-outer-vertical-gold-right",
+      "passed": true,
+      "visible_rows": 168,
+      "total_rows": 168
+    },
+    {
+      "check": "fhd-chat-outer-corners-gold-right",
+      "passed": true,
+      "measurements": [
+        {
+          "corner": "tr",
+          "connected": true,
+          "gold_pixels": 36
+        },
+        {
+          "corner": "br",
+          "connected": true,
+          "gold_pixels": 52
+        }
+      ]
+    },
+    {
+      "check": "fhd-chat-cap-full-gold-path-right",
+      "passed": true,
+      "window_width": 60,
+      "seed_column": 2,
+      "connectivity": 8,
+      "red_minus_blue_above": 30,
+      "red_above": 60,
+      "alpha": 255
     },
     {
       "check": "fhd-crest-original-bytes",
@@ -606,7 +1020,7 @@
             860,
             866
           ],
-          "difference": 0.0,
+          "difference": 1.5,
           "limit": 14.0
         },
         {
@@ -678,7 +1092,7 @@
             860,
             866
           ],
-          "difference": 0.0,
+          "difference": 2.5416666666666665,
           "limit": 14.0
         }
       ]
@@ -910,7 +1324,7 @@
       "check": "qhd-native-materials-one-to-one",
       "passed": true,
       "failures": [],
-      "native_materials": 18,
+      "native_materials": 24,
       "resampling_attempts": 0
     },
     {
@@ -951,7 +1365,7 @@
       "check": "qhd-status-fixed-deck_cap_left",
       "passed": true,
       "alpha_values": [
-        162,
+        92,
         255
       ]
     },
@@ -979,7 +1393,7 @@
       "check": "qhd-status-fixed-deck_cap_right",
       "passed": true,
       "alpha_values": [
-        162,
+        92,
         255
       ]
     },
@@ -1007,7 +1421,7 @@
       "check": "qhd-status-fixed-deck_fill",
       "passed": true,
       "alpha_values": [
-        162,
+        92,
         255
       ]
     },
@@ -1015,6 +1429,10 @@
       "check": "qhd-status-contrast-deck_fill",
       "passed": true,
       "luminance_range": 27.598
+    },
+    {
+      "check": "qhd-status-joint-rgba-empty",
+      "passed": true
     },
     {
       "check": "qhd-alpha-deck_joint",
@@ -1077,7 +1495,7 @@
       "different_pixels": 0
     },
     {
-      "check": "qhd-actual-status-filled",
+      "check": "qhd-actual-status-single-92",
       "passed": true,
       "box": [
         0,
@@ -1085,10 +1503,516 @@
         2560,
         1434
       ],
-      "alpha_values": [
-        162,
+      "body_alpha_values": [
+        92
+      ],
+      "last_alpha_values": [
         255
       ]
+    },
+    {
+      "check": "qhd-chat-cap-straight-peaks-left",
+      "passed": true,
+      "measurements": [
+        {
+          "edge": "top",
+          "columns": 48,
+          "different_gold_peak_columns": 0,
+          "different_peak_columns": 0,
+          "maximum_peak_offset": 0,
+          "actual_peak_rows": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            3,
+            3,
+            3,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            3,
+            3,
+            3,
+            3,
+            3,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "expected_peak_rows": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            3,
+            3,
+            3,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            3,
+            3,
+            3,
+            3,
+            3,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        {
+          "edge": "bottom",
+          "columns": 48,
+          "different_gold_peak_columns": 0,
+          "different_peak_columns": 0,
+          "maximum_peak_offset": 0,
+          "actual_peak_rows": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "expected_peak_rows": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "check": "qhd-chat-outer-vertical-gold-left",
+      "passed": true,
+      "visible_rows": 192,
+      "total_rows": 192
+    },
+    {
+      "check": "qhd-chat-outer-corners-gold-left",
+      "passed": true,
+      "measurements": [
+        {
+          "corner": "tl",
+          "connected": true,
+          "gold_pixels": 52
+        },
+        {
+          "corner": "bl",
+          "connected": true,
+          "gold_pixels": 114
+        }
+      ]
+    },
+    {
+      "check": "qhd-chat-cap-full-gold-path-left",
+      "passed": true,
+      "window_width": 76,
+      "seed_column": 73,
+      "connectivity": 8,
+      "red_minus_blue_above": 30,
+      "red_above": 60,
+      "alpha": 255
+    },
+    {
+      "check": "qhd-chat-cap-straight-peaks-right",
+      "passed": true,
+      "measurements": [
+        {
+          "edge": "top",
+          "columns": 48,
+          "different_gold_peak_columns": 0,
+          "different_peak_columns": 0,
+          "maximum_peak_offset": 0,
+          "actual_peak_rows": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            3,
+            3,
+            3,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "expected_peak_rows": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            3,
+            3,
+            3,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        {
+          "edge": "bottom",
+          "columns": 48,
+          "different_gold_peak_columns": 0,
+          "different_peak_columns": 0,
+          "maximum_peak_offset": 0,
+          "actual_peak_rows": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            2,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            2,
+            2,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "expected_peak_rows": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            2,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            2,
+            2,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "check": "qhd-chat-outer-vertical-gold-right",
+      "passed": true,
+      "visible_rows": 192,
+      "total_rows": 192
+    },
+    {
+      "check": "qhd-chat-outer-corners-gold-right",
+      "passed": true,
+      "measurements": [
+        {
+          "corner": "tr",
+          "connected": true,
+          "gold_pixels": 72
+        },
+        {
+          "corner": "br",
+          "connected": true,
+          "gold_pixels": 119
+        }
+      ]
+    },
+    {
+      "check": "qhd-chat-cap-full-gold-path-right",
+      "passed": true,
+      "window_width": 76,
+      "seed_column": 2,
+      "connectivity": 8,
+      "red_minus_blue_above": 30,
+      "red_above": 60,
+      "alpha": 255
     },
     {
       "check": "qhd-crest-original-bytes",
@@ -1489,7 +2413,7 @@
             1186,
             1194
           ],
-          "difference": 0.0,
+          "difference": 1.09375,
           "limit": 12.125
         },
         {
@@ -1579,7 +2503,7 @@
             1186,
             1194
           ],
-          "difference": 0.0,
+          "difference": 1.09375,
           "limit": 12.125
         }
       ]
@@ -1811,7 +2735,7 @@
       "check": "uhd-native-materials-one-to-one",
       "passed": true,
       "failures": [],
-      "native_materials": 18,
+      "native_materials": 24,
       "resampling_attempts": 0
     },
     {
@@ -1852,7 +2776,7 @@
       "check": "uhd-status-fixed-deck_cap_left",
       "passed": true,
       "alpha_values": [
-        162,
+        92,
         255
       ]
     },
@@ -1880,7 +2804,7 @@
       "check": "uhd-status-fixed-deck_cap_right",
       "passed": true,
       "alpha_values": [
-        162,
+        92,
         255
       ]
     },
@@ -1908,7 +2832,7 @@
       "check": "uhd-status-fixed-deck_fill",
       "passed": true,
       "alpha_values": [
-        162,
+        92,
         255
       ]
     },
@@ -1916,6 +2840,10 @@
       "check": "uhd-status-contrast-deck_fill",
       "passed": true,
       "luminance_range": 28.0
+    },
+    {
+      "check": "uhd-status-joint-rgba-empty",
+      "passed": true
     },
     {
       "check": "uhd-alpha-deck_joint",
@@ -1978,7 +2906,7 @@
       "different_pixels": 0
     },
     {
-      "check": "uhd-actual-status-filled",
+      "check": "uhd-actual-status-single-92",
       "passed": true,
       "box": [
         0,
@@ -1986,10 +2914,708 @@
         3840,
         2152
       ],
-      "alpha_values": [
-        162,
+      "body_alpha_values": [
+        92
+      ],
+      "last_alpha_values": [
         255
       ]
+    },
+    {
+      "check": "uhd-chat-cap-straight-peaks-left",
+      "passed": true,
+      "measurements": [
+        {
+          "edge": "top",
+          "columns": 72,
+          "different_gold_peak_columns": 0,
+          "different_peak_columns": 0,
+          "maximum_peak_offset": 0,
+          "actual_peak_rows": [
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8
+          ],
+          "expected_peak_rows": [
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8
+          ]
+        },
+        {
+          "edge": "bottom",
+          "columns": 72,
+          "different_gold_peak_columns": 0,
+          "different_peak_columns": 0,
+          "maximum_peak_offset": 0,
+          "actual_peak_rows": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "expected_peak_rows": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "check": "uhd-chat-outer-vertical-gold-left",
+      "passed": true,
+      "visible_rows": 256,
+      "total_rows": 256
+    },
+    {
+      "check": "uhd-chat-outer-corners-gold-left",
+      "passed": true,
+      "measurements": [
+        {
+          "corner": "tl",
+          "connected": true,
+          "gold_pixels": 116
+        },
+        {
+          "corner": "bl",
+          "connected": true,
+          "gold_pixels": 125
+        }
+      ]
+    },
+    {
+      "check": "uhd-chat-cap-full-gold-path-left",
+      "passed": true,
+      "window_width": 108,
+      "seed_column": 105,
+      "connectivity": 8,
+      "red_minus_blue_above": 30,
+      "red_above": 60,
+      "alpha": 255
+    },
+    {
+      "check": "uhd-chat-cap-straight-peaks-right",
+      "passed": true,
+      "measurements": [
+        {
+          "edge": "top",
+          "columns": 72,
+          "different_gold_peak_columns": 0,
+          "different_peak_columns": 0,
+          "maximum_peak_offset": 0,
+          "actual_peak_rows": [
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8
+          ],
+          "expected_peak_rows": [
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8
+          ]
+        },
+        {
+          "edge": "bottom",
+          "columns": 72,
+          "different_gold_peak_columns": 0,
+          "different_peak_columns": 0,
+          "maximum_peak_offset": 0,
+          "actual_peak_rows": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "expected_peak_rows": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "check": "uhd-chat-outer-vertical-gold-right",
+      "passed": true,
+      "visible_rows": 256,
+      "total_rows": 256
+    },
+    {
+      "check": "uhd-chat-outer-corners-gold-right",
+      "passed": true,
+      "measurements": [
+        {
+          "corner": "tr",
+          "connected": true,
+          "gold_pixels": 133
+        },
+        {
+          "corner": "br",
+          "connected": true,
+          "gold_pixels": 160
+        }
+      ]
+    },
+    {
+      "check": "uhd-chat-cap-full-gold-path-right",
+      "passed": true,
+      "window_width": 108,
+      "seed_column": 2,
+      "connectivity": 8,
+      "red_minus_blue_above": 30,
+      "red_above": 60,
+      "alpha": 255
     },
     {
       "check": "uhd-crest-original-bytes",
@@ -2435,8 +4061,8 @@
             1820,
             1832
           ],
-          "difference": 0.0,
-          "limit": 10.791666666666666
+          "difference": 3.4166666666666665,
+          "limit": 10.625
         },
         {
           "x": 352,
@@ -2445,7 +4071,7 @@
             1832
           ],
           "difference": 3.4166666666666665,
-          "limit": 10.791666666666666
+          "limit": 10.625
         },
         {
           "x": 608,
@@ -2454,7 +4080,7 @@
             1832
           ],
           "difference": 3.4166666666666665,
-          "limit": 10.791666666666666
+          "limit": 10.625
         },
         {
           "x": 864,
@@ -2463,7 +4089,7 @@
             1832
           ],
           "difference": 3.4166666666666665,
-          "limit": 10.791666666666666
+          "limit": 10.625
         },
         {
           "x": 1120,
@@ -2472,7 +4098,7 @@
             1832
           ],
           "difference": 3.4166666666666665,
-          "limit": 10.791666666666666
+          "limit": 10.625
         },
         {
           "x": 1376,
@@ -2481,7 +4107,7 @@
             1832
           ],
           "difference": 3.4166666666666665,
-          "limit": 10.791666666666666
+          "limit": 10.625
         },
         {
           "x": 1632,
@@ -2490,7 +4116,7 @@
             1832
           ],
           "difference": 3.4166666666666665,
-          "limit": 10.791666666666666
+          "limit": 10.625
         },
         {
           "x": 1888,
@@ -2499,7 +4125,7 @@
             1832
           ],
           "difference": 3.4166666666666665,
-          "limit": 10.791666666666666
+          "limit": 10.625
         },
         {
           "x": 2144,
@@ -2508,7 +4134,7 @@
             1832
           ],
           "difference": 3.4166666666666665,
-          "limit": 10.791666666666666
+          "limit": 10.625
         },
         {
           "x": 2400,
@@ -2517,7 +4143,7 @@
             1832
           ],
           "difference": 3.4166666666666665,
-          "limit": 10.791666666666666
+          "limit": 10.625
         },
         {
           "x": 2656,
@@ -2526,7 +4152,7 @@
             1832
           ],
           "difference": 3.4166666666666665,
-          "limit": 10.791666666666666
+          "limit": 10.625
         },
         {
           "x": 2912,
@@ -2535,7 +4161,7 @@
             1832
           ],
           "difference": 3.4166666666666665,
-          "limit": 10.791666666666666
+          "limit": 10.625
         },
         {
           "x": 3168,
@@ -2544,7 +4170,7 @@
             1832
           ],
           "difference": 3.4166666666666665,
-          "limit": 10.791666666666666
+          "limit": 10.625
         },
         {
           "x": 3424,
@@ -2553,7 +4179,7 @@
             1832
           ],
           "difference": 3.4166666666666665,
-          "limit": 10.791666666666666
+          "limit": 10.625
         },
         {
           "x": 3680,
@@ -2562,7 +4188,7 @@
             1832
           ],
           "difference": 3.4166666666666665,
-          "limit": 10.791666666666666
+          "limit": 10.625
         },
         {
           "x": 3744,
@@ -2570,8 +4196,8 @@
             1820,
             1832
           ],
-          "difference": 0.0,
-          "limit": 10.791666666666666
+          "difference": 3.4166666666666665,
+          "limit": 10.625
         }
       ]
     },
@@ -2640,7 +4266,7 @@
             1832
           ],
           "difference": 4.479166666666667,
-          "limit": 10.791666666666666
+          "limit": 10.625
         },
         {
           "x": 967,
@@ -2649,7 +4275,7 @@
             1832
           ],
           "difference": 2.7708333333333335,
-          "limit": 10.791666666666666
+          "limit": 10.625
         },
         {
           "x": 1896,
@@ -2658,7 +4284,7 @@
             1832
           ],
           "difference": 3.4375,
-          "limit": 10.791666666666666
+          "limit": 10.625
         },
         {
           "x": 1922,
@@ -2667,7 +4293,7 @@
             1832
           ],
           "difference": 5.020833333333333,
-          "limit": 10.791666666666666
+          "limit": 10.625
         },
         {
           "x": 2567,
@@ -2676,7 +4302,7 @@
             1832
           ],
           "difference": 4.541666666666667,
-          "limit": 10.791666666666666
+          "limit": 10.625
         },
         {
           "x": 2593,
@@ -2685,7 +4311,7 @@
             1832
           ],
           "difference": 2.375,
-          "limit": 10.791666666666666
+          "limit": 10.625
         },
         {
           "x": 2873,
@@ -2694,7 +4320,7 @@
             1832
           ],
           "difference": 2.9583333333333335,
-          "limit": 10.791666666666666
+          "limit": 10.625
         },
         {
           "x": 2899,
@@ -2703,7 +4329,7 @@
             1832
           ],
           "difference": 4.833333333333333,
-          "limit": 10.791666666666666
+          "limit": 10.625
         },
         {
           "x": 941,
@@ -2801,6 +4427,10 @@
       "files": 758
     },
     {
+      "check": "fhd-alliance-status-specific-alpha-deck_fill",
+      "passed": true
+    },
+    {
       "check": "fhd-common-alpha-deck_fill",
       "passed": true,
       "groups": {
@@ -2809,8 +4439,10 @@
           "orc",
           "tauren"
         ],
+        "51c4dab2f3e429a75ec9abc54b2f0a93cc7bb0c943b3bbffcd413575c60edf60": [
+          "alliance"
+        ],
         "5a8b855b5a73ba2381f7093c276af04a014218c6ff53877ca13f40ca58186bb6": [
-          "alliance",
           "horde",
           "human",
           "dwarf",
@@ -2824,12 +4456,15 @@
       }
     },
     {
+      "check": "fhd-alliance-status-specific-alpha-deck_joint",
+      "passed": true
+    },
+    {
       "check": "fhd-common-alpha-deck_joint",
       "passed": true,
       "groups": {
         "c552b656fdb7531eb9438e3b9808099e3aa6ffb913da5f91687a4d15920a7635": [
           "devil",
-          "alliance",
           "horde",
           "human",
           "dwarf",
@@ -2842,6 +4477,7 @@
           "skyborne-horde"
         ],
         "3d758b7c82c3d758b414ab0debdb12ccd271c2a05f5bcc9d36c9688b2b34e120": [
+          "alliance",
           "tauren"
         ]
       }
@@ -2916,6 +4552,10 @@
       }
     },
     {
+      "check": "qhd-alliance-status-specific-alpha-deck_fill",
+      "passed": true
+    },
+    {
       "check": "qhd-common-alpha-deck_fill",
       "passed": true,
       "groups": {
@@ -2924,8 +4564,10 @@
           "orc",
           "tauren"
         ],
+        "e0c96df24b59f99cd77e93748332f5ee93f01859967516c1250424ae68026c3d": [
+          "alliance"
+        ],
         "8b83df29df05aedaa5de0f92aa87d0a84ba83d503c1835420a2d139af08af5d1": [
-          "alliance",
           "horde",
           "human",
           "dwarf",
@@ -2939,12 +4581,15 @@
       }
     },
     {
+      "check": "qhd-alliance-status-specific-alpha-deck_joint",
+      "passed": true
+    },
+    {
       "check": "qhd-common-alpha-deck_joint",
       "passed": true,
       "groups": {
         "38422fe39e9486c4e4bbcc3160f6d962d88dc8cbbfb82e9dc11bc60fbb75ebc8": [
           "devil",
-          "alliance",
           "horde",
           "human",
           "dwarf",
@@ -2957,6 +4602,7 @@
           "skyborne-horde"
         ],
         "0979fa17fe257f7f53ecb57e296901cef0ee8809a11135cbb9ce2d2fbbdb80fa": [
+          "alliance",
           "tauren"
         ]
       }
@@ -3031,6 +4677,10 @@
       }
     },
     {
+      "check": "uhd-alliance-status-specific-alpha-deck_fill",
+      "passed": true
+    },
+    {
       "check": "uhd-common-alpha-deck_fill",
       "passed": true,
       "groups": {
@@ -3039,8 +4689,10 @@
           "orc",
           "tauren"
         ],
+        "8849ed83c00df1e2e5fe5e90561c7fb2d21e8bf553fd2c3e748d429dd0e7473d": [
+          "alliance"
+        ],
         "decefe484309efeba5c49d48cb2a55b9c7bfaf7140d7b1125d4753b98aac5683": [
-          "alliance",
           "horde",
           "human",
           "dwarf",
@@ -3054,12 +4706,15 @@
       }
     },
     {
+      "check": "uhd-alliance-status-specific-alpha-deck_joint",
+      "passed": true
+    },
+    {
       "check": "uhd-common-alpha-deck_joint",
       "passed": true,
       "groups": {
         "955ddc85b06950d672b60e4cb53436d8454a2ac91c28e3736ce3b91780cf49bd": [
           "devil",
-          "alliance",
           "horde",
           "human",
           "dwarf",
@@ -3072,6 +4727,7 @@
           "skyborne-horde"
         ],
         "6d388ae8a6898272d55becea1f10109c259a87e020c00c60f281b6771ad14476": [
+          "alliance",
           "tauren"
         ]
       }
@@ -3155,6 +4811,6 @@
     }
   ],
   "failed": [],
-  "passed": 226,
-  "total": 226
+  "passed": 259,
+  "total": 259
 }

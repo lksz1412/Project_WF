@@ -460,11 +460,211 @@
           ],
           "operation": "integer-crop",
           "rgba_sha256": "7c537e126e5d14689cabd78992d54f128994ae40edf412e7b0fb28f134b956dc"
+        },
+        {
+          "label": "chat-wall-left",
+          "source_box": [
+            49,
+            481,
+            55,
+            673
+          ],
+          "source_size": [
+            6,
+            192
+          ],
+          "output_size": [
+            6,
+            192
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "operation": "integer-crop",
+          "rgba_sha256": "b6ac5aac19252cd74076905b56916cd9cefb207fff9837767c739777e2e65795"
+        },
+        {
+          "label": "chat-corner-tl",
+          "source_box": [
+            49,
+            481,
+            55,
+            487
+          ],
+          "source_size": [
+            6,
+            6
+          ],
+          "output_size": [
+            6,
+            6
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "operation": "integer-crop",
+          "rgba_sha256": "81a073af99d5e34d778a52f9e030d571cbd80e11e333a2946604dd447ba4db83"
+        },
+        {
+          "label": "chat-corner-bl",
+          "source_box": [
+            49,
+            666,
+            55,
+            672
+          ],
+          "source_size": [
+            6,
+            6
+          ],
+          "output_size": [
+            6,
+            6
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "operation": "integer-crop",
+          "rgba_sha256": "84efd0d1c22f6ad725915691caa451c9012a9d72e14431fde67c752dc841af2a"
+        },
+        {
+          "label": "chat-wall-right",
+          "source_box": [
+            1482,
+            481,
+            1488,
+            673
+          ],
+          "source_size": [
+            6,
+            192
+          ],
+          "output_size": [
+            6,
+            192
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "operation": "integer-crop",
+          "rgba_sha256": "b8f0fcdd28bd4d04beac41d0b6e58470b6bb1bd5059177265f823c56f35737da"
+        },
+        {
+          "label": "chat-corner-tr",
+          "source_box": [
+            1482,
+            481,
+            1488,
+            487
+          ],
+          "source_size": [
+            6,
+            6
+          ],
+          "output_size": [
+            6,
+            6
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "operation": "integer-crop",
+          "rgba_sha256": "e611ea54f7ffd09cf6d1edb42bbb02d2841459d2f0b87ca27038a12c7ec63365"
+        },
+        {
+          "label": "chat-corner-br",
+          "source_box": [
+            1482,
+            666,
+            1488,
+            672
+          ],
+          "source_size": [
+            6,
+            6
+          ],
+          "output_size": [
+            6,
+            6
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "operation": "integer-crop",
+          "rgba_sha256": "8db7dec272ed52fff796fc2837decf4347cc8455e714e7b2ad8949458e9afaef"
         }
       ],
       "horizontal_period": 64,
       "seam_blend_columns": 8,
       "corner_rgb_join_pixels": 3,
+      "chat_corners": {
+        "tl": {
+          "source_box": [
+            49,
+            481,
+            55,
+            487
+          ],
+          "rgb_join_pixels": 3,
+          "native_gold_profiles": true,
+          "radius": 3,
+          "extent": 12,
+          "horizontal_gold_row": 5,
+          "vertical_gold_column": 4
+        },
+        "bl": {
+          "source_box": [
+            49,
+            666,
+            55,
+            672
+          ],
+          "rgb_join_pixels": 3,
+          "native_gold_profiles": true,
+          "radius": 3,
+          "extent": 12,
+          "horizontal_gold_row": 5,
+          "vertical_gold_column": 4
+        },
+        "tr": {
+          "source_box": [
+            1482,
+            481,
+            1488,
+            487
+          ],
+          "rgb_join_pixels": 3,
+          "native_gold_profiles": true,
+          "radius": 3,
+          "extent": 12,
+          "horizontal_gold_row": 5,
+          "vertical_gold_column": 5
+        },
+        "br": {
+          "source_box": [
+            1482,
+            666,
+            1488,
+            672
+          ],
+          "rgb_join_pixels": 3,
+          "native_gold_profiles": true,
+          "radius": 3,
+          "extent": 12,
+          "horizontal_gold_row": 5,
+          "vertical_gold_column": 4
+        }
+      },
+      "chat_wall_source_x": [
+        49,
+        1482
+      ],
       "status_finish": {
         "metal_source_rows": [
           684,
@@ -477,7 +677,8 @@
           51.0
         ],
         "luminance_scale": 0.11607709177137789,
-        "operation": "native RGB centred on opaque dark metal; contrast compressed; alpha unchanged",
+        "operation": "native RGB centred on opaque dark metal; contrast compressed; RGB finish retained",
+        "alpha_contract": "status body92, final metal line255; deck_joint status RGBA0",
         "final_line_rgb": [
           23,
           21,
@@ -552,7 +753,7 @@
       34,
       92
     ],
-    "status_background_alpha": 162
+    "status_background_alpha": 92
   },
   {
     "preset": "qhd",
@@ -1032,11 +1233,211 @@
           ],
           "operation": "integer-crop",
           "rgba_sha256": "92638cef5cfe60da898070632d998038a1479453f368fe816232e5e6376f0cf0"
+        },
+        {
+          "label": "chat-wall-left",
+          "source_box": [
+            48,
+            482,
+            56,
+            706
+          ],
+          "source_size": [
+            8,
+            224
+          ],
+          "output_size": [
+            8,
+            224
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "operation": "integer-crop",
+          "rgba_sha256": "49549a72329827deda52364768afe83d36517a521228afce7b56874d6bf9606c"
+        },
+        {
+          "label": "chat-corner-tl",
+          "source_box": [
+            48,
+            482,
+            56,
+            490
+          ],
+          "source_size": [
+            8,
+            8
+          ],
+          "output_size": [
+            8,
+            8
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "operation": "integer-crop",
+          "rgba_sha256": "fdd4ecc2a676393e253dc7ceb7d7c899d773dcc4579babe5785049e7a252e6c5"
+        },
+        {
+          "label": "chat-corner-bl",
+          "source_box": [
+            48,
+            696,
+            56,
+            704
+          ],
+          "source_size": [
+            8,
+            8
+          ],
+          "output_size": [
+            8,
+            8
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "operation": "integer-crop",
+          "rgba_sha256": "393de260c09a3842cce6db990ba91b7ea09ee6700e5927cf9b3e3d6151e4a0e8"
+        },
+        {
+          "label": "chat-wall-right",
+          "source_box": [
+            1479,
+            482,
+            1487,
+            706
+          ],
+          "source_size": [
+            8,
+            224
+          ],
+          "output_size": [
+            8,
+            224
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "operation": "integer-crop",
+          "rgba_sha256": "4e79c586dabeeb467f7ddf5e3372ffd754e011c7fa073ae4a9e47d21f0b1d6ed"
+        },
+        {
+          "label": "chat-corner-tr",
+          "source_box": [
+            1479,
+            482,
+            1487,
+            490
+          ],
+          "source_size": [
+            8,
+            8
+          ],
+          "output_size": [
+            8,
+            8
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "operation": "integer-crop",
+          "rgba_sha256": "4e8658298f148a4e84114c0bd67f14ebb63d1bf5d3b4c57e5da0fd8fb44af59a"
+        },
+        {
+          "label": "chat-corner-br",
+          "source_box": [
+            1479,
+            696,
+            1487,
+            704
+          ],
+          "source_size": [
+            8,
+            8
+          ],
+          "output_size": [
+            8,
+            8
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "operation": "integer-crop",
+          "rgba_sha256": "b88093fdce91443311093d566f6ec62b45a647a557f3910a133d60ee731eb65c"
         }
       ],
       "horizontal_period": 64,
       "seam_blend_columns": 8,
       "corner_rgb_join_pixels": 3,
+      "chat_corners": {
+        "tl": {
+          "source_box": [
+            48,
+            482,
+            56,
+            490
+          ],
+          "rgb_join_pixels": 3,
+          "native_gold_profiles": true,
+          "radius": 5,
+          "extent": 16,
+          "horizontal_gold_row": 7,
+          "vertical_gold_column": 6
+        },
+        "bl": {
+          "source_box": [
+            48,
+            696,
+            56,
+            704
+          ],
+          "rgb_join_pixels": 3,
+          "native_gold_profiles": true,
+          "radius": 5,
+          "extent": 16,
+          "horizontal_gold_row": 3,
+          "vertical_gold_column": 5
+        },
+        "tr": {
+          "source_box": [
+            1479,
+            482,
+            1487,
+            490
+          ],
+          "rgb_join_pixels": 3,
+          "native_gold_profiles": true,
+          "radius": 5,
+          "extent": 16,
+          "horizontal_gold_row": 7,
+          "vertical_gold_column": 5
+        },
+        "br": {
+          "source_box": [
+            1479,
+            696,
+            1487,
+            704
+          ],
+          "rgb_join_pixels": 3,
+          "native_gold_profiles": true,
+          "radius": 5,
+          "extent": 16,
+          "horizontal_gold_row": 3,
+          "vertical_gold_column": 3
+        }
+      },
+      "chat_wall_source_x": [
+        48,
+        1479
+      ],
       "status_finish": {
         "metal_source_rows": [
           718,
@@ -1049,7 +1450,8 @@
           37.0
         ],
         "luminance_scale": 0.15006726229077677,
-        "operation": "native RGB centred on opaque dark metal; contrast compressed; alpha unchanged",
+        "operation": "native RGB centred on opaque dark metal; contrast compressed; RGB finish retained",
+        "alpha_contract": "status body92, final metal line255; deck_joint status RGBA0",
         "final_line_rgb": [
           31,
           32,
@@ -1124,7 +1526,7 @@
       34,
       92
     ],
-    "status_background_alpha": 162
+    "status_background_alpha": 92
   },
   {
     "preset": "uhd",
@@ -1604,11 +2006,211 @@
           ],
           "operation": "integer-crop",
           "rgba_sha256": "992c29270402945dcc65415e4a9e5bceb4dd9264c3df6fa02f43ecd732a25343"
+        },
+        {
+          "label": "chat-wall-left",
+          "source_box": [
+            46,
+            482,
+            58,
+            786
+          ],
+          "source_size": [
+            12,
+            304
+          ],
+          "output_size": [
+            12,
+            304
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "operation": "integer-crop",
+          "rgba_sha256": "ac16f12e490f1124a7300793842c098335b0219ca5cf51693844391acf8b2a56"
+        },
+        {
+          "label": "chat-corner-tl",
+          "source_box": [
+            46,
+            482,
+            58,
+            494
+          ],
+          "source_size": [
+            12,
+            12
+          ],
+          "output_size": [
+            12,
+            12
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "operation": "integer-crop",
+          "rgba_sha256": "805a460ebf38e0b409f45398a8547a92ae848b8899ca89ce8c860d17b031d92d"
+        },
+        {
+          "label": "chat-corner-bl",
+          "source_box": [
+            46,
+            772,
+            58,
+            784
+          ],
+          "source_size": [
+            12,
+            12
+          ],
+          "output_size": [
+            12,
+            12
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "operation": "integer-crop",
+          "rgba_sha256": "9008210b3ba8c430b2129c15009441a685286c10f577648fa5fa08bf9ee3b231"
+        },
+        {
+          "label": "chat-wall-right",
+          "source_box": [
+            1476,
+            482,
+            1488,
+            786
+          ],
+          "source_size": [
+            12,
+            304
+          ],
+          "output_size": [
+            12,
+            304
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "operation": "integer-crop",
+          "rgba_sha256": "ec0fb6893ae83e6bf3b949e56d9525b7c9b0a45dc4277a9f4aae6f45b7940708"
+        },
+        {
+          "label": "chat-corner-tr",
+          "source_box": [
+            1476,
+            482,
+            1488,
+            494
+          ],
+          "source_size": [
+            12,
+            12
+          ],
+          "output_size": [
+            12,
+            12
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "operation": "integer-crop",
+          "rgba_sha256": "9787e4e45ea8866aef6d84800067df6d5603335ff301447238212d8e8f9cde09"
+        },
+        {
+          "label": "chat-corner-br",
+          "source_box": [
+            1476,
+            772,
+            1488,
+            784
+          ],
+          "source_size": [
+            12,
+            12
+          ],
+          "output_size": [
+            12,
+            12
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "operation": "integer-crop",
+          "rgba_sha256": "84ae1bcd4da1ef9cd20f72815dff94f28c0e3c8b4746a6e9cba357752b2023a5"
         }
       ],
       "horizontal_period": 64,
       "seam_blend_columns": 8,
       "corner_rgb_join_pixels": 3,
+      "chat_corners": {
+        "tl": {
+          "source_box": [
+            46,
+            482,
+            58,
+            494
+          ],
+          "rgb_join_pixels": 3,
+          "native_gold_profiles": true,
+          "radius": 9,
+          "extent": 24,
+          "horizontal_gold_row": 7,
+          "vertical_gold_column": 10
+        },
+        "bl": {
+          "source_box": [
+            46,
+            772,
+            58,
+            784
+          ],
+          "rgb_join_pixels": 3,
+          "native_gold_profiles": true,
+          "radius": 9,
+          "extent": 24,
+          "horizontal_gold_row": 5,
+          "vertical_gold_column": 10
+        },
+        "tr": {
+          "source_box": [
+            1476,
+            482,
+            1488,
+            494
+          ],
+          "rgb_join_pixels": 3,
+          "native_gold_profiles": true,
+          "radius": 9,
+          "extent": 24,
+          "horizontal_gold_row": 7,
+          "vertical_gold_column": 7
+        },
+        "br": {
+          "source_box": [
+            1476,
+            772,
+            1488,
+            784
+          ],
+          "rgb_join_pixels": 3,
+          "native_gold_profiles": true,
+          "radius": 9,
+          "extent": 24,
+          "horizontal_gold_row": 5,
+          "vertical_gold_column": 10
+        }
+      },
+      "chat_wall_source_x": [
+        46,
+        1476
+      ],
       "status_finish": {
         "metal_source_rows": [
           802,
@@ -1621,7 +2223,8 @@
           44.0
         ],
         "luminance_scale": 0.12744593788831182,
-        "operation": "native RGB centred on opaque dark metal; contrast compressed; alpha unchanged",
+        "operation": "native RGB centred on opaque dark metal; contrast compressed; RGB finish retained",
+        "alpha_contract": "status body92, final metal line255; deck_joint status RGBA0",
         "final_line_rgb": [
           42,
           41,
@@ -1694,6 +2297,6 @@
       34,
       92
     ],
-    "status_background_alpha": 162
+    "status_background_alpha": 92
   }
 ]

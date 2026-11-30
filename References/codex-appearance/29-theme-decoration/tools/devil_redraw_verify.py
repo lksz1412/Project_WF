@@ -13,10 +13,99 @@ def difference(a,b):
     return float(np.abs(np.asarray(a,dtype=float)-np.asarray(b,dtype=float)).mean())
 
 
-def chat_background_matches(image):
+def chat_background_matches(image, status_y=None):
     pixels=np.asarray(image)
+    if status_y is not None:
+        pixels=pixels[:status_y]
     mask=pixels[:,:,3]==92
     return bool(mask.any() and np.all(pixels[mask,:3]==draw.CHAT_BACKGROUND))
+
+
+def gold_connected(mask, first, second):
+    seen=np.zeros_like(mask,dtype=bool)
+    pending=[tuple(p) for p in np.argwhere(mask & first)]
+    while pending:
+        y,x=pending.pop()
+        if seen[y,x]:
+            continue
+        seen[y,x]=True
+        for dy in (-1,0,1):
+            for dx in (-1,0,1):
+                yy,xx=y+dy,x+dx
+                if 0<=yy<mask.shape[0] and 0<=xx<mask.shape[1] and mask[yy,xx] and not seen[yy,xx]:
+                    pending.append((yy,xx))
+    return bool(np.any(seen & second))
+
+
+def alliance_chat_frame(layer, preset, appearance):
+    pixels=np.asarray(layer)
+    v=draw.GEOMETRY[preset]
+    b,cap=v["border"],v["part_sizes"]["cap"]
+    split,top=v["surface_bounds"]["split"],v["surface_bounds"]["top"]
+    height=v["status"][1]-split
+    width=v["screen"][0]
+    errors,fill=draw.runtime.hud_parts.read_tga(appearance/f"Themes/alliance/Parts/{preset}/deck_fill.tga")
+    assert not errors
+    fill=np.asarray(fill)[:v["part_sizes"]["deck"],:256,:3].astype(float)
+    weights=np.array([.299,.587,.114])
+    output=[]
+    for side in ("left","right"):
+        x0=0 if side=="left" else width-cap
+        cap_pixels=pixels[split-top:split-top+height,x0:x0+cap]
+        straight=np.arange(2*b,cap) if side=="left" else np.arange(cap-2*b)
+        phases=(x0+straight-cap)%256
+        peak_rows=[]
+        for label,y in (("top",0),("bottom",height-b)):
+            actual=cap_pixels[y:y+b,straight,:3].astype(float)
+            expected=fill[y:y+b,phases]
+            actual_peak=(actual@weights).argmax(axis=0)
+            expected_peak=(expected@weights).argmax(axis=0)
+            actual_gold_peak=(actual[:,:,0]-actual[:,:,2]).argmax(axis=0)
+            expected_gold_peak=(expected[:,:,0]-expected[:,:,2]).argmax(axis=0)
+            peak_rows.append(dict(edge=label,columns=len(straight),different_gold_peak_columns=int(np.count_nonzero(actual_gold_peak!=expected_gold_peak)),different_peak_columns=int(np.count_nonzero(actual_peak!=expected_peak)),
+                                  maximum_peak_offset=int(np.abs(actual_peak-expected_peak).max()),
+                                  actual_peak_rows=actual_peak.tolist(),expected_peak_rows=expected_peak.tolist()))
+        outer=cap_pixels[:,:b] if side=="left" else cap_pixels[:,-b:]
+        gold=(outer[:,:,0].astype(int)-outer[:,:,2]>30)&(outer[:,:,0]>60)&(outer[:,:,3]==255)
+        visible=gold[2*b:height-2*b].any(axis=1)
+        turns=[]
+        for bottom in (False,True):
+            y0=height-2*b if bottom else 0
+            xx=0 if side=="left" else cap-2*b
+            corner=cap_pixels[y0:y0+2*b,xx:xx+2*b]
+            mask=(corner[:,:,0].astype(int)-corner[:,:,2]>30)&(corner[:,:,0]>60)&(corner[:,:,3]==255)
+            allowed=np.zeros_like(mask)
+            if bottom:
+                allowed[-b:]=True
+            else:
+                allowed[:b]=True
+            if side=="left":
+                allowed[:,:b]=True
+            else:
+                allowed[:,-b:]=True
+            mask &= allowed
+            horizontal=np.zeros_like(mask);vertical=np.zeros_like(mask)
+            horizontal[:,0 if side=="right" else 2*b-1]=True
+            vertical[0 if bottom else 2*b-1]=True
+            turns.append(dict(corner=("b" if bottom else "t")+("l" if side=="left" else "r"),
+                              connected=gold_connected(mask,horizontal,vertical),gold_pixels=int(mask.sum())))
+        cut_width=cap+12
+        path_x=0 if side=="left" else width-cut_width
+        path=pixels[split-top:split-top+height,path_x:path_x+cut_width]
+        mask=(path[:,:,0].astype(int)-path[:,:,2]>30)&(path[:,:,0]>60)&(path[:,:,3]==255)
+        allowed=np.zeros_like(mask)
+        allowed[:b]=True;allowed[-b:]=True
+        if side=="left":
+            allowed[:,:b]=True
+        else:
+            allowed[:,-b:]=True
+        mask &= allowed
+        first=np.zeros_like(mask);second=np.zeros_like(mask)
+        column=cut_width-3 if side=="left" else 2
+        first[:b,column]=True;second[-b:,column]=True
+        output.append(dict(side=side,peaks=peak_rows,outer_vertical_rows=len(visible),outer_vertical_visible_rows=int(visible.sum()),turns=turns,
+                           full_gold_path=gold_connected(mask,first,second),gold_path_width=cut_width,gold_path_seed_column=column))
+    return output
 
 
 def verify(output,appearance):
@@ -51,8 +140,16 @@ def verify(output,appearance):
             errors,art=draw.runtime.hud_parts.read_tga(appearance/f"Themes/{draw.THEME}/Parts/{preset}/{name}.tga")
             assert not errors
             expected=np.array(draw.frozen_alpha(preset,name));actual=np.array(art.getchannel("A"))
-            if draw.THEME == "alliance" and name == "rivet":
-                expected[:] = 0
+            if draw.THEME == "alliance":
+                size=draw.SIZES[preset][name]
+                if name == "rivet":
+                    expected[:] = 0
+                elif name in ("deck_fill","deck_cap_left","deck_cap_right"):
+                    expected[status_y:size["height"]-1,:size["width"]]=92
+                    expected[size["height"]-1,:size["width"]]=255
+                elif name == "deck_joint":
+                    expected[status_y:size["height"],:size["width"]]=0
+                    gate(preset+"-status-joint-rgba-empty",not np.asarray(art)[status_y:size["height"],:size["width"]].any())
             if draw.THEME=="devil" and name in ("deck_fill","deck_cap_left","deck_cap_right"):
                 size=draw.SIZES[preset][name]
                 expected[status_y:size["height"],:size["width"]]=255
@@ -62,7 +159,7 @@ def verify(output,appearance):
             count=int(np.count_nonzero(actual[region]!=expected[region]));gate(preset+"-alpha-"+name,count==0,different_pixels=count)
             if name=="band_fill":gate(preset+"-body-empty",np.count_nonzero(actual[:body_end])==0)
             if name in ("deck_fill","deck_cap_left","deck_cap_right"):
-                gate(preset+"-chat-background-"+name,chat_background_matches(art),expected_rgba=list(draw.CHAT_BACKGROUND)+[92])
+                gate(preset+"-chat-background-"+name,chat_background_matches(art,status_y if draw.THEME=="alliance" else None),expected_rgba=list(draw.CHAT_BACKGROUND)+[92])
                 s=draw.SIZES[preset][name];pixels=np.array(art)[:s["height"],:s["width"],:3]
                 status_alpha=actual[status_y:s["height"],:s["width"]]
                 if draw.THEME=="devil":
@@ -95,8 +192,17 @@ def verify(output,appearance):
         status_alpha=np.asarray(layer)[sy1-top:sy2-top,sx1:sx2,3]
         if draw.THEME=="devil":
             gate(preset+"-actual-status-opaque",np.all(status_alpha==255),box=v["status"],nonopaque_pixels=int(np.count_nonzero(status_alpha!=255)))
+        elif draw.THEME=="alliance":
+            gate(preset+"-actual-status-single-92",np.all(status_alpha[:-1]==92) and np.all(status_alpha[-1]==255),box=v["status"],body_alpha_values=list(map(int,np.unique(status_alpha[:-1]))),last_alpha_values=list(map(int,np.unique(status_alpha[-1]))))
         else:
             gate(preset+"-actual-status-filled",np.all(status_alpha>=162) and np.all(status_alpha[-1]==255),box=v["status"],alpha_values=list(map(int,np.unique(status_alpha))))
+        if draw.THEME=="alliance":
+            frames=alliance_chat_frame(layer,preset,appearance)
+            for frame in frames:
+                gate(preset+"-chat-cap-straight-peaks-"+frame["side"],all(r["different_peak_columns"]==0 and r["different_gold_peak_columns"]==0 for r in frame["peaks"]),measurements=frame["peaks"])
+                gate(preset+"-chat-outer-vertical-gold-"+frame["side"],frame["outer_vertical_visible_rows"]==frame["outer_vertical_rows"],visible_rows=frame["outer_vertical_visible_rows"],total_rows=frame["outer_vertical_rows"])
+                gate(preset+"-chat-outer-corners-gold-"+frame["side"],all(r["connected"] for r in frame["turns"]),measurements=frame["turns"])
+                gate(preset+"-chat-cap-full-gold-path-"+frame["side"],frame["full_gold_path"],window_width=frame["gold_path_width"],seed_column=frame["gold_path_seed_column"],connectivity=8,red_minus_blue_above=30,red_above=60,alpha=255)
         crests=[p for p in placed if p["part"]=="deck_crest"]
         crest_mask=np.zeros(layer.size[::-1],dtype=bool)
         if draw.THEME!="devil":
@@ -256,7 +362,21 @@ def verify(output,appearance):
                 path=(appearance if theme==draw.THEME else draw.APPEARANCE)/f"Themes/{theme}/Parts/{preset}/{name}.tga"
                 errors,art=draw.runtime.hud_parts.read_tga(path);assert not errors
                 groups.setdefault(draw.digest(art.getchannel("A").tobytes()),[]).append(theme)
-            exceptions=["orc","tauren"]+(["devil"] if name=="deck_fill" else [])+(["alliance"] if name=="rivet" else [])
+            exceptions=["orc","tauren"]+(["devil"] if name=="deck_fill" else [])+(["alliance"] if name in ("rivet","deck_fill","deck_joint") else [])
+            if name in ("deck_fill","deck_joint"):
+                path=(appearance if draw.THEME=="alliance" else draw.APPEARANCE)/f"Themes/alliance/Parts/{preset}/{name}.tga"
+                errors,part=draw.runtime.hud_parts.read_tga(path)
+                relative=f"Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/{preset}/{name}.tga"
+                original=draw.subprocess.check_output(["git","-C",str(draw.ROOT),"show","9313a13a:"+relative])
+                expected=np.array(Image.open(draw.io.BytesIO(original)).getchannel("A"))
+                size=draw.SIZES[preset][name]
+                start=draw.GEOMETRY[preset]["status"][1]-draw.GEOMETRY[preset]["surface_bounds"]["split"]
+                if name=="deck_fill":
+                    expected[start:size["height"]-1,:size["width"]]=92
+                    expected[size["height"]-1,:size["width"]]=255
+                else:
+                    expected[start:size["height"],:size["width"]]=0
+                gate(preset+"-alliance-status-specific-alpha-"+name,not errors and np.array_equal(np.array(part.getchannel("A")),expected))
             if name == "rivet":
                 path=(appearance if draw.THEME=="alliance" else draw.APPEARANCE)/f"Themes/alliance/Parts/{preset}/rivet.tga"
                 errors,empty_rivet=draw.runtime.hud_parts.read_tga(path)

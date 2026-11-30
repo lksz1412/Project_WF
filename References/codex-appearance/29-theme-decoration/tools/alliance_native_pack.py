@@ -132,7 +132,8 @@ def pack_native(preset, appearance, output, pack, attempts):
     status[-1] = bottom_colour
     status_finish = dict(metal_source_rows=[metal_y,metal_y+8], replaced_exterior_pixels=int((~opaque).sum()),
                          rgb_centre=centre.tolist(), luminance_scale=compression,
-                         operation="native RGB centred on opaque dark metal; contrast compressed; alpha unchanged",
+                         operation="native RGB centred on opaque dark metal; contrast compressed; RGB finish retained",
+                         alpha_contract="status body92, final metal line255; deck_joint status RGBA0",
                          final_line_rgb=bottom_colour.tolist())
     flat = status[len(status)//2, period//2]
     post_width = 2*border+2
@@ -195,6 +196,85 @@ def pack_native(preset, appearance, output, pack, attempts):
     for side, x in (("left", source_origin), ("right", source_end-cap)):
         band_caps[side] = np.array(native.crop("band-base-"+side, (x, source_split-border, x+cap, source_split)).convert("RGB"))
 
+    chat_corners = {}
+    wall_offsets = {"fhd": (49,1482), "qhd": (48,1479), "uhd": (46,1476)}
+    wall_left, wall_right = wall_offsets[preset]
+    for side, wall_x in (("left",wall_left),("right",wall_right)):
+        wall = np.array(native.crop("chat-wall-"+side,(wall_x,source_split,wall_x+border,source_split+status_y)).convert("RGB"))
+        columns = slice(0,border) if side=="left" else slice(cap-border,cap)
+        caps[side][:status_y,columns] = wall
+        world = np.arange(cap)+(width-cap if side=="right" else 0)
+        straight = slice(0,cap-border) if side=="right" else slice(border,cap)
+        caps[side][:border,straight] = cross[border+4:,world[straight]%period]
+        caps[side][status_y-border:status_y,straight] = floor[:,world[straight]%period]
+        for is_bottom in (False,True):
+            suffix = ("b" if is_bottom else "t")+("l" if side=="left" else "r")
+            corner_box = (wall_x,source_floor if is_bottom else source_split,wall_x+border,(source_floor if is_bottom else source_split)+border)
+            corner = np.array(native.crop("chat-corner-"+suffix,corner_box).convert("RGB"),dtype=float)
+            is_right = side=="right"
+            row0 = status_y-border if is_bottom else 0
+            x0 = cap-border if is_right else 0
+            x_next = width-cap+x0-1 if is_right else border
+            horizontal = (floor if is_bottom else cross[border+4:])[:,x_next%period]
+            vertical = wall[status_y-border-1 if is_bottom else border].astype(float)
+            weights = np.zeros((border,border))
+            colours = np.zeros_like(corner)
+            for distance in range(3):
+                weight = (1-distance/3)**2
+                column = distance if is_right else border-1-distance
+                row = distance if is_bottom else border-1-distance
+                colours[:,column] += horizontal*weight
+                weights[:,column] += weight
+                colours[row] += vertical*weight
+                weights[row] += weight
+            blend = np.divide(colours,weights[:,:,None],out=np.zeros_like(colours),where=weights[:,:,None]>0)
+            amount = np.minimum(weights,1)
+            corner = corner*(1-amount[:,:,None])+blend*amount[:,:,None]
+            column, row = (0 if is_right else border-1),(0 if is_bottom else border-1)
+            corner[:,column] = horizontal
+            corner[row] = vertical
+            corner[row,column] = (horizontal[row].astype(float)+vertical[column])/2
+            caps[side][row0:row0+border,x0:x0+border] = np.clip(np.rint(corner),0,255).astype("uint8")
+            extent=2*border
+            area_y=status_y-extent if is_bottom else 0
+            area_x=cap-extent if is_right else 0
+            area=caps[side][area_y:area_y+extent,area_x:area_x+extent].copy()
+            canonical=area[::-1] if is_bottom else area.copy()
+            if is_right:
+                canonical=canonical[:,::-1]
+            horizontal_profile=(floor[::-1] if is_bottom else cross[border+4:]).astype(float).mean(axis=1)
+            vertical_profile=wall[status_y-2*border-1 if is_bottom else 2*border].astype(float)
+            if is_right:
+                vertical_profile=vertical_profile[::-1]
+            horizontal_gold=int(np.argmax(horizontal_profile[:,0]-horizontal_profile[:,2]))
+            vertical_gold=int(np.argmax(vertical_profile[:,0]-vertical_profile[:,2]))
+            radius=max(2,border-3)
+            cx,cy=vertical_gold+radius,horizontal_gold+radius
+            for yy in range(extent):
+                for xx in range(extent):
+                    if xx>=border and yy>=border or xx>cx or yy>cy:
+                        continue
+                    distance=((xx-cx)**2+(yy-cy)**2)**.5
+                    normal=radius-distance
+                    if not -2.5<=normal<=2.5:
+                        continue
+                    angle=np.arctan2(cy-yy,cx-xx)/(np.pi/2)
+                    hp=np.clip(horizontal_gold+normal,0,border-1)
+                    vp=np.clip(vertical_gold+normal,0,border-1)
+                    def sample(profile,position):
+                        lower=int(position);upper=min(border-1,lower+1);fraction=position-lower
+                        return profile[lower]*(1-fraction)+profile[upper]*fraction
+                    colour=sample(horizontal_profile,hp)*angle+sample(vertical_profile,vp)*(1-angle)
+                    canonical[yy,xx]=np.clip(np.rint(colour),0,255).astype("uint8")
+            if is_right:
+                canonical=canonical[:,::-1]
+            if is_bottom:
+                canonical=canonical[::-1]
+            caps[side][area_y:area_y+extent,area_x:area_x+extent]=canonical
+            chat_corners[suffix] = dict(source_box=list(corner_box),rgb_join_pixels=3,
+                                        native_gold_profiles=True,radius=radius,extent=extent,
+                                        horizontal_gold_row=horizontal_gold,vertical_gold_column=vertical_gold)
+
     for name in pack.PARTS["required"]:
         spec = pack.SIZES[preset][name]
         w, h = spec["width"], spec["height"]
@@ -255,7 +335,7 @@ def pack_native(preset, appearance, output, pack, attempts):
                 endpoints = [dict(right=not right_cap,column=0 if right_cap else w-1,
                                   top=(cross[4:border+4] if name.startswith("band") else cross[border+4:])[:,world%period],
                                   bottom=floor[:,world%period])]
-                ranges = [(h-border,h,"top")] if name.startswith("band") else [(0,border,"top"),(status_y-border,status_y,"bottom")]
+                ranges = [(h-border,h,"top")] if name.startswith("band") else []
             for endpoint in endpoints:
                 for distance in range(3):
                     column = endpoint["column"]+(-distance if endpoint["right"] else distance)
@@ -263,6 +343,11 @@ def pack_native(preset, appearance, output, pack, attempts):
                     for y1,y2,key in ranges:
                         value = pixels[y1:y2,column,:3].astype(float)*(1-weight)+endpoint[key]*weight
                         pixels[y1:y2,column,:3] = np.clip(np.rint(value),0,255).astype("uint8")
+        if name in ("deck_fill","deck_cap_left","deck_cap_right"):
+            pixels[status_y:h-1,:w,3] = 92
+            pixels[h-1,:w,3] = 255
+        elif name == "deck_joint":
+            pixels[status_y:h,:w] = 0
         pixels[pixels[:, :, 3] == 0] = 0
         image = Image.fromarray(pixels)
         if name.startswith("band_cap"):
@@ -304,14 +389,14 @@ def pack_native(preset, appearance, output, pack, attempts):
                                   y=split-art.height, width=extra, height=art.height, side=side))
     return entries, dict(preset=preset, source=native.path.relative_to(pack.ROOT).as_posix(), source_sha256=native.sha,
                          source_mode="native-full-assembly", supports=support_records, proposals=proposals,
-                         materials=dict(native_crops=native.trace, horizontal_period=period, seam_blend_columns=8, corner_rgb_join_pixels=3, status_finish=status_finish),
+                         materials=dict(native_crops=native.trace, horizontal_period=period, seam_blend_columns=8, corner_rgb_join_pixels=3, chat_corners=chat_corners, chat_wall_source_x=[wall_left,wall_right], status_finish=status_finish),
                          native=dict(layout_sha256=pack.digest(native.layout_path.read_bytes()),
                                      registration_sha256=pack.digest(native.registration_path.read_bytes()),
                                      registration=registration, resampling_attempts=attempts[0],
                                      transparent_alpha_cutoff=8, exterior_mask_sha256=native.mask_sha,
                                      bridge_source_rows=[source_split-border-4, source_split+border],
                                      bridge_parts_rows=[border, 4, border]),
-                         chat_background_rgba=list(pack.CHAT_BACKGROUND)+[92], status_background_alpha=162)
+                         chat_background_rgba=list(pack.CHAT_BACKGROUND)+[92], status_background_alpha=92)
 
 
 def verify_record(record, pack):
@@ -320,7 +405,8 @@ def verify_record(record, pack):
     required = {"end-left", "end-right", "crossbeam-section", "divider-post", "left-wall", "right-wall",
                 "status", "status-metal", "deck-bottom", "surround-top", "surround-side-left", "surround-side-right",
                 "surround-corner-tl", "surround-corner-tr", "surround-corner-bl", "surround-corner-br",
-                "band-base-left", "band-base-right"}
+                "band-base-left", "band-base-right", "chat-wall-left", "chat-wall-right",
+                "chat-corner-tl", "chat-corner-tr", "chat-corner-bl", "chat-corner-br"}
     failures = []
     if record["source_mode"] != "native-full-assembly" or record["native"]["resampling_attempts"] != 0:
         failures.append("native mode or no-resampling guard differs")
@@ -336,7 +422,10 @@ def verify_record(record, pack):
     height = v["surface_bounds"]["split"]-int(v["desired_surround_outer"][1])
     expected = {"end-left": [width, height], "end-right": [width, height],
                 "crossbeam-section": [64, 2*border+4],
-                "divider-post": [2*border+2, v["part_sizes"]["deck"]]}
+                "divider-post": [2*border+2, v["part_sizes"]["deck"]],
+                "chat-wall-left": [border,v["status"][1]-v["surface_bounds"]["split"]],
+                "chat-wall-right": [border,v["status"][1]-v["surface_bounds"]["split"]]}
+    expected.update({"chat-corner-"+suffix: [border,border] for suffix in ("tl","tr","bl","br")})
     by_label = {r["label"]: r for r in rows}
     for label, size in expected.items():
         if label not in by_label or by_label[label]["output_size"] != size:

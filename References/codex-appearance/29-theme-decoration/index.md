@@ -1,5 +1,9 @@
 # 도미노스에서 채팅 윗틀로 내려오는 테마 견본
 
+## 얼라이언스 채팅 테두리와 상태띠 · 2026-11-30
+
+1번 왼쪽과 3번 오른쪽에서 윗금선이 바깥 세로 테를 돌아 아랫금선으로 이어진다. 상태 글자 뒤에는 채팅창과 같은 농도의 색이 깔리며 네 기둥은 띠 윗변에서 끝난다. 휴대폰용 비교는 같은 게임 배경의 같은 자리를 담았다. [1번 테두리 전후](faction-redraw/alliance/uhd-chat1-rim-comparison-1x.png) · [3번 테두리 전후](faction-redraw/alliance/uhd-chat3-rim-comparison-1x.png) · [상태띠 전후](faction-redraw/alliance/uhd-status-items-comparison-1x.png) · [4K 전체 하단](faction-redraw/alliance/uhd-gameplay-sample.png)
+
 ## 얼라이언스 하단 전체 · 2026-11-29
 
 `477eb062` 얼라이언스 전체 원화에서 얇은 금선, 은빛 받침 아래 어두운 면, 굽은 곳의 잎 세 장을 참고했다. `9313a13a`의 단축바·채팅 위치와 두께를 먼저 표시한 뒤 FHD·QHD·UHD 그림을 각각 제작했다. 긴 직선만 반복해 화면 너비를 채운다. [새 UHD 작업 원화](faction-redraw/alliance/uhd-new-casting-1x.png) · [같은 위치의 직전판과 이번 받침](faction-redraw/alliance/uhd-shelf-change-1x.png) · [4K 배치 전체 모형](faction-redraw/alliance/uhd-gameplay-sample.png) · [현재 코드가 그리는 기본 부품](faction-redraw/alliance/uhd-parts-dark.png) · [제작 기록](<Codex/results/Step 94 — 호드와 얼라이언스.md>)
