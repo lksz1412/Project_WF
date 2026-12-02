@@ -257,5 +257,219 @@
         }
       ]
     }
+  },
+  "active_set": "r301-screen-edge",
+  "review-round-1": {
+    "method": "ImageGen sketch-to-render, one original transparent atlas per preset",
+    "geometry_revision": "9313a13a",
+    "layout_manifest": "../../../geometry.json",
+    "presets": {
+      "fhd": {
+        "preset": "fhd",
+        "tool": "ImageGen",
+        "method": "sketch-to-render",
+        "prompt": "Use case: sketch-to-render. Create a production quality FHD alliance game HUD sprite sheet on transparent alpha. Image 1 is the precise grayscale GEOMETRY GUIDE, preserving the registration, scale and silhouettes of each island, including square inner contact faces. Image 2 is the original approved silver Alliance artwork (surface finish and leaves), image 3 the appearance at native size. Paint only the two new shoulders. UPPER ROW is the LEFT shoulder: the tall vertical square contact face is at its far RIGHT, low terminal at LEFT. SECOND ROW is the RIGHT shoulder: high square contact at its far LEFT, low terminal at far RIGHT. Keep both within their separate rows, plus clear horizontal gutters. Two original, individually painted objects. Width55 height64, compact and tall; the focal material must read in the small game sprite. Orthographic, flat front elevation, physical material relief and aged surface, no perspective, ink outlines, UI mockup frame, typography, external shadows or background. Keep all black/dark guide ground fully TRANSPARENT RGBA. No other objects. \n\nPreserve the design of the approved Alliance reference exactly. The only painted revision is a higher sculptural silver shoulder with three slender leaves at the bend, the same dark underside and delicate gold pinstripe. The LEFT shoulder is the broad noble silver PLATE ALONE with three leaves, absolutely NO sword, hilt or weapon on it. The RIGHT shoulder only includes ONE ornate Stormwind king's straight long double-edged sword resting on its silver plate: slim cool bright silver steel with a fuller, fine restrained gold etched motif, swept gold winged crossguard, deep navy leather grip, small gold orb pommel. Right hilt high on its INNER LEFT side at the action-bar socket, long blade directed towards the outer RIGHT end along the chat top. It lies almost horizontally, integrated with the shoulder. Asymmetric composition essential. A broad rise should already be visible before the inner socket so the visible section inside the shipped box measures near 60 native UHD px. Do not add a crest or stud. Existing chat gold edges, status tone and all other approved art remain as reference.\n\nOnly these TWO shoulder parts. Keep the TOP-ROW silver plate (the game's left side) completely free of a weapon; the sword is on the right gameplay shoulder / BOTTOM ROW only. Never use art from another resolution.",
+        "transparent_background": true,
+        "referenced_image_paths": [
+          "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/artwork/faction-redraw/alliance/round1-fhd-shoulders-guide.png",
+          "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/artwork/faction-redraw/alliance/fhd-paint.png",
+          "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/faction-redraw/alliance/uhd-gameplay-left-1x.png"
+        ],
+        "generated_file": "exec-400a137e-4f36-429f-a463-3c6392cd1ad6.png",
+        "paint": "round1-fhd-paint.png",
+        "sha256": "a3a17b8db182faab598c713592139b18d314a32c91726225ea33b5d338495e34",
+        "reference_sha256": [
+          "e398f7d2e3f5bececc7f3da82428f402fcffd92c4e01814d8998e011d02ce772",
+          "8273e141e9e9cfdd8f5319f590285757093213988e33f86ec91b70ede8dee027",
+          "8ac7e720b893d1ea0f6272331cbfa6f809ef63a85f3cf28a6cfdbf0bbbfec9e2"
+        ],
+        "separate_shoulder_painting": {
+          "preset": "fhd-shoulders",
+          "tool": "ImageGen",
+          "method": "sketch-to-render",
+          "prompt": "Sketch-to-render INPAINT. Precisely replace EVERY mid-grey pixel in reference 1 with painted silver Alliance metal and KEEP THE SILHOUETTE. Replace all dark gray areas with transparent alpha. Two independent parts stacked, one per row. Do not reinterpret their proportions. Build the plate right up to the stencil outline for 100% of its area, including its central body. GOLD PINSTRIPE along the lower rim; worn softly polished silver, dark lower bevel, the three SMALL sculpted leaves together at the bend. The second reference is a macro of the approved material and workmanship, only. Top row is the left hand plate: silver plate and three leaves only. Bottom row is the right hand plate: also three leaves. On THIS ROW ONLY paint a Stormwind king's straight silver double-edged sword with a narrow fuller and thin gold etching, wing-shaped gold crossguard, navy leather hilt and bead pommel. Pommel and hilt high at inner LEFT, blade integral and slanting lower along the plate toward outer RIGHT edge. No frame, slot, hollow socket, rectangle, or unused bar. Socket face is a straight, completely SOLID cut filled in silver metal and vertically flush up from baseline. SQUAT AND STEEP: overall width 55 x height 34. Each near 1.62 times wider than tall; DO NOT draw a long thin blade. Give the lower shoulder a compact sword pointing diagonally downward along it. This is a FHD native fit on its own original painting. The finished result is solid 3D silver relief with steel grain, worn edges and softly shaded leaves, suited to an in-game HUD. No typography. Keep two rows registered to the guide and true transparent gutters.",
+          "transparent_background": true,
+          "referenced_image_paths": [
+            "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/artwork/faction-redraw/alliance/round1-fhd-60px-guide.png",
+            "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/artwork/faction-redraw/alliance/round1-silver-leaf-material.png"
+          ],
+          "generated_file": "exec-f7d3bd19-79e5-4e66-bdba-e8d1607acb7a.png",
+          "paint": "round1-fhd-shoulders.png",
+          "sha256": "421315b5795d34f1d261ca40d48ce5c75fada51bd45806e9f43a4ca572b257e4",
+          "reference_sha256": [
+            "be68bbc03e57ba041451b327fddc63bb929b9423fadfbb036c6db6a7af7588ab",
+            "32e3ce7d87735f9ea96a321325678f151576796b99bfea1d2f0f87481c958960"
+          ]
+        }
+      },
+      "qhd": {
+        "preset": "qhd",
+        "tool": "ImageGen",
+        "method": "sketch-to-render",
+        "prompt": "Use case: sketch-to-render. Create a production quality QHD alliance game HUD sprite sheet on transparent alpha. Image 1 is the precise grayscale GEOMETRY GUIDE, preserving the registration, scale and silhouettes of each island, including square inner contact faces. Image 2 is the original approved silver Alliance artwork (surface finish and leaves), image 3 the appearance at native size. Paint only the two new shoulders. UPPER ROW is the LEFT shoulder: the tall vertical square contact face is at its far RIGHT, low terminal at LEFT. SECOND ROW is the RIGHT shoulder: high square contact at its far LEFT, low terminal at far RIGHT. Keep both within their separate rows, plus clear horizontal gutters. Two original, individually painted objects. Width229 height76; wide low physical objects. Orthographic, flat front elevation, physical material relief and aged surface, no perspective, ink outlines, UI mockup frame, typography, external shadows or background. Keep all black/dark guide ground fully TRANSPARENT RGBA. No other objects. \n\nPreserve the design of the approved Alliance reference exactly. The only painted revision is a higher sculptural silver shoulder with three slender leaves at the bend, the same dark underside and delicate gold pinstripe. The LEFT shoulder is the broad noble silver PLATE ALONE with three leaves, absolutely NO sword, hilt or weapon on it. The RIGHT shoulder only includes ONE ornate Stormwind king's straight long double-edged sword resting on its silver plate: slim cool bright silver steel with a fuller, fine restrained gold etched motif, swept gold winged crossguard, deep navy leather grip, small gold orb pommel. Right hilt high on its INNER LEFT side at the action-bar socket, long blade directed towards the outer RIGHT end along the chat top. It lies almost horizontally, integrated with the shoulder. Asymmetric composition essential. A broad rise should already be visible before the inner socket so the visible section inside the shipped box measures near 60 native UHD px. Do not add a crest or stud. Existing chat gold edges, status tone and all other approved art remain as reference.\n\nOnly these TWO shoulder parts. Keep the TOP-ROW silver plate (the game's left side) completely free of a weapon; the sword is on the right gameplay shoulder / BOTTOM ROW only. Never use art from another resolution.",
+        "transparent_background": true,
+        "referenced_image_paths": [
+          "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/artwork/faction-redraw/alliance/round1-qhd-shoulders-guide.png",
+          "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/artwork/faction-redraw/alliance/qhd-paint.png",
+          "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/faction-redraw/alliance/uhd-gameplay-left-1x.png"
+        ],
+        "generated_file": "exec-179e3fab-ed0e-41f9-a9ca-d013e3b44eb9.png",
+        "paint": "round1-qhd-paint.png",
+        "sha256": "157f7d7afbd2c799311e50208976b0be74b6a0c813c651dcffdd5d7f1427856c",
+        "reference_sha256": [
+          "209127f2163b730388751680cdf11f956c7d9fc2e8ddad60a66ea7d438e7c683",
+          "031632cbe8f6b21774cae457b5de8784d48c05ecc3e705ae2cb629badc0db771",
+          "8ac7e720b893d1ea0f6272331cbfa6f809ef63a85f3cf28a6cfdbf0bbbfec9e2"
+        ],
+        "separate_shoulder_painting": {
+          "preset": "qhd-shoulders",
+          "tool": "ImageGen",
+          "method": "sketch-to-render",
+          "prompt": "Sketch-to-render INPAINT. Precisely replace EVERY mid-grey pixel in reference 1 with painted silver Alliance metal and KEEP THE SILHOUETTE. Replace all dark gray areas with transparent alpha. Two independent parts stacked, one per row. Do not reinterpret their proportions. Build the plate right up to the stencil outline for 100% of its area, including its central body. GOLD PINSTRIPE along the lower rim; worn softly polished silver, dark lower bevel, the three SMALL sculpted leaves together at the bend. The second reference is a macro of the approved material and workmanship, only. Top row is the left hand plate: silver plate and three leaves only. Bottom row is the right hand plate: also three leaves. On THIS ROW ONLY paint a Stormwind king's straight silver double-edged sword with a narrow fuller and thin gold etching, wing-shaped gold crossguard, navy leather hilt and bead pommel. Pommel and hilt high at inner LEFT, blade integral and slanting lower along the plate toward outer RIGHT edge. No frame, slot, hollow socket, rectangle, or unused bar. Socket face is a straight, completely SOLID cut filled in silver metal and vertically flush up from baseline. WIDE and TALL: basic ratio approximately 5.2:1 per plate, so about 44 native pixels high at the socket. This is a QHD native fit on its own original painting. The finished result is solid 3D silver relief with steel grain, worn edges and softly shaded leaves, suited to an in-game HUD. No typography. Keep two rows registered to the guide and true transparent gutters.",
+          "transparent_background": true,
+          "referenced_image_paths": [
+            "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/artwork/faction-redraw/alliance/round1-qhd-60px-guide.png",
+            "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/artwork/faction-redraw/alliance/round1-silver-leaf-material.png"
+          ],
+          "generated_file": "exec-fe057e67-f98b-41f4-82bc-57cf3a65da5c.png",
+          "paint": "round1-qhd-shoulders.png",
+          "sha256": "406bcaa27354d353703cdaca9605384c98b2e4d3038174d2d2fcf7b1617b402f",
+          "reference_sha256": [
+            "30e71890577bf21fed2d18cf9bed290f9d9c6980dd74a6cb2ce931918f8a8cc2",
+            "32e3ce7d87735f9ea96a321325678f151576796b99bfea1d2f0f87481c958960"
+          ]
+        }
+      },
+      "uhd": {
+        "preset": "uhd",
+        "tool": "ImageGen",
+        "method": "sketch-to-render",
+        "prompt": "Use case: sketch-to-render. Create a production quality UHD alliance game HUD sprite sheet on transparent alpha. Image 1 is the precise grayscale GEOMETRY GUIDE, preserving the registration, scale and silhouettes of each island, including square inner contact faces. Image 2 is the original approved silver Alliance artwork (surface finish and leaves), image 3 the appearance at native size. Paint only the two new shoulders. UPPER ROW is the LEFT shoulder: the tall vertical square contact face is at its far RIGHT, low terminal at LEFT. SECOND ROW is the RIGHT shoulder: high square contact at its far LEFT, low terminal at far RIGHT. Keep both within their separate rows, plus clear horizontal gutters. Two original, individually painted objects. Native width433 height108; wide, shallow, with the LAST outside curve at the tip. Orthographic, flat front elevation, physical material relief and aged surface, no perspective, ink outlines, UI mockup frame, typography, external shadows or background. Keep all black/dark guide ground fully TRANSPARENT RGBA. No other objects. \n\nPreserve the design of the approved Alliance reference exactly. The only painted revision is a higher sculptural silver shoulder with three slender leaves at the bend, the same dark underside and delicate gold pinstripe. The LEFT shoulder is the broad noble silver PLATE ALONE with three leaves, absolutely NO sword, hilt or weapon on it. The RIGHT shoulder only includes ONE ornate Stormwind king's straight long double-edged sword resting on its silver plate: slim cool bright silver steel with a fuller, fine restrained gold etched motif, swept gold winged crossguard, deep navy leather grip, small gold orb pommel. Right hilt high on its INNER LEFT side at the action-bar socket, long blade directed towards the outer RIGHT end along the chat top. It lies almost horizontally, integrated with the shoulder. Asymmetric composition essential. A broad rise should already be visible before the inner socket so the visible section inside the shipped box measures near 60 native UHD px. Do not add a crest or stud. Existing chat gold edges, status tone and all other approved art remain as reference.\n\nOnly these TWO shoulder parts. Keep the TOP-ROW silver plate (the game's left side) completely free of a weapon; the sword is on the right gameplay shoulder / BOTTOM ROW only. Never use art from another resolution.",
+        "transparent_background": true,
+        "referenced_image_paths": [
+          "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/artwork/faction-redraw/alliance/round1-uhd-shoulders-guide.png",
+          "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/artwork/faction-redraw/alliance/uhd-paint.png",
+          "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/faction-redraw/alliance/uhd-gameplay-left-1x.png"
+        ],
+        "generated_file": "exec-d953fb2c-5628-41c3-a45c-f49d89b18799.png",
+        "paint": "round1-uhd-paint.png",
+        "sha256": "41ef7e60dba644f0cab683c510bcd426bf8f07ed3b67395daa603b13f2c7a112",
+        "reference_sha256": [
+          "29758e1bf55abb5ea127d530e80b8113ff3a76ba3040f518e70e516355b538df",
+          "4ae73baaac7d751e481911042f36bb7bdfb4e4876703612d5177cffec07362b6",
+          "8ac7e720b893d1ea0f6272331cbfa6f809ef63a85f3cf28a6cfdbf0bbbfec9e2"
+        ],
+        "separate_shoulder_painting": {
+          "preset": "uhd-shoulders",
+          "tool": "ImageGen",
+          "method": "sketch-to-render",
+          "prompt": "Sketch-to-render INPAINT. Precisely replace EVERY mid-grey pixel in reference 1 with painted silver Alliance metal and KEEP THE SILHOUETTE. Replace all dark gray areas with transparent alpha. Two independent parts stacked, one per row. Do not reinterpret their proportions. Build the plate right up to the stencil outline for 100% of its area, including its central body. GOLD PINSTRIPE along the lower rim; worn softly polished silver, dark lower bevel, the three SMALL sculpted leaves together at the bend. The second reference is a macro of the approved material and workmanship, only. Top row is the left hand plate: silver plate and three leaves only. Bottom row is the right hand plate: also three leaves. On THIS ROW ONLY paint a Stormwind king's straight silver double-edged sword with a narrow fuller and thin gold etching, wing-shaped gold crossguard, navy leather hilt and bead pommel. Pommel and hilt high at inner LEFT, blade integral and slanting lower along the plate toward outer RIGHT edge. No frame, slot, hollow socket, rectangle, or unused bar. Socket face is a straight, completely SOLID cut filled in silver metal and vertically flush up from baseline. WIDE WITH AN EARLY RISE: start lifting already one-quarter in, around 75% of full height at 70% width. Outer 3/4 alone must contain a rise of around 60 pixels in a 433-wide native sprite, with a broad convex backplate and an 72px high butt. The finished silhouette is 5:1 overall per row. This is a UHD native fit on its own original painting. The finished result is solid 3D silver relief with steel grain, worn edges and softly shaded leaves, suited to an in-game HUD. No typography. Keep two rows registered to the guide and true transparent gutters.",
+          "transparent_background": true,
+          "referenced_image_paths": [
+            "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/artwork/faction-redraw/alliance/round1-uhd-60px-guide.png",
+            "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/artwork/faction-redraw/alliance/round1-silver-leaf-material.png"
+          ],
+          "generated_file": "exec-713c3fc3-5144-44bc-8750-c9737752cad5.png",
+          "paint": "round1-uhd-shoulders.png",
+          "sha256": "81f4fd2e199e64d4ac293706312882ecee7f62f3193a168ce46be8821f140a58",
+          "reference_sha256": [
+            "433b2ffeda9eb1951d14c6dc736cd862d6441164e58e71c8649f3b553712e190",
+            "32e3ce7d87735f9ea96a321325678f151576796b99bfea1d2f0f87481c958960"
+          ]
+        }
+      }
+    }
+  },
+  "review-round-2": {
+    "method": "ImageGen sketch-to-render for bare plates, banner and material surfaces at each preset. Captured weapon RGBA comes directly from the specified models; see Codex/weapons/registration.json and the native placement proof.",
+    "geometry_revision": "9313a13a",
+    "layout_manifest": "../../../geometry.json",
+    "presets": {
+      "fhd": {
+        "preset": "fhd",
+        "tool": "ImageGen",
+        "method": "sketch-to-render",
+        "prompt": "A production Warcraft bottom-HUD texture atlas for the FHD native layout. Sketch-to-render precisely over the three separate opaque grey stencil islands in reference 1. Their original pixel contours, aspect ratios, positions and valuable transparent breathing room are essential. Paint every grey pixel; transparent ground in between. Top row is the left shoulder BASE with tallest vertical butt on the RIGHT, middle row the right shoulder base with butt on LEFT, bottom is one low straight material rail. Lay the two shoulder bases exactly on each flat bottom, independent, front-on orthographic. These are mounted plate materials ONLY. The weapons are separate photographed assets and must be absent here. No illustration beyond these three islands, no HUD mock-up, words, action buttons, gradients on background, typography or decorative border around the canvas. Finish the existing Stormwind Alliance plates following the silver material swatch, three distinct overlapping elongated silver LEAVES with a restrained warm gold chased border, cold hand-brushed plate layers and refined shadow. Preserve the understated old look, no blade, hilt, sword, crossguard or banner. Continuous slim silver/gold rail in bottom row. Paint the tall vertical abutments to their full guide height, using broad shapes with deeply shaded overlap and bright thin silver edge. Restrict the FHD compact sprites to the unusually upright footprint shown. At QHD and UHD keep a tall broad top shoulder shelf over the last 35% beside each socket so it is equally tall at the boundary between the official shoulder and the connecting seam. Match the material reference's narrow bright silver line along a cool darker silver plate and its curved ivy leaf form.",
+        "transparent_background": true,
+        "referenced_image_paths": [
+          "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/artwork/faction-redraw/alliance/round2-fhd-base-guide.png",
+          "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/artwork/faction-redraw/alliance/round1-silver-leaf-material.png"
+        ],
+        "generated_file": "exec-5799563f-823e-4105-966b-45917aeeb649.png",
+        "paint": "round2-fhd-paint.png",
+        "sha256": "385dda1154d99ce44438dbc5d17a18623bdcc931464c0cf036b1529823a8f506",
+        "reference_sha256": [
+          "e0ee792647abbf173646df7e8af619a1eef02efa1f9637eda732e0731fe44176",
+          "32e3ce7d87735f9ea96a321325678f151576796b99bfea1d2f0f87481c958960"
+        ]
+      },
+      "qhd": {
+        "preset": "qhd",
+        "tool": "ImageGen",
+        "method": "sketch-to-render",
+        "prompt": "A production Warcraft bottom-HUD texture atlas for the QHD native layout. Sketch-to-render precisely over the three separate opaque grey stencil islands in reference 1. Their original pixel contours, aspect ratios, positions and valuable transparent breathing room are essential. Paint every grey pixel; transparent ground in between. Top row is the left shoulder BASE with tallest vertical butt on the RIGHT, middle row the right shoulder base with butt on LEFT, bottom is one low straight material rail. Lay the two shoulder bases exactly on each flat bottom, independent, front-on orthographic. These are mounted plate materials ONLY. The weapons are separate photographed assets and must be absent here. No illustration beyond these three islands, no HUD mock-up, words, action buttons, gradients on background, typography or decorative border around the canvas. Finish the existing Stormwind Alliance plates following the silver material swatch, three distinct overlapping elongated silver LEAVES with a restrained warm gold chased border, cold hand-brushed plate layers and refined shadow. Preserve the understated old look, no blade, hilt, sword, crossguard or banner. Continuous slim silver/gold rail in bottom row. Paint the tall vertical abutments to their full guide height, using broad shapes with deeply shaded overlap and bright thin silver edge. Restrict the FHD compact sprites to the unusually upright footprint shown. At QHD and UHD keep a tall broad top shoulder shelf over the last 35% beside each socket so it is equally tall at the boundary between the official shoulder and the connecting seam. Match the material reference's narrow bright silver line along a cool darker silver plate and its curved ivy leaf form.",
+        "transparent_background": true,
+        "referenced_image_paths": [
+          "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/artwork/faction-redraw/alliance/round2-qhd-base-guide.png",
+          "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/artwork/faction-redraw/alliance/round1-silver-leaf-material.png"
+        ],
+        "generated_file": "exec-24a54a00-6a38-4f8b-b58c-230ef2314026.png",
+        "paint": "round2-qhd-paint.png",
+        "sha256": "c42d07ad69eee92efac3c43f6e6cacbae9d2e4b4d054bea1a1ee5cab1537f0b5",
+        "reference_sha256": [
+          "7e2cc981943354c0b6eb3128956bc34682ac941d9e85932a206cf1e6f3615486",
+          "32e3ce7d87735f9ea96a321325678f151576796b99bfea1d2f0f87481c958960"
+        ]
+      },
+      "uhd": {
+        "preset": "uhd",
+        "tool": "ImageGen",
+        "method": "sketch-to-render",
+        "prompt": "A production Warcraft bottom-HUD texture atlas for the UHD native layout. Sketch-to-render precisely over the three separate opaque grey stencil islands in reference 1. Their original pixel contours, aspect ratios, positions and valuable transparent breathing room are essential. Paint every grey pixel; transparent ground in between. Top row is the left shoulder BASE with tallest vertical butt on the RIGHT, middle row the right shoulder base with butt on LEFT, bottom is one low straight material rail. Lay the two shoulder bases exactly on each flat bottom, independent, front-on orthographic. These are mounted plate materials ONLY. The weapons are separate photographed assets and must be absent here. No illustration beyond these three islands, no HUD mock-up, words, action buttons, gradients on background, typography or decorative border around the canvas. Finish the existing Stormwind Alliance plates following the silver material swatch, three distinct overlapping elongated silver LEAVES with a restrained warm gold chased border, cold hand-brushed plate layers and refined shadow. Preserve the understated old look, no blade, hilt, sword, crossguard or banner. Continuous slim silver/gold rail in bottom row. Paint the tall vertical abutments to their full guide height, using broad shapes with deeply shaded overlap and bright thin silver edge. Restrict the FHD compact sprites to the unusually upright footprint shown. At QHD and UHD keep a tall broad top shoulder shelf over the last 35% beside each socket so it is equally tall at the boundary between the official shoulder and the connecting seam. Match the material reference's narrow bright silver line along a cool darker silver plate and its curved ivy leaf form.",
+        "transparent_background": true,
+        "referenced_image_paths": [
+          "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/artwork/faction-redraw/alliance/round2-uhd-base-guide.png",
+          "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/artwork/faction-redraw/alliance/round1-silver-leaf-material.png"
+        ],
+        "generated_file": "exec-898d4c8e-93e3-42d6-a0da-ce70322d3e97.png",
+        "paint": "round2-uhd-paint.png",
+        "sha256": "a2ac54594ad82cd7a749c2b81bcabae23dd0cbd890674fb3d8115c596fef9112",
+        "reference_sha256": [
+          "46b18ea1e59fcd7eada27793292bc5d1332ad0b23e4ffa028684b3d323facf67",
+          "32e3ce7d87735f9ea96a321325678f151576796b99bfea1d2f0f87481c958960"
+        ]
+      }
+    },
+    "weapon_sources": "../../../Codex/weapons/registration.json"
+  },
+  "r292-capture-placement": {
+    "weapon_generation": false,
+    "cutouts": "../../../Codex/weapons/registration.json",
+    "transforms": {
+      "shalamayne": {
+        "left": "upper mirrored left-right",
+        "right": "lower flipped top-bottom"
+      }
+    },
+    "artwork": "Same-preset ImageGen material and round-2 shoulder paintings listed above",
+    "placement_record": "../../../faction-redraw/alliance/round2-sources.json"
+  },
+  "r295-bare-swords": {
+    "method": "Bare captured swords on the original rail. Both halves share the scale of the taller half. Frame, strip and #2A4A9A alpha 92 chat remain.",
+    "weapon_generation": false,
+    "cutouts": "../../../Codex/weapons/registration.json",
+    "placement_record": "../../../faction-redraw/alliance/round2-sources.json"
+  },
+  "r299-outside-surround": {
+    "method": "Only the two Shalamayne halves on the original rail. The taller half sets their common scale. Each true pommel edge meets the exterior column without clipping its outline.",
+    "weapon_generation": false,
+    "cutouts": "../../../Codex/weapons/registration.json",
+    "placement_record": "../../../faction-redraw/alliance/round2-sources.json"
+  },
+  "r301-screen-edge": {
+    "method": "Level the original captured sword along the pommel and bevel tip through the grip, crop its complementary halves, and select one UHD scale by both visible endpoints. Multiply by the preset screen height divided by 2160.",
+    "weapon_generation": false,
+    "source": "../../../Codex/weapons/registration.json",
+    "placement_record": "../../../faction-redraw/alliance/round2-sources.json"
   }
 }

@@ -293,3 +293,5 @@ Raw scratch C:\Users\lksz1\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\
 - Old fit_wing_face and wing_face_fit records are replaced in current checks.json by measured wing_support output; historical work-log entries unchanged. Own ornaments.json updated; shared manifest remains master-owned.
 
 - Existing runtime tests: `python -X utf8 Collection/tests/composition/parts.py`; `python -X utf8 Collection/tests/composition/run.py`. composition-parts rc=0 lupa=2.8 cases=18 passed=18 failed=0; composition-run rc=0 lupa=2.8 cases=8 passed=8 failed=0. Raw scratch approved-eagle-runtime-tests-80msc0s6/{composition-parts,composition-run}.log.
+
+- Final self-check: current divider_wings implementation and run() wing_support caller/record read after execution; dead fit_wing_face/wing_face_fit absent from current code/checks. Directly viewed current FHD/light and UHD/proposal/light native renders; recipe scene-crop equality0 confirms the approved UHD support image itself. Final code 435 lines. No additional changes, no commit.
