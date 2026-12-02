@@ -173,6 +173,39 @@ def periodic(image, period, records, label):
     return result
 
 
+def join_status_material(tile, source_width, start, records):
+    """Remove the painted end faces where a straight swatch wraps inside the tile."""
+    width = tile.shape[1]
+    phase = (np.arange(width) + start) % source_width
+    margin = min(12, max(5, round(source_width * .04)))
+    end_face = np.minimum(phase, source_width-1-phase) < margin
+    # The original tile-edge blend also samples its first and last columns.
+    if end_face[0] or end_face[-1]:
+        end_face[:8] = end_face[-8:] = True
+    light = tile @ [.2126, .7152, .0722]
+    near = np.median([np.roll(light, dx, axis=1) for dx in (-4,-3,-2,2,3,4)], axis=0)
+    strength = np.abs(np.median(light-near, axis=0))
+    result = tile.copy()
+    intervals = []
+    for first in np.flatnonzero(end_face & ~np.roll(end_face, 1)):
+        length = int(np.flatnonzero(~np.roll(end_face, -first))[0])
+        columns = (first+np.arange(length)) % width
+        if strength[columns].max() < 3:
+            continue
+        # Continue the same painted rows from both sides, including their hems.
+        # The cosine blend has zero slope where it rejoins the unmodified grain.
+        distance = np.arange(1, length+1)
+        mix = ((1-np.cos(np.pi*distance/(length+1)))/2)[None,:,None]
+        left = tile[:, (first-distance) % width]
+        right = tile[:, (first+2*length-distance) % width]
+        result[:, columns] = np.rint(left*(1-mix)+right*mix).astype(np.uint8)
+        intervals.append(dict(first=int(first), count=length))
+    records.append(dict(label="status", operation="remove-painted-swatch-ends",
+                        fitted_source_width=source_width, native_window_x=start,
+                        source_margin=margin, repaired_world_phases=intervals))
+    return result
+
+
 class Atlas:
     def __init__(self, path, preset, cells=None):
         self.path, self.preset = Path(path), preset
@@ -221,15 +254,19 @@ class Atlas:
                                              component_pixels=component["pixels"],size=list(art.size),mapping_region=regions.get(name),
                                              core_alpha_threshold=200,antialias_margin=2,isolated_component=True)
 
-    def strip(self, name, height, period):
+    def strip(self, name, height, period, *, join_status=False):
         art = self.cells[name]
         box = solid_box(art)
         face = art.crop(box)
         self.record["operations"].append(dict(label=name, operation="opaque-source-face-crop", source_box_in_cell=list(box)))
         fitted = uniform(face, height/face.height, self.record["operations"], name)
-        return periodic(fitted, period, self.record["operations"], name)
+        operations = self.record["operations"]
+        result = periodic(fitted, period, operations, name)
+        if join_status:
+            return join_status_material(result, fitted.width, operations[-1]["native_window_x"], operations)
+        return result
 
-    def shoulder(self, side, width, height, border, solid_socket=False, seat_socket=False):
+    def shoulder(self, side, width, height, border, solid_socket=False, seat_socket=False, keep_inner_detail=False):
         art = self.cells[side]
         alpha = np.asarray(art)[:, :, 3]
         candidates = range(round(art.width*.60), art.width) if side == "left" else range(0, round(art.width*.40))
@@ -246,7 +283,23 @@ class Atlas:
                 faces.append((len(spans[0]), x))
         if not faces:
             raise ValueError(f"{self.path}: {side} shoulder has no uninterrupted solid socket column")
-        _, column = max(faces, key=lambda item: (item[0], item[1] if side == "left" else -item[1]))
+        if keep_inner_detail:
+            minimum = max(border*art.width/width, .55*max(length for length, _ in faces))
+            sound = sorted((x for length, x in faces if length >= minimum), reverse=side=="left")
+            for column in sound:
+                lo, hi = (0,column+1) if side=="left" else (column, art.width)
+                native_height = max(1,round(art.height*width/(hi-lo)))
+                if native_height > height+4:
+                    continue
+                test = art.crop((lo,0,hi,art.height)).resize((width,native_height),Image.Resampling.LANCZOS)
+                edge = np.asarray(test)[max(0,native_height-height):, -1 if side=="left" else 0, 3]
+                contact = runs(edge>=230)
+                if len(contact)==1 and len(contact[0])>=border:
+                    break
+            else:
+                raise ValueError(f"{self.path}: no broad attachment face at native scale")
+        else:
+            _, column = max(faces, key=lambda item: (item[0], item[1] if side == "left" else -item[1]))
         box = (0, 0, column+1, art.height) if side == "left" else (column, 0, art.width, art.height)
         cut = art.crop(box)
         scale = width/cut.width

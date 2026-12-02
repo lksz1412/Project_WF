@@ -100,13 +100,30 @@ def parts_from_atlas(theme, preset, chat, atlas, corners):
     cap=g["part_sizes"]["cap"]
     sy=g["status"][1]-g["surface_bounds"]["split"]
     rim=atlas.strip("rail",b,64)
-    strip=atlas.strip("status",g["status"][3]-g["status"][1],256)
+    strip=atlas.strip("status",g["status"][3]-g["status"][1],256,join_status=theme not in ("horde","alliance"))
     rgb=ImageColor.getrgb(chat) if isinstance(chat,str) else tuple(chat)
     post=atlas.upright(2*b+2,sy-2*b)
     stud=atlas.rivet(g["part_sizes"]["rivet"])
     phases=[(x-b-2)%64 for x in g["joints"]]+[(x+b+1)%64 for x in g["joints"]]
     phase=min(range(64),key=lambda k:max(float(np.abs(rim[:,k].astype(float)-rim[:,x]).mean()) for x in phases))
     atlas.record["joint_rim_phase"]=phase
+    sample=rim.astype(float)
+    joint_width=2*b+2
+    joint_face=np.repeat(rim[:,phase:phase+1],joint_width,axis=1)
+    variation=np.abs(sample-np.roll(sample,1,axis=1)).mean(axis=(0,2))
+    boundary_error=max(np.abs(sample[:,phase]-sample[:,x]).mean() for x in phases)
+    if boundary_error > 2*np.median(variation)+8:
+        # One joint is displayed at four different phases. Fit its two edges
+        # separately when a single texel column cannot continue all four rails.
+        edges=[]
+        for offsets in (phases[:4],phases[4:]):
+            neighbours=sample[:,offsets]
+            candidates=(neighbours.mean(axis=1),np.median(neighbours,axis=1),
+                        (neighbours.min(axis=1)+neighbours.max(axis=1))/2)
+            edges.append(min(candidates,key=lambda edge:np.abs(neighbours-edge[:,None]).mean(axis=(0,2)).max()))
+        mix=np.linspace(0,1,joint_width)[None,:,None]
+        joint_face=np.rint(edges[0][:,None]*(1-mix)+edges[1][:,None]*mix).astype("uint8")
+        atlas.record["joint_rim_edges"]={"left_phases":phases[:4],"right_phases":phases[4:]}
     images={}
     for name,size in SIZES[preset].items():
         if name=="deck_crest":
@@ -139,8 +156,8 @@ def parts_from_atlas(theme, preset, chat, atlas, corners):
             pixels[sy:,:,:3]=strip[ys[sy:]-sy,world_x[sy:]%256]
         elif name=="deck_joint":
             pad=(w-(2*b+2))//2
-            pixels[:b,:,:3]=rim[ys[:b],phase]
-            pixels[sy-b:sy,:,:3]=rim[sy-1-ys[sy-b:sy],phase]
+            pixels[:b,pad:pad+joint_width,:3]=joint_face
+            pixels[sy-b:sy,pad:pad+joint_width,:3]=joint_face[::-1]
             pixels[b:sy-b,pad:pad+2*b+2,:3]=post
             pixels[sy:]=0
         elif name=="rivet":
@@ -273,7 +290,8 @@ def pack_imagegen_preset(theme,preset,chat,source=None,shoulder_source=None,atla
             top = g["surface_bounds"]["top"]
             corners = {}
             for side in ("left","right"):
-                artwork=shoulders.shoulder(side,w,g["ribbon"][1]-top,g["border"],seat_socket=True)
+                artwork=shoulders.shoulder(side,w,g["ribbon"][1]-top,g["border"],seat_socket=True,
+                                           keep_inner_detail=theme!="human")
                 canvas=Image.new("RGBA",(w,g["surface_bounds"]["split"]-top))
                 canvas.paste(artwork)
                 corners[side]=canvas
