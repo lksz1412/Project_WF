@@ -110,17 +110,19 @@ FHD에서 지적된 860행의 x=34+64k와 861행의 x=31+64k는 각 행의 밝�
 
 ## devil2 · 2026-12-03
 
-승인 데빌의 흑철 어깨에 작은 둠해머와 샬라메인을 얹었다. 검은 수평을 맞춘 r301 윗조각과 아랫조각을 각각 왼쪽과 오른쪽에 배치했다. 원본 조각을 같은 배율과 방향으로 다시 합성해 실제 장식 픽셀과 대조했다.
+왼쪽 어깨에는 호드의 둠해머 윗조각(`doomhammer-upper.png`)만 그대로 얹었다. 오른쪽 어깨에는 얼라이언스의 수평을 맞춘 샬라메인 아랫조각(`shalamayne-r301-lower.png`)만 위아래로 뒤집어 얹었다. 망치 머리와 검 손잡이가 도미노스 쪽을 향한다.
 
 코드 배치에 TGA 를 합성한 시뮬레이션이며 게임 갈무리가 아니다. [FHD](faction-redraw/devil2/fhd-gameplay-sample.png) · [QHD](faction-redraw/devil2/qhd-gameplay-sample.png) · [UHD](faction-redraw/devil2/uhd-gameplay-sample.png) · [왼쪽 코너](faction-redraw/devil2/uhd-corner-left-1x.png) · [오른쪽 코너](faction-redraw/devil2/uhd-corner-right-1x.png) · [칸막이](faction-redraw/devil2/uhd-divider-1x.png) · [UHD 기본 부품](faction-redraw/devil2/uhd-parts-dark.png)
 
-| 해상도 | 고정 알파 차이 | 보호 구역 겹침 | 상태띠 최소 알파 | 흰 글자 최소 명암비 | 몸통 완전 투명 | 둘레 접촉 왼쪽/오른쪽 · 제안 포함 | 제품 끝 장식만 |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| FHD | 0 px | 0 px | 255 | 14.86∶1 | 98.0304% | 59 / 58 px | 59 / 58 px |
-| QHD | 0 px | 0 px | 255 | 15.27∶1 | 94.3941% | 71 / 71 px | 0 / 0 px |
-| UHD | 0 px | 0 px | 255 | 14.56∶1 | 93.1360% | 104 / 104 px | 0 / 0 px |
+| 해상도 | 둠해머 자루 / 샬라메인 검신 굵기 | 고정 알파 차이 | 보호 구역 겹침 | 상태띠 최소 알파 | 흰 글자 최소 명암비 | 몸통 완전 투명 | 둘레 접촉 왼쪽/오른쪽 · 제안 포함 | 제품 끝 장식만 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| FHD | 4 / 5 px | 0 px | 0 px | 255 | 14.86∶1 | 98.0304% | 59 / 58 px | 59 / 58 px |
+| QHD | 7 / 7 px | 0 px | 0 px | 255 | 15.27∶1 | 94.3941% | 71 / 71 px | 0 / 0 px |
+| UHD | 10 / 11 px | 0 px | 0 px | 255 | 14.56∶1 | 93.1360% | 104 / 104 px | 0 / 0 px |
 
-세 채팅창의 바탕은 RGBA(17, 19, 20, 92)다. 기본 부품 660장 검사 오류 0개, 배치 시험 18/18·8/8, 상태띠 PASS. 승인 데빌과 부품 48장의 바이트가 일치한다. [픽셀별 측정](faction-redraw/devil2/checks.json) · [§6 명령과 결과](faction-redraw/devil2/section-6.json)
+세 해상도에서 원본 조각을 다시 합성한 결과가 장식과 픽셀 단위로 일치했다. 무기가 데빌 어깨 판 밖으로 나오거나 둘레 틀을 덮은 픽셀은 0개였다. 반복 띠·모서리·칸막이 이음 478곳이 모두 기준을 통과했고, 채팅 윗테는 세 화면의 8,320열 모두 제 위치에 이어졌다. [무기 원본과 배치](faction-redraw/devil2/weapon-registration.json) · [픽셀·이음매 측정](faction-redraw/devil2/checks.json)
+
+세 채팅창의 바탕은 RGBA(17, 19, 20, 92)다. 승인 데빌과 기본 부품 48장의 바이트가 일치한다. 부품 660장 검사 오류 0개, 배치 시험 18/18·8/8, 상태띠 PASS. [§6 명령과 결과](faction-redraw/devil2/section-6.json)
 
 **열린 물음 2개.** 데빌2의 게임 등록과 QHD·UHD 제안 이음의 게임 배치를 Claude가 맡는다.
 

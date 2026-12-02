@@ -66,7 +66,7 @@
     }
   },
   "review-round-2-captured-weapons": {
-    "method": "Approved Devil ImageGen shoulder/Parts retained. Ornament artwork is the exact alpha cut-out from the two specified captures. The approved base prompt set contains the original stencils, references and full prompts.",
+    "method": "Fit one captured weapon to each approved Devil shoulder. The left uses doomhammer-upper.png as captured, with the hammer head toward Dominos. The right uses shalamayne-r301-lower.png flipped top to bottom, with the hilt toward Dominos. The approved base prompt set contains the original shoulder artwork references and prompts.",
     "geometry_revision": "9313a13a",
     "approved_base_revision": "d4bcae92",
     "approved_base_prompt_set": "References/codex-appearance/29-theme-decoration/artwork/devil-redraw/prompt-set.json",
@@ -86,7 +86,7 @@
       }
     },
     "weapon_registration": "References/codex-appearance/29-theme-decoration/Codex/weapons/registration.json",
-    "registration_sha256": "e97ff441dadcaed19bb0a8501716e8aad7f90cdc55660d1406f44dd77149403a",
+    "registration_sha256": "7215258d43849731500946f675fd566139c0eb44c7c5cc7074a4b01e4b80ac46",
     "source_jpeg_sha256": {
       "doomhammer": "10110f5afed9e45ee58ad196f8e66af2b2f9f9956dcb55dd24e4351cdf0fdf5c",
       "shalamayne": "18cac552e3cf5838089973634a8260bc82483d0f3ae8e06767d93b963dddd723"
@@ -97,14 +97,6 @@
     "orientation_degrees": -0.801582316409542,
     "cut_y": 80,
     "halves": {
-      "upper": {
-        "file": "shalamayne-r301-upper.png",
-        "sha256": "e4cd20ac30288a8a14b35ff3451964bfc37c6b3c0d10328640b60d79a98cb8a8",
-        "size": [
-          684,
-          80
-        ]
-      },
       "lower": {
         "file": "shalamayne-r301-lower.png",
         "sha256": "54b9102abc2685ee929b8f9d1ff92dd5f9fedce6981c4efa5a967df617f8afda",
@@ -115,7 +107,6 @@
       }
     },
     "registration_sha256": "7215258d43849731500946f675fd566139c0eb44c7c5cc7074a4b01e4b80ac46",
-    "left": "upper, flipped horizontally",
     "right": "lower, flipped vertically",
     "scale": "uniform",
     "replay": "faction-redraw/devil2/weapon-registration.json"

@@ -16,6 +16,10 @@ STAGE = HERE / "devil2-staging"
 FOLDER = HERE / "faction-redraw/devil2"
 APPROVED = "d4bcae92"
 WIDTHS = {"fhd": [4, 6], "qhd": [6, 8], "uhd": [8, 12]}
+SHOULDERS = {
+    "left": ("doomhammer", "doomhammer-upper.png", "identity"),
+    "right": ("shalamayne", "shalamayne-r301-lower.png", "flip-top-bottom"),
+}
 
 
 def image_bytes(data):
@@ -61,6 +65,11 @@ def extra_checks(checks, geometry, fingerprints):
     manifest_path = HERE / "ornaments.json"
     old_manifest = json.loads(native.old_bytes(manifest_path, APPROVED))["themes"]["devil"]
     current_manifest = json.loads(manifest_path.read_text(encoding="utf-8"))["themes"]["devil2"]
+    capture_registry = HERE / "Codex/weapons/registration.json"
+    captures = json.loads(capture_registry.read_bytes())["weapons"]
+    capture_hashes = {"left": captures["doomhammer"]["sha256"]["upper"],
+                      "right": captures["shalamayne"]["r301"]["cutouts"]["lower"]["sha256"]}
+    fingerprints[capture_registry.relative_to(native.ROOT).as_posix()] = native.digest(capture_registry.read_bytes())
     registration_path = FOLDER / "weapon-registration.json"
     try:
         registration = json.loads(registration_path.read_text(encoding="utf-8"))
@@ -135,72 +144,76 @@ def extra_checks(checks, geometry, fingerprints):
             checks.add(f"{preset}-upper-body-at-least-approved", staged_body["fraction"] >= baseline_body["fraction"],
                        dict(staged=staged_body, approved=baseline_body, fraction_change=staged_body["fraction"]-baseline_body["fraction"]),
                        dict(approved_revision=APPROVED, minimum_fraction=baseline_body["fraction"]))
+            records = registration["presets"][preset]
+            assigned = {side: sorted(items) for side, items in records.items()}
+            required = {side: [weapon[0]] for side, weapon in SHOULDERS.items()}
+            checks.add(f"{preset}-shoulder-weapon-assignment", assigned == required, assigned, required)
+            mask_files = sorted(path.name for path in FOLDER.glob(f"{preset}-*-mask-*.png"))
+            expected_files = sorted(f"{preset}-{label}-mask-{side}.png"
+                                    for side, (name, _, _) in SHOULDERS.items() for label in (name, "weapon"))
+            checks.add(f"{preset}-weapon-mask-inventory", mask_files == expected_files, mask_files, expected_files)
             weapons = {}
             for side, (before, current) in supports.items():
-                record = registration["presets"][preset][side]
-                left = side=="left"
+                name, filename, transform = SHOULDERS[side]
+                facts = records[side][name]
+                left = side == "left"
                 width, height = before.size
-                x1,y1,x2,_ = map(int,v["desired_surround_outer"])
+                x1, y1, x2, y2 = map(int, v["desired_surround_outer"])
                 ox = 0 if left else x2
                 support_alpha = np.asarray(base_layer.crop((ox,y1-top,ox+width,y1-top+height)))[:,:,3]
                 approved_with_rail = extend(before, (ox, y1), v, base_images["surround_edge_bottom"])
-                expected = approved_with_rail.copy()
-                occupied = np.zeros((height,width),dtype=bool)
-                details = {}
-                for name in ("doomhammer","shalamayne"):
-                    facts = record[name]
-                    half = "upper" if left else "lower"
-                    basename = "shalamayne-r301" if name == "shalamayne" else name
-                    source_path = HERE/"Codex/weapons"/f"{basename}-{half}.png"
-                    source = image_bytes(source_path.read_bytes())
-                    if name=="shalamayne":
-                        source = source.transpose(Image.Transpose.FLIP_LEFT_RIGHT if left else Image.Transpose.FLIP_TOP_BOTTOM)
-                    elif not left:
-                        source = source.transpose(Image.Transpose.ROTATE_180)
-                    scale = facts["uniform_scale"]
-                    dims = tuple(round(n*scale) for n in source.size)
-                    fitted = source.resize(dims,Image.Resampling.LANCZOS)
-                    dx,dy = facts["world_local_xy"]
-                    original = Image.new("RGBA",before.size)
-                    original.alpha_composite(fitted,(dx,dy))
-                    mask = np.asarray(original)[:,:,3]
-                    mask_path = FOLDER/facts["weapon_mask"]
-                    with Image.open(mask_path) as m:
-                        stored = np.asarray(m.convert("L"))
-                    source_digest = native.digest(source_path.read_bytes())
-                    fingerprints[source_path.relative_to(native.ROOT).as_posix()] = source_digest
-                    fingerprints[mask_path.relative_to(native.ROOT).as_posix()] = native.digest(mask_path.read_bytes())
-                    overlap = int(np.count_nonzero(occupied & (mask>0)))
-                    outside = int(np.count_nonzero((mask>0) & (support_alpha==0)))
-                    clipped = int(np.count_nonzero(np.asarray(fitted)[:,:,3])-np.count_nonzero(mask))
-                    x = facts["sample_x"]
-                    a,b = facts["sample_rows"]
-                    thickness = int(np.count_nonzero(mask[a:b,x]>=128))
-                    edge = np.nonzero(mask)[1]
-                    hilt_gap = width-1-int(edge.max()) if left else int(edge.min())
-                    rec = dict(source=source_path.name,sha256=source_digest,native_size=list(dims),uniform_scale=scale,
-                               measured_thickness=thickness,thickness_range=WIDTHS[preset],overlap_pixels=overlap,
-                               outside_approved_shoulder_pixels=outside,clipped_weapon_pixels=clipped,inner_tip_gap_px=hilt_gap)
-                    ok = (source_digest==facts["sha256"] and list(dims)==facts["native_half_size"] and
-                          facts["source_half"]==half and facts["source"]==source_path.name and
-                          np.array_equal(mask,stored) and WIDTHS[preset][0]<=thickness<=WIDTHS[preset][1] and
-                          thickness==b-a==facts["measured_thickness"] and overlap==outside==clipped==hilt_gap==0)
-                    checks.add(f"{preset}-{side}-{name}-inlay",ok,rec,
-                               "single oriented source half, actual native thickness, zero clipping, touching inner edge, inside original silhouette and disjoint")
-                    expected.alpha_composite(original)
-                    occupied |= mask>0
-                    details[name]=rec
+                source_path = capture_registry.parent / filename
+                raw = source_path.read_bytes()
+                source = image_bytes(raw)
+                if not left:
+                    source = source.transpose(Image.Transpose.FLIP_TOP_BOTTOM)
+                scale = facts["uniform_scale"]
+                dims = tuple(round(n*scale) for n in source.size)
+                fitted = source.resize(dims, Image.Resampling.LANCZOS)
+                dx, dy = facts["world_local_xy"]
+                original = Image.new("RGBA", before.size)
+                original.alpha_composite(fitted, (dx,dy))
+                mask = np.asarray(original)[:,:,3]
+                occupied = mask > 0
+                mask_path = FOLDER / f"{preset}-{name}-mask-{side}.png"
+                with Image.open(mask_path) as m:
+                    mask_ok = np.array_equal(mask, np.asarray(m.convert("L")))
+                source_digest = native.digest(raw)
+                fingerprints[source_path.relative_to(native.ROOT).as_posix()] = source_digest
+                fingerprints[mask_path.relative_to(native.ROOT).as_posix()] = native.digest(mask_path.read_bytes())
+                rows, cols = np.nonzero(np.asarray(fitted)[:,:,3])
+                world_x, world_y = ox+dx+cols, y1+dy+rows
+                overlap = int(np.count_nonzero((world_x>=x1) & (world_x<x2) & (world_y>=y1) & (world_y<y2)))
+                outside = int(np.count_nonzero(occupied & (support_alpha<230)))
+                clipped = len(cols)-int(np.count_nonzero(occupied))
+                x = facts["sample_x"]
+                a, b = facts["sample_rows"]
+                thickness = int(np.count_nonzero(mask[a:b,x]>=128))
+                edge = np.nonzero(occupied)[1]
+                gap = width-1-int(edge.max()) if left else int(edge.min())
+                rec = dict(source=filename, transform=transform, sha256=source_digest, native_size=list(dims),
+                           uniform_scale=scale, measured_thickness=thickness, thickness_range=WIDTHS[preset],
+                           surround_overlap_pixels=overlap, outside_approved_shoulder_pixels=outside,
+                           clipped_weapon_pixels=clipped, inner_tip_gap_px=gap)
+                ok = (source_digest == facts["sha256"] == capture_hashes[side] and list(dims) == facts["native_half_size"]
+                      and facts["source_half"] == ("upper" if left else "lower") and facts["source"] == filename
+                      and facts["transform"] == transform and facts["weapon_mask"] == mask_path.name and mask_ok
+                      and WIDTHS[preset][0] <= thickness <= WIDTHS[preset][1] and thickness == b-a == facts["measured_thickness"]
+                      and overlap == outside == clipped == gap == 0)
+                checks.add(f"{preset}-{side}-{name}-inlay", ok, rec,
+                           "intact registered half at the inner edge, inside the painted Devil shoulder and outside the surround")
+                expected = Image.alpha_composite(approved_with_rail, original)
                 different = int(np.count_nonzero(np.any(np.asarray(expected)!=np.asarray(current),axis=2)))
                 different_outside = int(np.count_nonzero(np.any(np.asarray(approved_with_rail)!=np.asarray(current),axis=2)&~occupied))
                 visible = support_alpha>30
                 with Image.open(FOLDER/f"{preset}-weapon-mask-{side}.png") as union:
-                    union_ok = np.array_equal(np.asarray(union.convert("L"))>0,occupied)
+                    union_ok = np.array_equal(np.asarray(union.convert("L")), mask)
                 unchanged = float(np.count_nonzero(visible & ~occupied)/np.count_nonzero(visible))
                 checks.add(f"{preset}-{side}-complete-inlay-pixels",different==different_outside==0 and union_ok,
                            dict(rgba_different_from_replayed_sources=different,changed_outside_inlays=different_outside,
                                 approved_visible_fraction_outside_inlays=unchanged),
-                           "end TGA and joins exactly reproduce the approved shoulder, its extended bottom edge and both original captures")
-                weapons[side] = details
+                           "end TGA and joins exactly reproduce the approved shoulder, its extended bottom edge and its one assigned capture")
+                weapons[side] = {name: rec}
             result["presets"][preset] = dict(approved_body=baseline_body, staged_body=staged_body, weapons=weapons)
         except (OSError, ValueError, KeyError, StopIteration, ZeroDivisionError) as error:
             checks.add(f"{preset}-devil2-special-measurement-completed", False,

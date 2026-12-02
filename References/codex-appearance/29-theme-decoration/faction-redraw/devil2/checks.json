@@ -3122,9 +3122,9 @@
                 255
               ],
               [
-                41,
                 40,
-                40,
+                39,
+                39,
                 255
               ],
               [
@@ -3234,9 +3234,9 @@
                 0
               ],
               [
-                1,
-                1,
-                1,
+                0,
+                0,
+                0,
                 0
               ],
               [
@@ -3347,15 +3347,15 @@
                 255
               ],
               [
-                50,
-                49,
-                48,
+                55,
+                51,
+                46,
                 255
               ],
               [
-                48,
-                48,
-                47,
+                109,
+                91,
+                52,
                 255
               ],
               [
@@ -3403,15 +3403,15 @@
                 0
               ],
               [
+                4,
                 1,
-                1,
-                0,
+                2,
                 0
               ],
               [
-                4,
-                4,
-                4,
+                65,
+                47,
+                9,
                 0
               ],
               [
@@ -3447,7 +3447,7 @@
             ]
           }
         },
-        "foreground_covered_texels": 361,
+        "foreground_covered_texels": 256,
         "fully_occluded_columns": 0
       },
       "specification": "each actual column matches one registered baseline, including the cap turn if present; both full corner squares match the horizontal tile"
@@ -9325,14 +9325,14 @@
                 255
               ],
               [
-                32,
-                30,
+                31,
+                29,
                 27,
                 255
               ],
               [
-                41,
-                39,
+                40,
+                38,
                 34,
                 255
               ]
@@ -9461,14 +9461,14 @@
                 0
               ],
               [
-                20,
                 21,
+                22,
                 23,
                 0
               ],
               [
-                14,
                 15,
+                16,
                 20,
                 0
               ]
@@ -9550,10 +9550,10 @@
             ],
             "right_rgba": [
               [
-                39,
-                36,
-                33,
-                245
+                55,
+                48,
+                37,
+                247
               ],
               [
                 23,
@@ -9598,30 +9598,30 @@
                 255
               ],
               [
-                130,
+                131,
                 125,
                 120,
                 255
               ],
               [
-                42,
-                39,
+                41,
+                38,
                 36,
                 255
               ],
               [
-                50,
-                46,
+                49,
+                45,
                 42,
                 255
               ]
             ],
             "absolute_row_delta": [
               [
-                81,
-                79,
-                78,
-                10
+                65,
+                67,
+                74,
+                8
               ],
               [
                 1,
@@ -9666,27 +9666,27 @@
                 0
               ],
               [
-                4,
+                5,
                 4,
                 3,
                 0
               ],
               [
-                13,
-                16,
+                14,
+                17,
                 18,
                 0
               ],
               [
-                9,
-                13,
+                10,
+                14,
                 16,
                 0
               ]
             ]
           }
         },
-        "foreground_covered_texels": 919,
+        "foreground_covered_texels": 0,
         "fully_occluded_columns": 0
       },
       "specification": "each actual column matches one registered baseline, including the cap turn if present; both full corner squares match the horizontal tile"
@@ -16474,9 +16474,9 @@
                 255
               ],
               [
-                46,
-                40,
-                37,
+                44,
+                39,
+                36,
                 255
               ]
             ],
@@ -16658,9 +16658,9 @@
                 0
               ],
               [
-                4,
                 2,
-                5,
+                3,
+                6,
                 0
               ]
             ]
@@ -16765,10 +16765,10 @@
             ],
             "right_rgba": [
               [
+                45,
+                39,
                 35,
-                31,
-                29,
-                232
+                235
               ],
               [
                 23,
@@ -16843,24 +16843,24 @@
                 255
               ],
               [
-                39,
-                35,
+                38,
+                34,
                 32,
                 255
               ],
               [
-                40,
-                36,
+                39,
+                35,
                 33,
                 255
               ]
             ],
             "absolute_row_delta": [
               [
-                59,
-                59,
-                59,
-                23
+                49,
+                51,
+                53,
+                20
               ],
               [
                 1,
@@ -16935,22 +16935,22 @@
                 0
               ],
               [
-                2,
-                4,
+                3,
+                5,
                 6,
                 0
               ],
               [
-                5,
-                8,
+                6,
+                9,
                 9,
                 0
               ]
             ]
           }
         },
-        "foreground_covered_texels": 2440,
-        "fully_occluded_columns": 7
+        "foreground_covered_texels": 0,
+        "fully_occluded_columns": 0
       },
       "specification": "each actual column matches one registered baseline, including the cap turn if present; both full corner squares match the horizontal tile"
     },
@@ -20870,8 +20870,8 @@
       "check": "fhd-end-native-registration-left",
       "passed": true,
       "observed": {
-        "approved_different_pixels": 638,
-        "shipped_different_pixels": 638,
+        "approved_different_pixels": 526,
+        "shipped_different_pixels": 526,
         "placement": {
           "width": 61,
           "height": 64,
@@ -20906,8 +20906,8 @@
       "check": "fhd-end-native-registration-right",
       "passed": true,
       "observed": {
-        "approved_different_pixels": 1415,
-        "shipped_different_pixels": 1415,
+        "approved_different_pixels": 1328,
+        "shipped_different_pixels": 1328,
         "placement": {
           "width": 61,
           "height": 63,
@@ -20960,50 +20960,64 @@
       }
     },
     {
+      "check": "fhd-shoulder-weapon-assignment",
+      "passed": true,
+      "observed": {
+        "left": [
+          "doomhammer"
+        ],
+        "right": [
+          "shalamayne"
+        ]
+      },
+      "specification": {
+        "left": [
+          "doomhammer"
+        ],
+        "right": [
+          "shalamayne"
+        ]
+      }
+    },
+    {
+      "check": "fhd-weapon-mask-inventory",
+      "passed": true,
+      "observed": [
+        "fhd-doomhammer-mask-left.png",
+        "fhd-shalamayne-mask-right.png",
+        "fhd-weapon-mask-left.png",
+        "fhd-weapon-mask-right.png"
+      ],
+      "specification": [
+        "fhd-doomhammer-mask-left.png",
+        "fhd-shalamayne-mask-right.png",
+        "fhd-weapon-mask-left.png",
+        "fhd-weapon-mask-right.png"
+      ]
+    },
+    {
       "check": "fhd-left-doomhammer-inlay",
       "passed": true,
       "observed": {
         "source": "doomhammer-upper.png",
+        "transform": "identity",
         "sha256": "eca24a9cafd4e47399da8d96ea478e0a1325261ab997cfc4721cd16adef54ff2",
         "native_size": [
-          51,
-          12
+          48,
+          11
         ],
-        "uniform_scale": 0.09497206703910614,
+        "uniform_scale": 0.0893854748603352,
         "measured_thickness": 4,
         "thickness_range": [
           4,
           6
         ],
-        "overlap_pixels": 0,
+        "surround_overlap_pixels": 0,
         "outside_approved_shoulder_pixels": 0,
         "clipped_weapon_pixels": 0,
         "inner_tip_gap_px": 0
       },
-      "specification": "single oriented source half, actual native thickness, zero clipping, touching inner edge, inside original silhouette and disjoint"
-    },
-    {
-      "check": "fhd-left-shalamayne-inlay",
-      "passed": true,
-      "observed": {
-        "source": "shalamayne-r301-upper.png",
-        "sha256": "e4cd20ac30288a8a14b35ff3451964bfc37c6b3c0d10328640b60d79a98cb8a8",
-        "native_size": [
-          47,
-          5
-        ],
-        "uniform_scale": 0.06871345029239766,
-        "measured_thickness": 4,
-        "thickness_range": [
-          4,
-          6
-        ],
-        "overlap_pixels": 0,
-        "outside_approved_shoulder_pixels": 0,
-        "clipped_weapon_pixels": 0,
-        "inner_tip_gap_px": 0
-      },
-      "specification": "single oriented source half, actual native thickness, zero clipping, touching inner edge, inside original silhouette and disjoint"
+      "specification": "intact registered half at the inner edge, inside the painted Devil shoulder and outside the surround"
     },
     {
       "check": "fhd-left-complete-inlay-pixels",
@@ -21011,55 +21025,33 @@
       "observed": {
         "rgba_different_from_replayed_sources": 0,
         "changed_outside_inlays": 0,
-        "approved_visible_fraction_outside_inlays": 0.7150537634408602
+        "approved_visible_fraction_outside_inlays": 0.8243727598566308
       },
-      "specification": "end TGA and joins exactly reproduce the approved shoulder, its extended bottom edge and both original captures"
-    },
-    {
-      "check": "fhd-right-doomhammer-inlay",
-      "passed": true,
-      "observed": {
-        "source": "doomhammer-lower.png",
-        "sha256": "a8f4952a5d37d4953bfdaf97816daf248754487a7aeb3efc5c6343a12b24fe80",
-        "native_size": [
-          53,
-          12
-        ],
-        "uniform_scale": 0.09869646182495345,
-        "measured_thickness": 4,
-        "thickness_range": [
-          4,
-          6
-        ],
-        "overlap_pixels": 0,
-        "outside_approved_shoulder_pixels": 0,
-        "clipped_weapon_pixels": 0,
-        "inner_tip_gap_px": 0
-      },
-      "specification": "single oriented source half, actual native thickness, zero clipping, touching inner edge, inside original silhouette and disjoint"
+      "specification": "end TGA and joins exactly reproduce the approved shoulder, its extended bottom edge and its one assigned capture"
     },
     {
       "check": "fhd-right-shalamayne-inlay",
       "passed": true,
       "observed": {
         "source": "shalamayne-r301-lower.png",
+        "transform": "flip-top-bottom",
         "sha256": "54b9102abc2685ee929b8f9d1ff92dd5f9fedce6981c4efa5a967df617f8afda",
         "native_size": [
-          45,
-          7
+          48,
+          8
         ],
-        "uniform_scale": 0.06578947368421052,
-        "measured_thickness": 4,
+        "uniform_scale": 0.07017543859649122,
+        "measured_thickness": 5,
         "thickness_range": [
           4,
           6
         ],
-        "overlap_pixels": 0,
+        "surround_overlap_pixels": 0,
         "outside_approved_shoulder_pixels": 0,
         "clipped_weapon_pixels": 0,
         "inner_tip_gap_px": 0
       },
-      "specification": "single oriented source half, actual native thickness, zero clipping, touching inner edge, inside original silhouette and disjoint"
+      "specification": "intact registered half at the inner edge, inside the painted Devil shoulder and outside the surround"
     },
     {
       "check": "fhd-right-complete-inlay-pixels",
@@ -21067,9 +21059,9 @@
       "observed": {
         "rgba_different_from_replayed_sources": 0,
         "changed_outside_inlays": 0,
-        "approved_visible_fraction_outside_inlays": 0.6523341523341524
+        "approved_visible_fraction_outside_inlays": 0.8402948402948403
       },
-      "specification": "end TGA and joins exactly reproduce the approved shoulder, its extended bottom edge and both original captures"
+      "specification": "end TGA and joins exactly reproduce the approved shoulder, its extended bottom edge and its one assigned capture"
     },
     {
       "check": "qhd-part-raw-bytes-band_cap_left",
@@ -21343,8 +21335,8 @@
       "check": "qhd-end-native-registration-left",
       "passed": true,
       "observed": {
-        "approved_different_pixels": 2866,
-        "shipped_different_pixels": 2866,
+        "approved_different_pixels": 2650,
+        "shipped_different_pixels": 2650,
         "placement": {
           "width": 214,
           "height": 76,
@@ -21395,8 +21387,8 @@
       "check": "qhd-end-native-registration-right",
       "passed": true,
       "observed": {
-        "approved_different_pixels": 3013,
-        "shipped_different_pixels": 3013,
+        "approved_different_pixels": 2578,
+        "shipped_different_pixels": 2578,
         "placement": {
           "width": 214,
           "height": 76,
@@ -21465,50 +21457,64 @@
       }
     },
     {
+      "check": "qhd-shoulder-weapon-assignment",
+      "passed": true,
+      "observed": {
+        "left": [
+          "doomhammer"
+        ],
+        "right": [
+          "shalamayne"
+        ]
+      },
+      "specification": {
+        "left": [
+          "doomhammer"
+        ],
+        "right": [
+          "shalamayne"
+        ]
+      }
+    },
+    {
+      "check": "qhd-weapon-mask-inventory",
+      "passed": true,
+      "observed": [
+        "qhd-doomhammer-mask-left.png",
+        "qhd-shalamayne-mask-right.png",
+        "qhd-weapon-mask-left.png",
+        "qhd-weapon-mask-right.png"
+      ],
+      "specification": [
+        "qhd-doomhammer-mask-left.png",
+        "qhd-shalamayne-mask-right.png",
+        "qhd-weapon-mask-left.png",
+        "qhd-weapon-mask-right.png"
+      ]
+    },
+    {
       "check": "qhd-left-doomhammer-inlay",
       "passed": true,
       "observed": {
         "source": "doomhammer-upper.png",
+        "transform": "identity",
         "sha256": "eca24a9cafd4e47399da8d96ea478e0a1325261ab997cfc4721cd16adef54ff2",
         "native_size": [
-          111,
-          25
+          112,
+          26
         ],
-        "uniform_scale": 0.20670391061452514,
+        "uniform_scale": 0.2085661080074488,
         "measured_thickness": 7,
         "thickness_range": [
           6,
           8
         ],
-        "overlap_pixels": 0,
+        "surround_overlap_pixels": 0,
         "outside_approved_shoulder_pixels": 0,
         "clipped_weapon_pixels": 0,
         "inner_tip_gap_px": 0
       },
-      "specification": "single oriented source half, actual native thickness, zero clipping, touching inner edge, inside original silhouette and disjoint"
-    },
-    {
-      "check": "qhd-left-shalamayne-inlay",
-      "passed": true,
-      "observed": {
-        "source": "shalamayne-r301-upper.png",
-        "sha256": "e4cd20ac30288a8a14b35ff3451964bfc37c6b3c0d10328640b60d79a98cb8a8",
-        "native_size": [
-          111,
-          13
-        ],
-        "uniform_scale": 0.16228070175438597,
-        "measured_thickness": 7,
-        "thickness_range": [
-          6,
-          8
-        ],
-        "overlap_pixels": 0,
-        "outside_approved_shoulder_pixels": 0,
-        "clipped_weapon_pixels": 0,
-        "inner_tip_gap_px": 0
-      },
-      "specification": "single oriented source half, actual native thickness, zero clipping, touching inner edge, inside original silhouette and disjoint"
+      "specification": "intact registered half at the inner edge, inside the painted Devil shoulder and outside the surround"
     },
     {
       "check": "qhd-left-complete-inlay-pixels",
@@ -21516,55 +21522,33 @@
       "observed": {
         "rgba_different_from_replayed_sources": 0,
         "changed_outside_inlays": 0,
-        "approved_visible_fraction_outside_inlays": 0.757295719844358
+        "approved_visible_fraction_outside_inlays": 0.8308608949416343
       },
-      "specification": "end TGA and joins exactly reproduce the approved shoulder, its extended bottom edge and both original captures"
-    },
-    {
-      "check": "qhd-right-doomhammer-inlay",
-      "passed": true,
-      "observed": {
-        "source": "doomhammer-lower.png",
-        "sha256": "a8f4952a5d37d4953bfdaf97816daf248754487a7aeb3efc5c6343a12b24fe80",
-        "native_size": [
-          111,
-          26
-        ],
-        "uniform_scale": 0.20670391061452514,
-        "measured_thickness": 7,
-        "thickness_range": [
-          6,
-          8
-        ],
-        "overlap_pixels": 0,
-        "outside_approved_shoulder_pixels": 0,
-        "clipped_weapon_pixels": 0,
-        "inner_tip_gap_px": 0
-      },
-      "specification": "single oriented source half, actual native thickness, zero clipping, touching inner edge, inside original silhouette and disjoint"
+      "specification": "end TGA and joins exactly reproduce the approved shoulder, its extended bottom edge and its one assigned capture"
     },
     {
       "check": "qhd-right-shalamayne-inlay",
       "passed": true,
       "observed": {
         "source": "shalamayne-r301-lower.png",
+        "transform": "flip-top-bottom",
         "sha256": "54b9102abc2685ee929b8f9d1ff92dd5f9fedce6981c4efa5a967df617f8afda",
         "native_size": [
-          111,
-          18
+          112,
+          19
         ],
-        "uniform_scale": 0.16228070175438597,
+        "uniform_scale": 0.16374269005847952,
         "measured_thickness": 7,
         "thickness_range": [
           6,
           8
         ],
-        "overlap_pixels": 0,
+        "surround_overlap_pixels": 0,
         "outside_approved_shoulder_pixels": 0,
         "clipped_weapon_pixels": 0,
         "inner_tip_gap_px": 0
       },
-      "specification": "single oriented source half, actual native thickness, zero clipping, touching inner edge, inside original silhouette and disjoint"
+      "specification": "intact registered half at the inner edge, inside the painted Devil shoulder and outside the surround"
     },
     {
       "check": "qhd-right-complete-inlay-pixels",
@@ -21572,9 +21556,9 @@
       "observed": {
         "rgba_different_from_replayed_sources": 0,
         "changed_outside_inlays": 0,
-        "approved_visible_fraction_outside_inlays": 0.694662095984329
+        "approved_visible_fraction_outside_inlays": 0.8523506366307542
       },
-      "specification": "end TGA and joins exactly reproduce the approved shoulder, its extended bottom edge and both original captures"
+      "specification": "end TGA and joins exactly reproduce the approved shoulder, its extended bottom edge and its one assigned capture"
     },
     {
       "check": "uhd-part-raw-bytes-band_cap_left",
@@ -21848,8 +21832,8 @@
       "check": "uhd-end-native-registration-left",
       "passed": true,
       "observed": {
-        "approved_different_pixels": 4589,
-        "shipped_different_pixels": 4589,
+        "approved_different_pixels": 4424,
+        "shipped_different_pixels": 4424,
         "placement": {
           "width": 320,
           "height": 108,
@@ -21900,8 +21884,8 @@
       "check": "uhd-end-native-registration-right",
       "passed": true,
       "observed": {
-        "approved_different_pixels": 4711,
-        "shipped_different_pixels": 4711,
+        "approved_different_pixels": 4668,
+        "shipped_different_pixels": 4668,
         "placement": {
           "width": 320,
           "height": 108,
@@ -21970,50 +21954,64 @@
       }
     },
     {
+      "check": "uhd-shoulder-weapon-assignment",
+      "passed": true,
+      "observed": {
+        "left": [
+          "doomhammer"
+        ],
+        "right": [
+          "shalamayne"
+        ]
+      },
+      "specification": {
+        "left": [
+          "doomhammer"
+        ],
+        "right": [
+          "shalamayne"
+        ]
+      }
+    },
+    {
+      "check": "uhd-weapon-mask-inventory",
+      "passed": true,
+      "observed": [
+        "uhd-doomhammer-mask-left.png",
+        "uhd-shalamayne-mask-right.png",
+        "uhd-weapon-mask-left.png",
+        "uhd-weapon-mask-right.png"
+      ],
+      "specification": [
+        "uhd-doomhammer-mask-left.png",
+        "uhd-shalamayne-mask-right.png",
+        "uhd-weapon-mask-left.png",
+        "uhd-weapon-mask-right.png"
+      ]
+    },
+    {
       "check": "uhd-left-doomhammer-inlay",
       "passed": true,
       "observed": {
         "source": "doomhammer-upper.png",
+        "transform": "identity",
         "sha256": "eca24a9cafd4e47399da8d96ea478e0a1325261ab997cfc4721cd16adef54ff2",
         "native_size": [
-          180,
+          181,
           41
         ],
-        "uniform_scale": 0.33519553072625696,
+        "uniform_scale": 0.3370577281191806,
         "measured_thickness": 10,
         "thickness_range": [
           8,
           12
         ],
-        "overlap_pixels": 0,
+        "surround_overlap_pixels": 0,
         "outside_approved_shoulder_pixels": 0,
         "clipped_weapon_pixels": 0,
         "inner_tip_gap_px": 0
       },
-      "specification": "single oriented source half, actual native thickness, zero clipping, touching inner edge, inside original silhouette and disjoint"
-    },
-    {
-      "check": "uhd-left-shalamayne-inlay",
-      "passed": true,
-      "observed": {
-        "source": "shalamayne-r301-upper.png",
-        "sha256": "e4cd20ac30288a8a14b35ff3451964bfc37c6b3c0d10328640b60d79a98cb8a8",
-        "native_size": [
-          180,
-          21
-        ],
-        "uniform_scale": 0.2631578947368421,
-        "measured_thickness": 10,
-        "thickness_range": [
-          8,
-          12
-        ],
-        "overlap_pixels": 0,
-        "outside_approved_shoulder_pixels": 0,
-        "clipped_weapon_pixels": 0,
-        "inner_tip_gap_px": 0
-      },
-      "specification": "single oriented source half, actual native thickness, zero clipping, touching inner edge, inside original silhouette and disjoint"
+      "specification": "intact registered half at the inner edge, inside the painted Devil shoulder and outside the surround"
     },
     {
       "check": "uhd-left-complete-inlay-pixels",
@@ -22021,55 +22019,33 @@
       "observed": {
         "rgba_different_from_replayed_sources": 0,
         "changed_outside_inlays": 0,
-        "approved_visible_fraction_outside_inlays": 0.7767910276951248
+        "approved_visible_fraction_outside_inlays": 0.8458686198214694
       },
-      "specification": "end TGA and joins exactly reproduce the approved shoulder, its extended bottom edge and both original captures"
-    },
-    {
-      "check": "uhd-right-doomhammer-inlay",
-      "passed": true,
-      "observed": {
-        "source": "doomhammer-lower.png",
-        "sha256": "a8f4952a5d37d4953bfdaf97816daf248754487a7aeb3efc5c6343a12b24fe80",
-        "native_size": [
-          180,
-          42
-        ],
-        "uniform_scale": 0.33519553072625696,
-        "measured_thickness": 10,
-        "thickness_range": [
-          8,
-          12
-        ],
-        "overlap_pixels": 0,
-        "outside_approved_shoulder_pixels": 0,
-        "clipped_weapon_pixels": 0,
-        "inner_tip_gap_px": 0
-      },
-      "specification": "single oriented source half, actual native thickness, zero clipping, touching inner edge, inside original silhouette and disjoint"
+      "specification": "end TGA and joins exactly reproduce the approved shoulder, its extended bottom edge and its one assigned capture"
     },
     {
       "check": "uhd-right-shalamayne-inlay",
       "passed": true,
       "observed": {
         "source": "shalamayne-r301-lower.png",
+        "transform": "flip-top-bottom",
         "sha256": "54b9102abc2685ee929b8f9d1ff92dd5f9fedce6981c4efa5a967df617f8afda",
         "native_size": [
-          180,
+          181,
           30
         ],
-        "uniform_scale": 0.2631578947368421,
-        "measured_thickness": 10,
+        "uniform_scale": 0.2646198830409357,
+        "measured_thickness": 11,
         "thickness_range": [
           8,
           12
         ],
-        "overlap_pixels": 0,
+        "surround_overlap_pixels": 0,
         "outside_approved_shoulder_pixels": 0,
         "clipped_weapon_pixels": 0,
         "inner_tip_gap_px": 0
       },
-      "specification": "single oriented source half, actual native thickness, zero clipping, touching inner edge, inside original silhouette and disjoint"
+      "specification": "intact registered half at the inner edge, inside the painted Devil shoulder and outside the surround"
     },
     {
       "check": "uhd-right-complete-inlay-pixels",
@@ -22077,9 +22053,9 @@
       "observed": {
         "rgba_different_from_replayed_sources": 0,
         "changed_outside_inlays": 0,
-        "approved_visible_fraction_outside_inlays": 0.7189668642860425
+        "approved_visible_fraction_outside_inlays": 0.8729261455030103
       },
-      "specification": "end TGA and joins exactly reproduce the approved shoulder, its extended bottom edge and both original captures"
+      "specification": "end TGA and joins exactly reproduce the approved shoulder, its extended bottom edge and its one assigned capture"
     },
     {
       "check": "devil2-48-parts-identical",
@@ -22521,7 +22497,7 @@
   "passed": 728,
   "input_sha256": {
     "References/codex-appearance/29-theme-decoration/geometry.json": "dcb09f0e1c7c64516e3f7630f77b4ce5a9e1be08f285103a635c04f2e27e44ac",
-    "References/codex-appearance/29-theme-decoration/ornaments.json": "0a04a879ec6acf8185afe0e5b8994651e436467183cc3e1467c401fa84a9fb64",
+    "References/codex-appearance/29-theme-decoration/ornaments.json": "ec8ec8ea9ee7b824ca43fff1ccca23669b4dfd44aa4226d9d91d15666f4be247",
     "Collection/AddOns/DevilForever_Appearance/Composition.lua": "318b9e187925798a2d51ba8eee124049bff897dda3c0b22af8953d3a8cb1a9d6",
     "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Parts/fhd/band_cap_left.tga": "a943d54a593b5d2892c5546d0a09160b023a3203b72f031c918f82e375f1c012",
     "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Parts/fhd/band_cap_right.tga": "14fe9fb6c2cecd96ac372eb0a89bd34738a13f57597653842207e44506e353ef",
@@ -22539,8 +22515,8 @@
     "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Parts/fhd/surround_edge_left.tga": "7d3f6afa4cccc7e2577ac96073c0f30ceed6a92debda7ac3a36ffd496d69e0c3",
     "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Parts/fhd/surround_edge_right.tga": "693b2007e96380839402e103bde9812e0699f3eb342e62ff6ef0cb74830b126f",
     "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Parts/fhd/surround_edge_top.tga": "0a4c5584fd5eda9ef8447221a68f1ad8c56d25748a2e1b0181faf8faa8a4725d",
-    "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Ornaments/fhd/end_left.tga": "3fdf10ed497a9587eb87fa2e65c39390a8242f0f05a6589c5e2a675ac012c657",
-    "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Ornaments/fhd/end_right.tga": "fed0745a98991af6641b09dde7c5682557025a0c3704db1ab407a6d118066fb9",
+    "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Ornaments/fhd/end_left.tga": "cdcd2d080b55c2df218b26687f041567a34e3cbed58371764a3c9989617e297e",
+    "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Ornaments/fhd/end_right.tga": "b92c19d1ee9ab1d66070f03b6e28930251df442a842b904d81809b946e389cc2",
     "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Parts/qhd/band_cap_left.tga": "6aa4dc7dcd3657eeb3f7ff59939acb4cfd2f3b32f28a9178b956ba7cfa04688f",
     "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Parts/qhd/band_cap_right.tga": "802664668974fd00b14cc851e09779507af98db08e48795ea59e0929307654be",
     "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Parts/qhd/band_fill.tga": "645ddd897edffb0497aa29636a093208052fbdc58f4cb3ac2b557a5d23e5e154",
@@ -22557,10 +22533,10 @@
     "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Parts/qhd/surround_edge_left.tga": "d500b3076b221e1ec00796d6e9d0c16e7d70a5b96568e0d991e71d3acb50da75",
     "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Parts/qhd/surround_edge_right.tga": "1171ff7ca04e78048bb76d21cff12f5129c16b869a571ea845604d2d12a1b0ec",
     "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Parts/qhd/surround_edge_top.tga": "ea1af64f8fde4147dd818d74192ff2ea7afa63ebbf877c53bdc6f74ba1bf3dcc",
-    "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Ornaments/qhd/end_left.tga": "68b344e5e3d69f8773d41618726f464baf36cd18e0bf865799df356a62a4564c",
-    "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Ornaments/qhd/end_right.tga": "8c90af05dd2473c99ec3f833051d080a231286b8077adaa89be599587fc1a61e",
-    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/qhd-proposal-join-left.png": "794d670331442d4d14328b4838d592935957f23fb78fee8595fcd2c9a3aa6673",
-    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/qhd-proposal-join-right.png": "c9b5f6d6f8749aba085c5ff16678f89116a9d74e08763fe92a46a303bfd999ba",
+    "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Ornaments/qhd/end_left.tga": "976c8752ccb7d803fc68cb7525e55ec3a3580bc0a9785f07ef098abf5d735329",
+    "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Ornaments/qhd/end_right.tga": "c7fb47feb5c280016606ad3236bd795b907e702af9f14792fd4827236250d89d",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/qhd-proposal-join-left.png": "3c39103fc88ad11d7115f4d4e5cdd70a7326ab7ea7ac202c749a1743e3c691e2",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/qhd-proposal-join-right.png": "a1702c7862f1d436e42cb1092de50698303ac179e7619030947ec7776ce6bdb8",
     "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Parts/uhd/band_cap_left.tga": "b9c9ed8faa846715fafd6ce33684a18400627c883a020b2adb9637e597f34b74",
     "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Parts/uhd/band_cap_right.tga": "e04da937ba97b2dffeb0756b3b4a3d1321ab74d97fac61b783996fae1b8ae4b8",
     "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Parts/uhd/band_fill.tga": "22beb0a3bf4dcad9b83ddfd4f1ce62ddb9517cb168a70bd10cde82afa853c334",
@@ -22577,27 +22553,20 @@
     "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Parts/uhd/surround_edge_left.tga": "8100b2b30f68b55e200f07604a4fe9904e9fe7fc1115f6609cfd9203ed4ecb10",
     "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Parts/uhd/surround_edge_right.tga": "bcbf15de8fc211b9c9bfb5f7d2f43c7728388102b7e72fdbf85afcd0c914b935",
     "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Parts/uhd/surround_edge_top.tga": "461985a68accf2a38f34e8a1454438356b141fdefb5d0fcf372c72a703aa7ca8",
-    "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Ornaments/uhd/end_left.tga": "613f235cb5ff6e2c613b5c51b03314ed6938fbb0e836715abd2737434d38c7b1",
-    "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Ornaments/uhd/end_right.tga": "0cf251784a07a80931a19b54b90cf9fac09748364e18b434c1e955adeddd521e",
-    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/uhd-proposal-join-left.png": "c281744bcd4880f8ae8601d6805b892e7782d4fbe794353da02584fd2aba11cb",
-    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/uhd-proposal-join-right.png": "ebd2b2bd4c606a4566600163ce12d7369efe1379678c617faf7159970c9f44c5",
-    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/weapon-registration.json": "9e64923aab3d0405577bd7d7ff8ec459acd1c9be5873395740b8a93348435dca",
+    "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Ornaments/uhd/end_left.tga": "77046e8ff5b58a9609916303e24e295f1160d3d692ab42360060e2b3ba5f81ac",
+    "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Ornaments/uhd/end_right.tga": "9d75c620347ffd7464ac1831b49458db7542739c2eb05c4d87dc1dc900257e91",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/uhd-proposal-join-left.png": "8e1ebeb1184aeb56fab43fe42bc24d973a3060c1bb3558abe412f77989e34b45",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/uhd-proposal-join-right.png": "10272c5ff81d53a7c364b288f3df62297d7603d7271dfe0f7873c0903bb3a435",
+    "References/codex-appearance/29-theme-decoration/Codex/weapons/registration.json": "7215258d43849731500946f675fd566139c0eb44c7c5cc7074a4b01e4b80ac46",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/weapon-registration.json": "f6b7372065403c7275d6346713b30cad8d1487d7bf6fb790d56af184a03858bc",
     "References/codex-appearance/29-theme-decoration/Codex/weapons/doomhammer-upper.png": "eca24a9cafd4e47399da8d96ea478e0a1325261ab997cfc4721cd16adef54ff2",
-    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/fhd-doomhammer-mask-left.png": "8a7c2863904f507de1a5ac1b9a0dd7ad2219cbf10e747898ce8127232df46c97",
-    "References/codex-appearance/29-theme-decoration/Codex/weapons/shalamayne-r301-upper.png": "e4cd20ac30288a8a14b35ff3451964bfc37c6b3c0d10328640b60d79a98cb8a8",
-    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/fhd-shalamayne-mask-left.png": "efe266369ae7c22be360e27bf0a9129296195976c057d91681db9b0a1b54c8b5",
-    "References/codex-appearance/29-theme-decoration/Codex/weapons/doomhammer-lower.png": "a8f4952a5d37d4953bfdaf97816daf248754487a7aeb3efc5c6343a12b24fe80",
-    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/fhd-doomhammer-mask-right.png": "d7b7b553747d282550d0c654552994633c969e4e0302ee29783a01cc24375f38",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/fhd-doomhammer-mask-left.png": "8550956b6544891a1a02e339b2f37436d1d7a0b9f4de9016d52a3f6ed8f50247",
     "References/codex-appearance/29-theme-decoration/Codex/weapons/shalamayne-r301-lower.png": "54b9102abc2685ee929b8f9d1ff92dd5f9fedce6981c4efa5a967df617f8afda",
-    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/fhd-shalamayne-mask-right.png": "4ff63553a1aafb4b2d04ab688e3cd33f782d36a5bf0733b55513b8a6d6a6f130",
-    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/qhd-doomhammer-mask-left.png": "e0fe56718b4ad9a0a470b630bed1638c9b562f642aac10e6f26ae097bf6a2862",
-    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/qhd-shalamayne-mask-left.png": "cd457c95606eddedfd8f6ee53769b672fb001649498afe1d06b9afed8cf2b3d2",
-    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/qhd-doomhammer-mask-right.png": "89f23f877da38bb521618aba3ad7785aabbd5529079bbed43e05d156fe58107a",
-    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/qhd-shalamayne-mask-right.png": "41830f8f3bb8e0f2ff1eb8ac2e9a0c8992612d34cf277a4b8d18a691041f885f",
-    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/uhd-doomhammer-mask-left.png": "6ff295cb27105660836ee4ed84123b639a6e67caa225cb6a3dfa5d076a035b38",
-    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/uhd-shalamayne-mask-left.png": "6c8b115daf1eec75fba371e0a854602582bbf300555092be4697f89da3ffefb0",
-    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/uhd-doomhammer-mask-right.png": "84cbe67ed20eeb35d6ac97a140bb0f453f8046468ee73b7d77aeda432d56a506",
-    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/uhd-shalamayne-mask-right.png": "7c2303786578a16e91dcab3785f36e46d94c179762badf58593192bd3a42c9da"
+    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/fhd-shalamayne-mask-right.png": "3c42f633e95d0281c46110d2b77c7aeafc2feed2272e0625297a4d64a03888aa",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/qhd-doomhammer-mask-left.png": "9d594bba283610e39d4fa8e8b5903e1d6e8972725b505ea6a968d6b0d403a52d",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/qhd-shalamayne-mask-right.png": "25ff6eb8cb2feecc24eb9f654ea51ca32c57af9fad532d5bfa5dd9fb3657b315",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/uhd-doomhammer-mask-left.png": "b23c84933f9a8417868a8b52fe95970fc859c1a53b852501c30603d98e9df108",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/uhd-shalamayne-mask-right.png": "60419643c70b5a944d13a7bac6b626a0e69e74396af1b78d78434986ce581a4f"
   },
   "baseline_alpha_revision": "9313a13a",
   "status_strip_check": {
@@ -22903,74 +22872,40 @@
           "left": {
             "doomhammer": {
               "source": "doomhammer-upper.png",
+              "transform": "identity",
               "sha256": "eca24a9cafd4e47399da8d96ea478e0a1325261ab997cfc4721cd16adef54ff2",
               "native_size": [
-                51,
-                12
+                48,
+                11
               ],
-              "uniform_scale": 0.09497206703910614,
+              "uniform_scale": 0.0893854748603352,
               "measured_thickness": 4,
               "thickness_range": [
                 4,
                 6
               ],
-              "overlap_pixels": 0,
-              "outside_approved_shoulder_pixels": 0,
-              "clipped_weapon_pixels": 0,
-              "inner_tip_gap_px": 0
-            },
-            "shalamayne": {
-              "source": "shalamayne-r301-upper.png",
-              "sha256": "e4cd20ac30288a8a14b35ff3451964bfc37c6b3c0d10328640b60d79a98cb8a8",
-              "native_size": [
-                47,
-                5
-              ],
-              "uniform_scale": 0.06871345029239766,
-              "measured_thickness": 4,
-              "thickness_range": [
-                4,
-                6
-              ],
-              "overlap_pixels": 0,
+              "surround_overlap_pixels": 0,
               "outside_approved_shoulder_pixels": 0,
               "clipped_weapon_pixels": 0,
               "inner_tip_gap_px": 0
             }
           },
           "right": {
-            "doomhammer": {
-              "source": "doomhammer-lower.png",
-              "sha256": "a8f4952a5d37d4953bfdaf97816daf248754487a7aeb3efc5c6343a12b24fe80",
-              "native_size": [
-                53,
-                12
-              ],
-              "uniform_scale": 0.09869646182495345,
-              "measured_thickness": 4,
-              "thickness_range": [
-                4,
-                6
-              ],
-              "overlap_pixels": 0,
-              "outside_approved_shoulder_pixels": 0,
-              "clipped_weapon_pixels": 0,
-              "inner_tip_gap_px": 0
-            },
             "shalamayne": {
               "source": "shalamayne-r301-lower.png",
+              "transform": "flip-top-bottom",
               "sha256": "54b9102abc2685ee929b8f9d1ff92dd5f9fedce6981c4efa5a967df617f8afda",
               "native_size": [
-                45,
-                7
+                48,
+                8
               ],
-              "uniform_scale": 0.06578947368421052,
-              "measured_thickness": 4,
+              "uniform_scale": 0.07017543859649122,
+              "measured_thickness": 5,
               "thickness_range": [
                 4,
                 6
               ],
-              "overlap_pixels": 0,
+              "surround_overlap_pixels": 0,
               "outside_approved_shoulder_pixels": 0,
               "clipped_weapon_pixels": 0,
               "inner_tip_gap_px": 0
@@ -22993,74 +22928,40 @@
           "left": {
             "doomhammer": {
               "source": "doomhammer-upper.png",
+              "transform": "identity",
               "sha256": "eca24a9cafd4e47399da8d96ea478e0a1325261ab997cfc4721cd16adef54ff2",
               "native_size": [
-                111,
-                25
+                112,
+                26
               ],
-              "uniform_scale": 0.20670391061452514,
+              "uniform_scale": 0.2085661080074488,
               "measured_thickness": 7,
               "thickness_range": [
                 6,
                 8
               ],
-              "overlap_pixels": 0,
-              "outside_approved_shoulder_pixels": 0,
-              "clipped_weapon_pixels": 0,
-              "inner_tip_gap_px": 0
-            },
-            "shalamayne": {
-              "source": "shalamayne-r301-upper.png",
-              "sha256": "e4cd20ac30288a8a14b35ff3451964bfc37c6b3c0d10328640b60d79a98cb8a8",
-              "native_size": [
-                111,
-                13
-              ],
-              "uniform_scale": 0.16228070175438597,
-              "measured_thickness": 7,
-              "thickness_range": [
-                6,
-                8
-              ],
-              "overlap_pixels": 0,
+              "surround_overlap_pixels": 0,
               "outside_approved_shoulder_pixels": 0,
               "clipped_weapon_pixels": 0,
               "inner_tip_gap_px": 0
             }
           },
           "right": {
-            "doomhammer": {
-              "source": "doomhammer-lower.png",
-              "sha256": "a8f4952a5d37d4953bfdaf97816daf248754487a7aeb3efc5c6343a12b24fe80",
-              "native_size": [
-                111,
-                26
-              ],
-              "uniform_scale": 0.20670391061452514,
-              "measured_thickness": 7,
-              "thickness_range": [
-                6,
-                8
-              ],
-              "overlap_pixels": 0,
-              "outside_approved_shoulder_pixels": 0,
-              "clipped_weapon_pixels": 0,
-              "inner_tip_gap_px": 0
-            },
             "shalamayne": {
               "source": "shalamayne-r301-lower.png",
+              "transform": "flip-top-bottom",
               "sha256": "54b9102abc2685ee929b8f9d1ff92dd5f9fedce6981c4efa5a967df617f8afda",
               "native_size": [
-                111,
-                18
+                112,
+                19
               ],
-              "uniform_scale": 0.16228070175438597,
+              "uniform_scale": 0.16374269005847952,
               "measured_thickness": 7,
               "thickness_range": [
                 6,
                 8
               ],
-              "overlap_pixels": 0,
+              "surround_overlap_pixels": 0,
               "outside_approved_shoulder_pixels": 0,
               "clipped_weapon_pixels": 0,
               "inner_tip_gap_px": 0
@@ -23083,74 +22984,40 @@
           "left": {
             "doomhammer": {
               "source": "doomhammer-upper.png",
+              "transform": "identity",
               "sha256": "eca24a9cafd4e47399da8d96ea478e0a1325261ab997cfc4721cd16adef54ff2",
               "native_size": [
-                180,
+                181,
                 41
               ],
-              "uniform_scale": 0.33519553072625696,
+              "uniform_scale": 0.3370577281191806,
               "measured_thickness": 10,
               "thickness_range": [
                 8,
                 12
               ],
-              "overlap_pixels": 0,
-              "outside_approved_shoulder_pixels": 0,
-              "clipped_weapon_pixels": 0,
-              "inner_tip_gap_px": 0
-            },
-            "shalamayne": {
-              "source": "shalamayne-r301-upper.png",
-              "sha256": "e4cd20ac30288a8a14b35ff3451964bfc37c6b3c0d10328640b60d79a98cb8a8",
-              "native_size": [
-                180,
-                21
-              ],
-              "uniform_scale": 0.2631578947368421,
-              "measured_thickness": 10,
-              "thickness_range": [
-                8,
-                12
-              ],
-              "overlap_pixels": 0,
+              "surround_overlap_pixels": 0,
               "outside_approved_shoulder_pixels": 0,
               "clipped_weapon_pixels": 0,
               "inner_tip_gap_px": 0
             }
           },
           "right": {
-            "doomhammer": {
-              "source": "doomhammer-lower.png",
-              "sha256": "a8f4952a5d37d4953bfdaf97816daf248754487a7aeb3efc5c6343a12b24fe80",
-              "native_size": [
-                180,
-                42
-              ],
-              "uniform_scale": 0.33519553072625696,
-              "measured_thickness": 10,
-              "thickness_range": [
-                8,
-                12
-              ],
-              "overlap_pixels": 0,
-              "outside_approved_shoulder_pixels": 0,
-              "clipped_weapon_pixels": 0,
-              "inner_tip_gap_px": 0
-            },
             "shalamayne": {
               "source": "shalamayne-r301-lower.png",
+              "transform": "flip-top-bottom",
               "sha256": "54b9102abc2685ee929b8f9d1ff92dd5f9fedce6981c4efa5a967df617f8afda",
               "native_size": [
-                180,
+                181,
                 30
               ],
-              "uniform_scale": 0.2631578947368421,
-              "measured_thickness": 10,
+              "uniform_scale": 0.2646198830409357,
+              "measured_thickness": 11,
               "thickness_range": [
                 8,
                 12
               ],
-              "overlap_pixels": 0,
+              "surround_overlap_pixels": 0,
               "outside_approved_shoulder_pixels": 0,
               "clipped_weapon_pixels": 0,
               "inner_tip_gap_px": 0

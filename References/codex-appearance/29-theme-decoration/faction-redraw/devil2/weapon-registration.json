@@ -56,15 +56,15 @@
       "left": {
         "doomhammer": {
           "world_local_xy": [
-            4,
-            45
+            7,
+            46
           ],
           "native_half_size": [
-            51,
-            12
+            48,
+            11
           ],
-          "uniform_scale": 0.09497206703910614,
-          "sample_x": 27,
+          "uniform_scale": 0.0893854748603352,
+          "sample_x": 29,
           "sample_rows": [
             53,
             57
@@ -72,71 +72,31 @@
           "measured_thickness": 4,
           "source_half": "upper",
           "source": "doomhammer-upper.png",
+          "transform": "identity",
           "weapon_mask": "fhd-doomhammer-mask-left.png",
           "sha256": "eca24a9cafd4e47399da8d96ea478e0a1325261ab997cfc4721cd16adef54ff2"
-        },
-        "shalamayne": {
-          "world_local_xy": [
-            8,
-            59
-          ],
-          "native_half_size": [
-            47,
-            5
-          ],
-          "uniform_scale": 0.06871345029239766,
-          "sample_x": 30,
-          "sample_rows": [
-            60,
-            64
-          ],
-          "measured_thickness": 4,
-          "source_half": "upper",
-          "source": "shalamayne-r301-upper.png",
-          "weapon_mask": "fhd-shalamayne-mask-left.png",
-          "sha256": "e4cd20ac30288a8a14b35ff3451964bfc37c6b3c0d10328640b60d79a98cb8a8"
         }
       },
       "right": {
-        "doomhammer": {
-          "world_local_xy": [
-            0,
-            45
-          ],
-          "native_half_size": [
-            53,
-            12
-          ],
-          "uniform_scale": 0.09869646182495345,
-          "sample_x": 28,
-          "sample_rows": [
-            53,
-            57
-          ],
-          "measured_thickness": 4,
-          "source_half": "lower",
-          "source": "doomhammer-lower.png",
-          "weapon_mask": "fhd-doomhammer-mask-right.png",
-          "sha256": "a8f4952a5d37d4953bfdaf97816daf248754487a7aeb3efc5c6343a12b24fe80"
-        },
         "shalamayne": {
           "world_local_xy": [
             0,
-            57
+            49
           ],
           "native_half_size": [
-            45,
-            7
+            48,
+            8
           ],
-          "uniform_scale": 0.06578947368421052,
-          "sample_x": 24,
+          "uniform_scale": 0.07017543859649122,
+          "sample_x": 26,
           "sample_rows": [
-            60,
-            64
+            52,
+            57
           ],
-          "measured_thickness": 4,
+          "measured_thickness": 5,
           "source_half": "lower",
           "source": "shalamayne-r301-lower.png",
+          "transform": "flip-top-bottom",
           "weapon_mask": "fhd-shalamayne-mask-right.png",
           "sha256": "54b9102abc2685ee929b8f9d1ff92dd5f9fedce6981c4efa5a967df617f8afda"
         }
@@ -146,87 +106,47 @@
       "left": {
         "doomhammer": {
           "world_local_xy": [
-            118,
-            31
+            117,
+            38
           ],
           "native_half_size": [
-            111,
-            25
+            112,
+            26
           ],
-          "uniform_scale": 0.20670391061452514,
-          "sample_x": 170,
+          "uniform_scale": 0.2085661080074488,
+          "sample_x": 183,
           "sample_rows": [
-            49,
-            56
+            57,
+            64
           ],
           "measured_thickness": 7,
           "source_half": "upper",
           "source": "doomhammer-upper.png",
+          "transform": "identity",
           "weapon_mask": "qhd-doomhammer-mask-left.png",
           "sha256": "eca24a9cafd4e47399da8d96ea478e0a1325261ab997cfc4721cd16adef54ff2"
-        },
-        "shalamayne": {
-          "world_local_xy": [
-            118,
-            63
-          ],
-          "native_half_size": [
-            111,
-            13
-          ],
-          "uniform_scale": 0.16228070175438597,
-          "sample_x": 169,
-          "sample_rows": [
-            68,
-            75
-          ],
-          "measured_thickness": 7,
-          "source_half": "upper",
-          "source": "shalamayne-r301-upper.png",
-          "weapon_mask": "qhd-shalamayne-mask-left.png",
-          "sha256": "e4cd20ac30288a8a14b35ff3451964bfc37c6b3c0d10328640b60d79a98cb8a8"
         }
       },
       "right": {
-        "doomhammer": {
-          "world_local_xy": [
-            0,
-            31
-          ],
-          "native_half_size": [
-            111,
-            26
-          ],
-          "uniform_scale": 0.20670391061452514,
-          "sample_x": 58,
-          "sample_rows": [
-            50,
-            57
-          ],
-          "measured_thickness": 7,
-          "source_half": "lower",
-          "source": "doomhammer-lower.png",
-          "weapon_mask": "qhd-doomhammer-mask-right.png",
-          "sha256": "a8f4952a5d37d4953bfdaf97816daf248754487a7aeb3efc5c6343a12b24fe80"
-        },
         "shalamayne": {
           "world_local_xy": [
             0,
-            58
+            45
           ],
           "native_half_size": [
-            111,
-            18
+            112,
+            19
           ],
-          "uniform_scale": 0.16228070175438597,
+          "uniform_scale": 0.16374269005847952,
           "sample_x": 55,
           "sample_rows": [
-            64,
-            71
+            51,
+            58
           ],
           "measured_thickness": 7,
           "source_half": "lower",
           "source": "shalamayne-r301-lower.png",
+          "transform": "flip-top-bottom",
           "weapon_mask": "qhd-shalamayne-mask-right.png",
           "sha256": "54b9102abc2685ee929b8f9d1ff92dd5f9fedce6981c4efa5a967df617f8afda"
         }
@@ -236,87 +156,47 @@
       "left": {
         "doomhammer": {
           "world_local_xy": [
-            253,
-            34
+            252,
+            51
           ],
           "native_half_size": [
-            180,
+            181,
             41
           ],
-          "uniform_scale": 0.33519553072625696,
-          "sample_x": 359,
+          "uniform_scale": 0.3370577281191806,
+          "sample_x": 358,
           "sample_rows": [
-            65,
-            75
+            82,
+            92
           ],
           "measured_thickness": 10,
           "source_half": "upper",
           "source": "doomhammer-upper.png",
+          "transform": "identity",
           "weapon_mask": "uhd-doomhammer-mask-left.png",
           "sha256": "eca24a9cafd4e47399da8d96ea478e0a1325261ab997cfc4721cd16adef54ff2"
-        },
-        "shalamayne": {
-          "world_local_xy": [
-            253,
-            87
-          ],
-          "native_half_size": [
-            180,
-            21
-          ],
-          "uniform_scale": 0.2631578947368421,
-          "sample_x": 335,
-          "sample_rows": [
-            96,
-            106
-          ],
-          "measured_thickness": 10,
-          "source_half": "upper",
-          "source": "shalamayne-r301-upper.png",
-          "weapon_mask": "uhd-shalamayne-mask-left.png",
-          "sha256": "e4cd20ac30288a8a14b35ff3451964bfc37c6b3c0d10328640b60d79a98cb8a8"
         }
       },
       "right": {
-        "doomhammer": {
-          "world_local_xy": [
-            0,
-            35
-          ],
-          "native_half_size": [
-            180,
-            42
-          ],
-          "uniform_scale": 0.33519553072625696,
-          "sample_x": 74,
-          "sample_rows": [
-            67,
-            77
-          ],
-          "measured_thickness": 10,
-          "source_half": "lower",
-          "source": "doomhammer-lower.png",
-          "weapon_mask": "uhd-doomhammer-mask-right.png",
-          "sha256": "a8f4952a5d37d4953bfdaf97816daf248754487a7aeb3efc5c6343a12b24fe80"
-        },
         "shalamayne": {
           "world_local_xy": [
             0,
-            78
+            62
           ],
           "native_half_size": [
-            180,
+            181,
             30
           ],
-          "uniform_scale": 0.2631578947368421,
-          "sample_x": 76,
+          "uniform_scale": 0.2646198830409357,
+          "sample_x": 89,
           "sample_rows": [
-            90,
-            100
+            72,
+            83
           ],
-          "measured_thickness": 10,
+          "measured_thickness": 11,
           "source_half": "lower",
           "source": "shalamayne-r301-lower.png",
+          "transform": "flip-top-bottom",
           "weapon_mask": "uhd-shalamayne-mask-right.png",
           "sha256": "54b9102abc2685ee929b8f9d1ff92dd5f9fedce6981c4efa5a967df617f8afda"
         }

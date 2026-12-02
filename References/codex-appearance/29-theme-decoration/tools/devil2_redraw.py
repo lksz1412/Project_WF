@@ -1,14 +1,14 @@
-"""Fit the four captured weapon halves inside the approved Devil shoulders."""
+"""Fit Doomhammer on the left Devil shoulder and Shalamayne on the right."""
 import copy
 import hashlib
 import json
 import subprocess
 
 import numpy as np
-from PIL import Image, ImageChops
+from PIL import Image
 from chat_top_rail import extend
 
-from split_weapon_redraw import oriented_half, load_weapon, WEAPONS
+from split_weapon_redraw import load_weapon, WEAPONS
 from native_redraw import HERE, ROOT, GEOM, CAPTURE, actual_parts, capture, previews, save_image, write, write_json, runtime
 
 REVISION = "d4bcae92"
@@ -50,26 +50,29 @@ def native_support(preset, original, joins):
     return canvas, placed
 
 
-def inlay_options(source, name, side, preset, support):
+def fit_inlay(source, name, side, preset, support):
     """Fit the original half at the inner edge of the actual painted shoulder."""
     window_h, window_w = support.shape
     lower, upper = THICKNESS[preset]
     goal = {"fhd": 48, "qhd": 112, "uhd": 181}[preset]
-    options = []
-    for width in range(max(24, round(goal*.65)), round(goal*1.5)+1, 2):
+    g = GEOM[preset]
+    rail_y = int(g["ribbon"][1] - g["desired_surround_outer"][1])
+    widths = range(max(24, round(goal*.65)), round(goal*1.5)+1)
+    for width in sorted(widths, key=lambda w: abs(w-goal)):
         scale = width/source.width
         size = (width, max(1, round(source.height*scale)))
         fitted = source.resize(size, Image.Resampling.LANCZOS)
         x0, _, x1, _ = fitted.getchannel("A").getbbox()
+        if x1-x0 > window_w:
+            continue
         x = window_w-x1 if side == "left" else -x0
-        lo, hi = max(0,-x), min(width, window_w-x)
-        local_x = x+lo
-        art = fitted.crop((lo,0,hi,size[1]))
+        local_x = x+x0
+        art = fitted.crop((x0,0,x1,size[1]))
         a = np.asarray(art)[:,:,3]
         opaque = a>=128
         samples = []
         for col in range(art.width):
-            from_outside = (col+lo)/width if side=="left" else 1-(col+lo)/width
+            from_outside = (col+x0)/width if side=="left" else 1-(col+x0)/width
             if not .12 < from_outside < (.65 if name=="doomhammer" else .58):
                 continue
             indices = np.flatnonzero(opaque[:,col])
@@ -80,83 +83,50 @@ def inlay_options(source, name, side, preset, support):
             continue
         _,_,sx,sy0,sy1=min(samples)
         solid = a>0
-        for y in range(window_h-art.height+1):
+        rows = range(window_h-art.height+1)
+        for y in sorted(rows, key=lambda row: abs(row+art.height-rail_y)):
             available = support[y:y+art.height,local_x:local_x+art.width]
-            if np.any(solid & (available==0)):
+            if np.any(solid & (available<230)):
                 continue
-            score = abs(width-goal)/goal + 2*(1-art.width/width)
-            options.append((score, y, local_x, art, dict(
-                world_local_xy=[x,y], native_half_size=list(size), uniform_scale=scale,
-                sample_x=local_x+sx, sample_rows=[y+sy0,y+sy1],
-                measured_thickness=sy1-sy0, source_half="upper" if side=="left" else "lower")))
-    return sorted(options, key=lambda v: v[0])
+            facts = dict(world_local_xy=[x,y], native_half_size=list(size), uniform_scale=scale,
+                         sample_x=local_x+sx, sample_rows=[y+sy0,y+sy1],
+                         measured_thickness=sy1-sy0, source_half="upper" if side=="left" else "lower")
+            return (local_x, y), art, facts
+    raise ValueError(f"{preset} {side}: {name} does not fit the approved Devil shoulder")
 
 
-def sword_halves():
+def shoulder_weapons():
+    _, hammer = load_weapon("horde")
+    hammer_path = WEAPONS / hammer["source_record"]["upper"]
     whole, source = load_weapon("alliance")
     record = source["source_record"]["r301"]
     level = whole.rotate(record["level_angle_degrees"], Image.Resampling.BICUBIC, expand=True)
-    cut = record["cut_y"]
-    result = {}
-    for side, half, rows, flip in (
-        ("left", "upper", (0, cut), Image.Transpose.FLIP_LEFT_RIGHT),
-        ("right", "lower", (cut, level.height), Image.Transpose.FLIP_TOP_BOTTOM),
-    ):
-        item = record["cutouts"][half]
-        path = WEAPONS/item["file"]
-        image = read_image(path)
-        expected = level.crop((0, rows[0], level.width, rows[1]))
-        if hashlib.sha256(path.read_bytes()).hexdigest() != item["sha256"] or image.size != expected.size or image.tobytes() != expected.tobytes():
-            raise ValueError(f"Levelled Shalamayne cut-out differs from the registered capture: {path.name}")
-        result[side] = image.transpose(flip), path.name
-    return result
+    lower = record["cutouts"]["lower"]
+    sword_path = WEAPONS / lower["file"]
+    sword = read_image(sword_path)
+    expected = level.crop((0, record["cut_y"], level.width, level.height))
+    if (hashlib.sha256(sword_path.read_bytes()).hexdigest() != lower["sha256"]
+            or sword.size != expected.size or sword.tobytes() != expected.tobytes()):
+        raise ValueError(f"Levelled Shalamayne cut-out differs from the registered capture: {sword_path.name}")
+    return {
+        "left": ("doomhammer", hammer_path, "identity", read_image(hammer_path)),
+        "right": ("shalamayne", sword_path, "flip-top-bottom", sword.transpose(Image.Transpose.FLIP_TOP_BOTTOM)),
+    }
 
 
-def captured_inlays(preset, side, base, support, swords):
-    names = ("doomhammer","shalamayne")
-    half = "upper" if side == "left" else "lower"
-    inputs = {"doomhammer": (oriented_half("doomhammer",side), f"doomhammer-{half}.png"),
-              "shalamayne": swords[side]}
-    lists = [inlay_options(inputs[name][0],name,side,preset,support) for name in names]
-    best = None
-    for hammer in lists[0]:
-        if best and hammer[0]>best[0][0]:
-            break
-        for sword in lists[1]:
-            cost=hammer[0]+sword[0]
-            if best and cost>best[0][0]:
-                break
-            _,hy,hx,him,_=hammer
-            _,sy,sx,sim,_=sword
-            left,top=max(hx,sx),max(hy,sy)
-            right,bottom=min(hx+him.width,sx+sim.width),min(hy+him.height,sy+sim.height)
-            if left<right and top<bottom:
-                ha=np.asarray(him)[top-hy:bottom-hy,left-hx:right-hx,3]
-                sa=np.asarray(sim)[top-sy:bottom-sy,left-sx:right-sx,3]
-                if np.any((ha>0)&(sa>0)):
-                    continue
-            score=(cost, hy>=sy, -abs((hy+him.height/2)-(sy+sim.height/2)), -sy)
-            if best is None or score<best[0]:
-                best=(score,(hammer,sword))
-    if best is None:
-        raise ValueError(f"{preset} {side}: two disjoint captured halves do not fit the approved support")
-    decorated=base.copy()
-    union=Image.new("L",base.size)
-    measurements={}
-    for name, option in zip(names,best[1]):
-        _,y,x,art,facts=option
-        decorated.alpha_composite(art,(x,y))
-        mask=Image.new("L",base.size)
-        mask.paste(art.getchannel("A"),(x,y))
-        layer_name=f"{preset}-{name}-mask-{side}.png"
-        save_image(OUT/layer_name,mask)
-        union=ImageChops.lighter(union,mask)
-        filename = inputs[name][1]
-        facts.update(source=filename, weapon_mask=layer_name,
-                     sha256=hashlib.sha256((WEAPONS/filename).read_bytes()).hexdigest())
-        measurements[name]=facts
-    save_image(OUT/f"{preset}-weapon-mask-{side}.png",union)
-    return decorated, measurements
+def captured_inlay(preset, side, base, support, weapon):
+    name, path, transform, source = weapon
+    xy, art, facts = fit_inlay(source, name, side, preset, support)
+    decorated = base.copy()
+    decorated.alpha_composite(art, xy)
+    mask = Image.new("L", base.size)
+    mask.paste(art.getchannel("A"), xy)
+    layer_name = f"{preset}-{name}-mask-{side}.png"
+    save_image(OUT/layer_name, mask)
+    save_image(OUT/f"{preset}-weapon-mask-{side}.png", mask)
+    facts.update(source=path.name, transform=transform, weapon_mask=layer_name,
+                 sha256=hashlib.sha256(path.read_bytes()).hexdigest())
+    return decorated, {name: facts}
 
 
 def build():
@@ -166,8 +136,7 @@ def build():
     records=json.loads((HERE/"devil-redraw/sources.json").read_text(encoding="utf8"))
     proof={"approved_revision":REVISION,"layout_theme":"devil","staged_parts":{},"presets":{}}
     proof["proposals"] = {}
-    load_weapon("horde")
-    swords = sword_halves()
+    weapons = shoulder_weapons()
     for preset in PRESETS:
         folder=runtime.APPEARANCE/f"Themes/devil/Parts/{preset}"
         targets=sorted(folder.glob("*.tga"))
@@ -194,7 +163,7 @@ def build():
             full.alpha_composite(base)
             tile = read_image(folder/"surround_edge_bottom.tga")
             rail_base = extend(base, (ox, y1), g, tile)
-            decorated, facts = captured_inlays(preset, side, rail_base, np.asarray(full)[:,:,3], swords)
+            decorated, facts = captured_inlay(preset, side, rail_base, np.asarray(full)[:,:,3], weapons[side])
             proof["presets"][preset][side]=facts
             for name,box,original in tiles:
                 cropped=decorated.crop(box)
@@ -233,7 +202,9 @@ def build():
     background=capture(CAPTURE)
     for preset in PRESETS:
         previews("devil2",preset,entries[preset],OUT,background,appearance_root=STAGE,layout_theme="devil")
-    print("STAGED devil2 parts=48 native_ornaments=6 captured_halves=12")
+        (OUT/f"{preset}-shalamayne-mask-left.png").unlink(missing_ok=True)
+        (OUT/f"{preset}-doomhammer-mask-right.png").unlink(missing_ok=True)
+    print("STAGED devil2 parts=48 native_ornaments=6 captured_halves=6")
 
 
 if __name__=="__main__":
