@@ -18,3 +18,6 @@ First line: theme · structure PASS/FAIL · identity yes/borderline/no · counts
 
 ## Boundaries
 Review B (bada-b-auditor), read only, no edits/commits/deletes anywhere; scratch in a new folder. Norm `C:/Users/lksz1/.claude/BADA_HUB/feedback_chunked_review.md`.
+
+## Added after R303/R304 (user caught a border step the master missed)
+5. Seams and row consistency — for every horizontal border run (chat top band: band_cap_left | band_fill | band_cap_right; deck; surround edges and corners) and every resolution: compare the row profile (luminance per row of the inner-edge column of each piece vs the first column of the next piece) and report any row offset or thickness difference ≥ 1 px with x position. Also scan the full width of each gameplay sample at 1:1 in windows (no gaps) and list every visible step, thickness change, missing line or mismatched pixel scale. A theme with any step or thickness mismatch is not shown to the user.
