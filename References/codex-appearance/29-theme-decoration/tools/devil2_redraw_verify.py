@@ -150,7 +150,8 @@ def extra_checks(checks, geometry, fingerprints):
                 for name in ("doomhammer","shalamayne"):
                     facts = record[name]
                     half = "upper" if left else "lower"
-                    source_path = HERE/"Codex/weapons"/f"{name}-{half}.png"
+                    basename = "shalamayne-r301" if name == "shalamayne" else name
+                    source_path = HERE/"Codex/weapons"/f"{basename}-{half}.png"
                     source = image_bytes(source_path.read_bytes())
                     if name=="shalamayne":
                         source = source.transpose(Image.Transpose.FLIP_LEFT_RIGHT if left else Image.Transpose.FLIP_TOP_BOTTOM)

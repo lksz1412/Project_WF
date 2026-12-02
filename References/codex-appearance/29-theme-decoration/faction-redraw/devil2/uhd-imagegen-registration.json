@@ -1,0 +1,73 @@
+{
+  "preset": "uhd",
+  "source": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\artwork\\faction-redraw\\devil2\\round1-uhd-paint.png",
+  "source_sha256": "fb24a0086d4088a1533f1f42d5d8d82d5b9fa66f8b1966986a1de16c34caffd5",
+  "raw_source_size": [
+    2172,
+    724
+  ],
+  "method": "original-ImageGen-atlas-extraction",
+  "cells": {
+    "left": {
+      "source_box": [
+        212,
+        48,
+        1940,
+        336
+      ],
+      "component_box": [
+        214,
+        50,
+        1938,
+        334
+      ],
+      "component_id": 0,
+      "component_pixels": 149085,
+      "size": [
+        1728,
+        288
+      ],
+      "mapping_region": [
+        0,
+        0,
+        2172,
+        371
+      ],
+      "core_alpha_threshold": 200,
+      "antialias_margin": 2,
+      "isolated_component": true
+    },
+    "right": {
+      "source_box": [
+        186,
+        406,
+        1970,
+        672
+      ],
+      "component_box": [
+        188,
+        408,
+        1968,
+        670
+      ],
+      "component_id": 1,
+      "component_pixels": 113361,
+      "size": [
+        1784,
+        266
+      ],
+      "mapping_region": [
+        0,
+        371,
+        2172,
+        724
+      ],
+      "core_alpha_threshold": 200,
+      "antialias_margin": 2,
+      "isolated_component": true
+    }
+  },
+  "operations": [],
+  "layout": "two-shoulders-stacked-full-width-rows",
+  "row_separator_y": 371
+}

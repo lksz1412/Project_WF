@@ -1,0 +1,123 @@
+{
+  "active_set": "review-round-2-captured-weapons",
+  "review-round-1": {
+    "method": "ImageGen sketch-to-render, one original transparent atlas per preset",
+    "geometry_revision": "9313a13a",
+    "layout_manifest": "../../../geometry.json",
+    "presets": {
+      "fhd": {
+        "preset": "fhd",
+        "tool": "ImageGen",
+        "method": "sketch-to-render",
+        "prompt": "Use case: sketch-to-render. A SMALL PIXEL-SIZE GAME ITEM atlas for full-HD 1920x1080 physical pixels. Two separate expressive, heavily foreshortened miniatures, stout and readable at just 35–45px width in the shipped game. Not a full-length weapon display. Use the gray guide for the two opposite positions. Top row: an ancient stubby hand-painted rune warhammer pointing RIGHT, short stout leather-covered grip stretching to the LEFT, dark squared stone/steel head. Bottom row: a compactly foreshortened and quite broad silver king's sword pointing RIGHT, gold winged crossguard at left on a dark navy hilt. Paint them as two game inventory icons laid ALMOST HORIZONTALLY, with a very slight opposite slope, one weapon per row on transparent RGBA. Render both weapon objects only. Crucial proportions: each complete item is about 32–44 units long; through its central middle the hammer's HANDLE must itself be 5 units thick and the sword's silver BLADE 5 units thick. The grip is almost 1/7 of the whole hammer's length, and the blade is around 1/8 of the entire sword's length across its width. Top hammer head about 13 units high, short handle of approx 24 units. Bottom blade itself is correct with short broad foreshortening and the whole sword is 39 long. Rich hand-painted dark stone, worn facets, restrained edged highlights and old leather. Reference 2 is a macro signifying hand-painted material quality, not a subject to include. Depict two isolated independent objects in the center of their own rows, with substantial empty margins between, a genuine transparent background, no UI panels, shadows, text or lettering.",
+        "transparent_background": true,
+        "referenced_image_paths": [
+          "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/artwork/faction-redraw/devil2/round1-fhd-weapon-guide.png",
+          "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/artwork/faction-redraw/alliance/round1-silver-leaf-material.png"
+        ],
+        "generated_file": "exec-91e07bf2-8573-4d8a-80b6-4aa7e98af9b3.png",
+        "paint": "round1-fhd-paint.png",
+        "sha256": "072948a4c9e8cffb5858437c287b4ae8de5537d67ffafa4f242af2dd5102b6a5",
+        "reference_sha256": [
+          "d2ba84f9063a1f9f9a1215c49a5b75da3276e352ce0e6c50a3d1a955eaebedb5",
+          "32e3ce7d87735f9ea96a321325678f151576796b99bfea1d2f0f87481c958960"
+        ]
+      },
+      "qhd": {
+        "preset": "qhd",
+        "tool": "ImageGen",
+        "method": "sketch-to-render",
+        "prompt": "Use case: sketch-to-render. Two isolated small decorative weapon inlays to rest within the approved grayscale HUD shoulder silhouettes (image 1), one per horizontal row. Deliver the WEAPONS ALONE on fully transparent alpha, so they can be overlaid onto the existing untouched black iron shoulder plates. Do not draw a backplate, rail, socket, HUD, or gray silhouette. Top row: one squat-faced two-handed war hammer, charcoal stone-like steel rectangular runic head on the RIGHT, leather-wrapped brown handle extending left/toe and slightly downward as it goes left. Lower row: ONE long straight slim silver king's longsword, small winged gold crossguard and navy-wrapped hilt on the LEFT, the blade points RIGHT and almost horizontally down, thin engraved gold decoration. Focal details deep and legible in a fantasy video-game. Match the hand-rendered finish seen in upper hammer style (image 2) and lower sword style (image 3) only; these are a MINIATURE variant on the Devil theme, slightly diagonal, no cloth or banners, no giant fittings. Two separate single objects: one hammer above one sword. Center each object in a generous empty row so there is clear alpha between them. QHD independently painted source. Grip/blade read at 6–8 physical pixels in this native UI. Do not include cast shadows outside the two objects. Worn steel glints, relief shadows, original game-prop design, natural colors. Only two weapons on true transparent RGBA, no letters, labels or background.",
+        "transparent_background": true,
+        "referenced_image_paths": [
+          "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/artwork/faction-redraw/devil2/round1-qhd-weapon-guide.png",
+          "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/faction-redraw/horde/uhd-corner-left-1x.png",
+          "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/faction-redraw/alliance/uhd-corner-right-1x.png"
+        ],
+        "generated_file": "exec-c6d6471c-a996-4609-a3ba-a078e34e15c4.png",
+        "paint": "round1-qhd-paint.png",
+        "sha256": "f9c4f58f4598b5a02239d06361cbd50e425ae1b845be1c5509727058d67e1da0",
+        "reference_sha256": [
+          "2a5aa67005e57f29470b4f427dc8cae13b681fc50e016935ba3170eb8001ca41",
+          "bfda0c7623b18a6167bbcee896b93c9b5cf909270ef7703fc447fb5f6324459f",
+          "9f635dc53a8b09defc59641d1be41b2cef46f7be13107f1efc1c2021e8440bfd"
+        ]
+      },
+      "uhd": {
+        "preset": "uhd",
+        "tool": "ImageGen",
+        "method": "sketch-to-render",
+        "prompt": "Use case: sketch-to-render. Two isolated small decorative weapon inlays to rest within the approved grayscale HUD shoulder silhouettes (image 1), one per horizontal row. Deliver the WEAPONS ALONE on fully transparent alpha, so they can be overlaid onto the existing untouched black iron shoulder plates. Do not draw a backplate, rail, socket, HUD, or gray silhouette. Top row: one squat-faced two-handed war hammer, charcoal stone-like steel rectangular runic head on the RIGHT, leather-wrapped brown handle extending left/toe and slightly downward as it goes left. Lower row: ONE long straight slim silver king's longsword, small winged gold crossguard and navy-wrapped hilt on the LEFT, the blade points RIGHT and almost horizontally down, thin engraved gold decoration. Focal details deep and legible in a fantasy video-game. Match the hand-rendered finish seen in upper hammer style (image 2) and lower sword style (image 3) only; these are a MINIATURE variant on the Devil theme, slightly diagonal, no cloth or banners, no giant fittings. Two separate single objects: one hammer above one sword. Center each object in a generous empty row so there is clear alpha between them. UHD independently painted source. Grip/blade read at 8–12 physical pixels in this native UI. Do not include cast shadows outside the two objects. Worn steel glints, relief shadows, original game-prop design, natural colors. Only two weapons on true transparent RGBA, no letters, labels or background.",
+        "transparent_background": true,
+        "referenced_image_paths": [
+          "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/artwork/faction-redraw/devil2/round1-uhd-weapon-guide.png",
+          "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/faction-redraw/horde/uhd-corner-left-1x.png",
+          "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/faction-redraw/alliance/uhd-corner-right-1x.png"
+        ],
+        "generated_file": "exec-de4f3d55-ce05-45ee-b219-5daf63833462.png",
+        "paint": "round1-uhd-paint.png",
+        "sha256": "fb24a0086d4088a1533f1f42d5d8d82d5b9fa66f8b1966986a1de16c34caffd5",
+        "reference_sha256": [
+          "69259bda79548b375bb0029d0c4f452fd4e9ee9a039b33a5574c35ff327bac45",
+          "bfda0c7623b18a6167bbcee896b93c9b5cf909270ef7703fc447fb5f6324459f",
+          "9f635dc53a8b09defc59641d1be41b2cef46f7be13107f1efc1c2021e8440bfd"
+        ]
+      }
+    }
+  },
+  "review-round-2-captured-weapons": {
+    "method": "Approved Devil ImageGen shoulder/Parts retained. Ornament artwork is the exact alpha cut-out from the two specified captures. The approved base prompt set contains the original stencils, references and full prompts.",
+    "geometry_revision": "9313a13a",
+    "approved_base_revision": "d4bcae92",
+    "approved_base_prompt_set": "References/codex-appearance/29-theme-decoration/artwork/devil-redraw/prompt-set.json",
+    "approved_base_prompt_sha256": "5d2d1a8a23a578e601769846b80730b0ddb701ca5318ed3181ce1a96dce025f7",
+    "base_paintings": {
+      "fhd": {
+        "source": "References/codex-appearance/29-theme-decoration/artwork/devil-redraw/fhd-paint.png",
+        "sha256": "7fa0c0131a7995cf54c83cd03e3e53c859566294902eef7f05d8203e34007a3d"
+      },
+      "qhd": {
+        "source": "References/codex-appearance/29-theme-decoration/artwork/devil-redraw/qhd-paint.png",
+        "sha256": "f31a8240b71eb215f25f62a7583c76e5ae0197eaf8727040e98e597d9f85636d"
+      },
+      "uhd": {
+        "source": "References/codex-appearance/29-theme-decoration/artwork/devil-redraw/uhd-paint.png",
+        "sha256": "f36bf040bb52908e10e74f207485e0a564074b877db202b3ef4e27a1f1f0d9b1"
+      }
+    },
+    "weapon_registration": "References/codex-appearance/29-theme-decoration/Codex/weapons/registration.json",
+    "registration_sha256": "e97ff441dadcaed19bb0a8501716e8aad7f90cdc55660d1406f44dd77149403a",
+    "source_jpeg_sha256": {
+      "doomhammer": "10110f5afed9e45ee58ad196f8e66af2b2f9f9956dcb55dd24e4351cdf0fdf5c",
+      "shalamayne": "18cac552e3cf5838089973634a8260bc82483d0f3ae8e06767d93b963dddd723"
+    },
+    "previous_artwork": "review-round-1 original drawings retained as historical sources; they are not used in this build"
+  },
+  "small_shalamayne": {
+    "orientation_degrees": -0.801582316409542,
+    "cut_y": 80,
+    "halves": {
+      "upper": {
+        "file": "shalamayne-r301-upper.png",
+        "sha256": "e4cd20ac30288a8a14b35ff3451964bfc37c6b3c0d10328640b60d79a98cb8a8",
+        "size": [
+          684,
+          80
+        ]
+      },
+      "lower": {
+        "file": "shalamayne-r301-lower.png",
+        "sha256": "54b9102abc2685ee929b8f9d1ff92dd5f9fedce6981c4efa5a967df617f8afda",
+        "size": [
+          684,
+          113
+        ]
+      }
+    },
+    "registration_sha256": "7215258d43849731500946f675fd566139c0eb44c7c5cc7074a4b01e4b80ac46",
+    "left": "upper, flipped horizontally",
+    "right": "lower, flipped vertically",
+    "scale": "uniform",
+    "replay": "faction-redraw/devil2/weapon-registration.json"
+  }
+}

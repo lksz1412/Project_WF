@@ -92,9 +92,32 @@ def inlay_options(source, name, side, preset, support):
     return sorted(options, key=lambda v: v[0])
 
 
-def captured_inlays(preset, side, base, support):
+def sword_halves():
+    whole, source = load_weapon("alliance")
+    record = source["source_record"]["r301"]
+    level = whole.rotate(record["level_angle_degrees"], Image.Resampling.BICUBIC, expand=True)
+    cut = record["cut_y"]
+    result = {}
+    for side, half, rows, flip in (
+        ("left", "upper", (0, cut), Image.Transpose.FLIP_LEFT_RIGHT),
+        ("right", "lower", (cut, level.height), Image.Transpose.FLIP_TOP_BOTTOM),
+    ):
+        item = record["cutouts"][half]
+        path = WEAPONS/item["file"]
+        image = read_image(path)
+        expected = level.crop((0, rows[0], level.width, rows[1]))
+        if hashlib.sha256(path.read_bytes()).hexdigest() != item["sha256"] or image.size != expected.size or image.tobytes() != expected.tobytes():
+            raise ValueError(f"Levelled Shalamayne cut-out differs from the registered capture: {path.name}")
+        result[side] = image.transpose(flip), path.name
+    return result
+
+
+def captured_inlays(preset, side, base, support, swords):
     names = ("doomhammer","shalamayne")
-    lists = [inlay_options(oriented_half(name,side),name,side,preset,support) for name in names]
+    half = "upper" if side == "left" else "lower"
+    inputs = {"doomhammer": (oriented_half("doomhammer",side), f"doomhammer-{half}.png"),
+              "shalamayne": swords[side]}
+    lists = [inlay_options(inputs[name][0],name,side,preset,support) for name in names]
     best = None
     for hammer in lists[0]:
         if best and hammer[0]>best[0][0]:
@@ -128,8 +151,9 @@ def captured_inlays(preset, side, base, support):
         layer_name=f"{preset}-{name}-mask-{side}.png"
         save_image(OUT/layer_name,mask)
         union=ImageChops.lighter(union,mask)
-        facts.update(source=f"{name}-{facts['source_half']}.png", weapon_mask=layer_name,
-                     sha256=hashlib.sha256((WEAPONS/f"{name}-{facts['source_half']}.png").read_bytes()).hexdigest())
+        filename = inputs[name][1]
+        facts.update(source=filename, weapon_mask=layer_name,
+                     sha256=hashlib.sha256((WEAPONS/filename).read_bytes()).hexdigest())
         measurements[name]=facts
     save_image(OUT/f"{preset}-weapon-mask-{side}.png",union)
     return decorated, measurements
@@ -142,8 +166,8 @@ def build():
     records=json.loads((HERE/"devil-redraw/sources.json").read_text(encoding="utf8"))
     proof={"approved_revision":REVISION,"layout_theme":"devil","staged_parts":{},"presets":{}}
     proof["proposals"] = {}
-    for faction in ("horde","alliance"):
-        load_weapon(faction)
+    load_weapon("horde")
+    swords = sword_halves()
     for preset in PRESETS:
         folder=runtime.APPEARANCE/f"Themes/devil/Parts/{preset}"
         targets=sorted(folder.glob("*.tga"))
@@ -170,7 +194,7 @@ def build():
             full.alpha_composite(base)
             tile = read_image(folder/"surround_edge_bottom.tga")
             rail_base = extend(base, (ox, y1), g, tile)
-            decorated, facts = captured_inlays(preset, side, rail_base, np.asarray(full)[:,:,3])
+            decorated, facts = captured_inlays(preset, side, rail_base, np.asarray(full)[:,:,3], swords)
             proof["presets"][preset][side]=facts
             for name,box,original in tiles:
                 cropped=decorated.crop(box)

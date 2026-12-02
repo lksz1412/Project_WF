@@ -1,0 +1,365 @@
+{
+  "approved_revision": "d4bcae92",
+  "layout_theme": "devil",
+  "staged_parts": {
+    "fhd/band_cap_left.tga": "a943d54a593b5d2892c5546d0a09160b023a3203b72f031c918f82e375f1c012",
+    "fhd/band_cap_right.tga": "14fe9fb6c2cecd96ac372eb0a89bd34738a13f57597653842207e44506e353ef",
+    "fhd/band_fill.tga": "b7eab0e7054e734ca83b91769b8fa0cd0a3a72101adc6280e90b062faa7475a1",
+    "fhd/deck_cap_left.tga": "a0850326c430627c5fed8063e97bced68d11122831845401c408561d9a2391f8",
+    "fhd/deck_cap_right.tga": "135910a52df11feb825f27f3f7d1ab259aeae6f44c84f0cce70f25d1b0e5020b",
+    "fhd/deck_fill.tga": "732da8d2692253a508dcb8a43674165c7053d83519048feadb609885066a020d",
+    "fhd/deck_joint.tga": "3cd298f7005264bcf578199722cfc3febae32a2a81c81a3ab9c81821d77965f3",
+    "fhd/rivet.tga": "ec6ac03031aaded49e635ba735b69bfa4aa5092aed0e0b275f30ddc0b08f0443",
+    "fhd/surround_corner_bl.tga": "175648607f88c98e7e08e3ab90be74b58f0b3350ff066959bcf999782793c831",
+    "fhd/surround_corner_br.tga": "38328ceb10d0d8968376f9ed3e79e7b4a866b903fc7c82d7acaeb131a7b2d18a",
+    "fhd/surround_corner_tl.tga": "f5806697eed5d7385fa52a84f4f868161371ceeeff5c58eabe08b947e6138a6c",
+    "fhd/surround_corner_tr.tga": "ada4c2e991cb6860d5e53bf2831981e1901d2ce8404cfbf0589c9b915ed0fb40",
+    "fhd/surround_edge_bottom.tga": "52c1179002c580411ac178995ef82686898576895fcd0d4254c9f8f403d1a5b1",
+    "fhd/surround_edge_left.tga": "7d3f6afa4cccc7e2577ac96073c0f30ceed6a92debda7ac3a36ffd496d69e0c3",
+    "fhd/surround_edge_right.tga": "693b2007e96380839402e103bde9812e0699f3eb342e62ff6ef0cb74830b126f",
+    "fhd/surround_edge_top.tga": "0a4c5584fd5eda9ef8447221a68f1ad8c56d25748a2e1b0181faf8faa8a4725d",
+    "qhd/band_cap_left.tga": "6aa4dc7dcd3657eeb3f7ff59939acb4cfd2f3b32f28a9178b956ba7cfa04688f",
+    "qhd/band_cap_right.tga": "802664668974fd00b14cc851e09779507af98db08e48795ea59e0929307654be",
+    "qhd/band_fill.tga": "645ddd897edffb0497aa29636a093208052fbdc58f4cb3ac2b557a5d23e5e154",
+    "qhd/deck_cap_left.tga": "9befc2c9e11a2d30c0d662676415ef52587194a8c0c650ba5fb0fdf77185d106",
+    "qhd/deck_cap_right.tga": "80e8f67d7ae06e2866898635aaf17adf9b4c1ad41845b8a5e0fb1e5be6d21178",
+    "qhd/deck_fill.tga": "535ad53677e4df8ac92b2683c4d9373adacc3fbd7303f0191407b90916732bc5",
+    "qhd/deck_joint.tga": "fa42f4fac87d192cd6c65d0ab948fdb93b2bea7bbb1c5563dec13850c0c15343",
+    "qhd/rivet.tga": "b57c4d79415d6fea37b297fb51b4075096cc937c24b9b69d33b430ad8a9bf215",
+    "qhd/surround_corner_bl.tga": "f30def8b645350518db75171da2090efe9094b534aec2491643e889dd21118cf",
+    "qhd/surround_corner_br.tga": "d9ab35a5e936bbe4f6915861a68e362f4612674d570ad47110be02d591b9a1a5",
+    "qhd/surround_corner_tl.tga": "3d8b0f92a8094b405cdfad20bf2ba45e9e633ac5178c6af69be9b32076efe4d8",
+    "qhd/surround_corner_tr.tga": "1111075f46beb4e0fbd37b752646cbbb6c019e4bd72c2a13a2668665fb7bc373",
+    "qhd/surround_edge_bottom.tga": "1d49c95343628fdf5fe0a73bfbe97277db99a1f837e637230554a6e26367d3f7",
+    "qhd/surround_edge_left.tga": "d500b3076b221e1ec00796d6e9d0c16e7d70a5b96568e0d991e71d3acb50da75",
+    "qhd/surround_edge_right.tga": "1171ff7ca04e78048bb76d21cff12f5129c16b869a571ea845604d2d12a1b0ec",
+    "qhd/surround_edge_top.tga": "ea1af64f8fde4147dd818d74192ff2ea7afa63ebbf877c53bdc6f74ba1bf3dcc",
+    "uhd/band_cap_left.tga": "b9c9ed8faa846715fafd6ce33684a18400627c883a020b2adb9637e597f34b74",
+    "uhd/band_cap_right.tga": "e04da937ba97b2dffeb0756b3b4a3d1321ab74d97fac61b783996fae1b8ae4b8",
+    "uhd/band_fill.tga": "22beb0a3bf4dcad9b83ddfd4f1ce62ddb9517cb168a70bd10cde82afa853c334",
+    "uhd/deck_cap_left.tga": "396b4ae0ecc00d1bbf510ef15289b79ea76218eb1d467e2643c16cd4c82b808e",
+    "uhd/deck_cap_right.tga": "82a8aab1bbe6b319423d561aa1b8b851a88cf0f15453592d46a3111f062bc333",
+    "uhd/deck_fill.tga": "1f35d2a5203e066934627cefaf4d689daf78fa00f4e0867fd1522029a0839bba",
+    "uhd/deck_joint.tga": "789440108728ed444ee81222e5899188a1dd0c89468f448d113a5abc5f11a3c8",
+    "uhd/rivet.tga": "c6c9620ec49a50dd5764a135eca2069c7f574bf2ba4f32451e78f5b4859fb663",
+    "uhd/surround_corner_bl.tga": "379711b4909ae0aa787bc2f0b05d23c288876d6ddc6cf1f7bb445060e0a5283f",
+    "uhd/surround_corner_br.tga": "9353bf276e17c6854993bfe5954d03f13532d35161c131cf111ccefda8612a77",
+    "uhd/surround_corner_tl.tga": "e3f6637ae3e48254a58689376e0ed8c4e0317b80c48359dc4e6ab537e2269beb",
+    "uhd/surround_corner_tr.tga": "0a53d584df6f8472f14b30252d51ba1494b3386bf1f00bfcbc4e757fd443934d",
+    "uhd/surround_edge_bottom.tga": "b10fd2da8ce10846bde4fc97a43c629b271f5ec49a7f6ee698bf752060d8d769",
+    "uhd/surround_edge_left.tga": "8100b2b30f68b55e200f07604a4fe9904e9fe7fc1115f6609cfd9203ed4ecb10",
+    "uhd/surround_edge_right.tga": "bcbf15de8fc211b9c9bfb5f7d2f43c7728388102b7e72fdbf85afcd0c914b935",
+    "uhd/surround_edge_top.tga": "461985a68accf2a38f34e8a1454438356b141fdefb5d0fcf372c72a703aa7ca8"
+  },
+  "presets": {
+    "fhd": {
+      "left": {
+        "doomhammer": {
+          "world_local_xy": [
+            4,
+            45
+          ],
+          "native_half_size": [
+            51,
+            12
+          ],
+          "uniform_scale": 0.09497206703910614,
+          "sample_x": 27,
+          "sample_rows": [
+            53,
+            57
+          ],
+          "measured_thickness": 4,
+          "source_half": "upper",
+          "source": "doomhammer-upper.png",
+          "weapon_mask": "fhd-doomhammer-mask-left.png",
+          "sha256": "eca24a9cafd4e47399da8d96ea478e0a1325261ab997cfc4721cd16adef54ff2"
+        },
+        "shalamayne": {
+          "world_local_xy": [
+            8,
+            59
+          ],
+          "native_half_size": [
+            47,
+            5
+          ],
+          "uniform_scale": 0.06871345029239766,
+          "sample_x": 30,
+          "sample_rows": [
+            60,
+            64
+          ],
+          "measured_thickness": 4,
+          "source_half": "upper",
+          "source": "shalamayne-r301-upper.png",
+          "weapon_mask": "fhd-shalamayne-mask-left.png",
+          "sha256": "e4cd20ac30288a8a14b35ff3451964bfc37c6b3c0d10328640b60d79a98cb8a8"
+        }
+      },
+      "right": {
+        "doomhammer": {
+          "world_local_xy": [
+            0,
+            45
+          ],
+          "native_half_size": [
+            53,
+            12
+          ],
+          "uniform_scale": 0.09869646182495345,
+          "sample_x": 28,
+          "sample_rows": [
+            53,
+            57
+          ],
+          "measured_thickness": 4,
+          "source_half": "lower",
+          "source": "doomhammer-lower.png",
+          "weapon_mask": "fhd-doomhammer-mask-right.png",
+          "sha256": "a8f4952a5d37d4953bfdaf97816daf248754487a7aeb3efc5c6343a12b24fe80"
+        },
+        "shalamayne": {
+          "world_local_xy": [
+            0,
+            57
+          ],
+          "native_half_size": [
+            45,
+            7
+          ],
+          "uniform_scale": 0.06578947368421052,
+          "sample_x": 24,
+          "sample_rows": [
+            60,
+            64
+          ],
+          "measured_thickness": 4,
+          "source_half": "lower",
+          "source": "shalamayne-r301-lower.png",
+          "weapon_mask": "fhd-shalamayne-mask-right.png",
+          "sha256": "54b9102abc2685ee929b8f9d1ff92dd5f9fedce6981c4efa5a967df617f8afda"
+        }
+      }
+    },
+    "qhd": {
+      "left": {
+        "doomhammer": {
+          "world_local_xy": [
+            118,
+            31
+          ],
+          "native_half_size": [
+            111,
+            25
+          ],
+          "uniform_scale": 0.20670391061452514,
+          "sample_x": 170,
+          "sample_rows": [
+            49,
+            56
+          ],
+          "measured_thickness": 7,
+          "source_half": "upper",
+          "source": "doomhammer-upper.png",
+          "weapon_mask": "qhd-doomhammer-mask-left.png",
+          "sha256": "eca24a9cafd4e47399da8d96ea478e0a1325261ab997cfc4721cd16adef54ff2"
+        },
+        "shalamayne": {
+          "world_local_xy": [
+            118,
+            63
+          ],
+          "native_half_size": [
+            111,
+            13
+          ],
+          "uniform_scale": 0.16228070175438597,
+          "sample_x": 169,
+          "sample_rows": [
+            68,
+            75
+          ],
+          "measured_thickness": 7,
+          "source_half": "upper",
+          "source": "shalamayne-r301-upper.png",
+          "weapon_mask": "qhd-shalamayne-mask-left.png",
+          "sha256": "e4cd20ac30288a8a14b35ff3451964bfc37c6b3c0d10328640b60d79a98cb8a8"
+        }
+      },
+      "right": {
+        "doomhammer": {
+          "world_local_xy": [
+            0,
+            31
+          ],
+          "native_half_size": [
+            111,
+            26
+          ],
+          "uniform_scale": 0.20670391061452514,
+          "sample_x": 58,
+          "sample_rows": [
+            50,
+            57
+          ],
+          "measured_thickness": 7,
+          "source_half": "lower",
+          "source": "doomhammer-lower.png",
+          "weapon_mask": "qhd-doomhammer-mask-right.png",
+          "sha256": "a8f4952a5d37d4953bfdaf97816daf248754487a7aeb3efc5c6343a12b24fe80"
+        },
+        "shalamayne": {
+          "world_local_xy": [
+            0,
+            58
+          ],
+          "native_half_size": [
+            111,
+            18
+          ],
+          "uniform_scale": 0.16228070175438597,
+          "sample_x": 55,
+          "sample_rows": [
+            64,
+            71
+          ],
+          "measured_thickness": 7,
+          "source_half": "lower",
+          "source": "shalamayne-r301-lower.png",
+          "weapon_mask": "qhd-shalamayne-mask-right.png",
+          "sha256": "54b9102abc2685ee929b8f9d1ff92dd5f9fedce6981c4efa5a967df617f8afda"
+        }
+      }
+    },
+    "uhd": {
+      "left": {
+        "doomhammer": {
+          "world_local_xy": [
+            253,
+            34
+          ],
+          "native_half_size": [
+            180,
+            41
+          ],
+          "uniform_scale": 0.33519553072625696,
+          "sample_x": 359,
+          "sample_rows": [
+            65,
+            75
+          ],
+          "measured_thickness": 10,
+          "source_half": "upper",
+          "source": "doomhammer-upper.png",
+          "weapon_mask": "uhd-doomhammer-mask-left.png",
+          "sha256": "eca24a9cafd4e47399da8d96ea478e0a1325261ab997cfc4721cd16adef54ff2"
+        },
+        "shalamayne": {
+          "world_local_xy": [
+            253,
+            87
+          ],
+          "native_half_size": [
+            180,
+            21
+          ],
+          "uniform_scale": 0.2631578947368421,
+          "sample_x": 335,
+          "sample_rows": [
+            96,
+            106
+          ],
+          "measured_thickness": 10,
+          "source_half": "upper",
+          "source": "shalamayne-r301-upper.png",
+          "weapon_mask": "uhd-shalamayne-mask-left.png",
+          "sha256": "e4cd20ac30288a8a14b35ff3451964bfc37c6b3c0d10328640b60d79a98cb8a8"
+        }
+      },
+      "right": {
+        "doomhammer": {
+          "world_local_xy": [
+            0,
+            35
+          ],
+          "native_half_size": [
+            180,
+            42
+          ],
+          "uniform_scale": 0.33519553072625696,
+          "sample_x": 74,
+          "sample_rows": [
+            67,
+            77
+          ],
+          "measured_thickness": 10,
+          "source_half": "lower",
+          "source": "doomhammer-lower.png",
+          "weapon_mask": "uhd-doomhammer-mask-right.png",
+          "sha256": "a8f4952a5d37d4953bfdaf97816daf248754487a7aeb3efc5c6343a12b24fe80"
+        },
+        "shalamayne": {
+          "world_local_xy": [
+            0,
+            78
+          ],
+          "native_half_size": [
+            180,
+            30
+          ],
+          "uniform_scale": 0.2631578947368421,
+          "sample_x": 76,
+          "sample_rows": [
+            90,
+            100
+          ],
+          "measured_thickness": 10,
+          "source_half": "lower",
+          "source": "shalamayne-r301-lower.png",
+          "weapon_mask": "uhd-shalamayne-mask-right.png",
+          "sha256": "54b9102abc2685ee929b8f9d1ff92dd5f9fedce6981c4efa5a967df617f8afda"
+        }
+      }
+    }
+  },
+  "proposals": {
+    "fhd": [],
+    "qhd": [
+      {
+        "file": "qhd-proposal-join-left.png",
+        "side": "left",
+        "x": 214,
+        "y": 1110,
+        "width": 23,
+        "height": 76
+      },
+      {
+        "file": "qhd-proposal-join-right.png",
+        "side": "right",
+        "x": 2323,
+        "y": 1110,
+        "width": 23,
+        "height": 76
+      }
+    ],
+    "uhd": [
+      {
+        "file": "uhd-proposal-join-left.png",
+        "side": "left",
+        "x": 320,
+        "y": 1712,
+        "width": 125,
+        "height": 108
+      },
+      {
+        "file": "uhd-proposal-join-right.png",
+        "side": "right",
+        "x": 3395,
+        "y": 1712,
+        "width": 125,
+        "height": 108
+      }
+    ]
+  }
+}
