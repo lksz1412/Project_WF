@@ -7,6 +7,7 @@ from PIL import Image
 
 import native_redraw as native
 from native_paint import Atlas
+from chat_top_rail import horizontal_corners, rounded_extension
 
 WEAPONS = native.HERE / "Codex/weapons"
 WEAPON_NAMES = {"horde":"doomhammer", "alliance":"shalamayne"}
@@ -59,50 +60,50 @@ def alpha_measure(image):
                 height=int(ys.max()-ys.min()+1) if ys.size else 0)
 
 
-def sword_halves(whole):
-    """Level the grip-to-tip line so the point belongs to both lengthwise cuts."""
-    alpha = np.asarray(whole)[:, :, 3]
-    hilt = np.flatnonzero(alpha[:, 0])
-    tip = np.flatnonzero(alpha[:, -1])
-    angle = float(np.degrees(np.arctan2(tip.mean()-hilt.mean(), whole.width-1)))
-    level = whole.rotate(angle, Image.Resampling.BICUBIC, expand=True)
-    a = np.asarray(level)[:, :, 3]
-    x0, _, x1, _ = level.getchannel("A").getbbox()
-    end_rows = np.flatnonzero((a[:, x0] > 0) & (a[:, x1-1] > 0))
-    if len(end_rows) < 2:
-        raise ValueError("Sword point and pommel must span both sides of the handle cut")
-    cut = int(end_rows[len(end_rows)//2])
-    upper = level.crop((0, 0, level.width, cut))
-    lower = level.crop((0, cut, level.width, level.height))
-    return level, upper, lower, angle, cut
-
-
 def fit_sword_pair(whole, preset):
-    level, upper, lower, angle, cut = sword_halves(whole)
+    registry = json.loads((WEAPONS/"registration.json").read_text(encoding="utf8"))["weapons"]["shalamayne"]["r301"]
+    cutouts = registry["cutouts"]
+    loaded = {}
+    for key, record in cutouts.items():
+        path = WEAPONS/record["file"]
+        if hashlib.sha256(path.read_bytes()).hexdigest() != record["sha256"]:
+            raise ValueError(f"Registered Alliance cut-out differs: {path}")
+        loaded[key] = read_rgba(path)
+    level, upper, lower = (loaded[k] for k in ("whole", "upper", "lower"))
+    angle, cut = registry["level_angle_degrees"], registry["cut_y"]
+    if level.tobytes() != whole.rotate(angle, Image.Resampling.BICUBIC, expand=True).tobytes():
+        raise ValueError("The registered levelled cut-out differs from the original capture")
     sources = (upper.transpose(Image.Transpose.FLIP_LEFT_RIGHT), lower.transpose(Image.Transpose.FLIP_TOP_BOTTOM))
 
+    # Sample both cut faces on the same quarter-pixel grid. This retains the
+    # antialiased pommel on the contact column without cropping its soft fringe.
+    sample_y = -.25
     def sized(scale):
-        return [im.resize(tuple(round(n*scale) for n in im.size), Image.Resampling.BILINEAR) for im in sources]
+        transform = (1/scale, 0, 0, 0, 1/scale, sample_y/scale)
+        return [im.transform(tuple(round(n*scale) for n in im.size), Image.Transform.AFFINE,
+                             transform, Image.Resampling.BICUBIC) for im in sources]
 
     uhd = native.GEOM["uhd"]
     span = int(uhd["desired_surround_outer"][0])
     visible = level.getchannel("A").getbbox()
     nominal_width = span*level.width/(visible[2]-visible[0])
-    for width in sorted(range(round(nominal_width)-5, round(nominal_width)+6), key=lambda w: abs(w-nominal_width)):
-        uhd_scale = width/level.width
-        boxes = [im.getchannel("A").getbbox() for im in sized(uhd_scale)]
-        if all(x2-x1 == span for x1, _, x2, _ in boxes):
+    origin = round(nominal_width * 16)
+    for width16 in sorted(range(origin-32, origin+33), key=lambda w: abs(w/16-nominal_width)):
+        uhd_scale = width16 / (16*level.width)
+        contacts = []
+        for side, im in zip(("left", "right"), sized(uhd_scale)):
+            alpha = np.asarray(im)[:, :, 3]
+            x0, _, x1, _ = im.getchannel("A").getbbox()
+            contacts.append(x1-x0 == span and alpha[:, x1-1 if side=="left" else x0].max() >= 200)
+        if all(contacts):
             break
     else:
         raise ValueError("Both intact sword tips must reach the screen edge at the same UHD scale")
     scale = uhd_scale*native.GEOM[preset]["screen"][1]/uhd["screen"][1]
     proof = dict(reference="complete UHD pommel-to-blade span", uhd_scale=uhd_scale,
                  level_angle_degrees=angle, level_size=list(level.size), level_grip_cut_y=cut,
-                 sampling="bicubic rotation then bilinear isotropic scaling")
-    for key, image in (("whole",level),("upper",upper),("lower",lower)):
-        path = WEAPONS/f"shalamayne-r301-{key}.png"
-        native.save_image(path,image)
-        proof.setdefault("registered_level_cutouts",{})[key] = dict(file=path.name,sha256=hashlib.sha256(path.read_bytes()).hexdigest())
+                 scale_sample_offset_y=sample_y, sampling="bicubic rotation and isotropic bicubic scaling")
+    proof["registered_level_cutouts"] = {key:dict(file=r["file"], sha256=r["sha256"]) for key,r in cutouts.items()}
     return sized(scale), scale, proof
 
 
@@ -164,7 +165,8 @@ def mounted_weapon(theme, preset):
     else:
         pieces, scale, sword_record = fit_sword_pair(whole, preset)
         proof.update(sword_record)
-        inner_edges = [pieces[0].getchannel("A").getbbox()[2], pieces[1].getchannel("A").getbbox()[0]]
+        solid = [np.nonzero(np.asarray(piece)[:, :, 3] >= 200)[1] for piece in pieces]
+        inner_edges = [int(solid[0].max())+1, int(solid[1].min())]
     world_top = min(y1, rail-max(piece.height for piece in pieces))
     images, positions = {}, {}
     for i, (side, piece, inner) in enumerate(zip(sides, pieces, inner_edges)):
@@ -174,6 +176,9 @@ def mounted_weapon(theme, preset):
         wx, wy = edge-inner, rail-piece.height
         start = 0 if left else min(x2, wx+bounds[0])
         stop = max(x1, wx+bounds[2]) if left else width
+        if theme == "alliance":
+            # At the jamb the opaque frame occludes only the soft fringe of the pommel.
+            start, stop = (0, x1) if left else (x2, width)
         layer = Image.new("RGBA", (stop-start, split-world_top))
         layer.alpha_composite(piece, (wx-start, wy-world_top))
         if theme == "horde":
@@ -239,7 +244,10 @@ def pack_alliance(preset, chat):
     for side, image in swords.items():
         pack["proposals"][f"{preset}-round2-weapon-{side}.png"] = image
     pack["record"]["method"] = "original-Shalamayne-on-preserved-rail"
-    return register_mounts("alliance",preset,pack,swords,proof)
+    horizontal_corners(pack["parts"], native.GEOM[preset])
+    corners = {side:rounded_extension(image, proof["native_placements"][side]["mount_xy"], native.GEOM[preset],
+                                      pack["parts"]["surround_edge_bottom"]) for side,image in swords.items()}
+    return register_mounts("alliance",preset,pack,corners,proof)
 
 
 def pack_split_preset(theme,preset,chat):

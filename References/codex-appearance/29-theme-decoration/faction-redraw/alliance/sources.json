@@ -766,7 +766,22 @@
       34,
       92
     ],
-    "status_background_alpha": 255
+    "status_background_alpha": 255,
+    "round1_shoulders": {
+      "source": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\artwork\\faction-redraw\\alliance\\round1-fhd-paint.png",
+      "source_sha256": "a3a17b8db182faab598c713592139b18d314a32c91726225ea33b5d338495e34",
+      "provenance": "native-sources.json"
+    },
+    "round2_shoulders": {
+      "source": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\artwork\\faction-redraw\\alliance\\round2-fhd-paint.png",
+      "source_sha256": "385dda1154d99ce44438dbc5d17a18623bdcc931464c0cf036b1529823a8f506",
+      "provenance": "round2-sources.json"
+    },
+    "mounted_weapons": {
+      "source": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\artwork\\faction-redraw\\alliance\\round1-fhd-paint.png",
+      "source_sha256": "a3a17b8db182faab598c713592139b18d314a32c91726225ea33b5d338495e34",
+      "provenance": "round2-sources.json"
+    }
   },
   {
     "preset": "qhd",
@@ -816,19 +831,19 @@
     "proposals": [
       {
         "file": "qhd-proposal-join-left.png",
+        "side": "left",
         "x": 214,
         "y": 1110,
         "width": 15,
-        "height": 76,
-        "side": "left"
+        "height": 76
       },
       {
         "file": "qhd-proposal-join-right.png",
+        "side": "right",
         "x": 2331,
         "y": 1110,
         "width": 15,
-        "height": 76,
-        "side": "right"
+        "height": 76
       }
     ],
     "materials": {
@@ -1554,7 +1569,22 @@
       34,
       92
     ],
-    "status_background_alpha": 255
+    "status_background_alpha": 255,
+    "round1_shoulders": {
+      "source": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\artwork\\faction-redraw\\alliance\\round1-qhd-paint.png",
+      "source_sha256": "157f7d7afbd2c799311e50208976b0be74b6a0c813c651dcffdd5d7f1427856c",
+      "provenance": "native-sources.json"
+    },
+    "round2_shoulders": {
+      "source": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\artwork\\faction-redraw\\alliance\\round2-qhd-paint.png",
+      "source_sha256": "c42d07ad69eee92efac3c43f6e6cacbae9d2e4b4d054bea1a1ee5cab1537f0b5",
+      "provenance": "round2-sources.json"
+    },
+    "mounted_weapons": {
+      "source": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\artwork\\faction-redraw\\alliance\\round1-qhd-paint.png",
+      "source_sha256": "157f7d7afbd2c799311e50208976b0be74b6a0c813c651dcffdd5d7f1427856c",
+      "provenance": "round2-sources.json"
+    }
   },
   {
     "preset": "uhd",
@@ -1604,19 +1634,19 @@
     "proposals": [
       {
         "file": "uhd-proposal-join-left.png",
+        "side": "left",
         "x": 320,
         "y": 1712,
         "width": 113,
-        "height": 108,
-        "side": "left"
+        "height": 108
       },
       {
         "file": "uhd-proposal-join-right.png",
+        "side": "right",
         "x": 3407,
         "y": 1712,
         "width": 113,
-        "height": 108,
-        "side": "right"
+        "height": 108
       }
     ],
     "materials": {
@@ -2344,6 +2374,21 @@
       34,
       92
     ],
-    "status_background_alpha": 255
+    "status_background_alpha": 255,
+    "round1_shoulders": {
+      "source": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\artwork\\faction-redraw\\alliance\\round1-uhd-paint.png",
+      "source_sha256": "41ef7e60dba644f0cab683c510bcd426bf8f07ed3b67395daa603b13f2c7a112",
+      "provenance": "native-sources.json"
+    },
+    "round2_shoulders": {
+      "source": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\artwork\\faction-redraw\\alliance\\round2-uhd-paint.png",
+      "source_sha256": "a2ac54594ad82cd7a749c2b81bcabae23dd0cbd890674fb3d8115c596fef9112",
+      "provenance": "round2-sources.json"
+    },
+    "mounted_weapons": {
+      "source": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\artwork\\faction-redraw\\alliance\\round1-uhd-paint.png",
+      "source_sha256": "41ef7e60dba644f0cab683c510bcd426bf8f07ed3b67395daa603b13f2c7a112",
+      "provenance": "round2-sources.json"
+    }
   }
 ]

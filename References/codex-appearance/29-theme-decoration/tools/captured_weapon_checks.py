@@ -150,6 +150,12 @@ def verify_faction(theme, checks, geometry, fingerprints):
             sha = digest(path.read_bytes())
             files_ok &= sha == proof["registered_level_cutouts"][key]["sha256"]
             fingerprints[path.relative_to(packing.ROOT).as_posix()] = sha
+        record = registry["weapons"][name]["r301"]
+        files_ok &= (record["source_sha256"] == original_digest and record["source"] == whole_path.name and
+                     record["level_angle_degrees"] == proof["level_angle_degrees"] and record["cut_y"] == cut and
+                     all(record["cutouts"][key]["file"] == value["file"] and
+                         record["cutouts"][key]["sha256"] == value["sha256"]
+                         for key,value in proof["registered_level_cutouts"].items()))
         rotated_alpha = np.asarray(level)[:,:,3]
         x0, _, xe, _ = level.getchannel("A").getbbox()
         cut_hits_both = bool(np.all(rotated_alpha[cut-1:cut+1][:,[x0,xe-1]]))
@@ -165,20 +171,30 @@ def verify_faction(theme, checks, geometry, fingerprints):
             wx, wy = pos["world_xy"]
             scale = pos["uniform_scale"]
             size = tuple(round(n*scale) for n in source.size)
-            piece = source.resize(size, Image.Resampling.BILINEAR)
+            offset_y = proof["scale_sample_offset_y"]
+            piece = source.transform(size, Image.Transform.AFFINE,
+                                     (1/scale, 0, 0, 0, 1/scale, offset_y/scale), Image.Resampling.BICUBIC)
             bx0, _, bx1, _ = piece.getchannel("A").getbbox()
             tip_x = wx+(bx0 if left else bx1-1)
-            pommel_x = wx+(bx1 if left else bx0)
+            solid = np.nonzero(np.asarray(piece)[:,:,3] >= 200)[1]
+            pommel_x = wx+(int(solid.max())+1 if left else int(solid.min()))
             expected = Image.new("RGBA", actual.size)
             expected.alpha_composite(piece, (wx,wy-top))
+            fringe = np.asarray(expected)[:,x1:x2,3]
+            covered = int(np.count_nonzero(fringe))
+            opaque_under_frame = int(np.count_nonzero(fringe >= 200))
+            expected.paste((0,0,0,0), (x1,0,x2,actual.height))
             region = (0,0,screen//2,actual.height) if left else (screen//2,0,screen,actual.height)
             shipped = actual.crop(region)
+            # The sword stops exactly at the first native bottom-edge row.
+            shipped.paste((0,0,0,0), (0, rail-top, shipped.width, shipped.height))
             different = int(np.count_nonzero(np.any(np.asarray(shipped)!=np.asarray(expected.crop(region)),axis=2)))
             all_pixels = int(np.count_nonzero(np.asarray(piece)[:,:,3]))
             visible = int(np.count_nonzero(np.asarray(shipped)[:,:,3]))
             bbox = shipped.getchannel("A").getbbox()
             edge = x1 if left else x2
-            measured_pommel = region[0]+(bbox[2] if left else bbox[0])
+            solid_shipped = np.nonzero(np.asarray(shipped)[:,:,3] >= 200)[1]
+            measured_pommel = region[0]+(int(solid_shipped.max())+1 if left else int(solid_shipped.min()))
             measured_tip = region[0]+(bbox[0] if left else bbox[2]-1)
             clipped = all_pixels-visible
             different_layer = Image.new("RGBA", actual.size)
@@ -195,14 +211,17 @@ def verify_faction(theme, checks, geometry, fingerprints):
             observed[side] = dict(scale=scale, uhd_scale=uhd_scale, screen_height=height, hilt_end_x=measured_pommel,
                                   surround_outer_x=edge, blade_tip_before_viewport_x=tip_x,
                                   visible_outermost_pixel_x=measured_tip, screen_edge_pixel_x=outer,
+                                  alpha200_contact_column=measured_pommel-int(left), hilt_gap_px=abs(measured_pommel-edge),
+                                  occluded_soft_fringe_pixels=covered, opaque_pixels_under_frame=opaque_under_frame,
+                                  viewport_clipped_weapon_pixels=clipped-covered, blade_tip_inset_px=abs(outer-measured_tip),
                                   clipped_weapon_pixels=clipped, different_shipped_composite_pixels=different,
                                   different_weapon_rgba_pixels=layer_errors, surround_overlap_pixels=inside,
                                   cut_face_y=wy+size[1], rail_y=rail, native_half_size=list(size))
             ok = (scale==uhd_scale*height/geometry["uhd"]["screen"][1]==proof["common_scale"] and
                   list(size)==pos["native_half_size"] and wy+size[1]==rail and pommel_x==measured_pommel==edge and
-                  different==layer_errors==inside==0 and cap_clear and
-                  (preset!="uhd" or (tip_x==measured_tip==outer and clipped==0)))
+                  different==layer_errors==inside==opaque_under_frame==0 and cap_clear and
+                  (preset!="uhd" or (tip_x == measured_tip == outer and clipped == 0 and covered == 0)))
             checks.add(f"{preset}-shalamayne-mounted-{side}",ok,observed[side],
-                       "exterior hilt contact, exact proportional scale, entire UHD blade on screen including the edge pixel")
+                       "alpha ≥200 at the jamb, registered capture pixels, both UHD tips exactly at the screen edge with zero clipped pixels")
         findings[preset] = observed
     return findings

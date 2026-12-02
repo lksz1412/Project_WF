@@ -150,6 +150,41 @@
           680,
           183
         ]
+      },
+      "r301": {
+        "source": "shalamayne-whole.png",
+        "source_sha256": "572ac75f93e952786e41384b4e891311c469f51e79979db506f1d08bd12b9e0d",
+        "level_angle_degrees": -0.801582316409542,
+        "sampling": "bicubic, expand",
+        "cut_y": 80,
+        "split_axis": "longitudinal",
+        "used_by": "alliance",
+        "cutouts": {
+          "whole": {
+            "file": "shalamayne-r301-whole.png",
+            "sha256": "8a54c9bd8cffd5ec45337ee7b46d806c9eed113131eb073d9f705d2f5465391f",
+            "size": [
+              684,
+              193
+            ]
+          },
+          "upper": {
+            "file": "shalamayne-r301-upper.png",
+            "sha256": "e4cd20ac30288a8a14b35ff3451964bfc37c6b3c0d10328640b60d79a98cb8a8",
+            "size": [
+              684,
+              80
+            ]
+          },
+          "lower": {
+            "file": "shalamayne-r301-lower.png",
+            "sha256": "54b9102abc2685ee929b8f9d1ff92dd5f9fedce6981c4efa5a967df617f8afda",
+            "size": [
+              684,
+              113
+            ]
+          }
+        }
       }
     }
   }

@@ -13,6 +13,7 @@ import numpy as np
 from PIL import Image, ImageColor, ImageDraw, ImageOps
 
 from native_paint import Atlas
+from chat_top_rail import extend, horizontal_corners
 
 HERE = Path(__file__).resolve().parents[1]
 ROOT = HERE.parents[2]
@@ -162,7 +163,7 @@ def parts_from_atlas(theme, preset, chat, atlas, corners):
             side=name.removeprefix("band_cap_")
             art=corners[side]
             origin=0 if side=="left" else art.width-cap
-            hh=g["ribbon"][1]-int(g["desired_surround_outer"][1])
+            hh=g["ribbon"][1]-(g["surface_bounds"]["split"]-art.height)
             image.alpha_composite(art.crop((origin,0,origin+cap,hh)),(0,h-art.height))
         images[name]=image
     return images
@@ -198,11 +199,11 @@ def packed_ornament(theme,preset,name,image,offset):
     return entry,canvas
 
 
-def ornaments_from_atlas(theme,preset,corners,atlas,dividers=True):
+def ornaments_from_atlas(theme,preset,corners,atlas,dividers=True,deck_fill=None):
     g=GEOM[preset]
     b,cap=g["border"],g["part_sizes"]["cap"]
     split=g["surface_bounds"]["split"]
-    y0=int(g["desired_surround_outer"][1])
+    y0=split-corners["left"].height
     entries,images,proposals=[],{},{}
     registrations=[]
     for side,source in corners.items():
@@ -225,7 +226,15 @@ def ornaments_from_atlas(theme,preset,corners,atlas,dividers=True):
         for i in range(4):
             for loc in ("top","foot"):
                 w=6*b
-                if loc=="top":
+                if loc=="top" and deck_fill is not None:
+                    w, h = 2*b+2, 3*b
+                    y, offset = split, 0
+                    head = Image.new("RGBA", (w,h))
+                    phase = (np.arange(w)+g["joints"][i]-w//2-cap) % g["part_sizes"]["fill"]
+                    head.paste(Image.fromarray(np.asarray(deck_fill)[:b,phase]), (0,0))
+                    head.paste(atlas.finial(loc,w,h-b), (0,b))
+                    pixels = np.array(head)
+                elif loc=="top":
                     y=int(g["desired_surround_outer"][3])
                     h=split+b+max(3,b//2)-y
                     offset=y-split
@@ -233,7 +242,8 @@ def ornaments_from_atlas(theme,preset,corners,atlas,dividers=True):
                     h=2*b
                     y=g["status"][1]-h
                     offset=-h
-                pixels=np.array(atlas.finial(loc,w,h))
+                if loc!="top" or deck_fill is None:
+                    pixels=np.array(atlas.finial(loc,w,h))
                 start=(w-(2*b+2))//2
                 restricted=slice(split+b-y,h) if loc=="top" else slice(0,h-b)
                 pixels[restricted,:start]=0
@@ -257,7 +267,16 @@ def pack_imagegen_preset(theme,preset,chat,source=None,shoulder_source=None,atla
         if shoulder_source is None and automatic_shoulders.is_file():
             shoulder_source=automatic_shoulders
         shoulders=Atlas(shoulder_source,preset,cells=("left","right")) if shoulder_source is not None else atlas
-        corners={side:shoulders.shoulder(side,w,h,g["border"],solid_socket=theme=="alliance") for side in ("left","right")}
+        if theme in ("horde","alliance"):
+            corners={side:shoulders.shoulder(side,w,h,g["border"],solid_socket=theme=="alliance") for side in ("left","right")}
+        else:
+            top = g["surface_bounds"]["top"]
+            corners = {}
+            for side in ("left","right"):
+                artwork=shoulders.shoulder(side,w,g["ribbon"][1]-top,g["border"],seat_socket=True)
+                canvas=Image.new("RGBA",(w,g["surface_bounds"]["split"]-top))
+                canvas.paste(artwork)
+                corners[side]=canvas
         if shoulder_source is not None:
             atlas.record["shoulder_source"]=shoulders.record
     if theme=="alliance":
@@ -294,7 +313,13 @@ def pack_imagegen_preset(theme,preset,chat,source=None,shoulder_source=None,atla
         atlas.record["preserved_product_revision"]="2ed5e5f5"
     else:
         images=parts_from_atlas(theme,preset,chat,atlas,corners)
-        entries,ornaments,proposals=ornaments_from_atlas(theme,preset,corners,atlas)
+        if theme!="horde":
+            horizontal_corners(images,g)
+            corners={side:extend(canvas,(0 if side=="left" else int(g["desired_surround_outer"][2]),
+                                         g["surface_bounds"]["split"]-canvas.height),g,images["surround_edge_bottom"])
+                     for side,canvas in corners.items()}
+        entries,ornaments,proposals=ornaments_from_atlas(theme,preset,corners,atlas,
+                                                        deck_fill=images["deck_fill"] if theme!="horde" else None)
     atlas.record["chat_background_rgba"]=list(ImageColor.getrgb(chat) if isinstance(chat,str) else chat)+[92]
     return dict(parts=images,entries=entries,ornaments=ornaments,proposals=proposals,corners=corners,record=atlas.record)
 
@@ -344,6 +369,14 @@ def complete_layer(theme,preset,entries,out,appearance_root=None,layout_theme=No
                 source=next(s for s in json.loads(source_file.read_text(encoding="utf8")) if s["preset"]==preset)
                 pos=next(p for p in source["proposals"] if p["side"]==side)
                 x,y=pos["x"],pos["y"]
+            elif theme=="devil2":
+                records=json.loads((out/"weapon-registration.json").read_text(encoding="utf8"))["proposals"][preset]
+                pos=next(p for p in records if p["side"]==side)
+                x,y=pos["x"],pos["y"]
+            elif (out/"native-sources.json").is_file():
+                records=json.loads((out/"native-sources.json").read_text(encoding="utf8"))
+                pos=next(p for rec in records if rec["preset"]==preset for p in rec["proposals"] if p["side"]==side)
+                x,y=pos["x"],pos["y"]
             else:
                 x=LIMITS[preset] if side=="left" else g["desired_surround_outer"][2]
                 y=g["desired_surround_outer"][1]
@@ -384,6 +417,11 @@ def previews(theme,preset,entries,out,source,guide=None,appearance_root=None,lay
         if theme == "horde":
             end_top = min(product_position(e,g)[1] for e in entries if e["anchor"].startswith("end_"))
             crop_top = min(crop_top, end_top-b)
+        elif theme not in ("alliance","devil2","devil"):
+            for start, end in ((0,x1), (x2,g["screen"][0])):
+                visible = layer.getchannel("A").crop((start,0,end,split-top)).getbbox()
+                if visible:
+                    crop_top = max(top, min(crop_top, top+visible[1]-b))
         for side,left,right in (("left",0,x1+12*b),("right",x2-12*b,g["screen"][0])):
             save_image(out/f"uhd-corner-{side}-1x.png",frame.crop((left,crop_top-top,right,split-top+6*b)))
         cx=g["joints"][0]
@@ -409,7 +447,8 @@ def build_imagegen(theme,chat,*,output=None,appearance=None,presets=("fhd","qhd"
     for preset,pack in packed.items():
         for name,image in pack["parts"].items():
             path=destination/f"Themes/{theme}/Parts/{preset}/{name}.tga"
-            if name=="deck_crest" or (theme=="alliance" and name not in ("band_cap_left","band_cap_right","deck_fill","deck_cap_left","deck_cap_right")):
+            touchup = (preset=="fhd" and name=="deck_joint") or (preset in ("fhd","qhd") and name in ("surround_edge_left","surround_edge_right"))
+            if name=="deck_crest" or (theme=="alliance" and not touchup and name not in ("band_cap_left","band_cap_right","deck_fill","deck_cap_left","deck_cap_right","surround_corner_bl","surround_corner_br")):
                 relative=f"Collection/AddOns/DevilForever_Appearance/Themes/{theme}/Parts/{preset}/{name}.tga"
                 revision="2ed5e5f5" if theme=="alliance" else "9313a13a"
                 write(path,subprocess.check_output(["git","-C",str(ROOT),"show",revision+":"+relative]))

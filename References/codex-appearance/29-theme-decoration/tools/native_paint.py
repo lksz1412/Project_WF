@@ -229,7 +229,7 @@ class Atlas:
         fitted = uniform(face, height/face.height, self.record["operations"], name)
         return periodic(fitted, period, self.record["operations"], name)
 
-    def shoulder(self, side, width, height, border, solid_socket=False):
+    def shoulder(self, side, width, height, border, solid_socket=False, seat_socket=False):
         art = self.cells[side]
         alpha = np.asarray(art)[:, :, 3]
         candidates = range(round(art.width*.60), art.width) if side == "left" else range(0, round(art.width*.40))
@@ -257,6 +257,11 @@ class Atlas:
         fitted = uniform(cut, scale, self.record["operations"], "shoulder-"+side)
         if trim:
             fitted = fitted.crop((0, trim, width, scaled_height))
+        if seat_socket:
+            contact = np.flatnonzero(np.asarray(fitted)[:, -1 if side=="left" else 0, 3] >= 230)
+            if not contact.size:
+                raise ValueError(f"{self.path}: empty inner attachment after native sizing")
+            fitted = fitted.crop((0,0,width,int(contact[-1])+1))
         canvas = Image.new("RGBA", (width, height))
         canvas.alpha_composite(fitted, (0, height-fitted.height))
         contact = runs(np.asarray(canvas)[:, -1 if side == "left" else 0, 3] >= 230)

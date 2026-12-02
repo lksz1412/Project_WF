@@ -10,6 +10,7 @@ import sys
 
 import numpy as np
 from PIL import Image
+from chat_top_rail_verify import measure as measure_chat_top
 
 HERE = Path(__file__).resolve().parents[1]
 ROOT = HERE.parents[2]
@@ -123,10 +124,15 @@ def ornament_position(entry, geometry):
 
 
 def proposal_records(theme, preset, geometry, folder):
+    if theme == "devil2":
+        return json.loads((folder/"weapon-registration.json").read_text(encoding="utf8"))["proposals"][preset]
     mounts = folder / "round2-sources.json"
     if theme in ("alliance", "horde") and (mounts.exists() or theme=="alliance"):
         records = json.loads((mounts if mounts.exists() else folder/"sources.json").read_text(encoding="utf-8"))
         return next(r["proposals"] for r in records if r["preset"] == preset)
+    if theme not in ("alliance","horde") and (folder/"native-sources.json").is_file():
+        records = json.loads((folder/"native-sources.json").read_text(encoding="utf8"))
+        return next(r["proposals"] for r in records if r["preset"]==preset)
     outer = list(map(int, geometry["desired_surround_outer"]))
     width = geometry["screen"][0]
     limit = END_WIDTH[preset]
@@ -228,6 +234,17 @@ def decorations(checks, theme, preset, v, manifest, images, baseline, placed, fi
     protected.update({name: panel["inner"] for name, panel in v["panels"].items()})
     for name, box in protected.items():
         active = rectangle(added, box, top)[:, :, 3] > 0
+        corner_texels = 0
+        if theme=="devil2" and name=="surround":
+            b = v["border"]
+            left, _, right, bottom = map(int, box)
+            for x, offset in ((left,0), (right-b,right-left-b)):
+                tile = np.asarray(images["surround_edge_bottom"])
+                phase = (np.arange(x,x+b)-left-b) % v["part_sizes"]["edge"]
+                pixels = rectangle(added,(x,bottom-b,x+b,bottom),top)
+                correct = np.all(pixels==tile[:b,phase],axis=2)
+                corner_texels += int(correct.sum())
+                active[-b:,offset:offset+b] &= ~correct
         overlap = int(np.count_nonzero(active))
         by_source = {}
         x1, y1, x2, y2 = map(int, box)
@@ -235,11 +252,12 @@ def decorations(checks, theme, preset, v, manifest, images, baseline, placed, fi
             left, upper, right, lower = max(x1, x), max(y1, y), min(x2, x+art.width), min(y2, y+art.height)
             count = 0 if left >= right or upper >= lower else int(np.count_nonzero(np.asarray(art)[upper-y:lower-y, left-x:right-x, 3]))
             by_source[label] = count
-        checks.add(f"{preset}-protected-{name}", overlap == 0, dict(overlap_pixels=overlap, by_source=by_source), dict(box=box, overlap_pixels=0))
+        checks.add(f"{preset}-protected-{name}", overlap == 0, dict(overlap_pixels=overlap, registered_rail_replacement=corner_texels,
+                   raw_coverage_by_source=by_source), dict(box=box, overlap_pixels=0))
     return added
 
 
-def actual_seams(checks, preset, v, layer, placed, sizes):
+def actual_seams(checks, preset, v, layer, placed, sizes, horizontal_bottom=None, images=None):
     pixels = np.asarray(layer).astype(float)
     top, split, b = v["surface_bounds"]["top"], v["surface_bounds"]["split"], v["border"]
     seams = []
@@ -297,10 +315,23 @@ def actual_seams(checks, preset, v, layer, placed, sizes):
                 strip = pixels[y-length:y, x:x+b] if bottom else pixels[y+b:y+b+length, x:x+b]
                 neighbours = np.abs(np.diff(strip, axis=0)).mean(axis=(1, 2))
             median = float(np.median(neighbours))
-            corners.append(dict(part=p["part"], axis=axis, difference=float(np.abs(one-two).mean()),
-                                neighbour_median=median, limit=median*2+8))
+            difference = float(np.abs(one-two).mean())
+            record = dict(part=p["part"], axis=axis, raw_difference=difference, neighbour_median=median, limit=median*2+8)
+            if horizontal_bottom is not None and bottom and axis=="y":
+                # The vertical jamb terminates on the face of the continuous rail.
+                # Compare both materials at this junction to their own native texels.
+                edge = next(q for q in placed if q["part"]=="surround_edge_bottom")
+                phase = (np.arange(x,x+b)-int(edge["x"])) % v["part_sizes"]["edge"]
+                expected_face = horizontal_bottom[0,phase]
+                jamb_name = "surround_edge_right" if right else "surround_edge_left"
+                jamb = max((q for q in placed if q["part"]==jamb_name),key=lambda q:q["y"])
+                expected_jamb = np.asarray(images[jamb_name])[int(jamb["height"])-1,:b]
+                difference = max(float(np.abs(one-expected_face).max()), float(np.abs(two-expected_jamb).max()))
+                record.update(junction="vertical jamb terminating on horizontal tile", limit=0)
+            record["difference"] = difference
+            corners.append(record)
     checks.add(f"{preset}-actual-surround-corner-seams", len(corners) == 8 and all(s["difference"] <= s["limit"] for s in corners), corners,
-               "eight actual corner-edge joins; difference <= neighbour median * 2 + 8")
+               "eight junctions: matching material across a continuous face; terminating jamb and foreground rail each match their native texture")
     shoulders = []
     for y1, y2 in ((split, split+b), (v["status"][1]-b, v["status"][1])):
         for centre in v["joints"]:
@@ -427,6 +458,8 @@ def verify_preset(checks, theme, preset, v, table, manifest, fingerprints, appea
                 checks.add(f"{preset}-crest-crop-alpha", False, str(exc), "exact source left/top 70%; alpha <=55; inside chat3")
     product = layer.copy()
     product.alpha_composite(added)
+    measure_chat_top(checks, theme, preset, v, placed, images, layer, added, product,
+                     artifact_dir or artifact_folder(theme), HERE / "Codex/weapons")
     status = rectangle(product, v["status"], top)[:, :, 3]
     checks.add(f"{preset}-decorated-status", int(status.min()) == 255,
                dict(alpha_min=int(status.min()), nonopaque_pixels=int(np.count_nonzero(status != 255)), layer="Lua-plus-ornaments-and-proposals"),
@@ -451,7 +484,8 @@ def verify_preset(checks, theme, preset, v, table, manifest, fingerprints, appea
         joint_rows.append(dict(centre=centre, rows=len(joint), minimum_width=int(counts.min()), maximum_width=int(counts.max()), bad_rows=int(bad.sum()),
                                left_min=int(firsts.min()), right_max_exclusive=int(lasts.max())))
     checks.add(f"{preset}-divider-fixed-widths", len(joint_rows) == 4 and all(r["bad_rows"] == 0 for r in joint_rows), joint_rows, dict(opaque_width=expected_width, alpha_at_least=230))
-    actual_seams(checks, preset, v, layer, placed, sizes)
+    horizontal = None if theme in ("horde","devil2") else np.asarray(images["surround_edge_bottom"])
+    actual_seams(checks, preset, v, layer, placed, sizes, horizontal, images)
 
 
 def status_command(checks, theme, geometry, parts_root=None):

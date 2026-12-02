@@ -5,6 +5,7 @@ from PIL import Image, ImageDraw
 
 import native_redraw as native
 from native_paint import Atlas, uniform
+from chat_top_rail import extend
 from split_weapon_redraw import bare_corners, mounted_weapon, register_mounts
 
 KNOTS = {
@@ -98,7 +99,7 @@ def pack_horde_preset(preset, chat):
         shoulder = xs<int(g["desired_surround_outer"][0]) if side=="left" else xs>=int(g["desired_surround_outer"][2])
         a[rail-oy:,shoulder,:3] = strip[:,xs[shoulder]%64]
         a[rail-oy:,shoulder,3] = 255
-        base = Image.fromarray(a)
+        base = extend(Image.fromarray(a), (ox, oy), g, pack["parts"]["surround_edge_bottom"])
         base.alpha_composite(flags[side])
         corner = base.copy()
         corner.alpha_composite(overlay)
