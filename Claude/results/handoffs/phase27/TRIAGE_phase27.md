@@ -196,3 +196,7 @@ Review coverage gap: reviewer did not read `Update.lua`, `Forever.lua` whole, th
 ### Step 79 re-checks 2–3 (04:25, 04:35) — minors fixed in rounds 2–3; last re-check C0 · M0 · m0.
 
 ### Step 77 brief minors re-check (04:55) — C0 · M0 · m4 (two line numbers shifted by Step 79 edits, §4 skyborne-horde visible rows, §5.3 (다) measuring surface) — all four are plain substitutions/one-clause additions: master fixed directly (Composition.lua:439, CLAUDE_REVIEW.md:70, visible 856–866 inside the ring, (다) measured on the composite at all three resolutions).
+
+## Step 81 — Codex spec appearance-30 (writer a2a415ded67a80c0c, review B a2416c4f78dd10923, P5 ②) — 2026-12-02
+
+Review 1: C0 · M2 · m3 (divider status rows vs approved tauren/alliance; contact gate on product-only ornaments) → fixed by writer. Re-check: C0 · M1 · m0 (left contact column x1 vs x1−1, orc_pilot.py:177,:181) → plain substitution by master (left = x1−1 FHD 54/QHD 228/UHD 432, right = x2). C+M 2 → 1 → 0.
