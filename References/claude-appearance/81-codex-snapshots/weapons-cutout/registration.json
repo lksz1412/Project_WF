@@ -1,0 +1,156 @@
+{
+  "weapons": {
+    "doomhammer": {
+      "whole": "doomhammer-whole.png",
+      "grip_end": "doomhammer-grip-end.png",
+      "head_end": "doomhammer-head-end.png",
+      "upper": "doomhammer-upper.png",
+      "lower": "doomhammer-lower.png",
+      "source": "References/claude-appearance/81-weapon-refs/browser/doomhammer-legion-artifact.jpg",
+      "source_sha256": "10110f5afed9e45ee58ad196f8e66af2b2f9f9956dcb55dd24e4351cdf0fdf5c",
+      "crop_rect": [
+        137,
+        141,
+        674,
+        388
+      ],
+      "source_grip_cut_x": 320,
+      "cut_x": 183,
+      "source_grip_center_y": 264,
+      "cut_y": 123,
+      "split_axis": "transverse",
+      "source_usable_grip_endpoints": [
+        238,
+        402
+      ],
+      "grip_centerline": [
+        [
+          101,
+          123
+        ],
+        [
+          265,
+          123
+        ]
+      ],
+      "head_bounds": [
+        353,
+        1,
+        537,
+        247
+      ],
+      "foreground_source_rgb_mismatches": 0,
+      "rejoined_rgba_mismatches": 0,
+      "edge_softening_sigma_px": 0.48,
+      "sha256": {
+        "whole": "3d7783f1371c48f8d4140413fd0d449f3c1315131db7ee37f8bb9fa30ec02e52",
+        "grip_end": "ccce0debc2c982dd769a760b5e65ce2e0ccdc401461d7cf83902f3ff76442581",
+        "head_end": "a77d25669af83da62c4b0078907568443e0cdd212910d8f376761318c15155fa",
+        "upper": "eca24a9cafd4e47399da8d96ea478e0a1325261ab997cfc4721cd16adef54ff2",
+        "lower": "a8f4952a5d37d4953bfdaf97816daf248754487a7aeb3efc5c6343a12b24fe80"
+      },
+      "source_boxes": {
+        "grip_end": [
+          0,
+          0,
+          183,
+          247
+        ],
+        "head_end": [
+          183,
+          0,
+          537,
+          247
+        ],
+        "upper": [
+          0,
+          0,
+          537,
+          123
+        ],
+        "lower": [
+          0,
+          123,
+          537,
+          247
+        ]
+      }
+    },
+    "shalamayne": {
+      "whole": "shalamayne-whole.png",
+      "grip_end": "shalamayne-grip-end.png",
+      "head_end": "shalamayne-head-end.png",
+      "upper": "shalamayne-upper.png",
+      "lower": "shalamayne-lower.png",
+      "source": "References/claude-appearance/81-weapon-refs/browser/shalamayne-bfa-model.jpg",
+      "source_sha256": "18cac552e3cf5838089973634a8260bc82483d0f3ae8e06767d93b963dddd723",
+      "crop_rect": [
+        60,
+        191,
+        740,
+        374
+      ],
+      "source_grip_cut_x": 189,
+      "cut_x": 129,
+      "source_grip_center_y": 271,
+      "cut_y": 80,
+      "split_axis": "transverse",
+      "source_usable_grip_endpoints": [
+        138,
+        241
+      ],
+      "grip_centerline": [
+        [
+          78,
+          80
+        ],
+        [
+          181,
+          80
+        ]
+      ],
+      "head_bounds": [
+        160,
+        0,
+        680,
+        183
+      ],
+      "foreground_source_rgb_mismatches": 0,
+      "rejoined_rgba_mismatches": 0,
+      "edge_softening_sigma_px": 0.48,
+      "sha256": {
+        "whole": "572ac75f93e952786e41384b4e891311c469f51e79979db506f1d08bd12b9e0d",
+        "grip_end": "d0732459b63bd92e3389a998b6d6dc61b5efd86737927587f4b440dfa7b464d3",
+        "head_end": "dc2ebd5e041d851f8562663013c7a44a6644e841d9a11213a21f657bf16fc2dd",
+        "upper": "17690a44a6accac90e4961e2f83e83eabfd6286fa567ecfe229fe10d92b779da",
+        "lower": "c6d280bd588ee615777b3a9a6bd34e64db0d6ddaa25def77103387ae8c2401b1"
+      },
+      "source_boxes": {
+        "grip_end": [
+          0,
+          0,
+          129,
+          183
+        ],
+        "head_end": [
+          129,
+          0,
+          680,
+          183
+        ],
+        "upper": [
+          0,
+          0,
+          680,
+          80
+        ],
+        "lower": [
+          0,
+          80,
+          680,
+          183
+        ]
+      }
+    }
+  }
+}
