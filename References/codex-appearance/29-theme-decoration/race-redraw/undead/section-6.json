@@ -74,13 +74,13 @@
     "native": {
       "command": "C:\\Users\\lksz1\\AppData\\Local\\Programs\\Python\\Python312\\python.exe -B -X utf8 References\\codex-appearance\\29-theme-decoration\\tools\\undead_redraw_verify.py",
       "exit_code": 0,
-      "output": "undead fhd deck_fill alpha_min=255 white_text_contrast_p95=11.66 PASS\nundead fhd deck_cap_left alpha_min=255 white_text_contrast_p95=11.84 PASS\nundead fhd deck_cap_right alpha_min=255 white_text_contrast_p95=12.12 PASS\nundead fhd composited_status_rect 1920x22 alpha_min=255 PASS\nundead qhd deck_fill alpha_min=255 white_text_contrast_p95=11.63 PASS\nundead qhd deck_cap_left alpha_min=255 white_text_contrast_p95=11.47 PASS\nundead qhd deck_cap_right alpha_min=255 white_text_contrast_p95=11.58 PASS\nundead qhd composited_status_rect 2560x24 alpha_min=255 PASS\nundead uhd deck_fill alpha_min=255 white_text_contrast_p95=12.10 PASS\nundead uhd deck_cap_left alpha_min=255 white_text_contrast_p95=12.26 PASS\nundead uhd deck_cap_right alpha_min=255 white_text_contrast_p95=11.96 PASS\nundead uhd composited_status_rect 3840x28 alpha_min=255 PASS\nRESULT PASS\nundead redraw checks=758 passed=758 failed=0 actual_Lua_Apply=True game_observed=False\nRESULT PASS",
+      "output": "undead fhd deck_fill alpha_min=255 white_text_contrast_p95=11.66 PASS\nundead fhd deck_cap_left alpha_min=255 white_text_contrast_p95=11.84 PASS\nundead fhd deck_cap_right alpha_min=255 white_text_contrast_p95=12.12 PASS\nundead fhd composited_status_rect 1920x22 alpha_min=255 PASS\nundead qhd deck_fill alpha_min=255 white_text_contrast_p95=11.63 PASS\nundead qhd deck_cap_left alpha_min=255 white_text_contrast_p95=11.47 PASS\nundead qhd deck_cap_right alpha_min=255 white_text_contrast_p95=11.58 PASS\nundead qhd composited_status_rect 2560x24 alpha_min=255 PASS\nundead uhd deck_fill alpha_min=255 white_text_contrast_p95=12.10 PASS\nundead uhd deck_cap_left alpha_min=255 white_text_contrast_p95=12.26 PASS\nundead uhd deck_cap_right alpha_min=255 white_text_contrast_p95=11.96 PASS\nundead uhd composited_status_rect 3840x28 alpha_min=255 PASS\nRESULT PASS\nundead redraw checks=770 passed=770 failed=0 actual_Lua_Apply=True game_observed=False\nRESULT PASS",
       "stderr": "",
       "pass": true
     }
   },
   "parts_test_environment": {
-    "scratch": "D:\\Projects\\Project_WF\\_local_only\\rf27\\work\\status-redraw-20261203-015734342\\undead-test-scratch",
+    "scratch": "D:\\Projects\\Project_WF\\_local_only\\rf27\\work\\undead-030x-20261203-030416742146\\undead-test-scratch",
     "note": "Only temporary directory allocation uses the workspace's inherited Windows permissions."
   }
 }

@@ -34,7 +34,7 @@
 
 ## undead · 2026-12-03
 
-뾰족한 고딕 아치와 녹슨 철 리브를 검은 돌 어깨에 넣었다. 이음에서 흘러나온 탁한 초록 물은 채팅창 위 돌턱에서 멈춘다. 상태띠는 검은 돌결 아래 가는 녹슨 철선으로 마감했다.
+QHD 양쪽 검은 돌 어깨에는 뾰족한 고딕 창을 하나씩 새겼다. QHD 스케치로 그린 창은 양쪽 15 px 연결부 바깥의 제품 끝 장식 안에서 온전히 보인다. 녹슨 철 리브 옆의 탁한 초록 물은 채팅창 위 돌턱에서 멈춘다. 상태띠는 검은 돌결 아래 가는 녹슨 철선으로 마감했다. [QHD 왼쪽 원배율](race-redraw/undead/qhd-registered-shoulder-left.png) · [QHD 오른쪽 원배율](race-redraw/undead/qhd-registered-shoulder-right.png) · [ImageGen 원화와 프롬프트](artwork/race-redraw/undead/prompt-set.json)
 
 코드 배치에 TGA 를 합성한 시뮬레이션이며 게임 갈무리가 아니다. [FHD](race-redraw/undead/fhd-gameplay-sample.png) · [QHD](race-redraw/undead/qhd-gameplay-sample.png) · [UHD](race-redraw/undead/uhd-gameplay-sample.png) · [왼쪽 코너](race-redraw/undead/uhd-corner-left-1x.png) · [오른쪽 코너](race-redraw/undead/uhd-corner-right-1x.png) · [칸막이](race-redraw/undead/uhd-divider-1x.png) · [UHD 기본 부품](race-redraw/undead/uhd-parts-dark.png)
 
@@ -44,7 +44,19 @@
 | QHD | 0 px | 0 px | 255 | 11.47∶1 | 91.2927% | 72 / 72 px | 0 / 0 px |
 | UHD | 0 px | 0 px | 255 | 11.96∶1 | 85.8944% | 104 / 104 px | 0 / 0 px |
 
-세 채팅창의 바탕은 RGBA(16, 18, 17, 92)다. 기본 부품 660장 검사 오류 0개, 배치 시험 18/18·8/8, 상태띠 PASS. 문장 3장의 바이트가 기준판과 일치한다. [픽셀별 측정](race-redraw/undead/checks.json) · [§6 명령과 결과](race-redraw/undead/section-6.json)
+둘레 틀 바닥 변에는 해상도별 원화에서 채취한 검은 돌 결을 넣었다. 양끝을 포함한 전폭에서 각 행의 중앙색과 채팅 윗테의 시작 높이는 02:56 검수판과 같다. 바로 아래 채팅 윗테는 256 px 폭에 서로 다른 돌 결을 써서 반복되는 밝은 점과 물결의 대비를 낮췄다. `band_fill`·`deck_fill`을 포함한 부품·장식·연결 그림 85장의 알파 차이는 0 px다.
+
+전폭의 각 행에서 가로 좌표를 64로 나눈 나머지가 같은 픽셀끼리 밝기 중앙값을 구했다. 아래의 반복 대비는 이 중앙값 64개의 최댓값과 최솟값 차이이고, 진폭은 주기 64 px인 Fourier 성분의 크기다. 표에는 해당 행 중 최댓값을 적었다. 표준편차는 빨강·초록·파랑 채널 중 가장 큰 값이다. 원배율 그림은 위가 02:56 검수판, 아래가 수정판이다.
+
+| 해상도 | 둘레 행 y / 채팅 행 y | 채팅 반복 대비 전→후 | 채팅 64 px 진폭 전→후 | 둘레 64 px 진폭 전→후 | 둘레 행 표준편차 전→후 | 원배율 비교 |
+|---|---|---:|---:|---:|---:|---|
+| FHD | 850–855 / 856–865 | 93.68 → 2.00 | 9.00 → 0.08 | 0 → 0.14 | 0 → 1.31 | [FHD 1:1](race-redraw/undead/fhd-rails-1x.png) |
+| QHD | 1174–1181 / 1182–1193 | 76.90 → 1.50 | 9.05 → 0.05 | 0 → 0.18 | 0 → 1.49 | [QHD 1:1](race-redraw/undead/qhd-rails-1x.png) |
+| UHD | 1804–1815 / 1816–1831 | 63.38 → 2.00 | 6.92 → 0.06 | 0 → 0.19 | 0 → 1.53 | [UHD 1:1](race-redraw/undead/uhd-rails-1x.png) |
+
+FHD에서 지적된 860행의 x=34+64k와 861행의 x=31+64k는 각 행의 밝기 중앙값보다 각각 29.10, 56.48 높았다. 수정 뒤 두 위치 모두 중앙값보다 0.50 낮다. 둘레의 반복 대비는 세 해상도 모두 0에서 4로 바뀌었다.
+
+세 채팅창의 바탕은 RGBA(16, 18, 17, 92)다. UNDEAD 검사 770/770, 기본 부품 660장 오류 0개, 배치 시험 18/18·8/8. 양쪽 QHD 아치, 채팅 윗테 양끝과 칸막이 이음, 둘레 모서리, 상태띠의 256 px 반복 이음을 다시 확인했다. 문장 3장의 바이트가 기준판과 일치한다. [행별 밝기·이음새 측정](race-redraw/undead/checks.json) · [§6 명령과 결과](race-redraw/undead/section-6.json)
 
 **열린 물음 1개.** QHD 양쪽 15 px와 UHD 양쪽 113 px를 잇는 그림을 게임에 배치하는 작업은 Claude가 맡는다.
 

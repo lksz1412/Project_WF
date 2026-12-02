@@ -624,6 +624,38 @@
           108,
           92
         ]
+      },
+      {
+        "label": "rail",
+        "operation": "sample-painted-stone-grain",
+        "source_box_in_cell": [
+          429,
+          27,
+          685,
+          33
+        ],
+        "native_size": [
+          256,
+          6
+        ]
+      },
+      {
+        "label": "surround_edge_bottom",
+        "operation": "grain-on-straight-painted-rows",
+        "native_period": 64,
+        "max_grain_offset": 2,
+        "tile_world_origin_x": 61
+      },
+      {
+        "label": "chat-top",
+        "operation": "remove-phase-locked-stone-relief",
+        "world_rows": [
+          856,
+          865
+        ],
+        "native_fill_width": 256,
+        "suppressed_period": 64,
+        "max_grain_offset": 2
       }
     ],
     "layout": "six-global-foreground-components",
@@ -1368,9 +1400,120 @@
           116,
           100
         ]
+      },
+      {
+        "label": "rail",
+        "operation": "sample-painted-stone-grain",
+        "source_box_in_cell": [
+          440,
+          28,
+          696,
+          36
+        ],
+        "native_size": [
+          256,
+          8
+        ]
+      },
+      {
+        "label": "surround_edge_bottom",
+        "operation": "grain-on-straight-painted-rows",
+        "native_period": 64,
+        "max_grain_offset": 2,
+        "tile_world_origin_x": 237
+      },
+      {
+        "label": "chat-top",
+        "operation": "remove-phase-locked-stone-relief",
+        "world_rows": [
+          1182,
+          1193
+        ],
+        "native_fill_width": 256,
+        "suppressed_period": 64,
+        "max_grain_offset": 2
       }
     ],
     "layout": "six-global-foreground-components",
+    "qhd_windows": {
+      "source": "round2-qhd-arches.png",
+      "source_sha256": "d140e641bcfd67d43543d04e0db7bc50698cc78f590f3c5102ce7c445996803a",
+      "face_masks": {
+        "left": [
+          [
+            457,
+            318
+          ],
+          [
+            516,
+            279
+          ],
+          [
+            572,
+            241
+          ],
+          [
+            623,
+            200
+          ],
+          [
+            665,
+            163
+          ],
+          [
+            682,
+            163
+          ],
+          [
+            682,
+            343
+          ],
+          [
+            457,
+            343
+          ]
+        ],
+        "right": [
+          [
+            1201,
+            318
+          ],
+          [
+            1144,
+            279
+          ],
+          [
+            1086,
+            241
+          ],
+          [
+            1035,
+            200
+          ],
+          [
+            993,
+            163
+          ],
+          [
+            976,
+            163
+          ],
+          [
+            976,
+            343
+          ],
+          [
+            1201,
+            343
+          ]
+        ]
+      },
+      "source_offset_x": {
+        "left": -1,
+        "right": 0
+      },
+      "feather_atlas_px": 3
+    },
     "joint_rim_phase": 42,
     "proposals": [
       {
@@ -2129,6 +2272,38 @@
           111,
           108
         ]
+      },
+      {
+        "label": "rail",
+        "operation": "sample-painted-stone-grain",
+        "source_box_in_cell": [
+          435,
+          25,
+          691,
+          37
+        ],
+        "native_size": [
+          256,
+          12
+        ]
+      },
+      {
+        "label": "surround_edge_bottom",
+        "operation": "grain-on-straight-painted-rows",
+        "native_period": 64,
+        "max_grain_offset": 2,
+        "tile_world_origin_x": 445
+      },
+      {
+        "label": "chat-top",
+        "operation": "remove-phase-locked-stone-relief",
+        "world_rows": [
+          1816,
+          1831
+        ],
+        "native_fill_width": 256,
+        "suppressed_period": 64,
+        "max_grain_offset": 2
       }
     ],
     "layout": "six-global-foreground-components",
