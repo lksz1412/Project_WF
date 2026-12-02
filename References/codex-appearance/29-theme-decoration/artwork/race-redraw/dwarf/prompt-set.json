@@ -1,0 +1,99 @@
+{
+  "theme": "dwarf",
+  "tool": "image_gen.imagegen",
+  "method": "sketch-to-render; independently painted native preset atlases",
+  "presets": {
+    "fhd": {
+      "prompt": "Use case: sketch-to-render. Create a production transparent RGBA 4:3 sprite atlas, six isolated, fully painted assets for a classic Warcraft fantasy heads-up display. The FIRST image is the exact six-piece silhouette stencil and governs placement and which end of each piece is high. The second is the native gameplay geometry for context only. The third is a close-up of approved hand-painted finish, for texture craftsmanship only. Paint fresh original art for this resolution. No background, text, labels, shadows on a backdrop, drop shadow or guide marks. Precisely six separate connected islands, with generous transparent negative space. Upper portion: two separate shoulder ornaments side by side. LEFT ornament: low toe on LEFT and tall flush VERTICAL attachment on RIGHT. RIGHT ornament: tall vertical attachment on LEFT and low toe on RIGHT. Their bottom edges are straight horizontal and sit on the same level; fill right up to the rectangular high attachment edge. Lower half: two long rectilinear parallel material swatches at LEFT (one narrow top rail, one broad VERY DARK status strip BELOW). Swatches are flat, square-ended rectangles with even material across their width. Render the status face overwhelmingly DARK with its decorative edge no more than a fine hairline: white small text will sit above it. At x≈82%, an entirely separate narrow upright divider column including its head, shaft and foot. At x≈93%, a separate small round stud. No seventh asset. All motifs must physically join into one silhouette per object. Orthographic front elevation, tangible sculpted relief, chipped edges, dark undercuts and painterly texture. Target: 1920×1080. This is an individually drawn compact 55-pixel end. Use a few bold, legible masses with a solid tall inner socket, readily readable at thumbnail scale. Art direction: Dwarven Ironforge quarry masonry and mechanical joinery. The shoulders are low broad blocks of sharply bevelled charcoal granite #4A4644 with light chisel facets #7C7670. The dominant motif is HEAVY HARDWARE: exactly two simple, thick, forged U-SHAPED BRONZE CLAMPS wrapping down around the faces of each stone block, like U-shaped steel staples from a nineteenth-century quarry. Flat-sided bronze strips have a right-angle bend around the edge of the granite and each end is held by a distinct octagonal bolt head. Rectangular chisel scars and triangular copper saddles. Strictly inanimate architectural stone and metal hardware only. No animal imagery of any kind, no figurines, no lion, dog, ram, face, shield, relief carving, heraldry or lettering. Let the rough weathered granite remain visible over at least three quarters of the surface. Standalone upright is a thick dark angular granite pier with three narrow hammered bronze bands, octagonal head and triangular bronze bottom support. Upper swatch is a dark faceted stone rail with a worn bevel. Status strip is matte dark granite with just a fine bronze line along the bottom and no bright spots. Separate stud is a single octagonal bolt head.",
+      "referenced_image_paths": [
+        "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/artwork/race-redraw/stencils/fhd-atlas.png",
+        "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/artwork/native-redraw/fhd-guide.png",
+        "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/devil-redraw/uhd-support-left.png"
+      ],
+      "transparent_background": true,
+      "paint": "round1-fhd-paint.png"
+    },
+    "qhd": {
+      "prompt": "Use case: sketch-to-render. Create a production transparent RGBA 4:3 sprite atlas, six isolated, fully painted assets for a classic Warcraft fantasy heads-up display. The FIRST image is the exact six-piece silhouette stencil and governs placement and which end of each piece is high. The second is the native gameplay geometry for context only. The third is a close-up of approved hand-painted finish, for texture craftsmanship only. Paint fresh original art for this resolution. No background, text, labels, shadows on a backdrop, drop shadow or guide marks. Precisely six separate connected islands, with generous transparent negative space. Upper portion: two separate shoulder ornaments side by side. LEFT ornament: low toe on LEFT and tall flush VERTICAL attachment on RIGHT. RIGHT ornament: tall vertical attachment on LEFT and low toe on RIGHT. Their bottom edges are straight horizontal and sit on the same level; fill right up to the rectangular high attachment edge. Lower half: two long rectilinear parallel material swatches at LEFT (one narrow top rail, one broad VERY DARK status strip BELOW). Swatches are flat, square-ended rectangles with even material across their width. Render the status face overwhelmingly DARK with its decorative edge no more than a fine hairline: white small text will sit above it. At x≈82%, an entirely separate narrow upright divider column including its head, shaft and foot. At x≈93%, a separate small round stud. No seventh asset. All motifs must physically join into one silhouette per object. Orthographic front elevation, tangible sculpted relief, chipped edges, dark undercuts and painterly texture. Target: 2560×1440. A low, long end some 229 pixels wide. Hold its maximum painted height to about one third of its width, with characteristic detail near the inside. Art direction: Dwarven Ironforge quarry masonry and mechanical joinery. The shoulders are low broad blocks of sharply bevelled charcoal granite #4A4644 with light chisel facets #7C7670. The dominant motif is HEAVY HARDWARE: exactly two simple, thick, forged U-SHAPED BRONZE CLAMPS wrapping down around the faces of each stone block, like U-shaped steel staples from a nineteenth-century quarry. Flat-sided bronze strips have a right-angle bend around the edge of the granite and each end is held by a distinct octagonal bolt head. Rectangular chisel scars and triangular copper saddles. Strictly inanimate architectural stone and metal hardware only. No animal imagery of any kind, no figurines, no lion, dog, ram, face, shield, relief carving, heraldry or lettering. Let the rough weathered granite remain visible over at least three quarters of the surface. Standalone upright is a thick dark angular granite pier with three narrow hammered bronze bands, octagonal head and triangular bronze bottom support. Upper swatch is a dark faceted stone rail with a worn bevel. Status strip is matte dark granite with just a fine bronze line along the bottom and no bright spots. Separate stud is a single octagonal bolt head.",
+      "referenced_image_paths": [
+        "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/artwork/race-redraw/stencils/qhd-atlas.png",
+        "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/artwork/native-redraw/qhd-guide.png",
+        "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/devil-redraw/uhd-support-left.png"
+      ],
+      "transparent_background": true,
+      "paint": "round1-qhd-paint.png"
+    },
+    "uhd": {
+      "prompt": "Use case: sketch-to-render. Create a production transparent RGBA 4:3 sprite atlas, six isolated, fully painted assets for a classic Warcraft fantasy heads-up display. The FIRST image is the exact six-piece silhouette stencil and governs placement and which end of each piece is high. The second is the native gameplay geometry for context only. The third is a close-up of approved hand-painted finish, for texture craftsmanship only. Paint fresh original art for this resolution. No background, text, labels, shadows on a backdrop, drop shadow or guide marks. Precisely six separate connected islands, with generous transparent negative space. Upper portion: two separate shoulder ornaments side by side. LEFT ornament: low toe on LEFT and tall flush VERTICAL attachment on RIGHT. RIGHT ornament: tall vertical attachment on LEFT and low toe on RIGHT. Their bottom edges are straight horizontal and sit on the same level; fill right up to the rectangular high attachment edge. Lower half: two long rectilinear parallel material swatches at LEFT (one narrow top rail, one broad VERY DARK status strip BELOW). Swatches are flat, square-ended rectangles with even material across their width. Render the status face overwhelmingly DARK with its decorative edge no more than a fine hairline: white small text will sit above it. At x≈82%, an entirely separate narrow upright divider column including its head, shaft and foot. At x≈93%, a separate small round stud. No seventh asset. All motifs must physically join into one silhouette per object. Orthographic front elevation, tangible sculpted relief, chipped edges, dark undercuts and painterly texture. Target: 3840×2160. End width 433 native pixels. Broad shallow profile: width at least 4.2 times the maximum height. Use the long space for a distinct, finely finished original relief. Art direction: Dwarven Ironforge quarry masonry and mechanical joinery. The shoulders are low broad blocks of sharply bevelled charcoal granite #4A4644 with light chisel facets #7C7670. The dominant motif is HEAVY HARDWARE: exactly two simple, thick, forged U-SHAPED BRONZE CLAMPS wrapping down around the faces of each stone block, like U-shaped steel staples from a nineteenth-century quarry. Flat-sided bronze strips have a right-angle bend around the edge of the granite and each end is held by a distinct octagonal bolt head. Rectangular chisel scars and triangular copper saddles. Strictly inanimate architectural stone and metal hardware only. No animal imagery of any kind, no figurines, no lion, dog, ram, face, shield, relief carving, heraldry or lettering. Let the rough weathered granite remain visible over at least three quarters of the surface. Standalone upright is a thick dark angular granite pier with three narrow hammered bronze bands, octagonal head and triangular bronze bottom support. Upper swatch is a dark faceted stone rail with a worn bevel. Status strip is matte dark granite with just a fine bronze line along the bottom and no bright spots. Separate stud is a single octagonal bolt head.",
+      "referenced_image_paths": [
+        "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/artwork/race-redraw/stencils/uhd-atlas.png",
+        "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/artwork/native-redraw/uhd-guide.png",
+        "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/devil-redraw/uhd-support-left.png"
+      ],
+      "transparent_background": true,
+      "paint": "round1-uhd-paint.png"
+    }
+  },
+  "two_bolt_clamp_edits": {
+    "fhd": {
+      "prompt": "Use case: sketch-to-render, precise local object edit. Image 1 is the FHD target atlas including its grayscale stone silhouettes and five materials; image 2 is the approved shape of the forged bronze clamps. Repaint ONLY the bronze fasteners on the upper pair of low, solid granite ramp shoulders of image 1. Match the inverted U / staple shape in image 2 precisely: across the top of the tall inside granite end there is a thick horizontal bronze bridge, two straight legs descend down its front face, and one distinct octagonal bolt at the FOOT of EACH leg. Exactly two clearly separated dark-edged bronze bolt heads per shoulder, horizontally aligned, chunky enough to read at 55 pixels shoulder width. Grey dark granite visible between both legs. No vertical leg missing, no base bar across the two feet, no diagonal gusset, no other decoration. BOTH left AND right shoulder retain original opposite-facing silhouette, left high section at right and right high section at left; broad flat bottom and a sheer inside butt that meets the game frame outside the second bolt. Keep all other islands, stone, texture, lighting, palette, framing, canvas size, straight edges, alpha background and placement as in image 1. Weathered mediaeval forged bronze and chipped angular granite, independently hand-painted for the FHD asset. Physical relief, legible two bolt heads, no lettering or glow.",
+      "referenced_image_paths": [
+        "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/artwork/race-redraw/dwarf/round1-fhd-paint.png",
+        "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/artwork/race-redraw/dwarf/round1-uhd-paint.png"
+      ],
+      "transparent_background": true,
+      "paint": "round2-fhd-clamps.png",
+      "sha256": "967b339823c42a8a7ac38d78a82b672f50507a37de8c550140f382421bc85b71"
+    },
+    "qhd": {
+      "prompt": "Use case: sketch-to-render, precise local object edit. Image 1 is the QHD target atlas including its grayscale stone silhouettes and five materials; image 2 is the approved shape of the forged bronze clamps. Repaint ONLY the bronze fasteners on the upper pair of low, solid granite ramp shoulders of image 1. Match the inverted U / staple shape in image 2 precisely: across the top of the tall inside granite end there is a thick horizontal bronze bridge, two straight legs descend down its front face, and one distinct octagonal bolt at the FOOT of EACH leg. Exactly two clearly separated dark-edged bronze bolt heads per shoulder, horizontally aligned, chunky enough to read at 229 pixels shoulder width. Grey dark granite visible between both legs. No vertical leg missing, no base bar across the two feet, no diagonal gusset, no other decoration. BOTH left AND right shoulder retain original opposite-facing silhouette, left high section at right and right high section at left; broad flat bottom and a sheer inside butt that meets the game frame outside the second bolt. Keep all other islands, stone, texture, lighting, palette, framing, canvas size, straight edges, alpha background and placement as in image 1. Weathered mediaeval forged bronze and chipped angular granite, independently hand-painted for the QHD asset. Physical relief, legible two bolt heads, no lettering or glow.",
+      "referenced_image_paths": [
+        "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/artwork/race-redraw/dwarf/round1-qhd-paint.png",
+        "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/artwork/race-redraw/dwarf/round1-uhd-paint.png"
+      ],
+      "transparent_background": true,
+      "paint": "round2-qhd-clamps.png",
+      "sha256": "7491e42fff686179abebf9a252465bd8669f1c3059fd573477123419e3e4a9c0"
+    }
+  },
+  "final_clamp_proportions": {
+    "fhd": {
+      "prompt": "Use case: sketch-to-render, precise object edit of independent FHD Dwarven game texture atlas. First image is the preset-specific target. Second image is a CLOSEUP OF THE EXACT BRONZE BRACKET SHAPE TO MATCH. On BOTH stone shoulder ramp sprites, replace the tall skinny bronze frames with broad, near-SQUARE inverted U-shaped stone clamps. Outer bracket WIDTH / HEIGHT about 1.1, not a tall skinny arch. Both legs are fat and equal. Match the width/height of the reference, octagonal bolt diameter (about one fifth of bracket height), leg thickness and gap. Each leg has one very distinct octagonal capped bronze BOLT at the bottom, with light on its top facet, and the opening between the legs remains open all the way down. For the left sprite the bracket is directly at the right-facing vertical end; for the right sprite directly at the left-facing end. Both should look like the same near-square bronze staple. For a short compact 55px game shoulder, lower the height of the stone socket to about two thirds its former height and make the bronze bridge substantially wider; a 26px tall and 28px wide bracket at the inside end. Preserve the stone slope leading away from the clamped end, original weathered granite and coppery dark bronze, transparent background, six complete separated islands in their original arrangement; lower four material assets unchanged. Orthographic, no text.",
+      "referenced_image_paths": [
+        "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/artwork/race-redraw/dwarf/round2-fhd-clamps.png",
+        "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/artwork/race-redraw/dwarf/uhd-clamp-reference.png"
+      ],
+      "transparent_background": true,
+      "paint": "round3-fhd-clamps.png",
+      "reference_crop": {
+        "file": "round1-uhd-paint.png",
+        "box": [
+          450,
+          292,
+          649,
+          458
+        ]
+      },
+      "sha256": "792e6b38d0e5e7f56fe0dfe84fb02e0a3b61c14cc0230b74d04db2d4ea071c2d"
+    },
+    "qhd": {
+      "prompt": "Use case: sketch-to-render, precise object edit of independent QHD Dwarven game texture atlas. First image is the preset-specific target. Second image is a CLOSEUP OF THE EXACT BRONZE BRACKET SHAPE TO MATCH. On BOTH stone shoulder ramp sprites, replace the tall skinny bronze frames with broad, near-SQUARE inverted U-shaped stone clamps. Outer bracket WIDTH / HEIGHT about 1.1, not a tall skinny arch. Both legs are fat and equal. Match the width/height of the reference, octagonal bolt diameter (about one fifth of bracket height), leg thickness and gap. Each leg has one very distinct octagonal capped bronze BOLT at the bottom, with light on its top facet, and the opening between the legs remains open all the way down. For the left sprite the bracket is directly at the right-facing vertical end; for the right sprite directly at the left-facing end. Both should look like the same near-square bronze staple. Keep the long 229px horizontal stone shoulder, slightly widen the bronze bridge for a 67px high by 74px wide bracket. Preserve the stone slope leading away from the clamped end, original weathered granite and coppery dark bronze, transparent background, six complete separated islands in their original arrangement; lower four material assets unchanged. Orthographic, no text.",
+      "referenced_image_paths": [
+        "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/artwork/race-redraw/dwarf/round2-qhd-clamps.png",
+        "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/artwork/race-redraw/dwarf/uhd-clamp-reference.png"
+      ],
+      "transparent_background": true,
+      "paint": "round3-qhd-clamps.png",
+      "reference_crop": {
+        "file": "round1-uhd-paint.png",
+        "box": [
+          450,
+          292,
+          649,
+          458
+        ]
+      },
+      "sha256": "62119016b6261c1759c612b4451418b52c87fc255cf7d16077d1bef46deed51f"
+    }
+  }
+}

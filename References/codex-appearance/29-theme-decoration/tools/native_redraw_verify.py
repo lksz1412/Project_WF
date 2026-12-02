@@ -343,6 +343,53 @@ def actual_seams(checks, preset, v, layer, placed, sizes, horizontal_bottom=None
                "actual joint/rail boundary difference <= neighbour median * 2 + 8")
 
 
+def status_repeat(checks, theme, preset, v, placed, images, product, folder):
+    """Inspect every repeat phase, including painted swatch joins inside deck_fill."""
+    rect = rectangle(product, v["status"], v["surface_bounds"]["top"])
+    width = rect.shape[1]
+    origin = min(int(p["x"]) for p in placed if p["part"] == "deck_fill")
+    period = v["part_sizes"]["fill"]
+    rows = v["status"][1]-v["surface_bounds"]["split"]
+    face = np.asarray(images["deck_fill"])[rows:rows+rect.shape[0], :period, :3]
+    tile = face[:, (np.arange(period)-origin) % period]
+    usable = np.ones(width, dtype=bool)
+    for p in placed:
+        if p["part"] in ("deck_joint", "rivet", "deck_cap_left", "deck_cap_right"):
+            usable[int(p["x"]):int(p["x"]+p["width"])] = False
+    x = np.flatnonzero(usable)
+    different = int(np.any(rect[:, x, :3] != tile[:, x % period], axis=2).sum())
+    # Median across the height distinguishes a vertical stripe from a single
+    # scratch or a stud at one edge of the material. Test all 256 phases.
+    light = tile @ [.2126, .7152, .0722]
+    nearby = np.median([np.roll(light, k, axis=1) for k in (-4,-3,-2,2,3,4)], axis=0)
+    profile = np.abs(np.median(light-nearby, axis=0))
+    circular = np.arange(period)
+    sensitive = np.minimum(circular, period-1-circular) < 4
+    if theme != "devil2":
+        records = json.loads((folder/"native-sources.json").read_text(encoding="utf8"))
+        ops = next(r["operations"] for r in records if r["preset"] == preset)
+        source_w = next(op["output_size"][0] for op in ops if op["label"] == "status" and "output_size" in op)
+        start = next(op["native_window_x"] for op in ops if op["label"] == "status" and "native_window_x" in op)
+        source_x = (circular+start) % source_w
+        sensitive |= np.minimum(source_x,source_w-1-source_x) < 6
+    cap_mismatches = {}
+    if theme != "devil2":
+        for p in placed:
+            if p["part"] in ("deck_cap_left","deck_cap_right"):
+                xx = np.arange(int(p["x"]),int(p["x"]+p["width"]))
+                cap_mismatches[p["part"]] = int(np.any(rect[:,xx,:3] != tile[:,xx % period],axis=2).sum())
+    bad = np.flatnonzero((profile > 12) | (sensitive & (profile > 4)))
+    measured = dict(period_px=period, fill_origin_x=origin, composed_width=width,
+                    composed_columns_compared=len(x), samples_per_phase_min=int(np.bincount(x%period,minlength=period).min()),
+                    rgba_alpha_min=int(rect[:,:,3].min()), fill_rgb_mismatches=different, cap_rgb_mismatches=cap_mismatches,
+                    peak_luma_residual=float(profile.max()), peak_near_join=float(profile[sensitive].max()),
+                    luma_residual_by_world_phase=np.round(profile,3).tolist(),
+                    inspected_join_phases=circular[sensitive].tolist(), failing_world_phases=bad.tolist())
+    checks.add(f"{preset}-status-256px-repeat",
+               measured["samples_per_phase_min"] >= 3 and not different and not any(cap_mismatches.values()) and not len(bad),
+               measured, "all displayed fill phases match the native texture; coherent luma residual at most 4 at swatch joins and 12 across the tile")
+
+
 def verify_preset(checks, theme, preset, v, table, manifest, fingerprints, appearance=None, layout_theme=None, baseline_theme=None, artifact_dir=None):
     appearance = APPEARANCE if appearance is None else Path(appearance)
     layout_theme = theme if layout_theme is None else layout_theme
@@ -460,6 +507,8 @@ def verify_preset(checks, theme, preset, v, table, manifest, fingerprints, appea
     product.alpha_composite(added)
     measure_chat_top(checks, theme, preset, v, placed, images, layer, added, product,
                      artifact_dir or artifact_folder(theme), HERE / "Codex/weapons")
+    if theme not in ("horde","alliance"):
+        status_repeat(checks, theme, preset, v, placed, images, product, artifact_dir or artifact_folder(theme))
     status = rectangle(product, v["status"], top)[:, :, 3]
     checks.add(f"{preset}-decorated-status", int(status.min()) == 255,
                dict(alpha_min=int(status.min()), nonopaque_pixels=int(np.count_nonzero(status != 255)), layer="Lua-plus-ornaments-and-proposals"),
