@@ -24,3 +24,4 @@
 | Review B (code ②) | bada-a3-reviewer | a2416c4f78dd10923 | Step 76 review (brief-76-review.md) → Step 77 review (brief-77-review.md) | per report | 0 | — | running (Step 79 review, called 03:42) |
 | Work A (doc) | bada-a2-writer | a2a415ded67a80c0c | Step 77 Codex decoration brief (brief-77.md) | per work_log-77 | 0 | — | waiting (fix rounds 1–2 done 20:21) |
 | A1 analyst | bada-a1-analyst | ad62bc1f0db2dac97 | Step 78 aura arrangement survey (brief-78.md) — parallel with install (R256) | per work_log-78, work_log-75 | 0 | — | waiting (Step 75 done ~04:00) |
+| Review B (P4 Step 81) | bada-b-auditor | a026e364deb2725e4 | Step 81 per-theme review (brief-81-review.md) — horde from 20:33 | per report | 0 | — | running |
