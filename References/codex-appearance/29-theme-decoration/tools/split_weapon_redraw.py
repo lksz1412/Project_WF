@@ -1,0 +1,255 @@
+"""Pack ImageGen-painted shoulders and the registered lengthwise weapon cut-outs."""
+import hashlib
+import json
+
+import numpy as np
+from PIL import Image
+
+import native_redraw as native
+from native_paint import Atlas
+
+WEAPONS = native.HERE / "Codex/weapons"
+WEAPON_NAMES = {"horde":"doomhammer", "alliance":"shalamayne"}
+
+
+def read_rgba(path):
+    with Image.open(path) as image:
+        return image.convert("RGBA")
+
+
+def load_weapon(theme, split_axis="longitudinal"):
+    if split_axis != "longitudinal":
+        raise ValueError("The shipped shoulders use the upper and lower handle-axis cuts")
+    name = WEAPON_NAMES[theme]
+    path = WEAPONS / "registration.json"
+    registration = json.loads(path.read_text(encoding="utf-8"))["weapons"][name]
+    images, files = {}, {}
+    for key in ("whole","upper","lower"):
+        file = WEAPONS / registration[key]
+        sha = hashlib.sha256(file.read_bytes()).hexdigest()
+        if sha != registration["sha256"][key]:
+            raise ValueError(f"{file}: capture hash differs from the registration")
+        images[key] = read_rgba(file)
+        files[key] = dict(file=str(file), sha256=sha, size=list(images[key].size))
+    whole = images["whole"]
+    cut = registration["cut_y"]
+    if not (0 < cut < whole.height and all(abs(p[1]-cut)<=1 for p in registration["grip_centerline"])):
+        raise ValueError("Source cut misses the handle centre line")
+    boxes = dict(upper=[0,0,whole.width,cut], lower=[0,cut,whole.width,whole.height])
+    for key,box in boxes.items():
+        if images[key].size != whole.crop(box).size or images[key].tobytes() != whole.crop(box).tobytes():
+            raise ValueError(f"{name}/{key}: supplied image is not the registered half")
+    return whole,dict(name=name, registration=str(path), captured_files=files, source_record=registration,
+                      split_axis="longitudinal", cut_y=cut, complementary_source_boxes=boxes,
+                      whole_crop_equality=True, generated_weapon=False, copies_per_half=1)
+
+
+def oriented_half(name, side):
+    key = "upper" if side=="left" else "lower"
+    source = read_rgba(WEAPONS/f"{name}-{key}.png")
+    if name=="shalamayne":
+        op = Image.Transpose.FLIP_LEFT_RIGHT if side=="left" else Image.Transpose.FLIP_TOP_BOTTOM
+        return source.transpose(op)
+    return source if side=="left" else source.transpose(Image.Transpose.ROTATE_180)
+
+
+def alpha_measure(image):
+    ys,xs = np.nonzero(np.asarray(image)[:,:,3]>30)
+    return dict(pixels=len(xs), bounds=[int(xs.min()),int(ys.min()),int(xs.max())+1,int(ys.max())+1] if xs.size else None,
+                height=int(ys.max()-ys.min()+1) if ys.size else 0)
+
+
+def sword_halves(whole):
+    """Level the grip-to-tip line so the point belongs to both lengthwise cuts."""
+    alpha = np.asarray(whole)[:, :, 3]
+    hilt = np.flatnonzero(alpha[:, 0])
+    tip = np.flatnonzero(alpha[:, -1])
+    angle = float(np.degrees(np.arctan2(tip.mean()-hilt.mean(), whole.width-1)))
+    level = whole.rotate(angle, Image.Resampling.BICUBIC, expand=True)
+    a = np.asarray(level)[:, :, 3]
+    x0, _, x1, _ = level.getchannel("A").getbbox()
+    end_rows = np.flatnonzero((a[:, x0] > 0) & (a[:, x1-1] > 0))
+    if len(end_rows) < 2:
+        raise ValueError("Sword point and pommel must span both sides of the handle cut")
+    cut = int(end_rows[len(end_rows)//2])
+    upper = level.crop((0, 0, level.width, cut))
+    lower = level.crop((0, cut, level.width, level.height))
+    return level, upper, lower, angle, cut
+
+
+def fit_sword_pair(whole, preset):
+    level, upper, lower, angle, cut = sword_halves(whole)
+    sources = (upper.transpose(Image.Transpose.FLIP_LEFT_RIGHT), lower.transpose(Image.Transpose.FLIP_TOP_BOTTOM))
+
+    def sized(scale):
+        return [im.resize(tuple(round(n*scale) for n in im.size), Image.Resampling.BILINEAR) for im in sources]
+
+    uhd = native.GEOM["uhd"]
+    span = int(uhd["desired_surround_outer"][0])
+    visible = level.getchannel("A").getbbox()
+    nominal_width = span*level.width/(visible[2]-visible[0])
+    for width in sorted(range(round(nominal_width)-5, round(nominal_width)+6), key=lambda w: abs(w-nominal_width)):
+        uhd_scale = width/level.width
+        boxes = [im.getchannel("A").getbbox() for im in sized(uhd_scale)]
+        if all(x2-x1 == span for x1, _, x2, _ in boxes):
+            break
+    else:
+        raise ValueError("Both intact sword tips must reach the screen edge at the same UHD scale")
+    scale = uhd_scale*native.GEOM[preset]["screen"][1]/uhd["screen"][1]
+    proof = dict(reference="complete UHD pommel-to-blade span", uhd_scale=uhd_scale,
+                 level_angle_degrees=angle, level_size=list(level.size), level_grip_cut_y=cut,
+                 sampling="bicubic rotation then bilinear isotropic scaling")
+    for key, image in (("whole",level),("upper",upper),("lower",lower)):
+        path = WEAPONS/f"shalamayne-r301-{key}.png"
+        native.save_image(path,image)
+        proof.setdefault("registered_level_cutouts",{})[key] = dict(file=path.name,sha256=hashlib.sha256(path.read_bytes()).hexdigest())
+    return sized(scale), scale, proof
+
+
+def hammer_band(image, side):
+    """Locate the two horizontal bevels and the exterior of the riveted metal strap."""
+    frontal = image if side == "left" else image.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+    pixels = np.asarray(frontal)
+    ratio = frontal.width / 537
+    # The polished face between the centre and inner rivets stays visible even at 1080p.
+    face = pixels[:, round(455*ratio):round(499*ratio), :3].astype(float)
+    profile = np.median(face.mean(axis=2), axis=1)
+    gradient = np.diff(profile)
+    lo, hi = round(39*ratio), round(51*ratio)
+    upper = lo + int(np.argmax(gradient[lo:hi])) + 1
+    lo, hi = round(67*ratio), round(79*ratio)
+    lower = lo + int(np.argmin(gradient[lo:hi])) + 1
+    if gradient[upper-1] <= 10 or gradient[lower-1] >= -10:
+        raise ValueError("Cannot identify both bevels of the pale riveted band")
+    columns = np.nonzero(pixels[upper:lower, :, 3])[1]
+    inner = int(columns.max())+1
+    return upper, lower, inner if side == "left" else frontal.width-inner
+
+
+def hammer_faces(whole, scale, cut):
+    width, height = whole.size
+    boxes = ((0, 0, width, cut), (0, cut, width, height))
+    faces = [whole.resize((round(width*scale), round((b[3]-b[1])*scale)),
+                          Image.Resampling.BILINEAR, box=b) for b in boxes]
+    return faces[0], faces[1].transpose(Image.Transpose.ROTATE_180)
+
+
+def fit_band_pair(whole, target):
+    # With an odd number of source rows the handle centre passes through the middle pixel.
+    cut = whole.height / 2
+    original = hammer_faces(whole, 1, cut)
+    distances = [im.height-hammer_band(im, side)[0] for im, side in zip(original, ("left", "right"))]
+    nominal = whole.width * target / np.mean(distances)
+    widths = sorted(range(round(nominal)-14, round(nominal)+15), key=lambda w: abs(w-nominal))
+    for width in widths:
+        scale = width/whole.width
+        pair = hammer_faces(whole, scale, cut)
+        landmarks = [hammer_band(im, side) for im, side in zip(pair, ("left", "right"))]
+        if all(im.height-band[0] == target for im, band in zip(pair, landmarks)):
+            return pair, landmarks, scale, cut
+    raise ValueError(f"No shared isotropic hammer scale places both band edges {target} px above the rail")
+
+
+def mounted_weapon(theme, preset):
+    g = native.GEOM[preset]
+    x1, y1, x2, y2 = map(int, g["desired_surround_outer"])
+    width = g["screen"][0]
+    rail, split = g["ribbon"][1], g["surface_bounds"]["split"]
+    whole, proof = load_weapon(theme)
+    sides = ("left", "right")
+    if theme == "horde":
+        pieces, bands, scale, cut = fit_band_pair(whole, rail-y1)
+        inner_edges = [band[2] for band in bands]
+        proof.update(source_cut_y=cut, sampling="bilinear", reference="three-copper-rivet pale band")
+    else:
+        pieces, scale, sword_record = fit_sword_pair(whole, preset)
+        proof.update(sword_record)
+        inner_edges = [pieces[0].getchannel("A").getbbox()[2], pieces[1].getchannel("A").getbbox()[0]]
+    world_top = min(y1, rail-max(piece.height for piece in pieces))
+    images, positions = {}, {}
+    for i, (side, piece, inner) in enumerate(zip(sides, pieces, inner_edges)):
+        left = side == "left"
+        edge = x1 if left else x2
+        bounds = piece.getchannel("A").getbbox()
+        wx, wy = edge-inner, rail-piece.height
+        start = 0 if left else min(x2, wx+bounds[0])
+        stop = max(x1, wx+bounds[2]) if left else width
+        layer = Image.new("RGBA", (stop-start, split-world_top))
+        layer.alpha_composite(piece, (wx-start, wy-world_top))
+        if theme == "horde":
+            # The side jamb occludes the central boss. Only the cap wraps above the border.
+            occlusion = (x1-start, y1-world_top, stop-start, split-world_top) if left else (0, y1-world_top, x2-start, split-world_top)
+            layer.paste((0, 0, 0, 0), occlusion)
+        positions[side] = dict(source_half="upper" if left else "lower",
+                               transform=(("identity" if left else "rotate-180") if theme=="horde" else
+                                          ("flip-left-right" if left else "flip-top-bottom")),
+                               world_xy=[wx, wy], native_half_size=list(piece.size), uniform_scale=scale,
+                               scaled_alpha_bounds=list(bounds), mount_xy=[start,world_top],
+                               cut_face="bottom", cut_face_y=rail, full_alpha30_height=alpha_measure(piece)["height"])
+        if theme == "horde":
+            upper, lower, end = bands[i]
+            positions[side].update(band_top_y=wy+upper, band_bottom_y_exclusive=wy+lower,
+                                   surround_top_y=y1, band_end_x=wx+end, surround_outer_x=edge)
+        images[side] = layer
+    proof.update(surround_outer_height=y2-y1, native_placements=positions,
+                 straight_bottom_cut_faces=True, common_scale=scale)
+    return images, proof
+
+
+def register_mounts(theme, preset, pack, corners, proof):
+    g = native.GEOM[preset]
+    screen, split = g["screen"][0], g["surface_bounds"]["split"]
+    registrations = []
+    for side, canvas in corners.items():
+        wx, wy = proof["native_placements"][side]["mount_xy"]
+        span, height = canvas.size
+        # Split at the official end-box boundary without resampling either tile.
+        limit = min(native.LIMITS[preset], span)
+        cut = 0 if side=="left" else span-limit
+        end, padded = native.packed_ornament(theme,preset,"end_"+side,
+                                             canvas.crop((cut,0,cut+limit,height)),
+                                             [0 if side=="left" else -limit,wy-split])
+        pack["entries"] = [end if e["anchor"]==end["anchor"] else e for e in pack["entries"]]
+        pack["ornaments"][end["anchor"]] = padded
+        if span > limit:
+            start, stop = (limit, span) if side=="left" else (0, span-limit)
+            filename = f"{preset}-proposal-join-{side}.png"
+            join = canvas.crop((start,0,stop,height))
+            pack["proposals"][filename] = join
+            registrations.append(dict(file=filename,side=side,x=wx+start,y=wy,width=join.width,height=height))
+    pack["record"]["proposals"] = registrations
+    pack["record"]["native_ornament_placements"] = [
+        dict(anchor=e["anchor"], position=list(native.product_position(e,g)), drawn=[e["width"],e["height"]])
+        for e in pack["entries"]]
+    pack["corners"] = corners
+    pack["record"].update(weapon=proof, registration_name="mounted_weapons")
+    return pack
+
+
+def bare_corners(preset):
+    g = native.GEOM[preset]
+    x, y, _, _ = map(int, g["desired_surround_outer"])
+    return {s:Image.new("RGBA",(x,g["surface_bounds"]["split"]-y)) for s in ("left","right")}
+
+
+def pack_alliance(preset, chat):
+    material = Atlas(native.atlas_path("alliance",preset),preset,cells=("left","right"))
+    pack = native.pack_imagegen_preset("alliance",preset,chat,atlas=material,corners=bare_corners(preset))
+    swords, proof = mounted_weapon("alliance",preset)
+    for side, image in swords.items():
+        pack["proposals"][f"{preset}-round2-weapon-{side}.png"] = image
+    pack["record"]["method"] = "original-Shalamayne-on-preserved-rail"
+    return register_mounts("alliance",preset,pack,swords,proof)
+
+
+def pack_split_preset(theme,preset,chat):
+    if theme=="horde":
+        from horde_packing import pack_horde_preset
+        return pack_horde_preset(preset,chat)
+    if theme=="alliance":
+        return pack_alliance(preset,chat)
+    raise ValueError("unknown faction: "+theme)
+
+
+def build_split_faction(theme,chat,**kwargs):
+    return native.build_imagegen(theme,chat,pack_preset=pack_split_preset,source_record_name="round2-sources.json",**kwargs)
