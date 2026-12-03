@@ -15,11 +15,15 @@ into OrnamentsData.lua as ``surround`` (above-surround entries are shown only on
 whose TGA is not in Collection/AddOns/DevilForever_Appearance is left out (the theme is not shipped),
 and retired themes (build.py RETIRED_THEMES) are left out entirely.
 
-Shoulders also have join images in <theme folder> (faction-redraw/<theme> when that folder exists,
-race-redraw/<theme> otherwise). Each is written unchanged as Themes/<theme>/Ornaments/<preset>/
-join_<side>.tga (drawing at the top-left of a power-of-two canvas) and listed after the theme's entries,
-anchored to end_<side> at the screen position the gameplay samples use:
+Shoulders also have join images in <theme folder> (JOIN_FOLDERS for themes whose approved sample lives
+elsewhere, else faction-redraw/<theme> when that folder exists, else race-redraw/<theme>). Each is written
+unchanged as Themes/<theme>/Ornaments/<preset>/join_<side>.tga (drawing at the top-left of a power-of-two
+canvas) and listed after the theme's entries, anchored to end_<side> at the screen position the approved
+sample uses:
   a theme folder with weapon-registration.json: its proposals[preset] rows (file, side, x, y), any preset;
+  JOIN_FOLDERS "sources": the proposals rows (file, side, x, y) of the preset's sources.json record;
+  JOIN_FOLDERS "adjacent": QHD and UHD <preset>-proposal-join-<side>.png right next to the end ornament
+    (left: x = end_left width; right: x = screen width - end_right width - join width; y = end ornament top);
   otherwise QHD and UHD <preset>-proposal-join-<side>.png at
     horde, alliance: round2-sources.json (alliance without it: sources.json), proposals[side] of the preset;
     otherwise native-sources.json when present; otherwise x = 214 / 320 (left) or the right edge of the
@@ -27,7 +31,8 @@ anchored to end_<side> at the screen position the gameplay samples use:
 A join with a visible pixel (alpha > 0) inside the default surround box gets layer "above_surround" (it
 covers the surround); the
 others get layer "join": shown only on the default surround box, on the composition frame over the end
-ornaments, or over the surround when the theme declares a thicker surround.
+ornaments, or over the surround when the theme declares a thicker surround. ornaments.json entries keep
+their own layer (none: the composition frame).
 """
 
 import argparse
@@ -53,9 +58,15 @@ EXCLUDED_THEMES = set(release.RETIRED_THEMES)
 JOIN_LAYER, COVER_LAYER = "join", "above_surround"
 # Left join x without a recorded position: the end ornament box width of the preset.
 JOIN_LEFT_LIMIT = {"fhd": 160, "qhd": 214, "uhd": 320}
+# Themes whose approved sample (and join images) live outside faction-redraw / race-redraw:
+# theme -> (folder under DECORATION, how the sample placed the joins).
+JOIN_FOLDERS = {"devil": ("devil-redraw", "sources"), "orc": ("orc-pilot", "adjacent"),
+                "tauren": ("tauren-pilot", "adjacent")}
 
 
 def theme_folder(theme):
+    if theme in JOIN_FOLDERS:
+        return os.path.join(DECORATION, JOIN_FOLDERS[theme][0])
     faction = os.path.join(DECORATION, "faction-redraw", theme)
     return faction if os.path.isdir(faction) else os.path.join(DECORATION, "race-redraw", theme)
 
@@ -82,21 +93,38 @@ def join_position(theme, preset, side, geometry):
     return int(JOIN_LEFT_LIMIT[preset] if side == "left" else outer[2]), int(outer[1])
 
 
-def join_rows(theme, preset, geometry):
-    """[(side, PNG path, screen x, screen y)] of a theme's join images in a preset."""
+def join_rows(theme, preset, geometry, entries):
+    """[(side, PNG path, screen x, screen y)] of a theme's join images in a preset; ``entries`` are the
+    theme's ornament entries of the preset (the "adjacent" placement reads the end ornaments)."""
     folder = theme_folder(theme)
     registration = os.path.join(folder, "weapon-registration.json")
     if os.path.isfile(registration):
         return [(row["side"], os.path.join(folder, row["file"]), int(row["x"]), int(row["y"]))
                 for row in read_json(registration)["proposals"].get(preset, [])]
+    method = JOIN_FOLDERS.get(theme, (None, None))[1]
+    if method == "sources":
+        record = next(r for r in read_json(os.path.join(folder, "sources.json")) if r["preset"] == preset)
+        return [(row["side"], os.path.join(folder, row["file"]), int(row["x"]), int(row["y"]))
+                for row in record.get("proposals", [])]
     if preset not in JOIN_PRESETS:
         return []
     rows = []
     for side in ("left", "right"):
         png = os.path.join(folder, "%s-proposal-join-%s.png" % (preset, side))
-        if os.path.isfile(png):
+        if not os.path.isfile(png):
+            continue
+        if method == "adjacent":
+            end = next(e for e in entries if e["anchor"] == "end_" + side)
+            with Image.open(png) as image:
+                join_width = image.size[0]
+            split = geometry["surface_bounds"]["split"]
+            x = end["width"] if side == "left" else geometry["screen"][0] - end["width"] - join_width
+            rows.append((side, png, x, split + end["offset"][1]))
+        else:
             rows.append((side, png) + join_position(theme, preset, side, geometry))
     return rows
+
+
 
 
 def covers(image, x, y, box):
@@ -135,7 +163,7 @@ def build(manifest, geometry):
             if entries:
                 g = geometry["presets"][preset]
                 width, split = g["screen"][0], g["surface_bounds"]["split"]
-                for side, png, x, y in join_rows(theme, preset, g):
+                for side, png, x, y in join_rows(theme, preset, g, entries):
                     with Image.open(png) as source:
                         image = source.convert("RGBA")
                     rel = "Themes/%s/Ornaments/%s/join_%s.tga" % (theme, preset, side)

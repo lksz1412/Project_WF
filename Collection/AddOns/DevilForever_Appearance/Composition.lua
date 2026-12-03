@@ -68,8 +68,11 @@ local PANE_BACKINGS = {
 -- Optional per-theme extensions; a theme without an entry draws exactly as without this table.
 -- parts = optional part names the theme ships besides its standard set, surround = thickness of the
 -- bar surround per preset (pixels; replaces border for the surround parts and their margin only),
--- textInset = distance of the chat text from the panel edge per preset (pixels; replaces border there).
-local THEME_EXTENSIONS = {}
+-- textInset = distance of the chat text from the panel edge per preset (pixels; replaces border there),
+-- rivets = false leaves out the rivets on the panel joints (the rivet part still ships).
+local THEME_EXTENSIONS = {
+  tauren = {rivets = false},
+}
 
 local PARTS_SHIPPED = {}
 local PART_THEMES = {"devil", "alliance", "horde", "human", "dwarf", "gnome", "nightelf", "orc",
@@ -450,7 +453,8 @@ function Composition:GetPartsPlan()
     upperRivetY = round(split + (sizes.border - sizes.rivet) / 2)
     lowerRivetY = round(panels[1].bottom - (sizes.border + sizes.rivet) / 2)
   end
-  for _, centre in ipairs(joints) do
+  local extension = THEME_EXTENSIONS[active]
+  for _, centre in ipairs(extension and extension.rivets == false and {} or joints) do
     local x = round(centre - sizes.rivet / 2)
     place(list, active, preset, "rivet", x, upperRivetY, sizes.rivet, sizes.rivet, "ARTWORK", 0)
     place(list, active, preset, "rivet", x, lowerRivetY, sizes.rivet, sizes.rivet, "ARTWORK", 0)

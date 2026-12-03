@@ -49,10 +49,14 @@ DevilForever_OrnamentsData = {
       qhd = {
         {anchor = "end_left", file = "Themes\\devil\\Ornaments\\qhd\\end_left.tga", width = 214, height = 76, canvas = {256, 128}, offset = {0, -76}},
         {anchor = "end_right", file = "Themes\\devil\\Ornaments\\qhd\\end_right.tga", width = 214, height = 76, canvas = {256, 128}, offset = {-214, -76}},
+        {anchor = "end_left", file = "Themes\\devil\\Ornaments\\qhd\\join_left.tga", width = 15, height = 76, canvas = {16, 128}, offset = {214, -76}, layer = "join"},
+        {anchor = "end_right", file = "Themes\\devil\\Ornaments\\qhd\\join_right.tga", width = 15, height = 76, canvas = {16, 128}, offset = {-229, -76}, layer = "join"},
       },
       uhd = {
         {anchor = "end_left", file = "Themes\\devil\\Ornaments\\uhd\\end_left.tga", width = 320, height = 108, canvas = {512, 128}, offset = {0, -108}},
         {anchor = "end_right", file = "Themes\\devil\\Ornaments\\uhd\\end_right.tga", width = 320, height = 108, canvas = {512, 128}, offset = {-320, -108}},
+        {anchor = "end_left", file = "Themes\\devil\\Ornaments\\uhd\\join_left.tga", width = 113, height = 108, canvas = {128, 128}, offset = {320, -108}, layer = "join"},
+        {anchor = "end_right", file = "Themes\\devil\\Ornaments\\uhd\\join_right.tga", width = 113, height = 108, canvas = {128, 128}, offset = {-433, -108}, layer = "join"},
       },
     },
     ["devil2"] = {
@@ -292,10 +296,14 @@ DevilForever_OrnamentsData = {
       qhd = {
         {anchor = "end_left", file = "Themes\\orc\\Ornaments\\qhd\\end_left.tga", width = 214, height = 84, canvas = {256, 128}, offset = {0, -76}},
         {anchor = "end_right", file = "Themes\\orc\\Ornaments\\qhd\\end_right.tga", width = 214, height = 84, canvas = {256, 128}, offset = {-214, -76}},
+        {anchor = "end_left", file = "Themes\\orc\\Ornaments\\qhd\\join_left.tga", width = 15, height = 84, canvas = {16, 128}, offset = {214, -76}, layer = "join"},
+        {anchor = "end_right", file = "Themes\\orc\\Ornaments\\qhd\\join_right.tga", width = 15, height = 84, canvas = {16, 128}, offset = {-229, -76}, layer = "join"},
       },
       uhd = {
         {anchor = "end_left", file = "Themes\\orc\\Ornaments\\uhd\\end_left.tga", width = 320, height = 120, canvas = {512, 128}, offset = {0, -108}},
         {anchor = "end_right", file = "Themes\\orc\\Ornaments\\uhd\\end_right.tga", width = 320, height = 120, canvas = {512, 128}, offset = {-320, -108}},
+        {anchor = "end_left", file = "Themes\\orc\\Ornaments\\uhd\\join_left.tga", width = 113, height = 120, canvas = {128, 128}, offset = {320, -108}, layer = "join"},
+        {anchor = "end_right", file = "Themes\\orc\\Ornaments\\uhd\\join_right.tga", width = 113, height = 120, canvas = {128, 128}, offset = {-433, -108}, layer = "join"},
       },
     },
     ["skyborne"] = {
@@ -398,6 +406,8 @@ DevilForever_OrnamentsData = {
         {anchor = "divider2_top", file = "Themes\\tauren\\Ornaments\\qhd\\divider2_top.tga", width = 94, height = 16, canvas = {128, 16}, offset = {-47, -4}},
         {anchor = "divider3_top", file = "Themes\\tauren\\Ornaments\\qhd\\divider3_top.tga", width = 94, height = 16, canvas = {128, 16}, offset = {-47, -4}},
         {anchor = "divider4_top", file = "Themes\\tauren\\Ornaments\\qhd\\divider4_top.tga", width = 94, height = 16, canvas = {128, 16}, offset = {-47, -4}},
+        {anchor = "end_left", file = "Themes\\tauren\\Ornaments\\qhd\\join_left.tga", width = 15, height = 84, canvas = {16, 128}, offset = {214, -76}, layer = "join"},
+        {anchor = "end_right", file = "Themes\\tauren\\Ornaments\\qhd\\join_right.tga", width = 15, height = 84, canvas = {16, 128}, offset = {-229, -76}, layer = "join"},
       },
       uhd = {
         {anchor = "end_left", file = "Themes\\tauren\\Ornaments\\uhd\\end_left.tga", width = 320, height = 120, canvas = {512, 128}, offset = {0, -108}},
@@ -406,6 +416,8 @@ DevilForever_OrnamentsData = {
         {anchor = "divider2_top", file = "Themes\\tauren\\Ornaments\\uhd\\divider2_top.tga", width = 126, height = 22, canvas = {128, 32}, offset = {-63, -4}},
         {anchor = "divider3_top", file = "Themes\\tauren\\Ornaments\\uhd\\divider3_top.tga", width = 126, height = 22, canvas = {128, 32}, offset = {-63, -4}},
         {anchor = "divider4_top", file = "Themes\\tauren\\Ornaments\\uhd\\divider4_top.tga", width = 126, height = 22, canvas = {128, 32}, offset = {-63, -4}},
+        {anchor = "end_left", file = "Themes\\tauren\\Ornaments\\uhd\\join_left.tga", width = 113, height = 120, canvas = {128, 128}, offset = {320, -108}, layer = "join"},
+        {anchor = "end_right", file = "Themes\\tauren\\Ornaments\\uhd\\join_right.tga", width = 113, height = 120, canvas = {128, 128}, offset = {-433, -108}, layer = "join"},
       },
     },
     ["undead"] = {
