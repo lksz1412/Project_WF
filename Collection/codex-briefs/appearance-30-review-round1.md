@@ -235,6 +235,10 @@
 - 고리는 **버튼 칸 바깥**에 둔다(버튼 칸 겹침 0). 지금 둘레 틀 폭이 고리 두께보다 좁으면 둘레 틀을 바깥으로 넓혀야 하는 폭(해상도마다 px)을 index 에 적는다 — 게임 배치 코드는 Claude 가 맞춘다. 견본은 넓힌 배치로 만든다.
 - 어깨의 검 자리·검 밑 비움 규칙은 그대로.
 
+### 검수 21:4x — alliance 남색이 하늘색 (사용자 R338 「남색이 아니라 하늘색 아니냐? 저거 왜 자꾸 삐딱선 타냐?」)
+- 원화 남색 견본 `navy-marble-swatch.png` 평균 RGB **(11,20,33)** · 21:45 판 칸 합성 평균 **(38,47,75)** — 밝히고 채도를 올려 하늘빛 파랑이 됐다.
+- → **원화 남색 픽셀을 그대로**(밝기·채도·색상 손대지 않음) 칸 바탕으로 쓰고, 알파는 견본 합성 뒤 칸 가운데 평균이 (11,20,33) 에서 채널마다 ±8 안에 들도록 정한다(반투명은 남되 거의 짙은 남색 · 마블 결이 보여야 함 — 칸 안 표준편차 2 이상). 정한 알파를 기록(코드 쪽 값이면 Claude 가 맞춤). 다른 것은 그대로.
+
 ### 얼라이언스 — 원본은 처음 원화 `alliance-whole.png` (사용자 R329 「그리고 단순 남색이 아니라 마블 느낌의 질감이 있는 남색이고 반투명이긴하나 그 투명도를 조금 낮추라고. 이전 얼라 원화쪽에 남색이 아주 기깔나게 나왓었는데 어디가고 계속 열화만 되고 있냐」 — 아래 R326·R327·R328 절과 R316 지정서의 재질 원본(master 단면)을 이 원화로 대신한다)
 - **원본 = `D:/Projects/Project_WF/.claude/worktrees/adoring-hypatia-000557/References/claude-appearance/81-alliance-frame-guide/original-alliance-whole.png`**(= `References/codex-appearance/29-theme-decoration/faction-pilot/inputs/alliance/alliance-whole.png`, 2172×724). 구성·재질·색 모두 이 그림을 따른다:
   - **몸체:** 부드럽게 휘는 한 장의 은빛 마블 금속(견본 `silver-body-swatch.png`) — 화면 양끝은 둥글게 내려앉고, 도미노스 칸은 몸체에서 솟은 둥근 단으로 이어진다(`body-outer-corner.png`). 잎 장식(양끝 어깨 위 작은 은 잎)은 원화대로.
