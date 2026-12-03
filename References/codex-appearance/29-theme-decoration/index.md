@@ -107,7 +107,7 @@
 
 FHD 왼쪽 끝 장식의 둘레 바깥 상자 안에서 알파가 0보다 큰 픽셀은 0개다. 모서리의 6×6 레일은 별도 이음 조각이 담당한다. 오른쪽 손잡이는 버튼과 둘레 뒤에 들어간다. 버튼 36칸의 가시 겹침은 해상도마다 0픽셀이다. 기본 부품 48장 중 42장은 승인 데빌과 바이트가 같고, 좌우 끝 부품 6장은 레일 위 알파만 다르다. 배포본과 스테이징 사본은 전부 일치한다.
 
-devil2 부품 규격 검사 문제 0건. 저장소 전체 규격 검사는 alliance의 확장 둘레 24장과 Lua 배포 목록에서 25건을 보고했다. 얼라이언스 절에 해당 규격과 적용값을 기록한다.
+devil2 부품 검사와 저장소 전체 부품 663장의 규격 검사를 모두 통과했다.
 
 | 해상도 | 배포 부품 합성 | 1:1 확대 | 상태띠 흰 글자 최소 명암비 |
 |---|---|---|---:|
@@ -117,22 +117,23 @@ devil2 부품 규격 검사 문제 0건. 저장소 전체 규격 검사는 allia
 
 배포 텍스처를 Lua 배치로 게임 배경에 합성했다. 세 해상도 상태띠의 전체 폭에서 최소 알파 255. 테마 검사 727/727. [픽셀 검사](faction-redraw/devil2/checks.json) · [공통 시험](faction-redraw/devil2/section-6.json) · [배치와 재단 좌표](faction-redraw/devil2/sample-sources.json) · [기본 부품](faction-redraw/devil2/uhd-parts-dark.png) · [작화 기록](artwork/faction-redraw/devil2/prompt-set.json)
 
-## dwarf · 검수 23:4x — dwarf 3차
+## dwarf · 검수 00:0x — dwarf 4차 (2026-12-04)
 
+모루의 검은 쇠를 참고해 그린 잔결을 해상도별로 원배율 재단했다. 둘레 하단 타일, 아래 모서리, 어깨 쪽 띠와 양 끝 마개의 윗행에 같은 세기로 입혔다. 어깨 장식과 이음 조각이 그 위를 덮는 자리에도 같은 결을 이었다. [잔결 원화](artwork/race-redraw/dwarf/00-0x-rail-grain.png) · [제작 기록](artwork/race-redraw/dwarf/prompt-set.json)
 
-모루 원화의 두드린 쇠 면에서 256픽셀 띠를 재단했다. 중앙 둘레의 64픽셀 조각은 닦인 쇠 표면으로 이어지고 양끝의 결은 별도 재단해, 반원 모양이 되풀이되던 자리를 없앴다. 칸막이 룬과 모루의 주황빛 틈새는 유지했다.
+표의 수치는 보이는 행마다 잰 밝기 표준편차의 최솟값과 최댓값이다(밝기 0–255, 목표 2–3.5). 견본은 배포 텍스처를 Lua의 실제 표시 순서대로 게임 배경에 합성했다.
 
-실제로 표시되는 띠의 모든 행에서 64픽셀 간격의 자기상관 절댓값 최댓값은 FHD 0.089, QHD 0.173, UHD 0.377이다. 같은 행의 밝기 표준편차는 4.29–4.81이다. 배포 band_fill 자체도 표준편차 5.47–5.67, 자기상관 절댓값 0.568 이하를 만족했다. 전체 폭에서 높이가 다른 열과 장식의 보호 구역 겹침은 각각 0이다.
+| 해상도별 견본 | 둘레 하단 타일 | 띠와 양 끝 마개 | 합성된 양쪽 어깨 | 1:1 보기 | 상태띠 흰 글자 최소 명암비 |
+|---|---:|---:|---:|---|---:|
+| [FHD](race-redraw/dwarf/fhd-gameplay-sample.png) | 2.70–2.87 | 2.41–3.31 | 2.41–3.02 | [띠](race-redraw/dwarf/fhd-band-1x.png) · [왼쪽](race-redraw/dwarf/fhd-corner-left-1x.png) · [오른쪽](race-redraw/dwarf/fhd-corner-right-1x.png) · [칸막이](race-redraw/dwarf/fhd-divider-1x.png) | 6.45∶1 |
+| [QHD](race-redraw/dwarf/qhd-gameplay-sample.png) | 2.60–2.88 | 2.33–2.97 | 2.57–2.95 | [띠](race-redraw/dwarf/qhd-band-1x.png) · [왼쪽](race-redraw/dwarf/qhd-corner-left-1x.png) · [오른쪽](race-redraw/dwarf/qhd-corner-right-1x.png) · [칸막이](race-redraw/dwarf/qhd-divider-1x.png) | 4.67∶1 |
+| [UHD](race-redraw/dwarf/uhd-gameplay-sample.png) | 2.67–2.84 | 2.28–3.10 | 2.62–2.89 | [띠](race-redraw/dwarf/uhd-band-1x.png) · [왼쪽](race-redraw/dwarf/uhd-corner-left-1x.png) · [오른쪽](race-redraw/dwarf/uhd-corner-right-1x.png) · [칸막이](race-redraw/dwarf/uhd-divider-1x.png) | 4.62∶1 |
 
-드워프 부품 규격 검사 문제 0건. 공통 규격 검사에 남은 얼라이언스 확장과 배포 목록의 차이는 얼라이언스 절에 적었다.
+UHD x=433의 양쪽 64픽셀에서 행 표준편차 차이는 최대 0.43, 행 평균 밝기 차이는 최대 0.39였다. 세 해상도 모두 원배율에서 경계를 가로질러 잔결이 이어졌고, 64픽셀마다 되풀이되는 모양은 눈에 띄지 않았다.
 
-| 해상도 | 배포 부품 합성 | 1:1 확대 | 상태띠 흰 글자 최소 명암비 |
-|---|---|---|---:|
-| FHD | [전체](race-redraw/dwarf/fhd-gameplay-sample.png) | [왼쪽](race-redraw/dwarf/fhd-corner-left-1x.png) · [오른쪽](race-redraw/dwarf/fhd-corner-right-1x.png) · [칸막이](race-redraw/dwarf/fhd-divider-1x.png) · [띠](race-redraw/dwarf/fhd-band-1x.png) | 6.45∶1 |
-| QHD | [전체](race-redraw/dwarf/qhd-gameplay-sample.png) | [왼쪽](race-redraw/dwarf/qhd-corner-left-1x.png) · [오른쪽](race-redraw/dwarf/qhd-corner-right-1x.png) · [칸막이](race-redraw/dwarf/qhd-divider-1x.png) · [띠](race-redraw/dwarf/qhd-band-1x.png) | 4.67∶1 |
-| UHD | [전체](race-redraw/dwarf/uhd-gameplay-sample.png) | [왼쪽](race-redraw/dwarf/uhd-corner-left-1x.png) · [오른쪽](race-redraw/dwarf/uhd-corner-right-1x.png) · [칸막이](race-redraw/dwarf/uhd-divider-1x.png) · [띠](race-redraw/dwarf/uhd-band-1x.png) | 4.62∶1 |
+드워프 검사 835/835. 제품 부품과 장식 95장을 수정 전과 대조해 알파 차이 0픽셀을 확인했다. 견본의 띠 바깥 차이와 보호 구역 겹침은 각각 0픽셀이고 상태띠 최소 알파는 255다. 드워프 부품 검사와 저장소 전체 부품 663장의 규격 검사를 모두 통과했다. 배치 시험 18/18·9/9, 장식 데이터 검사 `differing=0`. [픽셀 검사](race-redraw/dwarf/checks.json) · [공통 시험](race-redraw/dwarf/section-6.json) · [배치와 재단 좌표](race-redraw/dwarf/sample-sources.json) · [기본 부품](race-redraw/dwarf/uhd-parts-dark.png)
 
-배포 텍스처를 Lua 배치로 게임 배경에 합성했다. 세 해상도 상태띠의 전체 폭에서 최소 알파 255. 테마 검사 813/813. [픽셀 검사](race-redraw/dwarf/checks.json) · [공통 시험](race-redraw/dwarf/section-6.json) · [배치와 재단 좌표](race-redraw/dwarf/sample-sources.json) · [기본 부품](race-redraw/dwarf/uhd-parts-dark.png) · [작화 기록](artwork/race-redraw/dwarf/prompt-set.json)
+Claude 후속 작업은 둘레 하단이 64픽셀보다 긴 텍스처를 받을 수 있게 하는 코드 변경이다.
 
 ## human · 2026-12-03
 
@@ -157,9 +158,9 @@ devil2 부품 규격 검사 문제 0건. 저장소 전체 규격 검사는 allia
 
 채팅 바탕은 원화에서 남색 마블 128×128픽셀을 잘라 좌우·상하로 맞붙인 256×256 타일이다. 배포 타일의 RGB와 원화의 차이는 0픽셀이다. 투명도는 바탕 부품의 알파 241/255로 정했다. 세 해상도의 채팅 세 칸 가운데 48×48픽셀씩 측정한 결과, 목표색 (11, 20, 33)에서 채널당 최대 차이는 5.39였다. 밝기 표준편차는 2.08–2.34, 흰 글자 명암비는 17.38∶1 이상이다.
 
-Claude가 적용할 둘레 두께는 FHD·QHD·UHD 순서로 14·19·28픽셀(기본값에서 바깥으로 8·11·16픽셀 추가), 채팅 글자 여백은 10·14·20픽셀이다. 네 모서리 부품의 둥근 바깥 끝은 투명하다. 채팅에는 `pane_backing`, 위쪽 보조 바에는 `pane_backing_aux`를 쓴다. [Claude 적용값](faction-redraw/alliance/theme-extensions.json)
+게임 코드에 적용된 둘레 두께는 FHD·QHD·UHD 순서로 14·19·28픽셀(기본값에서 바깥으로 8·11·16픽셀 추가), 채팅 글자 여백은 10·14·20픽셀이다. 네 모서리 부품의 둥근 바깥 끝은 투명하다. 채팅에는 `pane_backing`, 위쪽 보조 바에는 `pane_backing_aux`를 쓴다. [Claude 적용값](faction-redraw/alliance/theme-extensions.json)
 
-견본은 배포 텍스처와 게임의 Lua 배치 함수로 만들었고, 위 적용값은 검사 중 메모리에 넣었다. 이 값으로 배포 부품 57장을 검사해 문제 0건을 확인했다. 현재 게임 코드에는 얼라이언스 확장 등록이 남아 있다. 저장소 전체 부품 검사의 25건은 기본 둘레 크기로 비교한 24장과 배포 목록 차이 1건이다. Claude가 확장을 등록하고 검사 도구가 테마 이름을 포함해 `parts.Size(preset, name, theme)`를 호출해야 한다. 게임 안에서의 확인은 남아 있다.
+게임 코드의 Alliance 선언과 전달한 설정 파일의 값이 일치한다. 세 견본은 배포 텍스처와 게임의 Lua 배치 함수로 합성했다. 공식 부품 검사는 Alliance 57장과 저장소 전체 663장에서 문제 0건을 기록했다. 게임 클라이언트에서의 육안 확인은 별도다.
 
 | 해상도 | 배포 부품 합성 | 1:1 확대 | 상태띠 흰 글자 최소 명암비 |
 |---|---|---|---:|

@@ -1,157 +1,83 @@
 [
   {
     "preset": "fhd",
-    "source": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\artwork\\race-redraw\\dwarf\\round1-fhd-paint.png",
-    "source_sha256": "49ef9e96659ac24534fcfef21f55df9d46139a5c5e84d3faa278eaac3a7a4dea",
+    "source": "References/codex-appearance/29-theme-decoration/artwork/race-redraw/dwarf/r322-fhd-paint.png",
+    "source_sha256": "1e7cad497906209fb1862c0549afa95e5e6d722e829fdfd0ed2552d5b4611a9b",
     "raw_source_size": [
-      1448,
-      1086
+      1536,
+      1024
     ],
-    "method": "original-ImageGen-atlas-extraction",
+    "method": "native ImageGen sketch-to-render, registered from this resolution's original",
     "cells": {
       "left": {
         "source_box": [
-          56,
-          71,
-          630,
-          509
+          670,
+          51,
+          1114,
+          326
         ],
-        "component_box": [
-          58,
-          73,
-          628,
-          507
-        ],
-        "component_id": 0,
-        "component_pixels": 122182,
-        "size": [
-          574,
-          438
-        ],
-        "mapping_region": null,
-        "core_alpha_threshold": 200,
-        "antialias_margin": 2,
-        "isolated_component": true
+        "guide_window": [
+          0,
+          0,
+          1145,
+          370
+        ]
       },
       "right": {
         "source_box": [
-          819,
-          71,
-          1393,
-          509
+          17,
+          398,
+          435,
+          673
         ],
-        "component_box": [
-          821,
-          73,
-          1391,
-          507
-        ],
-        "component_id": 1,
-        "component_pixels": 120778,
-        "size": [
-          574,
-          438
-        ],
-        "mapping_region": null,
-        "core_alpha_threshold": 200,
-        "antialias_margin": 2,
-        "isolated_component": true
+        "guide_window": [
+          0,
+          370,
+          1145,
+          716
+        ]
       },
       "rail": {
         "source_box": [
-          61,
-          597,
-          1041,
-          661
+          42,
+          739,
+          1103,
+          813
         ],
-        "component_box": [
-          63,
-          599,
-          1039,
-          659
-        ],
-        "component_id": 3,
-        "component_pixels": 58480,
-        "size": [
-          980,
-          64
-        ],
-        "mapping_region": null,
-        "core_alpha_threshold": 200,
-        "antialias_margin": 2,
-        "isolated_component": true
+        "guide_window": [
+          0,
+          717,
+          1145,
+          840
+        ]
       },
       "status": {
         "source_box": [
-          56,
-          761,
-          1047,
-          879
+          42,
+          877,
+          1105,
+          964
         ],
-        "component_box": [
-          58,
-          763,
-          1045,
-          877
-        ],
-        "component_id": 4,
-        "component_pixels": 112496,
-        "size": [
-          991,
-          118
-        ],
-        "mapping_region": null,
-        "core_alpha_threshold": 200,
-        "antialias_margin": 2,
-        "isolated_component": true
+        "guide_window": [
+          0,
+          846,
+          1145,
+          998
+        ]
       },
       "post": {
         "source_box": [
-          1148,
-          560,
-          1248,
-          995
+          1168,
+          32,
+          1417,
+          972
         ],
-        "component_box": [
-          1150,
-          562,
-          1246,
-          993
-        ],
-        "component_id": 2,
-        "component_pixels": 36209,
-        "size": [
-          100,
-          435
-        ],
-        "mapping_region": null,
-        "core_alpha_threshold": 200,
-        "antialias_margin": 2,
-        "isolated_component": true
-      },
-      "rivet": {
-        "source_box": [
-          1307,
-          803,
-          1389,
-          884
-        ],
-        "component_box": [
-          1309,
-          805,
-          1387,
-          882
-        ],
-        "component_id": 5,
-        "component_pixels": 5009,
-        "size": [
-          82,
-          81
-        ],
-        "mapping_region": null,
-        "core_alpha_threshold": 200,
-        "antialias_margin": 2,
-        "isolated_component": true
+        "guide_window": [
+          1145,
+          0,
+          1500,
+          1004
+        ]
       }
     },
     "operations": [
@@ -159,157 +85,127 @@
         "label": "rail",
         "operation": "opaque-source-face-crop",
         "source_box_in_cell": [
-          6,
           2,
-          973,
-          61
+          5,
+          1059,
+          72
         ]
       },
       {
         "label": "rail",
         "source_size": [
-          967,
-          59
+          1057,
+          67
         ],
-        "uniform_scale": 0.1016949152542373,
+        "uniform_scale": 0.08955223880597014,
         "output_size": [
-          98,
+          95,
           6
         ],
         "rounding_error": [
-          -0.3389830508474603,
+          0.3432835820895548,
           0.0
         ]
       },
       {
         "label": "rail",
         "operation": "native-window-and-wrap-seam-blend",
-        "native_window_x": 9,
+        "native_window_x": 0,
         "native_period": 64,
         "source_copies": 1,
         "seam_blend_columns": 8,
         "quarter_brightness": [
-          74.77197916666667,
-          74.33297916666668,
-          72.98768749999999,
-          73.47298958333333
+          61.58575,
+          61.99574999999999,
+          62.3661875,
+          60.418489583333326
         ]
+      },
+      {
+        "label": "rail",
+        "operation": "reduce longitudinal grain contrast on fixed rail tile",
+        "retained_contrast": 0.23
       },
       {
         "label": "status",
         "operation": "opaque-source-face-crop",
         "source_box_in_cell": [
-          7,
-          2,
-          985,
-          115
+          3,
+          3,
+          1060,
+          85
         ]
       },
       {
         "label": "status",
         "source_size": [
-          978,
-          113
+          1057,
+          82
         ],
-        "uniform_scale": 0.19469026548672566,
+        "uniform_scale": 0.2682926829268293,
         "output_size": [
-          190,
+          284,
           22
         ],
         "rounding_error": [
-          -0.4070796460177064,
+          0.41463414634142737,
           0.0
         ]
       },
       {
         "label": "status",
         "operation": "native-window-and-wrap-seam-blend",
-        "native_window_x": 27,
+        "native_window_x": 10,
         "native_period": 256,
-        "source_copies": 2,
+        "source_copies": 1,
         "seam_blend_columns": 8,
         "quarter_brightness": [
-          35.85999005681818,
-          36.017729403409085,
-          36.75612428977273,
-          35.87626704545455
+          52.867799715909086,
+          53.01957102272727,
+          53.003370738636356,
+          51.781946732954545
         ]
       },
       {
         "label": "status",
         "operation": "remove-painted-swatch-ends",
-        "fitted_source_width": 190,
-        "native_window_x": 27,
-        "source_margin": 8,
-        "repaired_world_phases": [
-          {
-            "first": 155,
-            "count": 16
-          }
-        ]
+        "fitted_source_width": 284,
+        "native_window_x": 10,
+        "source_margin": 11,
+        "repaired_world_phases": []
+      },
+      {
+        "label": "status",
+        "operation": "set painted material exposure for white status text",
+        "rgb_gain": 1.0
       },
       {
         "label": "upright",
-        "operation": "three-bronze-straps-and-granite",
-        "face_box": [
-          10,
-          13,
-          90,
-          433
+        "source_box_in_cell": [
+          36,
+          17,
+          215,
+          938
         ],
-        "strap_rows": [
-          [
-            17,
-            36
-          ],
-          [
-            92,
-            117
-          ],
-          [
-            257,
-            280
-          ]
-        ],
-        "stone_rows": [
-          [
-            40,
-            88
-          ],
-          [
-            121,
-            253
-          ],
-          [
-            284,
-            361
-          ]
-        ]
-      },
-      {
-        "label": "rivet",
-        "operation": "flush-granite-plug",
-        "source_cell": "status",
-        "source_box": [
-          487,
-          51,
-          503,
-          67
+        "operation": "fit full painted pillar once from crown to foot",
+        "output_size": [
+          14,
+          180
         ]
       },
       {
         "label": "upright-top",
         "source_size": [
-          99,
-          109
+          216,
+          235
         ],
-        "uniform_scale": 0.11009174311926606,
+        "uniform_scale": 0.05106382978723404,
         "output_size": [
           11,
           12
         ],
         "rounding_error": [
-          0.10091743119265928,
+          -0.029787234042553123,
           0.0
         ]
       },
@@ -319,29 +215,29 @@
         "source_box_in_cell": [
           0,
           0,
-          100,
-          109
+          249,
+          235
         ],
         "trim_box": [
-          1,
+          17,
           0,
-          100,
-          109
+          233,
+          235
         ]
       },
       {
         "label": "upright-foot",
         "source_size": [
-          98,
-          96
+          249,
+          207
         ],
-        "uniform_scale": 0.125,
+        "uniform_scale": 0.057971014492753624,
         "output_size": [
-          12,
+          14,
           12
         ],
         "rounding_error": [
-          -0.25,
+          -0.43478260869565233,
           0.0
         ]
       },
@@ -350,94 +246,30 @@
         "operation": "generated-upright-end-crop",
         "source_box_in_cell": [
           0,
-          339,
-          100,
-          435
+          733,
+          249,
+          940
         ],
         "trim_box": [
-          1,
           0,
-          99,
-          96
+          0,
+          249,
+          207
         ]
       },
       {
         "label": "upright-top",
         "source_size": [
-          99,
-          109
+          216,
+          235
         ],
-        "uniform_scale": 0.11009174311926606,
-        "output_size": [
-          11,
-          12
-        ],
-        "rounding_error": [
-          0.10091743119265928,
-          0.0
-        ]
-      },
-      {
-        "label": "upright-top",
-        "operation": "generated-upright-end-crop",
-        "source_box_in_cell": [
-          0,
-          0,
-          100,
-          109
-        ],
-        "trim_box": [
-          1,
-          0,
-          100,
-          109
-        ]
-      },
-      {
-        "label": "upright-foot",
-        "source_size": [
-          98,
-          96
-        ],
-        "uniform_scale": 0.125,
-        "output_size": [
-          12,
-          12
-        ],
-        "rounding_error": [
-          -0.25,
-          0.0
-        ]
-      },
-      {
-        "label": "upright-foot",
-        "operation": "generated-upright-end-crop",
-        "source_box_in_cell": [
-          0,
-          339,
-          100,
-          435
-        ],
-        "trim_box": [
-          1,
-          0,
-          99,
-          96
-        ]
-      },
-      {
-        "label": "upright-top",
-        "source_size": [
-          99,
-          109
-        ],
-        "uniform_scale": 0.11009174311926606,
+        "uniform_scale": 0.05106382978723404,
         "output_size": [
           11,
           12
         ],
         "rounding_error": [
-          0.10091743119265928,
+          -0.029787234042553123,
           0.0
         ]
       },
@@ -447,29 +279,29 @@
         "source_box_in_cell": [
           0,
           0,
-          100,
-          109
+          249,
+          235
         ],
         "trim_box": [
-          1,
+          17,
           0,
-          100,
-          109
+          233,
+          235
         ]
       },
       {
         "label": "upright-foot",
         "source_size": [
-          98,
-          96
+          249,
+          207
         ],
-        "uniform_scale": 0.125,
+        "uniform_scale": 0.057971014492753624,
         "output_size": [
-          12,
+          14,
           12
         ],
         "rounding_error": [
-          -0.25,
+          -0.43478260869565233,
           0.0
         ]
       },
@@ -478,30 +310,30 @@
         "operation": "generated-upright-end-crop",
         "source_box_in_cell": [
           0,
-          339,
-          100,
-          435
+          733,
+          249,
+          940
         ],
         "trim_box": [
-          1,
           0,
-          99,
-          96
+          0,
+          249,
+          207
         ]
       },
       {
         "label": "upright-top",
         "source_size": [
-          99,
-          109
+          216,
+          235
         ],
-        "uniform_scale": 0.11009174311926606,
+        "uniform_scale": 0.05106382978723404,
         "output_size": [
           11,
           12
         ],
         "rounding_error": [
-          0.10091743119265928,
+          -0.029787234042553123,
           0.0
         ]
       },
@@ -511,29 +343,29 @@
         "source_box_in_cell": [
           0,
           0,
-          100,
-          109
+          249,
+          235
         ],
         "trim_box": [
-          1,
+          17,
           0,
-          100,
-          109
+          233,
+          235
         ]
       },
       {
         "label": "upright-foot",
         "source_size": [
-          98,
-          96
+          249,
+          207
         ],
-        "uniform_scale": 0.125,
+        "uniform_scale": 0.057971014492753624,
         "output_size": [
-          12,
+          14,
           12
         ],
         "rounding_error": [
-          -0.25,
+          -0.43478260869565233,
           0.0
         ]
       },
@@ -542,170 +374,110 @@
         "operation": "generated-upright-end-crop",
         "source_box_in_cell": [
           0,
-          339,
-          100,
-          435
+          733,
+          249,
+          940
         ],
         "trim_box": [
-          1,
           0,
-          99,
-          96
+          0,
+          249,
+          207
         ]
+      },
+      {
+        "label": "upright-top",
+        "source_size": [
+          216,
+          235
+        ],
+        "uniform_scale": 0.05106382978723404,
+        "output_size": [
+          11,
+          12
+        ],
+        "rounding_error": [
+          -0.029787234042553123,
+          0.0
+        ]
+      },
+      {
+        "label": "upright-top",
+        "operation": "generated-upright-end-crop",
+        "source_box_in_cell": [
+          0,
+          0,
+          249,
+          235
+        ],
+        "trim_box": [
+          17,
+          0,
+          233,
+          235
+        ]
+      },
+      {
+        "label": "upright-foot",
+        "source_size": [
+          249,
+          207
+        ],
+        "uniform_scale": 0.057971014492753624,
+        "output_size": [
+          14,
+          12
+        ],
+        "rounding_error": [
+          -0.43478260869565233,
+          0.0
+        ]
+      },
+      {
+        "label": "upright-foot",
+        "operation": "generated-upright-end-crop",
+        "source_box_in_cell": [
+          0,
+          733,
+          249,
+          940
+        ],
+        "trim_box": [
+          0,
+          0,
+          249,
+          207
+        ]
+      },
+      {
+        "label": "surround_edge_left",
+        "source_cell": "post",
+        "source_rows": [
+          46,
+          516
+        ],
+        "displayed_tile_size": [
+          6,
+          64
+        ],
+        "native_shaft_height": 48
+      },
+      {
+        "label": "surround_edge_right",
+        "source_cell": "post",
+        "source_rows": [
+          442,
+          912
+        ],
+        "displayed_tile_size": [
+          6,
+          64
+        ],
+        "native_shaft_height": 48
       }
     ],
-    "layout": "six-global-foreground-components",
-    "shoulder_source": {
-      "preset": "fhd",
-      "source": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\artwork\\race-redraw\\dwarf\\round3-fhd-clamps.png",
-      "source_sha256": "792e6b38d0e5e7f56fe0dfe84fb02e0a3b61c14cc0230b74d04db2d4ea071c2d",
-      "raw_source_size": [
-        1448,
-        1086
-      ],
-      "method": "original-ImageGen-atlas-extraction",
-      "cells": {
-        "left": {
-          "source_box": [
-            54,
-            266,
-            662,
-            509
-          ],
-          "component_box": [
-            56,
-            268,
-            660,
-            507
-          ],
-          "component_id": 0,
-          "component_pixels": 95473,
-          "size": [
-            608,
-            243
-          ],
-          "mapping_region": [
-            0,
-            0,
-            724,
-            535
-          ],
-          "core_alpha_threshold": 200,
-          "antialias_margin": 2,
-          "isolated_component": true
-        },
-        "right": {
-          "source_box": [
-            787,
-            266,
-            1395,
-            508
-          ],
-          "component_box": [
-            789,
-            268,
-            1393,
-            506
-          ],
-          "component_id": 1,
-          "component_pixels": 94714,
-          "size": [
-            608,
-            242
-          ],
-          "mapping_region": [
-            724,
-            0,
-            1448,
-            535
-          ],
-          "core_alpha_threshold": 200,
-          "antialias_margin": 2,
-          "isolated_component": true
-        }
-      },
-      "operations": [
-        {
-          "label": "shoulder-left",
-          "source_size": [
-            605,
-            243
-          ],
-          "uniform_scale": 0.09090909090909091,
-          "output_size": [
-            55,
-            22
-          ],
-          "rounding_error": [
-            0.0,
-            -0.09090909090908994
-          ]
-        },
-        {
-          "label": "shoulder-left",
-          "operation": "uniform-fit-and-square-inner-cut",
-          "source_box_in_cell": [
-            0,
-            0,
-            605,
-            243
-          ],
-          "native_size": [
-            55,
-            114
-          ],
-          "top_edge_trim": 0,
-          "transparent_top_margin": 93,
-          "focal_source_copies": 1,
-          "contact_rows": [
-            97,
-            114
-          ]
-        },
-        {
-          "label": "shoulder-right",
-          "source_size": [
-            606,
-            242
-          ],
-          "uniform_scale": 0.09075907590759076,
-          "output_size": [
-            55,
-            22
-          ],
-          "rounding_error": [
-            0.0,
-            0.03630363036303663
-          ]
-        },
-        {
-          "label": "shoulder-right",
-          "operation": "uniform-fit-and-square-inner-cut",
-          "source_box_in_cell": [
-            2,
-            0,
-            608,
-            242
-          ],
-          "native_size": [
-            55,
-            114
-          ],
-          "top_edge_trim": 0,
-          "transparent_top_margin": 93,
-          "focal_source_copies": 1,
-          "contact_rows": [
-            97,
-            114
-          ]
-        }
-      ],
-      "cell_mapping": {
-        "file": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\artwork\\race-redraw\\dwarf\\round3-fhd-clamps.cells.json",
-        "sha256": "60a09766f07fbc31205360e4dd1bb45377f7a8d571112297f029e8b3276d6b48"
-      }
-    },
-    "joint_rim_phase": 16,
+    "theme": "dwarf",
+    "joint_rim_phase": 0,
     "proposals": [],
     "native_ornament_placements": [
       {
@@ -715,18 +487,18 @@
           736
         ],
         "drawn": [
-          55,
+          73,
           124
         ]
       },
       {
         "anchor": "end_right",
         "position": [
-          1865,
+          1847,
           736
         ],
         "drawn": [
-          55,
+          73,
           124
         ]
       },
@@ -824,161 +596,117 @@
       17,
       15,
       92
-    ]
+    ],
+    "shoulder_painting": {
+      "source": "References/codex-appearance/29-theme-decoration/artwork/race-redraw/dwarf/r336-fhd-anvil.png",
+      "sha256": "570d01422a2efd680bb6f20f887bfbc6310eaab52c89f67ea8440ad341244359"
+    },
+    "split_anvil": {
+      "source_crop": [
+        115,
+        99,
+        1557,
+        849
+      ],
+      "native_size": [
+        96,
+        54
+      ],
+      "vertical_cut": 51,
+      "world_top": 796,
+      "rail_y": 850,
+      "horn_x": 4,
+      "heel_x": 1865,
+      "page_files": [
+        "Themes/dwarf/Ornaments/fhd/end_left.tga",
+        "Themes/dwarf/Ornaments/fhd/end_right.tga"
+      ],
+      "glass_base_rgb": [
+        20,
+        17,
+        15
+      ]
+    }
   },
   {
     "preset": "qhd",
-    "source": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\artwork\\race-redraw\\dwarf\\round1-qhd-paint.png",
-    "source_sha256": "2caf03368c70108aaff1e434d9a47e517851d8b66e3f9050be76e236ffbde3c0",
+    "source": "References/codex-appearance/29-theme-decoration/artwork/race-redraw/dwarf/r322-qhd-paint.png",
+    "source_sha256": "9804ea5506be751cc1ba7c7c22a8a23a36cb87ceda20a63b3dcecf469af15e65",
     "raw_source_size": [
-      1448,
-      1086
+      1536,
+      1024
     ],
-    "method": "original-ImageGen-atlas-extraction",
+    "method": "native ImageGen sketch-to-render, registered from this resolution's original",
     "cells": {
       "left": {
         "source_box": [
-          54,
-          275,
-          631,
-          457
+          91,
+          65,
+          1086,
+          326
         ],
-        "component_box": [
-          56,
-          277,
-          629,
-          455
-        ],
-        "component_id": 0,
-        "component_pixels": 53381,
-        "size": [
-          577,
-          182
-        ],
-        "mapping_region": null,
-        "core_alpha_threshold": 200,
-        "antialias_margin": 2,
-        "isolated_component": true
+        "guide_window": [
+          0,
+          0,
+          1145,
+          370
+        ]
       },
       "right": {
         "source_box": [
-          811,
-          275,
-          1389,
-          457
+          42,
+          404,
+          1021,
+          681
         ],
-        "component_box": [
-          813,
-          277,
-          1387,
-          455
-        ],
-        "component_id": 1,
-        "component_pixels": 53000,
-        "size": [
-          578,
-          182
-        ],
-        "mapping_region": null,
-        "core_alpha_threshold": 200,
-        "antialias_margin": 2,
-        "isolated_component": true
+        "guide_window": [
+          0,
+          370,
+          1145,
+          716
+        ]
       },
       "rail": {
         "source_box": [
-          57,
-          551,
-          1034,
-          612
+          42,
+          740,
+          1100,
+          815
         ],
-        "component_box": [
-          59,
-          553,
-          1032,
-          610
-        ],
-        "component_id": 3,
-        "component_pixels": 55417,
-        "size": [
-          977,
-          61
-        ],
-        "mapping_region": null,
-        "core_alpha_threshold": 200,
-        "antialias_margin": 2,
-        "isolated_component": true
+        "guide_window": [
+          0,
+          717,
+          1145,
+          840
+        ]
       },
       "status": {
         "source_box": [
-          54,
-          715,
-          1036,
-          830
+          42,
+          878,
+          1101,
+          962
         ],
-        "component_box": [
-          56,
-          717,
-          1034,
-          828
-        ],
-        "component_id": 4,
-        "component_pixels": 108538,
-        "size": [
-          982,
-          115
-        ],
-        "mapping_region": null,
-        "core_alpha_threshold": 200,
-        "antialias_margin": 2,
-        "isolated_component": true
+        "guide_window": [
+          0,
+          846,
+          1145,
+          998
+        ]
       },
       "post": {
         "source_box": [
-          1130,
-          516,
-          1240,
-          952
+          1171,
+          36,
+          1414,
+          970
         ],
-        "component_box": [
-          1132,
-          518,
-          1238,
-          950
-        ],
-        "component_id": 2,
-        "component_pixels": 39295,
-        "size": [
-          110,
-          436
-        ],
-        "mapping_region": null,
-        "core_alpha_threshold": 200,
-        "antialias_margin": 2,
-        "isolated_component": true
-      },
-      "rivet": {
-        "source_box": [
-          1299,
-          745,
-          1389,
-          836
-        ],
-        "component_box": [
-          1301,
-          747,
-          1387,
-          834
-        ],
-        "component_id": 5,
-        "component_pixels": 6160,
-        "size": [
-          90,
-          91
-        ],
-        "mapping_region": null,
-        "core_alpha_threshold": 200,
-        "antialias_margin": 2,
-        "isolated_component": true
+        "guide_window": [
+          1145,
+          0,
+          1500,
+          1004
+        ]
       }
     },
     "operations": [
@@ -986,221 +714,127 @@
         "label": "rail",
         "operation": "opaque-source-face-crop",
         "source_box_in_cell": [
-          5,
           3,
-          971,
-          58
+          6,
+          1056,
+          71
         ]
       },
       {
         "label": "rail",
         "source_size": [
-          966,
-          55
+          1053,
+          65
         ],
-        "uniform_scale": 0.14545454545454545,
+        "uniform_scale": 0.12307692307692308,
         "output_size": [
-          141,
+          130,
           8
         ],
         "rounding_error": [
-          0.4909090909090992,
+          0.4000000000000057,
           0.0
         ]
       },
       {
         "label": "rail",
         "operation": "native-window-and-wrap-seam-blend",
-        "native_window_x": 44,
+        "native_window_x": 16,
         "native_period": 64,
         "source_copies": 1,
         "seam_blend_columns": 8,
         "quarter_brightness": [
-          72.27390625,
-          72.6530390625,
-          72.5567109375,
-          73.019421875
+          58.8984921875,
+          60.4926796875,
+          59.852453125,
+          59.429812500000004
         ]
+      },
+      {
+        "label": "rail",
+        "operation": "reduce longitudinal grain contrast on fixed rail tile",
+        "retained_contrast": 0.23
       },
       {
         "label": "status",
         "operation": "opaque-source-face-crop",
         "source_box_in_cell": [
-          5,
-          3,
-          977,
-          113
+          2,
+          2,
+          1055,
+          82
         ]
       },
       {
         "label": "status",
         "source_size": [
-          972,
-          110
+          1053,
+          80
         ],
-        "uniform_scale": 0.21818181818181817,
+        "uniform_scale": 0.3,
         "output_size": [
-          212,
+          316,
           24
         ],
         "rounding_error": [
-          -0.07272727272726343,
+          0.10000000000002274,
           0.0
         ]
       },
       {
         "label": "status",
         "operation": "native-window-and-wrap-seam-blend",
-        "native_window_x": 162,
+        "native_window_x": 46,
         "native_period": 256,
-        "source_copies": 2,
+        "source_copies": 1,
         "seam_blend_columns": 8,
         "quarter_brightness": [
-          39.690753906249995,
-          39.69918619791667,
-          40.1407734375,
-          40.13281770833333
+          55.06598697916667,
+          55.5200703125,
+          53.966401041666664,
+          53.98424283854166
         ]
       },
       {
         "label": "status",
         "operation": "remove-painted-swatch-ends",
-        "fitted_source_width": 212,
-        "native_window_x": 162,
-        "source_margin": 8,
-        "repaired_world_phases": [
-          {
-            "first": 42,
-            "count": 16
-          }
-        ]
+        "fitted_source_width": 316,
+        "native_window_x": 46,
+        "source_margin": 12,
+        "repaired_world_phases": []
+      },
+      {
+        "label": "status",
+        "operation": "set painted material exposure for white status text",
+        "rgb_gain": 0.95
       },
       {
         "label": "upright",
-        "operation": "three-bronze-straps-and-granite",
-        "face_box": [
-          12,
-          12,
-          97,
-          434
-        ],
-        "strap_rows": [
-          [
-            60,
-            83
-          ],
-          [
-            171,
-            195
-          ],
-          [
-            289,
-            313
-          ]
-        ],
-        "stone_rows": [
-          [
-            87,
-            167
-          ],
-          [
-            199,
-            285
-          ],
-          [
-            317,
-            363
-          ]
-        ]
-      },
-      {
-        "label": "rivet",
-        "operation": "flush-granite-plug",
-        "source_cell": "status",
-        "source_box": [
-          481,
-          47,
-          501,
-          67
-        ]
-      },
-      {
-        "label": "upright-top",
-        "source_size": [
-          106,
-          108
-        ],
-        "uniform_scale": 0.14814814814814814,
-        "output_size": [
-          16,
-          16
-        ],
-        "rounding_error": [
-          0.2962962962962976,
-          0.0
-        ]
-      },
-      {
-        "label": "upright-top",
-        "operation": "generated-upright-end-crop",
         "source_box_in_cell": [
-          0,
-          0,
-          110,
-          109
+          36,
+          22,
+          210,
+          931
         ],
-        "trim_box": [
-          2,
-          1,
-          108,
-          109
-        ]
-      },
-      {
-        "label": "upright-foot",
-        "source_size": [
-          108,
-          96
-        ],
-        "uniform_scale": 0.16666666666666666,
+        "operation": "fit full painted pillar once from crown to foot",
         "output_size": [
           18,
-          16
-        ],
-        "rounding_error": [
-          0.0,
-          0.0
-        ]
-      },
-      {
-        "label": "upright-foot",
-        "operation": "generated-upright-end-crop",
-        "source_box_in_cell": [
-          0,
-          340,
-          110,
-          436
-        ],
-        "trim_box": [
-          1,
-          0,
-          109,
-          96
+          208
         ]
       },
       {
         "label": "upright-top",
         "source_size": [
-          106,
-          108
+          205,
+          234
         ],
-        "uniform_scale": 0.14814814814814814,
+        "uniform_scale": 0.06837606837606838,
         "output_size": [
-          16,
+          14,
           16
         ],
         "rounding_error": [
-          0.2962962962962976,
+          -0.01709401709401881,
           0.0
         ]
       },
@@ -1210,29 +844,29 @@
         "source_box_in_cell": [
           0,
           0,
-          110,
-          109
+          243,
+          234
         ],
         "trim_box": [
-          2,
-          1,
-          108,
-          109
+          20,
+          0,
+          225,
+          234
         ]
       },
       {
         "label": "upright-foot",
         "source_size": [
-          108,
-          96
+          243,
+          205
         ],
-        "uniform_scale": 0.16666666666666666,
+        "uniform_scale": 0.07804878048780488,
         "output_size": [
-          18,
+          19,
           16
         ],
         "rounding_error": [
-          0.0,
+          0.03414634146341555,
           0.0
         ]
       },
@@ -1241,94 +875,30 @@
         "operation": "generated-upright-end-crop",
         "source_box_in_cell": [
           0,
-          340,
-          110,
-          436
+          729,
+          243,
+          934
         ],
         "trim_box": [
-          1,
           0,
-          109,
-          96
+          0,
+          243,
+          205
         ]
       },
       {
         "label": "upright-top",
         "source_size": [
-          106,
-          108
+          205,
+          234
         ],
-        "uniform_scale": 0.14814814814814814,
+        "uniform_scale": 0.06837606837606838,
         "output_size": [
-          16,
+          14,
           16
         ],
         "rounding_error": [
-          0.2962962962962976,
-          0.0
-        ]
-      },
-      {
-        "label": "upright-top",
-        "operation": "generated-upright-end-crop",
-        "source_box_in_cell": [
-          0,
-          0,
-          110,
-          109
-        ],
-        "trim_box": [
-          2,
-          1,
-          108,
-          109
-        ]
-      },
-      {
-        "label": "upright-foot",
-        "source_size": [
-          108,
-          96
-        ],
-        "uniform_scale": 0.16666666666666666,
-        "output_size": [
-          18,
-          16
-        ],
-        "rounding_error": [
-          0.0,
-          0.0
-        ]
-      },
-      {
-        "label": "upright-foot",
-        "operation": "generated-upright-end-crop",
-        "source_box_in_cell": [
-          0,
-          340,
-          110,
-          436
-        ],
-        "trim_box": [
-          1,
-          0,
-          109,
-          96
-        ]
-      },
-      {
-        "label": "upright-top",
-        "source_size": [
-          106,
-          108
-        ],
-        "uniform_scale": 0.14814814814814814,
-        "output_size": [
-          16,
-          16
-        ],
-        "rounding_error": [
-          0.2962962962962976,
+          -0.01709401709401881,
           0.0
         ]
       },
@@ -1338,29 +908,29 @@
         "source_box_in_cell": [
           0,
           0,
-          110,
-          109
+          243,
+          234
         ],
         "trim_box": [
-          2,
-          1,
-          108,
-          109
+          20,
+          0,
+          225,
+          234
         ]
       },
       {
         "label": "upright-foot",
         "source_size": [
-          108,
-          96
+          243,
+          205
         ],
-        "uniform_scale": 0.16666666666666666,
+        "uniform_scale": 0.07804878048780488,
         "output_size": [
-          18,
+          19,
           16
         ],
         "rounding_error": [
-          0.0,
+          0.03414634146341555,
           0.0
         ]
       },
@@ -1369,185 +939,189 @@
         "operation": "generated-upright-end-crop",
         "source_box_in_cell": [
           0,
-          340,
-          110,
-          436
+          729,
+          243,
+          934
         ],
         "trim_box": [
-          1,
           0,
-          109,
-          96
+          0,
+          243,
+          205
         ]
+      },
+      {
+        "label": "upright-top",
+        "source_size": [
+          205,
+          234
+        ],
+        "uniform_scale": 0.06837606837606838,
+        "output_size": [
+          14,
+          16
+        ],
+        "rounding_error": [
+          -0.01709401709401881,
+          0.0
+        ]
+      },
+      {
+        "label": "upright-top",
+        "operation": "generated-upright-end-crop",
+        "source_box_in_cell": [
+          0,
+          0,
+          243,
+          234
+        ],
+        "trim_box": [
+          20,
+          0,
+          225,
+          234
+        ]
+      },
+      {
+        "label": "upright-foot",
+        "source_size": [
+          243,
+          205
+        ],
+        "uniform_scale": 0.07804878048780488,
+        "output_size": [
+          19,
+          16
+        ],
+        "rounding_error": [
+          0.03414634146341555,
+          0.0
+        ]
+      },
+      {
+        "label": "upright-foot",
+        "operation": "generated-upright-end-crop",
+        "source_box_in_cell": [
+          0,
+          729,
+          243,
+          934
+        ],
+        "trim_box": [
+          0,
+          0,
+          243,
+          205
+        ]
+      },
+      {
+        "label": "upright-top",
+        "source_size": [
+          205,
+          234
+        ],
+        "uniform_scale": 0.06837606837606838,
+        "output_size": [
+          14,
+          16
+        ],
+        "rounding_error": [
+          -0.01709401709401881,
+          0.0
+        ]
+      },
+      {
+        "label": "upright-top",
+        "operation": "generated-upright-end-crop",
+        "source_box_in_cell": [
+          0,
+          0,
+          243,
+          234
+        ],
+        "trim_box": [
+          20,
+          0,
+          225,
+          234
+        ]
+      },
+      {
+        "label": "upright-foot",
+        "source_size": [
+          243,
+          205
+        ],
+        "uniform_scale": 0.07804878048780488,
+        "output_size": [
+          19,
+          16
+        ],
+        "rounding_error": [
+          0.03414634146341555,
+          0.0
+        ]
+      },
+      {
+        "label": "upright-foot",
+        "operation": "generated-upright-end-crop",
+        "source_box_in_cell": [
+          0,
+          729,
+          243,
+          934
+        ],
+        "trim_box": [
+          0,
+          0,
+          243,
+          205
+        ]
+      },
+      {
+        "label": "surround_edge_left",
+        "source_cell": "post",
+        "source_rows": [
+          45,
+          509
+        ],
+        "displayed_tile_size": [
+          8,
+          64
+        ],
+        "native_shaft_height": 56
+      },
+      {
+        "label": "surround_edge_right",
+        "source_cell": "post",
+        "source_rows": [
+          436,
+          900
+        ],
+        "displayed_tile_size": [
+          8,
+          64
+        ],
+        "native_shaft_height": 56
       }
     ],
-    "layout": "six-global-foreground-components",
-    "shoulder_source": {
-      "preset": "qhd",
-      "source": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\artwork\\race-redraw\\dwarf\\round3-qhd-clamps.png",
-      "source_sha256": "62119016b6261c1759c612b4451418b52c87fc255cf7d16077d1bef46deed51f",
-      "raw_source_size": [
-        1448,
-        1086
-      ],
-      "method": "original-ImageGen-atlas-extraction",
-      "cells": {
-        "left": {
-          "source_box": [
-            50,
-            285,
-            649,
-            458
-          ],
-          "component_box": [
-            52,
-            287,
-            647,
-            456
-          ],
-          "component_id": 0,
-          "component_pixels": 58380,
-          "size": [
-            599,
-            173
-          ],
-          "mapping_region": [
-            0,
-            0,
-            724,
-            535
-          ],
-          "core_alpha_threshold": 200,
-          "antialias_margin": 2,
-          "isolated_component": true
-        },
-        "right": {
-          "source_box": [
-            789,
-            285,
-            1397,
-            458
-          ],
-          "component_box": [
-            791,
-            287,
-            1395,
-            456
-          ],
-          "component_id": 1,
-          "component_pixels": 59258,
-          "size": [
-            608,
-            173
-          ],
-          "mapping_region": [
-            724,
-            0,
-            1448,
-            535
-          ],
-          "core_alpha_threshold": 200,
-          "antialias_margin": 2,
-          "isolated_component": true
-        }
-      },
-      "operations": [
-        {
-          "label": "shoulder-left",
-          "source_size": [
-            597,
-            173
-          ],
-          "uniform_scale": 0.38358458961474035,
-          "output_size": [
-            229,
-            66
-          ],
-          "rounding_error": [
-            0.0,
-            -0.3601340033500833
-          ]
-        },
-        {
-          "label": "shoulder-left",
-          "operation": "uniform-fit-and-square-inner-cut",
-          "source_box_in_cell": [
-            0,
-            0,
-            597,
-            173
-          ],
-          "native_size": [
-            229,
-            132
-          ],
-          "top_edge_trim": 0,
-          "transparent_top_margin": 69,
-          "focal_source_copies": 1,
-          "contact_rows": [
-            82,
-            132
-          ]
-        },
-        {
-          "label": "shoulder-right",
-          "source_size": [
-            605,
-            173
-          ],
-          "uniform_scale": 0.3785123966942149,
-          "output_size": [
-            229,
-            65
-          ],
-          "rounding_error": [
-            0.0,
-            -0.4826446280991803
-          ]
-        },
-        {
-          "label": "shoulder-right",
-          "operation": "uniform-fit-and-square-inner-cut",
-          "source_box_in_cell": [
-            3,
-            0,
-            608,
-            173
-          ],
-          "native_size": [
-            229,
-            132
-          ],
-          "top_edge_trim": 0,
-          "transparent_top_margin": 70,
-          "focal_source_copies": 1,
-          "contact_rows": [
-            84,
-            132
-          ]
-        }
-      ],
-      "cell_mapping": {
-        "file": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\artwork\\race-redraw\\dwarf\\round3-qhd-clamps.cells.json",
-        "sha256": "60a09766f07fbc31205360e4dd1bb45377f7a8d571112297f029e8b3276d6b48"
-      }
-    },
-    "joint_rim_phase": 46,
+    "theme": "dwarf",
+    "joint_rim_phase": 52,
     "proposals": [
       {
         "file": "qhd-proposal-join-left.png",
         "side": "left",
         "x": 214,
         "y": 1042,
-        "width": 15,
+        "width": 39,
         "height": 144
       },
       {
         "file": "qhd-proposal-join-right.png",
         "side": "right",
-        "x": 2331,
+        "x": 2307,
         "y": 1042,
-        "width": 15,
+        "width": 39,
         "height": 144
       }
     ],
@@ -1668,388 +1242,311 @@
       17,
       15,
       92
-    ]
+    ],
+    "shoulder_painting": {
+      "source": "References/codex-appearance/29-theme-decoration/artwork/race-redraw/dwarf/r336-qhd-anvil.png",
+      "sha256": "bc71296eddeffca89b22b574836cff8e1bee99fe40f418a3664ee175b11a0f76"
+    },
+    "split_anvil": {
+      "source_crop": [
+        103,
+        107,
+        1554,
+        886
+      ],
+      "native_size": [
+        113,
+        64
+      ],
+      "vertical_cut": 60,
+      "world_top": 1110,
+      "rail_y": 1174,
+      "horn_x": 169,
+      "heel_x": 2331,
+      "page_files": [
+        "Themes/dwarf/Ornaments/qhd/end_left.tga",
+        "Themes/dwarf/Ornaments/qhd/end_right.tga",
+        "Themes/dwarf/Ornaments/qhd/join_left.tga",
+        "Themes/dwarf/Ornaments/qhd/join_right.tga"
+      ],
+      "glass_base_rgb": [
+        20,
+        17,
+        15
+      ]
+    }
   },
   {
     "preset": "uhd",
-    "source": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\artwork\\race-redraw\\dwarf\\round1-uhd-paint.png",
-    "source_sha256": "a58a2c92588247beb65562b5db5f00f134b8f782805854f5a238b16d2e0e23a2",
+    "source": "References/codex-appearance/29-theme-decoration/artwork/race-redraw/dwarf/r322-uhd-paint.png",
+    "source_sha256": "53e4a25ca8414fd47450adebf9789d31c1ad8e3ae1c04198b21b05eb2d4c8c82",
     "raw_source_size": [
-      1448,
-      1086
+      1536,
+      1024
     ],
-    "method": "original-ImageGen-atlas-extraction",
+    "method": "native ImageGen sketch-to-render, registered from this resolution's original",
     "cells": {
       "left": {
         "source_box": [
-          55,
-          300,
-          648,
-          456
+          95,
+          60,
+          1102,
+          341
         ],
-        "component_box": [
-          57,
-          302,
-          646,
-          454
-        ],
-        "component_id": 0,
-        "component_pixels": 47827,
-        "size": [
-          593,
-          156
-        ],
-        "mapping_region": null,
-        "core_alpha_threshold": 200,
-        "antialias_margin": 2,
-        "isolated_component": true
+        "guide_window": [
+          0,
+          0,
+          1145,
+          370
+        ]
       },
       "right": {
         "source_box": [
-          798,
-          300,
-          1394,
-          456
+          40,
+          414,
+          1049,
+          690
         ],
-        "component_box": [
-          800,
-          302,
-          1392,
-          454
-        ],
-        "component_id": 1,
-        "component_pixels": 47285,
-        "size": [
-          596,
-          156
-        ],
-        "mapping_region": null,
-        "core_alpha_threshold": 200,
-        "antialias_margin": 2,
-        "isolated_component": true
+        "guide_window": [
+          0,
+          370,
+          1145,
+          716
+        ]
       },
       "rail": {
         "source_box": [
-          61,
-          551,
-          1032,
-          612
+          37,
+          746,
+          1097,
+          816
         ],
-        "component_box": [
-          63,
-          553,
-          1030,
-          610
-        ],
-        "component_id": 3,
-        "component_pixels": 54694,
-        "size": [
-          971,
-          61
-        ],
-        "mapping_region": null,
-        "core_alpha_threshold": 200,
-        "antialias_margin": 2,
-        "isolated_component": true
+        "guide_window": [
+          0,
+          717,
+          1145,
+          840
+        ]
       },
       "status": {
         "source_box": [
-          59,
-          713,
-          1033,
-          841
+          41,
+          874,
+          1096,
+          966
         ],
-        "component_box": [
-          61,
-          715,
-          1031,
-          839
-        ],
-        "component_id": 4,
-        "component_pixels": 119634,
-        "size": [
-          974,
-          128
-        ],
-        "mapping_region": null,
-        "core_alpha_threshold": 200,
-        "antialias_margin": 2,
-        "isolated_component": true
+        "guide_window": [
+          0,
+          846,
+          1145,
+          998
+        ]
       },
       "post": {
         "source_box": [
-          1124,
-          510,
-          1234,
-          943
+          1170,
+          34,
+          1407,
+          975
         ],
-        "component_box": [
-          1126,
-          512,
-          1232,
-          941
-        ],
-        "component_id": 2,
-        "component_pixels": 41414,
-        "size": [
-          110,
-          433
-        ],
-        "mapping_region": null,
-        "core_alpha_threshold": 200,
-        "antialias_margin": 2,
-        "isolated_component": true
-      },
-      "rivet": {
-        "source_box": [
-          1305,
-          757,
-          1384,
-          836
-        ],
-        "component_box": [
-          1307,
-          759,
-          1382,
-          834
-        ],
-        "component_id": 5,
-        "component_pixels": 4610,
-        "size": [
-          79,
-          79
-        ],
-        "mapping_region": null,
-        "core_alpha_threshold": 200,
-        "antialias_margin": 2,
-        "isolated_component": true
+        "guide_window": [
+          1145,
+          0,
+          1500,
+          1004
+        ]
       }
     },
     "operations": [
       {
-        "label": "shoulder-left",
-        "source_size": [
-          590,
-          156
-        ],
-        "uniform_scale": 0.7338983050847457,
-        "output_size": [
-          433,
-          114
-        ],
-        "rounding_error": [
-          0.0,
-          -0.48813559322033484
-        ]
-      },
-      {
-        "label": "shoulder-left",
-        "operation": "uniform-fit-and-square-inner-cut",
-        "source_box_in_cell": [
-          0,
-          0,
-          590,
-          156
-        ],
-        "native_size": [
-          433,
-          188
-        ],
-        "top_edge_trim": 0,
-        "transparent_top_margin": 77,
-        "focal_source_copies": 1,
-        "contact_rows": [
-          93,
-          188
-        ]
-      },
-      {
-        "label": "shoulder-right",
-        "source_size": [
-          593,
-          156
-        ],
-        "uniform_scale": 0.730185497470489,
-        "output_size": [
-          433,
-          114
-        ],
-        "rounding_error": [
-          0.0,
-          0.09106239460371057
-        ]
-      },
-      {
-        "label": "shoulder-right",
-        "operation": "uniform-fit-and-square-inner-cut",
-        "source_box_in_cell": [
-          3,
-          0,
-          596,
-          156
-        ],
-        "native_size": [
-          433,
-          188
-        ],
-        "top_edge_trim": 0,
-        "transparent_top_margin": 77,
-        "focal_source_copies": 1,
-        "contact_rows": [
-          93,
-          188
-        ]
-      },
-      {
         "label": "rail",
         "operation": "opaque-source-face-crop",
         "source_box_in_cell": [
-          5,
           3,
-          965,
-          58
+          4,
+          1057,
+          68
         ]
       },
       {
         "label": "rail",
         "source_size": [
-          960,
-          55
+          1054,
+          64
         ],
-        "uniform_scale": 0.21818181818181817,
+        "uniform_scale": 0.1875,
         "output_size": [
-          209,
+          198,
           12
         ],
         "rounding_error": [
-          -0.45454545454543904,
+          0.375,
           0.0
         ]
       },
       {
         "label": "rail",
         "operation": "native-window-and-wrap-seam-blend",
-        "native_window_x": 31,
+        "native_window_x": 118,
         "native_period": 64,
         "source_copies": 1,
         "seam_blend_columns": 8,
         "quarter_brightness": [
-          73.31234375,
-          73.384671875,
-          73.00238020833334,
-          73.34802083333334
+          62.61745833333333,
+          63.112177083333336,
+          62.939848958333336,
+          63.51598958333333
         ]
+      },
+      {
+        "label": "rail",
+        "operation": "reduce longitudinal grain contrast on fixed rail tile",
+        "retained_contrast": 0.23
       },
       {
         "label": "status",
         "operation": "opaque-source-face-crop",
         "source_box_in_cell": [
-          6,
-          3,
-          968,
-          126
+          2,
+          4,
+          1052,
+          89
         ]
       },
       {
         "label": "status",
         "source_size": [
-          962,
-          123
+          1050,
+          85
         ],
-        "uniform_scale": 0.22764227642276422,
+        "uniform_scale": 0.32941176470588235,
         "output_size": [
-          219,
+          346,
           28
         ],
         "rounding_error": [
-          0.008130081300834036,
+          0.1176470588235361,
           0.0
         ]
       },
       {
         "label": "status",
         "operation": "native-window-and-wrap-seam-blend",
-        "native_window_x": 71,
+        "native_window_x": 64,
         "native_period": 256,
-        "source_copies": 2,
+        "source_copies": 1,
         "seam_blend_columns": 8,
         "quarter_brightness": [
-          39.485226562499996,
-          39.4537265625,
-          39.475716517857144,
-          39.37944866071429
+          55.638031808035706,
+          55.62904408482143,
+          53.58649832589286,
+          54.12956138392857
         ]
       },
       {
         "label": "status",
         "operation": "remove-painted-swatch-ends",
-        "fitted_source_width": 219,
-        "native_window_x": 71,
-        "source_margin": 9,
+        "fitted_source_width": 346,
+        "native_window_x": 64,
+        "source_margin": 12,
         "repaired_world_phases": []
       },
       {
+        "label": "status",
+        "operation": "set painted material exposure for white status text",
+        "rgb_gain": 1.0
+      },
+      {
         "label": "upright",
-        "operation": "three-bronze-straps-and-granite",
-        "face_box": [
+        "source_box_in_cell": [
+          27,
+          19,
+          205,
+          939
+        ],
+        "operation": "fit full painted pillar once from crown to foot",
+        "output_size": [
+          26,
+          280
+        ]
+      },
+      {
+        "label": "upright-top",
+        "source_size": [
+          213,
+          235
+        ],
+        "uniform_scale": 0.10212765957446808,
+        "output_size": [
+          22,
+          24
+        ],
+        "rounding_error": [
+          0.24680851063829934,
+          0.0
+        ]
+      },
+      {
+        "label": "upright-top",
+        "operation": "generated-upright-end-crop",
+        "source_box_in_cell": [
+          0,
+          0,
+          237,
+          235
+        ],
+        "trim_box": [
           9,
-          15,
-          101,
-          430
-        ],
-        "strap_rows": [
-          [
-            51,
-            73
-          ],
-          [
-            151,
-            173
-          ],
-          [
-            253,
-            275
-          ]
-        ],
-        "stone_rows": [
-          [
-            77,
-            147
-          ],
-          [
-            177,
-            249
-          ],
-          [
-            279,
-            357
-          ]
+          0,
+          222,
+          235
         ]
       },
       {
-        "label": "rivet",
-        "operation": "flush-granite-plug",
-        "source_cell": "status",
-        "source_box": [
-          471,
-          48,
-          503,
-          80
+        "label": "upright-foot",
+        "source_size": [
+          237,
+          207
+        ],
+        "uniform_scale": 0.11594202898550725,
+        "output_size": [
+          27,
+          24
+        ],
+        "rounding_error": [
+          -0.4782608695652186,
+          0.0
+        ]
+      },
+      {
+        "label": "upright-foot",
+        "operation": "generated-upright-end-crop",
+        "source_box_in_cell": [
+          0,
+          734,
+          237,
+          941
+        ],
+        "trim_box": [
+          0,
+          0,
+          237,
+          207
         ]
       },
       {
         "label": "upright-top",
         "source_size": [
-          109,
-          108
+          213,
+          235
         ],
-        "uniform_scale": 0.2222222222222222,
+        "uniform_scale": 0.10212765957446808,
         "output_size": [
-          24,
+          22,
           24
         ],
         "rounding_error": [
-          -0.22222222222222143,
+          0.24680851063829934,
           0.0
         ]
       },
@@ -2059,30 +1556,30 @@
         "source_box_in_cell": [
           0,
           0,
-          110,
-          108
+          237,
+          235
         ],
         "trim_box": [
+          9,
           0,
-          0,
-          109,
-          108
+          222,
+          235
         ]
       },
       {
         "label": "upright-foot",
         "source_size": [
-          109,
-          94
+          237,
+          207
         ],
-        "uniform_scale": 0.2553191489361702,
+        "uniform_scale": 0.11594202898550725,
         "output_size": [
-          28,
+          27,
           24
         ],
         "rounding_error": [
-          0.17021276595744794,
-          3.552713678800501e-15
+          -0.4782608695652186,
+          0.0
         ]
       },
       {
@@ -2090,30 +1587,30 @@
         "operation": "generated-upright-end-crop",
         "source_box_in_cell": [
           0,
-          338,
-          110,
-          433
+          734,
+          237,
+          941
         ],
         "trim_box": [
           0,
           0,
-          109,
-          94
+          237,
+          207
         ]
       },
       {
         "label": "upright-top",
         "source_size": [
-          109,
-          108
+          213,
+          235
         ],
-        "uniform_scale": 0.2222222222222222,
+        "uniform_scale": 0.10212765957446808,
         "output_size": [
-          24,
+          22,
           24
         ],
         "rounding_error": [
-          -0.22222222222222143,
+          0.24680851063829934,
           0.0
         ]
       },
@@ -2123,30 +1620,30 @@
         "source_box_in_cell": [
           0,
           0,
-          110,
-          108
+          237,
+          235
         ],
         "trim_box": [
+          9,
           0,
-          0,
-          109,
-          108
+          222,
+          235
         ]
       },
       {
         "label": "upright-foot",
         "source_size": [
-          109,
-          94
+          237,
+          207
         ],
-        "uniform_scale": 0.2553191489361702,
+        "uniform_scale": 0.11594202898550725,
         "output_size": [
-          28,
+          27,
           24
         ],
         "rounding_error": [
-          0.17021276595744794,
-          3.552713678800501e-15
+          -0.4782608695652186,
+          0.0
         ]
       },
       {
@@ -2154,30 +1651,30 @@
         "operation": "generated-upright-end-crop",
         "source_box_in_cell": [
           0,
-          338,
-          110,
-          433
+          734,
+          237,
+          941
         ],
         "trim_box": [
           0,
           0,
-          109,
-          94
+          237,
+          207
         ]
       },
       {
         "label": "upright-top",
         "source_size": [
-          109,
-          108
+          213,
+          235
         ],
-        "uniform_scale": 0.2222222222222222,
+        "uniform_scale": 0.10212765957446808,
         "output_size": [
-          24,
+          22,
           24
         ],
         "rounding_error": [
-          -0.22222222222222143,
+          0.24680851063829934,
           0.0
         ]
       },
@@ -2187,130 +1684,92 @@
         "source_box_in_cell": [
           0,
           0,
-          110,
-          108
+          237,
+          235
         ],
         "trim_box": [
+          9,
           0,
-          0,
-          109,
-          108
+          222,
+          235
         ]
       },
       {
         "label": "upright-foot",
         "source_size": [
-          109,
-          94
+          237,
+          207
         ],
-        "uniform_scale": 0.2553191489361702,
+        "uniform_scale": 0.11594202898550725,
         "output_size": [
-          28,
+          27,
           24
         ],
         "rounding_error": [
-          0.17021276595744794,
-          3.552713678800501e-15
-        ]
-      },
-      {
-        "label": "upright-foot",
-        "operation": "generated-upright-end-crop",
-        "source_box_in_cell": [
-          0,
-          338,
-          110,
-          433
-        ],
-        "trim_box": [
-          0,
-          0,
-          109,
-          94
-        ]
-      },
-      {
-        "label": "upright-top",
-        "source_size": [
-          109,
-          108
-        ],
-        "uniform_scale": 0.2222222222222222,
-        "output_size": [
-          24,
-          24
-        ],
-        "rounding_error": [
-          -0.22222222222222143,
+          -0.4782608695652186,
           0.0
         ]
       },
       {
-        "label": "upright-top",
-        "operation": "generated-upright-end-crop",
-        "source_box_in_cell": [
-          0,
-          0,
-          110,
-          108
-        ],
-        "trim_box": [
-          0,
-          0,
-          109,
-          108
-        ]
-      },
-      {
-        "label": "upright-foot",
-        "source_size": [
-          109,
-          94
-        ],
-        "uniform_scale": 0.2553191489361702,
-        "output_size": [
-          28,
-          24
-        ],
-        "rounding_error": [
-          0.17021276595744794,
-          3.552713678800501e-15
-        ]
-      },
-      {
         "label": "upright-foot",
         "operation": "generated-upright-end-crop",
         "source_box_in_cell": [
           0,
-          338,
-          110,
-          433
+          734,
+          237,
+          941
         ],
         "trim_box": [
           0,
           0,
-          109,
-          94
+          237,
+          207
         ]
+      },
+      {
+        "label": "surround_edge_left",
+        "source_cell": "post",
+        "source_rows": [
+          46,
+          515
+        ],
+        "displayed_tile_size": [
+          12,
+          64
+        ],
+        "native_shaft_height": 80
+      },
+      {
+        "label": "surround_edge_right",
+        "source_cell": "post",
+        "source_rows": [
+          442,
+          911
+        ],
+        "displayed_tile_size": [
+          12,
+          64
+        ],
+        "native_shaft_height": 80
       }
     ],
-    "layout": "six-global-foreground-components",
-    "joint_rim_phase": 62,
+    "theme": "dwarf",
+    "joint_rim_phase": 58,
     "proposals": [
       {
         "file": "uhd-proposal-join-left.png",
         "side": "left",
         "x": 320,
         "y": 1616,
-        "width": 113,
+        "width": 149,
         "height": 204
       },
       {
         "file": "uhd-proposal-join-right.png",
         "side": "right",
-        "x": 3407,
+        "x": 3371,
         "y": 1616,
-        "width": 113,
+        "width": 149,
         "height": 204
       }
     ],
@@ -2431,6 +1890,38 @@
       17,
       15,
       92
-    ]
+    ],
+    "shoulder_painting": {
+      "source": "References/codex-appearance/29-theme-decoration/artwork/race-redraw/dwarf/r336-uhd-anvil.png",
+      "sha256": "db6384c4b9261e66a5fd6a8c2433c4ad0f9f3fa3691e63c722ab26d284e2a2c9"
+    },
+    "split_anvil": {
+      "source_crop": [
+        52,
+        46,
+        1615,
+        900
+      ],
+      "native_size": [
+        163,
+        92
+      ],
+      "vertical_cut": 87,
+      "world_top": 1712,
+      "rail_y": 1804,
+      "horn_x": 346,
+      "heel_x": 3407,
+      "page_files": [
+        "Themes/dwarf/Ornaments/uhd/end_left.tga",
+        "Themes/dwarf/Ornaments/uhd/end_right.tga",
+        "Themes/dwarf/Ornaments/uhd/join_left.tga",
+        "Themes/dwarf/Ornaments/uhd/join_right.tga"
+      ],
+      "glass_base_rgb": [
+        20,
+        17,
+        15
+      ]
+    }
   }
 ]

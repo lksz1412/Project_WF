@@ -2,85 +2,476 @@
   "theme": "dwarf",
   "commands": {
     "hud_parts": {
-      "command": "C:\\Users\\lksz1\\AppData\\Local\\Programs\\Python\\Python312\\python.exe -B -X utf8 Collection/tools/hud_parts.py --check",
+      "command": [
+        "C:\\Users\\lksz1\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "Collection/tools/hud_parts.py",
+        "--check"
+      ],
       "exit_code": 0,
-      "output": "part files=660 problems=0 shipped table compared=True",
+      "output": "part files=663 problems=0 shipped table compared=True",
       "stderr": "",
-      "pass": true
+      "passed": true
+    },
+    "hud_parts_theme": {
+      "command": [
+        "C:\\Users\\lksz1\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "Collection/tools/hud_parts.py",
+        "--check",
+        "D:\\Projects\\Project_WF\\_local_only\\rf27\\work\\dwarf-grain-00x-20261204-003513179\\dwarf-tests\\native"
+      ],
+      "exit_code": 0,
+      "output": "part files=51 problems=0 shipped table compared=False",
+      "stderr": "",
+      "passed": true
     },
     "parts.py": {
-      "command": "C:\\Users\\lksz1\\AppData\\Local\\Programs\\Python\\Python312\\python.exe -B -X utf8 Collection/tests/composition/parts.py",
+      "command": [
+        "C:\\Users\\lksz1\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "Collection/tests/composition/parts.py"
+      ],
       "exit_code": 0,
       "output": "PASS part_table_matches_tool_and_preset_bounds\nPASS placeholders_pass_check_and_bad_art_is_caught\nPASS parts_keep_one_texel_per_pixel\nPASS strips_tile_the_length_without_gaps_or_overlap\nPASS joints_and_rivets_sit_on_the_panel_boundaries\nPASS orc_studs_center_on_horizontal_rail_intersections\nPASS surround_is_bar_rectangle_plus_even_margin\nPASS surround_draws_above_buttons_and_onyx_without_mouse\nPASS surround_follows_dominos_layout_changes\nPASS missing_or_failing_part_draws_todays_picture_call_for_call\nPASS themes_without_parts_are_unaffected\nPASS edits_combat_and_missing_dominos\nPASS optional_crest_sits_in_the_last_panel\nPASS production_registration_uses_all_shipped_parts_and_corner_crests\nPASS onyx_visible_normal_touches_ring_at_all_scales_and_insets\nPASS unknown_cropped_or_mixed_normals_keep_compatible_frame_bounds\nPASS normal_reskin_batch_schedules_one_surround_paint\nPASS mixed_rings_merge_only_at_outer_touch_without_covering_onyx\nlupa=2.8 cases=18 passed=18 failed=0",
       "stderr": "",
-      "pass": true
+      "passed": true
     },
     "run.py": {
-      "command": "C:\\Users\\lksz1\\AppData\\Local\\Programs\\Python\\Python312\\python.exe -B -X utf8 Collection/tests/composition/run.py",
+      "command": [
+        "C:\\Users\\lksz1\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "Collection/tests/composition/run.py"
+      ],
       "exit_code": 0,
-      "output": "PASS shipped_set_has_reviewed_decks_only\nPASS every_theme_paints_reviewed_deck_from_shipped_files\nPASS unknown_reviewed_deck_keeps_individual_shell\nPASS failed_texture_does_not_fall_back_to_legacy_deck\nPASS failed_texture_without_lookup_api_keeps_shell\nPASS without_lookup_api_still_only_shipped_names\nPASS calibrated_slices_remove_aux_and_keep_theme_lips\nPASS invalid_upper_geometry_retains_individual_shell\nlupa=2.8 cases=8 passed=8 failed=0",
+      "output": "PASS shipped_set_has_reviewed_decks_only\nPASS every_theme_paints_reviewed_deck_from_shipped_files\nPASS unknown_reviewed_deck_keeps_individual_shell\nPASS failed_texture_does_not_fall_back_to_legacy_deck\nPASS failed_texture_without_lookup_api_keeps_shell\nPASS without_lookup_api_still_only_shipped_names\nPASS calibrated_slices_remove_aux_and_keep_theme_lips\nPASS invalid_upper_geometry_retains_individual_shell\nPASS devil_variant_paints_devil_surfaces_and_troll_is_retired\nlupa=2.8 cases=9 passed=9 failed=0",
       "stderr": "",
-      "pass": true
+      "passed": true
     },
-    "devil": {
-      "command": "git diff --stat d4bcae92 -- Collection/AddOns/DevilForever_Appearance/Themes/devil",
+    "ornaments_data": {
+      "command": [
+        "C:\\Users\\lksz1\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "Collection/tools/ornaments_data.py",
+        "--check"
+      ],
       "exit_code": 0,
-      "output": "",
+      "output": "NOTE left out theme troll\nthemes=13 entries=351 join files=54 join themes=alliance,devil,devil2,dwarf,gnome,horde,human,nightelf,orc,skyborne,skyborne-horde,tauren,undead differing=0 stray joins=0",
       "stderr": "",
-      "pass": true
-    },
-    "orc": {
-      "command": "git diff --stat aca43980 -- Collection/AddOns/DevilForever_Appearance/Themes/orc",
-      "exit_code": 0,
-      "output": "",
-      "stderr": "",
-      "pass": true
-    },
-    "tauren": {
-      "command": "git diff --stat 2c1e73df -- Collection/AddOns/DevilForever_Appearance/Themes/tauren",
-      "exit_code": 0,
-      "output": "",
-      "stderr": "",
-      "pass": true
-    },
-    "code": {
-      "command": "git diff --stat 382a0d8d -- *.lua Collection/tests Collection/tools References\\codex-appearance\\29-theme-decoration\\geometry.json",
-      "exit_code": 0,
-      "output": "",
-      "stderr": "",
-      "pass": true
-    },
-    "crest": {
-      "command": "git diff --stat feaf3e94 -- Collection/AddOns/DevilForever_Appearance/Themes/*/Parts/*/deck_crest.tga",
-      "exit_code": 0,
-      "output": "",
-      "stderr": "",
-      "pass": true
-    },
-    "ornaments": {
-      "command": "C:\\Users\\lksz1\\AppData\\Local\\Programs\\Python\\Python312\\python.exe -B -X utf8 -c \"import json,subprocess; p='References/codex-appearance/29-theme-decoration/ornaments.json'; a=json.load(open(p,encoding='utf8'))['themes']; bad=[n for n,r in [('devil', 'd4bcae92'), ('orc', 'aca43980'), ('tauren', '2c1e73df')] if json.loads(subprocess.check_output(['git','show',r+':'+p]))['themes'][n]!=a[n]]; print('ornaments approved entries', 'FAIL '+str(bad) if bad else 'PASS'); raise SystemExit(bool(bad))\"",
-      "exit_code": 0,
-      "output": "ornaments approved entries PASS",
-      "stderr": "",
-      "pass": true
+      "passed": true
     },
     "status": {
-      "command": "C:\\Users\\lksz1\\AppData\\Local\\Programs\\Python\\Python312\\python.exe -B -X utf8 References\\codex-appearance\\29-theme-decoration\\tools\\status_strip_check.py dwarf",
+      "command": [
+        "C:\\Users\\lksz1\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "References\\codex-appearance\\29-theme-decoration\\tools\\status_strip_check.py",
+        "dwarf"
+      ],
       "exit_code": 0,
-      "output": "dwarf fhd deck_fill alpha_min=255 white_text_contrast_p95=8.11 PASS\ndwarf fhd deck_cap_left alpha_min=255 white_text_contrast_p95=7.98 PASS\ndwarf fhd deck_cap_right alpha_min=255 white_text_contrast_p95=8.13 PASS\ndwarf fhd composited_status_rect 1920x22 alpha_min=255 PASS\ndwarf qhd deck_fill alpha_min=255 white_text_contrast_p95=7.67 PASS\ndwarf qhd deck_cap_left alpha_min=255 white_text_contrast_p95=7.87 PASS\ndwarf qhd deck_cap_right alpha_min=255 white_text_contrast_p95=7.95 PASS\ndwarf qhd composited_status_rect 2560x24 alpha_min=255 PASS\ndwarf uhd deck_fill alpha_min=255 white_text_contrast_p95=7.53 PASS\ndwarf uhd deck_cap_left alpha_min=255 white_text_contrast_p95=7.50 PASS\ndwarf uhd deck_cap_right alpha_min=255 white_text_contrast_p95=7.48 PASS\ndwarf uhd composited_status_rect 3840x28 alpha_min=255 PASS\nRESULT PASS",
+      "output": "dwarf fhd deck_fill alpha_min=255 white_text_contrast_p95=6.70 PASS\ndwarf fhd deck_cap_left alpha_min=255 white_text_contrast_p95=6.77 PASS\ndwarf fhd deck_cap_right alpha_min=255 white_text_contrast_p95=6.45 PASS\ndwarf fhd composited_status_rect 1920x22 alpha_min=255 PASS\ndwarf qhd deck_fill alpha_min=255 white_text_contrast_p95=4.97 PASS\ndwarf qhd deck_cap_left alpha_min=255 white_text_contrast_p95=4.67 PASS\ndwarf qhd deck_cap_right alpha_min=255 white_text_contrast_p95=5.05 PASS\ndwarf qhd composited_status_rect 2560x24 alpha_min=255 PASS\ndwarf uhd deck_fill alpha_min=255 white_text_contrast_p95=4.79 PASS\ndwarf uhd deck_cap_left alpha_min=255 white_text_contrast_p95=4.62 PASS\ndwarf uhd deck_cap_right alpha_min=255 white_text_contrast_p95=4.97 PASS\ndwarf uhd composited_status_rect 3840x28 alpha_min=255 PASS\nRESULT PASS",
       "stderr": "",
-      "pass": true
+      "passed": true
     },
-    "native": {
-      "command": "C:\\Users\\lksz1\\AppData\\Local\\Programs\\Python\\Python312\\python.exe -B -X utf8 References\\codex-appearance\\29-theme-decoration\\tools\\dwarf_redraw_verify.py",
+    "geometry": {
+      "command": [
+        "git",
+        "diff",
+        "--exit-code",
+        "382a0d8d",
+        "--",
+        "References\\codex-appearance\\29-theme-decoration\\geometry.json"
+      ],
       "exit_code": 0,
-      "output": "dwarf fhd deck_fill alpha_min=255 white_text_contrast_p95=8.11 PASS\ndwarf fhd deck_cap_left alpha_min=255 white_text_contrast_p95=7.98 PASS\ndwarf fhd deck_cap_right alpha_min=255 white_text_contrast_p95=8.13 PASS\ndwarf fhd composited_status_rect 1920x22 alpha_min=255 PASS\ndwarf qhd deck_fill alpha_min=255 white_text_contrast_p95=7.67 PASS\ndwarf qhd deck_cap_left alpha_min=255 white_text_contrast_p95=7.87 PASS\ndwarf qhd deck_cap_right alpha_min=255 white_text_contrast_p95=7.95 PASS\ndwarf qhd composited_status_rect 2560x24 alpha_min=255 PASS\ndwarf uhd deck_fill alpha_min=255 white_text_contrast_p95=7.53 PASS\ndwarf uhd deck_cap_left alpha_min=255 white_text_contrast_p95=7.50 PASS\ndwarf uhd deck_cap_right alpha_min=255 white_text_contrast_p95=7.48 PASS\ndwarf uhd composited_status_rect 3840x28 alpha_min=255 PASS\nRESULT PASS\ndwarf redraw checks=764 passed=764 failed=0 actual_Lua_Apply=True game_observed=False\nRESULT PASS",
+      "output": "",
       "stderr": "",
-      "pass": true
+      "passed": true
+    },
+    "crest": {
+      "command": [
+        "git",
+        "diff",
+        "--exit-code",
+        "feaf3e94",
+        "--",
+        "Collection/AddOns/DevilForever_Appearance/Themes/*/Parts/*/deck_crest.tga"
+      ],
+      "exit_code": 0,
+      "output": "",
+      "stderr": "",
+      "passed": true
+    },
+    "devil-approved-parts": {
+      "command": [
+        "git",
+        "diff",
+        "--exit-code",
+        "d4bcae92",
+        "--",
+        "Collection\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts"
+      ],
+      "exit_code": 0,
+      "output": "",
+      "stderr": "",
+      "passed": true
+    },
+    "orc-approved-parts": {
+      "command": [
+        "git",
+        "diff",
+        "--exit-code",
+        "aca43980",
+        "--",
+        "Collection\\AddOns\\DevilForever_Appearance\\Themes\\orc\\Parts"
+      ],
+      "exit_code": 0,
+      "output": "",
+      "stderr": "",
+      "passed": true
+    },
+    "tauren-approved-parts": {
+      "command": [
+        "git",
+        "diff",
+        "--exit-code",
+        "2c1e73df",
+        "--",
+        "Collection\\AddOns\\DevilForever_Appearance\\Themes\\tauren\\Parts"
+      ],
+      "exit_code": 0,
+      "output": "",
+      "stderr": "",
+      "passed": true
+    },
+    "approved_manifest": {
+      "passed": true,
+      "equal": {
+        "devil": true,
+        "orc": true,
+        "tauren": true
+      }
+    },
+    "theme_checks": {
+      "passed": true,
+      "checks": 835
+    },
+    "protected_files_since_entry": {
+      "passed": true,
+      "changed": []
+    },
+    "round4_rgb_only": {
+      "passed": true,
+      "product_files_compared": 95,
+      "changed_products": 28,
+      "alpha_pixels_different": 0,
+      "changed_rgb_outside_review_rows": 0,
+      "registered_lua_bytes_match_entry": true,
+      "changed": {
+        "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Ornaments/fhd/end_left.tga": {
+          "rgb_pixels": 329,
+          "box_xyxy": [
+            0,
+            114,
+            55,
+            120
+          ]
+        },
+        "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Ornaments/fhd/end_right.tga": {
+          "rgb_pixels": 330,
+          "box_xyxy": [
+            18,
+            114,
+            73,
+            120
+          ]
+        },
+        "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Ornaments/qhd/end_left.tga": {
+          "rgb_pixels": 1706,
+          "box_xyxy": [
+            0,
+            132,
+            214,
+            140
+          ]
+        },
+        "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Ornaments/qhd/end_right.tga": {
+          "rgb_pixels": 1699,
+          "box_xyxy": [
+            0,
+            132,
+            214,
+            140
+          ]
+        },
+        "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Ornaments/qhd/join_left.tga": {
+          "rgb_pixels": 119,
+          "box_xyxy": [
+            0,
+            132,
+            15,
+            140
+          ]
+        },
+        "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Ornaments/qhd/join_right.tga": {
+          "rgb_pixels": 120,
+          "box_xyxy": [
+            24,
+            132,
+            39,
+            140
+          ]
+        },
+        "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Ornaments/uhd/end_left.tga": {
+          "rgb_pixels": 3807,
+          "box_xyxy": [
+            0,
+            188,
+            320,
+            200
+          ]
+        },
+        "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Ornaments/uhd/end_right.tga": {
+          "rgb_pixels": 3809,
+          "box_xyxy": [
+            0,
+            188,
+            320,
+            200
+          ]
+        },
+        "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Ornaments/uhd/join_left.tga": {
+          "rgb_pixels": 1347,
+          "box_xyxy": [
+            0,
+            188,
+            113,
+            200
+          ]
+        },
+        "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Ornaments/uhd/join_right.tga": {
+          "rgb_pixels": 1349,
+          "box_xyxy": [
+            36,
+            188,
+            149,
+            200
+          ]
+        },
+        "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/fhd/band_cap_left.tga": {
+          "rgb_pixels": 281,
+          "box_xyxy": [
+            0,
+            114,
+            48,
+            120
+          ]
+        },
+        "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/fhd/band_cap_right.tga": {
+          "rgb_pixels": 280,
+          "box_xyxy": [
+            0,
+            114,
+            48,
+            120
+          ]
+        },
+        "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/fhd/band_fill.tga": {
+          "rgb_pixels": 1509,
+          "box_xyxy": [
+            0,
+            114,
+            256,
+            120
+          ]
+        },
+        "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/fhd/surround_corner_bl.tga": {
+          "rgb_pixels": 34,
+          "box_xyxy": [
+            0,
+            0,
+            6,
+            6
+          ]
+        },
+        "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/fhd/surround_corner_br.tga": {
+          "rgb_pixels": 33,
+          "box_xyxy": [
+            0,
+            0,
+            6,
+            6
+          ]
+        },
+        "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/fhd/surround_edge_bottom.tga": {
+          "rgb_pixels": 359,
+          "box_xyxy": [
+            0,
+            0,
+            64,
+            6
+          ]
+        },
+        "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/qhd/band_cap_left.tga": {
+          "rgb_pixels": 502,
+          "box_xyxy": [
+            0,
+            132,
+            64,
+            140
+          ]
+        },
+        "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/qhd/band_cap_right.tga": {
+          "rgb_pixels": 505,
+          "box_xyxy": [
+            0,
+            132,
+            64,
+            140
+          ]
+        },
+        "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/qhd/band_fill.tga": {
+          "rgb_pixels": 2017,
+          "box_xyxy": [
+            0,
+            132,
+            256,
+            140
+          ]
+        },
+        "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/qhd/surround_corner_bl.tga": {
+          "rgb_pixels": 62,
+          "box_xyxy": [
+            0,
+            0,
+            8,
+            8
+          ]
+        },
+        "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/qhd/surround_corner_br.tga": {
+          "rgb_pixels": 61,
+          "box_xyxy": [
+            0,
+            0,
+            8,
+            8
+          ]
+        },
+        "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/qhd/surround_edge_bottom.tga": {
+          "rgb_pixels": 480,
+          "box_xyxy": [
+            0,
+            0,
+            64,
+            8
+          ]
+        },
+        "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/uhd/band_cap_left.tga": {
+          "rgb_pixels": 1133,
+          "box_xyxy": [
+            0,
+            188,
+            96,
+            200
+          ]
+        },
+        "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/uhd/band_cap_right.tga": {
+          "rgb_pixels": 1140,
+          "box_xyxy": [
+            0,
+            188,
+            96,
+            200
+          ]
+        },
+        "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/uhd/band_fill.tga": {
+          "rgb_pixels": 3026,
+          "box_xyxy": [
+            0,
+            188,
+            256,
+            200
+          ]
+        },
+        "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/uhd/surround_corner_bl.tga": {
+          "rgb_pixels": 143,
+          "box_xyxy": [
+            0,
+            0,
+            12,
+            12
+          ]
+        },
+        "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/uhd/surround_corner_br.tga": {
+          "rgb_pixels": 139,
+          "box_xyxy": [
+            0,
+            0,
+            12,
+            12
+          ]
+        },
+        "Collection/AddOns/DevilForever_Appearance/Themes/dwarf/Parts/uhd/surround_edge_bottom.tga": {
+          "rgb_pixels": 731,
+          "box_xyxy": [
+            0,
+            0,
+            64,
+            12
+          ]
+        }
+      }
+    },
+    "round4_displayed_changes": {
+      "passed": true,
+      "presets": {
+        "fhd": {
+          "changed_pixels": 10812,
+          "outside_rail": 0,
+          "world_y_half_open": [
+            850,
+            856
+          ],
+          "sha256_rgb": "58c1b23f543ff73cf409b2f8b2b8c693d493a42761d0883c02f7c61ce031c3c0"
+        },
+        "qhd": {
+          "changed_pixels": 19409,
+          "outside_rail": 0,
+          "world_y_half_open": [
+            1174,
+            1182
+          ],
+          "sha256_rgb": "a5b7bffcaff82e46823511a79ecb366f1c41636e6106cba265c68c78e3fd2011"
+        },
+        "uhd": {
+          "changed_pixels": 44289,
+          "outside_rail": 0,
+          "world_y_half_open": [
+            1804,
+            1816
+          ],
+          "sha256_rgb": "0f77be327de0bfd24474296842205fbc7a676618458a4e4c842782673179e7a8"
+        }
+      }
     }
   },
-  "parts_test_environment": {
-    "scratch": "D:\\Projects\\Project_WF\\_local_only\\rf27\\work\\status-redraw-20261203-015734342\\dwarf-test-scratch",
-    "note": "Only temporary directory allocation uses the workspace's inherited Windows permissions."
+  "art_checks_passed": true,
+  "game_observed": false,
+  "repository_wide_tests_passed": true,
+  "native_visual_inspection": {
+    "scale": "1:1",
+    "basis": "Native-size crops of each shipped gameplay sample at both shoulder/ring junctions, including successive 64 px edge placements.",
+    "observation": "Fine, low-contrast iron grain continues across the two junctions in all three presets. No distinct shape or visible beat at 64 px.",
+    "in_game_capture_of_revision": false
   }
 }
