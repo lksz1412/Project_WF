@@ -17,8 +17,8 @@ Placeholders (flat colour, 1-pixel outline, round rivet) go to
 ``--check`` looks at ``ROOT/Themes/<theme>/Parts/<preset>/*.tga`` (ROOT defaults to
 ``Collection/AddOns/DevilForever_Appearance``): known part names only, 32-bit uncompressed TGA
 (type 2, 8 alpha bits), canvas size, transparency outside the drawing, seamless repeat edges and
-no lighting ramp along the repeat axis of strip parts, every required part or none per theme and
-preset, and - for the default ROOT - that the PARTS_SHIPPED table in Composition.lua lists exactly
+no lighting ramp along the repeat axis of strip parts (both axes for a part repeating on x and y),
+every required part or none per theme and preset, and - for the default ROOT - that the PARTS_SHIPPED table in Composition.lua lists exactly
 the complete sets on disk. Exit 1 when a problem is found.
 """
 
@@ -105,10 +105,10 @@ def placeholder(theme, name, size):
         return canvas
     draw.rectangle((0, 0, width - 1, height - 1), fill=base + (255,))
     tile = size.get("tile")
-    if tile != "x":
+    if tile not in ("x", "xy"):
         draw.line((0, 0, 0, height - 1), fill=dark)
         draw.line((width - 1, 0, width - 1, height - 1), fill=dark)
-    if tile != "y":
+    if tile not in ("y", "xy"):
         draw.line((0, 0, width - 1, 0), fill=dark)
         draw.line((0, height - 1, width - 1, height - 1), fill=dark)
     return canvas
@@ -165,8 +165,16 @@ def line_difference(a, b):
 
 
 def strip_problems(image, size):
-    """Seam and lighting-ramp problems of a repeating strip's drawn area."""
-    width, height, axis = size["width"], size["height"], size["tile"]
+    """Seam and lighting-ramp problems of a repeating strip's drawn area; a part repeating on x and y
+    ("xy") is checked along both axes."""
+    if size["tile"] == "xy":
+        return ["%s (%s axis)" % (text, axis) for axis in ("x", "y")
+                for text in axis_problems(image, size["width"], size["height"], axis)]
+    return axis_problems(image, size["width"], size["height"], size["tile"])
+
+
+def axis_problems(image, width, height, axis):
+    """Seam and lighting-ramp problems along one repeat axis of the drawn area."""
     area = image.crop((0, 0, width, height))
     pixels = area.load()
     count = width if axis == "x" else height
