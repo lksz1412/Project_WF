@@ -1,5 +1,35 @@
 {
-  "active_set": "r306-faction-placements",
+  "active_set": "r319-r320-height-scaled",
+  "r319-r320-height-scaled": {
+    "plate_revision": "d4bcae92",
+    "source_cut": "Codex/weapons/shalamayne-r301-lower.png",
+    "source_sha256": "54b9102abc2685ee929b8f9d1ff92dd5f9fedce6981c4efa5a967df617f8afda",
+    "method": "Vertically flip the registered lower cut. Use the accepted UHD scale multiplied by physical screen height / 2160. At every size, place the tall gold hook at the native surround's right edge and the cut face on the rail. Keep the grip in the native right ornament below the surround and buttons. Clip only beyond the screen.",
+    "placement_record": "../../../faction-redraw/devil2/weapon-registration.json",
+    "accepted_uhd_sha256": {
+      "devil2-staging/Themes/devil2/Ornaments/uhd/end_left.tga": "5a3ef479911cdd1ad6e122cf2a0c63177015627e9f1da8f71d4a3fa90c584e9f",
+      "devil2-staging/Themes/devil2/Ornaments/uhd/end_right.tga": "815aa491c1764db78a9f28c70834a0e609bd49bb122956412bd9add4852cfb04",
+      "faction-redraw/devil2/uhd-corner-left-1x.png": "af045c4a359f7362deea6ba6f081d12286a13178d5cb6ab2ba9ff70348ab0ff0",
+      "faction-redraw/devil2/uhd-corner-right-1x.png": "5cdfdc5218a148876307a6268f59afa6813e54d685421f72b72a8b68f6a744a3",
+      "faction-redraw/devil2/uhd-divider-1x.png": "0547be618073181f183d26cbb0afaa81c32f3bb85d57392bb693c0f0e5def4b4",
+      "faction-redraw/devil2/uhd-doomhammer-mask-left.png": "a905139755c92ecf93af18552b9c7c64c91d029327355e436bbc3e0b6d14d54f",
+      "faction-redraw/devil2/uhd-gameplay-sample.png": "8aaeef60014dc1567ddd5fd0652c9e47458e92c3371c2e9e4dc1533e53a9d729",
+      "faction-redraw/devil2/uhd-parts-dark.png": "505ff2a1a1b859cc3afb91e4597239deb561fb08f7a6494b70e2b3e89dc9421a",
+      "faction-redraw/devil2/uhd-proposal-join-left.png": "2885b9253a1fbb5877d53df79a9d84fa5ae25a5e89f3c2b187aa18ef015ecd01",
+      "faction-redraw/devil2/uhd-proposal-join-right.png": "38445d22a5462bfe1f3c26d5e9afecaba903143b1baf5f64cf2e5f05384b0528",
+      "faction-redraw/devil2/uhd-shalamayne-mask-right.png": "e5822d40d952a4ee390476c4da68eb733589f45f593a9a1683058130bdfc9319",
+      "faction-redraw/devil2/uhd-shalamayne-right.png": "37da691664b7896f3725ceeba621f48b70241e4e46f0ca88885f7d1185b9d236",
+      "faction-redraw/devil2/uhd-weapon-mask-left.png": "a905139755c92ecf93af18552b9c7c64c91d029327355e436bbc3e0b6d14d54f",
+      "faction-redraw/devil2/uhd-weapon-mask-right.png": "e5822d40d952a4ee390476c4da68eb733589f45f593a9a1683058130bdfc9319"
+    }
+  },
+  "r319-r320-tucked-grip": {
+    "plate_revision": "d4bcae92",
+    "left": "Approved Horde left Doomhammer mount at 6c1ea488.",
+    "right": "Vertically flipped original shalamayne-r301-lower.png, registered at source x 110 to the outside of the surround.",
+    "method": "The entire cut is fitted uniformly between the hidden grip and the final screen column. The native right ornament holds the full grip. Samples draw the surround and button cells in front, with the continuous bottom rail at the corner.",
+    "placement_record": "../../../faction-redraw/devil2/weapon-registration.json"
+  },
   "review-round-1": {
     "method": "ImageGen sketch-to-render, one original transparent atlas per preset",
     "geometry_revision": "9313a13a",
@@ -117,5 +147,12 @@
     "right": "Levelled lower Shalamayne from the approved Alliance right mount at 247b0ca8.",
     "method": "Composite each preset's captured weapon pixels over the Devil plate at their registered screen coordinates and cut the native ends and joins from the result.",
     "placement_record": "../../../faction-redraw/devil2/weapon-registration.json"
+  },
+  "R341": {
+    "operation": "Removed the painted shoulder from end ornaments and joins. Sources are the approved captured weapons, their original placement, and the native Devil surround_edge_bottom rail.",
+    "shipped_theme": "Collection/AddOns/DevilForever_Appearance/Themes/devil2",
+    "parts": "42 original Devil Parts are byte-identical. Across the three presets, the six band_cap_left/right copies retain every source RGB value and all alpha at or below the rail. Only the plate alpha above the rail is cleared.",
+    "staging": "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2",
+    "runtime_visibility": "The FHD end_left ornament is fully transparent inside the surround outer box. A separate join supplies the 6 by 6 rail corner. See checks.json for the cap, ornament and staging comparisons."
   }
 }

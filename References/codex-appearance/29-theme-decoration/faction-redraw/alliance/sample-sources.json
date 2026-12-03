@@ -1,0 +1,402 @@
+{
+  "layout": "Current Composition:Apply and shipped OrnamentsData table; visible textures cropped at native UV",
+  "gameplay_capture_sha256": "06c06919c26519ff9ccee68ee8c6635923cb2077204f6c55624a96aba9e386d0",
+  "presets": {
+    "fhd": {
+      "screen": [
+        1920,
+        1080
+      ],
+      "crop_top": 736,
+      "actual_lua_pages": [
+        {
+          "file": "Themes/alliance/Ornaments/fhd/end_left.tga",
+          "x": 0,
+          "y": 788,
+          "width": 47,
+          "height": 72,
+          "sublevel": 0,
+          "below": true
+        },
+        {
+          "file": "Themes/alliance/Ornaments/fhd/end_right.tga",
+          "x": 1873,
+          "y": 788,
+          "width": 47,
+          "height": 72,
+          "sublevel": 0,
+          "below": true
+        },
+        {
+          "file": "Themes/alliance/Ornaments/fhd/divider1_top.tga",
+          "x": 431,
+          "y": 864,
+          "width": 14,
+          "height": 6,
+          "sublevel": 0,
+          "below": true
+        },
+        {
+          "file": "Themes/alliance/Ornaments/fhd/divider2_top.tga",
+          "x": 870,
+          "y": 864,
+          "width": 14,
+          "height": 6,
+          "sublevel": 0,
+          "below": true
+        },
+        {
+          "file": "Themes/alliance/Ornaments/fhd/divider3_top.tga",
+          "x": 1281,
+          "y": 864,
+          "width": 14,
+          "height": 6,
+          "sublevel": 0,
+          "below": true
+        },
+        {
+          "file": "Themes/alliance/Ornaments/fhd/divider4_top.tga",
+          "x": 1475,
+          "y": 864,
+          "width": 14,
+          "height": 6,
+          "sublevel": 0,
+          "below": true
+        },
+        {
+          "file": "Themes/alliance/Ornaments/fhd/raised_step.tga",
+          "x": 250,
+          "y": 738,
+          "width": 418,
+          "height": 50,
+          "sublevel": 0,
+          "below": false
+        }
+      ],
+      "crops": {
+        "corner-left-1x": [
+          0,
+          40,
+          119,
+          160
+        ],
+        "corner-right-1x": [
+          1801,
+          40,
+          1920,
+          160
+        ],
+        "divider-1x": [
+          396,
+          114,
+          480,
+          338
+        ],
+        "under-sword-1x": [
+          0,
+          52,
+          71,
+          130
+        ],
+        "raised-step-1x": [
+          244,
+          0,
+          674,
+          66
+        ],
+        "chat-detail-1x": [
+          378,
+          118,
+          498,
+          328
+        ]
+      },
+      "native_sample_rgb_sha256": "ba88ff1476012262193aa25a555164fc4271732c52d52a3156ac77dee1fea525",
+      "surround_outer": [
+        47,
+        788,
+        1873,
+        864
+      ],
+      "textInset": 10,
+      "extension_file": "theme-extensions.json",
+      "extension_binding": "shipped Lua declaration"
+    },
+    "qhd": {
+      "screen": [
+        2560,
+        1440
+      ],
+      "crop_top": 1042,
+      "actual_lua_pages": [
+        {
+          "file": "Themes/alliance/Ornaments/qhd/end_left.tga",
+          "x": 0,
+          "y": 1099,
+          "width": 214,
+          "height": 87,
+          "sublevel": 0,
+          "below": true
+        },
+        {
+          "file": "Themes/alliance/Ornaments/qhd/end_right.tga",
+          "x": 2346,
+          "y": 1099,
+          "width": 214,
+          "height": 87,
+          "sublevel": 0,
+          "below": true
+        },
+        {
+          "file": "Themes/alliance/Ornaments/qhd/divider1_top.tga",
+          "x": 610,
+          "y": 1193,
+          "width": 18,
+          "height": 8,
+          "sublevel": 0,
+          "below": true
+        },
+        {
+          "file": "Themes/alliance/Ornaments/qhd/divider2_top.tga",
+          "x": 1230,
+          "y": 1193,
+          "width": 18,
+          "height": 8,
+          "sublevel": 0,
+          "below": true
+        },
+        {
+          "file": "Themes/alliance/Ornaments/qhd/divider3_top.tga",
+          "x": 1706,
+          "y": 1193,
+          "width": 18,
+          "height": 8,
+          "sublevel": 0,
+          "below": true
+        },
+        {
+          "file": "Themes/alliance/Ornaments/qhd/divider4_top.tga",
+          "x": 1932,
+          "y": 1193,
+          "width": 18,
+          "height": 8,
+          "sublevel": 0,
+          "below": true
+        },
+        {
+          "file": "Themes/alliance/Ornaments/qhd/raised_step.tga",
+          "x": 462,
+          "y": 1044,
+          "width": 486,
+          "height": 55,
+          "sublevel": 0,
+          "below": false
+        },
+        {
+          "file": "Themes/alliance/Ornaments/qhd/join_left.tga",
+          "x": 214,
+          "y": 1099,
+          "width": 4,
+          "height": 87,
+          "sublevel": 0,
+          "below": false
+        },
+        {
+          "file": "Themes/alliance/Ornaments/qhd/join_right.tga",
+          "x": 2342,
+          "y": 1099,
+          "width": 4,
+          "height": 87,
+          "sublevel": 0,
+          "below": false
+        }
+      ],
+      "crops": {
+        "corner-left-1x": [
+          0,
+          41,
+          314,
+          192
+        ],
+        "corner-right-1x": [
+          2246,
+          41,
+          2560,
+          192
+        ],
+        "divider-1x": [
+          563,
+          132,
+          675,
+          392
+        ],
+        "under-sword-1x": [
+          0,
+          57,
+          250,
+          152
+        ],
+        "raised-step-1x": [
+          454,
+          0,
+          956,
+          76
+        ],
+        "chat-detail-1x": [
+          539,
+          136,
+          699,
+          384
+        ]
+      },
+      "native_sample_rgb_sha256": "d6f68cf4fed8d53a90a29fbe3561b340dd09bbc4bd03ea4dc749e7f140987970",
+      "surround_outer": [
+        218,
+        1099,
+        2342,
+        1193
+      ],
+      "textInset": 14,
+      "extension_file": "theme-extensions.json",
+      "extension_binding": "shipped Lua declaration"
+    },
+    "uhd": {
+      "screen": [
+        3840,
+        2160
+      ],
+      "crop_top": 1616,
+      "actual_lua_pages": [
+        {
+          "file": "Themes/alliance/Ornaments/uhd/end_left.tga",
+          "x": 0,
+          "y": 1696,
+          "width": 320,
+          "height": 124,
+          "sublevel": 0,
+          "below": true
+        },
+        {
+          "file": "Themes/alliance/Ornaments/uhd/end_right.tga",
+          "x": 3520,
+          "y": 1696,
+          "width": 320,
+          "height": 124,
+          "sublevel": 0,
+          "below": true
+        },
+        {
+          "file": "Themes/alliance/Ornaments/uhd/divider1_top.tga",
+          "x": 941,
+          "y": 1832,
+          "width": 26,
+          "height": 12,
+          "sublevel": 0,
+          "below": true
+        },
+        {
+          "file": "Themes/alliance/Ornaments/uhd/divider2_top.tga",
+          "x": 1896,
+          "y": 1832,
+          "width": 26,
+          "height": 12,
+          "sublevel": 0,
+          "below": true
+        },
+        {
+          "file": "Themes/alliance/Ornaments/uhd/divider3_top.tga",
+          "x": 2567,
+          "y": 1832,
+          "width": 26,
+          "height": 12,
+          "sublevel": 0,
+          "below": true
+        },
+        {
+          "file": "Themes/alliance/Ornaments/uhd/divider4_top.tga",
+          "x": 2873,
+          "y": 1832,
+          "width": 26,
+          "height": 12,
+          "sublevel": 0,
+          "below": true
+        },
+        {
+          "file": "Themes/alliance/Ornaments/uhd/raised_step.tga",
+          "x": 742,
+          "y": 1618,
+          "width": 690,
+          "height": 78,
+          "sublevel": 0,
+          "below": false
+        },
+        {
+          "file": "Themes/alliance/Ornaments/uhd/join_left.tga",
+          "x": 320,
+          "y": 1696,
+          "width": 97,
+          "height": 124,
+          "sublevel": 0,
+          "below": false
+        },
+        {
+          "file": "Themes/alliance/Ornaments/uhd/join_right.tga",
+          "x": 3423,
+          "y": 1696,
+          "width": 97,
+          "height": 124,
+          "sublevel": 0,
+          "below": false
+        }
+      ],
+      "crops": {
+        "corner-left-1x": [
+          0,
+          56,
+          561,
+          276
+        ],
+        "corner-right-1x": [
+          3279,
+          56,
+          3840,
+          276
+        ],
+        "divider-1x": [
+          870,
+          188,
+          1038,
+          536
+        ],
+        "under-sword-1x": [
+          0,
+          80,
+          465,
+          216
+        ],
+        "raised-step-1x": [
+          730,
+          0,
+          1444,
+          108
+        ],
+        "chat-detail-1x": [
+          834,
+          192,
+          1074,
+          532
+        ]
+      },
+      "native_sample_rgb_sha256": "19f55d0ef54813a55b80c0915459b25a95490207824fa9a70172268be5437a1c",
+      "surround_outer": [
+        417,
+        1696,
+        3423,
+        1832
+      ],
+      "textInset": 20,
+      "extension_file": "theme-extensions.json",
+      "extension_binding": "shipped Lua declaration"
+    }
+  }
+}

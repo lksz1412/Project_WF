@@ -705,5 +705,636 @@
         }
       }
     }
+  },
+  "current_shoulders": "R324",
+  "R324": {
+    "method": "ImageGen sketch-to-render; independently painted native banks behind the reviewed b3128353 foreground. Upper row = left, second row = right, two lower islands = skulls.",
+    "base_commit": "b3128353",
+    "presets": {
+      "fhd": {
+        "tool": "built-in ImageGen",
+        "guide": "r324-fhd-backplate-guide.png",
+        "references": [
+          "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/artwork/race-redraw/undead/r324-fhd-backplate-guide.png",
+          "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/race-redraw/undead/uhd-corner-left-1x.png"
+        ],
+        "prompt": "Sketch-to-render. Create a transparent RGBA game texture atlas, wide landscape. Reference 1 is a two-row spatial stencil. Reference 2 is only the aesthetic and context for this new BACK layer, which will sit BEHIND the existing painted pools and reaching hands. Paint two fully isolated different old fantasy stone shoulder plates in the indicated opposing orientations, independent and unmirrored. They are the charred masonry banks of the Forsaken plague sewers. TOP ROW: a continuous nearly horizontal stone plinth, tapering low towards its LEFT toe, substantially higher vertical square-cut docking block on its RIGHT; chisel chipped steps into the sloping ridge, deposit rusted iron angle-braces, irregular open sluice cavities. SECOND ROW: an independent wall rising to its LEFT square docking end, with a broken Gothic arch relief in purple-black masonry, irregular bevels, very different serrated outline and a low RIGHT toe. Over BOTH slate ledges paint discrete narrow runnels of saturated luminous acid-green WATER: a discernible pooled source on top, water overflowing downwards under gravity over the FACE of dark stone, narrowing then dropping from its bottom edge as droplets. Thin-to-thick rivulets, alternating widths, not cracks, broad neon lines or runes. Native registration 55 × 33, compact edge of the screen. Simplify into three clear thick isolated trickles on the first bank and four on the second. Keep the runnels concentrated where they can actually drop from an elevated bank, including midway along the slope. Chipped metal and rock with deep purple charcoal shadows, softly lit stone edges, fine oil-painted texture, wet speculars. The front retaining wall and its skulls/hands already exist and will be composited separately, so NO HANDS, no arms, no pool or ground on these two main sprites. Bottom small third row, separated by clear alpha gap: TWO individually painted close-up single half-buried skull STONES as isolated small additional sprites, different angles, three-quarter left and near-frontal, median-light grey bone, clear paired black eye sockets, triangular nasal cavity, irregular dark rubble at the jaw, a small amount of green wet reflection from underneath. Identifiable at tiny pixel size. Everything in side elevation for a 2D game HUD. Leave transparent margins between all four sprites; no cast shadows floating outside sprite, type, checkerboard, background or explanatory graphics.",
+        "paint": "r324-fhd-backplates.png",
+        "sha256": "e29efe0af67754fde9926f85a3c9115a07066bbe475a3bb5b2062b4247a2181e",
+        "registration": {
+          "left": {
+            "hand_source_stops": [
+              0,
+              0.31,
+              0.56,
+              0.69,
+              0.9,
+              1
+            ],
+            "hand_dest_stops": [
+              0,
+              0.27,
+              0.53,
+              0.66,
+              0.93,
+              1
+            ],
+            "hand_windows": [
+              [
+                0.085,
+                0.29
+              ],
+              [
+                0.32,
+                0.54
+              ],
+              [
+                0.58,
+                0.96
+              ]
+            ],
+            "plate_height_uhd": 76,
+            "skull_width_uhd": 17,
+            "skull_base_uhd": 5,
+            "skull_centre": 0.54,
+            "streams": 3,
+            "outlet_source_x": [
+              11,
+              29,
+              48
+            ],
+            "outlet_native_x": [
+              4,
+              25,
+              38
+            ]
+          },
+          "right": {
+            "hand_source_stops": [
+              0,
+              0.31,
+              0.56,
+              0.69,
+              0.9,
+              1
+            ],
+            "hand_dest_stops": [
+              0,
+              0.34,
+              0.58,
+              0.63,
+              0.94,
+              1
+            ],
+            "hand_windows": [
+              [
+                0.13,
+                0.38
+              ],
+              [
+                0.43,
+                0.595
+              ],
+              [
+                0.65,
+                0.98
+              ]
+            ],
+            "plate_height_uhd": 70,
+            "skull_width_uhd": 18,
+            "skull_base_uhd": 6,
+            "skull_centre": 0.32,
+            "streams": 4,
+            "outlet_source_x": [
+              7,
+              23,
+              32,
+              41
+            ],
+            "outlet_native_x": [
+              10,
+              20,
+              32,
+              44
+            ]
+          }
+        }
+      },
+      "qhd": {
+        "tool": "built-in ImageGen",
+        "guide": "r324-qhd-backplate-guide.png",
+        "references": [
+          "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/artwork/race-redraw/undead/r324-qhd-backplate-guide.png",
+          "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/race-redraw/undead/uhd-corner-left-1x.png"
+        ],
+        "prompt": "Sketch-to-render. Create a transparent RGBA game texture atlas, wide landscape. Reference 1 is a two-row spatial stencil. Reference 2 is only the aesthetic and context for this new BACK layer, which will sit BEHIND the existing painted pools and reaching hands. Paint two fully isolated different old fantasy stone shoulder plates in the indicated opposing orientations, independent and unmirrored. They are the charred masonry banks of the Forsaken plague sewers. TOP ROW: a continuous nearly horizontal stone plinth, tapering low towards its LEFT toe, substantially higher vertical square-cut docking block on its RIGHT; chisel chipped steps into the sloping ridge, deposit rusted iron angle-braces, irregular open sluice cavities. SECOND ROW: an independent wall rising to its LEFT square docking end, with a broken Gothic arch relief in purple-black masonry, irregular bevels, very different serrated outline and a low RIGHT toe. Over BOTH slate ledges paint discrete narrow runnels of saturated luminous acid-green WATER: a discernible pooled source on top, water overflowing downwards under gravity over the FACE of dark stone, narrowing then dropping from its bottom edge as droplets. Thin-to-thick rivulets, alternating widths, not cracks, broad neon lines or runes. Native registration 229 × 44, a long sloping weir. Three separated spouts on the first bank and four on the second. Keep the runnels concentrated where they can actually drop from an elevated bank, including midway along the slope. Chipped metal and rock with deep purple charcoal shadows, softly lit stone edges, fine oil-painted texture, wet speculars. The front retaining wall and its skulls/hands already exist and will be composited separately, so NO HANDS, no arms, no pool or ground on these two main sprites. Bottom small third row, separated by clear alpha gap: TWO individually painted close-up single half-buried skull STONES as isolated small additional sprites, different angles, three-quarter left and near-frontal, median-light grey bone, clear paired black eye sockets, triangular nasal cavity, irregular dark rubble at the jaw, a small amount of green wet reflection from underneath. Identifiable at tiny pixel size. Everything in side elevation for a 2D game HUD. Leave transparent margins between all four sprites; no cast shadows floating outside sprite, type, checkerboard, background or explanatory graphics.",
+        "paint": "r324-qhd-backplates.png",
+        "sha256": "b140978e8ff47c07ff7d8ed234efd4b2f082eedcf71a4a9407d0fd9a9cb7894a",
+        "registration": {
+          "left": {
+            "hand_source_stops": [
+              0,
+              0.22,
+              0.47,
+              0.54,
+              0.695,
+              0.76,
+              0.9,
+              1
+            ],
+            "hand_dest_stops": [
+              0,
+              0.19,
+              0.435,
+              0.46,
+              0.735,
+              0.76,
+              0.92,
+              1
+            ],
+            "hand_windows": [
+              [
+                0.06,
+                0.26
+              ],
+              [
+                0.27,
+                0.465
+              ],
+              [
+                0.48,
+                0.735
+              ],
+              [
+                0.745,
+                0.96
+              ]
+            ],
+            "plate_height_uhd": 76,
+            "skull_width_uhd": 33,
+            "skull_base_uhd": 5,
+            "skull_centre": 0.32,
+            "streams": 3,
+            "outlet_source_x": [
+              65,
+              120,
+              180
+            ],
+            "outlet_native_x": [
+              47,
+              93,
+              167
+            ]
+          },
+          "right": {
+            "hand_source_stops": [
+              0,
+              0.22,
+              0.47,
+              0.54,
+              0.695,
+              0.76,
+              0.9,
+              1
+            ],
+            "hand_dest_stops": [
+              0,
+              0.255,
+              0.475,
+              0.5,
+              0.805,
+              0.835,
+              0.94,
+              1
+            ],
+            "hand_windows": [
+              [
+                0.09,
+                0.3
+              ],
+              [
+                0.31,
+                0.51
+              ],
+              [
+                0.525,
+                0.805
+              ],
+              [
+                0.812,
+                0.985
+              ]
+            ],
+            "plate_height_uhd": 70,
+            "skull_width_uhd": 35,
+            "skull_base_uhd": 6,
+            "skull_centre": 0.46,
+            "streams": 4,
+            "outlet_source_x": [
+              61,
+              100,
+              153,
+              201
+            ],
+            "outlet_native_x": [
+              61,
+              118,
+              164,
+              214
+            ]
+          }
+        }
+      },
+      "uhd": {
+        "tool": "built-in ImageGen",
+        "guide": "r324-uhd-backplate-guide.png",
+        "references": [
+          "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/artwork/race-redraw/undead/r324-uhd-backplate-guide.png",
+          "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/race-redraw/undead/uhd-corner-left-1x.png"
+        ],
+        "prompt": "Sketch-to-render. Create a transparent RGBA game texture atlas, wide landscape. Reference 1 is a two-row spatial stencil. Reference 2 is only the aesthetic and context for this new BACK layer, which will sit BEHIND the existing painted pools and reaching hands. Paint two fully isolated different old fantasy stone shoulder plates in the indicated opposing orientations, independent and unmirrored. They are the charred masonry banks of the Forsaken plague sewers. TOP ROW: a continuous nearly horizontal stone plinth, tapering low towards its LEFT toe, substantially higher vertical square-cut docking block on its RIGHT; chisel chipped steps into the sloping ridge, deposit rusted iron angle-braces, irregular open sluice cavities. SECOND ROW: an independent wall rising to its LEFT square docking end, with a broken Gothic arch relief in purple-black masonry, irregular bevels, very different serrated outline and a low RIGHT toe. Over BOTH slate ledges paint discrete narrow runnels of saturated luminous acid-green WATER: a discernible pooled source on top, water overflowing downwards under gravity over the FACE of dark stone, narrowing then dropping from its bottom edge as droplets. Thin-to-thick rivulets, alternating widths, not cracks, broad neon lines or runes. Native registration 433 × 65, an elongated and shallow weir. Four falling streams spaced distinctly on the first bank and three on the second. Keep the runnels concentrated where they can actually drop from an elevated bank, including midway along the slope. Chipped metal and rock with deep purple charcoal shadows, softly lit stone edges, fine oil-painted texture, wet speculars. The front retaining wall and its skulls/hands already exist and will be composited separately, so NO HANDS, no arms, no pool or ground on these two main sprites. Bottom small third row, separated by clear alpha gap: TWO individually painted close-up single half-buried skull STONES as isolated small additional sprites, different angles, three-quarter left and near-frontal, median-light grey bone, clear paired black eye sockets, triangular nasal cavity, irregular dark rubble at the jaw, a small amount of green wet reflection from underneath. Identifiable at tiny pixel size. Everything in side elevation for a 2D game HUD. Leave transparent margins between all four sprites; no cast shadows floating outside sprite, type, checkerboard, background or explanatory graphics.",
+        "paint": "r324-uhd-backplates.png",
+        "sha256": "e6eddcdb3c29a0ce89ce4ed1995727e3d5ac949eddcccdd14dd278e52cd67649",
+        "registration": {
+          "left": {
+            "hand_source_stops": [
+              0,
+              0.22,
+              0.47,
+              0.54,
+              0.695,
+              0.76,
+              0.9,
+              1
+            ],
+            "hand_dest_stops": [
+              0,
+              0.19,
+              0.435,
+              0.503,
+              0.69,
+              0.76,
+              0.92,
+              1
+            ],
+            "hand_windows": [
+              [
+                0.06,
+                0.26
+              ],
+              [
+                0.27,
+                0.465
+              ],
+              [
+                0.484,
+                0.706
+              ],
+              [
+                0.745,
+                0.96
+              ]
+            ],
+            "plate_height_uhd": 76,
+            "skull_width_uhd": 33,
+            "skull_base_uhd": 5,
+            "skull_centre": 0.32,
+            "streams": 4,
+            "outlet_source_x": [
+              79,
+              173,
+              282,
+              390
+            ],
+            "outlet_native_x": [
+              45,
+              192,
+              244,
+              391
+            ]
+          },
+          "right": {
+            "hand_source_stops": [
+              0,
+              0.22,
+              0.47,
+              0.54,
+              0.695,
+              0.76,
+              0.9,
+              1
+            ],
+            "hand_dest_stops": [
+              0,
+              0.255,
+              0.475,
+              0.56,
+              0.75,
+              0.835,
+              0.94,
+              1
+            ],
+            "hand_windows": [
+              [
+                0.09,
+                0.3
+              ],
+              [
+                0.31,
+                0.51
+              ],
+              [
+                0.534,
+                0.778
+              ],
+              [
+                0.812,
+                0.985
+              ]
+            ],
+            "plate_height_uhd": 70,
+            "skull_width_uhd": 35,
+            "skull_base_uhd": 6,
+            "skull_centre": 0.46,
+            "streams": 3,
+            "outlet_source_x": [
+              45,
+              187,
+              304
+            ],
+            "outlet_native_x": [
+              26,
+              187,
+              364
+            ]
+          }
+        }
+      }
+    }
+  },
+  "review_220x": {
+    "method": "Independent 55px FHD shoulder drawings and four original divider faces per native preset, registered to the existing ornament geometry.",
+    "paintings": {
+      "fhd-left": {
+        "paint": "r220x-fhd-left.png",
+        "sha256": "3cddee228b2970ce0435c0928d7b25a0cff483e1b85c5cca2acea07b1388e612",
+        "guide": "r220x-fhd-left-guide.png",
+        "guide_sha256": "e55b7df83d622807f48c7a523b2ad5db0d36403099706075b232471d5aa260c6",
+        "source_boxes": [
+          [
+            81,
+            43,
+            1209,
+            1106
+          ]
+        ],
+        "prompt": "Sketch-to-render. A single transparent production sprite for the left outside shoulder of a dark fantasy Forsaken game interface. Draw it specifically for a tiny native 55px-wide by 63px-high FHD slot. First image is a pencil blockout at that native size enlarged, scale every shape as boldly as the template. Second image shows convincing human reaching hand gesture and charcoal-black textured flesh; use only that gesture and material. Third image gives the silhouette of the old dark shoulder plate, low at its exterior, steep against the inner vertical dock; only that silhouette, ignore UI and screen. Create one complete free-standing asymmetrical sculpted object with a flat bottom. Tall straight docking edge on the RIGHT, low outer toe on LEFT. Tall inner hand reaches up with two fingers curled and thumb open; shorter outer hand tilts out and shows broad palm. Jagged two-step outer rim. Show exactly TWO substantial decomposed hands, two separate palms/wrists above the bowl, at clearly different heights, with lots of transparent sky between them. Each hand is charcoal with broad pewter-blue highlights under fingernails and knuckles; legible at native size. The wrists emerge from the same green pool. Behind lower wrists paint a prominent sloped wedge of eggplant-black carved shale; make silhouette and beveled silver-violet rim read in clear steps. TWO well-separated, broad luminous yellow-green plague-water falls visibly pour from two separate notches in that stone bank down its FRONT and into the shallow hewn pool. These are thick ribbons of viscous liquid, about 4 and 6 px at final size; slate plane between, both clearly visible, no thin linework. A single small bleached skull with legible sockets half buried at the front edge; chipped iron bowl base. Clear relative hierarchy hands, backplate, two acid cascades, stone lip. Front view orthographic matching the camera of a classic hand-painted game icon, soft top-left light, chunky bevels, no bloom. Keep everything connected at the base. Transparent background, isolated silhouette with generous padding on all sides. No other objects, environmental background, shadows on a ground plane, lettering, chains, decorative filigree, spines, spikes, extra hands, standalone droplets, another specimen, or sheet.",
+        "references": [
+          "reaching-hands-statue.jpg",
+          "uhd-gameplay-left-1x.png"
+        ]
+      },
+      "fhd-right": {
+        "paint": "r220x-fhd-right.png",
+        "sha256": "45591a1ebf05c128ade69e31bf712a9330e586f2f946f8be5aad709e25fa5e01",
+        "guide": "r220x-fhd-right-guide.png",
+        "guide_sha256": "4cedb4c3cd844d40099c8242bd8e20b6d9bb61f072de2d2f0b73aefcc2a32175",
+        "source_boxes": [
+          [
+            57,
+            50,
+            1132,
+            1232
+          ]
+        ],
+        "prompt": "Sketch-to-render. A single transparent production sprite for the right outside shoulder of a dark fantasy Forsaken game interface. Draw it specifically for a tiny native 55px-wide by 63px-high FHD slot. First image is a pencil blockout at that native size enlarged, scale every shape as boldly as the template. Second image shows convincing human reaching hand gesture and charcoal-black textured flesh; use only that gesture and material. Third image gives the silhouette of the old dark shoulder plate, low at its exterior, steep against the inner vertical dock; only that silhouette, ignore UI and screen. Create one complete free-standing asymmetrical sculpted object with a flat bottom. Tall straight docking edge on the LEFT, low outer toe on RIGHT. Tall left knuckled hand has a splayed palm and crooked fingers, shorter right hand reaches on a slant viewed from its side. Continuous curved broken lip with three broad facets. Show exactly TWO substantial decomposed hands, two separate palms/wrists above the bowl, at clearly different heights, with lots of transparent sky between them. Each hand is charcoal with broad pewter-blue highlights under fingernails and knuckles; legible at native size. The wrists emerge from the same green pool. Behind lower wrists paint a prominent sloped wedge of eggplant-black carved shale; make silhouette and beveled silver-violet rim read in clear steps. TWO well-separated, broad luminous yellow-green plague-water falls visibly pour from two separate notches in that stone bank down its FRONT and into the shallow hewn pool. These are thick ribbons of viscous liquid, about 4 and 6 px at final size; slate plane between, both clearly visible, no thin linework. A single small bleached skull with legible sockets half buried at the front edge; chipped iron bowl base. Clear relative hierarchy hands, backplate, two acid cascades, stone lip. Front view orthographic matching the camera of a classic hand-painted game icon, soft top-left light, chunky bevels, no bloom. Keep everything connected at the base. Transparent background, isolated silhouette with generous padding on all sides. No other objects, environmental background, shadows on a ground plane, lettering, chains, decorative filigree, spines, spikes, extra hands, standalone droplets, another specimen, or sheet.",
+        "references": [
+          "reaching-hands-statue.jpg",
+          "uhd-gameplay-left-1x.png"
+        ]
+      },
+      "fhd-dividers": {
+        "paint": "r220x-fhd-dividers.png",
+        "sha256": "7f05a1e4b914881b5bee3ec56e229875b9cbff57b797cfaf5b77f20efe848b2f",
+        "guide": "r220x-fhd-dividers-guide.png",
+        "guide_sha256": "009689972c1e034c6e747800a48db71cb61444a7ca4ea30a34975905da710460",
+        "source_boxes": [
+          [
+            118,
+            180,
+            515,
+            500
+          ],
+          [
+            631,
+            180,
+            1027,
+            500
+          ],
+          [
+            1145,
+            181,
+            1541,
+            500
+          ],
+          [
+            1656,
+            181,
+            2052,
+            501
+          ]
+        ],
+        "prompt": "Sketch-to-render of FOUR distinct original puzzle-free square fantasy interface texture swatches in ONE SINGLE HORIZONTAL ROW on transparent background, evenly spaced with wide empty gutters. The guide is a native 14 by 12 pixel sketch of each active face enlarged. Each swatch is a solid front-view rectangular tile, wider than tall, straight horizontal and vertical sides, almost square ends, small irregular chipped corners. Fill each entire tile in understated charcoal-purple Undercity stone, a dark iron lip along the sides, faceted weathered slate hand-painted with big coarse cuts and fat wet terminals. Green viscous luminous plague liquid overflows the top of each tile with a localized bright lip at a single point, flows down, and stops in a green wet teardrop. The four drip trajectories are deliberately distinct and occupy EXACTLY the four unequal positions and lengths in the reference: swatch ONE (far left) starts at 17% width, drips to 83% height; TWO starts at 42% width, an unmistakably SHORT fat hanging droplet stopping at 35% height; THREE starts at 80% width, flows with a little elbow to 61% height; FOUR starts at 57% width with a slight twist and goes all the way to the bottom edge. Give each drip roughly one fifth of a tile width, a vivid pale green meniscus, a sulfur-green core and bottle-green edges. Keep the rest of every face dark and subtly textured, particularly beside the rivulets. Four equal rectangle fronts, at the same physical scale and baseline, individually aligned straight-on. The guide's light dashes indicate positions to model as flowing material, not printed symbols. Rich classic hand-painted gothic game UI texture for native FHD. Transparent air separates the four rectangular fronts from each other; no frame around the whole sheet, no caption, letters, glyphs, icons, metal spikes, cast shadows or extra baseline. No perspective and no huge skirting/trays. Each terminal on the dark slab should be individually readable even at small size.",
+        "references": []
+      },
+      "qhd-dividers": {
+        "paint": "r220x-qhd-dividers.png",
+        "sha256": "19eae9ce8dc19e2fde047d4e95da437407443f27c631b0d50b210985e254e113",
+        "guide": "r220x-qhd-dividers-guide.png",
+        "guide_sha256": "411e36528079c431cf26c61baa622e840ad234770f3fc59b3e04b120c456f13b",
+        "source_boxes": [
+          [
+            103,
+            160,
+            518,
+            521
+          ],
+          [
+            619,
+            160,
+            1035,
+            521
+          ],
+          [
+            1136,
+            160,
+            1551,
+            521
+          ],
+          [
+            1653,
+            160,
+            2067,
+            521
+          ]
+        ],
+        "prompt": "Sketch-to-render of FOUR distinct original puzzle-free square fantasy interface texture swatches in ONE SINGLE HORIZONTAL ROW on transparent background, evenly spaced with wide empty gutters. The guide is a native 18 by 16 pixel sketch of each active face enlarged. Each swatch is a solid front-view rectangular tile, wider than tall, straight horizontal and vertical sides, almost square ends, small irregular chipped corners. Fill each entire tile in understated charcoal-purple Undercity stone, a dark iron lip along the sides, faceted weathered slate hand-painted with chipped slate elbows with rounded little pooling drops. Green viscous luminous plague liquid overflows the top of each tile with a localized bright lip at a single point, flows down, and stops in a green wet teardrop. The four drip trajectories are deliberately distinct and occupy EXACTLY the four unequal positions and lengths in the reference: swatch ONE (far left) starts at 17% width, drips to 83% height; TWO starts at 42% width, an unmistakably SHORT fat hanging droplet stopping at 35% height; THREE starts at 80% width, flows with a little elbow to 61% height; FOUR starts at 57% width with a slight twist and goes all the way to the bottom edge. Give each drip roughly one fifth of a tile width, a vivid pale green meniscus, a sulfur-green core and bottle-green edges. Keep the rest of every face dark and subtly textured, particularly beside the rivulets. Four equal rectangle fronts, at the same physical scale and baseline, individually aligned straight-on. The guide's light dashes indicate positions to model as flowing material, not printed symbols. Rich classic hand-painted gothic game UI texture for native QHD. Transparent air separates the four rectangular fronts from each other; no frame around the whole sheet, no caption, letters, glyphs, icons, metal spikes, cast shadows or extra baseline. No perspective and no huge skirting/trays. Each terminal on the dark slab should be individually readable even at small size.",
+        "references": []
+      },
+      "uhd-dividers": {
+        "paint": "r220x-uhd-dividers.png",
+        "sha256": "dcdbf01c5121a42ad96ab8de7231bd52f65486446740d7f919404c99565fe686",
+        "guide": "r220x-uhd-dividers-guide.png",
+        "guide_sha256": "f31168ef9175f016463726827b7d10f5b1e4a97b2350d1bce4dd450d6dfea19e",
+        "source_boxes": [
+          [
+            63,
+            147,
+            508,
+            548
+          ],
+          [
+            596,
+            147,
+            1041,
+            548
+          ],
+          [
+            1130,
+            148,
+            1575,
+            547
+          ],
+          [
+            1664,
+            147,
+            2109,
+            548
+          ]
+        ],
+        "prompt": "Sketch-to-render of FOUR distinct original puzzle-free square fantasy interface texture swatches in ONE SINGLE HORIZONTAL ROW on transparent background, evenly spaced with wide empty gutters. The guide is a native 26 by 24 pixel sketch of each active face enlarged. Each swatch is a solid front-view rectangular tile, wider than tall, straight horizontal and vertical sides, almost square ends, small irregular chipped corners. Fill each entire tile in understated charcoal-purple Undercity stone, a dark iron lip along the sides, faceted weathered slate hand-painted with fine pitted purple-black shale and damp beveled ledges. Green viscous luminous plague liquid overflows the top of each tile with a localized bright lip at a single point, flows down, and stops in a green wet teardrop. The four drip trajectories are deliberately distinct and occupy EXACTLY the four unequal positions and lengths in the reference: swatch ONE (far left) starts at 17% width, drips to 83% height; TWO starts at 42% width, an unmistakably SHORT fat hanging droplet stopping at 35% height; THREE starts at 80% width, flows with a little elbow to 61% height; FOUR starts at 57% width with a slight twist and goes all the way to the bottom edge. Give each drip roughly one fifth of a tile width, a vivid pale green meniscus, a sulfur-green core and bottle-green edges. Keep the rest of every face dark and subtly textured, particularly beside the rivulets. Four equal rectangle fronts, at the same physical scale and baseline, individually aligned straight-on. The guide's light dashes indicate positions to model as flowing material, not printed symbols. Rich classic hand-painted gothic game UI texture for native UHD. Transparent air separates the four rectangular fronts from each other; no frame around the whole sheet, no caption, letters, glyphs, icons, metal spikes, cast shadows or extra baseline. No perspective and no huge skirting/trays. Each terminal on the dark slab should be individually readable even at small size.",
+        "references": []
+      }
+    },
+    "preserved_large_shoulders": {
+      "Ornaments/qhd/end_left.tga": "51122aaa0d40109affdbaa4e75f531931d8bd83e83b7379e360524ba1d929593",
+      "Ornaments/qhd/end_right.tga": "e4269f5ebc0b42f7b17cc53fc4ef96275d2bcfdcf6a0e117bfd207f23367698a",
+      "Ornaments/qhd/join_left.tga": "86994e1818acc32832a129f8f14ada431c78636e0449c26a534e17215f72237c",
+      "Ornaments/qhd/join_right.tga": "037db210b86cd8512f346337ad9fd455cf00f6cadbf862bf4fd72181ce031c31",
+      "Ornaments/uhd/end_left.tga": "68436fb949435c5dc0bb070c5af9ac05e4280bcc5b5241dbc054f9c176d7bc46",
+      "Ornaments/uhd/end_right.tga": "b7b0673c3992c3c6e7d695309a2ff30e4f148606b795d8e4d883f9ec0ceeb18c",
+      "Ornaments/uhd/join_left.tga": "361289c3ba5711ade5db64b1c7d2b9be8f3758d70a0855cc76528f733363412a",
+      "Ornaments/uhd/join_right.tga": "0938ab54539ee909bda5b0cde3883128096479722b7ed7192880ed8742ce657c",
+      "Parts/qhd/band_cap_left.tga": "9f409e126ef26b4ce4b13b16c221c9864fbc46de6e7d5559d2fd0f5bc71b8655",
+      "Parts/qhd/band_cap_right.tga": "a687788f9396cbcc166e1730a371f5a3b0e65a067bc77ffa0e32ad7830ec354d",
+      "Parts/uhd/band_cap_left.tga": "a2cde63758b12e98e1010386842dd42d279e156ccb529f0cdefc7f42919b0cf2",
+      "Parts/uhd/band_cap_right.tga": "1566433425fef4f28dfbba2b2aa72ce22b931cc8bacb4c9dcf571f82be0b74b8"
+    },
+    "preserved_alpha": {
+      "Ornaments/fhd/divider1_top.tga": "894a2fbf3a3bbc8aa7b70ce2bbab10c41b437e27f810072b0ad42e0bc9b299a3",
+      "Ornaments/fhd/divider2_top.tga": "894a2fbf3a3bbc8aa7b70ce2bbab10c41b437e27f810072b0ad42e0bc9b299a3",
+      "Ornaments/fhd/divider3_top.tga": "894a2fbf3a3bbc8aa7b70ce2bbab10c41b437e27f810072b0ad42e0bc9b299a3",
+      "Ornaments/fhd/divider4_top.tga": "894a2fbf3a3bbc8aa7b70ce2bbab10c41b437e27f810072b0ad42e0bc9b299a3",
+      "Ornaments/qhd/divider1_top.tga": "97ecef08b87f3192c613dc5df215fca7aba0bf93a7fb1ea624754e39ff3237b4",
+      "Ornaments/qhd/divider2_top.tga": "97ecef08b87f3192c613dc5df215fca7aba0bf93a7fb1ea624754e39ff3237b4",
+      "Ornaments/qhd/divider3_top.tga": "97ecef08b87f3192c613dc5df215fca7aba0bf93a7fb1ea624754e39ff3237b4",
+      "Ornaments/qhd/divider4_top.tga": "97ecef08b87f3192c613dc5df215fca7aba0bf93a7fb1ea624754e39ff3237b4",
+      "Ornaments/uhd/divider1_top.tga": "9f972ff3504c57d230e814e93b036ec2ebbd476d29b0870e1c2e74fce8df706d",
+      "Ornaments/uhd/divider2_top.tga": "9f972ff3504c57d230e814e93b036ec2ebbd476d29b0870e1c2e74fce8df706d",
+      "Ornaments/uhd/divider3_top.tga": "9f972ff3504c57d230e814e93b036ec2ebbd476d29b0870e1c2e74fce8df706d",
+      "Ornaments/uhd/divider4_top.tga": "9f972ff3504c57d230e814e93b036ec2ebbd476d29b0870e1c2e74fce8df706d"
+    },
+    "fhd_landmarks": {
+      "left": {
+        "hands": [
+          [
+            4,
+            27,
+            17,
+            42
+          ],
+          [
+            28,
+            49,
+            0,
+            37
+          ]
+        ],
+        "streams": [
+          [
+            18,
+            27,
+            42,
+            51
+          ],
+          [
+            39,
+            52,
+            30,
+            50
+          ]
+        ],
+        "skull": [
+          28,
+          48,
+          39,
+          56
+        ],
+        "rim_columns": [
+          5,
+          26,
+          52
+        ]
+      },
+      "right": {
+        "hands": [
+          [
+            4,
+            30,
+            0,
+            29
+          ],
+          [
+            29,
+            50,
+            19,
+            39
+          ]
+        ],
+        "streams": [
+          [
+            4,
+            14,
+            30,
+            49
+          ],
+          [
+            25,
+            36,
+            40,
+            49
+          ]
+        ],
+        "skull": [
+          15,
+          47,
+          27,
+          55
+        ],
+        "rim_columns": [
+          1,
+          28,
+          50
+        ]
+      }
+    }
+  },
+  "review_232x": {
+    "material": "Reuse the four registered painted outflow heads per preset. Refit their wet channels to the first exposed texels of the original common shaft. Relocate pigment from a painted fall onto exposed stone between hands on the right bank.",
+    "shared_shaft_sha256": {
+      "fhd": "2468f18b49a75dd3de9de098885dadf622532bfa2e86ba73a8717d29d179e99c",
+      "qhd": "54c6293d82c6ba97ff5914be194e7cae156d89345908f03762a7cb877e1d6ed4",
+      "uhd": "d52861817e9477659e89fca3d362545dcd5d89e32770daaca1d42ea39c1e1fb7"
+    }
   }
 }

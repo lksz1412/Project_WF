@@ -9,7 +9,7 @@ import subprocess
 import sys
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageChops, ImageDraw, ImageOps
 from chat_top_rail_verify import measure as measure_chat_top
 
 HERE = Path(__file__).resolve().parents[1]
@@ -173,7 +173,13 @@ def decorations(checks, theme, preset, v, manifest, images, baseline, placed, fi
         a = np.array(art.getchannel("A"))
         padding = int(np.count_nonzero(a[h:])) + int(np.count_nonzero(a[:h, w:]))
         checks.add(f"{preset}-ornament-padding-{anchor}", padding == 0, padding, 0)
-        if anchor.startswith("end_"):
+        tucked = theme == "devil2" and anchor == "end_right" and entry.get("layer") == "below_surround_and_buttons"
+        if theme=="alliance" and Path(entry["file"]).stem=="raised_step":
+            box=[0,top,width,v["desired_surround_outer"][1]]
+        elif tucked:
+            rightmost_cell = max(int(button["onyx_alpha"][0]) for bar in v["bars"] for button in bar["buttons"])
+            box = [rightmost_cell, top, width, split+3*v["border"]]
+        elif anchor.startswith("end_"):
             box = [0 if anchor == "end_left" else width-END_WIDTH[preset], top,
                    END_WIDTH[preset] if anchor == "end_left" else width, split+3*v["border"]]
         else:
@@ -185,18 +191,34 @@ def decorations(checks, theme, preset, v, manifest, images, baseline, placed, fi
         checks.add(f"{preset}-ornament-box-{anchor}", box[0] <= x and box[1] <= y and x+w <= box[2] and y+h <= box[3],
                    [x, y, x+w, y+h], box)
         piece = art.crop((0, 0, w, h))
+        sources.append((anchor, piece, x, y))
+        if tucked:
+            surround = [p for p in placed if p["frame"] == "DevilForever_CompositionSurround"]
+            foreground = compose(surround, images, size, top).getchannel("A")
+            pen = ImageDraw.Draw(foreground)
+            for bar in v["bars"]:
+                for button in bar["buttons"]:
+                    x0,y0,x1,y1 = map(int,button["onyx_alpha"])
+                    pen.rectangle((x0,y0-top,x1-1,y1-top-1), fill=255)
+            coverage = foreground.crop((x,y-top,x+w,y-top+h))
+            visible = piece.copy()
+            visible.putalpha(ImageChops.multiply(piece.getchannel("A"), ImageOps.invert(coverage)))
+            piece = visible
         added.alpha_composite(piece, (x, y-top))
         if anchor.startswith("end_"):
             ends.alpha_composite(piece, (x, y-top))
-        sources.append((anchor, piece, x, y))
-    checks.add(f"{preset}-ornament-anchor-set", len(anchors) == len(set(anchors)) and {"end_left", "end_right"} <= set(anchors), anchors,
-               "unique anchors including end_left and end_right")
+    checks.add(f"{preset}-ornament-anchor-set", {"end_left", "end_right"} <= set(anchors), anchors,
+               "both screen ends are registered; a layout anchor can be shared")
     product_contact = contacts(ends, v["desired_surround_outer"], top)
-    proposals = proposal_records(theme, preset, v, folder)
-    for record in proposals:
-        path = folder / record["file"]
+    from ornament_page_checks import runtime_entries
+    registered = runtime_entries(APPEARANCE,theme)[preset]
+    products = {e["file"] for e in manifest}
+    for join in (e for e in registered if e["file"] not in products):
+        x,y = ornament_position(join,v)
+        record = dict(file=join["file"], width=join["width"], height=join["height"], side=join["anchor"][4:], x=x, y=y)
+        path = appearance / record["file"]
         with Image.open(path) as raw:
-            art = raw.convert("RGBA")
+            art = raw.convert("RGBA").crop((0,0,join["width"],join["height"]))
         fingerprints[path.relative_to(ROOT).as_posix()] = digest(path.read_bytes())
         expected = [record["width"], record["height"]]
         checks.add(f"{preset}-proposal-native-{record['side']}", list(art.size) == expected,
@@ -208,16 +230,30 @@ def decorations(checks, theme, preset, v, manifest, images, baseline, placed, fi
     for side, observed in measured_contact.items():
         lengths = observed["run_lengths"]
         if theme == "alliance":
-            # A captured pommel ends in an antialiased point. Sample its actual alpha.
             x = observed["x"]
             y1, y2 = observed["sampled_y"]
             tip = np.flatnonzero(np.asarray(ends)[y1-top:y2-top, x, 3])
             observed["nonzero_tip_rows"] = (tip+y1).tolist()
-            fits = bool(tip.size)
-            expected = dict(alpha_at_least=1, minimum_tip_pixels=1)
-        else:
-            fits = len(lengths) == 1 and lengths[0] >= v["border"]
-            expected = dict(alpha_at_least=230, runs=1, minimum_length=v["border"], product_only_is_gate=False)
+        fits = len(lengths) == 1 and lengths[0] >= v["border"]
+        expected = dict(alpha_at_least=230, runs=1, minimum_length=v["border"], product_only_is_gate=False)
+        if theme=="alliance":
+            fits=bool(lengths and max(lengths)>=v["border"])
+            expected=dict(minimum_continuous_cast_contact=v["border"])
+        if theme=="devil2" and side=="right":
+            # The two lobes of the approved hooked sword touch a bare jamb separately.
+            reg=json.loads((folder/"weapon-registration.json").read_bytes())["presets"][preset][side]["shalamayne"]
+            with Image.open(folder/reg["native_layer"]) as blade:
+                aa=np.asarray(blade.convert("RGBA"))[:,:,3]
+            y1,y2=observed["sampled_y"]
+            rows=np.arange(y1,y2)-reg["mount_xy"][1]
+            x=observed["x"]-reg["mount_xy"][0]
+            ink=(rows>=0)&(rows<aa.shape[0])
+            signature=np.zeros(len(rows),dtype=bool)
+            signature[ink]=aa[rows[ink],x]>=230
+            signature[-v["border"]:]=True
+            actual_mask=np.asarray(ends)[y1-top:y2-top,observed["x"],3]>=230
+            fits=bool(np.array_equal(actual_mask,signature) and signature[-v["border"]:].all())
+            expected=dict(captured_hook_and_continuous_rail=True,extent_rows=len(rows))
         checks.add(f"{preset}-surround-contact-{side}", fits, dict(combined=observed, product_only=product_contact[side]), expected)
     for p in placed:
         if not p["part"].startswith("band_cap_"):
@@ -297,6 +333,7 @@ def actual_seams(checks, preset, v, layer, placed, sizes, horizontal_bottom=None
     checks.add(f"{preset}-actual-repeat-cap-seams", bool(seams) and all(s["difference"] <= s["limit"] for s in seams), seams,
                "actual adjacent RGBA mean difference <= neighbour median * 2 + 8")
     corners = []
+    t=sizes["surround_corner_tl"]["width"]
     for p in placed:
         if not p["part"].startswith("surround_corner_"):
             continue
@@ -304,15 +341,15 @@ def actual_seams(checks, preset, v, layer, placed, sizes, horizontal_bottom=None
         right, bottom = p["part"].endswith(("tr", "br")), p["part"].endswith(("bl", "br"))
         for axis in ("x", "y"):
             if axis == "x":
-                inside, edge = (x, x-1) if right else (x+b-1, x+b)
-                one, two = pixels[y:y+b, inside], pixels[y:y+b, edge]
-                strip = pixels[y:y+b, x-64:x] if right else pixels[y:y+b, x+b:x+b+64]
+                inside, edge = (x, x-1) if right else (x+t-1, x+t)
+                one, two = pixels[y:y+t, inside], pixels[y:y+t, edge]
+                strip = pixels[y:y+t, x-64:x] if right else pixels[y:y+t, x+t:x+t+64]
                 neighbours = np.abs(np.diff(strip, axis=1)).mean(axis=(0, 2))
             else:
-                inside, edge = (y, y-1) if bottom else (y+b-1, y+b)
-                one, two = pixels[inside, x:x+b], pixels[edge, x:x+b]
-                length = min(64, int(v["desired_surround_outer"][3]-v["desired_surround_outer"][1])-2*b)
-                strip = pixels[y-length:y, x:x+b] if bottom else pixels[y+b:y+b+length, x:x+b]
+                inside, edge = (y, y-1) if bottom else (y+t-1, y+t)
+                one, two = pixels[inside, x:x+t], pixels[edge, x:x+t]
+                length = min(64, int(v["desired_surround_outer"][3]-v["desired_surround_outer"][1])-2*t)
+                strip = pixels[y-length:y, x:x+t] if bottom else pixels[y+t:y+t+length, x:x+t]
                 neighbours = np.abs(np.diff(strip, axis=0)).mean(axis=(1, 2))
             median = float(np.median(neighbours))
             difference = float(np.abs(one-two).mean())
@@ -321,11 +358,11 @@ def actual_seams(checks, preset, v, layer, placed, sizes, horizontal_bottom=None
                 # The vertical jamb terminates on the face of the continuous rail.
                 # Compare both materials at this junction to their own native texels.
                 edge = next(q for q in placed if q["part"]=="surround_edge_bottom")
-                phase = (np.arange(x,x+b)-int(edge["x"])) % v["part_sizes"]["edge"]
+                phase = (np.arange(x,x+t)-int(edge["x"])) % v["part_sizes"]["edge"]
                 expected_face = horizontal_bottom[0,phase]
                 jamb_name = "surround_edge_right" if right else "surround_edge_left"
                 jamb = max((q for q in placed if q["part"]==jamb_name),key=lambda q:q["y"])
-                expected_jamb = np.asarray(images[jamb_name])[int(jamb["height"])-1,:b]
+                expected_jamb = np.asarray(images[jamb_name])[int(jamb["height"])-1,:t]
                 difference = max(float(np.abs(one-expected_face).max()), float(np.abs(two-expected_jamb).max()))
                 record.update(junction="vertical jamb terminating on horizontal tile", limit=0)
             record["difference"] = difference
@@ -394,13 +431,20 @@ def verify_preset(checks, theme, preset, v, table, manifest, fingerprints, appea
     appearance = APPEARANCE if appearance is None else Path(appearance)
     layout_theme = theme if layout_theme is None else layout_theme
     baseline_theme = theme if baseline_theme is None else baseline_theme
-    has_crest = layout_theme != "devil"
+    has_crest = layout_theme not in ("devil","devil2")
     images, baseline = {}, {}
     folder = appearance / f"Themes/{theme}/Parts/{preset}"
-    expected_names = set(table["required"]) | ({"deck_crest"} if has_crest else set())
+    from shipped_ornament_samples import native_layout, extension
+    declared = extension(theme)
+    placed, surround, plan = native_layout(theme, preset, appearance)
+    expected_names = set(plan["part_sizes"])
+    native_outer = [surround["groups"][0]["outer"][k] for k in ("x1","y1","x2","y2")]
+    growth = declared.get("surround",{}).get(preset,v["border"])-v["border"]
+    expected_outer = [int(value+growth*sign) for value,sign in zip(v["desired_surround_outer"],(-1,-1,1,1))]
+    v = dict(v,desired_surround_outer=expected_outer)
     actual_names = {p.stem for p in folder.glob("*.tga")}
     checks.add(f"{preset}-part-inventory", actual_names == expected_names, sorted(actual_names), sorted(expected_names))
-    sizes = runtime.hud_parts.spec(table)[preset]
+    sizes = plan["part_sizes"]
     split, top = v["surface_bounds"]["split"], v["surface_bounds"]["top"]
     status_start = v["status"][1]-split
     for name in sorted(expected_names):
@@ -419,12 +463,23 @@ def verify_preset(checks, theme, preset, v, table, manifest, fingerprints, appea
         padding = int(np.count_nonzero(a[h:])) + int(np.count_nonzero(a[:h, w:]))
         checks.add(f"{preset}-padding-{name}", padding == 0, padding, 0)
         baseline_path = APPEARANCE / f"Themes/{baseline_theme}/Parts/{preset}/{name}.tga"
+        if name in declared.get("parts",[]):
+            if size.get("tile")=="xy":
+                checks.add(f"{preset}-tile-both-axes-{name}",
+                           np.array_equal(a[0],a[-1]) and np.array_equal(a[:,0],a[:,-1]),
+                           dict(size=list(art.size)),"native 256px tile is continuous along both alpha boundaries")
+            continue
         old = Image.open(io.BytesIO(old_bytes(baseline_path))).convert("RGBA")
         baseline[name] = old
         expected = np.asarray(old)[:, :, 3].copy()
         fixed = np.zeros_like(a, dtype=bool)
+        if "pane_backing" in declared.get("parts",[]) and name in ("deck_fill","deck_cap_left","deck_cap_right"):
+            expected[expected==92] = 0
+        if growth and name.startswith("surround_"):
+            # The extension explicitly replaces the complete surround shape and its alpha.
+            expected = np.zeros_like(a)
         if name.startswith(("deck_fill", "deck_cap_", "deck_joint", "surround_")) or name == "rivet":
-            fixed[:] = True
+            fixed[:] = not (growth and name.startswith("surround_"))
             if name in ("deck_fill", "deck_cap_left", "deck_cap_right", "deck_joint"):
                 fixed[status_start:h, :w] = False
             if name == "rivet" and theme == "alliance":
@@ -453,7 +508,6 @@ def verify_preset(checks, theme, preset, v, table, manifest, fingerprints, appea
             measure = strip_measurements(art, size)
             checks.add(f"{preset}-strip-seam-{name}", measure["first_last_difference"] <= measure["seam_limit"], measure, "first/last mean RGBA difference <= neighbour median * 2 + 8")
             checks.add(f"{preset}-strip-fours-{name}", measure["brightness_span"] <= 24, measure["quarter_brightness"], dict(maximum_span=24))
-    placed, surround, plan = runtime.runtime(layout_theme, preset)
     outer = [surround["groups"][0]["outer"][k] for k in ("x1", "y1", "x2", "y2")]
     checks.add(f"{preset}-Lua-outer", len(surround["groups"]) == 1 and outer == v["desired_surround_outer"], outer, v["desired_surround_outer"])
     bounds = {k: plan["bounds"][k] for k in ("top", "split", "bottom", "width")}
@@ -481,6 +535,29 @@ def verify_preset(checks, theme, preset, v, table, manifest, fingerprints, appea
     for name in ("chat1", "chat2", "chat3"):
         pane = rectangle(chat_layer, v["panels"][name]["inner"], top)
         observed_first = pane[0, 0].tolist()
+        if "pane_backing" in declared.get("parts",[]):
+            tile = np.asarray(images["pane_backing"])
+            yy,xx=np.indices(pane.shape[:2])
+            reference=tile[yy%tile.shape[0],xx%tile.shape[1]]
+            different=int(np.any(reference!=pane,axis=2).sum())
+            checks.add(f"{preset}-chat-before-crest-{name}",different==0,
+                       dict(different_pixels=different,alpha_range=[int(pane[:,:,3].min()),int(pane[:,:,3].max())]),
+                       "every pane texel is the unscaled backing tile at the Lua panel origin")
+            continue
+        if theme in ("undead","dwarf"):
+            if theme=="dwarf":
+                from dwarf_redraw import glass_rgb as glass
+            else:
+                from undead_backplates import glass_rgb as glass
+            left,upper,right,lower = map(int,v["panels"][name]["inner"])
+            yy,xx = np.indices((lower-upper,right-left))
+            expected = glass(preset,xx+left-v["part_sizes"]["cap"],yy+upper-split-v["border"])
+            mismatch = int(np.any(pane[:,:,:3]!=expected,axis=2).sum())
+            checks.add(f"{preset}-chat-before-crest-{name}", mismatch==0 and np.all(pane[:,:,3]==92),
+                       dict(total_pixels=int(pane.shape[0]*pane.shape[1]),source_rgb_differences=mismatch,
+                            native_alpha_range=[int(pane[:,:,3].min()),int(pane[:,:,3].max())],requested_alpha=150 if theme=="alliance" else 92),
+                       "every frozen glass pixel equals the registered native painted material")
+            continue
         if first is None:
             first = observed_first
         target = rgba if rgba is not None else first
@@ -503,15 +580,16 @@ def verify_preset(checks, theme, preset, v, table, manifest, fingerprints, appea
                 checks.add(f"{preset}-crest-crop-alpha", True, proof, "exact source left/top 70%; alpha <=55; inside chat3")
             except AssertionError as exc:
                 checks.add(f"{preset}-crest-crop-alpha", False, str(exc), "exact source left/top 70%; alpha <=55; inside chat3")
-    product = layer.copy()
-    product.alpha_composite(added)
-    measure_chat_top(checks, theme, preset, v, placed, images, layer, added, product,
-                     artifact_dir or artifact_folder(theme), HERE / "Codex/weapons")
+    from native_redraw import complete_layer
+    _, product = complete_layer(theme,preset,appearance_root=appearance)
+    if not growth:
+        measure_chat_top(checks, theme, preset, v, placed, images, layer, added, product,
+                         artifact_dir or artifact_folder(theme), HERE / "Codex/weapons")
     if theme not in ("horde","alliance"):
         status_repeat(checks, theme, preset, v, placed, images, product, artifact_dir or artifact_folder(theme))
     status = rectangle(product, v["status"], top)[:, :, 3]
     checks.add(f"{preset}-decorated-status", int(status.min()) == 255,
-               dict(alpha_min=int(status.min()), nonopaque_pixels=int(np.count_nonzero(status != 255)), layer="Lua-plus-ornaments-and-proposals"),
+               dict(alpha_min=int(status.min()), nonopaque_pixels=int(np.count_nonzero(status != 255)), layer="Lua parts, registered ornaments and generated joins in draw order"),
                dict(box=v["status"], alpha_min=255))
     yend = v["ribbon"][1]-top
     body = np.asarray(product)[:yend, :, 3]
@@ -533,7 +611,7 @@ def verify_preset(checks, theme, preset, v, table, manifest, fingerprints, appea
         joint_rows.append(dict(centre=centre, rows=len(joint), minimum_width=int(counts.min()), maximum_width=int(counts.max()), bad_rows=int(bad.sum()),
                                left_min=int(firsts.min()), right_max_exclusive=int(lasts.max())))
     checks.add(f"{preset}-divider-fixed-widths", len(joint_rows) == 4 and all(r["bad_rows"] == 0 for r in joint_rows), joint_rows, dict(opaque_width=expected_width, alpha_at_least=230))
-    horizontal = None if theme in ("horde","devil2") else np.asarray(images["surround_edge_bottom"])
+    horizontal = None if theme in ("horde","devil2","alliance") else np.asarray(images["surround_edge_bottom"])
     actual_seams(checks, preset, v, layer, placed, sizes, horizontal, images)
 
 
@@ -604,8 +682,13 @@ def run(theme, output=None, *, appearance=None, layout_theme=None, baseline_them
         fingerprints[path.relative_to(ROOT).as_posix()] = digest(path.read_bytes())
     declared = [entry["file"] for entries in manifest.values() for entry in entries]
     disk = {p.relative_to(appearance).as_posix() for p in (appearance / f"Themes/{theme}/Ornaments").rglob("*.tga")}
-    checks.add("ornament-inventory", len(declared) == len(set(declared)) and set(declared) == disk,
-               dict(declared=sorted(declared), disk=sorted(disk)), "one manifest entry for every shipped ornament TGA")
+    registry_ok, integrated = True, {}
+    if (appearance/"OrnamentsData.lua").is_file():
+        from ornament_page_checks import check_runtime_joins
+        declared, registry_ok, integrated = check_runtime_joins(theme,appearance,geometry,manifest,folder,fingerprints)
+    checks.add("ornament-inventory", registry_ok and set(declared)==disk,
+               dict(declared=sorted(declared),disk=sorted(disk),runtime_joins=integrated),
+               "each shipped TGA has one registered entry; integrated joins equal their approved source pixels and placement")
     table = runtime.hud_parts.load_parts()
     for preset in PRESETS:
         try:

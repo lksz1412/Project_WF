@@ -2,6 +2,7 @@
 import argparse
 from functools import lru_cache
 import hashlib
+import importlib.util
 import io
 import json
 from pathlib import Path
@@ -22,14 +23,15 @@ import final_runtime as runtime
 import preview_devil_gameplay as gameplay
 
 GEOM = json.loads((HERE / "geometry.json").read_text(encoding="utf8"))["presets"]
-SIZES = runtime.hud_parts.spec(runtime.hud_parts.load_parts())
+PARTS = runtime.hud_parts.load_parts()
+SIZES = runtime.hud_parts.spec(PARTS)
 ART = HERE / "artwork/native-redraw"
 CAPTURE = ROOT.parents[1] / "outputs/capital-hud-477-931/claude-images/play-screens/R219_2026-11-25_2218_installed-7c64e649_0.webp"
 LIMITS = {"fhd":160, "qhd":214, "uhd":320}
 
 
 def output_for(theme):
-    return HERE / ("faction-redraw" if theme in ("horde","alliance") else "race-redraw") / theme
+    return HERE / ("faction-redraw" if theme in ("horde","alliance","devil2") else "race-redraw") / theme
 
 
 def write(path, data):
@@ -93,7 +95,7 @@ def baseline_image(theme, preset, name, revision="9313a13a"):
     return Image.open(io.BytesIO(raw)).convert("RGBA")
 
 
-def parts_from_atlas(theme, preset, chat, atlas, corners):
+def parts_from_atlas(theme, preset, chat, atlas, corners, part_sizes=None):
     g=GEOM[preset]
     b=g["border"]
     width=g["screen"][0]
@@ -125,7 +127,9 @@ def parts_from_atlas(theme, preset, chat, atlas, corners):
         joint_face=np.rint(edges[0][:,None]*(1-mix)+edges[1][:,None]*mix).astype("uint8")
         atlas.record["joint_rim_edges"]={"left_phases":phases[:4],"right_phases":phases[4:]}
     images={}
-    for name,size in SIZES[preset].items():
+    if part_sizes is None:
+        part_sizes = {name: SIZES[preset][name] for name in PARTS["shipped"][theme][preset]}
+    for name,size in part_sizes.items():
         if name=="deck_crest":
             images[name]=baseline_image(theme,preset,name)
             continue
@@ -274,7 +278,7 @@ def ornaments_from_atlas(theme,preset,corners,atlas,dividers=True,deck_fill=None
     return entries,images,proposals
 
 
-def pack_imagegen_preset(theme,preset,chat,source=None,shoulder_source=None,atlas=None,corners=None):
+def pack_imagegen_preset(theme,preset,chat,source=None,shoulder_source=None,atlas=None,corners=None,part_sizes=None):
     atlas=Atlas(source or atlas_path(theme,preset),preset,cells=("left","right") if theme=="alliance" else None) if atlas is None else atlas
     g=GEOM[preset]
     w=int(g["desired_surround_outer"][0])
@@ -298,7 +302,8 @@ def pack_imagegen_preset(theme,preset,chat,source=None,shoulder_source=None,atla
         if shoulder_source is not None:
             atlas.record["shoulder_source"]=shoulders.record
     if theme=="alliance":
-        images={name:baseline_image(theme,preset,name,"2ed5e5f5") for name in SIZES[preset]}
+        legacy_names = (name for name in PARTS["shipped"][theme][preset] if not name.startswith("pane_backing"))
+        images={name:baseline_image(theme,preset,name,"2ed5e5f5") for name in legacy_names}
         before={name:np.array(image) for name,image in images.items()}
         rgb=ImageColor.getrgb(chat) if isinstance(chat,str) else tuple(chat)
         for name,image in list(images.items()):
@@ -330,7 +335,7 @@ def pack_imagegen_preset(theme,preset,chat,source=None,shoulder_source=None,atla
         entries,ornaments,proposals=ornaments_from_atlas(theme,preset,corners,atlas,dividers=False)
         atlas.record["preserved_product_revision"]="2ed5e5f5"
     else:
-        images=parts_from_atlas(theme,preset,chat,atlas,corners)
+        images=parts_from_atlas(theme,preset,chat,atlas,corners,part_sizes=part_sizes)
         if theme!="horde":
             horizontal_corners(images,g)
             corners={side:extend(canvas,(0 if side=="left" else int(g["desired_surround_outer"][2]),
@@ -342,108 +347,29 @@ def pack_imagegen_preset(theme,preset,chat,source=None,shoulder_source=None,atla
     return dict(parts=images,entries=entries,ornaments=ornaments,proposals=proposals,corners=corners,record=atlas.record)
 
 
-def actual_parts(theme,preset,appearance_root=None,layout_theme=None):
-    g=GEOM[preset]
-    top=g["surface_bounds"]["top"]
-    w,h=g["screen"]
-    layer=Image.new("RGBA",(w,h-top))
-    placed,_,_=runtime.runtime(layout_theme or theme,preset)
-    appearance_root=runtime.APPEARANCE if appearance_root is None else appearance_root
-    def order(item):
-        return (item["frame"]=="DevilForever_CompositionSurround",
-                {"BACKGROUND":0,"BORDER":1,"ARTWORK":2}[item["layer"]],item["sublevel"])
-    @lru_cache(maxsize=None)
-    def piece(name):
-        errors,im=runtime.hud_parts.read_tga(appearance_root/f"Themes/{theme}/Parts/{preset}/{name}.tga")
-        if errors: raise ValueError(errors)
-        return im
-    for item in sorted(placed,key=order):
-        im=piece(item["part"])
-        u0,u1,v0,v1=item["coords"]
-        box=tuple(round(k) for k in (u0*im.width,v0*im.height,u1*im.width,v1*im.height))
-        if (box[2]-box[0],box[3]-box[1])!=(item["width"],item["height"]):
-            raise ValueError(f"non-native Lua placement: {item}")
-        layer.alpha_composite(im.crop(box),(int(item["x"]),int(item["y"])-top))
-    return layer
+def actual_parts(theme,preset,appearance_root=None,layout_theme=None,*,surround=None):
+    from shipped_ornament_samples import registered_layers
+    base, ring, _, _, _, _ = registered_layers(theme, preset, appearance_root)
+    if surround is True:
+        return ring
+    if surround is False:
+        return base
+    return Image.alpha_composite(base, ring)
 
 
-def complete_layer(theme,preset,entries,out,appearance_root=None,layout_theme=None):
-    g=GEOM[preset]
-    top=g["surface_bounds"]["top"]
-    appearance_root=runtime.APPEARANCE if appearance_root is None else appearance_root
-    actual=actual_parts(theme,preset,appearance_root,layout_theme)
-    layer=actual.copy()
-    for entry in entries:
-        errors,im=runtime.hud_parts.read_tga(appearance_root/entry["file"])
-        if errors: raise ValueError(errors)
-        x,y=product_position(entry,g)
-        layer.alpha_composite(im.crop((0,0,entry["width"],entry["height"])),(x,y-top))
-    if preset!="fhd":
-        for side in ("left","right"):
-            im=Image.open(out/f"{preset}-proposal-join-{side}.png").convert("RGBA")
-            mounts = out/"round2-sources.json"
-            if theme in ("alliance","horde") and (mounts.is_file() or theme=="alliance"):
-                source_file = mounts if mounts.is_file() else out/"sources.json"
-                source=next(s for s in json.loads(source_file.read_text(encoding="utf8")) if s["preset"]==preset)
-                pos=next(p for p in source["proposals"] if p["side"]==side)
-                x,y=pos["x"],pos["y"]
-            elif theme=="devil2":
-                records=json.loads((out/"weapon-registration.json").read_text(encoding="utf8"))["proposals"][preset]
-                pos=next(p for p in records if p["side"]==side)
-                x,y=pos["x"],pos["y"]
-            elif (out/"native-sources.json").is_file():
-                records=json.loads((out/"native-sources.json").read_text(encoding="utf8"))
-                pos=next(p for rec in records if rec["preset"]==preset for p in rec["proposals"] if p["side"]==side)
-                x,y=pos["x"],pos["y"]
-            else:
-                x=LIMITS[preset] if side=="left" else g["desired_surround_outer"][2]
-                y=g["desired_surround_outer"][1]
-            layer.alpha_composite(im,(int(x),int(y)-top))
-    return actual,layer
+def complete_layer(theme,preset,entries=None,out=None,appearance_root=None,layout_theme=None):
+    from shipped_ornament_samples import registered_layers
+    base, ring, lower, upper, _, _ = registered_layers(theme, preset, appearance_root)
+    actual = Image.alpha_composite(base, ring)
+    layer = Image.alpha_composite(base, lower)
+    layer.alpha_composite(ring)
+    layer.alpha_composite(upper)
+    return actual, layer
 
 
 def previews(theme,preset,entries,out,source,guide=None,appearance_root=None,layout_theme=None):
-    g=GEOM[preset]
-    top,split=g["surface_bounds"]["top"],g["surface_bounds"]["split"]
-    b=g["border"]
-    actual,layer=complete_layer(theme,preset,entries,out,appearance_root,layout_theme)
-    if guide is not None:
-        board=guide.convert("RGBA")
-        board.alpha_composite(layer)
-        save_image(out/f"{preset}-native-paint.png",board.convert("RGB"))
-    if preset=="uhd":
-        base=Image.new("RGBA",actual.size,"#33373a")
-        base.alpha_composite(actual)
-        save_image(out/"uhd-parts-dark.png",base.convert("RGB"))
-    frame=ImageOps.fit(source.crop(gameplay.WALL),layer.size,Image.Resampling.LANCZOS).convert("RGBA")
-    frame.alpha_composite(layer)
-    normal=Image.open(runtime.ONYX).convert("RGBA").crop((8,8,120,120))
-    size=runtime.parts.GEOMETRY[preset]["pixels"]
-    normal=normal.resize((size,size),Image.Resampling.BILINEAR)
-    pen=ImageDraw.Draw(frame)
-    for row in runtime.parts.GEOMETRY[preset]["visible"]:
-        for n in range(12):
-            x,y=int(row["x1"]+n*(size+2)),int(row["y1"])-top
-            pen.rectangle((x,y,x+size-1,y+size-1),fill="#2b3035")
-            frame.alpha_composite(normal,(x,y))
-    frame=frame.convert("RGB")
-    gameplay.add_demo_content(frame,source,g,preset,Path("C:/Windows/Fonts/malgun.ttf"))
-    save_image(out/f"{preset}-gameplay-sample.png",frame)
-    if preset=="uhd":
-        x1,y1,x2,_=map(int,g["desired_surround_outer"])
-        crop_top = y1-2*b
-        if theme == "horde":
-            end_top = min(product_position(e,g)[1] for e in entries if e["anchor"].startswith("end_"))
-            crop_top = min(crop_top, end_top-b)
-        elif theme not in ("alliance","devil2","devil"):
-            for start, end in ((0,x1), (x2,g["screen"][0])):
-                visible = layer.getchannel("A").crop((start,0,end,split-top)).getbbox()
-                if visible:
-                    crop_top = max(top, min(crop_top, top+visible[1]-b))
-        for side,left,right in (("left",0,x1+12*b),("right",x2-12*b,g["screen"][0])):
-            save_image(out/f"uhd-corner-{side}-1x.png",frame.crop((left,crop_top-top,right,split-top+6*b)))
-        cx=g["joints"][0]
-        save_image(out/"uhd-divider-1x.png",frame.crop((cx-7*b,g["ribbon"][1]-top,cx+7*b,g["status"][3]-top)))
+    from shipped_ornament_samples import render
+    render(theme, [preset], out, source, appearance_root)
 
 
 def capture(path):
@@ -452,23 +378,41 @@ def capture(path):
     return Image.open(path).convert("RGB")
 
 
+def stage_ornament_files(theme, entries, out, destination):
+    """Compile the staging registry and joins from this build's files using the release compiler."""
+    spec = importlib.util.spec_from_file_location("staged_ornaments", ROOT/"Collection/tools/ornaments_data.py")
+    compiler = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(compiler)
+    compiler.APPEARANCE = str(destination)
+    compiler.theme_folder = lambda selected: str(out)
+    geometry = {"presets": GEOM}
+    themes, joins, _ = compiler.build({"themes": {theme: entries}}, geometry)
+    registry = destination/"OrnamentsData.lua"
+    kept = compiler.current_blocks(str(registry))
+    kept.pop(theme, None)
+    for relative, data in joins.items():
+        write(destination/relative, data)
+    write(registry, compiler.lua_text(themes, geometry, kept))
+
+
 def build_imagegen(theme,chat,*,output=None,appearance=None,presets=("fhd","qhd","uhd"),capture_path=None,render=True,shoulder_sources=None,pack_preset=None,source_record_name="native-sources.json"):
     if theme in ("devil","orc","tauren") or theme not in runtime.hud_parts.THEMES:
         raise ValueError("protected or unknown theme: "+theme)
     out=Path(output) if output is not None else output_for(theme)
     destination=Path(appearance) if appearance is not None else (out/"appearance" if output is not None else runtime.APPEARANCE)
+    if theme == "alliance" and pack_preset is None:
+        from split_weapon_redraw import pack_split_preset
+        pack_preset = pack_split_preset
     packed={preset:pack_imagegen_preset(theme,preset,chat,shoulder_source=shoulder_sources.get(preset) if shoulder_sources is not None else None) if pack_preset is None else pack_preset(theme,preset,chat) for preset in presets}
     shared=HERE/"ornaments.json"
     manifest=json.loads(shared.read_text(encoding="utf8"))
-    entries=dict(manifest["themes"].get(theme,{}))
     records=[]
     for preset,pack in packed.items():
         for name,image in pack["parts"].items():
             path=destination/f"Themes/{theme}/Parts/{preset}/{name}.tga"
-            touchup = (preset=="fhd" and name=="deck_joint") or (preset in ("fhd","qhd") and name in ("surround_edge_left","surround_edge_right"))
-            if name=="deck_crest" or (theme=="alliance" and not touchup and name not in ("band_cap_left","band_cap_right","deck_fill","deck_cap_left","deck_cap_right","surround_corner_bl","surround_corner_br")):
+            if name=="deck_crest" or (theme=="alliance" and name not in pack["redrawn_parts"]):
                 relative=f"Collection/AddOns/DevilForever_Appearance/Themes/{theme}/Parts/{preset}/{name}.tga"
-                revision="2ed5e5f5" if theme=="alliance" else "9313a13a"
+                revision=pack["record"]["preserved_product_revision"] if theme=="alliance" else "9313a13a"
                 write(path,subprocess.check_output(["git","-C",str(ROOT),"show",revision+":"+relative]))
             else:
                 write(path,runtime.hud_parts.tga_bytes(image))
@@ -478,10 +422,15 @@ def build_imagegen(theme,chat,*,output=None,appearance=None,presets=("fhd","qhd"
             save_image(out/name,image)
         for side,image in pack["corners"].items():
             save_image(out/f"{preset}-registered-shoulder-{side}.png",image)
-        entries[preset]=pack["entries"]
         records.append(pack["record"])
         save_image(out/f"{preset}-guide.png",native_guide(preset))
-    write_json(out/source_record_name,records)
+    source_path = out/source_record_name
+    if set(packed) != set(GEOM) and source_path.is_file():
+        by_preset = {row["preset"]: row for row in json.loads(source_path.read_bytes())}
+        by_preset.update({row["preset"]: row for row in records})
+        write_json(source_path, [by_preset[key] for key in GEOM if key in by_preset])
+    else:
+        write_json(source_path, records)
     if theme=="alliance":
         legacy=json.loads((output_for(theme)/"sources.json").read_text(encoding="utf8"))
         for record in records:
@@ -489,19 +438,22 @@ def build_imagegen(theme,chat,*,output=None,appearance=None,presets=("fhd","qhd"
             target["proposals"]=record["proposals"]
             target[record.get("registration_name","round1_shoulders")]=dict(source=record["source"],source_sha256=record["source_sha256"],provenance=source_record_name)
         write_json(out/"sources.json",legacy)
-    if theme=="horde" and output is None and destination==runtime.APPEARANCE:
-        manifest=json.loads(shared.read_text(encoding="utf8"))
-    manifest["themes"][theme]=entries
-    write_json(shared if output is None and destination==runtime.APPEARANCE else out/"ornaments.json",manifest)
+    shipping = output is None and destination == runtime.APPEARANCE
+    manifest_path = shared if shipping else out/"ornaments.json"
+    if manifest_path.is_file():
+        manifest = json.loads(manifest_path.read_bytes())
+    entries = dict(manifest["themes"].get(theme, {}))
+    entries.update({preset: pack["entries"] for preset, pack in packed.items()})
+    manifest["themes"][theme] = entries
+    write_json(manifest_path, manifest)
+    if shipping:
+        subprocess.run([sys.executable,"-I",str(ROOT/"Collection/tools/ornaments_data.py"),"--themes",theme],check=True)
+    else:
+        stage_ornament_files(theme, entries, out, destination)
     if render:
         background=capture(Path(capture_path) if capture_path is not None else CAPTURE)
-        original=runtime.APPEARANCE
-        try:
-            runtime.APPEARANCE=destination
-            for preset in presets:
-                previews(theme,preset,entries[preset],out,background,native_guide(preset))
-        finally:
-            runtime.APPEARANCE=original
+        for preset in presets:
+            previews(theme,preset,entries[preset],out,background,appearance_root=destination)
     print(f"PACKED {theme} presets={len(packed)} original_ImageGen=True procedural_decoration=False")
     return dict(output=out,appearance=destination,records=records,entries=entries)
 

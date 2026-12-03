@@ -16,7 +16,8 @@ Placeholders (flat colour, 1-pixel outline, round rivet) go to
 
 ``--check`` looks at ``ROOT/Themes/<theme>/Parts/<preset>/*.tga`` (ROOT defaults to
 ``Collection/AddOns/DevilForever_Appearance``): known part names only, 32-bit uncompressed TGA
-(type 2, 8 alpha bits), canvas size, transparency outside the drawing, seamless repeat edges and
+(type 2, 8 alpha bits), canvas size (surround parts: the theme's declared surround thickness),
+transparency outside the drawing, seamless repeat edges and
 no lighting ramp along the repeat axis of strip parts (both axes for a part repeating on x and y),
 every required part or none per theme and preset, and - for the default ROOT - that the PARTS_SHIPPED table in Composition.lua lists exactly
 the complete sets on disk. Exit 1 when a problem is found.
@@ -67,7 +68,8 @@ def load_parts(path=COMPOSITION):
         return value
 
     table = {key: plain(parts[key]) for key in ("sizes", "shapes", "required", "optional", "shipped")}
-    table["size"] = lambda preset, name: plain(parts.Size(preset, name))
+    # With a theme, the surround parts take that theme's surround thickness (Composition.lua extensions).
+    table["size"] = lambda preset, name, theme=None: plain(parts.Size(preset, name, theme))
     return table
 
 
@@ -220,7 +222,7 @@ def check(root, parts, compare_shipped):
                     continue
                 files += 1
                 present.add(name)
-                size = table[preset][name]
+                size = parts["size"](preset, name, theme) if name.startswith("surround_") else table[preset][name]
                 header, image = read_tga(os.path.join(folder, entry))
                 problems.extend("%s: %s" % (rel, text) for text in header)
                 if image is None:

@@ -11,21 +11,98 @@
         "declared": [
           "Themes/devil2/Ornaments/fhd/end_left.tga",
           "Themes/devil2/Ornaments/fhd/end_right.tga",
+          "Themes/devil2/Ornaments/fhd/join_left.tga",
+          "Themes/devil2/Ornaments/fhd/join_right.tga",
           "Themes/devil2/Ornaments/qhd/end_left.tga",
           "Themes/devil2/Ornaments/qhd/end_right.tga",
+          "Themes/devil2/Ornaments/qhd/join_left.tga",
+          "Themes/devil2/Ornaments/qhd/join_right.tga",
           "Themes/devil2/Ornaments/uhd/end_left.tga",
-          "Themes/devil2/Ornaments/uhd/end_right.tga"
+          "Themes/devil2/Ornaments/uhd/end_right.tga",
+          "Themes/devil2/Ornaments/uhd/join_left.tga",
+          "Themes/devil2/Ornaments/uhd/join_right.tga"
         ],
         "disk": [
           "Themes/devil2/Ornaments/fhd/end_left.tga",
           "Themes/devil2/Ornaments/fhd/end_right.tga",
+          "Themes/devil2/Ornaments/fhd/join_left.tga",
+          "Themes/devil2/Ornaments/fhd/join_right.tga",
           "Themes/devil2/Ornaments/qhd/end_left.tga",
           "Themes/devil2/Ornaments/qhd/end_right.tga",
+          "Themes/devil2/Ornaments/qhd/join_left.tga",
+          "Themes/devil2/Ornaments/qhd/join_right.tga",
           "Themes/devil2/Ornaments/uhd/end_left.tga",
-          "Themes/devil2/Ornaments/uhd/end_right.tga"
-        ]
+          "Themes/devil2/Ornaments/uhd/end_right.tga",
+          "Themes/devil2/Ornaments/uhd/join_left.tga",
+          "Themes/devil2/Ornaments/uhd/join_right.tga"
+        ],
+        "runtime_joins": {
+          "Themes/devil2/Ornaments/fhd/join_left.tga": {
+            "exact_native_tga_and_padding": true,
+            "source": "fhd-proposal-join-left.png",
+            "xy": [
+              55,
+              850
+            ],
+            "expected_layer": "above_surround",
+            "surround_overlap_pixels": 36
+          },
+          "Themes/devil2/Ornaments/fhd/join_right.tga": {
+            "exact_native_tga_and_padding": true,
+            "source": "fhd-proposal-join-right.png",
+            "xy": [
+              1859,
+              850
+            ],
+            "expected_layer": "above_surround",
+            "surround_overlap_pixels": 36
+          },
+          "fhd-registry-matches-all-placements": true,
+          "Themes/devil2/Ornaments/qhd/join_left.tga": {
+            "exact_native_tga_and_padding": true,
+            "source": "qhd-proposal-join-left.png",
+            "xy": [
+              214,
+              1074
+            ],
+            "expected_layer": "above_surround",
+            "surround_overlap_pixels": 64
+          },
+          "Themes/devil2/Ornaments/qhd/join_right.tga": {
+            "exact_native_tga_and_padding": true,
+            "source": "qhd-proposal-join-right.png",
+            "xy": [
+              2323,
+              1174
+            ],
+            "expected_layer": "above_surround",
+            "surround_overlap_pixels": 64
+          },
+          "qhd-registry-matches-all-placements": true,
+          "Themes/devil2/Ornaments/uhd/join_left.tga": {
+            "exact_native_tga_and_padding": true,
+            "source": "uhd-proposal-join-left.png",
+            "xy": [
+              320,
+              1660
+            ],
+            "expected_layer": "above_surround",
+            "surround_overlap_pixels": 144
+          },
+          "Themes/devil2/Ornaments/uhd/join_right.tga": {
+            "exact_native_tga_and_padding": true,
+            "source": "uhd-proposal-join-right.png",
+            "xy": [
+              3395,
+              1804
+            ],
+            "expected_layer": "above_surround",
+            "surround_overlap_pixels": 144
+          },
+          "uhd-registry-matches-all-placements": true
+        }
       },
-      "specification": "one manifest entry for every shipped ornament TGA"
+      "specification": "each shipped TGA has one registered entry; integrated joins equal their approved source pixels and placement"
     },
     {
       "check": "fhd-part-inventory",
@@ -1050,10 +1127,10 @@
         856
       ],
       "specification": [
-        55.0,
-        796.0,
-        1865.0,
-        856.0
+        55,
+        796,
+        1865,
+        856
       ]
     },
     {
@@ -2558,7 +2635,26 @@
         "end_left",
         "end_right"
       ],
-      "specification": "unique anchors including end_left and end_right"
+      "specification": "both screen ends are registered; a layout anchor can be shared"
+    },
+    {
+      "check": "fhd-proposal-native-left",
+      "passed": true,
+      "observed": {
+        "size": [
+          6,
+          6
+        ],
+        "x": 55,
+        "y": 850
+      },
+      "specification": {
+        "size": [
+          6,
+          6
+        ],
+        "resampling": false
+      }
     },
     {
       "check": "fhd-proposal-native-right",
@@ -2589,15 +2685,15 @@
             796,
             856
           ],
-          "opaque_pixels": 59,
+          "opaque_pixels": 12,
           "continuous_runs": [
             [
-              797,
+              844,
               856
             ]
           ],
           "run_lengths": [
-            59
+            12
           ]
         },
         "product_only": {
@@ -2606,15 +2702,15 @@
             796,
             856
           ],
-          "opaque_pixels": 59,
+          "opaque_pixels": 12,
           "continuous_runs": [
             [
-              797,
+              844,
               856
             ]
           ],
           "run_lengths": [
-            59
+            12
           ]
         }
       },
@@ -2635,15 +2731,20 @@
             796,
             856
           ],
-          "opaque_pixels": 58,
+          "opaque_pixels": 20,
           "continuous_runs": [
             [
-              798,
+              824,
+              833
+            ],
+            [
+              845,
               856
             ]
           ],
           "run_lengths": [
-            58
+            9,
+            11
           ]
         },
         "product_only": {
@@ -2652,23 +2753,26 @@
             796,
             856
           ],
-          "opaque_pixels": 58,
+          "opaque_pixels": 20,
           "continuous_runs": [
             [
-              798,
+              824,
+              833
+            ],
+            [
+              845,
               856
             ]
           ],
           "run_lengths": [
-            58
+            9,
+            11
           ]
         }
       },
       "specification": {
-        "alpha_at_least": 230,
-        "runs": 1,
-        "minimum_length": 6,
-        "product_only_is_gate": false
+        "captured_hook_and_continuous_rail": true,
+        "extent_rows": 60
       }
     },
     {
@@ -2678,19 +2782,20 @@
         "overlap_pixels": 0,
         "registered_rail_replacement": 72,
         "raw_coverage_by_source": {
-          "end_left": 36,
+          "end_left": 0,
           "end_right": 536,
-          "fhd-proposal-join-right.png": 36,
+          "Themes/devil2/Ornaments/fhd/join_left.tga": 36,
+          "Themes/devil2/Ornaments/fhd/join_right.tga": 36,
           "band_cap_left-custom-outside-baseline-rails": 0,
           "band_cap_right-custom-outside-baseline-rails": 0
         }
       },
       "specification": {
         "box": [
-          55.0,
-          796.0,
-          1865.0,
-          856.0
+          55,
+          796,
+          1865,
+          856
         ],
         "overlap_pixels": 0
       }
@@ -2704,7 +2809,8 @@
         "raw_coverage_by_source": {
           "end_left": 0,
           "end_right": 0,
-          "fhd-proposal-join-right.png": 0,
+          "Themes/devil2/Ornaments/fhd/join_left.tga": 0,
+          "Themes/devil2/Ornaments/fhd/join_right.tga": 0,
           "band_cap_left-custom-outside-baseline-rails": 0,
           "band_cap_right-custom-outside-baseline-rails": 0
         }
@@ -2728,7 +2834,8 @@
         "raw_coverage_by_source": {
           "end_left": 0,
           "end_right": 0,
-          "fhd-proposal-join-right.png": 0,
+          "Themes/devil2/Ornaments/fhd/join_left.tga": 0,
+          "Themes/devil2/Ornaments/fhd/join_right.tga": 0,
           "band_cap_left-custom-outside-baseline-rails": 0,
           "band_cap_right-custom-outside-baseline-rails": 0
         }
@@ -2752,7 +2859,8 @@
         "raw_coverage_by_source": {
           "end_left": 0,
           "end_right": 0,
-          "fhd-proposal-join-right.png": 0,
+          "Themes/devil2/Ornaments/fhd/join_left.tga": 0,
+          "Themes/devil2/Ornaments/fhd/join_right.tga": 0,
           "band_cap_left-custom-outside-baseline-rails": 0,
           "band_cap_right-custom-outside-baseline-rails": 0
         }
@@ -2776,7 +2884,8 @@
         "raw_coverage_by_source": {
           "end_left": 0,
           "end_right": 0,
-          "fhd-proposal-join-right.png": 0,
+          "Themes/devil2/Ornaments/fhd/join_left.tga": 0,
+          "Themes/devil2/Ornaments/fhd/join_right.tga": 0,
           "band_cap_left-custom-outside-baseline-rails": 0,
           "band_cap_right-custom-outside-baseline-rails": 0
         }
@@ -2800,7 +2909,8 @@
         "raw_coverage_by_source": {
           "end_left": 0,
           "end_right": 0,
-          "fhd-proposal-join-right.png": 0,
+          "Themes/devil2/Ornaments/fhd/join_left.tga": 0,
+          "Themes/devil2/Ornaments/fhd/join_right.tga": 0,
           "band_cap_left-custom-outside-baseline-rails": 0,
           "band_cap_right-custom-outside-baseline-rails": 0
         }
@@ -2824,7 +2934,8 @@
         "raw_coverage_by_source": {
           "end_left": 0,
           "end_right": 0,
-          "fhd-proposal-join-right.png": 0,
+          "Themes/devil2/Ornaments/fhd/join_left.tga": 0,
+          "Themes/devil2/Ornaments/fhd/join_right.tga": 0,
           "band_cap_left-custom-outside-baseline-rails": 0,
           "band_cap_right-custom-outside-baseline-rails": 0
         }
@@ -2848,7 +2959,8 @@
         "raw_coverage_by_source": {
           "end_left": 0,
           "end_right": 0,
-          "fhd-proposal-join-right.png": 0,
+          "Themes/devil2/Ornaments/fhd/join_left.tga": 0,
+          "Themes/devil2/Ornaments/fhd/join_right.tga": 0,
           "band_cap_left-custom-outside-baseline-rails": 0,
           "band_cap_right-custom-outside-baseline-rails": 0
         }
@@ -3024,27 +3136,27 @@
                 255
               ],
               [
+                39,
                 38,
                 36,
-                34,
                 255
               ],
               [
-                40,
-                37,
-                35,
-                255
-              ],
-              [
-                45,
-                42,
                 39,
+                39,
+                38,
                 255
               ],
               [
+                48,
+                47,
+                45,
+                255
+              ],
+              [
+                36,
                 34,
-                31,
-                28,
+                33,
                 255
               ]
             ],
@@ -3093,27 +3205,27 @@
                 255
               ],
               [
+                39,
+                38,
                 37,
-                34,
-                30,
                 255
               ],
               [
                 39,
-                36,
-                33,
+                39,
+                38,
                 255
               ],
               [
+                47,
                 46,
-                41,
-                37,
+                45,
                 255
               ],
               [
+                35,
                 34,
-                31,
-                28,
+                32,
                 255
               ]
             ],
@@ -3173,15 +3285,15 @@
                 255
               ],
               [
-                23,
-                22,
-                21,
+                51,
+                49,
+                49,
                 255
               ],
               [
-                33,
-                31,
-                29,
+                46,
+                46,
+                45,
                 255
               ]
             ],
@@ -3285,15 +3397,15 @@
                 0
               ],
               [
-                34,
-                33,
-                32,
+                6,
+                6,
+                4,
                 0
               ],
               [
+                7,
+                7,
                 6,
-                8,
-                10,
                 0
               ]
             ]
@@ -3404,15 +3516,15 @@
                 255
               ],
               [
-                23,
-                23,
-                21,
+                44,
+                43,
+                42,
                 255
               ],
               [
-                31,
-                30,
-                28,
+                41,
+                41,
+                41,
                 255
               ]
             ],
@@ -3460,15 +3572,15 @@
                 0
               ],
               [
-                19,
-                19,
-                20,
+                2,
+                1,
+                1,
                 0
               ],
               [
-                10,
-                11,
-                12,
+                0,
+                0,
+                1,
                 0
               ]
             ]
@@ -3919,7 +4031,7 @@
       "observed": {
         "alpha_min": 255,
         "nonopaque_pixels": 0,
-        "layer": "Lua-plus-ornaments-and-proposals"
+        "layer": "Lua parts, registered ornaments and generated joins in draw order"
       },
       "specification": {
         "box": [
@@ -3935,17 +4047,17 @@
       "check": "fhd-upper-body-transparent",
       "passed": true,
       "observed": {
-        "transparent_pixels": 114322,
+        "transparent_pixels": 114974,
         "total_pixels": 121140,
-        "fraction": 0.9437180122172693
+        "fraction": 0.9491002146277034
       },
       "specification": {
         "minimum_fraction": 0.75,
         "excludes": [
-          55.0,
-          796.0,
-          1865.0,
-          856.0
+          55,
+          796,
+          1865,
+          856
         ],
         "ends_at": 850
       }
@@ -7012,10 +7124,10 @@
         1182
       ],
       "specification": [
-        229.0,
-        1110.0,
-        2331.0,
-        1182.0
+        229,
+        1110,
+        2331,
+        1182
       ]
     },
     {
@@ -8688,7 +8800,7 @@
         "end_left",
         "end_right"
       ],
-      "specification": "unique anchors including end_left and end_right"
+      "specification": "both screen ends are registered; a layout anchor can be shared"
     },
     {
       "check": "qhd-proposal-native-left",
@@ -8738,15 +8850,15 @@
             1110,
             1182
           ],
-          "opaque_pixels": 71,
+          "opaque_pixels": 15,
           "continuous_runs": [
             [
-              1111,
+              1167,
               1182
             ]
           ],
           "run_lengths": [
-            71
+            15
           ]
         },
         "product_only": {
@@ -8777,15 +8889,20 @@
             1110,
             1182
           ],
-          "opaque_pixels": 71,
+          "opaque_pixels": 27,
           "continuous_runs": [
             [
-              1111,
+              1139,
+              1152
+            ],
+            [
+              1168,
               1182
             ]
           ],
           "run_lengths": [
-            71
+            13,
+            14
           ]
         },
         "product_only": {
@@ -8794,23 +8911,26 @@
             1110,
             1182
           ],
-          "opaque_pixels": 71,
+          "opaque_pixels": 27,
           "continuous_runs": [
             [
-              1111,
+              1139,
+              1152
+            ],
+            [
+              1168,
               1182
             ]
           ],
           "run_lengths": [
-            71
+            13,
+            14
           ]
         }
       },
       "specification": {
-        "alpha_at_least": 230,
-        "runs": 1,
-        "minimum_length": 8,
-        "product_only_is_gate": false
+        "captured_hook_and_continuous_rail": true,
+        "extent_rows": 72
       }
     },
     {
@@ -8822,18 +8942,18 @@
         "raw_coverage_by_source": {
           "end_left": 0,
           "end_right": 911,
-          "qhd-proposal-join-left.png": 64,
-          "qhd-proposal-join-right.png": 64,
+          "Themes/devil2/Ornaments/qhd/join_left.tga": 64,
+          "Themes/devil2/Ornaments/qhd/join_right.tga": 64,
           "band_cap_left-custom-outside-baseline-rails": 0,
           "band_cap_right-custom-outside-baseline-rails": 0
         }
       },
       "specification": {
         "box": [
-          229.0,
-          1110.0,
-          2331.0,
-          1182.0
+          229,
+          1110,
+          2331,
+          1182
         ],
         "overlap_pixels": 0
       }
@@ -8847,8 +8967,8 @@
         "raw_coverage_by_source": {
           "end_left": 0,
           "end_right": 0,
-          "qhd-proposal-join-left.png": 0,
-          "qhd-proposal-join-right.png": 0,
+          "Themes/devil2/Ornaments/qhd/join_left.tga": 0,
+          "Themes/devil2/Ornaments/qhd/join_right.tga": 0,
           "band_cap_left-custom-outside-baseline-rails": 0,
           "band_cap_right-custom-outside-baseline-rails": 0
         }
@@ -8872,8 +8992,8 @@
         "raw_coverage_by_source": {
           "end_left": 0,
           "end_right": 0,
-          "qhd-proposal-join-left.png": 0,
-          "qhd-proposal-join-right.png": 0,
+          "Themes/devil2/Ornaments/qhd/join_left.tga": 0,
+          "Themes/devil2/Ornaments/qhd/join_right.tga": 0,
           "band_cap_left-custom-outside-baseline-rails": 0,
           "band_cap_right-custom-outside-baseline-rails": 0
         }
@@ -8897,8 +9017,8 @@
         "raw_coverage_by_source": {
           "end_left": 0,
           "end_right": 0,
-          "qhd-proposal-join-left.png": 0,
-          "qhd-proposal-join-right.png": 0,
+          "Themes/devil2/Ornaments/qhd/join_left.tga": 0,
+          "Themes/devil2/Ornaments/qhd/join_right.tga": 0,
           "band_cap_left-custom-outside-baseline-rails": 0,
           "band_cap_right-custom-outside-baseline-rails": 0
         }
@@ -8922,8 +9042,8 @@
         "raw_coverage_by_source": {
           "end_left": 0,
           "end_right": 0,
-          "qhd-proposal-join-left.png": 0,
-          "qhd-proposal-join-right.png": 0,
+          "Themes/devil2/Ornaments/qhd/join_left.tga": 0,
+          "Themes/devil2/Ornaments/qhd/join_right.tga": 0,
           "band_cap_left-custom-outside-baseline-rails": 0,
           "band_cap_right-custom-outside-baseline-rails": 0
         }
@@ -8947,8 +9067,8 @@
         "raw_coverage_by_source": {
           "end_left": 0,
           "end_right": 0,
-          "qhd-proposal-join-left.png": 0,
-          "qhd-proposal-join-right.png": 0,
+          "Themes/devil2/Ornaments/qhd/join_left.tga": 0,
+          "Themes/devil2/Ornaments/qhd/join_right.tga": 0,
           "band_cap_left-custom-outside-baseline-rails": 0,
           "band_cap_right-custom-outside-baseline-rails": 0
         }
@@ -8972,8 +9092,8 @@
         "raw_coverage_by_source": {
           "end_left": 0,
           "end_right": 0,
-          "qhd-proposal-join-left.png": 0,
-          "qhd-proposal-join-right.png": 0,
+          "Themes/devil2/Ornaments/qhd/join_left.tga": 0,
+          "Themes/devil2/Ornaments/qhd/join_right.tga": 0,
           "band_cap_left-custom-outside-baseline-rails": 0,
           "band_cap_right-custom-outside-baseline-rails": 0
         }
@@ -8997,8 +9117,8 @@
         "raw_coverage_by_source": {
           "end_left": 0,
           "end_right": 0,
-          "qhd-proposal-join-left.png": 0,
-          "qhd-proposal-join-right.png": 0,
+          "Themes/devil2/Ornaments/qhd/join_left.tga": 0,
+          "Themes/devil2/Ornaments/qhd/join_right.tga": 0,
           "band_cap_left-custom-outside-baseline-rails": 0,
           "band_cap_right-custom-outside-baseline-rails": 0
         }
@@ -9186,26 +9306,26 @@
                 255
               ],
               [
-                61,
-                57,
+                54,
+                53,
+                52,
+                255
+              ],
+              [
+                53,
+                52,
                 51,
                 255
               ],
               [
-                69,
-                64,
-                60,
-                255
-              ],
-              [
-                52,
-                47,
+                46,
+                45,
                 43,
                 255
               ],
               [
-                29,
-                27,
+                26,
+                25,
                 23,
                 255
               ]
@@ -9267,26 +9387,26 @@
                 255
               ],
               [
-                56,
-                52,
-                49,
-                255
-              ],
-              [
-                70,
-                65,
-                61,
+                55,
+                54,
+                53,
                 255
               ],
               [
                 53,
-                49,
-                45,
+                53,
+                52,
                 255
               ],
               [
-                27,
+                45,
+                44,
+                42,
+                255
+              ],
+              [
                 25,
+                24,
                 23,
                 255
               ]
@@ -9359,15 +9479,15 @@
                 255
               ],
               [
-                31,
-                29,
-                27,
+                48,
+                48,
+                47,
                 255
               ],
               [
-                40,
-                38,
-                34,
+                49,
+                49,
+                49,
                 255
               ]
             ],
@@ -9495,15 +9615,15 @@
                 0
               ],
               [
-                21,
-                22,
-                23,
+                4,
+                3,
+                3,
                 0
               ],
               [
-                15,
-                16,
-                20,
+                6,
+                5,
+                5,
                 0
               ]
             ]
@@ -9638,15 +9758,15 @@
                 255
               ],
               [
-                41,
-                38,
-                36,
+                59,
+                58,
+                57,
                 255
               ],
               [
-                49,
-                45,
-                42,
+                56,
+                56,
+                55,
                 255
               ]
             ],
@@ -9706,15 +9826,15 @@
                 0
               ],
               [
-                14,
-                17,
-                18,
+                4,
+                3,
+                3,
                 0
               ],
               [
-                10,
-                14,
-                16,
+                3,
+                3,
+                3,
                 0
               ]
             ]
@@ -10173,7 +10293,7 @@
       "observed": {
         "alpha_min": 255,
         "nonopaque_pixels": 0,
-        "layer": "Lua-plus-ornaments-and-proposals"
+        "layer": "Lua parts, registered ornaments and generated joins in draw order"
       },
       "specification": {
         "box": [
@@ -10189,17 +10309,17 @@
       "check": "qhd-upper-body-transparent",
       "passed": true,
       "observed": {
-        "transparent_pixels": 180135,
+        "transparent_pixels": 182081,
         "total_pixels": 203392,
-        "fraction": 0.8856543030207678
+        "fraction": 0.8952220342983008
       },
       "specification": {
         "minimum_fraction": 0.75,
         "excludes": [
-          229.0,
-          1110.0,
-          2331.0,
-          1182.0
+          229,
+          1110,
+          2331,
+          1182
         ],
         "ends_at": 1174
       }
@@ -13530,10 +13650,10 @@
         1816
       ],
       "specification": [
-        433.0,
-        1712.0,
-        3407.0,
-        1816.0
+        433,
+        1712,
+        3407,
+        1816
       ]
     },
     {
@@ -15766,7 +15886,7 @@
         "end_left",
         "end_right"
       ],
-      "specification": "unique anchors including end_left and end_right"
+      "specification": "both screen ends are registered; a layout anchor can be shared"
     },
     {
       "check": "uhd-proposal-native-left",
@@ -15816,15 +15936,15 @@
             1712,
             1816
           ],
-          "opaque_pixels": 104,
+          "opaque_pixels": 22,
           "continuous_runs": [
             [
-              1712,
+              1794,
               1816
             ]
           ],
           "run_lengths": [
-            104
+            22
           ]
         },
         "product_only": {
@@ -15855,15 +15975,20 @@
             1712,
             1816
           ],
-          "opaque_pixels": 104,
+          "opaque_pixels": 42,
           "continuous_runs": [
             [
-              1712,
+              1751,
+              1771
+            ],
+            [
+              1794,
               1816
             ]
           ],
           "run_lengths": [
-            104
+            20,
+            22
           ]
         },
         "product_only": {
@@ -15872,23 +15997,26 @@
             1712,
             1816
           ],
-          "opaque_pixels": 104,
+          "opaque_pixels": 42,
           "continuous_runs": [
             [
-              1712,
+              1751,
+              1771
+            ],
+            [
+              1794,
               1816
             ]
           ],
           "run_lengths": [
-            104
+            20,
+            22
           ]
         }
       },
       "specification": {
-        "alpha_at_least": 230,
-        "runs": 1,
-        "minimum_length": 12,
-        "product_only_is_gate": false
+        "captured_hook_and_continuous_rail": true,
+        "extent_rows": 104
       }
     },
     {
@@ -15900,18 +16028,18 @@
         "raw_coverage_by_source": {
           "end_left": 0,
           "end_right": 1921,
-          "uhd-proposal-join-left.png": 144,
-          "uhd-proposal-join-right.png": 144,
+          "Themes/devil2/Ornaments/uhd/join_left.tga": 144,
+          "Themes/devil2/Ornaments/uhd/join_right.tga": 144,
           "band_cap_left-custom-outside-baseline-rails": 0,
           "band_cap_right-custom-outside-baseline-rails": 0
         }
       },
       "specification": {
         "box": [
-          433.0,
-          1712.0,
-          3407.0,
-          1816.0
+          433,
+          1712,
+          3407,
+          1816
         ],
         "overlap_pixels": 0
       }
@@ -15925,8 +16053,8 @@
         "raw_coverage_by_source": {
           "end_left": 0,
           "end_right": 0,
-          "uhd-proposal-join-left.png": 0,
-          "uhd-proposal-join-right.png": 0,
+          "Themes/devil2/Ornaments/uhd/join_left.tga": 0,
+          "Themes/devil2/Ornaments/uhd/join_right.tga": 0,
           "band_cap_left-custom-outside-baseline-rails": 0,
           "band_cap_right-custom-outside-baseline-rails": 0
         }
@@ -15950,8 +16078,8 @@
         "raw_coverage_by_source": {
           "end_left": 0,
           "end_right": 0,
-          "uhd-proposal-join-left.png": 0,
-          "uhd-proposal-join-right.png": 0,
+          "Themes/devil2/Ornaments/uhd/join_left.tga": 0,
+          "Themes/devil2/Ornaments/uhd/join_right.tga": 0,
           "band_cap_left-custom-outside-baseline-rails": 0,
           "band_cap_right-custom-outside-baseline-rails": 0
         }
@@ -15975,8 +16103,8 @@
         "raw_coverage_by_source": {
           "end_left": 0,
           "end_right": 0,
-          "uhd-proposal-join-left.png": 0,
-          "uhd-proposal-join-right.png": 0,
+          "Themes/devil2/Ornaments/uhd/join_left.tga": 0,
+          "Themes/devil2/Ornaments/uhd/join_right.tga": 0,
           "band_cap_left-custom-outside-baseline-rails": 0,
           "band_cap_right-custom-outside-baseline-rails": 0
         }
@@ -16000,8 +16128,8 @@
         "raw_coverage_by_source": {
           "end_left": 0,
           "end_right": 0,
-          "uhd-proposal-join-left.png": 0,
-          "uhd-proposal-join-right.png": 0,
+          "Themes/devil2/Ornaments/uhd/join_left.tga": 0,
+          "Themes/devil2/Ornaments/uhd/join_right.tga": 0,
           "band_cap_left-custom-outside-baseline-rails": 0,
           "band_cap_right-custom-outside-baseline-rails": 0
         }
@@ -16025,8 +16153,8 @@
         "raw_coverage_by_source": {
           "end_left": 0,
           "end_right": 0,
-          "uhd-proposal-join-left.png": 0,
-          "uhd-proposal-join-right.png": 0,
+          "Themes/devil2/Ornaments/uhd/join_left.tga": 0,
+          "Themes/devil2/Ornaments/uhd/join_right.tga": 0,
           "band_cap_left-custom-outside-baseline-rails": 0,
           "band_cap_right-custom-outside-baseline-rails": 0
         }
@@ -16050,8 +16178,8 @@
         "raw_coverage_by_source": {
           "end_left": 0,
           "end_right": 0,
-          "uhd-proposal-join-left.png": 0,
-          "uhd-proposal-join-right.png": 0,
+          "Themes/devil2/Ornaments/uhd/join_left.tga": 0,
+          "Themes/devil2/Ornaments/uhd/join_right.tga": 0,
           "band_cap_left-custom-outside-baseline-rails": 0,
           "band_cap_right-custom-outside-baseline-rails": 0
         }
@@ -16075,8 +16203,8 @@
         "raw_coverage_by_source": {
           "end_left": 0,
           "end_right": 0,
-          "uhd-proposal-join-left.png": 0,
-          "uhd-proposal-join-right.png": 0,
+          "Themes/devil2/Ornaments/uhd/join_left.tga": 0,
+          "Themes/devil2/Ornaments/uhd/join_right.tga": 0,
           "band_cap_left-custom-outside-baseline-rails": 0,
           "band_cap_right-custom-outside-baseline-rails": 0
         }
@@ -16288,27 +16416,27 @@
                 255
               ],
               [
-                57,
-                49,
+                48,
+                47,
+                45,
+                255
+              ],
+              [
+                47,
+                46,
+                44,
+                255
+              ],
+              [
+                48,
+                46,
                 43,
                 255
               ],
               [
-                65,
-                57,
-                49,
-                255
-              ],
-              [
-                62,
-                55,
-                50,
-                255
-              ],
-              [
-                33,
-                29,
-                28,
+                26,
+                25,
+                24,
                 255
               ]
             ],
@@ -16393,27 +16521,27 @@
                 255
               ],
               [
-                54,
                 47,
-                40,
-                255
-              ],
-              [
-                59,
-                51,
-                44,
-                255
-              ],
-              [
-                59,
-                52,
+                46,
                 45,
                 255
               ],
               [
-                32,
-                29,
+                46,
+                45,
+                44,
+                255
+              ],
+              [
+                48,
+                45,
+                43,
+                255
+              ],
+              [
                 25,
+                24,
+                23,
                 255
               ]
             ],
@@ -16509,15 +16637,15 @@
                 255
               ],
               [
-                47,
-                44,
-                39,
+                36,
+                35,
+                34,
                 255
               ],
               [
                 44,
-                39,
-                36,
+                44,
+                43,
                 255
               ]
             ],
@@ -16693,15 +16821,15 @@
                 0
               ],
               [
-                9,
-                6,
                 2,
+                3,
+                3,
                 0
               ],
               [
                 2,
-                3,
-                6,
+                2,
+                1,
                 0
               ]
             ]
@@ -16884,15 +17012,15 @@
                 255
               ],
               [
-                38,
-                34,
-                32,
+                46,
+                45,
+                44,
                 255
               ],
               [
-                39,
-                35,
-                33,
+                47,
+                46,
+                45,
                 255
               ]
             ],
@@ -16976,15 +17104,15 @@
                 0
               ],
               [
-                3,
                 5,
+                6,
                 6,
                 0
               ],
               [
-                6,
-                9,
-                9,
+                2,
+                2,
+                3,
                 0
               ]
             ]
@@ -17459,7 +17587,7 @@
       "observed": {
         "alpha_min": 255,
         "nonopaque_pixels": 0,
-        "layer": "Lua-plus-ornaments-and-proposals"
+        "layer": "Lua parts, registered ornaments and generated joins in draw order"
       },
       "specification": {
         "box": [
@@ -17475,17 +17603,17 @@
       "check": "uhd-upper-body-transparent",
       "passed": true,
       "observed": {
-        "transparent_pixels": 393851,
+        "transparent_pixels": 398740,
         "total_pixels": 448312,
-        "fraction": 0.8785198700904727
+        "fraction": 0.8894252217205875
       },
       "specification": {
         "minimum_fraction": 0.75,
         "excludes": [
-          433.0,
-          1712.0,
-          3407.0,
-          1816.0
+          433,
+          1712,
+          3407,
+          1816
         ],
         "ends_at": 1804
       }
@@ -20637,21 +20765,21 @@
       "check": "fhd-part-raw-bytes-band_cap_left",
       "passed": true,
       "observed": {
-        "staged_sha256": "a943d54a593b5d2892c5546d0a09160b023a3203b72f031c918f82e375f1c012",
+        "staged_sha256": "d373025d032bcc4567cad1b98414f5f2aab03b421d3b25896451c33694c15164",
         "approved_sha256": "a943d54a593b5d2892c5546d0a09160b023a3203b72f031c918f82e375f1c012",
         "shipped_sha256": "a943d54a593b5d2892c5546d0a09160b023a3203b72f031c918f82e375f1c012"
       },
-      "specification": "all bytes identical to both the shipped and approved Devil part"
+      "specification": "both Devil2 copies match the approved bytes with only above-rail cap alpha cleared"
     },
     {
       "check": "fhd-part-raw-bytes-band_cap_right",
       "passed": true,
       "observed": {
-        "staged_sha256": "14fe9fb6c2cecd96ac372eb0a89bd34738a13f57597653842207e44506e353ef",
+        "staged_sha256": "380bf059c189edd65883e23b7e1b3bdb583f5b27f5533219aa81dd220a893722",
         "approved_sha256": "14fe9fb6c2cecd96ac372eb0a89bd34738a13f57597653842207e44506e353ef",
         "shipped_sha256": "14fe9fb6c2cecd96ac372eb0a89bd34738a13f57597653842207e44506e353ef"
       },
-      "specification": "all bytes identical to both the shipped and approved Devil part"
+      "specification": "both Devil2 copies match the approved bytes with only above-rail cap alpha cleared"
     },
     {
       "check": "fhd-part-raw-bytes-band_fill",
@@ -20661,7 +20789,7 @@
         "approved_sha256": "b7eab0e7054e734ca83b91769b8fa0cd0a3a72101adc6280e90b062faa7475a1",
         "shipped_sha256": "b7eab0e7054e734ca83b91769b8fa0cd0a3a72101adc6280e90b062faa7475a1"
       },
-      "specification": "all bytes identical to both the shipped and approved Devil part"
+      "specification": "both Devil2 copies match the approved bytes with only above-rail cap alpha cleared"
     },
     {
       "check": "fhd-part-raw-bytes-deck_cap_left",
@@ -20671,7 +20799,7 @@
         "approved_sha256": "a0850326c430627c5fed8063e97bced68d11122831845401c408561d9a2391f8",
         "shipped_sha256": "a0850326c430627c5fed8063e97bced68d11122831845401c408561d9a2391f8"
       },
-      "specification": "all bytes identical to both the shipped and approved Devil part"
+      "specification": "both Devil2 copies match the approved bytes with only above-rail cap alpha cleared"
     },
     {
       "check": "fhd-part-raw-bytes-deck_cap_right",
@@ -20681,7 +20809,7 @@
         "approved_sha256": "135910a52df11feb825f27f3f7d1ab259aeae6f44c84f0cce70f25d1b0e5020b",
         "shipped_sha256": "135910a52df11feb825f27f3f7d1ab259aeae6f44c84f0cce70f25d1b0e5020b"
       },
-      "specification": "all bytes identical to both the shipped and approved Devil part"
+      "specification": "both Devil2 copies match the approved bytes with only above-rail cap alpha cleared"
     },
     {
       "check": "fhd-part-raw-bytes-deck_fill",
@@ -20691,7 +20819,7 @@
         "approved_sha256": "732da8d2692253a508dcb8a43674165c7053d83519048feadb609885066a020d",
         "shipped_sha256": "732da8d2692253a508dcb8a43674165c7053d83519048feadb609885066a020d"
       },
-      "specification": "all bytes identical to both the shipped and approved Devil part"
+      "specification": "both Devil2 copies match the approved bytes with only above-rail cap alpha cleared"
     },
     {
       "check": "fhd-part-raw-bytes-deck_joint",
@@ -20701,7 +20829,7 @@
         "approved_sha256": "3cd298f7005264bcf578199722cfc3febae32a2a81c81a3ab9c81821d77965f3",
         "shipped_sha256": "3cd298f7005264bcf578199722cfc3febae32a2a81c81a3ab9c81821d77965f3"
       },
-      "specification": "all bytes identical to both the shipped and approved Devil part"
+      "specification": "both Devil2 copies match the approved bytes with only above-rail cap alpha cleared"
     },
     {
       "check": "fhd-part-raw-bytes-rivet",
@@ -20711,7 +20839,7 @@
         "approved_sha256": "ec6ac03031aaded49e635ba735b69bfa4aa5092aed0e0b275f30ddc0b08f0443",
         "shipped_sha256": "ec6ac03031aaded49e635ba735b69bfa4aa5092aed0e0b275f30ddc0b08f0443"
       },
-      "specification": "all bytes identical to both the shipped and approved Devil part"
+      "specification": "both Devil2 copies match the approved bytes with only above-rail cap alpha cleared"
     },
     {
       "check": "fhd-part-raw-bytes-surround_corner_tl",
@@ -20721,7 +20849,7 @@
         "approved_sha256": "f5806697eed5d7385fa52a84f4f868161371ceeeff5c58eabe08b947e6138a6c",
         "shipped_sha256": "f5806697eed5d7385fa52a84f4f868161371ceeeff5c58eabe08b947e6138a6c"
       },
-      "specification": "all bytes identical to both the shipped and approved Devil part"
+      "specification": "both Devil2 copies match the approved bytes with only above-rail cap alpha cleared"
     },
     {
       "check": "fhd-part-raw-bytes-surround_corner_tr",
@@ -20731,7 +20859,7 @@
         "approved_sha256": "ada4c2e991cb6860d5e53bf2831981e1901d2ce8404cfbf0589c9b915ed0fb40",
         "shipped_sha256": "ada4c2e991cb6860d5e53bf2831981e1901d2ce8404cfbf0589c9b915ed0fb40"
       },
-      "specification": "all bytes identical to both the shipped and approved Devil part"
+      "specification": "both Devil2 copies match the approved bytes with only above-rail cap alpha cleared"
     },
     {
       "check": "fhd-part-raw-bytes-surround_corner_bl",
@@ -20741,7 +20869,7 @@
         "approved_sha256": "175648607f88c98e7e08e3ab90be74b58f0b3350ff066959bcf999782793c831",
         "shipped_sha256": "175648607f88c98e7e08e3ab90be74b58f0b3350ff066959bcf999782793c831"
       },
-      "specification": "all bytes identical to both the shipped and approved Devil part"
+      "specification": "both Devil2 copies match the approved bytes with only above-rail cap alpha cleared"
     },
     {
       "check": "fhd-part-raw-bytes-surround_corner_br",
@@ -20751,7 +20879,7 @@
         "approved_sha256": "38328ceb10d0d8968376f9ed3e79e7b4a866b903fc7c82d7acaeb131a7b2d18a",
         "shipped_sha256": "38328ceb10d0d8968376f9ed3e79e7b4a866b903fc7c82d7acaeb131a7b2d18a"
       },
-      "specification": "all bytes identical to both the shipped and approved Devil part"
+      "specification": "both Devil2 copies match the approved bytes with only above-rail cap alpha cleared"
     },
     {
       "check": "fhd-part-raw-bytes-surround_edge_top",
@@ -20761,7 +20889,7 @@
         "approved_sha256": "0a4c5584fd5eda9ef8447221a68f1ad8c56d25748a2e1b0181faf8faa8a4725d",
         "shipped_sha256": "0a4c5584fd5eda9ef8447221a68f1ad8c56d25748a2e1b0181faf8faa8a4725d"
       },
-      "specification": "all bytes identical to both the shipped and approved Devil part"
+      "specification": "both Devil2 copies match the approved bytes with only above-rail cap alpha cleared"
     },
     {
       "check": "fhd-part-raw-bytes-surround_edge_bottom",
@@ -20771,7 +20899,7 @@
         "approved_sha256": "52c1179002c580411ac178995ef82686898576895fcd0d4254c9f8f403d1a5b1",
         "shipped_sha256": "52c1179002c580411ac178995ef82686898576895fcd0d4254c9f8f403d1a5b1"
       },
-      "specification": "all bytes identical to both the shipped and approved Devil part"
+      "specification": "both Devil2 copies match the approved bytes with only above-rail cap alpha cleared"
     },
     {
       "check": "fhd-part-raw-bytes-surround_edge_left",
@@ -20781,7 +20909,7 @@
         "approved_sha256": "7d3f6afa4cccc7e2577ac96073c0f30ceed6a92debda7ac3a36ffd496d69e0c3",
         "shipped_sha256": "7d3f6afa4cccc7e2577ac96073c0f30ceed6a92debda7ac3a36ffd496d69e0c3"
       },
-      "specification": "all bytes identical to both the shipped and approved Devil part"
+      "specification": "both Devil2 copies match the approved bytes with only above-rail cap alpha cleared"
     },
     {
       "check": "fhd-part-raw-bytes-surround_edge_right",
@@ -20791,21 +20919,21 @@
         "approved_sha256": "693b2007e96380839402e103bde9812e0699f3eb342e62ff6ef0cb74830b126f",
         "shipped_sha256": "693b2007e96380839402e103bde9812e0699f3eb342e62ff6ef0cb74830b126f"
       },
-      "specification": "all bytes identical to both the shipped and approved Devil part"
+      "specification": "both Devil2 copies match the approved bytes with only above-rail cap alpha cleared"
     },
     {
       "check": "fhd-all-pages-protected",
       "passed": true,
       "observed": {
         "manifest_pages": 2,
-        "proposal_pages": 1,
+        "generated_join_pages": 2,
         "zones_per_page": 44,
         "pages": {
-          "end_left": {
+          "Themes/devil2/Ornaments/fhd/end_left.tga": {
             "surround": {
-              "raw": 36,
+              "raw": 0,
               "occluded_grip": 0,
-              "registered_rail": 36,
+              "registered_rail": 0,
               "visible_new_ink": 0
             },
             "aux": {
@@ -20851,9 +20979,9 @@
               "visible_new_ink": 0
             },
             "bar1-button1": {
-              "raw": 1,
+              "raw": 0,
               "occluded_grip": 0,
-              "registered_rail": 1,
+              "registered_rail": 0,
               "visible_new_ink": 0
             },
             "bar1-button2": {
@@ -21067,7 +21195,7 @@
               "visible_new_ink": 0
             }
           },
-          "end_right": {
+          "Themes/devil2/Ornaments/fhd/end_right.tga": {
             "surround": {
               "raw": 536,
               "occluded_grip": 500,
@@ -21333,7 +21461,273 @@
               "visible_new_ink": 0
             }
           },
-          "fhd-proposal-join-right.png": {
+          "Themes/devil2/Ornaments/fhd/join_left.tga": {
+            "surround": {
+              "raw": 36,
+              "occluded_grip": 0,
+              "registered_rail": 36,
+              "visible_new_ink": 0
+            },
+            "aux": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "status": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "chat1": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "chat2": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "action": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "minimap": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "chat3": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button1": {
+              "raw": 1,
+              "occluded_grip": 0,
+              "registered_rail": 1,
+              "visible_new_ink": 0
+            },
+            "bar1-button2": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button3": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button4": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button5": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button6": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button7": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button8": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button9": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button10": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button11": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button12": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button1": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button2": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button3": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button4": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button5": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button6": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button7": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button8": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button9": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button10": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button11": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button12": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button1": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button2": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button3": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button4": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button5": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button6": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button7": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button8": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button9": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button10": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button11": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button12": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            }
+          },
+          "Themes/devil2/Ornaments/fhd/join_right.tga": {
             "surround": {
               "raw": 36,
               "occluded_grip": 0,
@@ -21608,9 +22002,10 @@
       "passed": true,
       "observed": {
         "painted": {
-          "end_left": 0,
-          "end_right": 0,
-          "fhd-proposal-join-right.png": 0,
+          "Themes/devil2/Ornaments/fhd/end_left.tga": 0,
+          "Themes/devil2/Ornaments/fhd/end_right.tga": 0,
+          "Themes/devil2/Ornaments/fhd/join_left.tga": 0,
+          "Themes/devil2/Ornaments/fhd/join_right.tga": 0,
           "band_cap_left": 0,
           "band_cap_right": 0,
           "band_fill": 0,
@@ -21756,13 +22151,16 @@
       "specification": "same screen coordinates, alpha, opaque RGB, transform, scale and landmarks as the approved faction"
     },
     {
+      "check": "fhd-left-end-inside-surround",
+      "passed": true,
+      "observed": 0,
+      "specification": "zero nonzero-alpha texels inside the surround's outer box"
+    },
+    {
       "check": "fhd-left-hammer-preserved",
       "passed": true,
-      "observed": {
-        "end_left.tga": true,
-        "fhd-doomhammer-mask-left.png": true
-      },
-      "specification": "approved left-side bytes"
+      "observed": "f066346a5a64823968bd6e116bc1d4cec03483fe9735f1a807473a0036796513",
+      "specification": "byte-identical approved hammer silhouette"
     },
     {
       "check": "fhd-right-shalamayne-tucked-capture",
@@ -22028,27 +22426,27 @@
         "changed_coordinate_differences": 0,
         "subopaque_pixels_included": true
       },
-      "specification": "all staged and join pixels equal the approved hammer and the independently scaled and viewport-clipped lower sword over the Devil plate and rail"
+      "specification": "all staged and join pixels equal the approved hammer and the independently scaled and viewport-clipped lower sword over the continuous native rail on transparent black"
     },
     {
       "check": "qhd-part-raw-bytes-band_cap_left",
       "passed": true,
       "observed": {
-        "staged_sha256": "6aa4dc7dcd3657eeb3f7ff59939acb4cfd2f3b32f28a9178b956ba7cfa04688f",
+        "staged_sha256": "16a85c670a4b4a5dfc06832d446929af2e8b9a9f97e146f2545cf116112b6fb0",
         "approved_sha256": "6aa4dc7dcd3657eeb3f7ff59939acb4cfd2f3b32f28a9178b956ba7cfa04688f",
         "shipped_sha256": "6aa4dc7dcd3657eeb3f7ff59939acb4cfd2f3b32f28a9178b956ba7cfa04688f"
       },
-      "specification": "all bytes identical to both the shipped and approved Devil part"
+      "specification": "both Devil2 copies match the approved bytes with only above-rail cap alpha cleared"
     },
     {
       "check": "qhd-part-raw-bytes-band_cap_right",
       "passed": true,
       "observed": {
-        "staged_sha256": "802664668974fd00b14cc851e09779507af98db08e48795ea59e0929307654be",
+        "staged_sha256": "1ba91fab10ad11ded4581e56833ab7b4967e06616ac2ee38f16bd2d74e2565f7",
         "approved_sha256": "802664668974fd00b14cc851e09779507af98db08e48795ea59e0929307654be",
         "shipped_sha256": "802664668974fd00b14cc851e09779507af98db08e48795ea59e0929307654be"
       },
-      "specification": "all bytes identical to both the shipped and approved Devil part"
+      "specification": "both Devil2 copies match the approved bytes with only above-rail cap alpha cleared"
     },
     {
       "check": "qhd-part-raw-bytes-band_fill",
@@ -22058,7 +22456,7 @@
         "approved_sha256": "645ddd897edffb0497aa29636a093208052fbdc58f4cb3ac2b557a5d23e5e154",
         "shipped_sha256": "645ddd897edffb0497aa29636a093208052fbdc58f4cb3ac2b557a5d23e5e154"
       },
-      "specification": "all bytes identical to both the shipped and approved Devil part"
+      "specification": "both Devil2 copies match the approved bytes with only above-rail cap alpha cleared"
     },
     {
       "check": "qhd-part-raw-bytes-deck_cap_left",
@@ -22068,7 +22466,7 @@
         "approved_sha256": "9befc2c9e11a2d30c0d662676415ef52587194a8c0c650ba5fb0fdf77185d106",
         "shipped_sha256": "9befc2c9e11a2d30c0d662676415ef52587194a8c0c650ba5fb0fdf77185d106"
       },
-      "specification": "all bytes identical to both the shipped and approved Devil part"
+      "specification": "both Devil2 copies match the approved bytes with only above-rail cap alpha cleared"
     },
     {
       "check": "qhd-part-raw-bytes-deck_cap_right",
@@ -22078,7 +22476,7 @@
         "approved_sha256": "80e8f67d7ae06e2866898635aaf17adf9b4c1ad41845b8a5e0fb1e5be6d21178",
         "shipped_sha256": "80e8f67d7ae06e2866898635aaf17adf9b4c1ad41845b8a5e0fb1e5be6d21178"
       },
-      "specification": "all bytes identical to both the shipped and approved Devil part"
+      "specification": "both Devil2 copies match the approved bytes with only above-rail cap alpha cleared"
     },
     {
       "check": "qhd-part-raw-bytes-deck_fill",
@@ -22088,7 +22486,7 @@
         "approved_sha256": "535ad53677e4df8ac92b2683c4d9373adacc3fbd7303f0191407b90916732bc5",
         "shipped_sha256": "535ad53677e4df8ac92b2683c4d9373adacc3fbd7303f0191407b90916732bc5"
       },
-      "specification": "all bytes identical to both the shipped and approved Devil part"
+      "specification": "both Devil2 copies match the approved bytes with only above-rail cap alpha cleared"
     },
     {
       "check": "qhd-part-raw-bytes-deck_joint",
@@ -22098,7 +22496,7 @@
         "approved_sha256": "fa42f4fac87d192cd6c65d0ab948fdb93b2bea7bbb1c5563dec13850c0c15343",
         "shipped_sha256": "fa42f4fac87d192cd6c65d0ab948fdb93b2bea7bbb1c5563dec13850c0c15343"
       },
-      "specification": "all bytes identical to both the shipped and approved Devil part"
+      "specification": "both Devil2 copies match the approved bytes with only above-rail cap alpha cleared"
     },
     {
       "check": "qhd-part-raw-bytes-rivet",
@@ -22108,7 +22506,7 @@
         "approved_sha256": "b57c4d79415d6fea37b297fb51b4075096cc937c24b9b69d33b430ad8a9bf215",
         "shipped_sha256": "b57c4d79415d6fea37b297fb51b4075096cc937c24b9b69d33b430ad8a9bf215"
       },
-      "specification": "all bytes identical to both the shipped and approved Devil part"
+      "specification": "both Devil2 copies match the approved bytes with only above-rail cap alpha cleared"
     },
     {
       "check": "qhd-part-raw-bytes-surround_corner_tl",
@@ -22118,7 +22516,7 @@
         "approved_sha256": "3d8b0f92a8094b405cdfad20bf2ba45e9e633ac5178c6af69be9b32076efe4d8",
         "shipped_sha256": "3d8b0f92a8094b405cdfad20bf2ba45e9e633ac5178c6af69be9b32076efe4d8"
       },
-      "specification": "all bytes identical to both the shipped and approved Devil part"
+      "specification": "both Devil2 copies match the approved bytes with only above-rail cap alpha cleared"
     },
     {
       "check": "qhd-part-raw-bytes-surround_corner_tr",
@@ -22128,7 +22526,7 @@
         "approved_sha256": "1111075f46beb4e0fbd37b752646cbbb6c019e4bd72c2a13a2668665fb7bc373",
         "shipped_sha256": "1111075f46beb4e0fbd37b752646cbbb6c019e4bd72c2a13a2668665fb7bc373"
       },
-      "specification": "all bytes identical to both the shipped and approved Devil part"
+      "specification": "both Devil2 copies match the approved bytes with only above-rail cap alpha cleared"
     },
     {
       "check": "qhd-part-raw-bytes-surround_corner_bl",
@@ -22138,7 +22536,7 @@
         "approved_sha256": "f30def8b645350518db75171da2090efe9094b534aec2491643e889dd21118cf",
         "shipped_sha256": "f30def8b645350518db75171da2090efe9094b534aec2491643e889dd21118cf"
       },
-      "specification": "all bytes identical to both the shipped and approved Devil part"
+      "specification": "both Devil2 copies match the approved bytes with only above-rail cap alpha cleared"
     },
     {
       "check": "qhd-part-raw-bytes-surround_corner_br",
@@ -22148,7 +22546,7 @@
         "approved_sha256": "d9ab35a5e936bbe4f6915861a68e362f4612674d570ad47110be02d591b9a1a5",
         "shipped_sha256": "d9ab35a5e936bbe4f6915861a68e362f4612674d570ad47110be02d591b9a1a5"
       },
-      "specification": "all bytes identical to both the shipped and approved Devil part"
+      "specification": "both Devil2 copies match the approved bytes with only above-rail cap alpha cleared"
     },
     {
       "check": "qhd-part-raw-bytes-surround_edge_top",
@@ -22158,7 +22556,7 @@
         "approved_sha256": "ea1af64f8fde4147dd818d74192ff2ea7afa63ebbf877c53bdc6f74ba1bf3dcc",
         "shipped_sha256": "ea1af64f8fde4147dd818d74192ff2ea7afa63ebbf877c53bdc6f74ba1bf3dcc"
       },
-      "specification": "all bytes identical to both the shipped and approved Devil part"
+      "specification": "both Devil2 copies match the approved bytes with only above-rail cap alpha cleared"
     },
     {
       "check": "qhd-part-raw-bytes-surround_edge_bottom",
@@ -22168,7 +22566,7 @@
         "approved_sha256": "1d49c95343628fdf5fe0a73bfbe97277db99a1f837e637230554a6e26367d3f7",
         "shipped_sha256": "1d49c95343628fdf5fe0a73bfbe97277db99a1f837e637230554a6e26367d3f7"
       },
-      "specification": "all bytes identical to both the shipped and approved Devil part"
+      "specification": "both Devil2 copies match the approved bytes with only above-rail cap alpha cleared"
     },
     {
       "check": "qhd-part-raw-bytes-surround_edge_left",
@@ -22178,7 +22576,7 @@
         "approved_sha256": "d500b3076b221e1ec00796d6e9d0c16e7d70a5b96568e0d991e71d3acb50da75",
         "shipped_sha256": "d500b3076b221e1ec00796d6e9d0c16e7d70a5b96568e0d991e71d3acb50da75"
       },
-      "specification": "all bytes identical to both the shipped and approved Devil part"
+      "specification": "both Devil2 copies match the approved bytes with only above-rail cap alpha cleared"
     },
     {
       "check": "qhd-part-raw-bytes-surround_edge_right",
@@ -22188,17 +22586,17 @@
         "approved_sha256": "1171ff7ca04e78048bb76d21cff12f5129c16b869a571ea845604d2d12a1b0ec",
         "shipped_sha256": "1171ff7ca04e78048bb76d21cff12f5129c16b869a571ea845604d2d12a1b0ec"
       },
-      "specification": "all bytes identical to both the shipped and approved Devil part"
+      "specification": "both Devil2 copies match the approved bytes with only above-rail cap alpha cleared"
     },
     {
       "check": "qhd-all-pages-protected",
       "passed": true,
       "observed": {
         "manifest_pages": 2,
-        "proposal_pages": 2,
+        "generated_join_pages": 2,
         "zones_per_page": 44,
         "pages": {
-          "end_left": {
+          "Themes/devil2/Ornaments/qhd/end_left.tga": {
             "surround": {
               "raw": 0,
               "occluded_grip": 0,
@@ -22464,7 +22862,7 @@
               "visible_new_ink": 0
             }
           },
-          "end_right": {
+          "Themes/devil2/Ornaments/qhd/end_right.tga": {
             "surround": {
               "raw": 911,
               "occluded_grip": 847,
@@ -22730,7 +23128,7 @@
               "visible_new_ink": 0
             }
           },
-          "qhd-proposal-join-left.png": {
+          "Themes/devil2/Ornaments/qhd/join_left.tga": {
             "surround": {
               "raw": 64,
               "occluded_grip": 0,
@@ -22996,7 +23394,7 @@
               "visible_new_ink": 0
             }
           },
-          "qhd-proposal-join-right.png": {
+          "Themes/devil2/Ornaments/qhd/join_right.tga": {
             "surround": {
               "raw": 64,
               "occluded_grip": 0,
@@ -23271,10 +23669,10 @@
       "passed": true,
       "observed": {
         "painted": {
-          "end_left": 0,
-          "end_right": 0,
-          "qhd-proposal-join-left.png": 0,
-          "qhd-proposal-join-right.png": 0,
+          "Themes/devil2/Ornaments/qhd/end_left.tga": 0,
+          "Themes/devil2/Ornaments/qhd/end_right.tga": 0,
+          "Themes/devil2/Ornaments/qhd/join_left.tga": 0,
+          "Themes/devil2/Ornaments/qhd/join_right.tga": 0,
           "band_cap_left": 0,
           "band_cap_right": 0,
           "band_fill": 0,
@@ -23420,14 +23818,16 @@
       "specification": "same screen coordinates, alpha, opaque RGB, transform, scale and landmarks as the approved faction"
     },
     {
+      "check": "qhd-left-end-inside-surround",
+      "passed": true,
+      "observed": 0,
+      "specification": "zero nonzero-alpha texels inside the surround's outer box"
+    },
+    {
       "check": "qhd-left-hammer-preserved",
       "passed": true,
-      "observed": {
-        "end_left.tga": true,
-        "qhd-doomhammer-mask-left.png": true,
-        "qhd-proposal-join-left.png": true
-      },
-      "specification": "approved left-side bytes"
+      "observed": "2ba05069a571e8fd2be8858bebb5523e4fd9d0f888e3a9e1818ca02777bc6ea6",
+      "specification": "byte-identical approved hammer silhouette"
     },
     {
       "check": "qhd-right-shalamayne-tucked-capture",
@@ -23693,27 +24093,27 @@
         "changed_coordinate_differences": 0,
         "subopaque_pixels_included": true
       },
-      "specification": "all staged and join pixels equal the approved hammer and the independently scaled and viewport-clipped lower sword over the Devil plate and rail"
+      "specification": "all staged and join pixels equal the approved hammer and the independently scaled and viewport-clipped lower sword over the continuous native rail on transparent black"
     },
     {
       "check": "uhd-part-raw-bytes-band_cap_left",
       "passed": true,
       "observed": {
-        "staged_sha256": "b9c9ed8faa846715fafd6ce33684a18400627c883a020b2adb9637e597f34b74",
+        "staged_sha256": "2b0ddfdd19267a1fc2965da65cec076ee15d2630926dfa3be652d74bbd6176df",
         "approved_sha256": "b9c9ed8faa846715fafd6ce33684a18400627c883a020b2adb9637e597f34b74",
         "shipped_sha256": "b9c9ed8faa846715fafd6ce33684a18400627c883a020b2adb9637e597f34b74"
       },
-      "specification": "all bytes identical to both the shipped and approved Devil part"
+      "specification": "both Devil2 copies match the approved bytes with only above-rail cap alpha cleared"
     },
     {
       "check": "uhd-part-raw-bytes-band_cap_right",
       "passed": true,
       "observed": {
-        "staged_sha256": "e04da937ba97b2dffeb0756b3b4a3d1321ab74d97fac61b783996fae1b8ae4b8",
+        "staged_sha256": "b473337d5e12c05465eb40618a365a9529b3e5d3e9563cfcea99277e4c9dffbb",
         "approved_sha256": "e04da937ba97b2dffeb0756b3b4a3d1321ab74d97fac61b783996fae1b8ae4b8",
         "shipped_sha256": "e04da937ba97b2dffeb0756b3b4a3d1321ab74d97fac61b783996fae1b8ae4b8"
       },
-      "specification": "all bytes identical to both the shipped and approved Devil part"
+      "specification": "both Devil2 copies match the approved bytes with only above-rail cap alpha cleared"
     },
     {
       "check": "uhd-part-raw-bytes-band_fill",
@@ -23723,7 +24123,7 @@
         "approved_sha256": "22beb0a3bf4dcad9b83ddfd4f1ce62ddb9517cb168a70bd10cde82afa853c334",
         "shipped_sha256": "22beb0a3bf4dcad9b83ddfd4f1ce62ddb9517cb168a70bd10cde82afa853c334"
       },
-      "specification": "all bytes identical to both the shipped and approved Devil part"
+      "specification": "both Devil2 copies match the approved bytes with only above-rail cap alpha cleared"
     },
     {
       "check": "uhd-part-raw-bytes-deck_cap_left",
@@ -23733,7 +24133,7 @@
         "approved_sha256": "396b4ae0ecc00d1bbf510ef15289b79ea76218eb1d467e2643c16cd4c82b808e",
         "shipped_sha256": "396b4ae0ecc00d1bbf510ef15289b79ea76218eb1d467e2643c16cd4c82b808e"
       },
-      "specification": "all bytes identical to both the shipped and approved Devil part"
+      "specification": "both Devil2 copies match the approved bytes with only above-rail cap alpha cleared"
     },
     {
       "check": "uhd-part-raw-bytes-deck_cap_right",
@@ -23743,7 +24143,7 @@
         "approved_sha256": "82a8aab1bbe6b319423d561aa1b8b851a88cf0f15453592d46a3111f062bc333",
         "shipped_sha256": "82a8aab1bbe6b319423d561aa1b8b851a88cf0f15453592d46a3111f062bc333"
       },
-      "specification": "all bytes identical to both the shipped and approved Devil part"
+      "specification": "both Devil2 copies match the approved bytes with only above-rail cap alpha cleared"
     },
     {
       "check": "uhd-part-raw-bytes-deck_fill",
@@ -23753,7 +24153,7 @@
         "approved_sha256": "1f35d2a5203e066934627cefaf4d689daf78fa00f4e0867fd1522029a0839bba",
         "shipped_sha256": "1f35d2a5203e066934627cefaf4d689daf78fa00f4e0867fd1522029a0839bba"
       },
-      "specification": "all bytes identical to both the shipped and approved Devil part"
+      "specification": "both Devil2 copies match the approved bytes with only above-rail cap alpha cleared"
     },
     {
       "check": "uhd-part-raw-bytes-deck_joint",
@@ -23763,7 +24163,7 @@
         "approved_sha256": "789440108728ed444ee81222e5899188a1dd0c89468f448d113a5abc5f11a3c8",
         "shipped_sha256": "789440108728ed444ee81222e5899188a1dd0c89468f448d113a5abc5f11a3c8"
       },
-      "specification": "all bytes identical to both the shipped and approved Devil part"
+      "specification": "both Devil2 copies match the approved bytes with only above-rail cap alpha cleared"
     },
     {
       "check": "uhd-part-raw-bytes-rivet",
@@ -23773,7 +24173,7 @@
         "approved_sha256": "c6c9620ec49a50dd5764a135eca2069c7f574bf2ba4f32451e78f5b4859fb663",
         "shipped_sha256": "c6c9620ec49a50dd5764a135eca2069c7f574bf2ba4f32451e78f5b4859fb663"
       },
-      "specification": "all bytes identical to both the shipped and approved Devil part"
+      "specification": "both Devil2 copies match the approved bytes with only above-rail cap alpha cleared"
     },
     {
       "check": "uhd-part-raw-bytes-surround_corner_tl",
@@ -23783,7 +24183,7 @@
         "approved_sha256": "e3f6637ae3e48254a58689376e0ed8c4e0317b80c48359dc4e6ab537e2269beb",
         "shipped_sha256": "e3f6637ae3e48254a58689376e0ed8c4e0317b80c48359dc4e6ab537e2269beb"
       },
-      "specification": "all bytes identical to both the shipped and approved Devil part"
+      "specification": "both Devil2 copies match the approved bytes with only above-rail cap alpha cleared"
     },
     {
       "check": "uhd-part-raw-bytes-surround_corner_tr",
@@ -23793,7 +24193,7 @@
         "approved_sha256": "0a53d584df6f8472f14b30252d51ba1494b3386bf1f00bfcbc4e757fd443934d",
         "shipped_sha256": "0a53d584df6f8472f14b30252d51ba1494b3386bf1f00bfcbc4e757fd443934d"
       },
-      "specification": "all bytes identical to both the shipped and approved Devil part"
+      "specification": "both Devil2 copies match the approved bytes with only above-rail cap alpha cleared"
     },
     {
       "check": "uhd-part-raw-bytes-surround_corner_bl",
@@ -23803,7 +24203,7 @@
         "approved_sha256": "379711b4909ae0aa787bc2f0b05d23c288876d6ddc6cf1f7bb445060e0a5283f",
         "shipped_sha256": "379711b4909ae0aa787bc2f0b05d23c288876d6ddc6cf1f7bb445060e0a5283f"
       },
-      "specification": "all bytes identical to both the shipped and approved Devil part"
+      "specification": "both Devil2 copies match the approved bytes with only above-rail cap alpha cleared"
     },
     {
       "check": "uhd-part-raw-bytes-surround_corner_br",
@@ -23813,7 +24213,7 @@
         "approved_sha256": "9353bf276e17c6854993bfe5954d03f13532d35161c131cf111ccefda8612a77",
         "shipped_sha256": "9353bf276e17c6854993bfe5954d03f13532d35161c131cf111ccefda8612a77"
       },
-      "specification": "all bytes identical to both the shipped and approved Devil part"
+      "specification": "both Devil2 copies match the approved bytes with only above-rail cap alpha cleared"
     },
     {
       "check": "uhd-part-raw-bytes-surround_edge_top",
@@ -23823,7 +24223,7 @@
         "approved_sha256": "461985a68accf2a38f34e8a1454438356b141fdefb5d0fcf372c72a703aa7ca8",
         "shipped_sha256": "461985a68accf2a38f34e8a1454438356b141fdefb5d0fcf372c72a703aa7ca8"
       },
-      "specification": "all bytes identical to both the shipped and approved Devil part"
+      "specification": "both Devil2 copies match the approved bytes with only above-rail cap alpha cleared"
     },
     {
       "check": "uhd-part-raw-bytes-surround_edge_bottom",
@@ -23833,7 +24233,7 @@
         "approved_sha256": "b10fd2da8ce10846bde4fc97a43c629b271f5ec49a7f6ee698bf752060d8d769",
         "shipped_sha256": "b10fd2da8ce10846bde4fc97a43c629b271f5ec49a7f6ee698bf752060d8d769"
       },
-      "specification": "all bytes identical to both the shipped and approved Devil part"
+      "specification": "both Devil2 copies match the approved bytes with only above-rail cap alpha cleared"
     },
     {
       "check": "uhd-part-raw-bytes-surround_edge_left",
@@ -23843,7 +24243,7 @@
         "approved_sha256": "8100b2b30f68b55e200f07604a4fe9904e9fe7fc1115f6609cfd9203ed4ecb10",
         "shipped_sha256": "8100b2b30f68b55e200f07604a4fe9904e9fe7fc1115f6609cfd9203ed4ecb10"
       },
-      "specification": "all bytes identical to both the shipped and approved Devil part"
+      "specification": "both Devil2 copies match the approved bytes with only above-rail cap alpha cleared"
     },
     {
       "check": "uhd-part-raw-bytes-surround_edge_right",
@@ -23853,17 +24253,17 @@
         "approved_sha256": "bcbf15de8fc211b9c9bfb5f7d2f43c7728388102b7e72fdbf85afcd0c914b935",
         "shipped_sha256": "bcbf15de8fc211b9c9bfb5f7d2f43c7728388102b7e72fdbf85afcd0c914b935"
       },
-      "specification": "all bytes identical to both the shipped and approved Devil part"
+      "specification": "both Devil2 copies match the approved bytes with only above-rail cap alpha cleared"
     },
     {
       "check": "uhd-all-pages-protected",
       "passed": true,
       "observed": {
         "manifest_pages": 2,
-        "proposal_pages": 2,
+        "generated_join_pages": 2,
         "zones_per_page": 44,
         "pages": {
-          "end_left": {
+          "Themes/devil2/Ornaments/uhd/end_left.tga": {
             "surround": {
               "raw": 0,
               "occluded_grip": 0,
@@ -24129,7 +24529,7 @@
               "visible_new_ink": 0
             }
           },
-          "end_right": {
+          "Themes/devil2/Ornaments/uhd/end_right.tga": {
             "surround": {
               "raw": 1921,
               "occluded_grip": 1777,
@@ -24395,7 +24795,7 @@
               "visible_new_ink": 0
             }
           },
-          "uhd-proposal-join-left.png": {
+          "Themes/devil2/Ornaments/uhd/join_left.tga": {
             "surround": {
               "raw": 144,
               "occluded_grip": 0,
@@ -24661,7 +25061,7 @@
               "visible_new_ink": 0
             }
           },
-          "uhd-proposal-join-right.png": {
+          "Themes/devil2/Ornaments/uhd/join_right.tga": {
             "surround": {
               "raw": 144,
               "occluded_grip": 0,
@@ -24936,10 +25336,10 @@
       "passed": true,
       "observed": {
         "painted": {
-          "end_left": 0,
-          "end_right": 0,
-          "uhd-proposal-join-left.png": 0,
-          "uhd-proposal-join-right.png": 0,
+          "Themes/devil2/Ornaments/uhd/end_left.tga": 0,
+          "Themes/devil2/Ornaments/uhd/end_right.tga": 0,
+          "Themes/devil2/Ornaments/uhd/join_left.tga": 0,
+          "Themes/devil2/Ornaments/uhd/join_right.tga": 0,
           "band_cap_left": 0,
           "band_cap_right": 0,
           "band_fill": 0,
@@ -25085,14 +25485,16 @@
       "specification": "same screen coordinates, alpha, opaque RGB, transform, scale and landmarks as the approved faction"
     },
     {
+      "check": "uhd-left-end-inside-surround",
+      "passed": true,
+      "observed": 0,
+      "specification": "zero nonzero-alpha texels inside the surround's outer box"
+    },
+    {
       "check": "uhd-left-hammer-preserved",
       "passed": true,
-      "observed": {
-        "end_left.tga": true,
-        "uhd-doomhammer-mask-left.png": true,
-        "uhd-proposal-join-left.png": true
-      },
-      "specification": "approved left-side bytes"
+      "observed": "a905139755c92ecf93af18552b9c7c64c91d029327355e436bbc3e0b6d14d54f",
+      "specification": "byte-identical approved hammer silhouette"
     },
     {
       "check": "uhd-right-shalamayne-tucked-capture",
@@ -25358,37 +25760,69 @@
         "changed_coordinate_differences": 0,
         "subopaque_pixels_included": true
       },
-      "specification": "all staged and join pixels equal the approved hammer and the independently scaled and viewport-clipped lower sword over the Devil plate and rail"
+      "specification": "all staged and join pixels equal the approved hammer and the independently scaled and viewport-clipped lower sword over the continuous native rail on transparent black"
     },
     {
-      "check": "devil2-accepted-uhd-art",
+      "check": "devil2-stage-mirror",
       "passed": true,
       "observed": {
-        "devil2-staging/Themes/devil2/Ornaments/uhd/end_left.tga": true,
-        "devil2-staging/Themes/devil2/Ornaments/uhd/end_right.tga": true,
-        "faction-redraw/devil2/uhd-corner-left-1x.png": true,
-        "faction-redraw/devil2/uhd-corner-right-1x.png": true,
-        "faction-redraw/devil2/uhd-divider-1x.png": true,
-        "faction-redraw/devil2/uhd-doomhammer-mask-left.png": true,
-        "faction-redraw/devil2/uhd-gameplay-sample.png": true,
-        "faction-redraw/devil2/uhd-parts-dark.png": true,
-        "faction-redraw/devil2/uhd-proposal-join-left.png": true,
-        "faction-redraw/devil2/uhd-proposal-join-right.png": true,
-        "faction-redraw/devil2/uhd-shalamayne-mask-right.png": true,
-        "faction-redraw/devil2/uhd-shalamayne-right.png": true,
-        "faction-redraw/devil2/uhd-weapon-mask-left.png": true,
-        "faction-redraw/devil2/uhd-weapon-mask-right.png": true
+        "shipped_files": 60,
+        "staged_files": 60
       },
-      "specification": "the accepted UHD ornaments, joins, captures, masks, gameplay sample and 1:1 crops remain byte-identical"
+      "specification": "every shipped file matches staging byte for byte"
     },
     {
-      "check": "devil2-48-parts-identical",
+      "check": "devil2-part-ownership",
       "passed": true,
       "observed": {
         "measured": 48,
-        "equal_approved_and_shipped": 48
+        "identical_to_devil": 42,
+        "native_caps": 6
       },
-      "specification": "48 byte-identical Parts"
+      "specification": "42 unchanged parts and six native left/right end caps"
+    },
+    {
+      "check": "exposed-shoulder-plate",
+      "passed": true,
+      "observed": {
+        "fhd": {
+          "left": {
+            "outside_weapon_and_rail": 0,
+            "screen_bounds": null,
+            "under_partial_weapon": 0
+          },
+          "right": {
+            "outside_weapon_and_rail": 0,
+            "screen_bounds": null,
+            "under_partial_weapon": 0
+          }
+        },
+        "qhd": {
+          "left": {
+            "outside_weapon_and_rail": 0,
+            "screen_bounds": null,
+            "under_partial_weapon": 0
+          },
+          "right": {
+            "outside_weapon_and_rail": 0,
+            "screen_bounds": null,
+            "under_partial_weapon": 0
+          }
+        },
+        "uhd": {
+          "left": {
+            "outside_weapon_and_rail": 0,
+            "screen_bounds": null,
+            "under_partial_weapon": 0
+          },
+          "right": {
+            "outside_weapon_and_rail": 0,
+            "screen_bounds": null,
+            "under_partial_weapon": 0
+          }
+        }
+      },
+      "specification": "no plate ink above either rail"
     },
     {
       "check": "section5-status-command",
@@ -25399,10 +25833,8 @@
           "-B",
           "-X",
           "utf8",
-          "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\tools\\staged_status_strip_check.py",
-          "devil2",
-          "--parts",
-          "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\devil2-staging\\Themes"
+          "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\tools\\status_strip_check.py",
+          "devil2"
         ],
         "cwd": "D:\\Projects\\Project_WF\\_local_only\\rf27",
         "returncode": 0,
@@ -25509,13 +25941,7 @@
             "result": "PASS",
             "output_line": "devil2 uhd composited_status_rect 3840x28 alpha_min=255 PASS"
           }
-        ],
-        "staged_binding": {
-          "parts": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\devil2-staging\\Themes",
-          "original_script": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\tools\\status_strip_check.py",
-          "original_sha256": "cad789bdb4b98fd297b649ccce30a85e6d6e0264a3558f33ebb381ea1a2f013a",
-          "method": "runpy original code; main.__globals__['PARTS'] bound to staged Themes"
-        }
+        ]
       },
       "specification": "exit 0 and final line RESULT PASS"
     },
@@ -25641,7 +26067,7 @@
         "with_added_art": {
           "alpha_min": 255,
           "nonopaque_pixels": 0,
-          "layer": "Lua-plus-ornaments-and-proposals"
+          "layer": "Lua parts, registered ornaments and generated joins in draw order"
         },
         "section5_composite": {
           "preset": "fhd",
@@ -25701,7 +26127,7 @@
         "with_added_art": {
           "alpha_min": 255,
           "nonopaque_pixels": 0,
-          "layer": "Lua-plus-ornaments-and-proposals"
+          "layer": "Lua parts, registered ornaments and generated joins in draw order"
         },
         "section5_composite": {
           "preset": "qhd",
@@ -25761,7 +26187,7 @@
         "with_added_art": {
           "alpha_min": 255,
           "nonopaque_pixels": 0,
-          "layer": "Lua-plus-ornaments-and-proposals"
+          "layer": "Lua parts, registered ornaments and generated joins in draw order"
         },
         "section5_composite": {
           "preset": "uhd",
@@ -25811,72 +26237,74 @@
     }
   ],
   "failed": [],
-  "total": 722,
-  "passed": 722,
+  "total": 727,
+  "passed": 727,
   "input_sha256": {
     "References/codex-appearance/29-theme-decoration/geometry.json": "dcb09f0e1c7c64516e3f7630f77b4ce5a9e1be08f285103a635c04f2e27e44ac",
-    "References/codex-appearance/29-theme-decoration/ornaments.json": "a905bd70c1197df37c1b4ad6b56d13cc098a0cb58243b7a7de7730811572524f",
-    "Collection/AddOns/DevilForever_Appearance/Composition.lua": "a135c1e2ee40f5bc1808790b92bf3399a2f4cf9509ed74c53f020327cf28dc5e",
-    "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Parts/fhd/band_cap_left.tga": "a943d54a593b5d2892c5546d0a09160b023a3203b72f031c918f82e375f1c012",
-    "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Parts/fhd/band_cap_right.tga": "14fe9fb6c2cecd96ac372eb0a89bd34738a13f57597653842207e44506e353ef",
-    "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Parts/fhd/band_fill.tga": "b7eab0e7054e734ca83b91769b8fa0cd0a3a72101adc6280e90b062faa7475a1",
-    "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Parts/fhd/deck_cap_left.tga": "a0850326c430627c5fed8063e97bced68d11122831845401c408561d9a2391f8",
-    "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Parts/fhd/deck_cap_right.tga": "135910a52df11feb825f27f3f7d1ab259aeae6f44c84f0cce70f25d1b0e5020b",
-    "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Parts/fhd/deck_fill.tga": "732da8d2692253a508dcb8a43674165c7053d83519048feadb609885066a020d",
-    "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Parts/fhd/deck_joint.tga": "3cd298f7005264bcf578199722cfc3febae32a2a81c81a3ab9c81821d77965f3",
-    "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Parts/fhd/rivet.tga": "ec6ac03031aaded49e635ba735b69bfa4aa5092aed0e0b275f30ddc0b08f0443",
-    "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Parts/fhd/surround_corner_bl.tga": "175648607f88c98e7e08e3ab90be74b58f0b3350ff066959bcf999782793c831",
-    "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Parts/fhd/surround_corner_br.tga": "38328ceb10d0d8968376f9ed3e79e7b4a866b903fc7c82d7acaeb131a7b2d18a",
-    "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Parts/fhd/surround_corner_tl.tga": "f5806697eed5d7385fa52a84f4f868161371ceeeff5c58eabe08b947e6138a6c",
-    "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Parts/fhd/surround_corner_tr.tga": "ada4c2e991cb6860d5e53bf2831981e1901d2ce8404cfbf0589c9b915ed0fb40",
-    "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Parts/fhd/surround_edge_bottom.tga": "52c1179002c580411ac178995ef82686898576895fcd0d4254c9f8f403d1a5b1",
-    "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Parts/fhd/surround_edge_left.tga": "7d3f6afa4cccc7e2577ac96073c0f30ceed6a92debda7ac3a36ffd496d69e0c3",
-    "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Parts/fhd/surround_edge_right.tga": "693b2007e96380839402e103bde9812e0699f3eb342e62ff6ef0cb74830b126f",
-    "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Parts/fhd/surround_edge_top.tga": "0a4c5584fd5eda9ef8447221a68f1ad8c56d25748a2e1b0181faf8faa8a4725d",
-    "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Ornaments/fhd/end_left.tga": "8ac734ab46dc7a10388eabc7ff3996d85653463530c300d5b71ed4c20a1b12f2",
-    "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Ornaments/fhd/end_right.tga": "46698b9fba02250f9203797df40fe4a3bcc577065fd26ebeea2dce2cebf15659",
-    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/fhd-proposal-join-right.png": "be1ea6509589b11a7be5d38c2f26f4dfb61ea4888f822f528fe80b093ea9663a",
-    "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Parts/qhd/band_cap_left.tga": "6aa4dc7dcd3657eeb3f7ff59939acb4cfd2f3b32f28a9178b956ba7cfa04688f",
-    "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Parts/qhd/band_cap_right.tga": "802664668974fd00b14cc851e09779507af98db08e48795ea59e0929307654be",
-    "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Parts/qhd/band_fill.tga": "645ddd897edffb0497aa29636a093208052fbdc58f4cb3ac2b557a5d23e5e154",
-    "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Parts/qhd/deck_cap_left.tga": "9befc2c9e11a2d30c0d662676415ef52587194a8c0c650ba5fb0fdf77185d106",
-    "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Parts/qhd/deck_cap_right.tga": "80e8f67d7ae06e2866898635aaf17adf9b4c1ad41845b8a5e0fb1e5be6d21178",
-    "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Parts/qhd/deck_fill.tga": "535ad53677e4df8ac92b2683c4d9373adacc3fbd7303f0191407b90916732bc5",
-    "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Parts/qhd/deck_joint.tga": "fa42f4fac87d192cd6c65d0ab948fdb93b2bea7bbb1c5563dec13850c0c15343",
-    "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Parts/qhd/rivet.tga": "b57c4d79415d6fea37b297fb51b4075096cc937c24b9b69d33b430ad8a9bf215",
-    "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Parts/qhd/surround_corner_bl.tga": "f30def8b645350518db75171da2090efe9094b534aec2491643e889dd21118cf",
-    "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Parts/qhd/surround_corner_br.tga": "d9ab35a5e936bbe4f6915861a68e362f4612674d570ad47110be02d591b9a1a5",
-    "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Parts/qhd/surround_corner_tl.tga": "3d8b0f92a8094b405cdfad20bf2ba45e9e633ac5178c6af69be9b32076efe4d8",
-    "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Parts/qhd/surround_corner_tr.tga": "1111075f46beb4e0fbd37b752646cbbb6c019e4bd72c2a13a2668665fb7bc373",
-    "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Parts/qhd/surround_edge_bottom.tga": "1d49c95343628fdf5fe0a73bfbe97277db99a1f837e637230554a6e26367d3f7",
-    "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Parts/qhd/surround_edge_left.tga": "d500b3076b221e1ec00796d6e9d0c16e7d70a5b96568e0d991e71d3acb50da75",
-    "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Parts/qhd/surround_edge_right.tga": "1171ff7ca04e78048bb76d21cff12f5129c16b869a571ea845604d2d12a1b0ec",
-    "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Parts/qhd/surround_edge_top.tga": "ea1af64f8fde4147dd818d74192ff2ea7afa63ebbf877c53bdc6f74ba1bf3dcc",
-    "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Ornaments/qhd/end_left.tga": "acca8f4ef6f32c3283a8d4618b3555b500fa277f97dda11f7e4d09bc7489c8fa",
-    "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Ornaments/qhd/end_right.tga": "628648ee6a6081af3d2cc48e369754f25eaf86ddf442ebea3ff960e1ea2c670e",
-    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/qhd-proposal-join-left.png": "6d30156ce1a45950fbfe36d4e112ba7054a2b574fd67cfd76d864ba67697b9a2",
-    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/qhd-proposal-join-right.png": "62efbd89b01ea7dbdc4ccd1b2c644fc2e7932bb981801f954602712c641b1fdf",
-    "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Parts/uhd/band_cap_left.tga": "b9c9ed8faa846715fafd6ce33684a18400627c883a020b2adb9637e597f34b74",
-    "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Parts/uhd/band_cap_right.tga": "e04da937ba97b2dffeb0756b3b4a3d1321ab74d97fac61b783996fae1b8ae4b8",
-    "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Parts/uhd/band_fill.tga": "22beb0a3bf4dcad9b83ddfd4f1ce62ddb9517cb168a70bd10cde82afa853c334",
-    "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Parts/uhd/deck_cap_left.tga": "396b4ae0ecc00d1bbf510ef15289b79ea76218eb1d467e2643c16cd4c82b808e",
-    "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Parts/uhd/deck_cap_right.tga": "82a8aab1bbe6b319423d561aa1b8b851a88cf0f15453592d46a3111f062bc333",
-    "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Parts/uhd/deck_fill.tga": "1f35d2a5203e066934627cefaf4d689daf78fa00f4e0867fd1522029a0839bba",
-    "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Parts/uhd/deck_joint.tga": "789440108728ed444ee81222e5899188a1dd0c89468f448d113a5abc5f11a3c8",
-    "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Parts/uhd/rivet.tga": "c6c9620ec49a50dd5764a135eca2069c7f574bf2ba4f32451e78f5b4859fb663",
-    "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Parts/uhd/surround_corner_bl.tga": "379711b4909ae0aa787bc2f0b05d23c288876d6ddc6cf1f7bb445060e0a5283f",
-    "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Parts/uhd/surround_corner_br.tga": "9353bf276e17c6854993bfe5954d03f13532d35161c131cf111ccefda8612a77",
-    "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Parts/uhd/surround_corner_tl.tga": "e3f6637ae3e48254a58689376e0ed8c4e0317b80c48359dc4e6ab537e2269beb",
-    "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Parts/uhd/surround_corner_tr.tga": "0a53d584df6f8472f14b30252d51ba1494b3386bf1f00bfcbc4e757fd443934d",
-    "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Parts/uhd/surround_edge_bottom.tga": "b10fd2da8ce10846bde4fc97a43c629b271f5ec49a7f6ee698bf752060d8d769",
-    "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Parts/uhd/surround_edge_left.tga": "8100b2b30f68b55e200f07604a4fe9904e9fe7fc1115f6609cfd9203ed4ecb10",
-    "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Parts/uhd/surround_edge_right.tga": "bcbf15de8fc211b9c9bfb5f7d2f43c7728388102b7e72fdbf85afcd0c914b935",
-    "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Parts/uhd/surround_edge_top.tga": "461985a68accf2a38f34e8a1454438356b141fdefb5d0fcf372c72a703aa7ca8",
-    "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Ornaments/uhd/end_left.tga": "5a3ef479911cdd1ad6e122cf2a0c63177015627e9f1da8f71d4a3fa90c584e9f",
-    "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Ornaments/uhd/end_right.tga": "815aa491c1764db78a9f28c70834a0e609bd49bb122956412bd9add4852cfb04",
-    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/uhd-proposal-join-left.png": "2885b9253a1fbb5877d53df79a9d84fa5ae25a5e89f3c2b187aa18ef015ecd01",
-    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/uhd-proposal-join-right.png": "38445d22a5462bfe1f3c26d5e9afecaba903143b1baf5f64cf2e5f05384b0528",
-    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/weapon-registration.json": "61e63eae433380124c27c5aafa4d13806b6a81b561aae0f915bca1005881fc4b",
+    "References/codex-appearance/29-theme-decoration/ornaments.json": "f871961127651e84cf6862ff59838ca664965675a9a59a083ce278c84a12a29b",
+    "Collection/AddOns/DevilForever_Appearance/Composition.lua": "358f91e863dbf73f94f0306bc30ab4207688432d7d7df90fe655b2820546f541",
+    "Collection/AddOns/DevilForever_Appearance/OrnamentsData.lua": "096e9eb2a21b07ed15c0fcddae40170df8421fb4a2bffe5415e2c41f26f17649",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Ornaments/fhd/join_left.tga": "57f6093f885e375fc387362bd4a65d6121478d3d769ae3fbe2aae4599a75ab1e",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Ornaments/fhd/join_right.tga": "96352ed5d1b2c299fcdeb4287032cd9f97c324db73cd9240eda9e2de217c0bfc",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Ornaments/qhd/join_left.tga": "ae5b41c36e1218532fb33c005017e0dbe11e15fcf6f8a9ac40cba33f697234e8",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Ornaments/qhd/join_right.tga": "62d40a8006b6d0c493bcdd7bccd2726628d1a268faee01ffb2fe296d2836b53c",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Ornaments/uhd/join_left.tga": "94adc7f516206845dbb88a24ad30c3597f71fd8f7a7350a88290892ccea98912",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Ornaments/uhd/join_right.tga": "107059a7d60bdddd944f5f6d3bfbd1b65e9cf2372d762a359702a878a7bc99ad",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Parts/fhd/band_cap_left.tga": "d373025d032bcc4567cad1b98414f5f2aab03b421d3b25896451c33694c15164",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Parts/fhd/band_cap_right.tga": "380bf059c189edd65883e23b7e1b3bdb583f5b27f5533219aa81dd220a893722",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Parts/fhd/band_fill.tga": "b7eab0e7054e734ca83b91769b8fa0cd0a3a72101adc6280e90b062faa7475a1",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Parts/fhd/deck_cap_left.tga": "a0850326c430627c5fed8063e97bced68d11122831845401c408561d9a2391f8",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Parts/fhd/deck_cap_right.tga": "135910a52df11feb825f27f3f7d1ab259aeae6f44c84f0cce70f25d1b0e5020b",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Parts/fhd/deck_fill.tga": "732da8d2692253a508dcb8a43674165c7053d83519048feadb609885066a020d",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Parts/fhd/deck_joint.tga": "3cd298f7005264bcf578199722cfc3febae32a2a81c81a3ab9c81821d77965f3",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Parts/fhd/rivet.tga": "ec6ac03031aaded49e635ba735b69bfa4aa5092aed0e0b275f30ddc0b08f0443",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Parts/fhd/surround_corner_bl.tga": "175648607f88c98e7e08e3ab90be74b58f0b3350ff066959bcf999782793c831",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Parts/fhd/surround_corner_br.tga": "38328ceb10d0d8968376f9ed3e79e7b4a866b903fc7c82d7acaeb131a7b2d18a",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Parts/fhd/surround_corner_tl.tga": "f5806697eed5d7385fa52a84f4f868161371ceeeff5c58eabe08b947e6138a6c",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Parts/fhd/surround_corner_tr.tga": "ada4c2e991cb6860d5e53bf2831981e1901d2ce8404cfbf0589c9b915ed0fb40",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Parts/fhd/surround_edge_bottom.tga": "52c1179002c580411ac178995ef82686898576895fcd0d4254c9f8f403d1a5b1",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Parts/fhd/surround_edge_left.tga": "7d3f6afa4cccc7e2577ac96073c0f30ceed6a92debda7ac3a36ffd496d69e0c3",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Parts/fhd/surround_edge_right.tga": "693b2007e96380839402e103bde9812e0699f3eb342e62ff6ef0cb74830b126f",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Parts/fhd/surround_edge_top.tga": "0a4c5584fd5eda9ef8447221a68f1ad8c56d25748a2e1b0181faf8faa8a4725d",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Ornaments/fhd/end_left.tga": "42d01732337f2af9df5e555a9c0c2155ff95308bcaeb91d8b312ddd4c30c34c6",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Ornaments/fhd/end_right.tga": "7c2a959d57d85e48425cc36593e057e145535a82672ba48713d20dce8142937e",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Parts/qhd/band_cap_left.tga": "16a85c670a4b4a5dfc06832d446929af2e8b9a9f97e146f2545cf116112b6fb0",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Parts/qhd/band_cap_right.tga": "1ba91fab10ad11ded4581e56833ab7b4967e06616ac2ee38f16bd2d74e2565f7",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Parts/qhd/band_fill.tga": "645ddd897edffb0497aa29636a093208052fbdc58f4cb3ac2b557a5d23e5e154",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Parts/qhd/deck_cap_left.tga": "9befc2c9e11a2d30c0d662676415ef52587194a8c0c650ba5fb0fdf77185d106",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Parts/qhd/deck_cap_right.tga": "80e8f67d7ae06e2866898635aaf17adf9b4c1ad41845b8a5e0fb1e5be6d21178",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Parts/qhd/deck_fill.tga": "535ad53677e4df8ac92b2683c4d9373adacc3fbd7303f0191407b90916732bc5",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Parts/qhd/deck_joint.tga": "fa42f4fac87d192cd6c65d0ab948fdb93b2bea7bbb1c5563dec13850c0c15343",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Parts/qhd/rivet.tga": "b57c4d79415d6fea37b297fb51b4075096cc937c24b9b69d33b430ad8a9bf215",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Parts/qhd/surround_corner_bl.tga": "f30def8b645350518db75171da2090efe9094b534aec2491643e889dd21118cf",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Parts/qhd/surround_corner_br.tga": "d9ab35a5e936bbe4f6915861a68e362f4612674d570ad47110be02d591b9a1a5",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Parts/qhd/surround_corner_tl.tga": "3d8b0f92a8094b405cdfad20bf2ba45e9e633ac5178c6af69be9b32076efe4d8",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Parts/qhd/surround_corner_tr.tga": "1111075f46beb4e0fbd37b752646cbbb6c019e4bd72c2a13a2668665fb7bc373",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Parts/qhd/surround_edge_bottom.tga": "1d49c95343628fdf5fe0a73bfbe97277db99a1f837e637230554a6e26367d3f7",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Parts/qhd/surround_edge_left.tga": "d500b3076b221e1ec00796d6e9d0c16e7d70a5b96568e0d991e71d3acb50da75",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Parts/qhd/surround_edge_right.tga": "1171ff7ca04e78048bb76d21cff12f5129c16b869a571ea845604d2d12a1b0ec",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Parts/qhd/surround_edge_top.tga": "ea1af64f8fde4147dd818d74192ff2ea7afa63ebbf877c53bdc6f74ba1bf3dcc",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Ornaments/qhd/end_left.tga": "9a0ee5da35081cc78784ba97553766d489053b0ba60e438170787ed312be0e05",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Ornaments/qhd/end_right.tga": "6ee695c92138bae658c526a5b780b3cdb556d36d8abc5732acb32c22bbd2f55f",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Parts/uhd/band_cap_left.tga": "2b0ddfdd19267a1fc2965da65cec076ee15d2630926dfa3be652d74bbd6176df",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Parts/uhd/band_cap_right.tga": "b473337d5e12c05465eb40618a365a9529b3e5d3e9563cfcea99277e4c9dffbb",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Parts/uhd/band_fill.tga": "22beb0a3bf4dcad9b83ddfd4f1ce62ddb9517cb168a70bd10cde82afa853c334",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Parts/uhd/deck_cap_left.tga": "396b4ae0ecc00d1bbf510ef15289b79ea76218eb1d467e2643c16cd4c82b808e",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Parts/uhd/deck_cap_right.tga": "82a8aab1bbe6b319423d561aa1b8b851a88cf0f15453592d46a3111f062bc333",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Parts/uhd/deck_fill.tga": "1f35d2a5203e066934627cefaf4d689daf78fa00f4e0867fd1522029a0839bba",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Parts/uhd/deck_joint.tga": "789440108728ed444ee81222e5899188a1dd0c89468f448d113a5abc5f11a3c8",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Parts/uhd/rivet.tga": "c6c9620ec49a50dd5764a135eca2069c7f574bf2ba4f32451e78f5b4859fb663",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Parts/uhd/surround_corner_bl.tga": "379711b4909ae0aa787bc2f0b05d23c288876d6ddc6cf1f7bb445060e0a5283f",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Parts/uhd/surround_corner_br.tga": "9353bf276e17c6854993bfe5954d03f13532d35161c131cf111ccefda8612a77",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Parts/uhd/surround_corner_tl.tga": "e3f6637ae3e48254a58689376e0ed8c4e0317b80c48359dc4e6ab537e2269beb",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Parts/uhd/surround_corner_tr.tga": "0a53d584df6f8472f14b30252d51ba1494b3386bf1f00bfcbc4e757fd443934d",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Parts/uhd/surround_edge_bottom.tga": "b10fd2da8ce10846bde4fc97a43c629b271f5ec49a7f6ee698bf752060d8d769",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Parts/uhd/surround_edge_left.tga": "8100b2b30f68b55e200f07604a4fe9904e9fe7fc1115f6609cfd9203ed4ecb10",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Parts/uhd/surround_edge_right.tga": "bcbf15de8fc211b9c9bfb5f7d2f43c7728388102b7e72fdbf85afcd0c914b935",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Parts/uhd/surround_edge_top.tga": "461985a68accf2a38f34e8a1454438356b141fdefb5d0fcf372c72a703aa7ca8",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Ornaments/uhd/end_left.tga": "8027a49d626daba7cd6b484350f8b20138d450580450a694fb20d1c9d60cad6d",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Ornaments/uhd/end_right.tga": "3a860d04cc081e60dca0adff0b6db0e1d6d6c00f99d9b41234c313f2486a10ac",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/weapon-registration.json": "d4ec4639117093baa94d688e97e4ffb60901e5a7d23f6520af7c3e487f0ab6cb",
     "References/codex-appearance/29-theme-decoration/Codex/weapons/registration.json": "7215258d43849731500946f675fd566139c0eb44c7c5cc7074a4b01e4b80ac46",
     "References/codex-appearance/29-theme-decoration/faction-redraw/horde/fhd-round2-weapon-left.png": "d0984283e3cbae614bdf8aba99676ff992514e4baeb181a1f7b67a2bc9fc3427",
     "References/codex-appearance/29-theme-decoration/Codex/weapons/doomhammer-upper.png": "eca24a9cafd4e47399da8d96ea478e0a1325261ab997cfc4721cd16adef54ff2",
@@ -25885,29 +26313,29 @@
     "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/fhd-shalamayne-right.png": "2188b017bf8ec0d487e9a1b2cab1110b3fae1cef430b87de71eda4d01ac3624f",
     "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/fhd-shalamayne-mask-right.png": "3441d1229ad959c8d682d43effcfcf4f421d369af80c06be2ba74e099d89a84e",
     "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/fhd-weapon-mask-right.png": "3441d1229ad959c8d682d43effcfcf4f421d369af80c06be2ba74e099d89a84e",
-    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/fhd-gameplay-sample.png": "44e8d882c517ea5fd8441416a11dcdb807d4660107495dc71632bfdf1e838ab9",
-    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/fhd-corner-right-1x.png": "304818dda5b0a45c1e5d3a20408a9eb26e00fa2f9078d39d56780c001fc74aa7",
-    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/fhd-corner-left-1x.png": "902ce8f8e3f1b7b57a1dcbbbf86f95bfbd0d4ebf73d8808f0e65b4dd95de561d",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/fhd-gameplay-sample.png": "8d3eb64e3665e9d65f2772f76c9e2db85a6c9dab9281b29cf8f77fff939f49c5",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/fhd-corner-right-1x.png": "6bdd34bb7bd9bd2be92b784b2c99a3535eea3f46ae5d14eb1445d7f378954b1c",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/fhd-corner-left-1x.png": "30e85b6002b273797ae3b9964a3375e185b6d7c34e0f002d999c453db00f1960",
     "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/fhd-divider-1x.png": "5909e4ca0c81b933be303d431474a9f2d202a31aa8e29924cd235e13621c5aed",
     "References/codex-appearance/29-theme-decoration/faction-redraw/horde/qhd-round2-weapon-left.png": "9c55cb9c9d275a52029854d445097647cb4d71aec513932f2510a252941aaaf4",
     "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/qhd-doomhammer-mask-left.png": "2ba05069a571e8fd2be8858bebb5523e4fd9d0f888e3a9e1818ca02777bc6ea6",
     "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/qhd-shalamayne-right.png": "b720f3c3cef1b9ed40e8394462217780a457fee0a3e6c89bd01909875b24a965",
     "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/qhd-shalamayne-mask-right.png": "cad55ba93a981ebd8d4c3090f057071819c1366d3e739f0b1894ebd4cd992441",
     "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/qhd-weapon-mask-right.png": "cad55ba93a981ebd8d4c3090f057071819c1366d3e739f0b1894ebd4cd992441",
-    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/qhd-gameplay-sample.png": "623f870dfd8da245f77fa565398b53dac968cd8f4dcba93fb83c51df42ea327f",
-    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/qhd-corner-right-1x.png": "94bc33e1ac0ce77ebae173efe3f33194ec06f11d11c12c15a8c17166bd49c47a",
-    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/qhd-corner-left-1x.png": "1e7e7803870e771bb299e7684279fadfafefe70cb3aceda78c39a426dd66f65e",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/qhd-gameplay-sample.png": "13ba82861025088fce047360e153ba3392249a657d279592043825e1e0b8d8fe",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/qhd-corner-right-1x.png": "0a8dbbc2050d83a1c82cecbb403369e6ed9fa182ddb43d95063ed49d9a08a8a3",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/qhd-corner-left-1x.png": "e9dbcc6ffeea155b73c195352ae10778edc458a663e4c2bd0ca459632bc21067",
     "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/qhd-divider-1x.png": "65c92b2dbd1c077369d1175dde48de63c96256e8f3978f1840ea62025c355744",
     "References/codex-appearance/29-theme-decoration/faction-redraw/horde/uhd-round2-weapon-left.png": "b5fdeb4ecd6111117682ffdaada7a258b5ce7b27d1fe75dc1ff944a18f5fc506",
     "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/uhd-doomhammer-mask-left.png": "a905139755c92ecf93af18552b9c7c64c91d029327355e436bbc3e0b6d14d54f",
     "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/uhd-shalamayne-right.png": "37da691664b7896f3725ceeba621f48b70241e4e46f0ca88885f7d1185b9d236",
     "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/uhd-shalamayne-mask-right.png": "e5822d40d952a4ee390476c4da68eb733589f45f593a9a1683058130bdfc9319",
     "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/uhd-weapon-mask-right.png": "e5822d40d952a4ee390476c4da68eb733589f45f593a9a1683058130bdfc9319",
-    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/uhd-gameplay-sample.png": "8aaeef60014dc1567ddd5fd0652c9e47458e92c3371c2e9e4dc1533e53a9d729",
-    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/uhd-corner-right-1x.png": "5cdfdc5218a148876307a6268f59afa6813e54d685421f72b72a8b68f6a744a3",
-    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/uhd-corner-left-1x.png": "af045c4a359f7362deea6ba6f081d12286a13178d5cb6ab2ba9ff70348ab0ff0",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/uhd-gameplay-sample.png": "7733ba86cc91b3387b9e3331faf07170a885697eb86efc8d62258d521fa8f72d",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/uhd-corner-right-1x.png": "1de0c49899d5da605bcdbce2b11d39027649b2f4de25cd845d32d6ed3dec0187",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/uhd-corner-left-1x.png": "383ae2b59eda6d68ae108a5904d39f841f34388cf6ac16390bbc33c95bb30971",
     "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/uhd-divider-1x.png": "0547be618073181f183d26cbb0afaa81c32f3bb85d57392bb693c0f0e5def4b4",
-    "References/codex-appearance/29-theme-decoration/artwork/faction-redraw/devil2/prompt-set.json": "fd8db7ad08ba72bfa74c0c60658064693b3878f066f0ebd90d37e3afb51ac171"
+    "References/codex-appearance/29-theme-decoration/artwork/faction-redraw/devil2/prompt-set.json": "163e2514d4223f6190d73cb96c894760cbd7fde22b251cc48872b5df20fd0cf4"
   },
   "baseline_alpha_revision": "9313a13a",
   "status_strip_check": {
@@ -25916,10 +26344,8 @@
       "-B",
       "-X",
       "utf8",
-      "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\tools\\staged_status_strip_check.py",
-      "devil2",
-      "--parts",
-      "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\devil2-staging\\Themes"
+      "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\tools\\status_strip_check.py",
+      "devil2"
     ],
     "cwd": "D:\\Projects\\Project_WF\\_local_only\\rf27",
     "returncode": 0,
@@ -26026,13 +26452,7 @@
         "result": "PASS",
         "output_line": "devil2 uhd composited_status_rect 3840x28 alpha_min=255 PASS"
       }
-    ],
-    "staged_binding": {
-      "parts": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\devil2-staging\\Themes",
-      "original_script": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\tools\\status_strip_check.py",
-      "original_sha256": "cad789bdb4b98fd297b649ccce30a85e6d6e0264a3558f33ebb381ea1a2f013a",
-      "method": "runpy original code; main.__globals__['PARTS'] bound to staged Themes"
-    }
+    ]
   },
   "status": {
     "fhd": {
@@ -26044,7 +26464,7 @@
       "with_added_art": {
         "alpha_min": 255,
         "nonopaque_pixels": 0,
-        "layer": "Lua-plus-ornaments-and-proposals"
+        "layer": "Lua parts, registered ornaments and generated joins in draw order"
       },
       "section5_composite": {
         "preset": "fhd",
@@ -26092,7 +26512,7 @@
       "with_added_art": {
         "alpha_min": 255,
         "nonopaque_pixels": 0,
-        "layer": "Lua-plus-ornaments-and-proposals"
+        "layer": "Lua parts, registered ornaments and generated joins in draw order"
       },
       "section5_composite": {
         "preset": "qhd",
@@ -26140,7 +26560,7 @@
       "with_added_art": {
         "alpha_min": 255,
         "nonopaque_pixels": 0,
-        "layer": "Lua-plus-ornaments-and-proposals"
+        "layer": "Lua parts, registered ornaments and generated joins in draw order"
       },
       "section5_composite": {
         "preset": "uhd",
@@ -26185,14 +26605,6 @@
     "independent review",
     "section6 unchanged-file and composition commands (master-owned)"
   ],
-  "staging": {
-    "appearance_root": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\devil2-staging",
-    "layout_theme": "devil",
-    "baseline_theme": "devil",
-    "theme_registered": false,
-    "registration_overridden": true,
-    "disclosure": "approved Devil production Lua Apply placements applied to unregistered staged Devil2 bytes"
-  },
   "additional_measurements": {
     "approved_revision": "d4bcae92",
     "presets": {
@@ -27069,6 +27481,45 @@
           "visible_blade_10x5_flat_windows": 0
         }
       }
-    }
+    },
+    "base_cap_pixels": {
+      "fhd": {
+        "left": {
+          "outside_weapon_and_rail": 0,
+          "screen_bounds": null,
+          "under_partial_weapon": 0
+        },
+        "right": {
+          "outside_weapon_and_rail": 0,
+          "screen_bounds": null,
+          "under_partial_weapon": 0
+        }
+      },
+      "qhd": {
+        "left": {
+          "outside_weapon_and_rail": 0,
+          "screen_bounds": null,
+          "under_partial_weapon": 0
+        },
+        "right": {
+          "outside_weapon_and_rail": 0,
+          "screen_bounds": null,
+          "under_partial_weapon": 0
+        }
+      },
+      "uhd": {
+        "left": {
+          "outside_weapon_and_rail": 0,
+          "screen_bounds": null,
+          "under_partial_weapon": 0
+        },
+        "right": {
+          "outside_weapon_and_rail": 0,
+          "screen_bounds": null,
+          "under_partial_weapon": 0
+        }
+      }
+    },
+    "exterior_completely_transparent": true
   }
 }

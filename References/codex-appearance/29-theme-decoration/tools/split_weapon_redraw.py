@@ -1,13 +1,13 @@
 """Pack ImageGen-painted shoulders and the registered lengthwise weapon cut-outs."""
 import hashlib
 import json
+import subprocess
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageColor
 
 import native_redraw as native
-from native_paint import Atlas
-from chat_top_rail import horizontal_corners, rounded_extension
+from alliance_band import APPROVED as ALLIANCE_REVISION, FRAME_PARTS, SOURCE as ALLIANCE_BAND, redraw_frame, register_frame_pages
 
 WEAPONS = native.HERE / "Codex/weapons"
 WEAPON_NAMES = {"horde":"doomhammer", "alliance":"shalamayne"}
@@ -46,11 +46,11 @@ def load_weapon(theme, split_axis="longitudinal"):
 
 
 def oriented_half(name, side):
+    if name == "shalamayne":
+        right = read_rgba(WEAPONS/"shalamayne-r301-lower.png").transpose(Image.Transpose.FLIP_TOP_BOTTOM)
+        return right.transpose(Image.Transpose.FLIP_LEFT_RIGHT) if side=="left" else right
     key = "upper" if side=="left" else "lower"
     source = read_rgba(WEAPONS/f"{name}-{key}.png")
-    if name=="shalamayne":
-        op = Image.Transpose.FLIP_LEFT_RIGHT if side=="left" else Image.Transpose.FLIP_TOP_BOTTOM
-        return source.transpose(op)
     return source if side=="left" else source.transpose(Image.Transpose.ROTATE_180)
 
 
@@ -73,38 +73,30 @@ def fit_sword_pair(whole, preset):
     angle, cut = registry["level_angle_degrees"], registry["cut_y"]
     if level.tobytes() != whole.rotate(angle, Image.Resampling.BICUBIC, expand=True).tobytes():
         raise ValueError("The registered levelled cut-out differs from the original capture")
-    sources = (upper.transpose(Image.Transpose.FLIP_LEFT_RIGHT), lower.transpose(Image.Transpose.FLIP_TOP_BOTTOM))
-
-    # Sample both cut faces on the same quarter-pixel grid. This retains the
-    # antialiased pommel on the contact column without cropping its soft fringe.
-    sample_y = -.25
-    def sized(scale):
-        transform = (1/scale, 0, 0, 0, 1/scale, sample_y/scale)
-        return [im.transform(tuple(round(n*scale) for n in im.size), Image.Transform.AFFINE,
-                             transform, Image.Resampling.BICUBIC) for im in sources]
-
-    uhd = native.GEOM["uhd"]
-    span = int(uhd["desired_surround_outer"][0])
-    visible = level.getchannel("A").getbbox()
-    nominal_width = span*level.width/(visible[2]-visible[0])
-    origin = round(nominal_width * 16)
-    for width16 in sorted(range(origin-32, origin+33), key=lambda w: abs(w/16-nominal_width)):
-        uhd_scale = width16 / (16*level.width)
-        contacts = []
-        for side, im in zip(("left", "right"), sized(uhd_scale)):
-            alpha = np.asarray(im)[:, :, 3]
-            x0, _, x1, _ = im.getchannel("A").getbbox()
-            contacts.append(x1-x0 == span and alpha[:, x1-1 if side=="left" else x0].max() >= 200)
-        if all(contacts):
-            break
-    else:
-        raise ValueError("Both intact sword tips must reach the screen edge at the same UHD scale")
-    scale = uhd_scale*native.GEOM[preset]["screen"][1]/uhd["screen"][1]
-    proof = dict(reference="complete UHD pommel-to-blade span", uhd_scale=uhd_scale,
+    if (upper.tobytes() != level.crop((0, 0, level.width, cut)).tobytes()
+            or lower.tobytes() != level.crop((0, cut, level.width, level.height)).tobytes()):
+        raise ValueError("The registered cuts do not match the levelled capture")
+    record_path = (native.output_for("alliance")/"round2-sources.json").relative_to(native.ROOT).as_posix()
+    approved = json.loads(subprocess.check_output(["git", "-C", str(native.ROOT), "show",
+                                                  ALLIANCE_REVISION+":"+record_path]))
+    reference = next(r["weapon"] for r in approved if r["preset"] == preset)
+    from shipped_ornament_samples import extension
+    uhd=native.GEOM["uhd"]
+    thickness=extension("alliance").get("surround",{}).get("uhd",uhd["border"])
+    width=int(uhd["desired_surround_inner"][0]-thickness)
+    original_width=int(uhd["desired_surround_outer"][0])
+    uhd_scale = reference["uhd_scale"]*width/original_width
+    scale=uhd_scale*native.GEOM[preset]["screen"][1]/uhd["screen"][1]
+    sample_y=reference["scale_sample_offset_y"]
+    source = lower.transpose(Image.Transpose.FLIP_TOP_BOTTOM)
+    size = tuple(round(n*scale) for n in source.size)
+    right = source.transform(size, Image.Transform.AFFINE, (1/scale, 0, 0, 0, 1/scale, sample_y/scale),
+                             Image.Resampling.BICUBIC)
+    proof = dict(reference="complete UHD pommel-to-blade span", uhd_scale=uhd_scale,uhd_span_px=width,
                  level_angle_degrees=angle, level_size=list(level.size), level_grip_cut_y=cut,
                  scale_sample_offset_y=sample_y, sampling="bicubic rotation and isotropic bicubic scaling")
     proof["registered_level_cutouts"] = {key:dict(file=r["file"], sha256=r["sha256"]) for key,r in cutouts.items()}
-    return sized(scale), scale, proof
+    return (right.transpose(Image.Transpose.FLIP_LEFT_RIGHT), right), scale, proof
 
 
 def hammer_band(image, side):
@@ -151,9 +143,9 @@ def fit_band_pair(whole, target):
     raise ValueError(f"No shared isotropic hammer scale places both band edges {target} px above the rail")
 
 
-def mounted_weapon(theme, preset):
+def mounted_weapon(theme, preset, outer=None):
     g = native.GEOM[preset]
-    x1, y1, x2, y2 = map(int, g["desired_surround_outer"])
+    x1, y1, x2, y2 = map(int, g["desired_surround_outer"] if outer is None else outer)
     width = g["screen"][0]
     rail, split = g["ribbon"][1], g["surface_bounds"]["split"]
     whole, proof = load_weapon(theme)
@@ -165,6 +157,7 @@ def mounted_weapon(theme, preset):
     else:
         pieces, scale, sword_record = fit_sword_pair(whole, preset)
         proof.update(sword_record)
+        proof["copies_per_half"] = {"upper": 0, "lower": 2}
         solid = [np.nonzero(np.asarray(piece)[:, :, 3] >= 200)[1] for piece in pieces]
         inner_edges = [int(solid[0].max())+1, int(solid[1].min())]
     world_top = min(y1, rail-max(piece.height for piece in pieces))
@@ -185,9 +178,9 @@ def mounted_weapon(theme, preset):
             # The side jamb occludes the central boss. Only the cap wraps above the border.
             occlusion = (x1-start, y1-world_top, stop-start, split-world_top) if left else (0, y1-world_top, x2-start, split-world_top)
             layer.paste((0, 0, 0, 0), occlusion)
-        positions[side] = dict(source_half="upper" if left else "lower",
+        positions[side] = dict(source_half="upper" if theme=="horde" and left else "lower",
                                transform=(("identity" if left else "rotate-180") if theme=="horde" else
-                                          ("flip-left-right" if left else "flip-top-bottom")),
+                                          ("flip-top-bottom then mirror native pixels left-right" if left else "flip-top-bottom")),
                                world_xy=[wx, wy], native_half_size=list(piece.size), uniform_scale=scale,
                                scaled_alpha_bounds=list(bounds), mount_xy=[start,world_top],
                                cut_face="bottom", cut_face_y=rail, full_alpha30_height=alpha_measure(piece)["height"])
@@ -214,7 +207,10 @@ def register_mounts(theme, preset, pack, corners, proof):
         end, padded = native.packed_ornament(theme,preset,"end_"+side,
                                              canvas.crop((cut,0,cut+limit,height)),
                                              [0 if side=="left" else -limit,wy-split])
-        pack["entries"] = [end if e["anchor"]==end["anchor"] else e for e in pack["entries"]]
+        if any(e["anchor"] == end["anchor"] for e in pack["entries"]):
+            pack["entries"] = [end if e["anchor"]==end["anchor"] else e for e in pack["entries"]]
+        else:
+            pack["entries"].append(end)
         pack["ornaments"][end["anchor"]] = padded
         if span > limit:
             start, stop = (limit, span) if side=="left" else (0, span-limit)
@@ -238,16 +234,43 @@ def bare_corners(preset):
 
 
 def pack_alliance(preset, chat):
-    material = Atlas(native.atlas_path("alliance",preset),preset,cells=("left","right"))
-    pack = native.pack_imagegen_preset("alliance",preset,chat,atlas=material,corners=bare_corners(preset))
-    swords, proof = mounted_weapon("alliance",preset)
-    for side, image in swords.items():
-        pack["proposals"][f"{preset}-round2-weapon-{side}.png"] = image
-    pack["record"]["method"] = "original-Shalamayne-on-preserved-rail"
-    horizontal_corners(pack["parts"], native.GEOM[preset])
-    corners = {side:rounded_extension(image, proof["native_placements"][side]["mount_xy"], native.GEOM[preset],
-                                      pack["parts"]["surround_edge_bottom"]) for side,image in swords.items()}
-    return register_mounts("alliance",preset,pack,corners,proof)
+    from alliance_band import NAVY_CROP, GLASS_ALPHA, body_end, raised_step, ship_parts
+    from shipped_ornament_samples import extension
+    declaration=extension("alliance")
+    g=native.GEOM[preset]
+    t=declaration["surround"][preset]
+    l,y,r,b=map(int,g["desired_surround_inner"])
+    outer=[l-t,y-t,r+t,b+t]
+    names=native.runtime.hud_parts.load_parts()["shipped"]["alliance"][preset]
+    parts={name:native.baseline_image("alliance",preset,name,ALLIANCE_REVISION)
+           for name in names if name not in declaration["parts"]}
+    frame=redraw_frame(parts,preset)
+    ship_parts(preset,parts,t,outer)
+    frame.update(native_chat_alpha=GLASS_ALPHA,requested_chat_alpha=GLASS_ALPHA,
+                 navy_crop=list(NAVY_CROP),glass_parts=list(declaration["parts"]),
+                 thickness_px=t,surround_outer=outer,textInset=declaration["textInset"][preset])
+    record=dict(preset=preset,source=ALLIANCE_BAND.relative_to(native.ROOT).as_posix(),
+                source_sha256=hashlib.sha256(ALLIANCE_BAND.read_bytes()).hexdigest(),
+                preserved_product_revision=ALLIANCE_REVISION,chat_frame=frame,
+                method="Original casting and unmodified navy RGB cut into shipped Parts and Ornaments")
+    pack=dict(parts=parts,entries=[],ornaments={},proposals={},redrawn_parts=(*FRAME_PARTS,*declaration["parts"]),
+              record=record)
+    swords,proof=mounted_weapon("alliance",preset,outer)
+    rail,split=g["ribbon"][1],g["surface_bounds"]["split"]
+    corners={}
+    for side,sword in swords.items():
+        x,y=proof["native_placements"][side]["mount_xy"]
+        pack["proposals"][f"{preset}-round2-weapon-{side}.png"]=sword
+        body=body_end(side,sword.width,y,outer[1],rail,split)
+        body.alpha_composite(sword)
+        corners[side]=body
+    pack=register_frame_pages(preset,register_mounts("alliance",preset,pack,corners,proof))
+    step,(x,y)=raised_step(preset,t,outer)
+    entry,page=native.packed_ornament("alliance",preset,"raised_step",step,[x-g["joints"][0],y-split])
+    entry.update(anchor="divider1_top",layer="above_surround")
+    pack["entries"].append(entry)
+    pack["ornaments"]["raised_step"]=page
+    return pack
 
 
 def pack_split_preset(theme,preset,chat):

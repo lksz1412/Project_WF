@@ -1,7 +1,8 @@
-"""Stage the approved Devil plate with the registered Horde and Alliance weapon pixels."""
+"""Ship Devil2's captured weapons and rail, with the shoulder plate removed from its end caps."""
 import hashlib
 import json
 import subprocess
+import sys
 
 import numpy as np
 from PIL import Image
@@ -13,8 +14,6 @@ HERE, ROOT = native.HERE, native.ROOT
 REVISION = "d4bcae92"
 STAGE = HERE / "devil2-staging"
 OUT = HERE / "faction-redraw/devil2"
-DONORS = {"left": ("horde", "6c1ea488", "doomhammer", "doomhammer-upper.png"),
-          "right": ("alliance", "247b0ca8", "shalamayne", "shalamayne-r301-lower.png")}
 
 
 def committed(path, revision):
@@ -27,8 +26,8 @@ def read_image(path):
         return image.convert("RGBA")
 
 
-def faction_mount(preset, side):
-    theme, revision, name, source = DONORS[side]
+def hammer_mount(preset):
+    theme, revision, name, source, side = "horde", "6c1ea488", "doomhammer", "doomhammer-upper.png", "left"
     folder = native.output_for(theme)
     image_path = folder/f"{preset}-round2-weapon-{side}.png"
     record_path = folder/"round2-sources.json"
@@ -46,19 +45,50 @@ def faction_mount(preset, side):
     return name, read_image(image_path), facts
 
 
-def devil_plate(preset, entries, joins):
+def sword_mount(preset):
+    g = native.GEOM[preset]
+    width, height = g["screen"]
+    outer = int(g["desired_surround_outer"][2])
+    seat = g["ribbon"][1]
+    cut = json.loads((HERE/"Codex/weapons/registration.json").read_bytes())["weapons"]["shalamayne"]["r301"]["cutouts"]["lower"]
+    path = HERE/"Codex/weapons"/cut["file"]
+    raw = read_image(path).transpose(Image.Transpose.FLIP_TOP_BOTTOM)
+    if hashlib.sha256(path.read_bytes()).hexdigest() != cut["sha256"]:
+        raise ValueError("Lower Shalamayne cut differs from the registered capture")
+    bounds = raw.getchannel("A").getbbox()
+    grip_end = 110
+    uhd = native.GEOM["uhd"]
+    uhd_scale = (uhd["screen"][0]-uhd["desired_surround_outer"][2])/(bounds[2]-grip_end)
+    scale = uhd_scale * height / uhd["screen"][1]
+    subject = raw.crop(bounds)
+    size = tuple(round(n*scale) for n in subject.size)
+    weapon = subject.resize(size, Image.Resampling.LANCZOS)
+    if weapon.getchannel("A").getbbox() != (0, 0, *size):
+        raise ValueError("Native sword has an empty margin at a registered landmark")
+    x, y = outer-round((grip_end-bounds[0])*scale), seat-weapon.height
+    hook_x = x+round((grip_end-bounds[0])*scale)
+    if hook_x != outer or x >= outer:
+        raise ValueError(f"{preset}: incomplete grip registration")
+    filename = f"{preset}-shalamayne-right.png"
+    native.save_image(OUT/filename, weapon)
+    facts = dict(source=path.name, sha256=cut["sha256"], source_half="lower", transform="flip-top-bottom",
+                 flipped_alpha_bounds=list(bounds), source_hook_x=grip_end, uniform_scale=scale,
+                 world_xy=[x,y], mount_xy=[x,y], native_half_size=list(size), native_layer=filename,
+                 cut_face="bottom", cut_face_y=seat, first_guard_x=hook_x, tip_x=width-1, tucked_width=outer-x,
+                 height_proportional_scale=scale, source_tip_world_x=x+size[0]-1,
+                 clipped_width_px=max(0,x+size[0]-width),
+                 clipped_alpha_texels=int(np.count_nonzero(np.asarray(weapon)[:,width-x:,3])),
+                 scale_constraint="approved UHD scale multiplied by physical height/2160; clip only at the screen edge")
+    return "shalamayne", weapon, facts
+
+
+def rail_layer(preset):
     g = native.GEOM[preset]
     width = g["screen"][0]
     top, split = g["surface_bounds"]["top"], g["surface_bounds"]["split"]
     left, _, right, bottom = map(int, g["desired_surround_outer"])
     b = g["border"]
     plate = Image.new("RGBA", (width, split-top))
-    for entry in entries:
-        x, y = native.product_position(entry, g)
-        art = read_image(native.runtime.APPEARANCE/entry["file"])
-        plate.alpha_composite(art.crop((0, 0, entry["width"], entry["height"])), (x, y-top))
-    for join in joins:
-        plate.alpha_composite(read_image(HERE/"devil-redraw"/join["file"]), (join["x"], join["y"]-top))
     tile = read_image(native.runtime.APPEARANCE/f"Themes/devil/Parts/{preset}/surround_edge_bottom.tga")
     plate = extend(plate, (0, top), g, tile)
     for x in (left, right-b):
@@ -81,15 +111,34 @@ def stage_mount(preset, side, plate, weapon, facts):
         start, stop = 0, max(left+g["border"], x+weapon.width)
     else:
         start, stop = min(right-g["border"], x), full.width
-    limit = min(stop-start, native.LIMITS[preset])
+    limit = min(stop-start, native.LIMITS[preset]) if side == "left" else stop-start
     end_x = start if side == "left" else stop-limit
     end = full.crop((end_x, upper-top, end_x+limit, split-top))
+    # The continuous left mitre goes on its own gated patch where the end page contains the corner.
+    separate_lip = side=="left" and stop-start <= limit
+    if separate_lip:
+        b = g["border"]
+        bottom = int(g["desired_surround_outer"][3])
+        end.paste((0,0,0,0),(left-end_x,bottom-b-upper,left+b-end_x,bottom-upper))
     entry, padded = native.packed_ornament("devil2", preset, "end_"+side, end,
                                            [0 if side == "left" else -limit, upper-split])
-    native.write(STAGE/entry["file"], native.runtime.hud_parts.tga_bytes(padded))
+    if side == "right":
+        entry["layer"] = "below_surround_and_buttons"
+    native.write(native.runtime.APPEARANCE/entry["file"], native.runtime.hud_parts.tga_bytes(padded))
     joins = []
-    if stop-start > limit:
-        lo, hi = (start+limit, stop) if side == "left" else (start, stop-limit)
+    if side == "right" or separate_lip:
+        # This opaque rail patch belongs to the foreground at the old mitred
+        # corner. Its first row is below the sword's last visible pixel.
+        b = g["border"]
+        bottom = int(g["desired_surround_outer"][3])
+        corner_x = right-b if side=="right" else left
+        filename = f"{preset}-proposal-join-{side}.png"
+        join = plate.crop((corner_x, bottom-b-top, corner_x+b, bottom-top))
+        native.save_image(OUT/filename, join)
+        joins.append(dict(file=filename, side=side, x=corner_x, y=bottom-b, width=b, height=b,
+                          layer="foreground_rail"))
+    elif stop-start > limit:
+        lo, hi = start+limit, stop
         filename = f"{preset}-proposal-join-{side}.png"
         join = full.crop((lo, upper-top, hi, split-top))
         native.save_image(OUT/filename, join)
@@ -103,8 +152,7 @@ def build():
     devil = json.loads(committed(manifest_path, REVISION))["themes"]["devil"]
     if manifest["themes"]["devil"] != devil:
         raise ValueError("The shipped Devil ornament placement differs from its approved revision")
-    records = json.loads((HERE/"devil-redraw/sources.json").read_bytes())
-    proof = dict(approved_revision=REVISION, layout_theme="devil", staged_parts={}, presets={}, proposals={})
+    proof = dict(approved_revision=REVISION, layout_theme="devil2", staged_parts={}, presets={}, proposals={})
     entries = {}
     for preset, g in native.GEOM.items():
         folder = native.runtime.APPEARANCE/f"Themes/devil/Parts/{preset}"
@@ -115,13 +163,20 @@ def build():
             raw = committed(part, REVISION)
             if raw != part.read_bytes():
                 raise ValueError(f"Approved Devil part differs: {part}")
-            native.write(STAGE/f"Themes/devil2/Parts/{preset}"/part.name, raw)
+            target = native.runtime.APPEARANCE/f"Themes/devil2/Parts/{preset}"/part.name
+            if part.stem in ("band_cap_left", "band_cap_right"):
+                pixels = np.array(read_image(part))
+                rail = g["ribbon"][1] - g["surface_bounds"]["top"]
+                pixels[:rail, :, 3] = 0
+                raw = native.runtime.hud_parts.tga_bytes(Image.fromarray(pixels))
+                native.write(target, raw)
+            elif target.read_bytes() != raw:
+                raise ValueError(f"Devil2 Part is no longer byte-identical to the approved Devil Part: {part}")
             proof["staged_parts"][f"{preset}/{part.name}"] = hashlib.sha256(raw).hexdigest()
-        joins = next(r["proposals"] for r in records if r["preset"] == preset)
-        plate = devil_plate(preset, devil[preset], joins)
+        plate = rail_layer(preset)
         entries[preset], proof["presets"][preset], proof["proposals"][preset] = [], {}, []
-        for side in DONORS:
-            name, weapon, facts = faction_mount(preset, side)
+        for side, mount in (("left", hammer_mount), ("right", sword_mount)):
+            name, weapon, facts = mount(preset)
             entry, joins_out, mask = stage_mount(preset, side, plate, weapon, facts)
             entries[preset].append(entry)
             proof["proposals"][preset].extend(joins_out)
@@ -133,10 +188,13 @@ def build():
     native.write_json(OUT/"weapon-registration.json", proof)
     manifest["themes"]["devil2"] = entries
     native.write_json(manifest_path, manifest)
-    background = native.capture(native.CAPTURE)
-    for preset in native.GEOM:
-        native.previews("devil2", preset, entries[preset], OUT, background, appearance_root=STAGE, layout_theme="devil")
-    print("STAGED devil2 parts=48 captured_faction_mounts=6")
+    subprocess.run([sys.executable,"-I",str(ROOT/"Collection/tools/ornaments_data.py"),"--themes","devil2"],check=True)
+    tree = native.runtime.APPEARANCE/"Themes/devil2"
+    for file in tree.rglob("*.tga"):
+        native.write(STAGE/"Themes/devil2"/file.relative_to(tree), file.read_bytes())
+    from shipped_ornament_samples import render
+    render("devil2")
+    print("Shipped devil2 weapons and rail; mirrored native parts and all generated joins.")
 
 
 if __name__ == "__main__":

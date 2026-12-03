@@ -1,0 +1,204 @@
+{
+  "layout": "Current Composition:Apply and shipped OrnamentsData table; visible textures cropped at native UV",
+  "gameplay_capture_sha256": "06c06919c26519ff9ccee68ee8c6635923cb2077204f6c55624a96aba9e386d0",
+  "presets": {
+    "fhd": {
+      "screen": [
+        1920,
+        1080
+      ],
+      "crop_top": 736,
+      "actual_lua_pages": [
+        {
+          "file": "Themes/devil2/Ornaments/fhd/end_left.tga",
+          "x": 0,
+          "y": 765,
+          "width": 71,
+          "height": 95,
+          "sublevel": 0,
+          "below": true
+        },
+        {
+          "file": "Themes/devil2/Ornaments/fhd/end_right.tga",
+          "x": 1825,
+          "y": 796,
+          "width": 95,
+          "height": 64,
+          "sublevel": 0,
+          "below": true
+        },
+        {
+          "file": "Themes/devil2/Ornaments/fhd/join_left.tga",
+          "x": 55,
+          "y": 850,
+          "width": 6,
+          "height": 6,
+          "sublevel": 0,
+          "below": false
+        },
+        {
+          "file": "Themes/devil2/Ornaments/fhd/join_right.tga",
+          "x": 1859,
+          "y": 850,
+          "width": 6,
+          "height": 6,
+          "sublevel": 0,
+          "below": false
+        }
+      ],
+      "crops": {
+        "corner-left-1x": [
+          0,
+          23,
+          127,
+          160
+        ],
+        "corner-right-1x": [
+          1793,
+          23,
+          1920,
+          160
+        ],
+        "divider-1x": [
+          396,
+          114,
+          480,
+          338
+        ]
+      },
+      "native_sample_rgb_sha256": "4b6b26974ac84aa43492fc244ce78fac0609519267a6cd3027271ed2008739e3"
+    },
+    "qhd": {
+      "screen": [
+        2560,
+        1440
+      ],
+      "crop_top": 1042,
+      "actual_lua_pages": [
+        {
+          "file": "Themes/devil2/Ornaments/qhd/end_left.tga",
+          "x": 0,
+          "y": 1074,
+          "width": 214,
+          "height": 112,
+          "sublevel": 0,
+          "below": true
+        },
+        {
+          "file": "Themes/devil2/Ornaments/qhd/end_right.tga",
+          "x": 2277,
+          "y": 1110,
+          "width": 283,
+          "height": 76,
+          "sublevel": 0,
+          "below": true
+        },
+        {
+          "file": "Themes/devil2/Ornaments/qhd/join_left.tga",
+          "x": 214,
+          "y": 1074,
+          "width": 34,
+          "height": 112,
+          "sublevel": 0,
+          "below": false
+        },
+        {
+          "file": "Themes/devil2/Ornaments/qhd/join_right.tga",
+          "x": 2323,
+          "y": 1174,
+          "width": 8,
+          "height": 8,
+          "sublevel": 0,
+          "below": false
+        }
+      ],
+      "crops": {
+        "corner-left-1x": [
+          0,
+          24,
+          325,
+          192
+        ],
+        "corner-right-1x": [
+          2235,
+          24,
+          2560,
+          192
+        ],
+        "divider-1x": [
+          563,
+          132,
+          675,
+          392
+        ]
+      },
+      "native_sample_rgb_sha256": "ed7b232f807f143c0711462a3377cc3756d1427110de4ab86a3495cbcecbc1be"
+    },
+    "uhd": {
+      "screen": [
+        3840,
+        2160
+      ],
+      "crop_top": 1616,
+      "actual_lua_pages": [
+        {
+          "file": "Themes/devil2/Ornaments/uhd/end_left.tga",
+          "x": 0,
+          "y": 1660,
+          "width": 320,
+          "height": 160,
+          "sublevel": 0,
+          "below": true
+        },
+        {
+          "file": "Themes/devil2/Ornaments/uhd/end_right.tga",
+          "x": 3326,
+          "y": 1712,
+          "width": 514,
+          "height": 108,
+          "sublevel": 0,
+          "below": true
+        },
+        {
+          "file": "Themes/devil2/Ornaments/uhd/join_left.tga",
+          "x": 320,
+          "y": 1660,
+          "width": 140,
+          "height": 160,
+          "sublevel": 0,
+          "below": false
+        },
+        {
+          "file": "Themes/devil2/Ornaments/uhd/join_right.tga",
+          "x": 3395,
+          "y": 1804,
+          "width": 12,
+          "height": 12,
+          "sublevel": 0,
+          "below": false
+        }
+      ],
+      "crops": {
+        "corner-left-1x": [
+          0,
+          32,
+          577,
+          276
+        ],
+        "corner-right-1x": [
+          3263,
+          32,
+          3840,
+          276
+        ],
+        "divider-1x": [
+          870,
+          188,
+          1038,
+          536
+        ]
+      },
+      "native_sample_rgb_sha256": "d9641332e543c9ca208f8e3a5101bef4dba728c7216bd75cacd281c086d41bc8"
+    }
+  }
+}

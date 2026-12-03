@@ -1,5 +1,10 @@
 # 도미노스에서 채팅 윗틀로 내려오는 테마 견본
 
+## 견본 도구 · 배포 부품 합성
+
+게임의 `Composition:Apply`가 표시한 부품·장식의 위치, 텍스처 좌표, 프레임과 표시 순서를 사용한다. horde·devil2·undead·dwarf의 수정 전 견본을 세 해상도에서 대조했다. 최종 배포 규칙(d22f2344)에서 11장은 RGB 차이 0픽셀이다. 수정 전 devil2 FHD는 x=55–60, y=850–855에서 35픽셀이 달랐다. 이전 견본은 좌측 장식을 마지막에 얹었고 게임은 그 위에 왼쪽 아래 둘레 모서리를 그린다. 35개 좌표 모두에서 이전 RGB는 장식과, 새 RGB는 둘레와 일치한다. R341 재단은 해당 레일만 전경 이음으로 옮겼다. 세 해상도의 좌우 끝과 칸막이 원배율 36장을 함께 보관했다. [측정값·이미지 해시·원배율 좌표](Codex/results/shipped-sample-parity/checks.json) · [견본과 원배율 그림](Codex/results/shipped-sample-parity)
+
+
 ## skyborne-horde · 2026-12-03
 
 붉은 목재 날개에 깊은 소용돌이를 새기고 홈 한 줄을 청록색으로 채웠다. 안쪽 끝에는 청동 덮개가, 바깥 끝에는 말린 나무 깃과 상아 장식이 보인다. 상태띠는 붉은 나무결 아래 가는 청동선과 청록선을 잇는다.
@@ -32,49 +37,36 @@
 
 **열린 물음 1개.** QHD 양쪽 15 px와 UHD 양쪽 113 px를 잇는 그림을 게임에 배치하는 작업은 Claude가 맡는다.
 
-## undead · 2026-12-03
+## undead · 검수 23:2x — undead
 
-QHD 양쪽 검은 돌 어깨에는 뾰족한 고딕 창을 하나씩 새겼다. QHD 스케치로 그린 창은 양쪽 15 px 연결부 바깥의 제품 끝 장식 안에서 온전히 보인다. 녹슨 철 리브 옆의 탁한 초록 물은 채팅창 위 돌턱에서 멈춘다. 상태띠는 검은 돌결 아래 가는 녹슨 철선으로 마감했다. [QHD 왼쪽 원배율](race-redraw/undead/qhd-registered-shoulder-left.png) · [QHD 오른쪽 원배율](race-redraw/undead/qhd-registered-shoulder-right.png) · [ImageGen 원화와 프롬프트](artwork/race-redraw/undead/prompt-set.json)
 
-코드 배치에 TGA 를 합성한 시뮬레이션이며 게임 갈무리가 아니다. [FHD](race-redraw/undead/fhd-gameplay-sample.png) · [QHD](race-redraw/undead/qhd-gameplay-sample.png) · [UHD](race-redraw/undead/uhd-gameplay-sample.png) · [왼쪽 코너](race-redraw/undead/uhd-corner-left-1x.png) · [오른쪽 코너](race-redraw/undead/uhd-corner-right-1x.png) · [칸막이](race-redraw/undead/uhd-divider-1x.png) · [UHD 기본 부품](race-redraw/undead/uhd-parts-dark.png)
+칸막이 머리 네 장의 윗부분은 서로 다른 원화에서 재단하고, 아래쪽 물길은 공용 기둥의 첫 노출 행에 맞췄다. 세 해상도 12개 접합부에서 경계 양쪽의 RGB 차이는 0픽셀이다. 기둥의 각 물줄기에서 머리 윗입술까지 초록 픽셀이 이어진다. 공용 기둥 세 장은 수정 전 해시와 일치한다.
 
-| 해상도 | 고정 알파 차이 | 보호 구역 겹침 | 상태띠 최소 알파 | 흰 글자 최소 명암비 | 몸통 완전 투명 | 둘레 접촉 왼쪽/오른쪽 · 제안 포함 | 제품 끝 장식만 |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| FHD | 0 px | 0 px | 255 | 11.66∶1 | 98.0461% | 44 / 44 px | 44 / 44 px |
-| QHD | 0 px | 0 px | 255 | 11.47∶1 | 91.2927% | 72 / 72 px | 0 / 0 px |
-| UHD | 0 px | 0 px | 255 | 11.96∶1 | 85.8944% | 104 / 104 px | 0 / 0 px |
+오른쪽 받침 판에는 손과 손 사이로 떨어지는 물줄기를 더했다. 완성 견본에서 검증한 독립 물줄기는 해상도마다 3개다. 그중 가장 짧은 연속 구간은 FHD 10, QHD 13, UHD 11픽셀이다. 네 머리와 전신 기둥을 각각 원배율로 볼 수 있다. 언데드 부품 규격 검사 문제 0건. 저장소 전체 검사에서는 얼라이언스의 미적용 확장이 남는다.
 
-둘레 틀 바닥 변에는 해상도별 원화에서 채취한 검은 돌 결을 넣었다. 양끝을 포함한 전폭에서 각 행의 중앙색과 채팅 윗테의 시작 높이는 02:56 검수판과 같다. 바로 아래 채팅 윗테는 256 px 폭에 서로 다른 돌 결을 써서 반복되는 밝은 점과 물결의 대비를 낮췄다. `band_fill`·`deck_fill`을 포함한 부품·장식·연결 그림 85장의 알파 차이는 0 px다.
+| 해상도 | 배포 부품 합성 | 1:1 확대 | 상태띠 흰 글자 최소 명암비 |
+|---|---|---|---:|
+| FHD | [전체](race-redraw/undead/fhd-gameplay-sample.png) | [왼쪽](race-redraw/undead/fhd-corner-left-1x.png) · [오른쪽](race-redraw/undead/fhd-corner-right-1x.png) · [기둥 1](race-redraw/undead/fhd-divider1-1x.png) · [기둥 2](race-redraw/undead/fhd-divider2-1x.png) · [기둥 3](race-redraw/undead/fhd-divider3-1x.png) · [기둥 4](race-redraw/undead/fhd-divider4-1x.png) | 11.64∶1 |
+| QHD | [전체](race-redraw/undead/qhd-gameplay-sample.png) | [왼쪽](race-redraw/undead/qhd-corner-left-1x.png) · [오른쪽](race-redraw/undead/qhd-corner-right-1x.png) · [기둥 1](race-redraw/undead/qhd-divider1-1x.png) · [기둥 2](race-redraw/undead/qhd-divider2-1x.png) · [기둥 3](race-redraw/undead/qhd-divider3-1x.png) · [기둥 4](race-redraw/undead/qhd-divider4-1x.png) | 11.47∶1 |
+| UHD | [전체](race-redraw/undead/uhd-gameplay-sample.png) | [왼쪽](race-redraw/undead/uhd-corner-left-1x.png) · [오른쪽](race-redraw/undead/uhd-corner-right-1x.png) · [기둥 1](race-redraw/undead/uhd-divider1-1x.png) · [기둥 2](race-redraw/undead/uhd-divider2-1x.png) · [기둥 3](race-redraw/undead/uhd-divider3-1x.png) · [기둥 4](race-redraw/undead/uhd-divider4-1x.png) | 11.88∶1 |
 
-전폭의 각 행에서 가로 좌표를 64로 나눈 나머지가 같은 픽셀끼리 밝기 중앙값을 구했다. 아래의 반복 대비는 이 중앙값 64개의 최댓값과 최솟값 차이이고, 진폭은 주기 64 px인 Fourier 성분의 크기다. 표에는 해당 행 중 최댓값을 적었다. 표준편차는 빨강·초록·파랑 채널 중 가장 큰 값이다. 원배율 그림은 위가 02:56 검수판, 아래가 수정판이다.
-
-| 해상도 | 둘레 행 y / 채팅 행 y | 채팅 반복 대비 전→후 | 채팅 64 px 진폭 전→후 | 둘레 64 px 진폭 전→후 | 둘레 행 표준편차 전→후 | 원배율 비교 |
-|---|---|---:|---:|---:|---:|---|
-| FHD | 850–855 / 856–865 | 93.68 → 2.00 | 9.00 → 0.08 | 0 → 0.14 | 0 → 1.31 | [FHD 1:1](race-redraw/undead/fhd-rails-1x.png) |
-| QHD | 1174–1181 / 1182–1193 | 76.90 → 1.50 | 9.05 → 0.05 | 0 → 0.18 | 0 → 1.49 | [QHD 1:1](race-redraw/undead/qhd-rails-1x.png) |
-| UHD | 1804–1815 / 1816–1831 | 63.38 → 2.00 | 6.92 → 0.06 | 0 → 0.19 | 0 → 1.53 | [UHD 1:1](race-redraw/undead/uhd-rails-1x.png) |
-
-FHD에서 지적된 860행의 x=34+64k와 861행의 x=31+64k는 각 행의 밝기 중앙값보다 각각 29.10, 56.48 높았다. 수정 뒤 두 위치 모두 중앙값보다 0.50 낮다. 둘레의 반복 대비는 세 해상도 모두 0에서 4로 바뀌었다.
-
-세 채팅창의 바탕은 RGBA(16, 18, 17, 92)다. UNDEAD 검사 770/770, 기본 부품 660장 오류 0개, 배치 시험 18/18·8/8. 양쪽 QHD 아치, 채팅 윗테 양끝과 칸막이 이음, 둘레 모서리, 상태띠의 256 px 반복 이음을 다시 확인했다. 문장 3장의 바이트가 기준판과 일치한다. [행별 밝기·이음새 측정](race-redraw/undead/checks.json) · [§6 명령과 결과](race-redraw/undead/section-6.json)
-
-**열린 물음 1개.** QHD 양쪽 15 px와 UHD 양쪽 113 px를 잇는 그림을 게임에 배치하는 작업은 Claude가 맡는다.
+배포 텍스처를 Lua 배치로 게임 배경에 합성했다. 세 해상도 상태띠의 전체 폭에서 최소 알파 255. 테마 검사 894/894. [픽셀 검사](race-redraw/undead/checks.json) · [공통 시험](race-redraw/undead/section-6.json) · [배치와 재단 좌표](race-redraw/undead/sample-sources.json) · [기본 부품](race-redraw/undead/uhd-parts-dark.png) · [작화 기록](artwork/race-redraw/undead/prompt-set.json)
 
 ## troll · 2026-12-03
 
-짙은 목재 단면에 교차 밧줄과 청록색 삼각 상감을 넣고, 굽은 상아 엄니를 화면 끝 쪽으로 눕혔다. 상태띠에는 나무결 위로 청록색과 붉은 흙빛의 낮은 지그재그 무늬가 흐른다.
+도미노스 옆의 목각 부두 가면은 위로 휜 상아 엄니와 깃털을 쓰고 있다. 눈과 입의 청록빛 연기, 구슬·뼈·작은 해골을 엮은 줄이 가면 주변에 보인다. 낮아지는 나무 받침에는 밧줄이 감겨 있고, 기둥에 쌓인 작은 얼굴 사이로 덩굴이 이어진다.
 
-코드 배치에 TGA 를 합성한 시뮬레이션이며 게임 갈무리가 아니다. [FHD](race-redraw/troll/fhd-gameplay-sample.png) · [QHD](race-redraw/troll/qhd-gameplay-sample.png) · [UHD](race-redraw/troll/uhd-gameplay-sample.png) · [왼쪽 코너](race-redraw/troll/uhd-corner-left-1x.png) · [오른쪽 코너](race-redraw/troll/uhd-corner-right-1x.png) · [칸막이](race-redraw/troll/uhd-divider-1x.png) · [UHD 기본 부품](race-redraw/troll/uhd-parts-dark.png)
+코드 배치에 TGA를 합성한 시뮬레이션이며 게임 갈무리가 아니다.
 
-| 해상도 | 고정 알파 차이 | 보호 구역 겹침 | 상태띠 최소 알파 | 흰 글자 최소 명암비 | 몸통 완전 투명 | 둘레 접촉 왼쪽/오른쪽 · 제안 포함 | 제품 끝 장식만 |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| FHD | 0 px | 0 px | 255 | 10.56∶1 | 98.0898% | 44 / 44 px | 44 / 44 px |
-| QHD | 0 px | 0 px | 255 | 12.26∶1 | 91.9962% | 72 / 72 px | 0 / 0 px |
-| UHD | 0 px | 0 px | 255 | 11.05∶1 | 88.8279% | 104 / 104 px | 0 / 0 px |
+| 해상도 | 전체 견본 | 왼쪽 · 오른쪽 · 칸막이 원배율 | 채팅 윗띠 y | 상태띠 최소 알파 | 흰 글자 최소 명암비 | 위 띠 몸통 투명 |
+|---|---|---|---:|---:|---:|---:|
+| FHD | [전체](race-redraw/troll/fhd-gameplay-sample.png) | [왼쪽](race-redraw/troll/fhd-corner-left-1x.png) · [오른쪽](race-redraw/troll/fhd-corner-right-1x.png) · [칸막이](race-redraw/troll/fhd-divider-1x.png) | 856 | 255 | 9.72∶1 | 98.41% |
+| QHD | [전체](race-redraw/troll/qhd-gameplay-sample.png) | [왼쪽](race-redraw/troll/qhd-corner-left-1x.png) · [오른쪽](race-redraw/troll/qhd-corner-right-1x.png) · [칸막이](race-redraw/troll/qhd-divider-1x.png) | 1182 | 255 | 9.26∶1 | 97.10% |
+| UHD | [전체](race-redraw/troll/uhd-gameplay-sample.png) | [왼쪽](race-redraw/troll/uhd-corner-left-1x.png) · [오른쪽](race-redraw/troll/uhd-corner-right-1x.png) · [칸막이](race-redraw/troll/uhd-divider-1x.png) | 1816 | 255 | 8.18∶1 | 96.91% |
 
-세 채팅창의 바탕은 RGBA(15, 22, 21, 92)다. 기본 부품 660장 검사 오류 0개, 배치 시험 18/18·8/8, 상태띠 PASS. 문장 3장의 바이트가 기준판과 일치한다. [픽셀별 측정](race-redraw/troll/checks.json) · [§6 명령과 결과](race-redraw/troll/section-6.json)
+§6 부품 660장 오류 0개, 배치 시험 18/18·8/8. §7과 테마별 검사 792/792. 고정 알파 차이와 액션 버튼 겹침은 모두 0 px다. [측정 결과](race-redraw/troll/checks.json) · [§6 실행 결과](race-redraw/troll/section-6.json) · [UHD 기본 부품](race-redraw/troll/uhd-parts-dark.png) · [원화 기록](artwork/race-redraw/troll/prompt-set.json)
 
-**열린 물음 1개.** QHD 양쪽 15 px와 UHD 양쪽 113 px를 잇는 그림을 게임에 배치하는 작업은 Claude가 맡는다.
+**게임 반영 대기.** QHD 양쪽 15 px와 UHD 양쪽 113 px의 이음 장식 배치는 Claude가 맡는다.
 
 ## nightelf · 2026-12-03
 
@@ -108,39 +100,39 @@ FHD에서 지적된 860행의 x=34+64k와 861행의 x=31+64k는 각 행의 밝�
 
 **열린 물음 1개.** QHD 양쪽 15 px와 UHD 양쪽 113 px를 잇는 그림을 게임에 배치하는 작업은 Claude가 맡는다.
 
-## devil2 · 2026-12-03
+## devil2 · 데빌 어깨 판 없앰 (R341)
 
-왼쪽 어깨에는 호드의 둠해머 윗조각(`doomhammer-upper.png`)만 그대로 얹었다. 오른쪽 어깨에는 얼라이언스의 수평을 맞춘 샬라메인 아랫조각(`shalamayne-r301-lower.png`)만 위아래로 뒤집어 얹었다. 망치 머리와 검 손잡이가 도미노스 쪽을 향한다.
 
-코드 배치에 TGA 를 합성한 시뮬레이션이며 게임 갈무리가 아니다. [FHD](faction-redraw/devil2/fhd-gameplay-sample.png) · [QHD](faction-redraw/devil2/qhd-gameplay-sample.png) · [UHD](faction-redraw/devil2/uhd-gameplay-sample.png) · [왼쪽 코너](faction-redraw/devil2/uhd-corner-left-1x.png) · [오른쪽 코너](faction-redraw/devil2/uhd-corner-right-1x.png) · [칸막이](faction-redraw/devil2/uhd-divider-1x.png) · [UHD 기본 부품](faction-redraw/devil2/uhd-parts-dark.png)
+둠해머와 샬라메인의 승인 위치와 크기를 유지했다. 레일 위에서는 devil2의 좌우 끝 부품에서 판 알파만 지웠다. 그 아래 레일과 무기 사이에는 게임 배경이 보인다. 두 무기와 레일을 원본에서 재조립해 비교한 잔여 판 화소는 0개다.
 
-| 해상도 | 둠해머 자루 / 샬라메인 검신 굵기 | 고정 알파 차이 | 보호 구역 겹침 | 상태띠 최소 알파 | 흰 글자 최소 명암비 | 몸통 완전 투명 | 둘레 접촉 왼쪽/오른쪽 · 제안 포함 | 제품 끝 장식만 |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| FHD | 4 / 5 px | 0 px | 0 px | 255 | 14.86∶1 | 98.0304% | 59 / 58 px | 59 / 58 px |
-| QHD | 7 / 7 px | 0 px | 0 px | 255 | 15.27∶1 | 94.3941% | 71 / 71 px | 0 / 0 px |
-| UHD | 10 / 11 px | 0 px | 0 px | 255 | 14.56∶1 | 93.1360% | 104 / 104 px | 0 / 0 px |
+FHD 왼쪽 끝 장식의 둘레 바깥 상자 안에서 알파가 0보다 큰 픽셀은 0개다. 모서리의 6×6 레일은 별도 이음 조각이 담당한다. 오른쪽 손잡이는 버튼과 둘레 뒤에 들어간다. 버튼 36칸의 가시 겹침은 해상도마다 0픽셀이다. 기본 부품 48장 중 42장은 승인 데빌과 바이트가 같고, 좌우 끝 부품 6장은 레일 위 알파만 다르다. 배포본과 스테이징 사본은 전부 일치한다.
 
-세 해상도에서 원본 조각을 다시 합성한 결과가 장식과 픽셀 단위로 일치했다. 무기가 데빌 어깨 판 밖으로 나오거나 둘레 틀을 덮은 픽셀은 0개였다. 반복 띠·모서리·칸막이 이음 478곳이 모두 기준을 통과했고, 채팅 윗테는 세 화면의 8,320열 모두 제 위치에 이어졌다. [무기 원본과 배치](faction-redraw/devil2/weapon-registration.json) · [픽셀·이음매 측정](faction-redraw/devil2/checks.json)
+devil2 부품 규격 검사 문제 0건. 저장소 전체 규격 검사는 alliance의 확장 둘레 24장과 Lua 배포 목록에서 25건을 보고했다. 얼라이언스 절에 해당 규격과 적용값을 기록한다.
 
-세 채팅창의 바탕은 RGBA(17, 19, 20, 92)다. 승인 데빌과 기본 부품 48장의 바이트가 일치한다. 부품 660장 검사 오류 0개, 배치 시험 18/18·8/8, 상태띠 PASS. [§6 명령과 결과](faction-redraw/devil2/section-6.json)
+| 해상도 | 배포 부품 합성 | 1:1 확대 | 상태띠 흰 글자 최소 명암비 |
+|---|---|---|---:|
+| FHD | [전체](faction-redraw/devil2/fhd-gameplay-sample.png) | [왼쪽](faction-redraw/devil2/fhd-corner-left-1x.png) · [오른쪽](faction-redraw/devil2/fhd-corner-right-1x.png) · [칸막이](faction-redraw/devil2/fhd-divider-1x.png) | 14.86∶1 |
+| QHD | [전체](faction-redraw/devil2/qhd-gameplay-sample.png) | [왼쪽](faction-redraw/devil2/qhd-corner-left-1x.png) · [오른쪽](faction-redraw/devil2/qhd-corner-right-1x.png) · [칸막이](faction-redraw/devil2/qhd-divider-1x.png) | 15.27∶1 |
+| UHD | [전체](faction-redraw/devil2/uhd-gameplay-sample.png) | [왼쪽](faction-redraw/devil2/uhd-corner-left-1x.png) · [오른쪽](faction-redraw/devil2/uhd-corner-right-1x.png) · [칸막이](faction-redraw/devil2/uhd-divider-1x.png) | 14.56∶1 |
 
-**열린 물음 2개.** 데빌2의 게임 등록과 QHD·UHD 제안 이음의 게임 배치를 Claude가 맡는다.
+배포 텍스처를 Lua 배치로 게임 배경에 합성했다. 세 해상도 상태띠의 전체 폭에서 최소 알파 255. 테마 검사 727/727. [픽셀 검사](faction-redraw/devil2/checks.json) · [공통 시험](faction-redraw/devil2/section-6.json) · [배치와 재단 좌표](faction-redraw/devil2/sample-sources.json) · [기본 부품](faction-redraw/devil2/uhd-parts-dark.png) · [작화 기록](artwork/faction-redraw/devil2/prompt-set.json)
 
-## dwarf · 2026-12-03
+## dwarf · 검수 23:4x — dwarf 3차
 
-각진 화강암의 안쪽 면을 청동 꺾쇠가 감싼다. 세 해상도 모두 윗부분이 이어진 U자 띠가 두 발로 내려오고, 각 발에 팔각 볼트가 하나씩 박혀 있다. FHD와 QHD 상태띠의 원화 이음은 주위 돌결로 이었다. [세 해상도의 양쪽 꺾쇠 원배율](race-redraw/dwarf/clamps-1x.png)
 
-코드 배치에 TGA 를 합성한 시뮬레이션이며 게임 갈무리가 아니다. [FHD](race-redraw/dwarf/fhd-gameplay-sample.png) · [QHD](race-redraw/dwarf/qhd-gameplay-sample.png) · [UHD](race-redraw/dwarf/uhd-gameplay-sample.png) · [왼쪽 코너](race-redraw/dwarf/uhd-corner-left-1x.png) · [오른쪽 코너](race-redraw/dwarf/uhd-corner-right-1x.png) · [칸막이](race-redraw/dwarf/uhd-divider-1x.png) · [UHD 기본 부품](race-redraw/dwarf/uhd-parts-dark.png)
+모루 원화의 두드린 쇠 면에서 256픽셀 띠를 재단했다. 중앙 둘레의 64픽셀 조각은 닦인 쇠 표면으로 이어지고 양끝의 결은 별도 재단해, 반원 모양이 되풀이되던 자리를 없앴다. 칸막이 룬과 모루의 주황빛 틈새는 유지했다.
 
-| 해상도 | 고정 알파 차이 | 보호 구역 겹침 | 상태띠 최소 알파 | 흰 글자 최소 명암비 | 몸통 완전 투명 | 둘레 접촉 왼쪽/오른쪽 · 제안 포함 | 제품 끝 장식만 |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| FHD | 0 px | 0 px | 255 | 7.98∶1 | 98.6553% | 23 / 23 px | 23 / 23 px |
-| QHD | 0 px | 0 px | 255 | 7.67∶1 | 91.7371% | 58 / 56 px | 0 / 0 px |
-| UHD | 0 px | 0 px | 255 | 7.48∶1 | 88.5511% | 104 / 104 px | 0 / 0 px |
+실제로 표시되는 띠의 모든 행에서 64픽셀 간격의 자기상관 절댓값 최댓값은 FHD 0.089, QHD 0.173, UHD 0.377이다. 같은 행의 밝기 표준편차는 4.29–4.81이다. 배포 band_fill 자체도 표준편차 5.47–5.67, 자기상관 절댓값 0.568 이하를 만족했다. 전체 폭에서 높이가 다른 열과 장식의 보호 구역 겹침은 각각 0이다.
 
-세 채팅창의 바탕은 RGBA(20, 17, 15, 92)다. 기본 부품 660장 검사 오류 0개, 배치 시험 18/18·8/8, 상태띠 PASS. 문장 3장의 바이트가 기준판과 일치한다. [픽셀별 측정](race-redraw/dwarf/checks.json) · [§6 명령과 결과](race-redraw/dwarf/section-6.json)
+드워프 부품 규격 검사 문제 0건. 공통 규격 검사에 남은 얼라이언스 확장과 배포 목록의 차이는 얼라이언스 절에 적었다.
 
-**열린 물음 1개.** QHD 양쪽 15 px와 UHD 양쪽 113 px를 잇는 그림을 게임에 배치하는 작업은 Claude가 맡는다.
+| 해상도 | 배포 부품 합성 | 1:1 확대 | 상태띠 흰 글자 최소 명암비 |
+|---|---|---|---:|
+| FHD | [전체](race-redraw/dwarf/fhd-gameplay-sample.png) | [왼쪽](race-redraw/dwarf/fhd-corner-left-1x.png) · [오른쪽](race-redraw/dwarf/fhd-corner-right-1x.png) · [칸막이](race-redraw/dwarf/fhd-divider-1x.png) · [띠](race-redraw/dwarf/fhd-band-1x.png) | 6.45∶1 |
+| QHD | [전체](race-redraw/dwarf/qhd-gameplay-sample.png) | [왼쪽](race-redraw/dwarf/qhd-corner-left-1x.png) · [오른쪽](race-redraw/dwarf/qhd-corner-right-1x.png) · [칸막이](race-redraw/dwarf/qhd-divider-1x.png) · [띠](race-redraw/dwarf/qhd-band-1x.png) | 4.67∶1 |
+| UHD | [전체](race-redraw/dwarf/uhd-gameplay-sample.png) | [왼쪽](race-redraw/dwarf/uhd-corner-left-1x.png) · [오른쪽](race-redraw/dwarf/uhd-corner-right-1x.png) · [칸막이](race-redraw/dwarf/uhd-divider-1x.png) · [띠](race-redraw/dwarf/uhd-band-1x.png) | 4.62∶1 |
+
+배포 텍스처를 Lua 배치로 게임 배경에 합성했다. 세 해상도 상태띠의 전체 폭에서 최소 알파 255. 테마 검사 813/813. [픽셀 검사](race-redraw/dwarf/checks.json) · [공통 시험](race-redraw/dwarf/section-6.json) · [배치와 재단 좌표](race-redraw/dwarf/sample-sources.json) · [기본 부품](race-redraw/dwarf/uhd-parts-dark.png) · [작화 기록](artwork/race-redraw/dwarf/prompt-set.json)
 
 ## human · 2026-12-03
 
@@ -158,23 +150,24 @@ FHD에서 지적된 860행의 x=34+64k와 861행의 x=31+64k는 각 행의 밝�
 
 **열린 물음 1개.** QHD 양쪽 15 px와 UHD 양쪽 113 px를 잇는 그림을 게임에 배치하는 작업은 Claude가 맡는다.
 
-## alliance · 2026-12-03
+## alliance · 처음 원화 alliance-whole.png (R329) · 검수 21:4x·21:5x
 
-01:09판의 FHD 칸막이 네 곳에서 윗줄 여섯 행을 같은 높이의 은색·금색 테두리 결로 이었다. 알파는 원본과 같다. FHD (60, 849)와 대칭 위치 (1859, 849)의 밝은 점, QHD 양쪽 세로 변 끝에 남아 있던 같은 점은 위아래 쇳결의 중간색으로 맞췄다.
 
-샬라메인의 두 조각에 같은 배율을 적용했다. UHD에서 왼쪽·오른쪽 검끝은 x=0·3839, 손잡이의 알파 200 이상 접점은 x=432·3407이다. 잘린 픽셀과 원본을 다시 배치한 그림과의 차이는 양쪽 모두 0개다. FHD와 QHD는 각각 UHD 배율의 1/2과 2/3이다.
+처음 원화와 지정된 재질 견본 네 장을 픽셀로 대조했다. 원화에서 양끝의 휘는 은판과 잎, 개구부의 가는 금 테, 네 칸막이의 T자 연결부를 재단했다. 둥근 도미노스 단과 은판 양끝은 배포하는 장식과 이음 조각에 들어 있다. 커진 둘레에 맞춘 UHD 검끝은 화면 양끝인 x=0과 3839에 닿는다. 세 해상도에서 둘레와 버튼 36칸의 겹침은 각각 0픽셀이다. [처음 원화](faction-pilot/inputs/alliance/alliance-whole.png) · [부품과 장식 재단 기록](faction-redraw/alliance/round2-sources.json)
 
-코드 배치에 TGA 를 합성한 시뮬레이션이며 게임 갈무리가 아니다. [FHD](faction-redraw/alliance/fhd-gameplay-sample.png) · [QHD](faction-redraw/alliance/qhd-gameplay-sample.png) · [UHD](faction-redraw/alliance/uhd-gameplay-sample.png) · [왼쪽 코너](faction-redraw/alliance/uhd-corner-left-1x.png) · [오른쪽 코너](faction-redraw/alliance/uhd-corner-right-1x.png) · [칸막이](faction-redraw/alliance/uhd-divider-1x.png) · [UHD 기본 부품](faction-redraw/alliance/uhd-parts-dark.png)
+채팅 바탕은 원화에서 남색 마블 128×128픽셀을 잘라 좌우·상하로 맞붙인 256×256 타일이다. 배포 타일의 RGB와 원화의 차이는 0픽셀이다. 투명도는 바탕 부품의 알파 241/255로 정했다. 세 해상도의 채팅 세 칸 가운데 48×48픽셀씩 측정한 결과, 목표색 (11, 20, 33)에서 채널당 최대 차이는 5.39였다. 밝기 표준편차는 2.08–2.34, 흰 글자 명암비는 17.38∶1 이상이다.
 
-| 해상도 | 고정 알파 차이 | 보호 구역 겹침 | 상태띠 최소 알파 | 흰 글자 최소 명암비 | 몸통 완전 투명 | 둘레 접촉 왼쪽/오른쪽 · 제안 포함 | 제품 끝 장식만 |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| FHD | 0 px | 0 px | 255 | 5.63∶1 | 99.2595% | 7 / 6 px | 7 / 6 px |
-| QHD | 0 px | 0 px | 255 | 5.81∶1 | 96.2226% | 9 / 8 px | 0 / 0 px |
-| UHD | 0 px | 0 px | 255 | 5.72∶1 | 95.5504% | 12 / 13 px | 0 / 0 px |
+Claude가 적용할 둘레 두께는 FHD·QHD·UHD 순서로 14·19·28픽셀(기본값에서 바깥으로 8·11·16픽셀 추가), 채팅 글자 여백은 10·14·20픽셀이다. 네 모서리 부품의 둥근 바깥 끝은 투명하다. 채팅에는 `pane_backing`, 위쪽 보조 바에는 `pane_backing_aux`를 쓴다. [Claude 적용값](faction-redraw/alliance/theme-extensions.json)
 
-세 채팅창의 바탕은 RGBA(42, 74, 154, 92)다. 기본 부품 660장 검사 오류 0개, 배치 시험 18/18·8/8, 상태띠 PASS. 문장 3장의 바이트가 기준판과 일치한다. [픽셀별 측정](faction-redraw/alliance/checks.json) · [§6 명령과 결과](faction-redraw/alliance/section-6.json)
+견본은 배포 텍스처와 게임의 Lua 배치 함수로 만들었고, 위 적용값은 검사 중 메모리에 넣었다. 이 값으로 배포 부품 57장을 검사해 문제 0건을 확인했다. 현재 게임 코드에는 얼라이언스 확장 등록이 남아 있다. 저장소 전체 부품 검사의 25건은 기본 둘레 크기로 비교한 24장과 배포 목록 차이 1건이다. Claude가 확장을 등록하고 검사 도구가 테마 이름을 포함해 `parts.Size(preset, name, theme)`를 호출해야 한다. 게임 안에서의 확인은 남아 있다.
 
-**열린 물음 1개.** QHD 양쪽 15 px와 UHD 양쪽 113 px를 잇는 그림을 게임에 배치하는 작업은 Claude가 맡는다.
+| 해상도 | 배포 부품 합성 | 1:1 확대 | 상태띠 흰 글자 최소 명암비 |
+|---|---|---|---:|
+| FHD | [전체](faction-redraw/alliance/fhd-gameplay-sample.png) | [왼쪽](faction-redraw/alliance/fhd-corner-left-1x.png) · [오른쪽](faction-redraw/alliance/fhd-corner-right-1x.png) · [칸막이](faction-redraw/alliance/fhd-divider-1x.png) · [검 아래](faction-redraw/alliance/fhd-under-sword-1x.png) · [둥근 단](faction-redraw/alliance/fhd-raised-step-1x.png) · [채팅](faction-redraw/alliance/fhd-chat-detail-1x.png) · [모서리 24곳](faction-redraw/alliance/fhd-chat-frame-corners-1x.png) | 9.10∶1 |
+| QHD | [전체](faction-redraw/alliance/qhd-gameplay-sample.png) | [왼쪽](faction-redraw/alliance/qhd-corner-left-1x.png) · [오른쪽](faction-redraw/alliance/qhd-corner-right-1x.png) · [칸막이](faction-redraw/alliance/qhd-divider-1x.png) · [검 아래](faction-redraw/alliance/qhd-under-sword-1x.png) · [둥근 단](faction-redraw/alliance/qhd-raised-step-1x.png) · [채팅](faction-redraw/alliance/qhd-chat-detail-1x.png) · [모서리 24곳](faction-redraw/alliance/qhd-chat-frame-corners-1x.png) | 9.10∶1 |
+| UHD | [전체](faction-redraw/alliance/uhd-gameplay-sample.png) | [왼쪽](faction-redraw/alliance/uhd-corner-left-1x.png) · [오른쪽](faction-redraw/alliance/uhd-corner-right-1x.png) · [칸막이](faction-redraw/alliance/uhd-divider-1x.png) · [검 아래](faction-redraw/alliance/uhd-under-sword-1x.png) · [둥근 단](faction-redraw/alliance/uhd-raised-step-1x.png) · [채팅](faction-redraw/alliance/uhd-chat-detail-1x.png) · [모서리 24곳](faction-redraw/alliance/uhd-chat-frame-corners-1x.png) | 9.19∶1 |
+
+배포 텍스처를 Lua 배치로 게임 배경에 합성했다. 세 해상도 상태띠의 전체 폭에서 최소 알파 255. 테마 검사 768/768. [픽셀 검사](faction-redraw/alliance/checks.json) · [공통 시험](faction-redraw/alliance/section-6.json) · [배치와 재단 좌표](faction-redraw/alliance/sample-sources.json) · [기본 부품](faction-redraw/alliance/uhd-parts-dark.png) · [작화 기록](artwork/faction-redraw/alliance/prompt-set.json)
 
 ## horde · 2026-12-03
 

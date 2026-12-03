@@ -7,8 +7,8 @@ from PIL import Image, ImageFilter
 
 from chat_top_rail import horizontal_corners
 from native_paint import Atlas, solid_box
-from native_redraw import (GEOM, atlas_path, build_imagegen, complete_layer, pack_imagegen_preset,
-                           output_for, product_position, save_image)
+from native_redraw import (GEOM, atlas_path, build_imagegen, pack_imagegen_preset,
+                           output_for, product_position)
 
 
 def plague_colours(image):
@@ -46,7 +46,7 @@ def fit_pillar(cell, width, height):
     return result
 
 
-def fit_pool(cell, box, side, width, fit):
+def fit_pool(cell, box, side, width, fit, preset):
     """Register the cut stone face and wrist spacing from the same-preset painting."""
     alpha = cell.getchannel("A")
     support = alpha.point(lambda a: 255 if a >= 80 else 0).filter(ImageFilter.MaxFilter(5))
@@ -103,6 +103,8 @@ def fit_pool(cell, box, side, width, fit):
                  (a, ya, a, reach.height, b, reach.height, b, yb))
                 for a, b, ya, yb in zip(columns, columns[1:], source_top, source_top[1:])]
         result.paste(reach.transform(reach.size, Image.Transform.MESH, mesh, Image.Resampling.BICUBIC), region[:2])
+    from undead_backplates import register_foreground
+    result = register_foreground(result,width,height,preset,side)
     return result.resize((width, height), Image.Resampling.LANCZOS)
 
 
@@ -113,6 +115,7 @@ class UndercityAtlas(Atlas):
         prompts = json.loads(path.with_name("prompt-set.json").read_text(encoding="utf8"))
         design = prompts[prompts["current_art"]]["presets"][preset]
         self.waterworks = {}
+        self.shoulder_layers = {}
         self.basin_fit = design["basin_fit"]
         self.cells_in_sheet = {}
         sources = []
@@ -175,11 +178,20 @@ class UndercityAtlas(Atlas):
         span = int(geometry["desired_surround_outer"][0])
         result = {}
         for side in ("left", "right"):
-            pool = fit_pool(self.waterworks[side], self.cells_in_sheet[side], side, span, self.basin_fit[side])
+            fit=dict(self.basin_fit[side])
+            if self.preset=="qhd" and side=="left":
+                fit["rows"]=[fit["rows"][0]+4,fit["rows"][1]]
+                fit["reaches"]=[[19,53,5,1.94],[62,104,9,1.10]]
+            pool = fit_pool(self.waterworks[side], self.cells_in_sheet[side], side, span, fit, self.preset)
             y = seat-top-pool.height
             canvas = Image.new("RGBA", (span, split-top))
             canvas.alpha_composite(pool, (0, y))
-            result[side] = canvas
+            from undead_backplates import layers
+            combined,back,front,record = layers(self.preset,side,canvas,geometry)
+            result[side] = combined
+            self.shoulder_layers.update({f"{self.preset}-backplate-{side}.png":back,
+                                        f"{self.preset}-pool-front-{side}.png":front})
+            self.record["waterworks"].setdefault("backplates",{})[side]=record
             world_x = 0 if side == "left" else geometry["screen"][0]-span
             self.record["waterworks"]["shoulder_boxes"][side] = [world_x, top+y, world_x+pool.width, seat]
         return result
@@ -339,45 +351,25 @@ def finish_chat_top(pack, geometry, grain):
 def pack_preset(theme, preset, chat):
     geometry = GEOM[preset]
     atlas = UndercityAtlas(preset)
-    pack = pack_imagegen_preset(theme, preset, chat, atlas=atlas, corners=atlas.pools(geometry))
+    from native_redraw import SIZES, runtime
+    names = runtime.hud_parts.load_parts()["shipped"][theme][preset]
+    sizes = {name: SIZES[preset][name] for name in names}
+    pack = pack_imagegen_preset(theme, preset, chat, atlas=atlas, corners=atlas.pools(geometry), part_sizes=sizes)
     clad_surround(pack, geometry, atlas)
     grain = stone_grain(atlas, geometry["border"], geometry["part_sizes"]["fill"])
     straighten_bottom(pack, geometry, grain)
     finish_chat_top(pack, geometry, grain)
+    from undead_backplates import texture_glass
+    texture_glass(pack,preset)
+    if preset != "fhd":
+        pack["proposals"].update(atlas.shoulder_layers)
+    from undead_streams import update_preset
+    update_preset(pack, preset, atlas.shaft)
     return pack
 
 
-def native_details(out, preset, geometry):
-    left, upper, right, _ = map(int, geometry["desired_surround_outer"])
-    top = geometry["surface_bounds"]["top"]
-    split = geometry["surface_bounds"]["split"]
-    border = geometry["border"]
-    width = geometry["screen"][0]
-    boxes = json.loads((out/"native-sources.json").read_text(encoding="utf8"))
-    shoulders = next(r["waterworks"]["shoulder_boxes"] for r in boxes if r["preset"] == preset)
-    with Image.open(out/f"{preset}-gameplay-sample.png") as frame:
-        for side, x0, x1 in (("left", 0, left+12*border), ("right", right-12*border, width)):
-            crop_top = max(top, min(upper-2*border, shoulders[side][1]-border))
-            save_image(out/f"{preset}-corner-{side}-1x.png",
-                       frame.crop((x0, crop_top-top, x1, split+6*border-top)))
-        centre = geometry["joints"][0]
-        save_image(out/f"{preset}-divider-1x.png", frame.crop((centre-7*border, geometry["ribbon"][1]-top,
-                                                               centre+7*border, geometry["status"][3]-top)))
-
-
 if __name__ == "__main__":
-    build = build_imagegen("undead", "#101211", pack_preset=pack_preset)
-    for preset, geometry in GEOM.items():
-        native_details(build["output"], preset, geometry)
-        _, layer = complete_layer("undead", preset, build["entries"][preset], build["output"])
-        top, split = geometry["surface_bounds"]["top"], geometry["surface_bounds"]["split"]
-        bottom, border = int(geometry["desired_surround_outer"][3]), geometry["border"]
-        box = (0, bottom-border-8-top, layer.width, split+border+8-top)
-        current = layer.crop(box)
-        with Image.open(build["output"]/f"{preset}-rails-0256-1x.png") as reviewed:
-            if reviewed.size != current.size:
-                raise ValueError(f"{preset}: reviewed and current rail crops have different bounds")
-            pair = Image.new("RGBA", (layer.width, current.height*2+4), "#555555")
-            pair.paste(reviewed, (0, 0))
-            pair.paste(current, (0, reviewed.height+4))
-        save_image(build["output"]/f"{preset}-rails-1x.png", pair)
+    from undead_streams import render_evidence
+
+    build_imagegen("undead", "#101211", pack_preset=pack_preset, render=False)
+    render_evidence()

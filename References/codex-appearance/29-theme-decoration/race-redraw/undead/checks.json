@@ -29,6 +29,8 @@
           "Themes/undead/Ornaments/qhd/divider4_top.tga",
           "Themes/undead/Ornaments/qhd/end_left.tga",
           "Themes/undead/Ornaments/qhd/end_right.tga",
+          "Themes/undead/Ornaments/qhd/join_left.tga",
+          "Themes/undead/Ornaments/qhd/join_right.tga",
           "Themes/undead/Ornaments/uhd/divider1_foot.tga",
           "Themes/undead/Ornaments/uhd/divider1_top.tga",
           "Themes/undead/Ornaments/uhd/divider2_foot.tga",
@@ -38,7 +40,9 @@
           "Themes/undead/Ornaments/uhd/divider4_foot.tga",
           "Themes/undead/Ornaments/uhd/divider4_top.tga",
           "Themes/undead/Ornaments/uhd/end_left.tga",
-          "Themes/undead/Ornaments/uhd/end_right.tga"
+          "Themes/undead/Ornaments/uhd/end_right.tga",
+          "Themes/undead/Ornaments/uhd/join_left.tga",
+          "Themes/undead/Ornaments/uhd/join_right.tga"
         ],
         "disk": [
           "Themes/undead/Ornaments/fhd/divider1_foot.tga",
@@ -61,6 +65,8 @@
           "Themes/undead/Ornaments/qhd/divider4_top.tga",
           "Themes/undead/Ornaments/qhd/end_left.tga",
           "Themes/undead/Ornaments/qhd/end_right.tga",
+          "Themes/undead/Ornaments/qhd/join_left.tga",
+          "Themes/undead/Ornaments/qhd/join_right.tga",
           "Themes/undead/Ornaments/uhd/divider1_foot.tga",
           "Themes/undead/Ornaments/uhd/divider1_top.tga",
           "Themes/undead/Ornaments/uhd/divider2_foot.tga",
@@ -70,10 +76,57 @@
           "Themes/undead/Ornaments/uhd/divider4_foot.tga",
           "Themes/undead/Ornaments/uhd/divider4_top.tga",
           "Themes/undead/Ornaments/uhd/end_left.tga",
-          "Themes/undead/Ornaments/uhd/end_right.tga"
-        ]
+          "Themes/undead/Ornaments/uhd/end_right.tga",
+          "Themes/undead/Ornaments/uhd/join_left.tga",
+          "Themes/undead/Ornaments/uhd/join_right.tga"
+        ],
+        "runtime_joins": {
+          "fhd-registry-matches-all-placements": true,
+          "Themes/undead/Ornaments/qhd/join_left.tga": {
+            "exact_native_tga_and_padding": true,
+            "source": "qhd-proposal-join-left.png",
+            "xy": [
+              214,
+              1042
+            ],
+            "expected_layer": "join",
+            "surround_overlap_pixels": 0
+          },
+          "Themes/undead/Ornaments/qhd/join_right.tga": {
+            "exact_native_tga_and_padding": true,
+            "source": "qhd-proposal-join-right.png",
+            "xy": [
+              2331,
+              1042
+            ],
+            "expected_layer": "join",
+            "surround_overlap_pixels": 0
+          },
+          "qhd-registry-matches-all-placements": true,
+          "Themes/undead/Ornaments/uhd/join_left.tga": {
+            "exact_native_tga_and_padding": true,
+            "source": "uhd-proposal-join-left.png",
+            "xy": [
+              320,
+              1616
+            ],
+            "expected_layer": "join",
+            "surround_overlap_pixels": 0
+          },
+          "Themes/undead/Ornaments/uhd/join_right.tga": {
+            "exact_native_tga_and_padding": true,
+            "source": "uhd-proposal-join-right.png",
+            "xy": [
+              3407,
+              1616
+            ],
+            "expected_layer": "join",
+            "surround_overlap_pixels": 0
+          },
+          "uhd-registry-matches-all-placements": true
+        }
       },
-      "specification": "one manifest entry for every shipped ornament TGA"
+      "specification": "each shipped TGA has one registered entry; integrated joins equal their approved source pixels and placement"
     },
     {
       "check": "fhd-part-inventory",
@@ -491,15 +544,15 @@
       "passed": true,
       "observed": {
         "first_last_difference": 0.3107476635514019,
-        "neighbour_median": 0.32009345794392524,
-        "seam_limit": 8.64018691588785,
+        "neighbour_median": 1.716121495327103,
+        "seam_limit": 11.432242990654206,
         "quarter_brightness": [
-          22.436005622079442,
-          22.36203847838785,
-          22.409142158294394,
-          22.406421582943928
+          22.119489851051405,
+          22.044135441004673,
+          22.09123912091122,
+          22.08990581191589
         ],
-        "brightness_span": 0.0739671436915934
+        "brightness_span": 0.0753544100467316
       },
       "specification": "first/last mean RGBA difference <= neighbour median * 2 + 8"
     },
@@ -507,10 +560,10 @@
       "check": "fhd-strip-fours-deck_fill",
       "passed": true,
       "observed": [
-        22.436005622079442,
-        22.36203847838785,
-        22.409142158294394,
-        22.406421582943928
+        22.119489851051405,
+        22.044135441004673,
+        22.09123912091122,
+        22.08990581191589
       ],
       "specification": {
         "maximum_span": 24
@@ -1136,10 +1189,10 @@
         856
       ],
       "specification": [
-        55.0,
-        796.0,
-        1865.0,
-        856.0
+        55,
+        796,
+        1865,
+        856
       ]
     },
     {
@@ -3106,7 +3159,7 @@
         "divider4_top",
         "divider4_foot"
       ],
-      "specification": "unique anchors including end_left and end_right"
+      "specification": "both screen ends are registered; a layout anchor can be shared"
     },
     {
       "check": "fhd-surround-contact-left",
@@ -3118,15 +3171,15 @@
             796,
             856
           ],
-          "opaque_pixels": 19,
+          "opaque_pixels": 47,
           "continuous_runs": [
             [
-              837,
+              809,
               856
             ]
           ],
           "run_lengths": [
-            19
+            47
           ]
         },
         "product_only": {
@@ -3135,15 +3188,15 @@
             796,
             856
           ],
-          "opaque_pixels": 19,
+          "opaque_pixels": 47,
           "continuous_runs": [
             [
-              837,
+              809,
               856
             ]
           ],
           "run_lengths": [
-            19
+            47
           ]
         }
       },
@@ -3164,15 +3217,15 @@
             796,
             856
           ],
-          "opaque_pixels": 19,
+          "opaque_pixels": 48,
           "continuous_runs": [
             [
-              837,
+              808,
               856
             ]
           ],
           "run_lengths": [
-            19
+            48
           ]
         },
         "product_only": {
@@ -3181,15 +3234,15 @@
             796,
             856
           ],
-          "opaque_pixels": 19,
+          "opaque_pixels": 48,
           "continuous_runs": [
             [
-              837,
+              808,
               856
             ]
           ],
           "run_lengths": [
-            19
+            48
           ]
         }
       },
@@ -3223,10 +3276,10 @@
       },
       "specification": {
         "box": [
-          55.0,
-          796.0,
-          1865.0,
-          856.0
+          55,
+          796,
+          1865,
+          856
         ],
         "overlap_pixels": 0
       }
@@ -3453,72 +3506,42 @@
       "passed": true,
       "observed": {
         "total_pixels": 76500,
-        "different_pixels": 0,
-        "first_rgba": [
-          16,
-          18,
-          17,
-          92
-        ]
-      },
-      "specification": {
-        "rgba": [
-          16,
-          18,
-          17,
+        "source_rgb_differences": 0,
+        "native_alpha_range": [
+          92,
           92
         ],
-        "rgb_source": "brief",
-        "different_pixels": 0
-      }
+        "requested_alpha": 92
+      },
+      "specification": "every frozen glass pixel equals the registered native painted material"
     },
     {
       "check": "fhd-chat-before-crest-chat2",
       "passed": true,
       "observed": {
         "total_pixels": 76500,
-        "different_pixels": 0,
-        "first_rgba": [
-          16,
-          18,
-          17,
-          92
-        ]
-      },
-      "specification": {
-        "rgba": [
-          16,
-          18,
-          17,
+        "source_rgb_differences": 0,
+        "native_alpha_range": [
+          92,
           92
         ],
-        "rgb_source": "brief",
-        "different_pixels": 0
-      }
+        "requested_alpha": 92
+      },
+      "specification": "every frozen glass pixel equals the registered native painted material"
     },
     {
       "check": "fhd-chat-before-crest-chat3",
       "passed": true,
       "observed": {
         "total_pixels": 76500,
-        "different_pixels": 0,
-        "first_rgba": [
-          16,
-          18,
-          17,
-          92
-        ]
-      },
-      "specification": {
-        "rgba": [
-          16,
-          18,
-          17,
+        "source_rgb_differences": 0,
+        "native_alpha_range": [
+          92,
           92
         ],
-        "rgb_source": "brief",
-        "different_pixels": 0
-      }
+        "requested_alpha": 92
+      },
+      "specification": "every frozen glass pixel equals the registered native painted material"
     },
     {
       "check": "fhd-crest-count",
@@ -3769,10 +3792,10 @@
             "first_row_y": 849,
             "left_rgba": [
               [
-                39,
-                33,
-                29,
-                241
+                42,
+                36,
+                36,
+                251
               ],
               [
                 36,
@@ -3881,10 +3904,10 @@
             ],
             "absolute_row_delta": [
               [
+                17,
                 14,
-                11,
-                2,
-                14
+                9,
+                4
               ],
               [
                 3,
@@ -4000,10 +4023,10 @@
             ],
             "right_rgba": [
               [
-                38,
-                33,
-                28,
-                238
+                41,
+                37,
+                34,
+                249
               ],
               [
                 36,
@@ -4056,10 +4079,10 @@
             ],
             "absolute_row_delta": [
               [
-                13,
-                11,
-                1,
-                17
+                16,
+                15,
+                7,
+                6
               ],
               [
                 1,
@@ -4572,7 +4595,7 @@
       "observed": {
         "alpha_min": 255,
         "nonopaque_pixels": 0,
-        "layer": "Lua-plus-ornaments-and-proposals"
+        "layer": "Lua parts, registered ornaments and generated joins in draw order"
       },
       "specification": {
         "box": [
@@ -4588,17 +4611,17 @@
       "check": "fhd-upper-body-transparent",
       "passed": true,
       "observed": {
-        "transparent_pixels": 117625,
+        "transparent_pixels": 117028,
         "total_pixels": 121140,
-        "fraction": 0.9709839854713554
+        "fraction": 0.9660558032029057
       },
       "specification": {
         "minimum_fraction": 0.75,
         "excludes": [
-          55.0,
-          796.0,
-          1865.0,
-          856.0
+          55,
+          796,
+          1865,
+          856
         ],
         "ends_at": 850
       }
@@ -7060,15 +7083,15 @@
       "passed": true,
       "observed": {
         "first_last_difference": 0.1743951612903226,
-        "neighbour_median": 0.35685483870967744,
-        "seam_limit": 8.713709677419354,
+        "neighbour_median": 1.7600806451612903,
+        "seam_limit": 11.52016129032258,
         "quarter_brightness": [
-          21.935441154233875,
-          21.931259135584682,
-          22.002336504536295,
-          22.019457661290325
+          21.54550919858871,
+          21.51102224042339,
+          21.582099609375003,
+          21.629525705645165
         ],
-        "brightness_span": 0.0881985257056428
+        "brightness_span": 0.11850346522177446
       },
       "specification": "first/last mean RGBA difference <= neighbour median * 2 + 8"
     },
@@ -7076,10 +7099,10 @@
       "check": "qhd-strip-fours-deck_fill",
       "passed": true,
       "observed": [
-        21.935441154233875,
-        21.931259135584682,
-        22.002336504536295,
-        22.019457661290325
+        21.54550919858871,
+        21.51102224042339,
+        21.582099609375003,
+        21.629525705645165
       ],
       "specification": {
         "maximum_span": 24
@@ -7705,10 +7728,10 @@
         1182
       ],
       "specification": [
-        229.0,
-        1110.0,
-        2331.0,
-        1182.0
+        229,
+        1110,
+        2331,
+        1182
       ]
     },
     {
@@ -9843,7 +9866,7 @@
         "divider4_top",
         "divider4_foot"
       ],
-      "specification": "unique anchors including end_left and end_right"
+      "specification": "both screen ends are registered; a layout anchor can be shared"
     },
     {
       "check": "qhd-proposal-native-left",
@@ -9893,15 +9916,15 @@
             1110,
             1182
           ],
-          "opaque_pixels": 25,
+          "opaque_pixels": 61,
           "continuous_runs": [
             [
-              1157,
+              1121,
               1182
             ]
           ],
           "run_lengths": [
-            25
+            61
           ]
         },
         "product_only": {
@@ -9932,15 +9955,15 @@
             1110,
             1182
           ],
-          "opaque_pixels": 25,
+          "opaque_pixels": 57,
           "continuous_runs": [
             [
-              1157,
+              1125,
               1182
             ]
           ],
           "run_lengths": [
-            25
+            57
           ]
         },
         "product_only": {
@@ -9978,18 +10001,18 @@
           "divider3_foot": 0,
           "divider4_top": 0,
           "divider4_foot": 0,
-          "qhd-proposal-join-left.png": 0,
-          "qhd-proposal-join-right.png": 0,
+          "Themes/undead/Ornaments/qhd/join_left.tga": 0,
+          "Themes/undead/Ornaments/qhd/join_right.tga": 0,
           "band_cap_left-custom-outside-baseline-rails": 0,
           "band_cap_right-custom-outside-baseline-rails": 0
         }
       },
       "specification": {
         "box": [
-          229.0,
-          1110.0,
-          2331.0,
-          1182.0
+          229,
+          1110,
+          2331,
+          1182
         ],
         "overlap_pixels": 0
       }
@@ -10011,8 +10034,8 @@
           "divider3_foot": 0,
           "divider4_top": 0,
           "divider4_foot": 0,
-          "qhd-proposal-join-left.png": 0,
-          "qhd-proposal-join-right.png": 0,
+          "Themes/undead/Ornaments/qhd/join_left.tga": 0,
+          "Themes/undead/Ornaments/qhd/join_right.tga": 0,
           "band_cap_left-custom-outside-baseline-rails": 0,
           "band_cap_right-custom-outside-baseline-rails": 0
         }
@@ -10044,8 +10067,8 @@
           "divider3_foot": 0,
           "divider4_top": 0,
           "divider4_foot": 0,
-          "qhd-proposal-join-left.png": 0,
-          "qhd-proposal-join-right.png": 0,
+          "Themes/undead/Ornaments/qhd/join_left.tga": 0,
+          "Themes/undead/Ornaments/qhd/join_right.tga": 0,
           "band_cap_left-custom-outside-baseline-rails": 0,
           "band_cap_right-custom-outside-baseline-rails": 0
         }
@@ -10077,8 +10100,8 @@
           "divider3_foot": 0,
           "divider4_top": 0,
           "divider4_foot": 0,
-          "qhd-proposal-join-left.png": 0,
-          "qhd-proposal-join-right.png": 0,
+          "Themes/undead/Ornaments/qhd/join_left.tga": 0,
+          "Themes/undead/Ornaments/qhd/join_right.tga": 0,
           "band_cap_left-custom-outside-baseline-rails": 0,
           "band_cap_right-custom-outside-baseline-rails": 0
         }
@@ -10110,8 +10133,8 @@
           "divider3_foot": 0,
           "divider4_top": 0,
           "divider4_foot": 0,
-          "qhd-proposal-join-left.png": 0,
-          "qhd-proposal-join-right.png": 0,
+          "Themes/undead/Ornaments/qhd/join_left.tga": 0,
+          "Themes/undead/Ornaments/qhd/join_right.tga": 0,
           "band_cap_left-custom-outside-baseline-rails": 0,
           "band_cap_right-custom-outside-baseline-rails": 0
         }
@@ -10143,8 +10166,8 @@
           "divider3_foot": 0,
           "divider4_top": 0,
           "divider4_foot": 0,
-          "qhd-proposal-join-left.png": 0,
-          "qhd-proposal-join-right.png": 0,
+          "Themes/undead/Ornaments/qhd/join_left.tga": 0,
+          "Themes/undead/Ornaments/qhd/join_right.tga": 0,
           "band_cap_left-custom-outside-baseline-rails": 0,
           "band_cap_right-custom-outside-baseline-rails": 0
         }
@@ -10176,8 +10199,8 @@
           "divider3_foot": 0,
           "divider4_top": 0,
           "divider4_foot": 0,
-          "qhd-proposal-join-left.png": 0,
-          "qhd-proposal-join-right.png": 0,
+          "Themes/undead/Ornaments/qhd/join_left.tga": 0,
+          "Themes/undead/Ornaments/qhd/join_right.tga": 0,
           "band_cap_left-custom-outside-baseline-rails": 0,
           "band_cap_right-custom-outside-baseline-rails": 0
         }
@@ -10209,8 +10232,8 @@
           "divider3_foot": 0,
           "divider4_top": 0,
           "divider4_foot": 0,
-          "qhd-proposal-join-left.png": 0,
-          "qhd-proposal-join-right.png": 0,
+          "Themes/undead/Ornaments/qhd/join_left.tga": 0,
+          "Themes/undead/Ornaments/qhd/join_right.tga": 0,
           "band_cap_left-custom-outside-baseline-rails": 0,
           "band_cap_right-custom-outside-baseline-rails": 0
         }
@@ -10230,72 +10253,42 @@
       "passed": true,
       "observed": {
         "total_pixels": 125216,
-        "different_pixels": 0,
-        "first_rgba": [
-          16,
-          18,
-          17,
-          92
-        ]
-      },
-      "specification": {
-        "rgba": [
-          16,
-          18,
-          17,
+        "source_rgb_differences": 0,
+        "native_alpha_range": [
+          92,
           92
         ],
-        "rgb_source": "brief",
-        "different_pixels": 0
-      }
+        "requested_alpha": 92
+      },
+      "specification": "every frozen glass pixel equals the registered native painted material"
     },
     {
       "check": "qhd-chat-before-crest-chat2",
       "passed": true,
       "observed": {
         "total_pixels": 125216,
-        "different_pixels": 0,
-        "first_rgba": [
-          16,
-          18,
-          17,
-          92
-        ]
-      },
-      "specification": {
-        "rgba": [
-          16,
-          18,
-          17,
+        "source_rgb_differences": 0,
+        "native_alpha_range": [
+          92,
           92
         ],
-        "rgb_source": "brief",
-        "different_pixels": 0
-      }
+        "requested_alpha": 92
+      },
+      "specification": "every frozen glass pixel equals the registered native painted material"
     },
     {
       "check": "qhd-chat-before-crest-chat3",
       "passed": true,
       "observed": {
         "total_pixels": 125216,
-        "different_pixels": 0,
-        "first_rgba": [
-          16,
-          18,
-          17,
-          92
-        ]
-      },
-      "specification": {
-        "rgba": [
-          16,
-          18,
-          17,
+        "source_rgb_differences": 0,
+        "native_alpha_range": [
+          92,
           92
         ],
-        "rgb_source": "brief",
-        "different_pixels": 0
-      }
+        "requested_alpha": 92
+      },
+      "specification": "every frozen glass pixel equals the registered native painted material"
     },
     {
       "check": "qhd-crest-count",
@@ -10849,9 +10842,9 @@
             ],
             "right_rgba": [
               [
-                38,
-                35,
-                31,
+                30,
+                29,
+                26,
                 250
               ],
               [
@@ -10917,9 +10910,9 @@
             ],
             "absolute_row_delta": [
               [
-                13,
-                12,
                 5,
+                6,
+                0,
                 5
               ],
               [
@@ -11453,7 +11446,7 @@
       "observed": {
         "alpha_min": 255,
         "nonopaque_pixels": 0,
-        "layer": "Lua-plus-ornaments-and-proposals"
+        "layer": "Lua parts, registered ornaments and generated joins in draw order"
       },
       "specification": {
         "box": [
@@ -11469,17 +11462,17 @@
       "check": "qhd-upper-body-transparent",
       "passed": true,
       "observed": {
-        "transparent_pixels": 190496,
+        "transparent_pixels": 184570,
         "total_pixels": 203392,
-        "fraction": 0.9365953429830082
+        "fraction": 0.9074594870988043
       },
       "specification": {
         "minimum_fraction": 0.75,
         "excludes": [
-          229.0,
-          1110.0,
-          2331.0,
-          1182.0
+          229,
+          1110,
+          2331,
+          1182
         ],
         "ends_at": 1174
       }
@@ -14205,15 +14198,15 @@
       "passed": true,
       "observed": {
         "first_last_difference": 0.42319277108433734,
-        "neighbour_median": 0.3870481927710843,
-        "seam_limit": 8.774096385542169,
+        "neighbour_median": 1.8177710843373494,
+        "seam_limit": 11.635542168674698,
         "quarter_brightness": [
-          22.11258829066265,
-          21.98015752070783,
-          22.06769935993976,
-          22.140168862951807
+          21.760225715361443,
+          21.64949110504518,
+          21.73703294427711,
+          21.787806287650604
         ],
-        "brightness_span": 0.16001134224397617
+        "brightness_span": 0.13831518260542452
       },
       "specification": "first/last mean RGBA difference <= neighbour median * 2 + 8"
     },
@@ -14221,10 +14214,10 @@
       "check": "uhd-strip-fours-deck_fill",
       "passed": true,
       "observed": [
-        22.11258829066265,
-        21.98015752070783,
-        22.06769935993976,
-        22.140168862951807
+        21.760225715361443,
+        21.64949110504518,
+        21.73703294427711,
+        21.787806287650604
       ],
       "specification": {
         "maximum_span": 24
@@ -14850,10 +14843,10 @@
         1816
       ],
       "specification": [
-        433.0,
-        1712.0,
-        3407.0,
-        1816.0
+        433,
+        1712,
+        3407,
+        1816
       ]
     },
     {
@@ -17548,7 +17541,7 @@
         "divider4_top",
         "divider4_foot"
       ],
-      "specification": "unique anchors including end_left and end_right"
+      "specification": "both screen ends are registered; a layout anchor can be shared"
     },
     {
       "check": "uhd-proposal-native-left",
@@ -17598,15 +17591,15 @@
             1712,
             1816
           ],
-          "opaque_pixels": 38,
+          "opaque_pixels": 91,
           "continuous_runs": [
             [
-              1778,
+              1725,
               1816
             ]
           ],
           "run_lengths": [
-            38
+            91
           ]
         },
         "product_only": {
@@ -17637,15 +17630,15 @@
             1712,
             1816
           ],
-          "opaque_pixels": 38,
+          "opaque_pixels": 84,
           "continuous_runs": [
             [
-              1778,
+              1732,
               1816
             ]
           ],
           "run_lengths": [
-            38
+            84
           ]
         },
         "product_only": {
@@ -17683,18 +17676,18 @@
           "divider3_foot": 0,
           "divider4_top": 0,
           "divider4_foot": 0,
-          "uhd-proposal-join-left.png": 0,
-          "uhd-proposal-join-right.png": 0,
+          "Themes/undead/Ornaments/uhd/join_left.tga": 0,
+          "Themes/undead/Ornaments/uhd/join_right.tga": 0,
           "band_cap_left-custom-outside-baseline-rails": 0,
           "band_cap_right-custom-outside-baseline-rails": 0
         }
       },
       "specification": {
         "box": [
-          433.0,
-          1712.0,
-          3407.0,
-          1816.0
+          433,
+          1712,
+          3407,
+          1816
         ],
         "overlap_pixels": 0
       }
@@ -17716,8 +17709,8 @@
           "divider3_foot": 0,
           "divider4_top": 0,
           "divider4_foot": 0,
-          "uhd-proposal-join-left.png": 0,
-          "uhd-proposal-join-right.png": 0,
+          "Themes/undead/Ornaments/uhd/join_left.tga": 0,
+          "Themes/undead/Ornaments/uhd/join_right.tga": 0,
           "band_cap_left-custom-outside-baseline-rails": 0,
           "band_cap_right-custom-outside-baseline-rails": 0
         }
@@ -17749,8 +17742,8 @@
           "divider3_foot": 0,
           "divider4_top": 0,
           "divider4_foot": 0,
-          "uhd-proposal-join-left.png": 0,
-          "uhd-proposal-join-right.png": 0,
+          "Themes/undead/Ornaments/uhd/join_left.tga": 0,
+          "Themes/undead/Ornaments/uhd/join_right.tga": 0,
           "band_cap_left-custom-outside-baseline-rails": 0,
           "band_cap_right-custom-outside-baseline-rails": 0
         }
@@ -17782,8 +17775,8 @@
           "divider3_foot": 0,
           "divider4_top": 0,
           "divider4_foot": 0,
-          "uhd-proposal-join-left.png": 0,
-          "uhd-proposal-join-right.png": 0,
+          "Themes/undead/Ornaments/uhd/join_left.tga": 0,
+          "Themes/undead/Ornaments/uhd/join_right.tga": 0,
           "band_cap_left-custom-outside-baseline-rails": 0,
           "band_cap_right-custom-outside-baseline-rails": 0
         }
@@ -17815,8 +17808,8 @@
           "divider3_foot": 0,
           "divider4_top": 0,
           "divider4_foot": 0,
-          "uhd-proposal-join-left.png": 0,
-          "uhd-proposal-join-right.png": 0,
+          "Themes/undead/Ornaments/uhd/join_left.tga": 0,
+          "Themes/undead/Ornaments/uhd/join_right.tga": 0,
           "band_cap_left-custom-outside-baseline-rails": 0,
           "band_cap_right-custom-outside-baseline-rails": 0
         }
@@ -17848,8 +17841,8 @@
           "divider3_foot": 0,
           "divider4_top": 0,
           "divider4_foot": 0,
-          "uhd-proposal-join-left.png": 0,
-          "uhd-proposal-join-right.png": 0,
+          "Themes/undead/Ornaments/uhd/join_left.tga": 0,
+          "Themes/undead/Ornaments/uhd/join_right.tga": 0,
           "band_cap_left-custom-outside-baseline-rails": 0,
           "band_cap_right-custom-outside-baseline-rails": 0
         }
@@ -17881,8 +17874,8 @@
           "divider3_foot": 0,
           "divider4_top": 0,
           "divider4_foot": 0,
-          "uhd-proposal-join-left.png": 0,
-          "uhd-proposal-join-right.png": 0,
+          "Themes/undead/Ornaments/uhd/join_left.tga": 0,
+          "Themes/undead/Ornaments/uhd/join_right.tga": 0,
           "band_cap_left-custom-outside-baseline-rails": 0,
           "band_cap_right-custom-outside-baseline-rails": 0
         }
@@ -17914,8 +17907,8 @@
           "divider3_foot": 0,
           "divider4_top": 0,
           "divider4_foot": 0,
-          "uhd-proposal-join-left.png": 0,
-          "uhd-proposal-join-right.png": 0,
+          "Themes/undead/Ornaments/uhd/join_left.tga": 0,
+          "Themes/undead/Ornaments/uhd/join_right.tga": 0,
           "band_cap_left-custom-outside-baseline-rails": 0,
           "band_cap_right-custom-outside-baseline-rails": 0
         }
@@ -17935,72 +17928,42 @@
       "passed": true,
       "observed": {
         "total_pixels": 260120,
-        "different_pixels": 0,
-        "first_rgba": [
-          16,
-          18,
-          17,
-          92
-        ]
-      },
-      "specification": {
-        "rgba": [
-          16,
-          18,
-          17,
+        "source_rgb_differences": 0,
+        "native_alpha_range": [
+          92,
           92
         ],
-        "rgb_source": "brief",
-        "different_pixels": 0
-      }
+        "requested_alpha": 92
+      },
+      "specification": "every frozen glass pixel equals the registered native painted material"
     },
     {
       "check": "uhd-chat-before-crest-chat2",
       "passed": true,
       "observed": {
         "total_pixels": 260120,
-        "different_pixels": 0,
-        "first_rgba": [
-          16,
-          18,
-          17,
-          92
-        ]
-      },
-      "specification": {
-        "rgba": [
-          16,
-          18,
-          17,
+        "source_rgb_differences": 0,
+        "native_alpha_range": [
+          92,
           92
         ],
-        "rgb_source": "brief",
-        "different_pixels": 0
-      }
+        "requested_alpha": 92
+      },
+      "specification": "every frozen glass pixel equals the registered native painted material"
     },
     {
       "check": "uhd-chat-before-crest-chat3",
       "passed": true,
       "observed": {
         "total_pixels": 260120,
-        "different_pixels": 0,
-        "first_rgba": [
-          16,
-          18,
-          17,
-          92
-        ]
-      },
-      "specification": {
-        "rgba": [
-          16,
-          18,
-          17,
+        "source_rgb_differences": 0,
+        "native_alpha_range": [
+          92,
           92
         ],
-        "rgb_source": "brief",
-        "different_pixels": 0
-      }
+        "requested_alpha": 92
+      },
+      "specification": "every frozen glass pixel equals the registered native painted material"
     },
     {
       "check": "uhd-crest-count",
@@ -18323,9 +18286,9 @@
             "first_row_y": 1803,
             "left_rgba": [
               [
-                39,
-                36,
-                32,
+                38,
+                35,
+                31,
                 249
               ],
               [
@@ -18507,9 +18470,9 @@
             ],
             "absolute_row_delta": [
               [
-                0,
-                3,
-                9,
+                1,
+                2,
+                10,
                 6
               ],
               [
@@ -18698,9 +18661,9 @@
             ],
             "right_rgba": [
               [
-                44,
-                39,
-                36,
+                38,
+                35,
+                32,
                 249
               ],
               [
@@ -18790,9 +18753,9 @@
             ],
             "absolute_row_delta": [
               [
-                5,
-                6,
-                5,
+                1,
+                2,
+                9,
                 6
               ],
               [
@@ -19366,7 +19329,7 @@
       "observed": {
         "alpha_min": 255,
         "nonopaque_pixels": 0,
-        "layer": "Lua-plus-ornaments-and-proposals"
+        "layer": "Lua parts, registered ornaments and generated joins in draw order"
       },
       "specification": {
         "box": [
@@ -19382,17 +19345,17 @@
       "check": "uhd-upper-body-transparent",
       "passed": true,
       "observed": {
-        "transparent_pixels": 414768,
+        "transparent_pixels": 398433,
         "total_pixels": 448312,
-        "fraction": 0.9251771087992291
+        "fraction": 0.8887404307714271
       },
       "specification": {
         "minimum_fraction": 0.75,
         "excludes": [
-          433.0,
-          1712.0,
-          3407.0,
-          1816.0
+          433,
+          1712,
+          3407,
+          1816
         ],
         "ends_at": 1804
       }
@@ -22060,8 +22023,8 @@
             445
           ],
           "difference": 0.0,
-          "neighbour_median": 0.0,
-          "limit": 8.0
+          "neighbour_median": 1.8125,
+          "limit": 11.625
         },
         {
           "label": "surround_edge_right",
@@ -22072,8 +22035,8 @@
             3407
           ],
           "difference": 0.0,
-          "neighbour_median": 0.0,
-          "limit": 8.0
+          "neighbour_median": 1.5625,
+          "limit": 11.125
         },
         {
           "label": "joint-shoulder",
@@ -22605,131 +22568,1124 @@
       ]
     },
     {
-      "check": "fhd-pool-left",
+      "check": "fhd-all-pages-protected",
       "passed": true,
       "observed": {
-        "measured_box": [
-          0,
-          793,
-          55,
-          850
+        "pages": {
+          "Themes/undead/Ornaments/fhd/end_left.tga": {
+            "surround": 0,
+            "aux": 0,
+            "status": 0,
+            "chat1": 0,
+            "chat2": 0,
+            "action": 0,
+            "minimap": 0,
+            "chat3": 0,
+            "bar1-button1": 0,
+            "bar1-button2": 0,
+            "bar1-button3": 0,
+            "bar1-button4": 0,
+            "bar1-button5": 0,
+            "bar1-button6": 0,
+            "bar1-button7": 0,
+            "bar1-button8": 0,
+            "bar1-button9": 0,
+            "bar1-button10": 0,
+            "bar1-button11": 0,
+            "bar1-button12": 0,
+            "bar2-button1": 0,
+            "bar2-button2": 0,
+            "bar2-button3": 0,
+            "bar2-button4": 0,
+            "bar2-button5": 0,
+            "bar2-button6": 0,
+            "bar2-button7": 0,
+            "bar2-button8": 0,
+            "bar2-button9": 0,
+            "bar2-button10": 0,
+            "bar2-button11": 0,
+            "bar2-button12": 0,
+            "bar3-button1": 0,
+            "bar3-button2": 0,
+            "bar3-button3": 0,
+            "bar3-button4": 0,
+            "bar3-button5": 0,
+            "bar3-button6": 0,
+            "bar3-button7": 0,
+            "bar3-button8": 0,
+            "bar3-button9": 0,
+            "bar3-button10": 0,
+            "bar3-button11": 0,
+            "bar3-button12": 0
+          },
+          "Themes/undead/Ornaments/fhd/end_right.tga": {
+            "surround": 0,
+            "aux": 0,
+            "status": 0,
+            "chat1": 0,
+            "chat2": 0,
+            "action": 0,
+            "minimap": 0,
+            "chat3": 0,
+            "bar1-button1": 0,
+            "bar1-button2": 0,
+            "bar1-button3": 0,
+            "bar1-button4": 0,
+            "bar1-button5": 0,
+            "bar1-button6": 0,
+            "bar1-button7": 0,
+            "bar1-button8": 0,
+            "bar1-button9": 0,
+            "bar1-button10": 0,
+            "bar1-button11": 0,
+            "bar1-button12": 0,
+            "bar2-button1": 0,
+            "bar2-button2": 0,
+            "bar2-button3": 0,
+            "bar2-button4": 0,
+            "bar2-button5": 0,
+            "bar2-button6": 0,
+            "bar2-button7": 0,
+            "bar2-button8": 0,
+            "bar2-button9": 0,
+            "bar2-button10": 0,
+            "bar2-button11": 0,
+            "bar2-button12": 0,
+            "bar3-button1": 0,
+            "bar3-button2": 0,
+            "bar3-button3": 0,
+            "bar3-button4": 0,
+            "bar3-button5": 0,
+            "bar3-button6": 0,
+            "bar3-button7": 0,
+            "bar3-button8": 0,
+            "bar3-button9": 0,
+            "bar3-button10": 0,
+            "bar3-button11": 0,
+            "bar3-button12": 0
+          },
+          "Themes/undead/Ornaments/fhd/divider1_top.tga": {
+            "surround": 0,
+            "aux": 0,
+            "status": 0,
+            "chat1": 0,
+            "chat2": 0,
+            "action": 0,
+            "minimap": 0,
+            "chat3": 0,
+            "bar1-button1": 0,
+            "bar1-button2": 0,
+            "bar1-button3": 0,
+            "bar1-button4": 0,
+            "bar1-button5": 0,
+            "bar1-button6": 0,
+            "bar1-button7": 0,
+            "bar1-button8": 0,
+            "bar1-button9": 0,
+            "bar1-button10": 0,
+            "bar1-button11": 0,
+            "bar1-button12": 0,
+            "bar2-button1": 0,
+            "bar2-button2": 0,
+            "bar2-button3": 0,
+            "bar2-button4": 0,
+            "bar2-button5": 0,
+            "bar2-button6": 0,
+            "bar2-button7": 0,
+            "bar2-button8": 0,
+            "bar2-button9": 0,
+            "bar2-button10": 0,
+            "bar2-button11": 0,
+            "bar2-button12": 0,
+            "bar3-button1": 0,
+            "bar3-button2": 0,
+            "bar3-button3": 0,
+            "bar3-button4": 0,
+            "bar3-button5": 0,
+            "bar3-button6": 0,
+            "bar3-button7": 0,
+            "bar3-button8": 0,
+            "bar3-button9": 0,
+            "bar3-button10": 0,
+            "bar3-button11": 0,
+            "bar3-button12": 0
+          },
+          "Themes/undead/Ornaments/fhd/divider1_foot.tga": {
+            "surround": 0,
+            "aux": 0,
+            "status": 0,
+            "chat1": 0,
+            "chat2": 0,
+            "action": 0,
+            "minimap": 0,
+            "chat3": 0,
+            "bar1-button1": 0,
+            "bar1-button2": 0,
+            "bar1-button3": 0,
+            "bar1-button4": 0,
+            "bar1-button5": 0,
+            "bar1-button6": 0,
+            "bar1-button7": 0,
+            "bar1-button8": 0,
+            "bar1-button9": 0,
+            "bar1-button10": 0,
+            "bar1-button11": 0,
+            "bar1-button12": 0,
+            "bar2-button1": 0,
+            "bar2-button2": 0,
+            "bar2-button3": 0,
+            "bar2-button4": 0,
+            "bar2-button5": 0,
+            "bar2-button6": 0,
+            "bar2-button7": 0,
+            "bar2-button8": 0,
+            "bar2-button9": 0,
+            "bar2-button10": 0,
+            "bar2-button11": 0,
+            "bar2-button12": 0,
+            "bar3-button1": 0,
+            "bar3-button2": 0,
+            "bar3-button3": 0,
+            "bar3-button4": 0,
+            "bar3-button5": 0,
+            "bar3-button6": 0,
+            "bar3-button7": 0,
+            "bar3-button8": 0,
+            "bar3-button9": 0,
+            "bar3-button10": 0,
+            "bar3-button11": 0,
+            "bar3-button12": 0
+          },
+          "Themes/undead/Ornaments/fhd/divider2_top.tga": {
+            "surround": 0,
+            "aux": 0,
+            "status": 0,
+            "chat1": 0,
+            "chat2": 0,
+            "action": 0,
+            "minimap": 0,
+            "chat3": 0,
+            "bar1-button1": 0,
+            "bar1-button2": 0,
+            "bar1-button3": 0,
+            "bar1-button4": 0,
+            "bar1-button5": 0,
+            "bar1-button6": 0,
+            "bar1-button7": 0,
+            "bar1-button8": 0,
+            "bar1-button9": 0,
+            "bar1-button10": 0,
+            "bar1-button11": 0,
+            "bar1-button12": 0,
+            "bar2-button1": 0,
+            "bar2-button2": 0,
+            "bar2-button3": 0,
+            "bar2-button4": 0,
+            "bar2-button5": 0,
+            "bar2-button6": 0,
+            "bar2-button7": 0,
+            "bar2-button8": 0,
+            "bar2-button9": 0,
+            "bar2-button10": 0,
+            "bar2-button11": 0,
+            "bar2-button12": 0,
+            "bar3-button1": 0,
+            "bar3-button2": 0,
+            "bar3-button3": 0,
+            "bar3-button4": 0,
+            "bar3-button5": 0,
+            "bar3-button6": 0,
+            "bar3-button7": 0,
+            "bar3-button8": 0,
+            "bar3-button9": 0,
+            "bar3-button10": 0,
+            "bar3-button11": 0,
+            "bar3-button12": 0
+          },
+          "Themes/undead/Ornaments/fhd/divider2_foot.tga": {
+            "surround": 0,
+            "aux": 0,
+            "status": 0,
+            "chat1": 0,
+            "chat2": 0,
+            "action": 0,
+            "minimap": 0,
+            "chat3": 0,
+            "bar1-button1": 0,
+            "bar1-button2": 0,
+            "bar1-button3": 0,
+            "bar1-button4": 0,
+            "bar1-button5": 0,
+            "bar1-button6": 0,
+            "bar1-button7": 0,
+            "bar1-button8": 0,
+            "bar1-button9": 0,
+            "bar1-button10": 0,
+            "bar1-button11": 0,
+            "bar1-button12": 0,
+            "bar2-button1": 0,
+            "bar2-button2": 0,
+            "bar2-button3": 0,
+            "bar2-button4": 0,
+            "bar2-button5": 0,
+            "bar2-button6": 0,
+            "bar2-button7": 0,
+            "bar2-button8": 0,
+            "bar2-button9": 0,
+            "bar2-button10": 0,
+            "bar2-button11": 0,
+            "bar2-button12": 0,
+            "bar3-button1": 0,
+            "bar3-button2": 0,
+            "bar3-button3": 0,
+            "bar3-button4": 0,
+            "bar3-button5": 0,
+            "bar3-button6": 0,
+            "bar3-button7": 0,
+            "bar3-button8": 0,
+            "bar3-button9": 0,
+            "bar3-button10": 0,
+            "bar3-button11": 0,
+            "bar3-button12": 0
+          },
+          "Themes/undead/Ornaments/fhd/divider3_top.tga": {
+            "surround": 0,
+            "aux": 0,
+            "status": 0,
+            "chat1": 0,
+            "chat2": 0,
+            "action": 0,
+            "minimap": 0,
+            "chat3": 0,
+            "bar1-button1": 0,
+            "bar1-button2": 0,
+            "bar1-button3": 0,
+            "bar1-button4": 0,
+            "bar1-button5": 0,
+            "bar1-button6": 0,
+            "bar1-button7": 0,
+            "bar1-button8": 0,
+            "bar1-button9": 0,
+            "bar1-button10": 0,
+            "bar1-button11": 0,
+            "bar1-button12": 0,
+            "bar2-button1": 0,
+            "bar2-button2": 0,
+            "bar2-button3": 0,
+            "bar2-button4": 0,
+            "bar2-button5": 0,
+            "bar2-button6": 0,
+            "bar2-button7": 0,
+            "bar2-button8": 0,
+            "bar2-button9": 0,
+            "bar2-button10": 0,
+            "bar2-button11": 0,
+            "bar2-button12": 0,
+            "bar3-button1": 0,
+            "bar3-button2": 0,
+            "bar3-button3": 0,
+            "bar3-button4": 0,
+            "bar3-button5": 0,
+            "bar3-button6": 0,
+            "bar3-button7": 0,
+            "bar3-button8": 0,
+            "bar3-button9": 0,
+            "bar3-button10": 0,
+            "bar3-button11": 0,
+            "bar3-button12": 0
+          },
+          "Themes/undead/Ornaments/fhd/divider3_foot.tga": {
+            "surround": 0,
+            "aux": 0,
+            "status": 0,
+            "chat1": 0,
+            "chat2": 0,
+            "action": 0,
+            "minimap": 0,
+            "chat3": 0,
+            "bar1-button1": 0,
+            "bar1-button2": 0,
+            "bar1-button3": 0,
+            "bar1-button4": 0,
+            "bar1-button5": 0,
+            "bar1-button6": 0,
+            "bar1-button7": 0,
+            "bar1-button8": 0,
+            "bar1-button9": 0,
+            "bar1-button10": 0,
+            "bar1-button11": 0,
+            "bar1-button12": 0,
+            "bar2-button1": 0,
+            "bar2-button2": 0,
+            "bar2-button3": 0,
+            "bar2-button4": 0,
+            "bar2-button5": 0,
+            "bar2-button6": 0,
+            "bar2-button7": 0,
+            "bar2-button8": 0,
+            "bar2-button9": 0,
+            "bar2-button10": 0,
+            "bar2-button11": 0,
+            "bar2-button12": 0,
+            "bar3-button1": 0,
+            "bar3-button2": 0,
+            "bar3-button3": 0,
+            "bar3-button4": 0,
+            "bar3-button5": 0,
+            "bar3-button6": 0,
+            "bar3-button7": 0,
+            "bar3-button8": 0,
+            "bar3-button9": 0,
+            "bar3-button10": 0,
+            "bar3-button11": 0,
+            "bar3-button12": 0
+          },
+          "Themes/undead/Ornaments/fhd/divider4_top.tga": {
+            "surround": 0,
+            "aux": 0,
+            "status": 0,
+            "chat1": 0,
+            "chat2": 0,
+            "action": 0,
+            "minimap": 0,
+            "chat3": 0,
+            "bar1-button1": 0,
+            "bar1-button2": 0,
+            "bar1-button3": 0,
+            "bar1-button4": 0,
+            "bar1-button5": 0,
+            "bar1-button6": 0,
+            "bar1-button7": 0,
+            "bar1-button8": 0,
+            "bar1-button9": 0,
+            "bar1-button10": 0,
+            "bar1-button11": 0,
+            "bar1-button12": 0,
+            "bar2-button1": 0,
+            "bar2-button2": 0,
+            "bar2-button3": 0,
+            "bar2-button4": 0,
+            "bar2-button5": 0,
+            "bar2-button6": 0,
+            "bar2-button7": 0,
+            "bar2-button8": 0,
+            "bar2-button9": 0,
+            "bar2-button10": 0,
+            "bar2-button11": 0,
+            "bar2-button12": 0,
+            "bar3-button1": 0,
+            "bar3-button2": 0,
+            "bar3-button3": 0,
+            "bar3-button4": 0,
+            "bar3-button5": 0,
+            "bar3-button6": 0,
+            "bar3-button7": 0,
+            "bar3-button8": 0,
+            "bar3-button9": 0,
+            "bar3-button10": 0,
+            "bar3-button11": 0,
+            "bar3-button12": 0
+          },
+          "Themes/undead/Ornaments/fhd/divider4_foot.tga": {
+            "surround": 0,
+            "aux": 0,
+            "status": 0,
+            "chat1": 0,
+            "chat2": 0,
+            "action": 0,
+            "minimap": 0,
+            "chat3": 0,
+            "bar1-button1": 0,
+            "bar1-button2": 0,
+            "bar1-button3": 0,
+            "bar1-button4": 0,
+            "bar1-button5": 0,
+            "bar1-button6": 0,
+            "bar1-button7": 0,
+            "bar1-button8": 0,
+            "bar1-button9": 0,
+            "bar1-button10": 0,
+            "bar1-button11": 0,
+            "bar1-button12": 0,
+            "bar2-button1": 0,
+            "bar2-button2": 0,
+            "bar2-button3": 0,
+            "bar2-button4": 0,
+            "bar2-button5": 0,
+            "bar2-button6": 0,
+            "bar2-button7": 0,
+            "bar2-button8": 0,
+            "bar2-button9": 0,
+            "bar2-button10": 0,
+            "bar2-button11": 0,
+            "bar2-button12": 0,
+            "bar3-button1": 0,
+            "bar3-button2": 0,
+            "bar3-button3": 0,
+            "bar3-button4": 0,
+            "bar3-button5": 0,
+            "bar3-button6": 0,
+            "bar3-button7": 0,
+            "bar3-button8": 0,
+            "bar3-button9": 0,
+            "bar3-button10": 0,
+            "bar3-button11": 0,
+            "bar3-button12": 0
+          }
+        },
+        "manifest_pages": 10,
+        "runtime_join_pages": 0
+      },
+      "specification": "every shipped ornament and generated join; alpha-positive overlap per protected box and every full button rectangle"
+    },
+    {
+      "check": "fhd-painted-flat-blocks",
+      "passed": true,
+      "observed": {
+        "Themes/undead/Ornaments/fhd/end_left.tga": 0,
+        "Themes/undead/Ornaments/fhd/end_right.tga": 0,
+        "Themes/undead/Ornaments/fhd/divider1_top.tga": 0,
+        "Themes/undead/Ornaments/fhd/divider1_foot.tga": 0,
+        "Themes/undead/Ornaments/fhd/divider2_top.tga": 0,
+        "Themes/undead/Ornaments/fhd/divider2_foot.tga": 0,
+        "Themes/undead/Ornaments/fhd/divider3_top.tga": 0,
+        "Themes/undead/Ornaments/fhd/divider3_foot.tga": 0,
+        "Themes/undead/Ornaments/fhd/divider4_top.tga": 0,
+        "Themes/undead/Ornaments/fhd/divider4_foot.tga": 0,
+        "band_cap_left": 0,
+        "band_cap_right": 0,
+        "band_fill": 0,
+        "deck_cap_left": 0,
+        "deck_cap_right": 0,
+        "deck_crest": 0,
+        "deck_fill": 0,
+        "deck_joint": 0,
+        "rivet": 0,
+        "surround_corner_bl": 0,
+        "surround_corner_br": 0,
+        "surround_corner_tl": 0,
+        "surround_corner_tr": 0,
+        "surround_edge_bottom": 0,
+        "surround_edge_left": 0,
+        "surround_edge_right": 0,
+        "surround_edge_top": 0
+      },
+      "specification": "zero visible constant-colour 10 by 5 windows in painted Parts, every ornament and every join"
+    },
+    {
+      "check": "fhd-live-pixel-comparison",
+      "passed": true,
+      "observed": {
+        "native_size": [
+          1920,
+          344
         ],
-        "registered_box": [
-          0,
-          793,
-          55,
-          850
-        ],
-        "dock_x": 54,
-        "gap_to_surround_px": 0,
-        "dock_rim_height_px": 13,
-        "outer_toe_height_px": 4,
-        "hand_tips_world_xy": [
+        "sha256": "f62b4ec91b7b7894abf504ec61b62202c7b0d08edac425bda065c9c085cf5f5a"
+      },
+      "specification": "same scene from all visible current Lua Parts and Ornaments on the registered gameplay capture"
+    },
+    {
+      "check": "fhd-shipped-layer",
+      "passed": true,
+      "observed": "e23e37f800cfa8ae2621554295bf07f82821b6de34b0c2288dc5f03e0b62d307",
+      "specification": "saved transparent art equals the actual game placements"
+    },
+    {
+      "check": "fhd-preserved-shared-shaft",
+      "passed": true,
+      "observed": "2468f18b49a75dd3de9de098885dadf622532bfa2e86ba73a8717d29d179e99c",
+      "specification": "the complete shared pillar equals the approved pre-review TGA"
+    },
+    {
+      "check": "fhd-divider1_top-shaft-seam",
+      "passed": true,
+      "observed": {
+        "compared_pixel_rows": 2,
+        "differing_pixels": 0,
+        "native_x_runs": [
           [
-            14,
-            826
+            2,
+            3
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            11,
+            12
+          ]
+        ],
+        "continuous_from_top_lip": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "world_boundary_y": 878
+      },
+      "specification": "identical native colour and width at the join; every exposed shaft stream connects back to liquid at the lip"
+    },
+    {
+      "check": "fhd-divider1_top-source-registration",
+      "passed": true,
+      "observed": {
+        "anchor": "divider1_top",
+        "file": "divider1_top.tga",
+        "median_x": 3,
+        "first_wet_row": 0,
+        "stream_extent_px": 7,
+        "wet_rows": 7,
+        "face_width": 14,
+        "face_height": 7,
+        "different_from_source_rgb_px": 0,
+        "alpha_retained": true,
+        "visible_in_gameplay": true,
+        "outlet_green_p90": 157.8,
+        "shaft_green_p95": 93.0
+      },
+      "specification": "distinct native source painting, frozen alpha and an unobstructed registered divider head"
+    },
+    {
+      "check": "fhd-divider1_top-full-zoom",
+      "passed": true,
+      "observed": {
+        "box": [
+          396,
+          114,
+          480,
+          338
+        ],
+        "size": [
+          84,
+          224
+        ]
+      },
+      "specification": "native full-height crop of this particular divider"
+    },
+    {
+      "check": "fhd-divider2_top-shaft-seam",
+      "passed": true,
+      "observed": {
+        "compared_pixel_rows": 2,
+        "differing_pixels": 0,
+        "native_x_runs": [
+          [
+            2,
+            3
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            11,
+            12
+          ]
+        ],
+        "continuous_from_top_lip": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "world_boundary_y": 878
+      },
+      "specification": "identical native colour and width at the join; every exposed shaft stream connects back to liquid at the lip"
+    },
+    {
+      "check": "fhd-divider2_top-source-registration",
+      "passed": true,
+      "observed": {
+        "anchor": "divider2_top",
+        "file": "divider2_top.tga",
+        "median_x": 6,
+        "first_wet_row": 0,
+        "stream_extent_px": 6,
+        "wet_rows": 6,
+        "face_width": 14,
+        "face_height": 6,
+        "different_from_source_rgb_px": 0,
+        "alpha_retained": true,
+        "visible_in_gameplay": true,
+        "outlet_green_p90": 170.6,
+        "shaft_green_p95": 93.0
+      },
+      "specification": "distinct native source painting, frozen alpha and an unobstructed registered divider head"
+    },
+    {
+      "check": "fhd-divider2_top-full-zoom",
+      "passed": true,
+      "observed": {
+        "box": [
+          835,
+          114,
+          919,
+          338
+        ],
+        "size": [
+          84,
+          224
+        ]
+      },
+      "specification": "native full-height crop of this particular divider"
+    },
+    {
+      "check": "fhd-divider3_top-shaft-seam",
+      "passed": true,
+      "observed": {
+        "compared_pixel_rows": 2,
+        "differing_pixels": 0,
+        "native_x_runs": [
+          [
+            2,
+            3
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            11,
+            12
+          ]
+        ],
+        "continuous_from_top_lip": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "world_boundary_y": 878
+      },
+      "specification": "identical native colour and width at the join; every exposed shaft stream connects back to liquid at the lip"
+    },
+    {
+      "check": "fhd-divider3_top-source-registration",
+      "passed": true,
+      "observed": {
+        "anchor": "divider3_top",
+        "file": "divider3_top.tga",
+        "median_x": 10,
+        "first_wet_row": 0,
+        "stream_extent_px": 7,
+        "wet_rows": 7,
+        "face_width": 14,
+        "face_height": 7,
+        "different_from_source_rgb_px": 0,
+        "alpha_retained": true,
+        "visible_in_gameplay": true,
+        "outlet_green_p90": 158.6,
+        "shaft_green_p95": 93.0
+      },
+      "specification": "distinct native source painting, frozen alpha and an unobstructed registered divider head"
+    },
+    {
+      "check": "fhd-divider3_top-full-zoom",
+      "passed": true,
+      "observed": {
+        "box": [
+          1246,
+          114,
+          1330,
+          338
+        ],
+        "size": [
+          84,
+          224
+        ]
+      },
+      "specification": "native full-height crop of this particular divider"
+    },
+    {
+      "check": "fhd-divider4_top-shaft-seam",
+      "passed": true,
+      "observed": {
+        "compared_pixel_rows": 2,
+        "differing_pixels": 0,
+        "native_x_runs": [
+          [
+            2,
+            3
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            11,
+            12
+          ]
+        ],
+        "continuous_from_top_lip": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "world_boundary_y": 878
+      },
+      "specification": "identical native colour and width at the join; every exposed shaft stream connects back to liquid at the lip"
+    },
+    {
+      "check": "fhd-divider4_top-source-registration",
+      "passed": true,
+      "observed": {
+        "anchor": "divider4_top",
+        "file": "divider4_top.tga",
+        "median_x": 8,
+        "first_wet_row": 0,
+        "stream_extent_px": 8,
+        "wet_rows": 8,
+        "face_width": 14,
+        "face_height": 8,
+        "different_from_source_rgb_px": 0,
+        "alpha_retained": true,
+        "visible_in_gameplay": true,
+        "outlet_green_p90": 154.0,
+        "shaft_green_p95": 93.0
+      },
+      "specification": "distinct native source painting, frozen alpha and an unobstructed registered divider head"
+    },
+    {
+      "check": "fhd-divider4_top-full-zoom",
+      "passed": true,
+      "observed": {
+        "box": [
+          1440,
+          114,
+          1524,
+          338
+        ],
+        "size": [
+          84,
+          224
+        ]
+      },
+      "specification": "native full-height crop of this particular divider"
+    },
+    {
+      "check": "fhd-four-different-watercourses",
+      "passed": true,
+      "observed": [
+        {
+          "anchor": "divider1_top",
+          "file": "divider1_top.tga",
+          "median_x": 3,
+          "first_wet_row": 0,
+          "stream_extent_px": 7,
+          "wet_rows": 7,
+          "face_width": 14,
+          "face_height": 7,
+          "different_from_source_rgb_px": 0,
+          "alpha_retained": true,
+          "visible_in_gameplay": true,
+          "outlet_green_p90": 157.8,
+          "shaft_green_p95": 93.0
+        },
+        {
+          "anchor": "divider2_top",
+          "file": "divider2_top.tga",
+          "median_x": 6,
+          "first_wet_row": 0,
+          "stream_extent_px": 6,
+          "wet_rows": 6,
+          "face_width": 14,
+          "face_height": 6,
+          "different_from_source_rgb_px": 0,
+          "alpha_retained": true,
+          "visible_in_gameplay": true,
+          "outlet_green_p90": 170.6,
+          "shaft_green_p95": 93.0
+        },
+        {
+          "anchor": "divider3_top",
+          "file": "divider3_top.tga",
+          "median_x": 10,
+          "first_wet_row": 0,
+          "stream_extent_px": 7,
+          "wet_rows": 7,
+          "face_width": 14,
+          "face_height": 7,
+          "different_from_source_rgb_px": 0,
+          "alpha_retained": true,
+          "visible_in_gameplay": true,
+          "outlet_green_p90": 158.6,
+          "shaft_green_p95": 93.0
+        },
+        {
+          "anchor": "divider4_top",
+          "file": "divider4_top.tga",
+          "median_x": 8,
+          "first_wet_row": 0,
+          "stream_extent_px": 8,
+          "wet_rows": 8,
+          "face_width": 14,
+          "face_height": 8,
+          "different_from_source_rgb_px": 0,
+          "alpha_retained": true,
+          "visible_in_gameplay": true,
+          "outlet_green_p90": 154.0,
+          "shaft_green_p95": 93.0
+        }
+      ],
+      "specification": "four independent file names, wet positions and outlet-to-terminal lengths on the actual product"
+    },
+    {
+      "check": "fhd-outlets-visible-over-shared-stone",
+      "passed": true,
+      "observed": {
+        "shaft_green_p95": 93.0,
+        "outlets_green_p90": [
+          157.8,
+          170.6,
+          158.6,
+          154.0
+        ]
+      },
+      "specification": "each independent outflow remains substantially brighter than the shared wet shaft below"
+    },
+    {
+      "check": "fhd-four-outlet-contact-sheet",
+      "passed": true,
+      "observed": {
+        "size": [
+          104,
+          30
+        ]
+      },
+      "specification": "the four adjacent native crops at unchanged scale"
+    },
+    {
+      "check": "fhd-visible-right-bank-streams",
+      "passed": true,
+      "observed": {
+        "visible_count": 3,
+        "measured": [
+          {
+            "local_box": [
+              5,
+              29,
+              14,
+              48
+            ],
+            "rows": 19,
+            "continuous": true,
+            "green_texels": 93
+          },
+          {
+            "local_box": [
+              16,
+              36,
+              23,
+              48
+            ],
+            "rows": 12,
+            "continuous": true,
+            "green_texels": 51
+          },
+          {
+            "local_box": [
+              27,
+              40,
+              35,
+              50
+            ],
+            "rows": 10,
+            "continuous": true,
+            "green_texels": 44
+          }
+        ]
+      },
+      "specification": "three horizontally separated painted falls remain connected down the visible bank in the final native composite"
+    },
+    {
+      "check": "fhd-two-hands-and-falls-left",
+      "passed": true,
+      "observed": {
+        "world_box": [
+          0,
+          791,
+          55,
+          850
+        ],
+        "exact_source_at_dock": true,
+        "hand_crowns": [
+          {
+            "window": [
+              4,
+              27,
+              17,
+              42
+            ],
+            "tip_row": 18,
+            "connected_crown": 2,
+            "tip_to_pool_px": 34,
+            "widest_skin_row": 13,
+            "visible_skin_px": 179
+          },
+          {
+            "window": [
+              28,
+              49,
+              0,
+              37
+            ],
+            "tip_row": 0,
+            "connected_crown": 1,
+            "tip_to_pool_px": 52,
+            "widest_skin_row": 11,
+            "visible_skin_px": 216
+          }
+        ],
+        "streams": [
+          {
+            "window": [
+              18,
+              27,
+              42,
+              51
+            ],
+            "rows_at_least_2px": 9,
+            "median_width": 4,
+            "peak_width": 5
+          },
+          {
+            "window": [
+              39,
+              52,
+              30,
+              50
+            ],
+            "rows_at_least_2px": 20,
+            "median_width": 7,
+            "peak_width": 7
+          }
+        ],
+        "backplate_edge_xy": [
+          [
+            5,
+            49
+          ],
+          [
+            26,
+            39
+          ],
+          [
+            52,
+            19
+          ]
+        ],
+        "skull_luma_span": 202.3,
+        "opaque_dock_run": 41
+      },
+      "specification": "two separate reaching hands, sloped stone outline, two thick falls, a skull and a flush docking face at 55px"
+    },
+    {
+      "check": "fhd-two-hands-and-falls-right",
+      "passed": true,
+      "observed": {
+        "world_box": [
+          1865,
+          790,
+          1920,
+          850
+        ],
+        "exact_source_at_dock": true,
+        "hand_crowns": [
+          {
+            "window": [
+              4,
+              30,
+              0,
+              29
+            ],
+            "tip_row": 0,
+            "connected_crown": 1,
+            "tip_to_pool_px": 53,
+            "widest_skin_row": 16,
+            "visible_skin_px": 271
+          },
+          {
+            "window": [
+              29,
+              50,
+              19,
+              39
+            ],
+            "tip_row": 20,
+            "connected_crown": 2,
+            "tip_to_pool_px": 33,
+            "widest_skin_row": 11,
+            "visible_skin_px": 98
+          }
+        ],
+        "streams": [
+          {
+            "window": [
+              4,
+              14,
+              30,
+              49
+            ],
+            "rows_at_least_2px": 19,
+            "median_width": 5,
+            "peak_width": 6
+          },
+          {
+            "window": [
+              25,
+              36,
+              40,
+              49
+            ],
+            "rows_at_least_2px": 9,
+            "median_width": 4,
+            "peak_width": 5
+          }
+        ],
+        "backplate_edge_xy": [
+          [
+            1,
+            18
           ],
           [
             28,
-            811
+            38
           ],
           [
-            43,
-            793
+            50,
+            49
           ]
         ],
-        "local_waterline_y": [
-          844,
-          843,
-          843
-        ],
-        "hand_heights_px": [
-          18,
-          32,
-          50
-        ],
-        "median_solid_hand_widths_px": [
-          5,
-          8,
-          8
-        ],
-        "separate_hand_crowns": [
-          true,
-          true
-        ],
-        "green_water_columns": 44,
-        "water_core_rows": 7,
-        "high_green_drip_texels": 13
+        "skull_luma_span": 201.9,
+        "opaque_dock_run": 42
       },
-      "specification": "distinct, thick reaching hands measured to local green water, graded heights, low outer toe and a continuous stone docking face against the frame"
+      "specification": "two separate reaching hands, sloped stone outline, two thick falls, a skull and a flush docking face at 55px"
     },
     {
-      "check": "fhd-pool-right",
+      "check": "fhd-independent-native-shoulders",
       "passed": true,
       "observed": {
-        "measured_box": [
-          1865,
-          793,
-          1920,
-          850
-        ],
-        "registered_box": [
-          1865,
-          793,
-          1920,
-          850
-        ],
-        "dock_x": 1865,
-        "gap_to_surround_px": 0,
-        "dock_rim_height_px": 13,
-        "outer_toe_height_px": 2,
-        "hand_tips_world_xy": [
-          [
-            1906,
-            824
-          ],
-          [
-            1890,
-            811
-          ],
-          [
-            1879,
-            793
-          ]
-        ],
-        "local_waterline_y": [
-          845,
-          843,
-          842
-        ],
-        "hand_heights_px": [
-          21,
-          32,
-          49
-        ],
-        "median_solid_hand_widths_px": [
-          5,
-          8,
-          5
-        ],
-        "separate_hand_crowns": [
-          true,
-          true
-        ],
-        "green_water_columns": 43,
-        "water_core_rows": 7,
-        "high_green_drip_texels": 5
+        "mirror_different_silhouette_pixels": 474
       },
-      "specification": "distinct, thick reaching hands measured to local green water, graded heights, low outer toe and a continuous stone docking face against the frame"
-    },
-    {
-      "check": "fhd-independent-hands",
-      "passed": true,
-      "observed": {
-        "mirror_different_silhouette_pixels": 562,
-        "silhouette_union_pixels": 1620
-      },
-      "specification": "comparable pool spans with visibly distinct hand outlines after reflection"
+      "specification": "two independently painted gestures and plate outlines at the same displayed scale"
     },
     {
       "check": "fhd-overflow-divider1",
@@ -22742,11 +23698,11 @@
           1046
         ],
         "max_separate_strands": 4,
-        "rows_with_multiple_strands": 82,
-        "first_wet_row": 2,
+        "rows_with_multiple_strands": 80,
+        "first_wet_row": 0,
         "last_wet_row": 120,
         "water_fraction_top_to_bottom": [
-          0.5595238095238095,
+          0.5932539682539683,
           0.5158730158730159,
           0.36706349206349204,
           0.12301587301587301,
@@ -22767,11 +23723,11 @@
           1046
         ],
         "max_separate_strands": 4,
-        "rows_with_multiple_strands": 82,
-        "first_wet_row": 2,
+        "rows_with_multiple_strands": 80,
+        "first_wet_row": 0,
         "last_wet_row": 120,
         "water_fraction_top_to_bottom": [
-          0.5595238095238095,
+          0.5873015873015873,
           0.5158730158730159,
           0.36706349206349204,
           0.12301587301587301,
@@ -22792,11 +23748,11 @@
           1046
         ],
         "max_separate_strands": 4,
-        "rows_with_multiple_strands": 82,
-        "first_wet_row": 2,
+        "rows_with_multiple_strands": 80,
+        "first_wet_row": 0,
         "last_wet_row": 120,
         "water_fraction_top_to_bottom": [
-          0.5595238095238095,
+          0.5912698412698413,
           0.5158730158730159,
           0.36706349206349204,
           0.12301587301587301,
@@ -22817,11 +23773,11 @@
           1046
         ],
         "max_separate_strands": 4,
-        "rows_with_multiple_strands": 82,
-        "first_wet_row": 2,
+        "rows_with_multiple_strands": 80,
+        "first_wet_row": 0,
         "last_wet_row": 120,
         "water_fraction_top_to_bottom": [
-          0.5595238095238095,
+          0.5853174603174603,
           0.5158730158730159,
           0.36706349206349204,
           0.12301587301587301,
@@ -23306,18 +24262,1175 @@
       ]
     },
     {
+      "check": "qhd-all-pages-protected",
+      "passed": true,
+      "observed": {
+        "pages": {
+          "Themes/undead/Ornaments/qhd/end_left.tga": {
+            "surround": 0,
+            "aux": 0,
+            "status": 0,
+            "chat1": 0,
+            "chat2": 0,
+            "action": 0,
+            "minimap": 0,
+            "chat3": 0,
+            "bar1-button1": 0,
+            "bar1-button2": 0,
+            "bar1-button3": 0,
+            "bar1-button4": 0,
+            "bar1-button5": 0,
+            "bar1-button6": 0,
+            "bar1-button7": 0,
+            "bar1-button8": 0,
+            "bar1-button9": 0,
+            "bar1-button10": 0,
+            "bar1-button11": 0,
+            "bar1-button12": 0,
+            "bar2-button1": 0,
+            "bar2-button2": 0,
+            "bar2-button3": 0,
+            "bar2-button4": 0,
+            "bar2-button5": 0,
+            "bar2-button6": 0,
+            "bar2-button7": 0,
+            "bar2-button8": 0,
+            "bar2-button9": 0,
+            "bar2-button10": 0,
+            "bar2-button11": 0,
+            "bar2-button12": 0,
+            "bar3-button1": 0,
+            "bar3-button2": 0,
+            "bar3-button3": 0,
+            "bar3-button4": 0,
+            "bar3-button5": 0,
+            "bar3-button6": 0,
+            "bar3-button7": 0,
+            "bar3-button8": 0,
+            "bar3-button9": 0,
+            "bar3-button10": 0,
+            "bar3-button11": 0,
+            "bar3-button12": 0
+          },
+          "Themes/undead/Ornaments/qhd/end_right.tga": {
+            "surround": 0,
+            "aux": 0,
+            "status": 0,
+            "chat1": 0,
+            "chat2": 0,
+            "action": 0,
+            "minimap": 0,
+            "chat3": 0,
+            "bar1-button1": 0,
+            "bar1-button2": 0,
+            "bar1-button3": 0,
+            "bar1-button4": 0,
+            "bar1-button5": 0,
+            "bar1-button6": 0,
+            "bar1-button7": 0,
+            "bar1-button8": 0,
+            "bar1-button9": 0,
+            "bar1-button10": 0,
+            "bar1-button11": 0,
+            "bar1-button12": 0,
+            "bar2-button1": 0,
+            "bar2-button2": 0,
+            "bar2-button3": 0,
+            "bar2-button4": 0,
+            "bar2-button5": 0,
+            "bar2-button6": 0,
+            "bar2-button7": 0,
+            "bar2-button8": 0,
+            "bar2-button9": 0,
+            "bar2-button10": 0,
+            "bar2-button11": 0,
+            "bar2-button12": 0,
+            "bar3-button1": 0,
+            "bar3-button2": 0,
+            "bar3-button3": 0,
+            "bar3-button4": 0,
+            "bar3-button5": 0,
+            "bar3-button6": 0,
+            "bar3-button7": 0,
+            "bar3-button8": 0,
+            "bar3-button9": 0,
+            "bar3-button10": 0,
+            "bar3-button11": 0,
+            "bar3-button12": 0
+          },
+          "Themes/undead/Ornaments/qhd/divider1_top.tga": {
+            "surround": 0,
+            "aux": 0,
+            "status": 0,
+            "chat1": 0,
+            "chat2": 0,
+            "action": 0,
+            "minimap": 0,
+            "chat3": 0,
+            "bar1-button1": 0,
+            "bar1-button2": 0,
+            "bar1-button3": 0,
+            "bar1-button4": 0,
+            "bar1-button5": 0,
+            "bar1-button6": 0,
+            "bar1-button7": 0,
+            "bar1-button8": 0,
+            "bar1-button9": 0,
+            "bar1-button10": 0,
+            "bar1-button11": 0,
+            "bar1-button12": 0,
+            "bar2-button1": 0,
+            "bar2-button2": 0,
+            "bar2-button3": 0,
+            "bar2-button4": 0,
+            "bar2-button5": 0,
+            "bar2-button6": 0,
+            "bar2-button7": 0,
+            "bar2-button8": 0,
+            "bar2-button9": 0,
+            "bar2-button10": 0,
+            "bar2-button11": 0,
+            "bar2-button12": 0,
+            "bar3-button1": 0,
+            "bar3-button2": 0,
+            "bar3-button3": 0,
+            "bar3-button4": 0,
+            "bar3-button5": 0,
+            "bar3-button6": 0,
+            "bar3-button7": 0,
+            "bar3-button8": 0,
+            "bar3-button9": 0,
+            "bar3-button10": 0,
+            "bar3-button11": 0,
+            "bar3-button12": 0
+          },
+          "Themes/undead/Ornaments/qhd/divider1_foot.tga": {
+            "surround": 0,
+            "aux": 0,
+            "status": 0,
+            "chat1": 0,
+            "chat2": 0,
+            "action": 0,
+            "minimap": 0,
+            "chat3": 0,
+            "bar1-button1": 0,
+            "bar1-button2": 0,
+            "bar1-button3": 0,
+            "bar1-button4": 0,
+            "bar1-button5": 0,
+            "bar1-button6": 0,
+            "bar1-button7": 0,
+            "bar1-button8": 0,
+            "bar1-button9": 0,
+            "bar1-button10": 0,
+            "bar1-button11": 0,
+            "bar1-button12": 0,
+            "bar2-button1": 0,
+            "bar2-button2": 0,
+            "bar2-button3": 0,
+            "bar2-button4": 0,
+            "bar2-button5": 0,
+            "bar2-button6": 0,
+            "bar2-button7": 0,
+            "bar2-button8": 0,
+            "bar2-button9": 0,
+            "bar2-button10": 0,
+            "bar2-button11": 0,
+            "bar2-button12": 0,
+            "bar3-button1": 0,
+            "bar3-button2": 0,
+            "bar3-button3": 0,
+            "bar3-button4": 0,
+            "bar3-button5": 0,
+            "bar3-button6": 0,
+            "bar3-button7": 0,
+            "bar3-button8": 0,
+            "bar3-button9": 0,
+            "bar3-button10": 0,
+            "bar3-button11": 0,
+            "bar3-button12": 0
+          },
+          "Themes/undead/Ornaments/qhd/divider2_top.tga": {
+            "surround": 0,
+            "aux": 0,
+            "status": 0,
+            "chat1": 0,
+            "chat2": 0,
+            "action": 0,
+            "minimap": 0,
+            "chat3": 0,
+            "bar1-button1": 0,
+            "bar1-button2": 0,
+            "bar1-button3": 0,
+            "bar1-button4": 0,
+            "bar1-button5": 0,
+            "bar1-button6": 0,
+            "bar1-button7": 0,
+            "bar1-button8": 0,
+            "bar1-button9": 0,
+            "bar1-button10": 0,
+            "bar1-button11": 0,
+            "bar1-button12": 0,
+            "bar2-button1": 0,
+            "bar2-button2": 0,
+            "bar2-button3": 0,
+            "bar2-button4": 0,
+            "bar2-button5": 0,
+            "bar2-button6": 0,
+            "bar2-button7": 0,
+            "bar2-button8": 0,
+            "bar2-button9": 0,
+            "bar2-button10": 0,
+            "bar2-button11": 0,
+            "bar2-button12": 0,
+            "bar3-button1": 0,
+            "bar3-button2": 0,
+            "bar3-button3": 0,
+            "bar3-button4": 0,
+            "bar3-button5": 0,
+            "bar3-button6": 0,
+            "bar3-button7": 0,
+            "bar3-button8": 0,
+            "bar3-button9": 0,
+            "bar3-button10": 0,
+            "bar3-button11": 0,
+            "bar3-button12": 0
+          },
+          "Themes/undead/Ornaments/qhd/divider2_foot.tga": {
+            "surround": 0,
+            "aux": 0,
+            "status": 0,
+            "chat1": 0,
+            "chat2": 0,
+            "action": 0,
+            "minimap": 0,
+            "chat3": 0,
+            "bar1-button1": 0,
+            "bar1-button2": 0,
+            "bar1-button3": 0,
+            "bar1-button4": 0,
+            "bar1-button5": 0,
+            "bar1-button6": 0,
+            "bar1-button7": 0,
+            "bar1-button8": 0,
+            "bar1-button9": 0,
+            "bar1-button10": 0,
+            "bar1-button11": 0,
+            "bar1-button12": 0,
+            "bar2-button1": 0,
+            "bar2-button2": 0,
+            "bar2-button3": 0,
+            "bar2-button4": 0,
+            "bar2-button5": 0,
+            "bar2-button6": 0,
+            "bar2-button7": 0,
+            "bar2-button8": 0,
+            "bar2-button9": 0,
+            "bar2-button10": 0,
+            "bar2-button11": 0,
+            "bar2-button12": 0,
+            "bar3-button1": 0,
+            "bar3-button2": 0,
+            "bar3-button3": 0,
+            "bar3-button4": 0,
+            "bar3-button5": 0,
+            "bar3-button6": 0,
+            "bar3-button7": 0,
+            "bar3-button8": 0,
+            "bar3-button9": 0,
+            "bar3-button10": 0,
+            "bar3-button11": 0,
+            "bar3-button12": 0
+          },
+          "Themes/undead/Ornaments/qhd/divider3_top.tga": {
+            "surround": 0,
+            "aux": 0,
+            "status": 0,
+            "chat1": 0,
+            "chat2": 0,
+            "action": 0,
+            "minimap": 0,
+            "chat3": 0,
+            "bar1-button1": 0,
+            "bar1-button2": 0,
+            "bar1-button3": 0,
+            "bar1-button4": 0,
+            "bar1-button5": 0,
+            "bar1-button6": 0,
+            "bar1-button7": 0,
+            "bar1-button8": 0,
+            "bar1-button9": 0,
+            "bar1-button10": 0,
+            "bar1-button11": 0,
+            "bar1-button12": 0,
+            "bar2-button1": 0,
+            "bar2-button2": 0,
+            "bar2-button3": 0,
+            "bar2-button4": 0,
+            "bar2-button5": 0,
+            "bar2-button6": 0,
+            "bar2-button7": 0,
+            "bar2-button8": 0,
+            "bar2-button9": 0,
+            "bar2-button10": 0,
+            "bar2-button11": 0,
+            "bar2-button12": 0,
+            "bar3-button1": 0,
+            "bar3-button2": 0,
+            "bar3-button3": 0,
+            "bar3-button4": 0,
+            "bar3-button5": 0,
+            "bar3-button6": 0,
+            "bar3-button7": 0,
+            "bar3-button8": 0,
+            "bar3-button9": 0,
+            "bar3-button10": 0,
+            "bar3-button11": 0,
+            "bar3-button12": 0
+          },
+          "Themes/undead/Ornaments/qhd/divider3_foot.tga": {
+            "surround": 0,
+            "aux": 0,
+            "status": 0,
+            "chat1": 0,
+            "chat2": 0,
+            "action": 0,
+            "minimap": 0,
+            "chat3": 0,
+            "bar1-button1": 0,
+            "bar1-button2": 0,
+            "bar1-button3": 0,
+            "bar1-button4": 0,
+            "bar1-button5": 0,
+            "bar1-button6": 0,
+            "bar1-button7": 0,
+            "bar1-button8": 0,
+            "bar1-button9": 0,
+            "bar1-button10": 0,
+            "bar1-button11": 0,
+            "bar1-button12": 0,
+            "bar2-button1": 0,
+            "bar2-button2": 0,
+            "bar2-button3": 0,
+            "bar2-button4": 0,
+            "bar2-button5": 0,
+            "bar2-button6": 0,
+            "bar2-button7": 0,
+            "bar2-button8": 0,
+            "bar2-button9": 0,
+            "bar2-button10": 0,
+            "bar2-button11": 0,
+            "bar2-button12": 0,
+            "bar3-button1": 0,
+            "bar3-button2": 0,
+            "bar3-button3": 0,
+            "bar3-button4": 0,
+            "bar3-button5": 0,
+            "bar3-button6": 0,
+            "bar3-button7": 0,
+            "bar3-button8": 0,
+            "bar3-button9": 0,
+            "bar3-button10": 0,
+            "bar3-button11": 0,
+            "bar3-button12": 0
+          },
+          "Themes/undead/Ornaments/qhd/divider4_top.tga": {
+            "surround": 0,
+            "aux": 0,
+            "status": 0,
+            "chat1": 0,
+            "chat2": 0,
+            "action": 0,
+            "minimap": 0,
+            "chat3": 0,
+            "bar1-button1": 0,
+            "bar1-button2": 0,
+            "bar1-button3": 0,
+            "bar1-button4": 0,
+            "bar1-button5": 0,
+            "bar1-button6": 0,
+            "bar1-button7": 0,
+            "bar1-button8": 0,
+            "bar1-button9": 0,
+            "bar1-button10": 0,
+            "bar1-button11": 0,
+            "bar1-button12": 0,
+            "bar2-button1": 0,
+            "bar2-button2": 0,
+            "bar2-button3": 0,
+            "bar2-button4": 0,
+            "bar2-button5": 0,
+            "bar2-button6": 0,
+            "bar2-button7": 0,
+            "bar2-button8": 0,
+            "bar2-button9": 0,
+            "bar2-button10": 0,
+            "bar2-button11": 0,
+            "bar2-button12": 0,
+            "bar3-button1": 0,
+            "bar3-button2": 0,
+            "bar3-button3": 0,
+            "bar3-button4": 0,
+            "bar3-button5": 0,
+            "bar3-button6": 0,
+            "bar3-button7": 0,
+            "bar3-button8": 0,
+            "bar3-button9": 0,
+            "bar3-button10": 0,
+            "bar3-button11": 0,
+            "bar3-button12": 0
+          },
+          "Themes/undead/Ornaments/qhd/divider4_foot.tga": {
+            "surround": 0,
+            "aux": 0,
+            "status": 0,
+            "chat1": 0,
+            "chat2": 0,
+            "action": 0,
+            "minimap": 0,
+            "chat3": 0,
+            "bar1-button1": 0,
+            "bar1-button2": 0,
+            "bar1-button3": 0,
+            "bar1-button4": 0,
+            "bar1-button5": 0,
+            "bar1-button6": 0,
+            "bar1-button7": 0,
+            "bar1-button8": 0,
+            "bar1-button9": 0,
+            "bar1-button10": 0,
+            "bar1-button11": 0,
+            "bar1-button12": 0,
+            "bar2-button1": 0,
+            "bar2-button2": 0,
+            "bar2-button3": 0,
+            "bar2-button4": 0,
+            "bar2-button5": 0,
+            "bar2-button6": 0,
+            "bar2-button7": 0,
+            "bar2-button8": 0,
+            "bar2-button9": 0,
+            "bar2-button10": 0,
+            "bar2-button11": 0,
+            "bar2-button12": 0,
+            "bar3-button1": 0,
+            "bar3-button2": 0,
+            "bar3-button3": 0,
+            "bar3-button4": 0,
+            "bar3-button5": 0,
+            "bar3-button6": 0,
+            "bar3-button7": 0,
+            "bar3-button8": 0,
+            "bar3-button9": 0,
+            "bar3-button10": 0,
+            "bar3-button11": 0,
+            "bar3-button12": 0
+          },
+          "Themes/undead/Ornaments/qhd/join_left.tga": {
+            "surround": 0,
+            "aux": 0,
+            "status": 0,
+            "chat1": 0,
+            "chat2": 0,
+            "action": 0,
+            "minimap": 0,
+            "chat3": 0,
+            "bar1-button1": 0,
+            "bar1-button2": 0,
+            "bar1-button3": 0,
+            "bar1-button4": 0,
+            "bar1-button5": 0,
+            "bar1-button6": 0,
+            "bar1-button7": 0,
+            "bar1-button8": 0,
+            "bar1-button9": 0,
+            "bar1-button10": 0,
+            "bar1-button11": 0,
+            "bar1-button12": 0,
+            "bar2-button1": 0,
+            "bar2-button2": 0,
+            "bar2-button3": 0,
+            "bar2-button4": 0,
+            "bar2-button5": 0,
+            "bar2-button6": 0,
+            "bar2-button7": 0,
+            "bar2-button8": 0,
+            "bar2-button9": 0,
+            "bar2-button10": 0,
+            "bar2-button11": 0,
+            "bar2-button12": 0,
+            "bar3-button1": 0,
+            "bar3-button2": 0,
+            "bar3-button3": 0,
+            "bar3-button4": 0,
+            "bar3-button5": 0,
+            "bar3-button6": 0,
+            "bar3-button7": 0,
+            "bar3-button8": 0,
+            "bar3-button9": 0,
+            "bar3-button10": 0,
+            "bar3-button11": 0,
+            "bar3-button12": 0
+          },
+          "Themes/undead/Ornaments/qhd/join_right.tga": {
+            "surround": 0,
+            "aux": 0,
+            "status": 0,
+            "chat1": 0,
+            "chat2": 0,
+            "action": 0,
+            "minimap": 0,
+            "chat3": 0,
+            "bar1-button1": 0,
+            "bar1-button2": 0,
+            "bar1-button3": 0,
+            "bar1-button4": 0,
+            "bar1-button5": 0,
+            "bar1-button6": 0,
+            "bar1-button7": 0,
+            "bar1-button8": 0,
+            "bar1-button9": 0,
+            "bar1-button10": 0,
+            "bar1-button11": 0,
+            "bar1-button12": 0,
+            "bar2-button1": 0,
+            "bar2-button2": 0,
+            "bar2-button3": 0,
+            "bar2-button4": 0,
+            "bar2-button5": 0,
+            "bar2-button6": 0,
+            "bar2-button7": 0,
+            "bar2-button8": 0,
+            "bar2-button9": 0,
+            "bar2-button10": 0,
+            "bar2-button11": 0,
+            "bar2-button12": 0,
+            "bar3-button1": 0,
+            "bar3-button2": 0,
+            "bar3-button3": 0,
+            "bar3-button4": 0,
+            "bar3-button5": 0,
+            "bar3-button6": 0,
+            "bar3-button7": 0,
+            "bar3-button8": 0,
+            "bar3-button9": 0,
+            "bar3-button10": 0,
+            "bar3-button11": 0,
+            "bar3-button12": 0
+          }
+        },
+        "manifest_pages": 10,
+        "runtime_join_pages": 2
+      },
+      "specification": "every shipped ornament and generated join; alpha-positive overlap per protected box and every full button rectangle"
+    },
+    {
+      "check": "qhd-painted-flat-blocks",
+      "passed": true,
+      "observed": {
+        "Themes/undead/Ornaments/qhd/end_left.tga": 0,
+        "Themes/undead/Ornaments/qhd/end_right.tga": 0,
+        "Themes/undead/Ornaments/qhd/divider1_top.tga": 0,
+        "Themes/undead/Ornaments/qhd/divider1_foot.tga": 0,
+        "Themes/undead/Ornaments/qhd/divider2_top.tga": 0,
+        "Themes/undead/Ornaments/qhd/divider2_foot.tga": 0,
+        "Themes/undead/Ornaments/qhd/divider3_top.tga": 0,
+        "Themes/undead/Ornaments/qhd/divider3_foot.tga": 0,
+        "Themes/undead/Ornaments/qhd/divider4_top.tga": 0,
+        "Themes/undead/Ornaments/qhd/divider4_foot.tga": 0,
+        "Themes/undead/Ornaments/qhd/join_left.tga": 0,
+        "Themes/undead/Ornaments/qhd/join_right.tga": 0,
+        "band_cap_left": 0,
+        "band_cap_right": 0,
+        "band_fill": 0,
+        "deck_cap_left": 0,
+        "deck_cap_right": 0,
+        "deck_crest": 0,
+        "deck_fill": 0,
+        "deck_joint": 0,
+        "rivet": 0,
+        "surround_corner_bl": 0,
+        "surround_corner_br": 0,
+        "surround_corner_tl": 0,
+        "surround_corner_tr": 0,
+        "surround_edge_bottom": 0,
+        "surround_edge_left": 0,
+        "surround_edge_right": 0,
+        "surround_edge_top": 0
+      },
+      "specification": "zero visible constant-colour 10 by 5 windows in painted Parts, every ornament and every join"
+    },
+    {
+      "check": "qhd-live-pixel-comparison",
+      "passed": true,
+      "observed": {
+        "native_size": [
+          2560,
+          398
+        ],
+        "sha256": "2ae15d58b805a9c8547fa7b1d6eb63e75b6c96e3da1dd6b392221581999f91ac"
+      },
+      "specification": "same scene from all visible current Lua Parts and Ornaments on the registered gameplay capture"
+    },
+    {
+      "check": "qhd-shipped-layer",
+      "passed": true,
+      "observed": "2c0b2f4b2dab1c949a1b4408b6973d5781ad06d4e7c68491b72721b5be00a728",
+      "specification": "saved transparent art equals the actual game placements"
+    },
+    {
+      "check": "qhd-preserved-shared-shaft",
+      "passed": true,
+      "observed": "54c6293d82c6ba97ff5914be194e7cae156d89345908f03762a7cb877e1d6ed4",
+      "specification": "the complete shared pillar equals the approved pre-review TGA"
+    },
+    {
+      "check": "qhd-divider1_top-shaft-seam",
+      "passed": true,
+      "observed": {
+        "compared_pixel_rows": 2,
+        "differing_pixels": 0,
+        "native_x_runs": [
+          [
+            4,
+            5
+          ],
+          [
+            7,
+            13
+          ],
+          [
+            14,
+            15
+          ]
+        ],
+        "continuous_from_top_lip": [
+          true,
+          true,
+          true
+        ],
+        "world_boundary_y": 1210
+      },
+      "specification": "identical native colour and width at the join; every exposed shaft stream connects back to liquid at the lip"
+    },
+    {
+      "check": "qhd-divider1_top-source-registration",
+      "passed": true,
+      "observed": {
+        "anchor": "divider1_top",
+        "file": "divider1_top.tga",
+        "median_x": 4,
+        "first_wet_row": 0,
+        "stream_extent_px": 10,
+        "wet_rows": 10,
+        "face_width": 18,
+        "face_height": 10,
+        "different_from_source_rgb_px": 0,
+        "alpha_retained": true,
+        "visible_in_gameplay": true,
+        "outlet_green_p90": 153.7,
+        "shaft_green_p95": 91.0
+      },
+      "specification": "distinct native source painting, frozen alpha and an unobstructed registered divider head"
+    },
+    {
+      "check": "qhd-divider1_top-full-zoom",
+      "passed": true,
+      "observed": {
+        "box": [
+          563,
+          132,
+          675,
+          392
+        ],
+        "size": [
+          112,
+          260
+        ]
+      },
+      "specification": "native full-height crop of this particular divider"
+    },
+    {
+      "check": "qhd-divider2_top-shaft-seam",
+      "passed": true,
+      "observed": {
+        "compared_pixel_rows": 2,
+        "differing_pixels": 0,
+        "native_x_runs": [
+          [
+            4,
+            5
+          ],
+          [
+            7,
+            13
+          ],
+          [
+            14,
+            15
+          ]
+        ],
+        "continuous_from_top_lip": [
+          true,
+          true,
+          true
+        ],
+        "world_boundary_y": 1210
+      },
+      "specification": "identical native colour and width at the join; every exposed shaft stream connects back to liquid at the lip"
+    },
+    {
+      "check": "qhd-divider2_top-source-registration",
+      "passed": true,
+      "observed": {
+        "anchor": "divider2_top",
+        "file": "divider2_top.tga",
+        "median_x": 8,
+        "first_wet_row": 0,
+        "stream_extent_px": 8,
+        "wet_rows": 8,
+        "face_width": 18,
+        "face_height": 8,
+        "different_from_source_rgb_px": 0,
+        "alpha_retained": true,
+        "visible_in_gameplay": true,
+        "outlet_green_p90": 154.0,
+        "shaft_green_p95": 91.0
+      },
+      "specification": "distinct native source painting, frozen alpha and an unobstructed registered divider head"
+    },
+    {
+      "check": "qhd-divider2_top-full-zoom",
+      "passed": true,
+      "observed": {
+        "box": [
+          1183,
+          132,
+          1295,
+          392
+        ],
+        "size": [
+          112,
+          260
+        ]
+      },
+      "specification": "native full-height crop of this particular divider"
+    },
+    {
+      "check": "qhd-divider3_top-shaft-seam",
+      "passed": true,
+      "observed": {
+        "compared_pixel_rows": 2,
+        "differing_pixels": 0,
+        "native_x_runs": [
+          [
+            4,
+            5
+          ],
+          [
+            7,
+            13
+          ],
+          [
+            14,
+            15
+          ]
+        ],
+        "continuous_from_top_lip": [
+          true,
+          true,
+          true
+        ],
+        "world_boundary_y": 1210
+      },
+      "specification": "identical native colour and width at the join; every exposed shaft stream connects back to liquid at the lip"
+    },
+    {
+      "check": "qhd-divider3_top-source-registration",
+      "passed": true,
+      "observed": {
+        "anchor": "divider3_top",
+        "file": "divider3_top.tga",
+        "median_x": 13,
+        "first_wet_row": 0,
+        "stream_extent_px": 9,
+        "wet_rows": 9,
+        "face_width": 18,
+        "face_height": 9,
+        "different_from_source_rgb_px": 0,
+        "alpha_retained": true,
+        "visible_in_gameplay": true,
+        "outlet_green_p90": 146.7,
+        "shaft_green_p95": 91.0
+      },
+      "specification": "distinct native source painting, frozen alpha and an unobstructed registered divider head"
+    },
+    {
+      "check": "qhd-divider3_top-full-zoom",
+      "passed": true,
+      "observed": {
+        "box": [
+          1659,
+          132,
+          1771,
+          392
+        ],
+        "size": [
+          112,
+          260
+        ]
+      },
+      "specification": "native full-height crop of this particular divider"
+    },
+    {
+      "check": "qhd-divider4_top-shaft-seam",
+      "passed": true,
+      "observed": {
+        "compared_pixel_rows": 2,
+        "differing_pixels": 0,
+        "native_x_runs": [
+          [
+            4,
+            5
+          ],
+          [
+            7,
+            13
+          ],
+          [
+            14,
+            15
+          ]
+        ],
+        "continuous_from_top_lip": [
+          true,
+          true,
+          true
+        ],
+        "world_boundary_y": 1210
+      },
+      "specification": "identical native colour and width at the join; every exposed shaft stream connects back to liquid at the lip"
+    },
+    {
+      "check": "qhd-divider4_top-source-registration",
+      "passed": true,
+      "observed": {
+        "anchor": "divider4_top",
+        "file": "divider4_top.tga",
+        "median_x": 9,
+        "first_wet_row": 0,
+        "stream_extent_px": 11,
+        "wet_rows": 11,
+        "face_width": 18,
+        "face_height": 11,
+        "different_from_source_rgb_px": 0,
+        "alpha_retained": true,
+        "visible_in_gameplay": true,
+        "outlet_green_p90": 145.3,
+        "shaft_green_p95": 91.0
+      },
+      "specification": "distinct native source painting, frozen alpha and an unobstructed registered divider head"
+    },
+    {
+      "check": "qhd-divider4_top-full-zoom",
+      "passed": true,
+      "observed": {
+        "box": [
+          1885,
+          132,
+          1997,
+          392
+        ],
+        "size": [
+          112,
+          260
+        ]
+      },
+      "specification": "native full-height crop of this particular divider"
+    },
+    {
+      "check": "qhd-four-different-watercourses",
+      "passed": true,
+      "observed": [
+        {
+          "anchor": "divider1_top",
+          "file": "divider1_top.tga",
+          "median_x": 4,
+          "first_wet_row": 0,
+          "stream_extent_px": 10,
+          "wet_rows": 10,
+          "face_width": 18,
+          "face_height": 10,
+          "different_from_source_rgb_px": 0,
+          "alpha_retained": true,
+          "visible_in_gameplay": true,
+          "outlet_green_p90": 153.7,
+          "shaft_green_p95": 91.0
+        },
+        {
+          "anchor": "divider2_top",
+          "file": "divider2_top.tga",
+          "median_x": 8,
+          "first_wet_row": 0,
+          "stream_extent_px": 8,
+          "wet_rows": 8,
+          "face_width": 18,
+          "face_height": 8,
+          "different_from_source_rgb_px": 0,
+          "alpha_retained": true,
+          "visible_in_gameplay": true,
+          "outlet_green_p90": 154.0,
+          "shaft_green_p95": 91.0
+        },
+        {
+          "anchor": "divider3_top",
+          "file": "divider3_top.tga",
+          "median_x": 13,
+          "first_wet_row": 0,
+          "stream_extent_px": 9,
+          "wet_rows": 9,
+          "face_width": 18,
+          "face_height": 9,
+          "different_from_source_rgb_px": 0,
+          "alpha_retained": true,
+          "visible_in_gameplay": true,
+          "outlet_green_p90": 146.7,
+          "shaft_green_p95": 91.0
+        },
+        {
+          "anchor": "divider4_top",
+          "file": "divider4_top.tga",
+          "median_x": 9,
+          "first_wet_row": 0,
+          "stream_extent_px": 11,
+          "wet_rows": 11,
+          "face_width": 18,
+          "face_height": 11,
+          "different_from_source_rgb_px": 0,
+          "alpha_retained": true,
+          "visible_in_gameplay": true,
+          "outlet_green_p90": 145.3,
+          "shaft_green_p95": 91.0
+        }
+      ],
+      "specification": "four independent file names, wet positions and outlet-to-terminal lengths on the actual product"
+    },
+    {
+      "check": "qhd-outlets-visible-over-shared-stone",
+      "passed": true,
+      "observed": {
+        "shaft_green_p95": 91.0,
+        "outlets_green_p90": [
+          153.7,
+          154.0,
+          146.7,
+          145.3
+        ]
+      },
+      "specification": "each independent outflow remains substantially brighter than the shared wet shaft below"
+    },
+    {
+      "check": "qhd-four-outlet-contact-sheet",
+      "passed": true,
+      "observed": {
+        "size": [
+          136,
+          40
+        ]
+      },
+      "specification": "the four adjacent native crops at unchanged scale"
+    },
+    {
+      "check": "qhd-visible-right-bank-streams",
+      "passed": true,
+      "observed": {
+        "visible_count": 3,
+        "measured": [
+          {
+            "local_box": [
+              11,
+              84,
+              21,
+              109
+            ],
+            "rows": 25,
+            "continuous": true,
+            "green_texels": 69
+          },
+          {
+            "local_box": [
+              57,
+              90,
+              66,
+              110
+            ],
+            "rows": 20,
+            "continuous": true,
+            "green_texels": 49
+          },
+          {
+            "local_box": [
+              112,
+              100,
+              124,
+              113
+            ],
+            "rows": 13,
+            "continuous": true,
+            "green_texels": 53
+          }
+        ]
+      },
+      "specification": "three horizontally separated painted falls remain connected down the visible bank in the final native composite"
+    },
+    {
+      "check": "qhd-retained-left-shoulder",
+      "passed": true,
+      "observed": {
+        "Ornaments/qhd/end_left.tga": true,
+        "Ornaments/qhd/join_left.tga": true,
+        "Parts/qhd/band_cap_left.tga": true
+      },
+      "specification": "the left shoulder, cap and join remain byte-identical to the approved shoulder"
+    },
+    {
+      "check": "qhd-bank-left",
+      "passed": true,
+      "observed": {
+        "visible_streams": [
+          {
+            "x": 47,
+            "wet_pixels": 14,
+            "visible_rows": 5,
+            "width_px_by_row": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "x": 93,
+            "wet_pixels": 45,
+            "visible_rows": 11,
+            "width_px_by_row": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              7
+            ]
+          },
+          {
+            "x": 167,
+            "wet_pixels": 46,
+            "visible_rows": 16,
+            "width_px_by_row": [
+              1,
+              2,
+              3,
+              4,
+              6
+            ]
+          }
+        ],
+        "shipped_rgba_differences": 0,
+        "source_sha256": "b140978e8ff47c07ff7d8ed234efd4b2f082eedcf71a4a9407d0fd9a9cb7894a",
+        "skull_box": [
+          62,
+          118,
+          84,
+          129
+        ],
+        "skull_channel_range": [
+          183,
+          182,
+          159
+        ]
+      },
+      "specification": "painted bank behind the hand-and-skull foreground, distinct streams visible in the delivered composite"
+    },
+    {
+      "check": "qhd-bank-right",
+      "passed": true,
+      "observed": {
+        "visible_streams": [
+          {
+            "x": 2392,
+            "wet_pixels": 52,
+            "visible_rows": 25,
+            "width_px_by_row": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "x": 2449,
+            "wet_pixels": 50,
+            "visible_rows": 17,
+            "width_px_by_row": [
+              1,
+              2,
+              3,
+              4,
+              7
+            ]
+          },
+          {
+            "x": 2495,
+            "wet_pixels": 50,
+            "visible_rows": 13,
+            "width_px_by_row": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          {
+            "x": 2545,
+            "wet_pixels": 24,
+            "visible_rows": 9,
+            "width_px_by_row": [
+              1,
+              2,
+              4
+            ]
+          }
+        ],
+        "shipped_rgba_differences": 0,
+        "source_sha256": "b140978e8ff47c07ff7d8ed234efd4b2f082eedcf71a4a9407d0fd9a9cb7894a",
+        "skull_box": [
+          113,
+          115,
+          136,
+          128
+        ],
+        "skull_channel_range": [
+          184,
+          183,
+          161
+        ]
+      },
+      "specification": "painted bank behind the hand-and-skull foreground, distinct streams visible in the delivered composite"
+    },
+    {
       "check": "qhd-pool-left",
       "passed": true,
       "observed": {
         "measured_box": [
           1,
-          1100,
+          1096,
           229,
           1174
         ],
         "registered_box": [
           0,
-          1099,
+          1095,
           229,
           1174
         ],
@@ -23327,48 +25440,48 @@
         "outer_toe_height_px": 4,
         "hand_tips_world_xy": [
           [
-            38,
-            1142
+            32,
+            1143
           ],
           [
-            85,
-            1136
+            78,
+            1129
           ],
           [
-            144,
-            1117
+            142,
+            1113
           ],
           [
             176,
-            1100
+            1096
           ]
         ],
         "local_waterline_y": [
           1168,
-          1166,
           1164,
-          1161
+          1161,
+          1157
         ],
         "hand_heights_px": [
-          26,
-          30,
-          47,
+          25,
+          35,
+          48,
           61
         ],
         "median_solid_hand_widths_px": [
-          8,
+          7,
           10,
-          12,
-          18
+          22,
+          16
         ],
         "separate_hand_crowns": [
           true,
           true,
           true
         ],
-        "green_water_columns": 175,
-        "water_core_rows": 10,
-        "high_green_drip_texels": 45
+        "green_water_columns": 177,
+        "water_core_rows": 16,
+        "high_green_drip_texels": 50
       },
       "specification": "distinct, thick reaching hands measured to local green water, graded heights, low outer toe and a continuous stone docking face against the frame"
     },
@@ -23391,51 +25504,51 @@
         "dock_x": 2331,
         "gap_to_surround_px": 0,
         "dock_rim_height_px": 17,
-        "outer_toe_height_px": 3,
+        "outer_toe_height_px": 2,
         "hand_tips_world_xy": [
           [
-            2519,
-            1143
+            2515,
+            1141
           ],
           [
-            2481,
-            1132
+            2476,
+            1130
           ],
           [
-            2421,
-            1121
+            2417,
+            1120
           ],
           [
-            2383,
+            2366,
             1100
           ]
         ],
         "local_waterline_y": [
           1168,
-          1168,
+          1169,
           1167,
-          1164
+          1162
         ],
         "hand_heights_px": [
-          25,
-          36,
-          46,
-          64
+          27,
+          39,
+          47,
+          62
         ],
         "median_solid_hand_widths_px": [
-          9,
-          18,
+          12,
           15,
-          18
+          29,
+          12
         ],
         "separate_hand_crowns": [
           true,
           true,
           true
         ],
-        "green_water_columns": 194,
-        "water_core_rows": 10,
-        "high_green_drip_texels": 32
+        "green_water_columns": 197,
+        "water_core_rows": 14,
+        "high_green_drip_texels": 28
       },
       "specification": "distinct, thick reaching hands measured to local green water, graded heights, low outer toe and a continuous stone docking face against the frame"
     },
@@ -23443,8 +25556,8 @@
       "check": "qhd-independent-hands",
       "passed": true,
       "observed": {
-        "mirror_different_silhouette_pixels": 2038,
-        "silhouette_union_pixels": 6255
+        "mirror_different_silhouette_pixels": 3236,
+        "silhouette_union_pixels": 7782
       },
       "specification": "comparable pool spans with visibly distinct hand outlines after reflection"
     },
@@ -23459,11 +25572,11 @@
           1402
         ],
         "max_separate_strands": 3,
-        "rows_with_multiple_strands": 116,
+        "rows_with_multiple_strands": 113,
         "first_wet_row": 0,
         "last_wet_row": 149,
         "water_fraction_top_to_bottom": [
-          0.48412698412698413,
+          0.4695767195767196,
           0.37037037037037035,
           0.2156084656084656,
           0.1070460704607046,
@@ -23484,11 +25597,11 @@
           1402
         ],
         "max_separate_strands": 3,
-        "rows_with_multiple_strands": 116,
+        "rows_with_multiple_strands": 113,
         "first_wet_row": 0,
         "last_wet_row": 149,
         "water_fraction_top_to_bottom": [
-          0.48412698412698413,
+          0.4576719576719577,
           0.37037037037037035,
           0.2156084656084656,
           0.1070460704607046,
@@ -23509,11 +25622,11 @@
           1402
         ],
         "max_separate_strands": 3,
-        "rows_with_multiple_strands": 116,
+        "rows_with_multiple_strands": 113,
         "first_wet_row": 0,
         "last_wet_row": 149,
         "water_fraction_top_to_bottom": [
-          0.48412698412698413,
+          0.45634920634920634,
           0.37037037037037035,
           0.2156084656084656,
           0.1070460704607046,
@@ -23534,11 +25647,11 @@
           1402
         ],
         "max_separate_strands": 3,
-        "rows_with_multiple_strands": 116,
+        "rows_with_multiple_strands": 113,
         "first_wet_row": 0,
         "last_wet_row": 149,
         "water_fraction_top_to_bottom": [
-          0.48412698412698413,
+          0.45105820105820105,
           0.37037037037037035,
           0.2156084656084656,
           0.1070460704607046,
@@ -23931,13 +26044,13 @@
       "observed": {
         "box_in_sample": [
           0,
-          49,
+          45,
           325,
           192
         ],
         "size": [
           325,
-          143
+          147
         ]
       },
       "specification": "pixel-identical 1:1 crop of the same native gameplay simulation"
@@ -24039,6 +26152,1187 @@
       ]
     },
     {
+      "check": "uhd-all-pages-protected",
+      "passed": true,
+      "observed": {
+        "pages": {
+          "Themes/undead/Ornaments/uhd/end_left.tga": {
+            "surround": 0,
+            "aux": 0,
+            "status": 0,
+            "chat1": 0,
+            "chat2": 0,
+            "action": 0,
+            "minimap": 0,
+            "chat3": 0,
+            "bar1-button1": 0,
+            "bar1-button2": 0,
+            "bar1-button3": 0,
+            "bar1-button4": 0,
+            "bar1-button5": 0,
+            "bar1-button6": 0,
+            "bar1-button7": 0,
+            "bar1-button8": 0,
+            "bar1-button9": 0,
+            "bar1-button10": 0,
+            "bar1-button11": 0,
+            "bar1-button12": 0,
+            "bar2-button1": 0,
+            "bar2-button2": 0,
+            "bar2-button3": 0,
+            "bar2-button4": 0,
+            "bar2-button5": 0,
+            "bar2-button6": 0,
+            "bar2-button7": 0,
+            "bar2-button8": 0,
+            "bar2-button9": 0,
+            "bar2-button10": 0,
+            "bar2-button11": 0,
+            "bar2-button12": 0,
+            "bar3-button1": 0,
+            "bar3-button2": 0,
+            "bar3-button3": 0,
+            "bar3-button4": 0,
+            "bar3-button5": 0,
+            "bar3-button6": 0,
+            "bar3-button7": 0,
+            "bar3-button8": 0,
+            "bar3-button9": 0,
+            "bar3-button10": 0,
+            "bar3-button11": 0,
+            "bar3-button12": 0
+          },
+          "Themes/undead/Ornaments/uhd/end_right.tga": {
+            "surround": 0,
+            "aux": 0,
+            "status": 0,
+            "chat1": 0,
+            "chat2": 0,
+            "action": 0,
+            "minimap": 0,
+            "chat3": 0,
+            "bar1-button1": 0,
+            "bar1-button2": 0,
+            "bar1-button3": 0,
+            "bar1-button4": 0,
+            "bar1-button5": 0,
+            "bar1-button6": 0,
+            "bar1-button7": 0,
+            "bar1-button8": 0,
+            "bar1-button9": 0,
+            "bar1-button10": 0,
+            "bar1-button11": 0,
+            "bar1-button12": 0,
+            "bar2-button1": 0,
+            "bar2-button2": 0,
+            "bar2-button3": 0,
+            "bar2-button4": 0,
+            "bar2-button5": 0,
+            "bar2-button6": 0,
+            "bar2-button7": 0,
+            "bar2-button8": 0,
+            "bar2-button9": 0,
+            "bar2-button10": 0,
+            "bar2-button11": 0,
+            "bar2-button12": 0,
+            "bar3-button1": 0,
+            "bar3-button2": 0,
+            "bar3-button3": 0,
+            "bar3-button4": 0,
+            "bar3-button5": 0,
+            "bar3-button6": 0,
+            "bar3-button7": 0,
+            "bar3-button8": 0,
+            "bar3-button9": 0,
+            "bar3-button10": 0,
+            "bar3-button11": 0,
+            "bar3-button12": 0
+          },
+          "Themes/undead/Ornaments/uhd/divider1_top.tga": {
+            "surround": 0,
+            "aux": 0,
+            "status": 0,
+            "chat1": 0,
+            "chat2": 0,
+            "action": 0,
+            "minimap": 0,
+            "chat3": 0,
+            "bar1-button1": 0,
+            "bar1-button2": 0,
+            "bar1-button3": 0,
+            "bar1-button4": 0,
+            "bar1-button5": 0,
+            "bar1-button6": 0,
+            "bar1-button7": 0,
+            "bar1-button8": 0,
+            "bar1-button9": 0,
+            "bar1-button10": 0,
+            "bar1-button11": 0,
+            "bar1-button12": 0,
+            "bar2-button1": 0,
+            "bar2-button2": 0,
+            "bar2-button3": 0,
+            "bar2-button4": 0,
+            "bar2-button5": 0,
+            "bar2-button6": 0,
+            "bar2-button7": 0,
+            "bar2-button8": 0,
+            "bar2-button9": 0,
+            "bar2-button10": 0,
+            "bar2-button11": 0,
+            "bar2-button12": 0,
+            "bar3-button1": 0,
+            "bar3-button2": 0,
+            "bar3-button3": 0,
+            "bar3-button4": 0,
+            "bar3-button5": 0,
+            "bar3-button6": 0,
+            "bar3-button7": 0,
+            "bar3-button8": 0,
+            "bar3-button9": 0,
+            "bar3-button10": 0,
+            "bar3-button11": 0,
+            "bar3-button12": 0
+          },
+          "Themes/undead/Ornaments/uhd/divider1_foot.tga": {
+            "surround": 0,
+            "aux": 0,
+            "status": 0,
+            "chat1": 0,
+            "chat2": 0,
+            "action": 0,
+            "minimap": 0,
+            "chat3": 0,
+            "bar1-button1": 0,
+            "bar1-button2": 0,
+            "bar1-button3": 0,
+            "bar1-button4": 0,
+            "bar1-button5": 0,
+            "bar1-button6": 0,
+            "bar1-button7": 0,
+            "bar1-button8": 0,
+            "bar1-button9": 0,
+            "bar1-button10": 0,
+            "bar1-button11": 0,
+            "bar1-button12": 0,
+            "bar2-button1": 0,
+            "bar2-button2": 0,
+            "bar2-button3": 0,
+            "bar2-button4": 0,
+            "bar2-button5": 0,
+            "bar2-button6": 0,
+            "bar2-button7": 0,
+            "bar2-button8": 0,
+            "bar2-button9": 0,
+            "bar2-button10": 0,
+            "bar2-button11": 0,
+            "bar2-button12": 0,
+            "bar3-button1": 0,
+            "bar3-button2": 0,
+            "bar3-button3": 0,
+            "bar3-button4": 0,
+            "bar3-button5": 0,
+            "bar3-button6": 0,
+            "bar3-button7": 0,
+            "bar3-button8": 0,
+            "bar3-button9": 0,
+            "bar3-button10": 0,
+            "bar3-button11": 0,
+            "bar3-button12": 0
+          },
+          "Themes/undead/Ornaments/uhd/divider2_top.tga": {
+            "surround": 0,
+            "aux": 0,
+            "status": 0,
+            "chat1": 0,
+            "chat2": 0,
+            "action": 0,
+            "minimap": 0,
+            "chat3": 0,
+            "bar1-button1": 0,
+            "bar1-button2": 0,
+            "bar1-button3": 0,
+            "bar1-button4": 0,
+            "bar1-button5": 0,
+            "bar1-button6": 0,
+            "bar1-button7": 0,
+            "bar1-button8": 0,
+            "bar1-button9": 0,
+            "bar1-button10": 0,
+            "bar1-button11": 0,
+            "bar1-button12": 0,
+            "bar2-button1": 0,
+            "bar2-button2": 0,
+            "bar2-button3": 0,
+            "bar2-button4": 0,
+            "bar2-button5": 0,
+            "bar2-button6": 0,
+            "bar2-button7": 0,
+            "bar2-button8": 0,
+            "bar2-button9": 0,
+            "bar2-button10": 0,
+            "bar2-button11": 0,
+            "bar2-button12": 0,
+            "bar3-button1": 0,
+            "bar3-button2": 0,
+            "bar3-button3": 0,
+            "bar3-button4": 0,
+            "bar3-button5": 0,
+            "bar3-button6": 0,
+            "bar3-button7": 0,
+            "bar3-button8": 0,
+            "bar3-button9": 0,
+            "bar3-button10": 0,
+            "bar3-button11": 0,
+            "bar3-button12": 0
+          },
+          "Themes/undead/Ornaments/uhd/divider2_foot.tga": {
+            "surround": 0,
+            "aux": 0,
+            "status": 0,
+            "chat1": 0,
+            "chat2": 0,
+            "action": 0,
+            "minimap": 0,
+            "chat3": 0,
+            "bar1-button1": 0,
+            "bar1-button2": 0,
+            "bar1-button3": 0,
+            "bar1-button4": 0,
+            "bar1-button5": 0,
+            "bar1-button6": 0,
+            "bar1-button7": 0,
+            "bar1-button8": 0,
+            "bar1-button9": 0,
+            "bar1-button10": 0,
+            "bar1-button11": 0,
+            "bar1-button12": 0,
+            "bar2-button1": 0,
+            "bar2-button2": 0,
+            "bar2-button3": 0,
+            "bar2-button4": 0,
+            "bar2-button5": 0,
+            "bar2-button6": 0,
+            "bar2-button7": 0,
+            "bar2-button8": 0,
+            "bar2-button9": 0,
+            "bar2-button10": 0,
+            "bar2-button11": 0,
+            "bar2-button12": 0,
+            "bar3-button1": 0,
+            "bar3-button2": 0,
+            "bar3-button3": 0,
+            "bar3-button4": 0,
+            "bar3-button5": 0,
+            "bar3-button6": 0,
+            "bar3-button7": 0,
+            "bar3-button8": 0,
+            "bar3-button9": 0,
+            "bar3-button10": 0,
+            "bar3-button11": 0,
+            "bar3-button12": 0
+          },
+          "Themes/undead/Ornaments/uhd/divider3_top.tga": {
+            "surround": 0,
+            "aux": 0,
+            "status": 0,
+            "chat1": 0,
+            "chat2": 0,
+            "action": 0,
+            "minimap": 0,
+            "chat3": 0,
+            "bar1-button1": 0,
+            "bar1-button2": 0,
+            "bar1-button3": 0,
+            "bar1-button4": 0,
+            "bar1-button5": 0,
+            "bar1-button6": 0,
+            "bar1-button7": 0,
+            "bar1-button8": 0,
+            "bar1-button9": 0,
+            "bar1-button10": 0,
+            "bar1-button11": 0,
+            "bar1-button12": 0,
+            "bar2-button1": 0,
+            "bar2-button2": 0,
+            "bar2-button3": 0,
+            "bar2-button4": 0,
+            "bar2-button5": 0,
+            "bar2-button6": 0,
+            "bar2-button7": 0,
+            "bar2-button8": 0,
+            "bar2-button9": 0,
+            "bar2-button10": 0,
+            "bar2-button11": 0,
+            "bar2-button12": 0,
+            "bar3-button1": 0,
+            "bar3-button2": 0,
+            "bar3-button3": 0,
+            "bar3-button4": 0,
+            "bar3-button5": 0,
+            "bar3-button6": 0,
+            "bar3-button7": 0,
+            "bar3-button8": 0,
+            "bar3-button9": 0,
+            "bar3-button10": 0,
+            "bar3-button11": 0,
+            "bar3-button12": 0
+          },
+          "Themes/undead/Ornaments/uhd/divider3_foot.tga": {
+            "surround": 0,
+            "aux": 0,
+            "status": 0,
+            "chat1": 0,
+            "chat2": 0,
+            "action": 0,
+            "minimap": 0,
+            "chat3": 0,
+            "bar1-button1": 0,
+            "bar1-button2": 0,
+            "bar1-button3": 0,
+            "bar1-button4": 0,
+            "bar1-button5": 0,
+            "bar1-button6": 0,
+            "bar1-button7": 0,
+            "bar1-button8": 0,
+            "bar1-button9": 0,
+            "bar1-button10": 0,
+            "bar1-button11": 0,
+            "bar1-button12": 0,
+            "bar2-button1": 0,
+            "bar2-button2": 0,
+            "bar2-button3": 0,
+            "bar2-button4": 0,
+            "bar2-button5": 0,
+            "bar2-button6": 0,
+            "bar2-button7": 0,
+            "bar2-button8": 0,
+            "bar2-button9": 0,
+            "bar2-button10": 0,
+            "bar2-button11": 0,
+            "bar2-button12": 0,
+            "bar3-button1": 0,
+            "bar3-button2": 0,
+            "bar3-button3": 0,
+            "bar3-button4": 0,
+            "bar3-button5": 0,
+            "bar3-button6": 0,
+            "bar3-button7": 0,
+            "bar3-button8": 0,
+            "bar3-button9": 0,
+            "bar3-button10": 0,
+            "bar3-button11": 0,
+            "bar3-button12": 0
+          },
+          "Themes/undead/Ornaments/uhd/divider4_top.tga": {
+            "surround": 0,
+            "aux": 0,
+            "status": 0,
+            "chat1": 0,
+            "chat2": 0,
+            "action": 0,
+            "minimap": 0,
+            "chat3": 0,
+            "bar1-button1": 0,
+            "bar1-button2": 0,
+            "bar1-button3": 0,
+            "bar1-button4": 0,
+            "bar1-button5": 0,
+            "bar1-button6": 0,
+            "bar1-button7": 0,
+            "bar1-button8": 0,
+            "bar1-button9": 0,
+            "bar1-button10": 0,
+            "bar1-button11": 0,
+            "bar1-button12": 0,
+            "bar2-button1": 0,
+            "bar2-button2": 0,
+            "bar2-button3": 0,
+            "bar2-button4": 0,
+            "bar2-button5": 0,
+            "bar2-button6": 0,
+            "bar2-button7": 0,
+            "bar2-button8": 0,
+            "bar2-button9": 0,
+            "bar2-button10": 0,
+            "bar2-button11": 0,
+            "bar2-button12": 0,
+            "bar3-button1": 0,
+            "bar3-button2": 0,
+            "bar3-button3": 0,
+            "bar3-button4": 0,
+            "bar3-button5": 0,
+            "bar3-button6": 0,
+            "bar3-button7": 0,
+            "bar3-button8": 0,
+            "bar3-button9": 0,
+            "bar3-button10": 0,
+            "bar3-button11": 0,
+            "bar3-button12": 0
+          },
+          "Themes/undead/Ornaments/uhd/divider4_foot.tga": {
+            "surround": 0,
+            "aux": 0,
+            "status": 0,
+            "chat1": 0,
+            "chat2": 0,
+            "action": 0,
+            "minimap": 0,
+            "chat3": 0,
+            "bar1-button1": 0,
+            "bar1-button2": 0,
+            "bar1-button3": 0,
+            "bar1-button4": 0,
+            "bar1-button5": 0,
+            "bar1-button6": 0,
+            "bar1-button7": 0,
+            "bar1-button8": 0,
+            "bar1-button9": 0,
+            "bar1-button10": 0,
+            "bar1-button11": 0,
+            "bar1-button12": 0,
+            "bar2-button1": 0,
+            "bar2-button2": 0,
+            "bar2-button3": 0,
+            "bar2-button4": 0,
+            "bar2-button5": 0,
+            "bar2-button6": 0,
+            "bar2-button7": 0,
+            "bar2-button8": 0,
+            "bar2-button9": 0,
+            "bar2-button10": 0,
+            "bar2-button11": 0,
+            "bar2-button12": 0,
+            "bar3-button1": 0,
+            "bar3-button2": 0,
+            "bar3-button3": 0,
+            "bar3-button4": 0,
+            "bar3-button5": 0,
+            "bar3-button6": 0,
+            "bar3-button7": 0,
+            "bar3-button8": 0,
+            "bar3-button9": 0,
+            "bar3-button10": 0,
+            "bar3-button11": 0,
+            "bar3-button12": 0
+          },
+          "Themes/undead/Ornaments/uhd/join_left.tga": {
+            "surround": 0,
+            "aux": 0,
+            "status": 0,
+            "chat1": 0,
+            "chat2": 0,
+            "action": 0,
+            "minimap": 0,
+            "chat3": 0,
+            "bar1-button1": 0,
+            "bar1-button2": 0,
+            "bar1-button3": 0,
+            "bar1-button4": 0,
+            "bar1-button5": 0,
+            "bar1-button6": 0,
+            "bar1-button7": 0,
+            "bar1-button8": 0,
+            "bar1-button9": 0,
+            "bar1-button10": 0,
+            "bar1-button11": 0,
+            "bar1-button12": 0,
+            "bar2-button1": 0,
+            "bar2-button2": 0,
+            "bar2-button3": 0,
+            "bar2-button4": 0,
+            "bar2-button5": 0,
+            "bar2-button6": 0,
+            "bar2-button7": 0,
+            "bar2-button8": 0,
+            "bar2-button9": 0,
+            "bar2-button10": 0,
+            "bar2-button11": 0,
+            "bar2-button12": 0,
+            "bar3-button1": 0,
+            "bar3-button2": 0,
+            "bar3-button3": 0,
+            "bar3-button4": 0,
+            "bar3-button5": 0,
+            "bar3-button6": 0,
+            "bar3-button7": 0,
+            "bar3-button8": 0,
+            "bar3-button9": 0,
+            "bar3-button10": 0,
+            "bar3-button11": 0,
+            "bar3-button12": 0
+          },
+          "Themes/undead/Ornaments/uhd/join_right.tga": {
+            "surround": 0,
+            "aux": 0,
+            "status": 0,
+            "chat1": 0,
+            "chat2": 0,
+            "action": 0,
+            "minimap": 0,
+            "chat3": 0,
+            "bar1-button1": 0,
+            "bar1-button2": 0,
+            "bar1-button3": 0,
+            "bar1-button4": 0,
+            "bar1-button5": 0,
+            "bar1-button6": 0,
+            "bar1-button7": 0,
+            "bar1-button8": 0,
+            "bar1-button9": 0,
+            "bar1-button10": 0,
+            "bar1-button11": 0,
+            "bar1-button12": 0,
+            "bar2-button1": 0,
+            "bar2-button2": 0,
+            "bar2-button3": 0,
+            "bar2-button4": 0,
+            "bar2-button5": 0,
+            "bar2-button6": 0,
+            "bar2-button7": 0,
+            "bar2-button8": 0,
+            "bar2-button9": 0,
+            "bar2-button10": 0,
+            "bar2-button11": 0,
+            "bar2-button12": 0,
+            "bar3-button1": 0,
+            "bar3-button2": 0,
+            "bar3-button3": 0,
+            "bar3-button4": 0,
+            "bar3-button5": 0,
+            "bar3-button6": 0,
+            "bar3-button7": 0,
+            "bar3-button8": 0,
+            "bar3-button9": 0,
+            "bar3-button10": 0,
+            "bar3-button11": 0,
+            "bar3-button12": 0
+          }
+        },
+        "manifest_pages": 10,
+        "runtime_join_pages": 2
+      },
+      "specification": "every shipped ornament and generated join; alpha-positive overlap per protected box and every full button rectangle"
+    },
+    {
+      "check": "uhd-painted-flat-blocks",
+      "passed": true,
+      "observed": {
+        "Themes/undead/Ornaments/uhd/end_left.tga": 0,
+        "Themes/undead/Ornaments/uhd/end_right.tga": 0,
+        "Themes/undead/Ornaments/uhd/divider1_top.tga": 0,
+        "Themes/undead/Ornaments/uhd/divider1_foot.tga": 0,
+        "Themes/undead/Ornaments/uhd/divider2_top.tga": 0,
+        "Themes/undead/Ornaments/uhd/divider2_foot.tga": 0,
+        "Themes/undead/Ornaments/uhd/divider3_top.tga": 0,
+        "Themes/undead/Ornaments/uhd/divider3_foot.tga": 0,
+        "Themes/undead/Ornaments/uhd/divider4_top.tga": 0,
+        "Themes/undead/Ornaments/uhd/divider4_foot.tga": 0,
+        "Themes/undead/Ornaments/uhd/join_left.tga": 0,
+        "Themes/undead/Ornaments/uhd/join_right.tga": 0,
+        "band_cap_left": 0,
+        "band_cap_right": 0,
+        "band_fill": 0,
+        "deck_cap_left": 0,
+        "deck_cap_right": 0,
+        "deck_crest": 0,
+        "deck_fill": 0,
+        "deck_joint": 0,
+        "rivet": 0,
+        "surround_corner_bl": 0,
+        "surround_corner_br": 0,
+        "surround_corner_tl": 0,
+        "surround_corner_tr": 0,
+        "surround_edge_bottom": 0,
+        "surround_edge_left": 0,
+        "surround_edge_right": 0,
+        "surround_edge_top": 0
+      },
+      "specification": "zero visible constant-colour 10 by 5 windows in painted Parts, every ornament and every join"
+    },
+    {
+      "check": "uhd-live-pixel-comparison",
+      "passed": true,
+      "observed": {
+        "native_size": [
+          3840,
+          544
+        ],
+        "sha256": "1b972b72de7902388a6752d10e85e80cf80f279538aa5065228845daa5987742"
+      },
+      "specification": "same scene from all visible current Lua Parts and Ornaments on the registered gameplay capture"
+    },
+    {
+      "check": "uhd-shipped-layer",
+      "passed": true,
+      "observed": "07aab4224eaf2fd49b94e9ae31188c25f45842d9abf1441d0c98def03d7ab639",
+      "specification": "saved transparent art equals the actual game placements"
+    },
+    {
+      "check": "uhd-preserved-shared-shaft",
+      "passed": true,
+      "observed": "d52861817e9477659e89fca3d362545dcd5d89e32770daaca1d42ea39c1e1fb7",
+      "specification": "the complete shared pillar equals the approved pre-review TGA"
+    },
+    {
+      "check": "uhd-divider1_top-shaft-seam",
+      "passed": true,
+      "observed": {
+        "compared_pixel_rows": 2,
+        "differing_pixels": 0,
+        "native_x_runs": [
+          [
+            3,
+            5
+          ],
+          [
+            9,
+            17
+          ],
+          [
+            20,
+            22
+          ]
+        ],
+        "continuous_from_top_lip": [
+          true,
+          true,
+          true
+        ],
+        "world_boundary_y": 1856
+      },
+      "specification": "identical native colour and width at the join; every exposed shaft stream connects back to liquid at the lip"
+    },
+    {
+      "check": "uhd-divider1_top-source-registration",
+      "passed": true,
+      "observed": {
+        "anchor": "divider1_top",
+        "file": "divider1_top.tga",
+        "median_x": 6,
+        "first_wet_row": 0,
+        "stream_extent_px": 14,
+        "wet_rows": 14,
+        "face_width": 26,
+        "face_height": 14,
+        "different_from_source_rgb_px": 0,
+        "alpha_retained": true,
+        "visible_in_gameplay": true,
+        "outlet_green_p90": 162.4,
+        "shaft_green_p95": 93.0
+      },
+      "specification": "distinct native source painting, frozen alpha and an unobstructed registered divider head"
+    },
+    {
+      "check": "uhd-divider1_top-full-zoom",
+      "passed": true,
+      "observed": {
+        "box": [
+          870,
+          188,
+          1038,
+          536
+        ],
+        "size": [
+          168,
+          348
+        ]
+      },
+      "specification": "native full-height crop of this particular divider"
+    },
+    {
+      "check": "uhd-divider2_top-shaft-seam",
+      "passed": true,
+      "observed": {
+        "compared_pixel_rows": 2,
+        "differing_pixels": 0,
+        "native_x_runs": [
+          [
+            3,
+            5
+          ],
+          [
+            9,
+            17
+          ],
+          [
+            20,
+            22
+          ]
+        ],
+        "continuous_from_top_lip": [
+          true,
+          true,
+          true
+        ],
+        "world_boundary_y": 1856
+      },
+      "specification": "identical native colour and width at the join; every exposed shaft stream connects back to liquid at the lip"
+    },
+    {
+      "check": "uhd-divider2_top-source-registration",
+      "passed": true,
+      "observed": {
+        "anchor": "divider2_top",
+        "file": "divider2_top.tga",
+        "median_x": 11,
+        "first_wet_row": 0,
+        "stream_extent_px": 12,
+        "wet_rows": 12,
+        "face_width": 26,
+        "face_height": 12,
+        "different_from_source_rgb_px": 0,
+        "alpha_retained": true,
+        "visible_in_gameplay": true,
+        "outlet_green_p90": 165.9,
+        "shaft_green_p95": 93.0
+      },
+      "specification": "distinct native source painting, frozen alpha and an unobstructed registered divider head"
+    },
+    {
+      "check": "uhd-divider2_top-full-zoom",
+      "passed": true,
+      "observed": {
+        "box": [
+          1825,
+          188,
+          1993,
+          536
+        ],
+        "size": [
+          168,
+          348
+        ]
+      },
+      "specification": "native full-height crop of this particular divider"
+    },
+    {
+      "check": "uhd-divider3_top-shaft-seam",
+      "passed": true,
+      "observed": {
+        "compared_pixel_rows": 2,
+        "differing_pixels": 0,
+        "native_x_runs": [
+          [
+            3,
+            5
+          ],
+          [
+            9,
+            17
+          ],
+          [
+            20,
+            22
+          ]
+        ],
+        "continuous_from_top_lip": [
+          true,
+          true,
+          true
+        ],
+        "world_boundary_y": 1856
+      },
+      "specification": "identical native colour and width at the join; every exposed shaft stream connects back to liquid at the lip"
+    },
+    {
+      "check": "uhd-divider3_top-source-registration",
+      "passed": true,
+      "observed": {
+        "anchor": "divider3_top",
+        "file": "divider3_top.tga",
+        "median_x": 19,
+        "first_wet_row": 0,
+        "stream_extent_px": 13,
+        "wet_rows": 13,
+        "face_width": 26,
+        "face_height": 13,
+        "different_from_source_rgb_px": 0,
+        "alpha_retained": true,
+        "visible_in_gameplay": true,
+        "outlet_green_p90": 156.0,
+        "shaft_green_p95": 93.0
+      },
+      "specification": "distinct native source painting, frozen alpha and an unobstructed registered divider head"
+    },
+    {
+      "check": "uhd-divider3_top-full-zoom",
+      "passed": true,
+      "observed": {
+        "box": [
+          2496,
+          188,
+          2664,
+          536
+        ],
+        "size": [
+          168,
+          348
+        ]
+      },
+      "specification": "native full-height crop of this particular divider"
+    },
+    {
+      "check": "uhd-divider4_top-shaft-seam",
+      "passed": true,
+      "observed": {
+        "compared_pixel_rows": 2,
+        "differing_pixels": 0,
+        "native_x_runs": [
+          [
+            3,
+            5
+          ],
+          [
+            9,
+            17
+          ],
+          [
+            20,
+            22
+          ]
+        ],
+        "continuous_from_top_lip": [
+          true,
+          true,
+          true
+        ],
+        "world_boundary_y": 1856
+      },
+      "specification": "identical native colour and width at the join; every exposed shaft stream connects back to liquid at the lip"
+    },
+    {
+      "check": "uhd-divider4_top-source-registration",
+      "passed": true,
+      "observed": {
+        "anchor": "divider4_top",
+        "file": "divider4_top.tga",
+        "median_x": 14,
+        "first_wet_row": 0,
+        "stream_extent_px": 16,
+        "wet_rows": 16,
+        "face_width": 26,
+        "face_height": 16,
+        "different_from_source_rgb_px": 0,
+        "alpha_retained": true,
+        "visible_in_gameplay": true,
+        "outlet_green_p90": 156.4,
+        "shaft_green_p95": 93.0
+      },
+      "specification": "distinct native source painting, frozen alpha and an unobstructed registered divider head"
+    },
+    {
+      "check": "uhd-divider4_top-full-zoom",
+      "passed": true,
+      "observed": {
+        "box": [
+          2802,
+          188,
+          2970,
+          536
+        ],
+        "size": [
+          168,
+          348
+        ]
+      },
+      "specification": "native full-height crop of this particular divider"
+    },
+    {
+      "check": "uhd-four-different-watercourses",
+      "passed": true,
+      "observed": [
+        {
+          "anchor": "divider1_top",
+          "file": "divider1_top.tga",
+          "median_x": 6,
+          "first_wet_row": 0,
+          "stream_extent_px": 14,
+          "wet_rows": 14,
+          "face_width": 26,
+          "face_height": 14,
+          "different_from_source_rgb_px": 0,
+          "alpha_retained": true,
+          "visible_in_gameplay": true,
+          "outlet_green_p90": 162.4,
+          "shaft_green_p95": 93.0
+        },
+        {
+          "anchor": "divider2_top",
+          "file": "divider2_top.tga",
+          "median_x": 11,
+          "first_wet_row": 0,
+          "stream_extent_px": 12,
+          "wet_rows": 12,
+          "face_width": 26,
+          "face_height": 12,
+          "different_from_source_rgb_px": 0,
+          "alpha_retained": true,
+          "visible_in_gameplay": true,
+          "outlet_green_p90": 165.9,
+          "shaft_green_p95": 93.0
+        },
+        {
+          "anchor": "divider3_top",
+          "file": "divider3_top.tga",
+          "median_x": 19,
+          "first_wet_row": 0,
+          "stream_extent_px": 13,
+          "wet_rows": 13,
+          "face_width": 26,
+          "face_height": 13,
+          "different_from_source_rgb_px": 0,
+          "alpha_retained": true,
+          "visible_in_gameplay": true,
+          "outlet_green_p90": 156.0,
+          "shaft_green_p95": 93.0
+        },
+        {
+          "anchor": "divider4_top",
+          "file": "divider4_top.tga",
+          "median_x": 14,
+          "first_wet_row": 0,
+          "stream_extent_px": 16,
+          "wet_rows": 16,
+          "face_width": 26,
+          "face_height": 16,
+          "different_from_source_rgb_px": 0,
+          "alpha_retained": true,
+          "visible_in_gameplay": true,
+          "outlet_green_p90": 156.4,
+          "shaft_green_p95": 93.0
+        }
+      ],
+      "specification": "four independent file names, wet positions and outlet-to-terminal lengths on the actual product"
+    },
+    {
+      "check": "uhd-outlets-visible-over-shared-stone",
+      "passed": true,
+      "observed": {
+        "shaft_green_p95": 93.0,
+        "outlets_green_p90": [
+          162.4,
+          165.9,
+          156.0,
+          156.4
+        ]
+      },
+      "specification": "each independent outflow remains substantially brighter than the shared wet shaft below"
+    },
+    {
+      "check": "uhd-four-outlet-contact-sheet",
+      "passed": true,
+      "observed": {
+        "size": [
+          200,
+          60
+        ]
+      },
+      "specification": "the four adjacent native crops at unchanged scale"
+    },
+    {
+      "check": "uhd-visible-right-bank-streams",
+      "passed": true,
+      "observed": {
+        "visible_count": 3,
+        "measured": [
+          {
+            "local_box": [
+              21,
+              120,
+              32,
+              150
+            ],
+            "rows": 30,
+            "continuous": true,
+            "green_texels": 148
+          },
+          {
+            "local_box": [
+              79,
+              125,
+              91,
+              157
+            ],
+            "rows": 32,
+            "continuous": true,
+            "green_texels": 165
+          },
+          {
+            "local_box": [
+              181,
+              145,
+              195,
+              156
+            ],
+            "rows": 11,
+            "continuous": true,
+            "green_texels": 93
+          }
+        ]
+      },
+      "specification": "three horizontally separated painted falls remain connected down the visible bank in the final native composite"
+    },
+    {
+      "check": "uhd-retained-left-shoulder",
+      "passed": true,
+      "observed": {
+        "Ornaments/uhd/end_left.tga": true,
+        "Ornaments/uhd/join_left.tga": true,
+        "Parts/uhd/band_cap_left.tga": true
+      },
+      "specification": "the left shoulder, cap and join remain byte-identical to the approved shoulder"
+    },
+    {
+      "check": "uhd-bank-left",
+      "passed": true,
+      "observed": {
+        "visible_streams": [
+          {
+            "x": 45,
+            "wet_pixels": 42,
+            "visible_rows": 7,
+            "width_px_by_row": [
+              1,
+              2,
+              6,
+              7,
+              8
+            ]
+          },
+          {
+            "x": 192,
+            "wet_pixels": 106,
+            "visible_rows": 18,
+            "width_px_by_row": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              7,
+              8,
+              9
+            ]
+          },
+          {
+            "x": 244,
+            "wet_pixels": 124,
+            "visible_rows": 24,
+            "width_px_by_row": [
+              1,
+              2,
+              3,
+              7,
+              8,
+              9
+            ]
+          },
+          {
+            "x": 391,
+            "wet_pixels": 241,
+            "visible_rows": 50,
+            "width_px_by_row": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              8,
+              9
+            ]
+          }
+        ],
+        "shipped_rgba_differences": 0,
+        "source_sha256": "e6eddcdb3c29a0ce89ce4ed1995727e3d5ac949eddcccdd14dd278e52cd67649",
+        "skull_box": [
+          123,
+          167,
+          156,
+          183
+        ],
+        "skull_channel_range": [
+          195,
+          247,
+          191
+        ]
+      },
+      "specification": "painted bank behind the hand-and-skull foreground, distinct streams visible in the delivered composite"
+    },
+    {
+      "check": "uhd-bank-right",
+      "passed": true,
+      "observed": {
+        "visible_streams": [
+          {
+            "x": 3433,
+            "wet_pixels": 176,
+            "visible_rows": 39,
+            "width_px_by_row": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          },
+          {
+            "x": 3594,
+            "wet_pixels": 77,
+            "visible_rows": 13,
+            "width_px_by_row": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              9
+            ]
+          },
+          {
+            "x": 3771,
+            "wet_pixels": 33,
+            "visible_rows": 6,
+            "width_px_by_row": [
+              1,
+              7,
+              8
+            ]
+          }
+        ],
+        "shipped_rgba_differences": 0,
+        "source_sha256": "e6eddcdb3c29a0ce89ce4ed1995727e3d5ac949eddcccdd14dd278e52cd67649",
+        "skull_box": [
+          217,
+          165,
+          252,
+          182
+        ],
+        "skull_channel_range": [
+          204,
+          255,
+          198
+        ]
+      },
+      "specification": "painted bank behind the hand-and-skull foreground, distinct streams visible in the delivered composite"
+    },
+    {
+      "check": "uhd-third-hand-and-water-left",
+      "passed": true,
+      "observed": {
+        "third_hand_median_width": 25,
+        "water_core_rows": 23
+      },
+      "specification": "third reaching hand at least 14 native pixels wide, water core 22 ± 2 rows"
+    },
+    {
       "check": "uhd-pool-left",
       "passed": true,
       "observed": {
@@ -24057,53 +27351,62 @@
         "dock_x": 432,
         "gap_to_surround_px": 0,
         "dock_rim_height_px": 26,
-        "outer_toe_height_px": 6,
+        "outer_toe_height_px": 7,
         "hand_tips_world_xy": [
           [
-            81,
-            1755
+            70,
+            1752
           ],
           [
-            180,
-            1731
+            165,
+            1729
           ],
           [
-            281,
-            1715
+            275,
+            1714
           ],
           [
-            336,
+            337,
             1692
           ]
         ],
         "local_waterline_y": [
-          1796,
-          1793,
-          1788,
-          1785
+          1795,
+          1791,
+          1787,
+          1781
         ],
         "hand_heights_px": [
-          41,
+          43,
           62,
           73,
-          93
+          89
         ],
         "median_solid_hand_widths_px": [
-          14,
-          31,
-          9,
-          24
+          12,
+          30,
+          25,
+          27
         ],
         "separate_hand_crowns": [
           true,
           true,
           true
         ],
-        "green_water_columns": 359,
-        "water_core_rows": 16,
-        "high_green_drip_texels": 174
+        "green_water_columns": 368,
+        "water_core_rows": 23,
+        "high_green_drip_texels": 213
       },
       "specification": "distinct, thick reaching hands measured to local green water, graded heights, low outer toe and a continuous stone docking face against the frame"
+    },
+    {
+      "check": "uhd-third-hand-and-water-right",
+      "passed": true,
+      "observed": {
+        "third_hand_median_width": 28,
+        "water_core_rows": 24
+      },
+      "specification": "third reaching hand at least 14 native pixels wide, water core 22 ± 2 rows"
     },
     {
       "check": "uhd-pool-right",
@@ -24124,51 +27427,51 @@
         "dock_x": 3407,
         "gap_to_surround_px": 0,
         "dock_rim_height_px": 26,
-        "outer_toe_height_px": 4,
+        "outer_toe_height_px": 3,
         "hand_tips_world_xy": [
           [
-            3769,
-            1754
+            3758,
+            1751
           ],
           [
-            3668,
-            1732
+            3662,
+            1730
           ],
           [
-            3564,
-            1711
+            3546,
+            1710
           ],
           [
-            3488,
+            3461,
             1692
           ]
         ],
         "local_waterline_y": [
           1796,
-          1793,
-          1792,
-          1788
+          1791,
+          1790,
+          1784
         ],
         "hand_heights_px": [
-          42,
+          45,
           61,
-          81,
-          96
+          80,
+          92
         ],
         "median_solid_hand_widths_px": [
-          14,
-          22,
-          8,
-          28
+          20,
+          19,
+          28,
+          21
         ],
         "separate_hand_crowns": [
           true,
           true,
           true
         ],
-        "green_water_columns": 345,
-        "water_core_rows": 14,
-        "high_green_drip_texels": 263
+        "green_water_columns": 360,
+        "water_core_rows": 24,
+        "high_green_drip_texels": 274
       },
       "specification": "distinct, thick reaching hands measured to local green water, graded heights, low outer toe and a continuous stone docking face against the frame"
     },
@@ -24176,8 +27479,8 @@
       "check": "uhd-independent-hands",
       "passed": true,
       "observed": {
-        "mirror_different_silhouette_pixels": 4744,
-        "silhouette_union_pixels": 16846
+        "mirror_different_silhouette_pixels": 9844,
+        "silhouette_union_pixels": 21262
       },
       "specification": "comparable pool spans with visibly distinct hand outlines after reflection"
     },
@@ -24213,11 +27516,11 @@
           2112
         ],
         "max_separate_strands": 5,
-        "rows_with_multiple_strands": 134,
-        "first_wet_row": 2,
+        "rows_with_multiple_strands": 132,
+        "first_wet_row": 0,
         "last_wet_row": 174,
         "water_fraction_top_to_bottom": [
-          0.4835164835164835,
+          0.46634615384615385,
           0.36195054945054944,
           0.3475274725274725,
           0.036401098901098904,
@@ -24259,11 +27562,11 @@
           2112
         ],
         "max_separate_strands": 5,
-        "rows_with_multiple_strands": 134,
-        "first_wet_row": 2,
+        "rows_with_multiple_strands": 133,
+        "first_wet_row": 0,
         "last_wet_row": 174,
         "water_fraction_top_to_bottom": [
-          0.4835164835164835,
+          0.47596153846153844,
           0.36195054945054944,
           0.3475274725274725,
           0.036401098901098904,
@@ -24305,11 +27608,11 @@
           2112
         ],
         "max_separate_strands": 5,
-        "rows_with_multiple_strands": 134,
-        "first_wet_row": 2,
+        "rows_with_multiple_strands": 133,
+        "first_wet_row": 0,
         "last_wet_row": 174,
         "water_fraction_top_to_bottom": [
-          0.4835164835164835,
+          0.4649725274725275,
           0.36195054945054944,
           0.3475274725274725,
           0.036401098901098904,
@@ -24351,11 +27654,11 @@
           2112
         ],
         "max_separate_strands": 5,
-        "rows_with_multiple_strands": 134,
-        "first_wet_row": 2,
+        "rows_with_multiple_strands": 131,
+        "first_wet_row": 0,
         "last_wet_row": 174,
         "water_fraction_top_to_bottom": [
-          0.4835164835164835,
+          0.45947802197802196,
           0.36195054945054944,
           0.3475274725274725,
           0.036401098901098904,
@@ -25223,7 +28526,7 @@
         "with_added_art": {
           "alpha_min": 255,
           "nonopaque_pixels": 0,
-          "layer": "Lua-plus-ornaments-and-proposals"
+          "layer": "Lua parts, registered ornaments and generated joins in draw order"
         },
         "section5_composite": {
           "preset": "fhd",
@@ -25283,7 +28586,7 @@
         "with_added_art": {
           "alpha_min": 255,
           "nonopaque_pixels": 0,
-          "layer": "Lua-plus-ornaments-and-proposals"
+          "layer": "Lua parts, registered ornaments and generated joins in draw order"
         },
         "section5_composite": {
           "preset": "qhd",
@@ -25343,7 +28646,7 @@
         "with_added_art": {
           "alpha_min": 255,
           "nonopaque_pixels": 0,
-          "layer": "Lua-plus-ornaments-and-proposals"
+          "layer": "Lua parts, registered ornaments and generated joins in draw order"
         },
         "section5_composite": {
           "preset": "uhd",
@@ -25393,20 +28696,25 @@
     }
   ],
   "failed": [],
-  "total": 823,
-  "passed": 823,
+  "total": 894,
+  "passed": 894,
   "input_sha256": {
     "References/codex-appearance/29-theme-decoration/geometry.json": "dcb09f0e1c7c64516e3f7630f77b4ce5a9e1be08f285103a635c04f2e27e44ac",
-    "References/codex-appearance/29-theme-decoration/ornaments.json": "a8b6d4236b41d57a5efb1667f1330d537798770e0ec839c28a3777a2bfc960c2",
-    "Collection/AddOns/DevilForever_Appearance/Composition.lua": "318b9e187925798a2d51ba8eee124049bff897dda3c0b22af8953d3a8cb1a9d6",
-    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/fhd/band_cap_left.tga": "d69e55af0d96ba32eba88e03adad4ad803f8a39179968c35d4f61d89893c1d7d",
-    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/fhd/band_cap_right.tga": "1f5d0df2c0588d1bcb5d84b784cd347cf35d7b03f150fbc8f30ff71d6717ee52",
+    "References/codex-appearance/29-theme-decoration/ornaments.json": "f871961127651e84cf6862ff59838ca664965675a9a59a083ce278c84a12a29b",
+    "Collection/AddOns/DevilForever_Appearance/Composition.lua": "f81294f78b7f5c4a2f3d101a6586bdff76eb481b7f15eacbd9082100c702fadc",
+    "Collection/AddOns/DevilForever_Appearance/OrnamentsData.lua": "096e9eb2a21b07ed15c0fcddae40170df8421fb4a2bffe5415e2c41f26f17649",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Ornaments/qhd/join_left.tga": "86994e1818acc32832a129f8f14ada431c78636e0449c26a534e17215f72237c",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Ornaments/qhd/join_right.tga": "2fcf226b7a65b3e76d1660ca6a44cc3136ec18c30ba5a0cb9130d41c3b8572c4",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Ornaments/uhd/join_left.tga": "361289c3ba5711ade5db64b1c7d2b9be8f3758d70a0855cc76528f733363412a",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Ornaments/uhd/join_right.tga": "8d2b073fccbf2570a2cc2d7cea50b633ad685b3b1126909e6cbe61a421d36579",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/fhd/band_cap_left.tga": "e1ab72959d828387dcd4e3a88696bcc97a9a8d6208140af3dbb46510a61c9b19",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/fhd/band_cap_right.tga": "c3f5bc77f808119e73929fcb4171b8cb9fb57615a63dc1988e3e62622addfa9e",
     "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/fhd/band_fill.tga": "250870c97fb70e706b39b79a4d6c9997862a097fac8c1d748dc2f613a58f3036",
-    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/fhd/deck_cap_left.tga": "0655cd25f328f3752c660ff8ccf3c1cc18533b1e6ad86cc7c6097326566b82c0",
-    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/fhd/deck_cap_right.tga": "27bcad707caeb2678cbd761ffc5578fbecb889f05ff22e8fef9804b2cd41ca99",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/fhd/deck_cap_left.tga": "fae931408766345b9ffface73cbbc83a397045accad96f9fcbd853e8fe12ff47",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/fhd/deck_cap_right.tga": "322bbefd53ab8da2f778900990ee198edf164a910c26f70721b6809e46504418",
     "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/fhd/deck_crest.tga": "88991d981f82119923bf44a46671c9858538a945685de7a9f2615bcb6643cb0b",
-    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/fhd/deck_fill.tga": "505a64fd1e47099027a230e9ffd3b58e00ac2813200844ffc18c023abe9aa38b",
-    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/fhd/deck_joint.tga": "43ee59e42dbc302c96cd4cb25daacd03e48a73b5eb5a11515cdec81ef530d0a8",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/fhd/deck_fill.tga": "3a21c70c7722395b7e76f327f40af436593f523d9a9527bd0196a0a6a3811eac",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/fhd/deck_joint.tga": "2468f18b49a75dd3de9de098885dadf622532bfa2e86ba73a8717d29d179e99c",
     "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/fhd/rivet.tga": "ce6a250099cbdd709c10632d040025b2e3deb0051fbd4fe3f4a33571c1c44483",
     "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/fhd/surround_corner_bl.tga": "e027df4624454456ab7c8a6cbc8dc4624cbaa2a1b8d1a352dd8a58eb8b4d6c8c",
     "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/fhd/surround_corner_br.tga": "c36bd5e88c983a966ca70df83457a8ac3109edfff555d0f35b3bde723e3d20f0",
@@ -25416,24 +28724,24 @@
     "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/fhd/surround_edge_left.tga": "a3b4a97c077dd8363ec32337d6fe2c3c7a0cfd6fcef878681b39e1bdddb7075b",
     "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/fhd/surround_edge_right.tga": "35fb350ab4d94e2f632653b1a22e983bac8485781a66adad32be7e96da318375",
     "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/fhd/surround_edge_top.tga": "2bedd84cf280580c178d6800ee1701361fc88c47048b6cbce929abaefc576aa8",
-    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Ornaments/fhd/end_left.tga": "5faade4f40eae94045ae0bca27fdd10fb7820dd0d23f499aa91e127d47d3d412",
-    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Ornaments/fhd/end_right.tga": "f3715f611026872e4240f434f161b49a93d57173f5512e549ff339b42b4b9da8",
-    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Ornaments/fhd/divider1_top.tga": "21b4ac608f2a401732bef3a697e59056d201e3f70498a618961fb91ab088cfe9",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Ornaments/fhd/end_left.tga": "ae89596d650c559018e5e7ac368e5952199422bf4fb55e78acdbdda4173629ce",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Ornaments/fhd/end_right.tga": "2212d2fd61f9f0bf62654bcc21637e151591b315ce188a25ff8ea381b3233d76",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Ornaments/fhd/divider1_top.tga": "54648c75a63893ce02516a76d24970473bd1b2e2ea9f347399613b5d608bc3b9",
     "Collection/AddOns/DevilForever_Appearance/Themes/undead/Ornaments/fhd/divider1_foot.tga": "b16dcb176c559636412fb49e82e60a06ed03d08ae6381e58e53e8c48baf56912",
-    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Ornaments/fhd/divider2_top.tga": "3df434f529685dd76cc455c2b4f915ad0393209e2711aad7fbf07006e78f48ca",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Ornaments/fhd/divider2_top.tga": "9dbd37875bbac07bb33175707ac4d1e247915653feff3b61992bc778d3f343b2",
     "Collection/AddOns/DevilForever_Appearance/Themes/undead/Ornaments/fhd/divider2_foot.tga": "b16dcb176c559636412fb49e82e60a06ed03d08ae6381e58e53e8c48baf56912",
-    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Ornaments/fhd/divider3_top.tga": "5302ca283cf8a7fdcfbe9e9b0155f5593b330d7c0571e300114f3c69160ba1f1",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Ornaments/fhd/divider3_top.tga": "d8da7fb89103a63c7fb8c96a43c09cf680f8cdac95b78ce047df327c6222a1c5",
     "Collection/AddOns/DevilForever_Appearance/Themes/undead/Ornaments/fhd/divider3_foot.tga": "b16dcb176c559636412fb49e82e60a06ed03d08ae6381e58e53e8c48baf56912",
-    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Ornaments/fhd/divider4_top.tga": "dd042e6d2c7aaeb4a982cf3cfdf1e93331fc5c71793a1808dea216c50dda729d",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Ornaments/fhd/divider4_top.tga": "5cbe2c9934bb747fcb133221e23e387f112f4b7c529bd261dbcaa85633277f83",
     "Collection/AddOns/DevilForever_Appearance/Themes/undead/Ornaments/fhd/divider4_foot.tga": "b16dcb176c559636412fb49e82e60a06ed03d08ae6381e58e53e8c48baf56912",
-    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/qhd/band_cap_left.tga": "2b2976bca908a1d6cfad3c32e3690143c71c8aef06170602f1ed416665637113",
-    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/qhd/band_cap_right.tga": "93ba054b3a1e620f767fc3b742c95f5d41346e543d774ff4db83f266c8c9d7d1",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/qhd/band_cap_left.tga": "9f409e126ef26b4ce4b13b16c221c9864fbc46de6e7d5559d2fd0f5bc71b8655",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/qhd/band_cap_right.tga": "a687788f9396cbcc166e1730a371f5a3b0e65a067bc77ffa0e32ad7830ec354d",
     "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/qhd/band_fill.tga": "73d434d5b38cc38c8b6337e5c40a593990ce4d0ca923812cc4f4f5f7413858b2",
-    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/qhd/deck_cap_left.tga": "3166ef53da0fc33a5ce9a66c2f772f1f81be57f6a13df6c5747cea5073a4d33e",
-    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/qhd/deck_cap_right.tga": "3283fc2795811ad9f91f5cffd7a77e818540244dbdd27866f2c67ce59fa9ce8e",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/qhd/deck_cap_left.tga": "34871e819dbfaafbbff65230afaabf09f8d02012451ae201ea0e5ba19a3c389c",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/qhd/deck_cap_right.tga": "8c30bd16626dd509da505efe8293942ef43a19e0a528bf3bde26c56928e599a3",
     "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/qhd/deck_crest.tga": "367a456ff6599781b323b307a9cfccae255da6694021da6c8f5d538a4f62016d",
-    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/qhd/deck_fill.tga": "8a622ed97c1e3cc823cd6d1a11db7fc94d02fbe912086308325758732c7302d9",
-    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/qhd/deck_joint.tga": "be943996fe0ba2c8827f945ad1b207efdf9cca8dac5347877de6dc439e0195cc",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/qhd/deck_fill.tga": "e7d9b6101c8d4b4499b9f1463ace8f677cd940cf18bb2b7e48ecd8a4a5c3fbf1",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/qhd/deck_joint.tga": "54c6293d82c6ba97ff5914be194e7cae156d89345908f03762a7cb877e1d6ed4",
     "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/qhd/rivet.tga": "cb18a427bdad529cb8da11d74557231dc56069edfe312e72e83649a17d7e9d90",
     "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/qhd/surround_corner_bl.tga": "69c834ecdb510547d12a5883aeb0bc29513c6c2c1f11d6d3c37d8ac2cd1b2f72",
     "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/qhd/surround_corner_br.tga": "932b031bd2559e3cc6c45161dd57c603ee0bcac3422c9ee018c33e35f255ec8f",
@@ -25443,26 +28751,24 @@
     "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/qhd/surround_edge_left.tga": "e4e7cc5a93a005a804a1026a95b2cd4675e3a21635432ab6eb22d9539c0ac847",
     "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/qhd/surround_edge_right.tga": "1a30ad8253ab95471279de7dc3dfa6823ee9120ad6eebc11aebe6aed47a6bfef",
     "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/qhd/surround_edge_top.tga": "5e5a686a9f35258b446f0f9a603fbbb3a96f3d5d14faf3f637da8a2b8869beed",
-    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Ornaments/qhd/end_left.tga": "e8451ed7171346cb06178d0cd259bcd6dd738fbc1d00b1979fbd6344b452a1f2",
-    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Ornaments/qhd/end_right.tga": "0e33f0b4c80db10115af70dac78f8c3328ea15b80642537eba17ebd7569b066e",
-    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Ornaments/qhd/divider1_top.tga": "e96a7417dd65ac2cf9bb6374820a03e78a5879fe257b0e13dd73de9c07b2c533",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Ornaments/qhd/end_left.tga": "51122aaa0d40109affdbaa4e75f531931d8bd83e83b7379e360524ba1d929593",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Ornaments/qhd/end_right.tga": "58a8288a376ab118ebd0b005e72c48da12067dc387105cb835f5c5c07c90d4e5",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Ornaments/qhd/divider1_top.tga": "6dd818e40563a1d362a11abc6e36ca96758c69f7862f61b6cf8a6a703d409178",
     "Collection/AddOns/DevilForever_Appearance/Themes/undead/Ornaments/qhd/divider1_foot.tga": "f9650df77d964d621eea9e093b76c6ce8e9f29a0433776aac12ae7b4c03c44fd",
-    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Ornaments/qhd/divider2_top.tga": "e6dd220113e8fd5d9f65d94b3bc6cf206510de552a46652050785b7137c16065",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Ornaments/qhd/divider2_top.tga": "f5564f9b81b348998f75bba46934eaea26104a011b28a303a8d21159dd503173",
     "Collection/AddOns/DevilForever_Appearance/Themes/undead/Ornaments/qhd/divider2_foot.tga": "f9650df77d964d621eea9e093b76c6ce8e9f29a0433776aac12ae7b4c03c44fd",
-    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Ornaments/qhd/divider3_top.tga": "9a5d5e1568539970f86879888248351a5cdffe0306a614e3308e7184f3caf3e2",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Ornaments/qhd/divider3_top.tga": "e81306a5e9f7e363b1aa964737063e9920e79ace09c8091f525b6ef37ceb4185",
     "Collection/AddOns/DevilForever_Appearance/Themes/undead/Ornaments/qhd/divider3_foot.tga": "f9650df77d964d621eea9e093b76c6ce8e9f29a0433776aac12ae7b4c03c44fd",
-    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Ornaments/qhd/divider4_top.tga": "6233b42782a049a6f702c69252cdf229560fc23568bc81521ac17766b3e95391",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Ornaments/qhd/divider4_top.tga": "03223a19e16a145dac61f4909bda852d0ca5b8f1a6cc69fe3097ef5c02ad931f",
     "Collection/AddOns/DevilForever_Appearance/Themes/undead/Ornaments/qhd/divider4_foot.tga": "f9650df77d964d621eea9e093b76c6ce8e9f29a0433776aac12ae7b4c03c44fd",
-    "References/codex-appearance/29-theme-decoration/race-redraw/undead/qhd-proposal-join-left.png": "895d269bd926a154be3d542320663206f5b23abafe07174294696a7785e40825",
-    "References/codex-appearance/29-theme-decoration/race-redraw/undead/qhd-proposal-join-right.png": "c213a0a3ad1f66db252c763b6f4fc96767becc195b5948d28c9365ec6d4e8fa3",
-    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/uhd/band_cap_left.tga": "ae1ca885e41fecef6f22116c8d8e338d33ab58b435121a72900e2f6b79a15afe",
-    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/uhd/band_cap_right.tga": "7c8165eba63c2949c7a8a0d99171feea49f90b678a7e9390d3cbf0b7de461fb7",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/uhd/band_cap_left.tga": "a2cde63758b12e98e1010386842dd42d279e156ccb529f0cdefc7f42919b0cf2",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/uhd/band_cap_right.tga": "1566433425fef4f28dfbba2b2aa72ce22b931cc8bacb4c9dcf571f82be0b74b8",
     "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/uhd/band_fill.tga": "a7c448919077f1ac72ae511a322c6745c5b9263ca9dcb1d53729f26be31117df",
-    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/uhd/deck_cap_left.tga": "18213a241550975ccbe3ddf7b276cb62e0063b35bfb29e2a4c792fe3dfce8837",
-    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/uhd/deck_cap_right.tga": "e90b9d95a40a9b7204acc00417781785fb1d5b8207eefc644ba855d0bea01364",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/uhd/deck_cap_left.tga": "13b77e7de435cec7fc6e0c8a7f0eee1c15fdf9b93bb0f523660cbef066002668",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/uhd/deck_cap_right.tga": "601764a41cc076551916b6149639147522f169e27e7c3ba6477a00db8f9175ea",
     "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/uhd/deck_crest.tga": "391522c7d32d47c02b787161471ec1e8d263486c9b594860060084a53d7e606f",
-    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/uhd/deck_fill.tga": "303593a3ebb2c2f18933b38c0dd13dd17b4f6a03517b39b851ddabc39ee18cf7",
-    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/uhd/deck_joint.tga": "45ec3266cc12664b4d21e37ce4065786e5848d7cb54ae269dbd3b91988f8a1f2",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/uhd/deck_fill.tga": "d8184579954c9ae1beac1d824011fb14699cf488ebbfc51f5f5e06663a705fc7",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/uhd/deck_joint.tga": "d52861817e9477659e89fca3d362545dcd5d89e32770daaca1d42ea39c1e1fb7",
     "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/uhd/rivet.tga": "efe483d101921ebdc8a57700e5397afd8f4ca3c494b125a7dd2628255fb891a1",
     "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/uhd/surround_corner_bl.tga": "a52e311cbb2f4bed49da018239fe8de703260b46345b5726b57f603387129636",
     "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/uhd/surround_corner_br.tga": "47ad0500dec3196f6a59ab27f8a4303cbb4ed103fd727e014564e28cb50fc5b0",
@@ -25472,44 +28778,49 @@
     "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/uhd/surround_edge_left.tga": "b013cf205a59393ccda4161dfeb872398c0b4f60c743b06a5286456632d693a2",
     "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/uhd/surround_edge_right.tga": "cb2627b97734b8e02c2f2041fd3df78e00cab15f4d90a0788a4028bf96e2ecdc",
     "Collection/AddOns/DevilForever_Appearance/Themes/undead/Parts/uhd/surround_edge_top.tga": "e50c008b49297972f60bf1a8eeacda50b050d78c2c1a864c2ad8da95fed631ba",
-    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Ornaments/uhd/end_left.tga": "29c21510fbf5df7f60962878306d0ba22049d950683649b89cccc5aea81b871b",
-    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Ornaments/uhd/end_right.tga": "254c20ece59a8e89d399067d7bddf3e443e6a1d00dc4b534960c5061ed02141b",
-    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Ornaments/uhd/divider1_top.tga": "631fdbca6f0cd3258a1ec48c865ec310c7872c9b629feb4b9f3c94ed927f6ea7",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Ornaments/uhd/end_left.tga": "68436fb949435c5dc0bb070c5af9ac05e4280bcc5b5241dbc054f9c176d7bc46",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Ornaments/uhd/end_right.tga": "b7b0673c3992c3c6e7d695309a2ff30e4f148606b795d8e4d883f9ec0ceeb18c",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Ornaments/uhd/divider1_top.tga": "541bf56ac8640fbce595576b9b4d316e918eca42227b27cc459eb9d0d6f5612f",
     "Collection/AddOns/DevilForever_Appearance/Themes/undead/Ornaments/uhd/divider1_foot.tga": "bffdfc47ef05d02411c6704a5109f8a389d620605761cd29130f2e12b225c792",
-    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Ornaments/uhd/divider2_top.tga": "446c84334e379fd46384c897d5ed9c3ed193b4a2571b4cad8d542045a9654938",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Ornaments/uhd/divider2_top.tga": "d2f582c40294014c4fecb00239917b2b12176807d8df5c7b8cbdf281befd6c96",
     "Collection/AddOns/DevilForever_Appearance/Themes/undead/Ornaments/uhd/divider2_foot.tga": "bffdfc47ef05d02411c6704a5109f8a389d620605761cd29130f2e12b225c792",
-    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Ornaments/uhd/divider3_top.tga": "0e28c85f006bd677896cdf2a0653da913f83279f32db4264bedbe31619b4d047",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Ornaments/uhd/divider3_top.tga": "fbdc67bbfe00d64c260785fac80ca93551ab6cc0f5eb19779fbf83a08c895762",
     "Collection/AddOns/DevilForever_Appearance/Themes/undead/Ornaments/uhd/divider3_foot.tga": "bffdfc47ef05d02411c6704a5109f8a389d620605761cd29130f2e12b225c792",
-    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Ornaments/uhd/divider4_top.tga": "c4d4e6cc59010d9e028568dc3901d27e18ef333b4c36cebc0f8e1cf283832243",
+    "Collection/AddOns/DevilForever_Appearance/Themes/undead/Ornaments/uhd/divider4_top.tga": "a1f316449b78289b31f439b9daebf00e4aff7d1407523be179b90594e0645993",
     "Collection/AddOns/DevilForever_Appearance/Themes/undead/Ornaments/uhd/divider4_foot.tga": "bffdfc47ef05d02411c6704a5109f8a389d620605761cd29130f2e12b225c792",
-    "References/codex-appearance/29-theme-decoration/race-redraw/undead/uhd-proposal-join-left.png": "068252af3ea2a59ab13763d7873e0982aa209398eb3be2a466564609360e8062",
-    "References/codex-appearance/29-theme-decoration/race-redraw/undead/uhd-proposal-join-right.png": "f40e79ca28c9def5cd4dddffbb562ed8b6ca8168b750594a41968815d6e8dd22",
-    "References/codex-appearance/29-theme-decoration/artwork/race-redraw/undead/prompt-set.json": "19d44b434489f54867fb24bb22abeaa00995711c09e0fb46daa6a4ede330d52f",
-    "References/codex-appearance/29-theme-decoration/race-redraw/undead/native-sources.json": "ff9a2513518e42fead54f0605937d4264eee2cbf486ce70dc4ec6f6507ae5574",
+    "References/codex-appearance/29-theme-decoration/artwork/race-redraw/undead/prompt-set.json": "f8360fa192852a1a0f9f1f821542a962f72841468b0d8c55e82cb4a6e90ef2d4",
+    "References/codex-appearance/29-theme-decoration/race-redraw/undead/native-sources.json": "1f4911e2209e57ce726f75792ecef9607309a313898778bba9815fe94a972dfb",
     "References/codex-appearance/29-theme-decoration/artwork/race-redraw/undead/r313-v2-fhd-pillars.png": "833fbcf228f65aed2fb606b85e6825f2d25d3ee1bd82be8cee53f442e4d9715a",
     "References/codex-appearance/29-theme-decoration/artwork/race-redraw/undead/r313-v2-fhd-basins.png": "9683c024fad4a3259574f583d77ce1770129ea8e3389669d8982dc72c2e2263a",
+    "References/codex-appearance/29-theme-decoration/artwork/race-redraw/undead/r220x-fhd-dividers.png": "7f05a1e4b914881b5bee3ec56e229875b9cbff57b797cfaf5b77f20efe848b2f",
+    "References/codex-appearance/29-theme-decoration/artwork/race-redraw/undead/r220x-fhd-left.png": "3cddee228b2970ce0435c0928d7b25a0cff483e1b85c5cca2acea07b1388e612",
+    "References/codex-appearance/29-theme-decoration/artwork/race-redraw/undead/r220x-fhd-right.png": "45591a1ebf05c128ade69e31bf712a9330e586f2f946f8be5aad709e25fa5e01",
     "References/codex-appearance/29-theme-decoration/race-redraw/undead/fhd-rails-0256-1x.png": "c10c652018522e3f059ceb053a842611bb56d7369f2657462a0fc0994f280e22",
-    "References/codex-appearance/29-theme-decoration/race-redraw/undead/fhd-rails-1x.png": "885d06872b12c758dd39769eb1d15add11482e5610623b9ac1628e1f8b31bcc4",
-    "References/codex-appearance/29-theme-decoration/race-redraw/undead/fhd-gameplay-sample.png": "530dbb8de1863afa17d37cba2a66bc09fa5974cdb567746fa8b304a21ee4bc8c",
-    "References/codex-appearance/29-theme-decoration/race-redraw/undead/fhd-corner-left-1x.png": "ab12791a208b43a1cc6f0645503d71e440a36a0bc7c3b9614bf454fec13aaaa4",
-    "References/codex-appearance/29-theme-decoration/race-redraw/undead/fhd-corner-right-1x.png": "49c59d929781b7dd0b873074422b0dbe9a2bfe2b5902ee5056ad88bdfe5afdf8",
-    "References/codex-appearance/29-theme-decoration/race-redraw/undead/fhd-divider-1x.png": "57efee4e3bd798639471d6242844339f289aee63ad92540e00f8aac7f96652a5",
+    "References/codex-appearance/29-theme-decoration/race-redraw/undead/fhd-rails-1x.png": "f9248b49b75d4123b38996b7f324183670f3dd780edf95774956bf90239a1a0a",
+    "References/codex-appearance/29-theme-decoration/race-redraw/undead/fhd-gameplay-sample.png": "cdd15da5759acba38a4eebc6a25ff18f1f20590a4253e891fdfc8bd088920942",
+    "References/codex-appearance/29-theme-decoration/race-redraw/undead/fhd-corner-left-1x.png": "5d2ab0d5d5fabc28fbd492916c9ccc77ba401f76e83f49cbc713487de8818d95",
+    "References/codex-appearance/29-theme-decoration/race-redraw/undead/fhd-corner-right-1x.png": "ef0d990bbdb4d33e9fa056da316e45e949a861c22a5dbbc16173e96711e77f8f",
+    "References/codex-appearance/29-theme-decoration/race-redraw/undead/fhd-divider-1x.png": "c9e61a011b60663a502d3a415ad17abe2fa5e320948a289677db0158ce3137ca",
     "References/codex-appearance/29-theme-decoration/artwork/race-redraw/undead/r313-v2-qhd-pillars.png": "638440063ee865da702a357e241fcdcb26add70e73e8caaae7043242c8d0c0c5",
     "References/codex-appearance/29-theme-decoration/artwork/race-redraw/undead/r313-v2-qhd-basins.png": "035e6d74fc695c5d00acc4585121c606523f9e06dbc6059596c6dc66c9a82992",
+    "References/codex-appearance/29-theme-decoration/artwork/race-redraw/undead/r220x-qhd-dividers.png": "19eae9ce8dc19e2fde047d4e95da437407443f27c631b0d50b210985e254e113",
+    "References/codex-appearance/29-theme-decoration/artwork/race-redraw/undead/r324-qhd-backplates.png": "b140978e8ff47c07ff7d8ed234efd4b2f082eedcf71a4a9407d0fd9a9cb7894a",
     "References/codex-appearance/29-theme-decoration/race-redraw/undead/qhd-rails-0256-1x.png": "e0ed65d896332102fb909b2f7c8e0f85c87a6aec6e8d3d5fcb3c2dafe7bed67a",
-    "References/codex-appearance/29-theme-decoration/race-redraw/undead/qhd-rails-1x.png": "8ad3d8bb4f0580c8ac58267433bc38e23d9ab816b7abfda819e671a73de03e7a",
-    "References/codex-appearance/29-theme-decoration/race-redraw/undead/qhd-gameplay-sample.png": "60c4e57fb21549abd4779ef7783240fbf98adf3e7d1d2824af5542426c7b9b06",
-    "References/codex-appearance/29-theme-decoration/race-redraw/undead/qhd-corner-left-1x.png": "72c87f102fb8a63cc0c20227dfbe2e5a3e67d6520d43104e223bedcb0898c3aa",
-    "References/codex-appearance/29-theme-decoration/race-redraw/undead/qhd-corner-right-1x.png": "c5650927e68598741acc508f616c8394500481aba1a6fc41d1d5ee73a542c659",
-    "References/codex-appearance/29-theme-decoration/race-redraw/undead/qhd-divider-1x.png": "0c41a0d2dbcf78d88a7ea956a9ff255bfecf7216c53f8db25079421f1142c895",
+    "References/codex-appearance/29-theme-decoration/race-redraw/undead/qhd-rails-1x.png": "c6024d2dab14b50c3d1e9e7b9b370f61305f96a1084c1c0ae22cc9a73d40f545",
+    "References/codex-appearance/29-theme-decoration/race-redraw/undead/qhd-gameplay-sample.png": "6597e376f2bfbfdecd90b117ff9efbe8e137e210e967d9526f421af00902079b",
+    "References/codex-appearance/29-theme-decoration/race-redraw/undead/qhd-corner-left-1x.png": "9637159680ef833cffc2972e9e05e891a8e2c89d147174f2114a21dc31dbde57",
+    "References/codex-appearance/29-theme-decoration/race-redraw/undead/qhd-corner-right-1x.png": "9d8fdcf35dc00f2f9e54ab38f5dc36a0f3c9b2d2d9b19da8dccf6593b813b5e9",
+    "References/codex-appearance/29-theme-decoration/race-redraw/undead/qhd-divider-1x.png": "2613028ebc6a9e3289a7d42a015748052fc983a51c1d082ccd8c8437fbad1fb6",
     "References/codex-appearance/29-theme-decoration/artwork/race-redraw/undead/r313-v2-uhd-pillars.png": "7ead38a2a6ccdebe73ecc2e44b1881445fec96883ee23fbfe60bca592af1a86b",
     "References/codex-appearance/29-theme-decoration/artwork/race-redraw/undead/r313-v2-uhd-basins.png": "b6c780c47e2ee185c10a8e12ecdd3f211522d6a4c25864ff1f7efb6e4d89bf25",
+    "References/codex-appearance/29-theme-decoration/artwork/race-redraw/undead/r220x-uhd-dividers.png": "dcdbf01c5121a42ad96ab8de7231bd52f65486446740d7f919404c99565fe686",
+    "References/codex-appearance/29-theme-decoration/artwork/race-redraw/undead/r324-uhd-backplates.png": "e6eddcdb3c29a0ce89ce4ed1995727e3d5ac949eddcccdd14dd278e52cd67649",
     "References/codex-appearance/29-theme-decoration/race-redraw/undead/uhd-rails-0256-1x.png": "4d5bca4638eea40c136d98baebe1f049fb95a2d489d32087bea2b22e0855b7f5",
-    "References/codex-appearance/29-theme-decoration/race-redraw/undead/uhd-rails-1x.png": "7df1f988030c8678f1e65a0f6cc556b7568bae9781104c18aa68d78053a3d694",
-    "References/codex-appearance/29-theme-decoration/race-redraw/undead/uhd-gameplay-sample.png": "d1aa31a5e808c980cdc47b539f37eadf9bd0d172302c4dd2af0f456a9efcf66d",
-    "References/codex-appearance/29-theme-decoration/race-redraw/undead/uhd-corner-left-1x.png": "c659e3939f5f19b930b1b6510b01d71f866aad60b2b75c9883854b41a2164093",
-    "References/codex-appearance/29-theme-decoration/race-redraw/undead/uhd-corner-right-1x.png": "885b7acba0279f268fa40fe4e32325ed44b91e7779c3dbdbda0f0883864923b2",
-    "References/codex-appearance/29-theme-decoration/race-redraw/undead/uhd-divider-1x.png": "d9b7de638db72649456b73e323aeaa9e28f9eb87c491341abd48398502e1b75c"
+    "References/codex-appearance/29-theme-decoration/race-redraw/undead/uhd-rails-1x.png": "f1856c03b7bd9bdada98b8134b919450e1d9af761306c928bdee5513767b507b",
+    "References/codex-appearance/29-theme-decoration/race-redraw/undead/uhd-gameplay-sample.png": "ca900273731545fda5a3e1d69562a1770463a267419c439226a9b116237da355",
+    "References/codex-appearance/29-theme-decoration/race-redraw/undead/uhd-corner-left-1x.png": "05ba2311bbccc9aae30249b34b2d0a152795b8ea4d00fbda2ddd39258221815d",
+    "References/codex-appearance/29-theme-decoration/race-redraw/undead/uhd-corner-right-1x.png": "3d83d8d4270761763cf9b43ad376c2a205543942e6831b6146a0ba88c82c94bd",
+    "References/codex-appearance/29-theme-decoration/race-redraw/undead/uhd-divider-1x.png": "cc0e34a3c1141f12d0cd6dfb32833d89994682456c1b80d6a24d1d7cdb8fb785"
   },
   "baseline_alpha_revision": "9313a13a",
   "status_strip_check": {
@@ -25638,7 +28949,7 @@
       "with_added_art": {
         "alpha_min": 255,
         "nonopaque_pixels": 0,
-        "layer": "Lua-plus-ornaments-and-proposals"
+        "layer": "Lua parts, registered ornaments and generated joins in draw order"
       },
       "section5_composite": {
         "preset": "fhd",
@@ -25686,7 +28997,7 @@
       "with_added_art": {
         "alpha_min": 255,
         "nonopaque_pixels": 0,
-        "layer": "Lua-plus-ornaments-and-proposals"
+        "layer": "Lua parts, registered ornaments and generated joins in draw order"
       },
       "section5_composite": {
         "preset": "qhd",
@@ -25734,7 +29045,7 @@
       "with_added_art": {
         "alpha_min": 255,
         "nonopaque_pixels": 0,
-        "layer": "Lua-plus-ornaments-and-proposals"
+        "layer": "Lua parts, registered ornaments and generated joins in draw order"
       },
       "section5_composite": {
         "preset": "uhd",

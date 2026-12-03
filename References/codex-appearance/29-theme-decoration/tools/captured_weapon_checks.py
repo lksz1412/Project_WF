@@ -10,11 +10,14 @@ from native_redraw_verify import artifact_folder, digest, ornament_position, pro
 
 def source_piece(name, side):
     half = "upper" if side == "left" else "lower"
-    path = packing.HERE/"Codex/weapons"/f"{name}-{half}.png"
+    filename = "shalamayne-r301-lower.png" if name == "shalamayne" else f"{name}-{half}.png"
+    path = packing.HERE/"Codex/weapons"/filename
     with Image.open(path) as raw:
         piece = raw.convert("RGBA")
     if name == "shalamayne":
-        piece = piece.transpose(Image.Transpose.FLIP_LEFT_RIGHT if side == "left" else Image.Transpose.FLIP_TOP_BOTTOM)
+        piece = piece.transpose(Image.Transpose.FLIP_TOP_BOTTOM)
+        if side == "left":
+            piece = piece.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
     elif side == "right":
         piece = piece.transpose(Image.Transpose.ROTATE_180)
     return path, piece
@@ -24,14 +27,12 @@ def artwork_layer(theme, preset, g, entries):
     folder = artifact_folder(theme)
     top = g["surface_bounds"]["top"]
     layer = Image.new("RGBA", (g["screen"][0], g["surface_bounds"]["split"]-top))
-    for entry in entries:
+    from ornament_page_checks import runtime_entries
+    for entry in runtime_entries(packing.runtime.APPEARANCE,theme)[preset]:
         if entry["anchor"].startswith("end_"):
             with Image.open(packing.runtime.APPEARANCE/entry["file"]) as raw:
                 x, y = ornament_position(entry, g)
                 layer.alpha_composite(raw.convert("RGBA").crop((0, 0, entry["width"], entry["height"])), (x, y-top))
-    for rec in proposal_records(theme, preset, g, folder):
-        with Image.open(folder/rec["file"]) as raw:
-            layer.alpha_composite(raw.convert("RGBA"), (rec["x"], rec["y"]-top))
     return layer
 
 
@@ -166,7 +167,7 @@ def verify_faction(theme, checks, geometry, fingerprints):
         observed = {}
         for side in ("left","right"):
             left = side=="left"
-            source = upper.transpose(Image.Transpose.FLIP_LEFT_RIGHT) if left else lower.transpose(Image.Transpose.FLIP_TOP_BOTTOM)
+            source = lower.transpose(Image.Transpose.FLIP_TOP_BOTTOM)
             pos = proof["native_placements"][side]
             wx, wy = pos["world_xy"]
             scale = pos["uniform_scale"]
@@ -174,6 +175,8 @@ def verify_faction(theme, checks, geometry, fingerprints):
             offset_y = proof["scale_sample_offset_y"]
             piece = source.transform(size, Image.Transform.AFFINE,
                                      (1/scale, 0, 0, 0, 1/scale, offset_y/scale), Image.Resampling.BICUBIC)
+            if left:
+                piece = piece.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
             bx0, _, bx1, _ = piece.getchannel("A").getbbox()
             tip_x = wx+(bx0 if left else bx1-1)
             solid = np.nonzero(np.asarray(piece)[:,:,3] >= 200)[1]
@@ -217,11 +220,19 @@ def verify_faction(theme, checks, geometry, fingerprints):
                                   clipped_weapon_pixels=clipped, different_shipped_composite_pixels=different,
                                   different_weapon_rgba_pixels=layer_errors, surround_overlap_pixels=inside,
                                   cut_face_y=wy+size[1], rail_y=rail, native_half_size=list(size))
-            ok = (scale==uhd_scale*height/geometry["uhd"]["screen"][1]==proof["common_scale"] and
+            ok = (pos["source_half"] == "lower" and
+                  scale==uhd_scale*height/geometry["uhd"]["screen"][1]==proof["common_scale"] and
                   list(size)==pos["native_half_size"] and wy+size[1]==rail and pommel_x==measured_pommel==edge and
                   different==layer_errors==inside==opaque_under_frame==0 and cap_clear and
                   (preset!="uhd" or (tip_x == measured_tip == outer and clipped == 0 and covered == 0)))
             checks.add(f"{preset}-shalamayne-mounted-{side}",ok,observed[side],
                        "alpha ≥200 at the jamb, registered capture pixels, both UHD tips exactly at the screen edge with zero clipped pixels")
         findings[preset] = observed
+        left_half = np.asarray(actual)[:rail-top, :screen//2]
+        right_half = np.asarray(actual)[:rail-top, screen//2:]
+        different = int(np.any(left_half != right_half[:, ::-1], axis=2).sum())
+        checks.add(f"{preset}-swords-screen-reflection", different == 0,
+                   dict(centre_x=screen/2, mirrored_rgba_differences=different,
+                        lower_source=record["cutouts"]["lower"]["file"]),
+                   "both complete shipped ornament halves are exact reflections at screen pixel centres")
     return findings

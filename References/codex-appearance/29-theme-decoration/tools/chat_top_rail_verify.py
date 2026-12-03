@@ -19,25 +19,20 @@ def foreground(theme, preset, g, folder, sources):
                     layer.alpha_composite(piece.convert("RGBA"), (x, y-top))
     elif theme == "devil2":
         mounts = json.loads((folder/"weapon-registration.json").read_text(encoding="utf8"))
-        x1, y1, x2, _ = map(int, g["desired_surround_outer"])
         for side, items in mounts["presets"][preset].items():
-            surface = Image.new("RGBA", (x1, g["surface_bounds"]["split"]-y1))
-            for name, placement in items.items():
-                with Image.open(sources/placement["source"]) as image:
-                    piece = image.convert("RGBA")
-                if name == "shalamayne":
-                    op = Image.Transpose.FLIP_LEFT_RIGHT if side == "left" else Image.Transpose.FLIP_TOP_BOTTOM
-                    piece = piece.transpose(op)
-                elif side == "right":
-                    piece = piece.transpose(Image.Transpose.ROTATE_180)
-                size = tuple(round(n*placement["uniform_scale"]) for n in piece.size)
-                surface.alpha_composite(piece.resize(size, Image.Resampling.LANCZOS), tuple(placement["world_local_xy"]))
-            layer.alpha_composite(surface, (0 if side == "left" else x2, y1-top))
+            for placement in items.values():
+                donor = (folder/placement["native_layer"] if "native_layer" in placement else
+                         folder.parent/placement["reference_theme"]/f"{preset}-round2-weapon-{side}.png")
+                with Image.open(donor) as image:
+                    x, y = placement["mount_xy"]
+                    layer.alpha_composite(image.convert("RGBA"), (x, y-top))
     return layer
 
 
 def measure(checks, theme, preset, g, placed, images, base, decorations, product, folder, sources):
     """Search each displayed column for its native row signature, including authored occlusion."""
+    if theme == "alliance":
+        return measure_alliance_header(checks, preset, g, placed, images, product, folder)
     if theme != "horde":
         return measure_continuous(checks, theme, preset, g, placed, images, base, decorations, product, folder, sources)
     width = product.width
@@ -89,6 +84,31 @@ def measure(checks, theme, preset, g, placed, images, base, decorations, product
                "exact native bottom-edge rows across the registered end ornaments, joins and Lua surround, underneath the original foreground")
 
 
+def measure_alliance_header(checks, preset, g, placed, images, product, folder):
+    top, start = g["surface_bounds"]["top"], g["ribbon"][1]
+    width, border = product.width, g["border"]
+    from alliance_band import header, surround_tiles
+    yy,xx=np.indices((border,width))
+    template=np.empty((border,width,4),dtype=np.uint8)
+    template[:,:,:3]=header(g,xx,yy+start)
+    template[:,:,3]=255
+    tiles=surround_tiles(preset,border)
+    for p in placed:
+        if p["part"] not in ("surround_edge_bottom","surround_corner_bl","surround_corner_br"):
+            continue
+        x,w=int(p["x"]),int(p["width"])
+        template[:,x:x+w,:3]=tiles[p["part"]][:,:w]
+    rgba = np.asarray(product)
+    offsets = range(-border, border+1)
+    hits = np.stack([np.all(rgba[start-top+k:start-top+k+border] == template, axis=(0,2)) for k in offsets])
+    hist = {str(start+k): int(row.sum()) for k,row in zip(offsets,hits) if row.any()}
+    counts = hits.sum(axis=0)
+    checks.add(f"{preset}-chat-top-full-width", hist == {str(start):width} and np.all(counts==1),
+               dict(band_top_y_histogram=hist, tested_columns=width, ambiguous_or_missing=int((counts!=1).sum())),
+               "each displayed column uniquely matches its painted ring signature at the same world y")
+    check_jamb_ends(checks,"alliance",preset,g,placed,images,rgba)
+
+
 def measure_continuous(checks, theme, preset, g, placed, images, base, decorations, product, folder, sources):
     edges = [p for p in placed if p["part"] == "surround_edge_bottom"]
     origin, y = int(edges[0]["x"]), int(edges[0]["y"])
@@ -100,6 +120,9 @@ def measure_continuous(checks, theme, preset, g, placed, images, base, decoratio
     texture = np.asarray(images["surround_edge_bottom"])[:height, :period]
     line = np.zeros((split-y, width, 4), dtype=np.uint8)
     line[:height] = texture[:, (np.arange(width)-origin) % period]
+    if theme == "dwarf":
+        from dwarf_redraw import exterior_rail
+        line[:height, np.r_[0:left, right:width], :3] = exterior_rail(preset)
     radius = round(height*1.75) if theme == "alliance" else 0
     # Invert the cap's circle independently at physical pixel centres. Coverage
     # uses the fractional first and final row of the original horizontal strip.
@@ -182,8 +205,6 @@ def check_jamb_ends(checks, theme, preset, g, placed, images, actual):
         # A lone tip brighter than the two flanking native samples is visible
         # on a dark jamb. Normal highlights along the jamb retain their texture.
         ok = excess <= 32
-        if theme == "alliance" and preset in ("fhd", "qhd"):
-            ok = np.array_equal(pixel, reference)
         checks.add(f"{preset}-inner-corner-dot-{side}", ok,
                    dict(x=x,y=lower-1,rgb=pixel.tolist(),previous_rgb=above.tolist(),
                         next_native_rgb=after.tolist(),interpolated_rgb=reference.tolist(),

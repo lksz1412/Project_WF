@@ -258,7 +258,7 @@
       ]
     }
   },
-  "active_set": "r301-screen-edge",
+  "active_set": "R329",
   "review-round-1": {
     "method": "ImageGen sketch-to-render, one original transparent atlas per preset",
     "geometry_revision": "9313a13a",
@@ -471,5 +471,86 @@
     "weapon_generation": false,
     "source": "../../../Codex/weapons/registration.json",
     "placement_record": "../../../faction-redraw/alliance/round2-sources.json"
+  },
+  "r306-r310": {
+    "frame": "Each native frame master uses a closed rounded contour. Its outer gold wire, silver face and inner gold wire sample the existing same-resolution ImageGen painting. The source record gives the actual swatch coordinates and RGB profile.",
+    "paintings": [
+      "round1-fhd-paint.png",
+      "round1-qhd-paint.png",
+      "round1-uhd-paint.png"
+    ],
+    "source": "../../../Codex/weapons/shalamayne-r301-lower.png",
+    "right": "Flip top to bottom and preserve the native placement and sampling of 247b0ca8.",
+    "left": "Reflect the finished right sword about the vertical screen centre after sampling.",
+    "placement_record": "../../../faction-redraw/alliance/round2-sources.json"
+  },
+  "r316-master-band": {
+    "method": "Use Claude's isolated 450x28 painted swatch for every face; native wrap, quarter-arc transform and registered cuts. Both swords retain the R306 mount.",
+    "source": "master-band-uhd-1x.png",
+    "sha256": "56c06ee45a6adf989aac4dfa2edd2d73db2d0a054f13c0a8efbe04cc44415b31",
+    "direction": "얼라이언스 채팅 테두리 — Claude 지정서 (R316)",
+    "guides": [
+      "D:/Projects/Project_WF/.claude/worktrees/adoring-hypatia-000557/References/claude-appearance/81-alliance-frame-guide/master-band-profile-12x.png",
+      "D:/Projects/Project_WF/.claude/worktrees/adoring-hypatia-000557/References/claude-appearance/81-alliance-frame-guide/region-map-uhd-left.png"
+    ],
+    "native_dimensions": {
+      "fhd": [
+        225,
+        14
+      ],
+      "qhd": [
+        300,
+        19
+      ],
+      "uhd": [
+        450,
+        28
+      ]
+    },
+    "new_imagegen_call": false,
+    "paint_provenance": "The supplied original is the mandatory painted source. Native race atlases and the 19:03 generated colour profile are not used to repaint the frame."
+  },
+  "R329": {
+    "original": "D:\\Projects\\Project_WF\\.claude\\worktrees\\adoring-hypatia-000557\\References\\claude-appearance\\81-alliance-frame-guide\\original-alliance-whole.png",
+    "original_file_sha256": "900d7c58b27e4cff6baa2b267e960d9e5a81734fd8648714dd8477c3b20a611a",
+    "project_source": "References/codex-appearance/29-theme-decoration/faction-pilot/inputs/alliance/alliance-whole.png",
+    "original_rgba_sha256": "5a3a433a9d3e7ed3a0b528a5a11bb06e772343368a987f4bc43345152545b4ff",
+    "swatch_rgb_sha256": {
+      "silver-body-swatch": "502d71d6fb3d0cae69ba77f1aab2d257aface49591624f5c618466b4e7382cec",
+      "navy-marble-swatch": "e1dc51ceb03b28bd2268e4766a9eebfae99ece35a87f2eeef378a80ede0667d0",
+      "gold-rim-divider-corner": "cd3d951566360f9593fe2889be2551ea2302aa9c2fe3440d4f1f4f3f7cae7aa1",
+      "body-outer-corner": "c06082f91d36cfbea4d8b840ed1a47b16570b123fb30945a1546928d724a182d"
+    },
+    "swatch_rectangles": {
+      "silver-body-swatch": [
+        1167,
+        271,
+        1466,
+        325
+      ],
+      "navy-marble-swatch": [
+        597,
+        407,
+        1031,
+        638
+      ],
+      "gold-rim-divider-corner": [
+        488,
+        325,
+        610,
+        434
+      ],
+      "body-outer-corner": [
+        0,
+        312,
+        162,
+        447
+      ]
+    },
+    "method": "Cut the curved silver body, leaves, thin gold lips, T joints and raised Dominos step from the original painting. Register the two R306 lower sword halves at the enlarged surround. The three samples use shipped textures and the Lua composition with the handoff values.",
+    "navy_source_crop_xyxy": [687, 422, 815, 550],
+    "navy_backing": "Reflect the native 128px square along each axis into a seamless 256px tile. Each RGB triple comes directly from the original. Both backing parts carry alpha 241/255, with transparent chat interiors in the deck fill and caps.",
+    "extension_handoff": "References/codex-appearance/29-theme-decoration/faction-redraw/alliance/theme-extensions.json",
+    "new_imagegen_call": false
   }
 }

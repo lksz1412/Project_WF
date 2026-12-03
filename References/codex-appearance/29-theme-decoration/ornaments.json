@@ -878,30 +878,101 @@
         {
           "anchor": "end_left",
           "file": "Themes/alliance/Ornaments/fhd/end_left.tga",
-          "width": 55,
-          "height": 64,
+          "width": 47,
+          "height": 72,
           "canvas": [
             64,
-            64
+            128
           ],
           "offset": [
             0,
-            -64
+            -72
           ]
         },
         {
           "anchor": "end_right",
           "file": "Themes/alliance/Ornaments/fhd/end_right.tga",
-          "width": 55,
-          "height": 64,
+          "width": 47,
+          "height": 72,
           "canvas": [
             64,
+            128
+          ],
+          "offset": [
+            -47,
+            -72
+          ]
+        },
+        {
+          "anchor": "divider1_top",
+          "file": "Themes/alliance/Ornaments/fhd/divider1_top.tga",
+          "width": 14,
+          "height": 6,
+          "canvas": [
+            16,
+            8
+          ],
+          "offset": [
+            -7,
+            4
+          ]
+        },
+        {
+          "anchor": "divider2_top",
+          "file": "Themes/alliance/Ornaments/fhd/divider2_top.tga",
+          "width": 14,
+          "height": 6,
+          "canvas": [
+            16,
+            8
+          ],
+          "offset": [
+            -7,
+            4
+          ]
+        },
+        {
+          "anchor": "divider3_top",
+          "file": "Themes/alliance/Ornaments/fhd/divider3_top.tga",
+          "width": 14,
+          "height": 6,
+          "canvas": [
+            16,
+            8
+          ],
+          "offset": [
+            -7,
+            4
+          ]
+        },
+        {
+          "anchor": "divider4_top",
+          "file": "Themes/alliance/Ornaments/fhd/divider4_top.tga",
+          "width": 14,
+          "height": 6,
+          "canvas": [
+            16,
+            8
+          ],
+          "offset": [
+            -7,
+            4
+          ]
+        },
+        {
+          "anchor": "divider1_top",
+          "file": "Themes/alliance/Ornaments/fhd/raised_step.tga",
+          "width": 418,
+          "height": 50,
+          "canvas": [
+            512,
             64
           ],
           "offset": [
-            -55,
-            -64
-          ]
+            -188,
+            -122
+          ],
+          "layer": "above_surround"
         }
       ],
       "qhd": [
@@ -909,29 +980,100 @@
           "anchor": "end_left",
           "file": "Themes/alliance/Ornaments/qhd/end_left.tga",
           "width": 214,
-          "height": 76,
+          "height": 87,
           "canvas": [
             256,
             128
           ],
           "offset": [
             0,
-            -76
+            -87
           ]
         },
         {
           "anchor": "end_right",
           "file": "Themes/alliance/Ornaments/qhd/end_right.tga",
           "width": 214,
-          "height": 76,
+          "height": 87,
           "canvas": [
             256,
             128
           ],
           "offset": [
             -214,
-            -76
+            -87
           ]
+        },
+        {
+          "anchor": "divider1_top",
+          "file": "Themes/alliance/Ornaments/qhd/divider1_top.tga",
+          "width": 18,
+          "height": 8,
+          "canvas": [
+            32,
+            8
+          ],
+          "offset": [
+            -9,
+            7
+          ]
+        },
+        {
+          "anchor": "divider2_top",
+          "file": "Themes/alliance/Ornaments/qhd/divider2_top.tga",
+          "width": 18,
+          "height": 8,
+          "canvas": [
+            32,
+            8
+          ],
+          "offset": [
+            -9,
+            7
+          ]
+        },
+        {
+          "anchor": "divider3_top",
+          "file": "Themes/alliance/Ornaments/qhd/divider3_top.tga",
+          "width": 18,
+          "height": 8,
+          "canvas": [
+            32,
+            8
+          ],
+          "offset": [
+            -9,
+            7
+          ]
+        },
+        {
+          "anchor": "divider4_top",
+          "file": "Themes/alliance/Ornaments/qhd/divider4_top.tga",
+          "width": 18,
+          "height": 8,
+          "canvas": [
+            32,
+            8
+          ],
+          "offset": [
+            -9,
+            7
+          ]
+        },
+        {
+          "anchor": "divider1_top",
+          "file": "Themes/alliance/Ornaments/qhd/raised_step.tga",
+          "width": 486,
+          "height": 55,
+          "canvas": [
+            512,
+            64
+          ],
+          "offset": [
+            -157,
+            -142
+          ],
+          "layer": "above_surround"
         }
       ],
       "uhd": [
@@ -939,29 +1081,100 @@
           "anchor": "end_left",
           "file": "Themes/alliance/Ornaments/uhd/end_left.tga",
           "width": 320,
-          "height": 108,
+          "height": 124,
           "canvas": [
             512,
             128
           ],
           "offset": [
             0,
-            -108
+            -124
           ]
         },
         {
           "anchor": "end_right",
           "file": "Themes/alliance/Ornaments/uhd/end_right.tga",
           "width": 320,
-          "height": 108,
+          "height": 124,
           "canvas": [
             512,
             128
           ],
           "offset": [
             -320,
-            -108
+            -124
           ]
+        },
+        {
+          "anchor": "divider1_top",
+          "file": "Themes/alliance/Ornaments/uhd/divider1_top.tga",
+          "width": 26,
+          "height": 12,
+          "canvas": [
+            32,
+            16
+          ],
+          "offset": [
+            -13,
+            12
+          ]
+        },
+        {
+          "anchor": "divider2_top",
+          "file": "Themes/alliance/Ornaments/uhd/divider2_top.tga",
+          "width": 26,
+          "height": 12,
+          "canvas": [
+            32,
+            16
+          ],
+          "offset": [
+            -13,
+            12
+          ]
+        },
+        {
+          "anchor": "divider3_top",
+          "file": "Themes/alliance/Ornaments/uhd/divider3_top.tga",
+          "width": 26,
+          "height": 12,
+          "canvas": [
+            32,
+            16
+          ],
+          "offset": [
+            -13,
+            12
+          ]
+        },
+        {
+          "anchor": "divider4_top",
+          "file": "Themes/alliance/Ornaments/uhd/divider4_top.tga",
+          "width": 26,
+          "height": 12,
+          "canvas": [
+            32,
+            16
+          ],
+          "offset": [
+            -13,
+            12
+          ]
+        },
+        {
+          "anchor": "divider1_top",
+          "file": "Themes/alliance/Ornaments/uhd/raised_step.tga",
+          "width": 690,
+          "height": 78,
+          "canvas": [
+            1024,
+            128
+          ],
+          "offset": [
+            -212,
+            -202
+          ],
+          "layer": "above_surround"
         }
       ]
     },
@@ -1398,10 +1611,10 @@
         {
           "anchor": "end_left",
           "file": "Themes/dwarf/Ornaments/fhd/end_left.tga",
-          "width": 55,
+          "width": 73,
           "height": 124,
           "canvas": [
-            64,
+            128,
             128
           ],
           "offset": [
@@ -1412,14 +1625,14 @@
         {
           "anchor": "end_right",
           "file": "Themes/dwarf/Ornaments/fhd/end_right.tga",
-          "width": 55,
+          "width": 73,
           "height": 124,
           "canvas": [
-            64,
+            128,
             128
           ],
           "offset": [
-            -55,
+            -73,
             -124
           ]
         },
@@ -2268,16 +2481,17 @@
         {
           "anchor": "end_right",
           "file": "Themes/devil2/Ornaments/fhd/end_right.tga",
-          "width": 61,
+          "width": 95,
           "height": 64,
           "canvas": [
-            64,
+            128,
             64
           ],
           "offset": [
-            -61,
+            -95,
             -64
-          ]
+          ],
+          "layer": "below_surround_and_buttons"
         }
       ],
       "qhd": [
@@ -2298,16 +2512,17 @@
         {
           "anchor": "end_right",
           "file": "Themes/devil2/Ornaments/qhd/end_right.tga",
-          "width": 214,
+          "width": 283,
           "height": 76,
           "canvas": [
-            256,
+            512,
             128
           ],
           "offset": [
-            -214,
+            -283,
             -76
-          ]
+          ],
+          "layer": "below_surround_and_buttons"
         }
       ],
       "uhd": [
@@ -2328,16 +2543,17 @@
         {
           "anchor": "end_right",
           "file": "Themes/devil2/Ornaments/uhd/end_right.tga",
-          "width": 320,
+          "width": 514,
           "height": 108,
           "canvas": [
-            512,
+            1024,
             128
           ],
           "offset": [
-            -320,
+            -514,
             -108
-          ]
+          ],
+          "layer": "below_surround_and_buttons"
         }
       ]
     },
@@ -2775,28 +2991,28 @@
           "anchor": "end_left",
           "file": "Themes/troll/Ornaments/fhd/end_left.tga",
           "width": 55,
-          "height": 124,
+          "height": 64,
           "canvas": [
             64,
-            128
+            64
           ],
           "offset": [
             0,
-            -124
+            -64
           ]
         },
         {
           "anchor": "end_right",
           "file": "Themes/troll/Ornaments/fhd/end_right.tga",
           "width": 55,
-          "height": 124,
+          "height": 64,
           "canvas": [
             64,
-            128
+            64
           ],
           "offset": [
             -55,
-            -124
+            -64
           ]
         },
         {
@@ -2917,28 +3133,28 @@
           "anchor": "end_left",
           "file": "Themes/troll/Ornaments/qhd/end_left.tga",
           "width": 214,
-          "height": 144,
+          "height": 76,
           "canvas": [
             256,
-            256
+            128
           ],
           "offset": [
             0,
-            -144
+            -76
           ]
         },
         {
           "anchor": "end_right",
           "file": "Themes/troll/Ornaments/qhd/end_right.tga",
           "width": 214,
-          "height": 144,
+          "height": 76,
           "canvas": [
             256,
-            256
+            128
           ],
           "offset": [
             -214,
-            -144
+            -76
           ]
         },
         {
@@ -3059,28 +3275,28 @@
           "anchor": "end_left",
           "file": "Themes/troll/Ornaments/uhd/end_left.tga",
           "width": 320,
-          "height": 204,
+          "height": 108,
           "canvas": [
             512,
-            256
+            128
           ],
           "offset": [
             0,
-            -204
+            -108
           ]
         },
         {
           "anchor": "end_right",
           "file": "Themes/troll/Ornaments/uhd/end_right.tga",
           "width": 320,
-          "height": 204,
+          "height": 108,
           "canvas": [
             512,
-            256
+            128
           ],
           "offset": [
             -320,
-            -204
+            -108
           ]
         },
         {

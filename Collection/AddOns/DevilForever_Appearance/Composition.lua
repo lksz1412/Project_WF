@@ -71,6 +71,8 @@ local PANE_BACKINGS = {
 -- textInset = distance of the chat text from the panel edge per preset (pixels; replaces border there),
 -- rivets = false leaves out the rivets on the panel joints (the rivet part still ships).
 local THEME_EXTENSIONS = {
+  alliance = {parts = {"pane_backing", "pane_backing_aux"}, surround = {fhd = 14, qhd = 19, uhd = 28},
+    textInset = {fhd = 10, qhd = 14, uhd = 20}},
   tauren = {rivets = false},
 }
 
