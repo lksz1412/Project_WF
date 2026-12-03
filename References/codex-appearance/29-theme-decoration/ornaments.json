@@ -2254,6 +2254,20 @@
         {
           "anchor": "end_left",
           "file": "Themes/devil2/Ornaments/fhd/end_left.tga",
+          "width": 71,
+          "height": 95,
+          "canvas": [
+            128,
+            128
+          ],
+          "offset": [
+            0,
+            -95
+          ]
+        },
+        {
+          "anchor": "end_right",
+          "file": "Themes/devil2/Ornaments/fhd/end_right.tga",
           "width": 61,
           "height": 64,
           "canvas": [
@@ -2261,22 +2275,8 @@
             64
           ],
           "offset": [
-            0,
-            -64
-          ]
-        },
-        {
-          "anchor": "end_right",
-          "file": "Themes/devil2/Ornaments/fhd/end_right.tga",
-          "width": 61,
-          "height": 63,
-          "canvas": [
-            64,
-            64
-          ],
-          "offset": [
             -61,
-            -63
+            -64
           ]
         }
       ],
@@ -2285,14 +2285,14 @@
           "anchor": "end_left",
           "file": "Themes/devil2/Ornaments/qhd/end_left.tga",
           "width": 214,
-          "height": 76,
+          "height": 112,
           "canvas": [
             256,
             128
           ],
           "offset": [
             0,
-            -76
+            -112
           ]
         },
         {
@@ -2315,14 +2315,14 @@
           "anchor": "end_left",
           "file": "Themes/devil2/Ornaments/uhd/end_left.tga",
           "width": 320,
-          "height": 108,
+          "height": 160,
           "canvas": [
             512,
-            128
+            256
           ],
           "offset": [
             0,
-            -108
+            -160
           ]
         },
         {

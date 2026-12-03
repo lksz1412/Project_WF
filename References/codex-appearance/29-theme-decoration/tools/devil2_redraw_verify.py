@@ -1,4 +1,4 @@
-"""Measure staged Devil2 bytes using the approved Devil production Lua layout."""
+"""Compare the staged weapon pixels and their global coordinates to the approved factions."""
 import argparse
 import io
 import json
@@ -7,221 +7,188 @@ import sys
 
 import numpy as np
 from PIL import Image
-from chat_top_rail import extend
 
 import native_redraw_verify as native
+from split_weapon_redraw import hammer_band
 
 HERE = native.HERE
-STAGE = HERE / "devil2-staging"
-FOLDER = HERE / "faction-redraw/devil2"
-APPROVED = "d4bcae92"
-WIDTHS = {"fhd": [4, 6], "qhd": [6, 8], "uhd": [8, 12]}
-SHOULDERS = {
-    "left": ("doomhammer", "doomhammer-upper.png", "identity"),
-    "right": ("shalamayne", "shalamayne-r301-lower.png", "flip-top-bottom"),
-}
+STAGE = HERE/"devil2-staging"
+FOLDER = HERE/"faction-redraw/devil2"
+DEVIL = "d4bcae92"
+REFERENCES = {"left": ("horde", "6c1ea488", "doomhammer", "upper"),
+              "right": ("alliance", "247b0ca8", "shalamayne", "lower")}
 
 
-def image_bytes(data):
+def rgba(data):
     with Image.open(io.BytesIO(data)) as image:
         return image.convert("RGBA")
 
 
-def approved_image(path):
-    return image_bytes(native.old_bytes(path, APPROVED))
+def assembled(g, entries, joins, image_data, join_data):
+    top = g["surface_bounds"]["top"]
+    result = Image.new("RGBA", (g["screen"][0], g["surface_bounds"]["split"]-top))
+    for entry in entries:
+        x, y = native.ornament_position(entry, g)
+        im = rgba(image_data(entry["file"]))
+        result.alpha_composite(im.crop((0, 0, entry["width"], entry["height"])), (x, y-top))
+    for join in joins:
+        result.alpha_composite(rgba(join_data(join["file"])), (join["x"], join["y"]-top))
+    return result
 
 
-def alpha_difference(first, second):
-    if first.size != second.size:
-        return None
-    return int(np.count_nonzero(np.asarray(first)[:, :, 3] != np.asarray(second)[:, :, 3]))
+def world_box(mask, top):
+    y, x = np.nonzero(mask)
+    return [int(x.min()), top+int(y.min()), int(x.max())+1, top+int(y.max())+1] if x.size else None
 
 
-def support(geometry, side, entry, end, proposal=None):
-    width = int(geometry["desired_surround_outer"][0])
-    y = int(geometry["desired_surround_outer"][1])
-    height = geometry["surface_bounds"]["split"]-y
-    origin = 0 if side == "left" else geometry["screen"][0]-width
-    canvas = Image.new("RGBA", (width, height))
-    x0, y0 = native.ornament_position(entry, geometry)
-    canvas.alpha_composite(end.crop((0, 0, entry["width"], entry["height"])), (x0-origin, y0-y))
-    if proposal is not None:
-        canvas.alpha_composite(proposal, (entry["width"] if side == "left" else width-entry["width"]-proposal.width, 0))
-    return canvas
-
-
-def transparent_fraction(layer, geometry):
-    top = geometry["surface_bounds"]["top"]
-    end = geometry["ribbon"][1]-top
-    body = np.asarray(layer)[:end, :, 3]
-    mask = np.ones(body.shape, dtype=bool)
-    x1, y1, x2, y2 = map(int, geometry["desired_surround_outer"])
-    mask[max(0, y1-top):min(end, y2-top), x1:x2] = False
-    clear, total = int(np.count_nonzero(body[mask] == 0)), int(mask.sum())
-    return dict(transparent_pixels=clear, total_pixels=total, fraction=clear/total)
+def examine_preset(checks, preset, g, entries, baseline, approved_joins, registry, captures, fingerprints):
+    width = g["screen"][0]
+    top = g["surface_bounds"]["top"]
+    x1, y1, x2, y2 = map(int, g["desired_surround_outer"])
+    b = g["border"]
+    devil_root = native.APPEARANCE/"Themes/devil/Parts"/preset
+    before = assembled(g, baseline, approved_joins,
+                       lambda n: native.old_bytes(native.APPEARANCE/n, DEVIL),
+                       lambda n: native.old_bytes(HERE/"devil-redraw"/n, DEVIL))
+    actual = assembled(g, entries, native.proposal_records("devil2", preset, g, FOLDER),
+                       lambda n: (STAGE/n).read_bytes(), lambda n: (FOLDER/n).read_bytes())
+    # Reconstruct the approved plate and the continuous bottom edge on the full
+    # screen, independently of the staged end boxes and proposed join dimensions.
+    base = np.array(before)
+    placed, _, _ = native.runtime.runtime("devil", preset)
+    edge = min((p for p in placed if p["part"] == "surround_edge_bottom"), key=lambda p:p["x"])
+    tile = np.asarray(rgba(native.old_bytes(devil_root/"surround_edge_bottom.tga", DEVIL)))
+    for start, stop in ((0, x1+b), (x2-b, width)):
+        phase = (np.arange(start, stop)-int(edge["x"])) % g["part_sizes"]["edge"]
+        base[y2-b-top:y2-top, start:stop] = tile[:b, phase]
+    expected = Image.fromarray(base)
+    staged_rgba = np.asarray(actual)
+    records = registry["presets"][preset]
+    required = {side: [ref[2]] for side, ref in REFERENCES.items()}
+    assignment = {side: sorted(items) for side, items in records.items()}
+    checks.add(f"{preset}-shoulder-weapon-assignment", assignment == required, assignment, required)
+    files = sorted(p.name for p in FOLDER.glob(f"{preset}-*-mask-*.png"))
+    required_files = sorted(f"{preset}-{label}-mask-{side}.png"
+                            for side, (_, _, name, _) in REFERENCES.items() for label in (name, "weapon"))
+    checks.add(f"{preset}-weapon-mask-inventory", files == required_files, files, required_files)
+    observations = {}
+    for side, (theme, revision, name, half) in REFERENCES.items():
+        folder = HERE/"faction-redraw"/theme
+        source_file = folder/"round2-sources.json"
+        proof = next(r["weapon"] for r in json.loads(native.old_bytes(source_file, revision)) if r["preset"] == preset)
+        pos = proof["native_placements"][side]
+        donor_path = folder/f"{preset}-round2-weapon-{side}.png"
+        raw = native.old_bytes(donor_path, revision)
+        source = rgba(raw)
+        ox, oy = pos["mount_xy"]
+        ref = Image.new("RGBA", actual.size)
+        ref.alpha_composite(source, (ox, oy-top))
+        expected.alpha_composite(ref)
+        pixels = np.asarray(ref)
+        reference_mask = pixels[:, :, 3]
+        manifest = json.loads((HERE/"ornaments.json").read_bytes())["themes"][theme][preset]
+        donor_art = assembled(g, manifest, native.proposal_records(theme, preset, g, folder),
+                              lambda n: (native.APPEARANCE/n).read_bytes(), lambda n: (folder/n).read_bytes())
+        donor_replay = Image.new("RGBA", actual.size)
+        if theme == "horde":
+            base_path = folder/f"{preset}-round2-base-{side}.png"
+            donor_replay.alpha_composite(rgba(native.old_bytes(base_path, revision)), (ox, oy-top))
+        donor_replay.alpha_composite(ref)
+        occupied = reference_mask > 0
+        donor_diff = int(np.any(np.asarray(donor_art)[occupied] != np.asarray(donor_replay)[occupied], axis=1).sum())
+        rec = records[side][name]
+        expected_file = "doomhammer-upper.png" if side == "left" else "shalamayne-r301-lower.png"
+        source_path = HERE/"Codex/weapons"/expected_file
+        source_sha = native.digest(source_path.read_bytes())
+        registered_sha = (captures[name]["sha256"]["upper"] if side=="left"
+                          else captures[name]["r301"]["cutouts"]["lower"]["sha256"])
+        mask_path = FOLDER/f"{preset}-{name}-mask-{side}.png"
+        with Image.open(mask_path) as image:
+            mask = np.array(image.convert("L"))
+        with Image.open(FOLDER/f"{preset}-weapon-mask-{side}.png") as image:
+            union_ok = np.array_equal(mask, np.asarray(image.convert("L")))
+        for path in (donor_path, source_path, mask_path):
+            fingerprints[path.relative_to(native.ROOT).as_posix()] = native.digest(path.read_bytes())
+        alpha_delta = int(np.count_nonzero(mask != reference_mask))
+        opaque = reference_mask == 255
+        colour_diff = int(np.any(staged_rgba[opaque] != pixels[opaque], axis=1).sum())
+        outside = int(np.count_nonzero((reference_mask > 0) & (np.asarray(before)[:, :, 3] < 230)))
+        observation = dict(reference_theme=theme, reference_revision=revision, source=expected_file,
+                           reference_layer_sha256=native.digest(raw), source_sha256=source_sha, uniform_scale=pos["uniform_scale"],
+                           world_xy=pos["world_xy"], native_half_size=pos["native_half_size"], mask_origin=[0, top],
+                           reference_world_bounds_xyxy=world_box(reference_mask, top),
+                           staged_world_bounds_xyxy=world_box(mask, top), alpha_different_world_pixels=alpha_delta,
+                           occupied_world_pixels=int(occupied.sum()), opaque_weapon_pixels=int(opaque.sum()),
+                           different_pixels_in_shipped_faction_weapon=donor_diff,
+                           different_opaque_rgba_pixels=colour_diff, outside_devil_ornament_pixels=outside)
+        wx, wy = pos["world_xy"]
+        if side == "left":
+            w, h = pos["native_half_size"]
+            measured = hammer_band(actual.crop((wx, wy-top, wx+w, wy-top+h)), side)
+            landmarks = [wy+measured[0], wx+measured[2]]
+            observation.update(hammer_band_top_y_end_x=landmarks, surround_top_y_outer_x=[y1, x1])
+            contact_ok = landmarks == [y1, x1]
+        else:
+            solid = np.where(mask >= 200)[1]
+            hilt = int(solid.min()) if solid.size else None
+            occupied_columns = np.where(mask)[1]
+            tip = int(occupied_columns.max()) if occupied_columns.size else None
+            observation.update(alpha200_hilt_x=hilt, surround_outer_x=x2, visible_tip_x=tip)
+            contact_ok = hilt == x2 and (preset != "uhd" or tip == width-1)
+        pose_ok = (all(rec[k] == pos[k] for k in ("world_xy", "mount_xy", "native_half_size", "uniform_scale",
+                                                    "source_half", "transform", "cut_face_y"))
+                   and rec["reference_revision"] == revision and rec["reference_theme"] == theme
+                   and rec["reference_layer"] == donor_path.relative_to(native.ROOT).as_posix()
+                   and rec["source"] == expected_file and rec["source_half"] == half
+                   and rec["weapon_mask"] == mask_path.name and rec["mask_origin"] == [0, top])
+        checks.add(f"{preset}-{side}-{name}-faction-pixels",
+                   pose_ok and contact_ok and union_ok and donor_path.read_bytes() == raw
+                   and source_sha == rec["sha256"] == registered_sha and alpha_delta == colour_diff == donor_diff == 0,
+                   observation, "same screen coordinates, alpha, opaque RGB, transform, scale and landmarks as the approved faction")
+        observations[side] = observation
+    difference = np.any(staged_rgba != np.asarray(expected), axis=2)
+    expected_changes = np.any(np.asarray(expected) != base, axis=2)
+    actual_changes = np.any(staged_rgba != base, axis=2)
+    delta = int(difference.sum())
+    changed_coordinates = int(np.count_nonzero(actual_changes != expected_changes))
+    checks.add(f"{preset}-complete-staged-ornament-replay", delta == changed_coordinates == 0,
+               dict(compared_screen_pixels=int(difference.size), rgba_different_pixels=delta,
+                    changed_coordinate_differences=changed_coordinates, subopaque_pixels_included=True),
+               "every staged TGA and proposed join pixel equals the two approved native weapons over the approved Devil plate and rail")
+    return observations
 
 
 def extra_checks(checks, geometry, fingerprints):
-    manifest_path = HERE / "ornaments.json"
-    old_manifest = json.loads(native.old_bytes(manifest_path, APPROVED))["themes"]["devil"]
-    current_manifest = json.loads(manifest_path.read_text(encoding="utf-8"))["themes"]["devil2"]
-    capture_registry = HERE / "Codex/weapons/registration.json"
-    captures = json.loads(capture_registry.read_bytes())["weapons"]
-    capture_hashes = {"left": captures["doomhammer"]["sha256"]["upper"],
-                      "right": captures["shalamayne"]["r301"]["cutouts"]["lower"]["sha256"]}
-    fingerprints[capture_registry.relative_to(native.ROOT).as_posix()] = native.digest(capture_registry.read_bytes())
-    registration_path = FOLDER / "weapon-registration.json"
-    try:
-        registration = json.loads(registration_path.read_text(encoding="utf-8"))
-        fingerprints[registration_path.relative_to(native.ROOT).as_posix()] = native.digest(registration_path.read_bytes())
-        checks.add("weapon-registration-present", True, str(registration_path), "actual native weapon registration record")
-    except (OSError, ValueError) as error:
-        registration = {}
-        checks.add("weapon-registration-present", False, str(error), "actual native weapon registration record")
-    parts_count, raw_equal_approved, raw_equal_shipped = 0, 0, 0
-    result = dict(approved_revision=APPROVED, layout_theme="devil", registered=False, presets={})
-    table = native.runtime.hud_parts.load_parts()
-    for preset in native.PRESETS:
-        try:
-            v = geometry[preset]
-            base_images = {}
-            for name in table["required"]:
-                stage_path = STAGE / f"Themes/devil2/Parts/{preset}/{name}.tga"
-                base_path = native.APPEARANCE / f"Themes/devil/Parts/{preset}/{name}.tga"
-                current, approved, shipped = stage_path.read_bytes(), native.old_bytes(base_path, APPROVED), base_path.read_bytes()
-                equal_approved, equal_shipped = current == approved, current == shipped
-                parts_count += 1
-                raw_equal_approved += int(equal_approved)
-                raw_equal_shipped += int(equal_shipped)
-                checks.add(f"{preset}-part-raw-bytes-{name}", equal_approved and equal_shipped,
-                           dict(staged_sha256=native.digest(current), approved_sha256=native.digest(approved), shipped_sha256=native.digest(shipped),
-                                equals_approved=equal_approved, equals_shipped=equal_shipped), dict(approved_revision=APPROVED, shipped_theme="devil", identical=True))
-                base_images[name] = image_bytes(approved)
-            placed, _, _ = native.runtime.runtime("devil", preset)
-            top = v["surface_bounds"]["top"]
-            base_layer = native.compose(placed, base_images, (v["screen"][0], v["screen"][1]-top), top)
-            base_entries = {entry["anchor"]: entry for entry in old_manifest[preset]}
-            stage_entries = {entry["anchor"]: entry for entry in current_manifest[preset]}
-            checks.add(f"{preset}-approved-anchor-set", set(stage_entries) == set(base_entries), sorted(stage_entries), sorted(base_entries))
-            supports = {}
-            for side in ("left", "right"):
-                anchor = "end_"+side
-                before_entry, entry = base_entries[anchor], stage_entries[anchor]
-                before_path = native.APPEARANCE / before_entry["file"]
-                stage_path = STAGE / entry["file"]
-                before, current = approved_image(before_path), image_bytes(stage_path.read_bytes())
-                shipped = image_bytes(before_path.read_bytes())
-                differences = alpha_difference(current, before), alpha_difference(current, shipped)
-                positions = {key: entry[key] for key in ("width", "height", "canvas", "offset")}
-                expected = {key: before_entry[key] for key in positions}
-                if preset=="fhd":
-                    expected["width"] += v["border"]
-                    expected["canvas"] = [1 << (expected["width"]-1).bit_length(), expected["canvas"][1]]
-                    expected["offset"] = [expected["offset"][0]-(v["border"] if side=="right" else 0),expected["offset"][1]]
-                checks.add(f"{preset}-end-native-registration-{side}", positions == expected,
-                           dict(approved_different_pixels=differences[0], shipped_different_pixels=differences[1], placement=positions),
-                           dict(placement=expected, approved_revision=APPROVED, alpha_changes_checked_by_source_replay=True))
-                x, y = native.ornament_position(before_entry, v)
-                base_layer.alpha_composite(before.crop((0, 0, before_entry["width"], before_entry["height"])), (x, y-top))
-                before_proposal = current_proposal = None
-                if preset != "fhd":
-                    name = f"{preset}-proposal-join-{side}.png"
-                    base_path = HERE / "devil-redraw" / name
-                    path = FOLDER / name
-                    before_proposal = approved_image(base_path)
-                    current_proposal = image_bytes(path.read_bytes())
-                    shipped_proposal = image_bytes(base_path.read_bytes())
-                    differences = alpha_difference(current_proposal, before_proposal), alpha_difference(current_proposal, shipped_proposal)
-                    new_size = (before_proposal.width+v["border"], before_proposal.height)
-                    checks.add(f"{preset}-join-native-registration-{side}", current_proposal.size==new_size and before_proposal.size==shipped_proposal.size,
-                               dict(approved_different_pixels=differences[0], shipped_different_pixels=differences[1]),
-                               dict(native_size=list(new_size), approved_revision=APPROVED, alpha_changes_checked_by_source_replay=True))
-                    px = native.END_WIDTH[preset] if side == "left" else int(v["desired_surround_outer"][2])
-                    base_layer.alpha_composite(before_proposal, (px, int(v["desired_surround_outer"][1])-top))
-                supports[side] = (support(v, side, before_entry, before, before_proposal), support(v, side, entry, current, current_proposal))
-            baseline_body = transparent_fraction(base_layer, v)
-            staged_body = next(row["observed"] for row in checks.rows if row["check"] == preset+"-upper-body-transparent")
-            checks.add(f"{preset}-upper-body-at-least-approved", staged_body["fraction"] >= baseline_body["fraction"],
-                       dict(staged=staged_body, approved=baseline_body, fraction_change=staged_body["fraction"]-baseline_body["fraction"]),
-                       dict(approved_revision=APPROVED, minimum_fraction=baseline_body["fraction"]))
-            records = registration["presets"][preset]
-            assigned = {side: sorted(items) for side, items in records.items()}
-            required = {side: [weapon[0]] for side, weapon in SHOULDERS.items()}
-            checks.add(f"{preset}-shoulder-weapon-assignment", assigned == required, assigned, required)
-            mask_files = sorted(path.name for path in FOLDER.glob(f"{preset}-*-mask-*.png"))
-            expected_files = sorted(f"{preset}-{label}-mask-{side}.png"
-                                    for side, (name, _, _) in SHOULDERS.items() for label in (name, "weapon"))
-            checks.add(f"{preset}-weapon-mask-inventory", mask_files == expected_files, mask_files, expected_files)
-            weapons = {}
-            for side, (before, current) in supports.items():
-                name, filename, transform = SHOULDERS[side]
-                facts = records[side][name]
-                left = side == "left"
-                width, height = before.size
-                x1, y1, x2, y2 = map(int, v["desired_surround_outer"])
-                ox = 0 if left else x2
-                support_alpha = np.asarray(base_layer.crop((ox,y1-top,ox+width,y1-top+height)))[:,:,3]
-                approved_with_rail = extend(before, (ox, y1), v, base_images["surround_edge_bottom"])
-                source_path = capture_registry.parent / filename
-                raw = source_path.read_bytes()
-                source = image_bytes(raw)
-                if not left:
-                    source = source.transpose(Image.Transpose.FLIP_TOP_BOTTOM)
-                scale = facts["uniform_scale"]
-                dims = tuple(round(n*scale) for n in source.size)
-                fitted = source.resize(dims, Image.Resampling.LANCZOS)
-                dx, dy = facts["world_local_xy"]
-                original = Image.new("RGBA", before.size)
-                original.alpha_composite(fitted, (dx,dy))
-                mask = np.asarray(original)[:,:,3]
-                occupied = mask > 0
-                mask_path = FOLDER / f"{preset}-{name}-mask-{side}.png"
-                with Image.open(mask_path) as m:
-                    mask_ok = np.array_equal(mask, np.asarray(m.convert("L")))
-                source_digest = native.digest(raw)
-                fingerprints[source_path.relative_to(native.ROOT).as_posix()] = source_digest
-                fingerprints[mask_path.relative_to(native.ROOT).as_posix()] = native.digest(mask_path.read_bytes())
-                rows, cols = np.nonzero(np.asarray(fitted)[:,:,3])
-                world_x, world_y = ox+dx+cols, y1+dy+rows
-                overlap = int(np.count_nonzero((world_x>=x1) & (world_x<x2) & (world_y>=y1) & (world_y<y2)))
-                outside = int(np.count_nonzero(occupied & (support_alpha<230)))
-                clipped = len(cols)-int(np.count_nonzero(occupied))
-                x = facts["sample_x"]
-                a, b = facts["sample_rows"]
-                thickness = int(np.count_nonzero(mask[a:b,x]>=128))
-                edge = np.nonzero(occupied)[1]
-                gap = width-1-int(edge.max()) if left else int(edge.min())
-                rec = dict(source=filename, transform=transform, sha256=source_digest, native_size=list(dims),
-                           uniform_scale=scale, measured_thickness=thickness, thickness_range=WIDTHS[preset],
-                           surround_overlap_pixels=overlap, outside_approved_shoulder_pixels=outside,
-                           clipped_weapon_pixels=clipped, inner_tip_gap_px=gap)
-                ok = (source_digest == facts["sha256"] == capture_hashes[side] and list(dims) == facts["native_half_size"]
-                      and facts["source_half"] == ("upper" if left else "lower") and facts["source"] == filename
-                      and facts["transform"] == transform and facts["weapon_mask"] == mask_path.name and mask_ok
-                      and WIDTHS[preset][0] <= thickness <= WIDTHS[preset][1] and thickness == b-a == facts["measured_thickness"]
-                      and overlap == outside == clipped == gap == 0)
-                checks.add(f"{preset}-{side}-{name}-inlay", ok, rec,
-                           "intact registered half at the inner edge, inside the painted Devil shoulder and outside the surround")
-                expected = Image.alpha_composite(approved_with_rail, original)
-                different = int(np.count_nonzero(np.any(np.asarray(expected)!=np.asarray(current),axis=2)))
-                different_outside = int(np.count_nonzero(np.any(np.asarray(approved_with_rail)!=np.asarray(current),axis=2)&~occupied))
-                visible = support_alpha>30
-                with Image.open(FOLDER/f"{preset}-weapon-mask-{side}.png") as union:
-                    union_ok = np.array_equal(np.asarray(union.convert("L")), mask)
-                unchanged = float(np.count_nonzero(visible & ~occupied)/np.count_nonzero(visible))
-                checks.add(f"{preset}-{side}-complete-inlay-pixels",different==different_outside==0 and union_ok,
-                           dict(rgba_different_from_replayed_sources=different,changed_outside_inlays=different_outside,
-                                approved_visible_fraction_outside_inlays=unchanged),
-                           "end TGA and joins exactly reproduce the approved shoulder, its extended bottom edge and its one assigned capture")
-                weapons[side] = {name: rec}
-            result["presets"][preset] = dict(approved_body=baseline_body, staged_body=staged_body, weapons=weapons)
-        except (OSError, ValueError, KeyError, StopIteration, ZeroDivisionError) as error:
-            checks.add(f"{preset}-devil2-special-measurement-completed", False,
-                       dict(error_type=type(error).__name__, message=str(error)), "all original-byte, alpha, body and weapon measurements completed")
-    checks.add("devil2-48-parts-identical", parts_count == raw_equal_approved == raw_equal_shipped == 48,
-               dict(measured=parts_count, equal_approved=raw_equal_approved, equal_shipped=raw_equal_shipped),
-               dict(files=48, approved_revision=APPROVED, shipped_theme="devil", raw_bytes_identical=True))
-    return result
+    manifest = HERE/"ornaments.json"
+    previous = json.loads(native.old_bytes(manifest, DEVIL))["themes"]["devil"]
+    entries = json.loads(manifest.read_bytes())["themes"]["devil2"]
+    registry_path = FOLDER/"weapon-registration.json"
+    registry = json.loads(registry_path.read_bytes())
+    captures_path = HERE/"Codex/weapons/registration.json"
+    captures = json.loads(captures_path.read_bytes())["weapons"]
+    for path in (registry_path, captures_path):
+        fingerprints[path.relative_to(native.ROOT).as_posix()] = native.digest(path.read_bytes())
+    joins = json.loads(native.old_bytes(HERE/"devil-redraw/sources.json", DEVIL))
+    result, measured, equal_bytes = {}, 0, 0
+    names = native.runtime.hud_parts.load_parts()["required"]
+    for preset, g in geometry.items():
+        for name in names:
+            part = Path(preset)/(name+".tga")
+            shipped_path = native.APPEARANCE/"Themes/devil/Parts"/part
+            raw = (STAGE/"Themes/devil2/Parts"/part).read_bytes()
+            shipped, approved = shipped_path.read_bytes(), native.old_bytes(shipped_path, DEVIL)
+            same = raw == shipped == approved
+            measured += 1
+            equal_bytes += int(same)
+            checks.add(f"{preset}-part-raw-bytes-{name}", same and native.digest(raw)==registry["staged_parts"][part.as_posix()],
+                       dict(staged_sha256=native.digest(raw), approved_sha256=native.digest(approved), shipped_sha256=native.digest(shipped)),
+                       "all bytes identical to both the shipped and approved Devil part")
+        result[preset] = examine_preset(checks, preset, g, entries[preset], previous[preset],
+                                         next(r["proposals"] for r in joins if r["preset"] == preset),
+                                         registry, captures, fingerprints)
+    checks.add("devil2-48-parts-identical", measured == equal_bytes == 48,
+               dict(measured=measured, equal_approved_and_shipped=equal_bytes), "48 byte-identical Parts")
+    return dict(approved_revision=DEVIL, presets=result)
 
 
 def run(output=None):
@@ -229,13 +196,7 @@ def run(output=None):
                       artifact_dir=FOLDER, additional_checks=extra_checks)
 
 
-def main():
+if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, metavar="FILE")
-    args = parser.parse_args()
-    report = run(args.output)
-    return 1 if report["failed"] else 0
-
-
-if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(1 if run(parser.parse_args().output)["failed"] else 0)
