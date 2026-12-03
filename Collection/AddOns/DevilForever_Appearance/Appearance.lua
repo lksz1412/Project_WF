@@ -103,7 +103,10 @@ local function applyFrame(def)
     frame:Show()
     return
   end
-  local flatChat = Core.Theme:GetSet() == "devil" and (def[1] == "chat1" or def[1] == "chat2" or def[1] == "chat3")
+  -- The devil family (devil and its variants) draws the chat panels flat.
+  local active, composition = Core.Theme:GetSet(), DevilForever_Composition
+  local family = composition and composition.GetFamily and composition:GetFamily(active) or active
+  local flatChat = family == "devil" and (def[1] == "chat1" or def[1] == "chat2" or def[1] == "chat3")
   frame.fill:SetTexture(flatChat and "Interface\\Buttons\\WHITE8X8" or Core.Theme:Get(def[3]))
   frame.fill:Show()
   local color = values.color

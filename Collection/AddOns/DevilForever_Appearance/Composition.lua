@@ -20,7 +20,6 @@ local lips = {
   skyborne = {fhd = {83, 1956, 149, 239}, qhd = {206, 1835, 148, 240}, uhd = {252, 1787.5, 147, 241}},
   ["skyborne-horde"] = {fhd = {137, 1829.25, 148, 235}, qhd = {254, 1724.75, 147, 235}, uhd = {294.75, 1689.5, 147, 236}},
   tauren = {fhd = {136, 1897, 154, 229}, qhd = {253, 1784, 153, 228}, uhd = {293, 1739, 153, 230}},
-  troll = {fhd = {82, 1952, 154, 244}, qhd = {206, 1832, 153, 243}, uhd = {251.25, 1786, 154, 244}},
   undead = {fhd = {75.25, 1970, 149, 237}, qhd = {198, 1856.0, 148, 236}, uhd = {245, 1802.0, 148, 238}},
 }
 
@@ -74,14 +73,14 @@ local THEME_EXTENSIONS = {}
 
 local PARTS_SHIPPED = {}
 local PART_THEMES = {"devil", "alliance", "horde", "human", "dwarf", "gnome", "nightelf", "orc",
-  "tauren", "troll", "undead", "skyborne", "skyborne-horde"}
+  "tauren", "undead", "skyborne", "skyborne-horde", "devil2"}
 for _, theme in ipairs(PART_THEMES) do
   PARTS_SHIPPED[theme] = {}
   local extension = THEME_EXTENSIONS[theme]
   for preset in pairs(PART_SIZES) do
     local names = {}
     for _, name in ipairs(REQUIRED_PARTS) do names[#names + 1] = name end
-    if theme ~= "devil" then names[#names + 1] = "deck_crest" end
+    if theme ~= "devil" and theme ~= "devil2" then names[#names + 1] = "deck_crest" end
     for _, name in ipairs(extension and extension.parts or {}) do names[#names + 1] = name end
     PARTS_SHIPPED[theme][preset] = names
   end
@@ -141,17 +140,18 @@ Composition.parts = {sizes = PART_SIZES, shapes = PART_SHAPES, required = REQUIR
 
 -- B. Layout geometry -------------------------------------------------------
 
+-- A crest entry of family "devil" (no crest texture) is a devil variant: devil tokens and surfaces.
 function Composition:GetFamily(name)
   if families[name] then return name end
   local crest = DevilForever_ChatCrests and DevilForever_ChatCrests[name]
-  if type(crest) == "table" and (crest.family == "horde" or crest.family == "alliance") then return crest.family end
+  if type(crest) == "table" and families[crest.family] then return crest.family end
 end
 
 function Composition:RegisterCrestThemes()
   for id, crest in pairs(DevilForever_ChatCrests or {}) do
     if type(id) == "string" and not families[id] and type(crest) == "table"
-        and type(crest.texture) == "string" and crest.texture ~= ""
-        and (crest.family == "horde" or crest.family == "alliance") then
+        and ((type(crest.texture) == "string" and crest.texture ~= ""
+          and (crest.family == "horde" or crest.family == "alliance")) or crest.family == "devil") then
       local values = {}
       for _, token in ipairs(Core.Theme:ListTokens()) do values[token] = Core.Theme:GetFromSet(crest.family, token) end
       Core.Theme:RegisterSet(id, values)
@@ -227,12 +227,14 @@ function Composition:GetPlan()
     if type(crest) ~= "table" or type(crest.composition) ~= "string" then return end
     path = crest.composition .. preset
   end
-  local reviewed = active ~= "devil"
+  -- A devil variant reads the devil surfaces, so it takes the devil deck, lips and slicing.
+  local look = family == "devil" and "devil" or active
+  local reviewed = look ~= "devil"
   local deck = path .. (reviewed and "_deck_reviewed.tga" or "_deck.tga")
   if not known(path .. "_top.tga") or not known(deck) then return end
   local x, y, wide, tall = bounds.upper.x, bounds.upper.y, bounds.upper.width, bounds.upper.height
   local xs, ys = {0, x, x + wide, width}, {top, y, y + tall, split}
-  local lip = lips[active] and lips[active][preset]
+  local lip = lips[look] and lips[look][preset]
   if not lip then return end
   local us = {0, lip[1] / 2048, lip[2] / 2048, 1}
   local vs = {0, lip[3] / 256, lip[4] / 256, 1}
@@ -240,7 +242,7 @@ function Composition:GetPlan()
   for row = 1, 3 do
     for column = 1, 3 do
       local u1, u2 = us[column], us[column + 1]
-      if families[active] and column == 2 then u1 = 0.5 end
+      if families[look] and column == 2 then u1 = 0.5 end
       pieces[#pieces + 1] = {x = xs[column], y = ys[row], width = xs[column + 1] - xs[column],
         height = ys[row + 1] - ys[row], coords = {u1, u2, vs[row], vs[row + 1]}}
     end

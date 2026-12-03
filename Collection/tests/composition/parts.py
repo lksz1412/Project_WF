@@ -516,8 +516,8 @@ def orc_studs_center_on_horizontal_rail_intersections():
 def surround_is_bar_rectangle_plus_even_margin():
     for preset in PRESETS:
         lua = session()
-        ship(lua, "troll", preset, part_names(lua))
-        apply(lua, "troll", preset)
+        ship(lua, "nightelf", preset, part_names(lua))
+        apply(lua, "nightelf", preset)
         comp = lua.globals().DevilForever_Composition
         sizes = comp.parts.sizes[preset]
         margin = sizes.gap + sizes.border
@@ -541,8 +541,8 @@ def surround_is_bar_rectangle_plus_even_margin():
             rect["x1"] += index * 200
             rect["x2"] += index * 200
         lua2 = session()
-        ship(lua2, "troll", preset, part_names(lua2))
-        apply(lua2, "troll", preset, bars=apart)
+        ship(lua2, "nightelf", preset, part_names(lua2))
+        apply(lua2, "nightelf", preset, bars=apart)
         groups = lua2.globals().DevilForever_Composition.surroundPlan.groups
         got = [(groups[i].outer.x1, groups[i].outer.y1, groups[i].outer.x2, groups[i].outer.y2) for i in range(1, len(groups) + 1)]
         want = [(b[0] - margin, b[1] - margin, b[2] + margin, b[3] + margin) for b in map(bar_rect, apart)]
@@ -705,7 +705,7 @@ def production_registration_uses_all_shipped_parts_and_corner_crests():
             placed = visible_parts(lua)
             eq(all(p["part"] in part_names(lua) for p in placed), True, "known part names")
             crests = [p for p in placed if p["part"] == "deck_crest"]
-            eq(len(crests), int(theme != "devil"), "%s crest count" % theme)
+            eq(len(crests), int(theme not in ("devil", "devil2")), "%s crest count" % theme)
             if crests:
                 c, chat = crests[0], GEOMETRY[preset]["items"]["chat3"]
                 border = comp.parts.sizes[preset].border

@@ -31,11 +31,13 @@ import sys
 from PIL import Image, ImageDraw
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from build import RETIRED_THEMES  # noqa: E402  (retired themes are not shipped and not checked)
 ADDONS = os.path.join(REPO, "Collection", "AddOns")
 APPEARANCE = os.path.join(ADDONS, "DevilForever_Appearance")
 COMPOSITION = os.path.join(APPEARANCE, "Composition.lua")
-THEMES = ("devil", "alliance", "horde", "human", "dwarf", "gnome", "nightelf", "orc", "tauren", "troll",
-          "undead", "skyborne", "skyborne-horde")
+THEMES = ("devil", "alliance", "horde", "human", "dwarf", "gnome", "nightelf", "orc", "tauren",
+          "undead", "skyborne", "skyborne-horde", "devil2")
 PRESETS = ("fhd", "qhd", "uhd")
 
 # Seam check: mean absolute RGBA difference between the first and last line of a strip may be at
@@ -203,6 +205,8 @@ def check(root, parts, compare_shipped):
     required, known = set(parts["required"]), set(parts["required"]) | set(parts["optional"])
     files = 0
     for theme in sorted(os.listdir(themes_dir)) if os.path.isdir(themes_dir) else []:
+        if theme in RETIRED_THEMES:
+            continue
         for preset in PRESETS:
             folder = os.path.join(themes_dir, theme, "Parts", preset)
             if not os.path.isdir(folder):

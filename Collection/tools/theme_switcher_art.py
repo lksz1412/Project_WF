@@ -8,7 +8,7 @@ Usage:
 Input: ``Collection/codex-briefs/assets/26-theme-switcher/Allura-Regular.ttf``
 (sha256 checked; the tool stops when it differs) and ``OFL.txt`` next to it.
 Output: ``Collection/AddOns/DevilForever_Skin_StatusStrip/Media/ThemeSwitcher/``
-``<fhd|qhd|uhd>/name_<theme id>.tga`` (13 per preset),
+``<fhd|qhd|uhd>/name_<theme id>.tga`` (14 per preset; build.py leaves the retired themes' names out of the release),
 ``<fhd|qhd|uhd>/arrow_<prev|next>_<normal|hover|pushed|disabled>.tga`` (8 per preset)
 and ``LICENSE-OFL.txt`` (copy of OFL.txt). The font file itself is not copied.
 
@@ -36,12 +36,13 @@ OFL_PATH = os.path.join(ASSETS, "OFL.txt")
 OUT_ROOT = os.path.join(REPO, "Collection", "AddOns", "DevilForever_Skin_StatusStrip", "Media", "ThemeSwitcher")
 LICENSE_NAME = "LICENSE-OFL.txt"
 
-# Theme ids and English labels in Theme.lua CHOICES order.
+# Theme ids and English labels in Theme.lua CHOICES order; troll (retired, kept on disk) after tauren
+# as before, so every name keeps its bytes.
 THEMES = [
     ("devil", "Devil"), ("alliance", "Alliance"), ("horde", "Horde"), ("human", "Human"),
     ("dwarf", "Dwarf"), ("gnome", "Gnome"), ("nightelf", "Night Elf"), ("orc", "Orc"),
     ("tauren", "Tauren"), ("troll", "Troll"), ("undead", "Undead"),
-    ("skyborne", "Skyborne (Alliance)"), ("skyborne-horde", "Skyborne (Horde)"),
+    ("skyborne", "Skyborne (Alliance)"), ("skyborne-horde", "Skyborne (Horde)"), ("devil2", "Devil 2"),
 ]
 # Layout version names of the version switcher (New = V2, Old = V1), drawn like the theme names.
 SIDES = ["prev", "next"]

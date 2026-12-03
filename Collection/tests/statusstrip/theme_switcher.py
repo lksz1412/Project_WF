@@ -9,7 +9,12 @@ ROOT=Path(__file__).resolve().parents[3]
 A=ROOT/'Collection/AddOns'
 C=runpy.run_path(str(ROOT/'Collection/tests/core/run.py'),run_name='core_harness')
 S=runpy.run_path(str(ROOT/'Collection/tests/statusstrip/run.py'),run_name='strip_harness')
-ORDER=['devil','alliance','horde','human','dwarf','gnome','nightelf','orc','tauren','troll','undead','skyborne','skyborne-horde']
+ORDER=['devil','alliance','horde','human','dwarf','gnome','nightelf','orc','tauren','undead','skyborne','skyborne-horde','devil2']
+import sys
+sys.path.insert(0,str(ROOT/'Collection/tools'))
+import build
+# name images of retired themes stay on disk; the build leaves them out of the release
+RETIRED=['name_'+t for t in build.RETIRED_THEMES]
 UI=r"""
 local R=getmetatable(UIParent)
 function R:SetSize(w,h) self.width,self.height=w,h end
@@ -212,8 +217,8 @@ def tga(path):
 
 for preset,(name_canvas,name_area,arrow_canvas,bar,_font,_screen) in ART.items():
     on_disk=sorted(p.stem for p in (MEDIA/preset).iterdir())
-    assert on_disk==sorted(FILES),(preset,on_disk)
-    for stem in FILES:
+    assert on_disk==sorted(FILES+RETIRED),(preset,on_disk)
+    for stem in FILES+RETIRED:
         head,w,h,pixels,footer=tga(MEDIA/preset/(stem+'.tga'))
         canvas,area=(name_canvas,name_area) if stem.startswith('name_') else (arrow_canvas,(bar,bar))
         assert head==(0,0,2,0,0,0,0,0,w,h,32,8) and (w,h)==canvas,(preset,stem,head)
@@ -234,10 +239,14 @@ print('PASS %d TGA (canvas, type 2, 32 bpp, 8 alpha bits, footer, transparent ou
 block=re.search(r'local SHIPPED = \{(.*?)\n\}',LUA_TEXT,re.S).group(1)
 table={m.group(1):re.findall(r'"([^"]+)"',m.group(2)) for m in re.finditer(r'(\w+) = \{(.*?)\}',block,re.S)}
 assert set(table)==set(ART),table.keys()
+kept,excluded=build.runtime_files('DevilForever_Skin_StatusStrip',str(SKIN))
 for preset,names in table.items():
-    assert len(names)==len(set(names)) and sorted(names)==sorted(p.stem for p in (MEDIA/preset).iterdir()),preset
+    released=sorted(rel.rsplit('/',1)[1][:-4] for rel,_ in kept if rel.startswith('Media/ThemeSwitcher/%s/'%preset))
+    assert len(names)==len(set(names)) and sorted(names)==released,(preset,names,released)
+    assert sorted(rel for rel,_ in excluded if rel.startswith('Media/ThemeSwitcher/%s/'%preset))==\
+        ['Media/ThemeSwitcher/%s/%s.tga'%(preset,stem) for stem in sorted(RETIRED)],preset
 assert not re.search(r'OnUpdate|C_Timer|NewTicker|NewTimer',LUA_TEXT)
-print('PASS Lua shipped-file table equals the files on disk; no OnUpdate/C_Timer/ticker in ThemeSwitcher.lua')
+print('PASS Lua shipped-file table equals the released files (retired names left out by the build); no OnUpdate/C_Timer/ticker in ThemeSwitcher.lua')
 
 def art(s):
     p=s.g.DevilForever_StatusStripThemes;slot,text,left,right=items(p)

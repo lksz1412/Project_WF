@@ -22,14 +22,18 @@ Core.Theme = Theme
 
 Theme.BASE_SET = "devil"
 Theme.version = 0
+-- Built-in sets no longer offered (the release leaves their files out): a saved one is replaced by
+-- the base set at login, saved once and logged once.
+Theme.RETIRED = {troll = true}
 
 local LABEL_INDEX = GetLocale and GetLocale() == "koKR" and 2 or 3
 local CHOICES = {
   {"devil", "데빌", "Devil"}, {"alliance", "얼라", "Alliance"}, {"horde", "호드", "Horde"},
   {"human", "인간", "Human"}, {"dwarf", "드워프", "Dwarf"}, {"gnome", "노움", "Gnome"},
   {"nightelf", "나이트 엘프", "Night Elf"}, {"orc", "오크", "Orc"}, {"tauren", "타우렌", "Tauren"},
-  {"troll", "트롤", "Troll"}, {"undead", "언데드", "Undead"},
+  {"undead", "언데드", "Undead"},
   {"skyborne", "스카이본(얼라)", "Skyborne (Alliance)"}, {"skyborne-horde", "스카이본(호드)", "Skyborne (Horde)"},
+  {"devil2", "데빌2", "Devil 2"},
 }
 
 -- Token names of the base set. Kinds: color = {r, g, b, a} (0..1),
@@ -237,10 +241,16 @@ end)
 
 -- The saved active set is restored at PLAYER_LOGIN, after every addon file
 -- (and so every RegisterSet call made at load time) has run. A saved name that
--- no addon registered leaves the base set active.
+-- no addon registered leaves the base set active; a saved retired set is
+-- replaced by the base set in the saved choice too.
 Core:On("PLAYER_LOGIN", function()
   local saved = Core.ready and Core:DBTable("theme").active
   if type(saved) ~= "string" or saved == activeName then return end
+  if Theme.RETIRED[saved] and not sets[saved] then
+    Core:DBTable("theme").active = Theme.BASE_SET
+    Core:Log("info", "Theme", "saved set " .. saved .. " is retired; base set " .. Theme.BASE_SET .. " saved")
+    return
+  end
   if not sets[saved] then
     Core:Log("skip", "Theme", "saved set " .. saved .. " is not registered; base set kept")
     return
