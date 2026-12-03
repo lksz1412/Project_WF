@@ -74,13 +74,13 @@
     "native": {
       "command": "C:\\Users\\lksz1\\AppData\\Local\\Programs\\Python\\Python312\\python.exe -B -X utf8 References\\codex-appearance\\29-theme-decoration\\tools\\devil2_redraw_verify.py",
       "exit_code": 0,
-      "output": "devil2 fhd deck_fill alpha_min=255 white_text_contrast_p95=14.94 PASS\ndevil2 fhd deck_cap_left alpha_min=255 white_text_contrast_p95=14.86 PASS\ndevil2 fhd deck_cap_right alpha_min=255 white_text_contrast_p95=14.94 PASS\ndevil2 fhd composited_status_rect 1920x22 alpha_min=255 PASS\ndevil2 qhd deck_fill alpha_min=255 white_text_contrast_p95=15.27 PASS\ndevil2 qhd deck_cap_left alpha_min=255 white_text_contrast_p95=15.27 PASS\ndevil2 qhd deck_cap_right alpha_min=255 white_text_contrast_p95=15.27 PASS\ndevil2 qhd composited_status_rect 2560x24 alpha_min=255 PASS\ndevil2 uhd deck_fill alpha_min=255 white_text_contrast_p95=14.58 PASS\ndevil2 uhd deck_cap_left alpha_min=255 white_text_contrast_p95=14.56 PASS\ndevil2 uhd deck_cap_right alpha_min=255 white_text_contrast_p95=14.70 PASS\ndevil2 uhd composited_status_rect 3840x28 alpha_min=255 PASS\nRESULT PASS\ndevil2 redraw checks=728 passed=728 failed=0 actual_Lua_Apply=True game_observed=False\nRESULT PASS",
+      "output": "devil2 fhd deck_fill alpha_min=255 white_text_contrast_p95=14.94 PASS\ndevil2 fhd deck_cap_left alpha_min=255 white_text_contrast_p95=14.86 PASS\ndevil2 fhd deck_cap_right alpha_min=255 white_text_contrast_p95=14.94 PASS\ndevil2 fhd composited_status_rect 1920x22 alpha_min=255 PASS\ndevil2 qhd deck_fill alpha_min=255 white_text_contrast_p95=15.27 PASS\ndevil2 qhd deck_cap_left alpha_min=255 white_text_contrast_p95=15.27 PASS\ndevil2 qhd deck_cap_right alpha_min=255 white_text_contrast_p95=15.27 PASS\ndevil2 qhd composited_status_rect 2560x24 alpha_min=255 PASS\ndevil2 uhd deck_fill alpha_min=255 white_text_contrast_p95=14.58 PASS\ndevil2 uhd deck_cap_left alpha_min=255 white_text_contrast_p95=14.56 PASS\ndevil2 uhd deck_cap_right alpha_min=255 white_text_contrast_p95=14.70 PASS\ndevil2 uhd composited_status_rect 3840x28 alpha_min=255 PASS\nRESULT PASS\ndevil2 redraw checks=708 passed=708 failed=0 actual_Lua_Apply=True game_observed=False\nRESULT PASS",
       "stderr": "",
       "pass": true
     }
   },
   "parts_test_environment": {
-    "scratch": "D:\\Projects\\Project_WF\\_local_only\\rf27\\work\\devil2-r305-20261203\\devil2-test-scratch",
+    "scratch": "D:\\Projects\\Project_WF\\_local_only\\rf27\\work\\frame-r306-r310-20261203\\devil2-test-scratch",
     "note": "Only temporary directory allocation uses the workspace's inherited Windows permissions."
   }
 }

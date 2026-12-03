@@ -1,5 +1,5 @@
 {
-  "active_set": "review-round-2-captured-weapons",
+  "active_set": "r306-faction-placements",
   "review-round-1": {
     "method": "ImageGen sketch-to-render, one original transparent atlas per preset",
     "geometry_revision": "9313a13a",
@@ -110,5 +110,12 @@
     "right": "lower, flipped vertically",
     "scale": "uniform",
     "replay": "faction-redraw/devil2/weapon-registration.json"
+  },
+  "r306-faction-placements": {
+    "plate_revision": "d4bcae92",
+    "left": "Doomhammer from the approved Horde left mount at 6c1ea488.",
+    "right": "Levelled lower Shalamayne from the approved Alliance right mount at 247b0ca8.",
+    "method": "Composite each preset's captured weapon pixels over the Devil plate at their registered screen coordinates and cut the native ends and joins from the result.",
+    "placement_record": "../../../faction-redraw/devil2/weapon-registration.json"
   }
 }
