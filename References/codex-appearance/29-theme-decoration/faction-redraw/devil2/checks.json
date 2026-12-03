@@ -2507,23 +2507,23 @@
       "passed": true,
       "observed": {
         "actual_canvas": [
-          64,
+          128,
           64
         ],
         "manifest_canvas": [
-          64,
+          128,
           64
         ],
         "drawn": [
-          61,
+          95,
           64
         ],
-        "x": 1859,
+        "x": 1825,
         "y": 796
       },
       "specification": {
         "canvas": [
-          64,
+          128,
           64
         ],
         "resampling": false
@@ -2539,13 +2539,13 @@
       "check": "fhd-ornament-box-end_right",
       "passed": true,
       "observed": [
-        1859,
+        1825,
         796,
         1920,
         860
       ],
       "specification": [
-        1760,
+        1811,
         736,
         1920,
         878
@@ -2559,6 +2559,25 @@
         "end_right"
       ],
       "specification": "unique anchors including end_left and end_right"
+    },
+    {
+      "check": "fhd-proposal-native-right",
+      "passed": true,
+      "observed": {
+        "size": [
+          6,
+          6
+        ],
+        "x": 1859,
+        "y": 850
+      },
+      "specification": {
+        "size": [
+          6,
+          6
+        ],
+        "resampling": false
+      }
     },
     {
       "check": "fhd-surround-contact-left",
@@ -2660,7 +2679,8 @@
         "registered_rail_replacement": 72,
         "raw_coverage_by_source": {
           "end_left": 36,
-          "end_right": 36,
+          "end_right": 536,
+          "fhd-proposal-join-right.png": 36,
           "band_cap_left-custom-outside-baseline-rails": 0,
           "band_cap_right-custom-outside-baseline-rails": 0
         }
@@ -2684,6 +2704,7 @@
         "raw_coverage_by_source": {
           "end_left": 0,
           "end_right": 0,
+          "fhd-proposal-join-right.png": 0,
           "band_cap_left-custom-outside-baseline-rails": 0,
           "band_cap_right-custom-outside-baseline-rails": 0
         }
@@ -2707,6 +2728,7 @@
         "raw_coverage_by_source": {
           "end_left": 0,
           "end_right": 0,
+          "fhd-proposal-join-right.png": 0,
           "band_cap_left-custom-outside-baseline-rails": 0,
           "band_cap_right-custom-outside-baseline-rails": 0
         }
@@ -2730,6 +2752,7 @@
         "raw_coverage_by_source": {
           "end_left": 0,
           "end_right": 0,
+          "fhd-proposal-join-right.png": 0,
           "band_cap_left-custom-outside-baseline-rails": 0,
           "band_cap_right-custom-outside-baseline-rails": 0
         }
@@ -2753,6 +2776,7 @@
         "raw_coverage_by_source": {
           "end_left": 0,
           "end_right": 0,
+          "fhd-proposal-join-right.png": 0,
           "band_cap_left-custom-outside-baseline-rails": 0,
           "band_cap_right-custom-outside-baseline-rails": 0
         }
@@ -2776,6 +2800,7 @@
         "raw_coverage_by_source": {
           "end_left": 0,
           "end_right": 0,
+          "fhd-proposal-join-right.png": 0,
           "band_cap_left-custom-outside-baseline-rails": 0,
           "band_cap_right-custom-outside-baseline-rails": 0
         }
@@ -2799,6 +2824,7 @@
         "raw_coverage_by_source": {
           "end_left": 0,
           "end_right": 0,
+          "fhd-proposal-join-right.png": 0,
           "band_cap_left-custom-outside-baseline-rails": 0,
           "band_cap_right-custom-outside-baseline-rails": 0
         }
@@ -2822,6 +2848,7 @@
         "raw_coverage_by_source": {
           "end_left": 0,
           "end_right": 0,
+          "fhd-proposal-join-right.png": 0,
           "band_cap_left-custom-outside-baseline-rails": 0,
           "band_cap_right-custom-outside-baseline-rails": 0
         }
@@ -3335,10 +3362,10 @@
             ],
             "right_rgba": [
               [
-                107,
-                90,
-                63,
-                254
+                152,
+                106,
+                80,
+                255
               ],
               [
                 35,
@@ -3391,10 +3418,10 @@
             ],
             "absolute_row_delta": [
               [
-                6,
-                18,
-                41,
-                1
+                39,
+                2,
+                24,
+                0
               ],
               [
                 2,
@@ -3908,9 +3935,9 @@
       "check": "fhd-upper-body-transparent",
       "passed": true,
       "observed": {
-        "transparent_pixels": 114862,
+        "transparent_pixels": 114322,
         "total_pixels": 121140,
-        "fraction": 0.9481756645203896
+        "fraction": 0.9437180122172693
       },
       "specification": {
         "minimum_fraction": 0.75,
@@ -8610,23 +8637,23 @@
       "passed": true,
       "observed": {
         "actual_canvas": [
-          256,
+          512,
           128
         ],
         "manifest_canvas": [
-          256,
+          512,
           128
         ],
         "drawn": [
-          214,
+          283,
           76
         ],
-        "x": 2346,
+        "x": 2277,
         "y": 1110
       },
       "specification": {
         "canvas": [
-          256,
+          512,
           128
         ],
         "resampling": false
@@ -8642,13 +8669,13 @@
       "check": "qhd-ornament-box-end_right",
       "passed": true,
       "observed": [
-        2346,
+        2277,
         1110,
         2560,
         1186
       ],
       "specification": [
-        2346,
+        2267,
         1042,
         2560,
         1210
@@ -8687,16 +8714,16 @@
       "passed": true,
       "observed": {
         "size": [
-          23,
-          76
+          8,
+          8
         ],
         "x": 2323,
-        "y": 1110
+        "y": 1174
       },
       "specification": {
         "size": [
-          23,
-          76
+          8,
+          8
         ],
         "resampling": false
       }
@@ -8767,9 +8794,16 @@
             1110,
             1182
           ],
-          "opaque_pixels": 0,
-          "continuous_runs": [],
-          "run_lengths": []
+          "opaque_pixels": 71,
+          "continuous_runs": [
+            [
+              1111,
+              1182
+            ]
+          ],
+          "run_lengths": [
+            71
+          ]
         }
       },
       "specification": {
@@ -8787,7 +8821,7 @@
         "registered_rail_replacement": 128,
         "raw_coverage_by_source": {
           "end_left": 0,
-          "end_right": 0,
+          "end_right": 911,
           "qhd-proposal-join-left.png": 64,
           "qhd-proposal-join-right.png": 64,
           "band_cap_left-custom-outside-baseline-rails": 0,
@@ -9550,10 +9584,10 @@
             ],
             "right_rgba": [
               [
-                89,
-                61,
-                20,
-                254
+                112,
+                69,
+                48,
+                255
               ],
               [
                 23,
@@ -9618,10 +9652,10 @@
             ],
             "absolute_row_delta": [
               [
-                31,
-                54,
-                91,
-                1
+                8,
+                46,
+                63,
+                0
               ],
               [
                 1,
@@ -10155,9 +10189,9 @@
       "check": "qhd-upper-body-transparent",
       "passed": true,
       "observed": {
-        "transparent_pixels": 181022,
+        "transparent_pixels": 180135,
         "total_pixels": 203392,
-        "fraction": 0.890015339836375
+        "fraction": 0.8856543030207678
       },
       "specification": {
         "minimum_fraction": 0.75,
@@ -15681,23 +15715,23 @@
       "passed": true,
       "observed": {
         "actual_canvas": [
-          512,
+          1024,
           128
         ],
         "manifest_canvas": [
-          512,
+          1024,
           128
         ],
         "drawn": [
-          320,
+          514,
           108
         ],
-        "x": 3520,
+        "x": 3326,
         "y": 1712
       },
       "specification": {
         "canvas": [
-          512,
+          1024,
           128
         ],
         "resampling": false
@@ -15713,13 +15747,13 @@
       "check": "uhd-ornament-box-end_right",
       "passed": true,
       "observed": [
-        3520,
+        3326,
         1712,
         3840,
         1820
       ],
       "specification": [
-        3520,
+        3315,
         1616,
         3840,
         1856
@@ -15758,16 +15792,16 @@
       "passed": true,
       "observed": {
         "size": [
-          125,
-          108
+          12,
+          12
         ],
         "x": 3395,
-        "y": 1712
+        "y": 1804
       },
       "specification": {
         "size": [
-          125,
-          108
+          12,
+          12
         ],
         "resampling": false
       }
@@ -15838,9 +15872,16 @@
             1712,
             1816
           ],
-          "opaque_pixels": 0,
-          "continuous_runs": [],
-          "run_lengths": []
+          "opaque_pixels": 104,
+          "continuous_runs": [
+            [
+              1712,
+              1816
+            ]
+          ],
+          "run_lengths": [
+            104
+          ]
         }
       },
       "specification": {
@@ -15858,7 +15899,7 @@
         "registered_rail_replacement": 288,
         "raw_coverage_by_source": {
           "end_left": 0,
-          "end_right": 0,
+          "end_right": 1921,
           "uhd-proposal-join-left.png": 144,
           "uhd-proposal-join-right.png": 144,
           "band_cap_left-custom-outside-baseline-rails": 0,
@@ -16765,9 +16806,9 @@
             ],
             "right_rgba": [
               [
-                143,
-                119,
-                85,
+                105,
+                61,
+                40,
                 255
               ],
               [
@@ -16857,9 +16898,9 @@
             ],
             "absolute_row_delta": [
               [
-                49,
+                11,
                 29,
-                3,
+                48,
                 0
               ],
               [
@@ -17434,9 +17475,9 @@
       "check": "uhd-upper-body-transparent",
       "passed": true,
       "observed": {
-        "transparent_pixels": 395832,
+        "transparent_pixels": 393851,
         "total_pixels": 448312,
-        "fraction": 0.8829386677135567
+        "fraction": 0.8785198700904727
       },
       "specification": {
         "minimum_fraction": 0.75,
@@ -20753,6 +20794,881 @@
       "specification": "all bytes identical to both the shipped and approved Devil part"
     },
     {
+      "check": "fhd-all-pages-protected",
+      "passed": true,
+      "observed": {
+        "manifest_pages": 2,
+        "proposal_pages": 1,
+        "zones_per_page": 44,
+        "pages": {
+          "end_left": {
+            "surround": {
+              "raw": 36,
+              "occluded_grip": 0,
+              "registered_rail": 36,
+              "visible_new_ink": 0
+            },
+            "aux": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "status": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "chat1": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "chat2": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "action": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "minimap": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "chat3": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button1": {
+              "raw": 1,
+              "occluded_grip": 0,
+              "registered_rail": 1,
+              "visible_new_ink": 0
+            },
+            "bar1-button2": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button3": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button4": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button5": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button6": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button7": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button8": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button9": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button10": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button11": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button12": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button1": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button2": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button3": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button4": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button5": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button6": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button7": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button8": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button9": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button10": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button11": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button12": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button1": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button2": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button3": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button4": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button5": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button6": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button7": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button8": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button9": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button10": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button11": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button12": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            }
+          },
+          "end_right": {
+            "surround": {
+              "raw": 536,
+              "occluded_grip": 500,
+              "registered_rail": 36,
+              "visible_new_ink": 0
+            },
+            "aux": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "status": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "chat1": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "chat2": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "action": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "minimap": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "chat3": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button1": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button2": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button3": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button4": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button5": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button6": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button7": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button8": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button9": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button10": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button11": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button12": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button1": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button2": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button3": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button4": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button5": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button6": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button7": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button8": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button9": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button10": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button11": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button12": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button1": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button2": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button3": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button4": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button5": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button6": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button7": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button8": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button9": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button10": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button11": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button12": {
+              "raw": 406,
+              "occluded_grip": 405,
+              "registered_rail": 1,
+              "visible_new_ink": 0
+            }
+          },
+          "fhd-proposal-join-right.png": {
+            "surround": {
+              "raw": 36,
+              "occluded_grip": 0,
+              "registered_rail": 36,
+              "visible_new_ink": 0
+            },
+            "aux": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "status": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "chat1": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "chat2": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "action": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "minimap": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "chat3": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button1": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button2": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button3": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button4": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button5": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button6": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button7": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button8": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button9": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button10": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button11": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button12": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button1": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button2": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button3": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button4": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button5": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button6": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button7": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button8": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button9": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button10": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button11": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button12": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button1": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button2": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button3": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button4": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button5": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button6": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button7": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button8": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button9": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button10": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button11": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button12": {
+              "raw": 1,
+              "occluded_grip": 0,
+              "registered_rail": 1,
+              "visible_new_ink": 0
+            }
+          }
+        }
+      },
+      "specification": "zero visible new ink in each protected rectangle on each page, including the 36 full button footprints"
+    },
+    {
+      "check": "fhd-painted-flat-blocks",
+      "passed": true,
+      "observed": {
+        "painted": {
+          "end_left": 0,
+          "end_right": 0,
+          "fhd-proposal-join-right.png": 0,
+          "band_cap_left": 0,
+          "band_cap_right": 0,
+          "band_fill": 0,
+          "deck_cap_left": 0,
+          "deck_cap_right": 0,
+          "deck_fill": 0,
+          "deck_joint": 0,
+          "rivet": 0,
+          "surround_corner_bl": 0,
+          "surround_corner_br": 0,
+          "surround_corner_tl": 0,
+          "surround_corner_tr": 0,
+          "surround_edge_bottom": 0,
+          "surround_edge_left": 0,
+          "surround_edge_right": 0,
+          "surround_edge_top": 0,
+          "uncropped_sword_capture": 0
+        },
+        "all_native_part_windows": {
+          "band_cap_left": 0,
+          "band_cap_right": 0,
+          "band_fill": 0,
+          "deck_cap_left": 5808,
+          "deck_cap_right": 5808,
+          "deck_fill": 43472,
+          "deck_joint": 0,
+          "rivet": 0,
+          "surround_corner_bl": 0,
+          "surround_corner_br": 0,
+          "surround_corner_tl": 0,
+          "surround_corner_tr": 0,
+          "surround_edge_bottom": 0,
+          "surround_edge_left": 0,
+          "surround_edge_right": 0,
+          "surround_edge_top": 0
+        },
+        "approved_glass_windows": {
+          "band_cap_left": 0,
+          "band_cap_right": 0,
+          "band_fill": 0,
+          "deck_cap_left": 5808,
+          "deck_cap_right": 5808,
+          "deck_fill": 43472,
+          "deck_joint": 0,
+          "rivet": 0,
+          "surround_corner_bl": 0,
+          "surround_corner_br": 0,
+          "surround_corner_tl": 0,
+          "surround_corner_tr": 0,
+          "surround_edge_bottom": 0,
+          "surround_edge_left": 0,
+          "surround_edge_right": 0,
+          "surround_edge_top": 0
+        }
+      },
+      "specification": "no constant-colour 10 by 5 window in painted material; count the approved uniform RGBA(17,19,20,92) backing separately"
+    },
+    {
       "check": "fhd-shoulder-weapon-assignment",
       "passed": true,
       "observed": {
@@ -20840,50 +21756,268 @@
       "specification": "same screen coordinates, alpha, opaque RGB, transform, scale and landmarks as the approved faction"
     },
     {
-      "check": "fhd-right-shalamayne-faction-pixels",
+      "check": "fhd-left-hammer-preserved",
       "passed": true,
       "observed": {
-        "reference_theme": "alliance",
-        "reference_revision": "247b0ca8",
-        "source": "shalamayne-r301-lower.png",
-        "reference_layer_sha256": "0734a373d4b15997a7cff8949e3f11d8395f4f76199f756f27dde739326e839e",
-        "source_sha256": "54b9102abc2685ee929b8f9d1ff92dd5f9fedce6981c4efa5a967df617f8afda",
-        "uniform_scale": 0.3189875730994152,
-        "world_xy": [
-          1864,
-          814
-        ],
-        "native_half_size": [
-          218,
-          36
-        ],
-        "mask_origin": [
-          0,
-          736
-        ],
-        "reference_world_bounds_xyxy": [
-          1865,
-          820,
-          1920,
-          850
-        ],
-        "staged_world_bounds_xyxy": [
-          1865,
-          820,
-          1920,
-          850
-        ],
-        "alpha_different_world_pixels": 0,
-        "occupied_world_pixels": 582,
-        "opaque_weapon_pixels": 453,
-        "different_pixels_in_shipped_faction_weapon": 0,
-        "different_opaque_rgba_pixels": 0,
-        "outside_devil_ornament_pixels": 539,
-        "alpha200_hilt_x": 1865,
-        "surround_outer_x": 1865,
-        "visible_tip_x": 1919
+        "end_left.tga": true,
+        "fhd-doomhammer-mask-left.png": true
       },
-      "specification": "same screen coordinates, alpha, opaque RGB, transform, scale and landmarks as the approved faction"
+      "specification": "approved left-side bytes"
+    },
+    {
+      "check": "fhd-right-shalamayne-tucked-capture",
+      "passed": true,
+      "observed": {
+        "uniform_scale": 0.3784965034965035,
+        "height_proportional_scale": 0.3784965034965035,
+        "unclipped_tip_world_x": 2081,
+        "clipped_width_px": 162,
+        "offscreen_nonzero_texels": 3417,
+        "lost_inside_viewport": 0,
+        "scaled_size": [
+          257,
+          40
+        ],
+        "source_alpha_bounds_after_flip": [
+          3,
+          8,
+          682,
+          113
+        ],
+        "source_hook_x": 110,
+        "world_tip_x": 1919,
+        "screen_last_x": 1919,
+        "tall_hook_x": 1865,
+        "surround_outer_x": 1865,
+        "cut_face_y": 850,
+        "world_bounds_xyxy": [
+          1825,
+          810,
+          1920,
+          850
+        ],
+        "ornament_box": [
+          1825,
+          796,
+          1920,
+          860
+        ],
+        "grip_inside_px": 40,
+        "retained_nonzero_grip_texels": 500,
+        "raw_grip_rgba_differences": 0,
+        "clipped_alpha_texels": 3417,
+        "saved_mask_differences": 0,
+        "native_layer_matches_cut": true,
+        "outermost_tip_alpha": 255
+      },
+      "specification": "native-height capture, full retained hilt, hook at the outer surround, last displayed column at the screen edge and no loss inside the viewport"
+    },
+    {
+      "check": "fhd-right-sword-foreground-and-sample",
+      "passed": true,
+      "observed": {
+        "compared_button_cells": 36,
+        "per_cell": [
+          {
+            "bar": 1,
+            "button": 1,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 1,
+            "button": 2,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 1,
+            "button": 3,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 1,
+            "button": 4,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 1,
+            "button": 5,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 1,
+            "button": 6,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 1,
+            "button": 7,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 1,
+            "button": 8,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 1,
+            "button": 9,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 1,
+            "button": 10,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 1,
+            "button": 11,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 1,
+            "button": 12,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 2,
+            "button": 1,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 2,
+            "button": 2,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 2,
+            "button": 3,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 2,
+            "button": 4,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 2,
+            "button": 5,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 2,
+            "button": 6,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 2,
+            "button": 7,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 2,
+            "button": 8,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 2,
+            "button": 9,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 2,
+            "button": 10,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 2,
+            "button": 11,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 2,
+            "button": 12,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 3,
+            "button": 1,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 3,
+            "button": 2,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 3,
+            "button": 3,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 3,
+            "button": 4,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 3,
+            "button": 5,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 3,
+            "button": 6,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 3,
+            "button": 7,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 3,
+            "button": 8,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 3,
+            "button": 9,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 3,
+            "button": 10,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 3,
+            "button": 11,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 3,
+            "button": 12,
+            "changed_button_pixels": 0
+          }
+        ],
+        "visible_button_overlap_pixels": 0,
+        "visible_grip_inside_frame_pixels": 0,
+        "changed_frame_pixels": 0,
+        "exposed_blade_sample_differences": 0,
+        "visible_crop": [
+          1865,
+          74,
+          1920,
+          114
+        ],
+        "exact_native_zoom": true,
+        "all_native_crops": {
+          "right": true,
+          "corner-left": true,
+          "divider": true
+        },
+        "visible_blade_10x5_flat_windows": 0
+      },
+      "specification": "saved native sample has the complete exposed cut, uninterrupted foreground ring and all 36 protected button cells"
     },
     {
       "check": "fhd-complete-staged-ornament-replay",
@@ -20894,7 +22028,7 @@
         "changed_coordinate_differences": 0,
         "subopaque_pixels_included": true
       },
-      "specification": "every staged TGA and proposed join pixel equals the two approved native weapons over the approved Devil plate and rail"
+      "specification": "all staged and join pixels equal the approved hammer and the independently scaled and viewport-clipped lower sword over the Devil plate and rail"
     },
     {
       "check": "qhd-part-raw-bytes-band_cap_left",
@@ -21057,6 +22191,1148 @@
       "specification": "all bytes identical to both the shipped and approved Devil part"
     },
     {
+      "check": "qhd-all-pages-protected",
+      "passed": true,
+      "observed": {
+        "manifest_pages": 2,
+        "proposal_pages": 2,
+        "zones_per_page": 44,
+        "pages": {
+          "end_left": {
+            "surround": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "aux": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "status": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "chat1": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "chat2": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "action": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "minimap": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "chat3": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button1": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button2": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button3": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button4": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button5": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button6": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button7": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button8": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button9": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button10": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button11": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button12": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button1": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button2": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button3": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button4": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button5": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button6": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button7": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button8": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button9": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button10": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button11": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button12": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button1": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button2": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button3": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button4": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button5": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button6": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button7": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button8": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button9": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button10": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button11": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button12": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            }
+          },
+          "end_right": {
+            "surround": {
+              "raw": 911,
+              "occluded_grip": 847,
+              "registered_rail": 64,
+              "visible_new_ink": 0
+            },
+            "aux": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "status": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "chat1": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "chat2": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "action": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "minimap": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "chat3": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button1": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button2": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button3": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button4": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button5": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button6": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button7": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button8": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button9": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button10": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button11": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button12": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button1": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button2": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button3": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button4": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button5": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button6": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button7": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button8": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button9": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button10": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button11": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button12": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button1": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button2": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button3": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button4": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button5": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button6": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button7": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button8": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button9": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button10": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button11": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button12": {
+              "raw": 684,
+              "occluded_grip": 683,
+              "registered_rail": 1,
+              "visible_new_ink": 0
+            }
+          },
+          "qhd-proposal-join-left.png": {
+            "surround": {
+              "raw": 64,
+              "occluded_grip": 0,
+              "registered_rail": 64,
+              "visible_new_ink": 0
+            },
+            "aux": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "status": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "chat1": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "chat2": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "action": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "minimap": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "chat3": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button1": {
+              "raw": 1,
+              "occluded_grip": 0,
+              "registered_rail": 1,
+              "visible_new_ink": 0
+            },
+            "bar1-button2": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button3": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button4": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button5": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button6": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button7": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button8": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button9": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button10": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button11": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button12": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button1": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button2": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button3": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button4": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button5": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button6": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button7": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button8": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button9": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button10": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button11": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button12": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button1": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button2": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button3": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button4": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button5": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button6": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button7": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button8": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button9": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button10": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button11": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button12": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            }
+          },
+          "qhd-proposal-join-right.png": {
+            "surround": {
+              "raw": 64,
+              "occluded_grip": 0,
+              "registered_rail": 64,
+              "visible_new_ink": 0
+            },
+            "aux": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "status": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "chat1": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "chat2": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "action": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "minimap": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "chat3": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button1": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button2": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button3": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button4": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button5": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button6": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button7": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button8": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button9": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button10": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button11": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button12": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button1": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button2": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button3": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button4": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button5": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button6": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button7": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button8": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button9": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button10": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button11": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button12": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button1": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button2": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button3": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button4": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button5": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button6": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button7": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button8": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button9": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button10": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button11": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button12": {
+              "raw": 1,
+              "occluded_grip": 0,
+              "registered_rail": 1,
+              "visible_new_ink": 0
+            }
+          }
+        }
+      },
+      "specification": "zero visible new ink in each protected rectangle on each page, including the 36 full button footprints"
+    },
+    {
+      "check": "qhd-painted-flat-blocks",
+      "passed": true,
+      "observed": {
+        "painted": {
+          "end_left": 0,
+          "end_right": 0,
+          "qhd-proposal-join-left.png": 0,
+          "qhd-proposal-join-right.png": 0,
+          "band_cap_left": 0,
+          "band_cap_right": 0,
+          "band_fill": 0,
+          "deck_cap_left": 0,
+          "deck_cap_right": 0,
+          "deck_fill": 0,
+          "deck_joint": 0,
+          "rivet": 0,
+          "surround_corner_bl": 0,
+          "surround_corner_br": 0,
+          "surround_corner_tl": 0,
+          "surround_corner_tr": 0,
+          "surround_edge_bottom": 0,
+          "surround_edge_left": 0,
+          "surround_edge_right": 0,
+          "surround_edge_top": 0,
+          "uncropped_sword_capture": 0
+        },
+        "all_native_part_windows": {
+          "band_cap_left": 0,
+          "band_cap_right": 0,
+          "band_fill": 0,
+          "deck_cap_left": 9588,
+          "deck_cap_right": 9588,
+          "deck_fill": 50388,
+          "deck_joint": 0,
+          "rivet": 0,
+          "surround_corner_bl": 0,
+          "surround_corner_br": 0,
+          "surround_corner_tl": 0,
+          "surround_corner_tr": 0,
+          "surround_edge_bottom": 0,
+          "surround_edge_left": 0,
+          "surround_edge_right": 0,
+          "surround_edge_top": 0
+        },
+        "approved_glass_windows": {
+          "band_cap_left": 0,
+          "band_cap_right": 0,
+          "band_fill": 0,
+          "deck_cap_left": 9588,
+          "deck_cap_right": 9588,
+          "deck_fill": 50388,
+          "deck_joint": 0,
+          "rivet": 0,
+          "surround_corner_bl": 0,
+          "surround_corner_br": 0,
+          "surround_corner_tl": 0,
+          "surround_corner_tr": 0,
+          "surround_edge_bottom": 0,
+          "surround_edge_left": 0,
+          "surround_edge_right": 0,
+          "surround_edge_top": 0
+        }
+      },
+      "specification": "no constant-colour 10 by 5 window in painted material; count the approved uniform RGBA(17,19,20,92) backing separately"
+    },
+    {
       "check": "qhd-shoulder-weapon-assignment",
       "passed": true,
       "observed": {
@@ -21144,50 +23420,269 @@
       "specification": "same screen coordinates, alpha, opaque RGB, transform, scale and landmarks as the approved faction"
     },
     {
-      "check": "qhd-right-shalamayne-faction-pixels",
+      "check": "qhd-left-hammer-preserved",
       "passed": true,
       "observed": {
-        "reference_theme": "alliance",
-        "reference_revision": "247b0ca8",
-        "source": "shalamayne-r301-lower.png",
-        "reference_layer_sha256": "923417191579d25fb517d5e10d9ceb48f71676f7c82e7100937b1b33540ce152",
-        "source_sha256": "54b9102abc2685ee929b8f9d1ff92dd5f9fedce6981c4efa5a967df617f8afda",
-        "uniform_scale": 0.42531676413255365,
-        "world_xy": [
-          2329,
-          1126
-        ],
-        "native_half_size": [
-          291,
-          48
-        ],
-        "mask_origin": [
-          0,
-          1042
-        ],
-        "reference_world_bounds_xyxy": [
-          2331,
-          1129,
-          2560,
-          1174
-        ],
-        "staged_world_bounds_xyxy": [
-          2331,
-          1129,
-          2560,
-          1174
-        ],
-        "alpha_different_world_pixels": 0,
-        "occupied_world_pixels": 4858,
-        "opaque_weapon_pixels": 4209,
-        "different_pixels_in_shipped_faction_weapon": 0,
-        "different_opaque_rgba_pixels": 0,
-        "outside_devil_ornament_pixels": 2979,
-        "alpha200_hilt_x": 2331,
-        "surround_outer_x": 2331,
-        "visible_tip_x": 2559
+        "end_left.tga": true,
+        "qhd-doomhammer-mask-left.png": true,
+        "qhd-proposal-join-left.png": true
       },
-      "specification": "same screen coordinates, alpha, opaque RGB, transform, scale and landmarks as the approved faction"
+      "specification": "approved left-side bytes"
+    },
+    {
+      "check": "qhd-right-shalamayne-tucked-capture",
+      "passed": true,
+      "observed": {
+        "uniform_scale": 0.5046620046620046,
+        "height_proportional_scale": 0.5046620046620046,
+        "unclipped_tip_world_x": 2619,
+        "clipped_width_px": 60,
+        "offscreen_nonzero_texels": 1292,
+        "lost_inside_viewport": 0,
+        "scaled_size": [
+          343,
+          53
+        ],
+        "source_alpha_bounds_after_flip": [
+          3,
+          8,
+          682,
+          113
+        ],
+        "source_hook_x": 110,
+        "world_tip_x": 2559,
+        "screen_last_x": 2559,
+        "tall_hook_x": 2331,
+        "surround_outer_x": 2331,
+        "cut_face_y": 1174,
+        "world_bounds_xyxy": [
+          2277,
+          1121,
+          2560,
+          1174
+        ],
+        "ornament_box": [
+          2277,
+          1110,
+          2560,
+          1186
+        ],
+        "grip_inside_px": 54,
+        "retained_nonzero_grip_texels": 847,
+        "raw_grip_rgba_differences": 0,
+        "clipped_alpha_texels": 1292,
+        "saved_mask_differences": 0,
+        "native_layer_matches_cut": true,
+        "outermost_tip_alpha": 255
+      },
+      "specification": "native-height capture, full retained hilt, hook at the outer surround, last displayed column at the screen edge and no loss inside the viewport"
+    },
+    {
+      "check": "qhd-right-sword-foreground-and-sample",
+      "passed": true,
+      "observed": {
+        "compared_button_cells": 36,
+        "per_cell": [
+          {
+            "bar": 1,
+            "button": 1,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 1,
+            "button": 2,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 1,
+            "button": 3,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 1,
+            "button": 4,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 1,
+            "button": 5,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 1,
+            "button": 6,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 1,
+            "button": 7,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 1,
+            "button": 8,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 1,
+            "button": 9,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 1,
+            "button": 10,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 1,
+            "button": 11,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 1,
+            "button": 12,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 2,
+            "button": 1,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 2,
+            "button": 2,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 2,
+            "button": 3,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 2,
+            "button": 4,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 2,
+            "button": 5,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 2,
+            "button": 6,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 2,
+            "button": 7,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 2,
+            "button": 8,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 2,
+            "button": 9,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 2,
+            "button": 10,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 2,
+            "button": 11,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 2,
+            "button": 12,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 3,
+            "button": 1,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 3,
+            "button": 2,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 3,
+            "button": 3,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 3,
+            "button": 4,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 3,
+            "button": 5,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 3,
+            "button": 6,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 3,
+            "button": 7,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 3,
+            "button": 8,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 3,
+            "button": 9,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 3,
+            "button": 10,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 3,
+            "button": 11,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 3,
+            "button": 12,
+            "changed_button_pixels": 0
+          }
+        ],
+        "visible_button_overlap_pixels": 0,
+        "visible_grip_inside_frame_pixels": 0,
+        "changed_frame_pixels": 0,
+        "exposed_blade_sample_differences": 0,
+        "visible_crop": [
+          2331,
+          79,
+          2560,
+          132
+        ],
+        "exact_native_zoom": true,
+        "all_native_crops": {
+          "right": true,
+          "corner-left": true,
+          "divider": true
+        },
+        "visible_blade_10x5_flat_windows": 0
+      },
+      "specification": "saved native sample has the complete exposed cut, uninterrupted foreground ring and all 36 protected button cells"
     },
     {
       "check": "qhd-complete-staged-ornament-replay",
@@ -21198,7 +23693,7 @@
         "changed_coordinate_differences": 0,
         "subopaque_pixels_included": true
       },
-      "specification": "every staged TGA and proposed join pixel equals the two approved native weapons over the approved Devil plate and rail"
+      "specification": "all staged and join pixels equal the approved hammer and the independently scaled and viewport-clipped lower sword over the Devil plate and rail"
     },
     {
       "check": "uhd-part-raw-bytes-band_cap_left",
@@ -21361,6 +23856,1148 @@
       "specification": "all bytes identical to both the shipped and approved Devil part"
     },
     {
+      "check": "uhd-all-pages-protected",
+      "passed": true,
+      "observed": {
+        "manifest_pages": 2,
+        "proposal_pages": 2,
+        "zones_per_page": 44,
+        "pages": {
+          "end_left": {
+            "surround": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "aux": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "status": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "chat1": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "chat2": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "action": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "minimap": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "chat3": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button1": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button2": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button3": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button4": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button5": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button6": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button7": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button8": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button9": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button10": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button11": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button12": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button1": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button2": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button3": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button4": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button5": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button6": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button7": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button8": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button9": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button10": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button11": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button12": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button1": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button2": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button3": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button4": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button5": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button6": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button7": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button8": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button9": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button10": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button11": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button12": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            }
+          },
+          "end_right": {
+            "surround": {
+              "raw": 1921,
+              "occluded_grip": 1777,
+              "registered_rail": 144,
+              "visible_new_ink": 0
+            },
+            "aux": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "status": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "chat1": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "chat2": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "action": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "minimap": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "chat3": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button1": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button2": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button3": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button4": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button5": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button6": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button7": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button8": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button9": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button10": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button11": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button12": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button1": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button2": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button3": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button4": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button5": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button6": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button7": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button8": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button9": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button10": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button11": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button12": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button1": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button2": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button3": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button4": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button5": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button6": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button7": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button8": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button9": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button10": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button11": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button12": {
+              "raw": 1451,
+              "occluded_grip": 1447,
+              "registered_rail": 4,
+              "visible_new_ink": 0
+            }
+          },
+          "uhd-proposal-join-left.png": {
+            "surround": {
+              "raw": 144,
+              "occluded_grip": 0,
+              "registered_rail": 144,
+              "visible_new_ink": 0
+            },
+            "aux": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "status": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "chat1": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "chat2": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "action": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "minimap": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "chat3": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button1": {
+              "raw": 4,
+              "occluded_grip": 0,
+              "registered_rail": 4,
+              "visible_new_ink": 0
+            },
+            "bar1-button2": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button3": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button4": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button5": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button6": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button7": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button8": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button9": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button10": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button11": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button12": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button1": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button2": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button3": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button4": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button5": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button6": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button7": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button8": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button9": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button10": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button11": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button12": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button1": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button2": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button3": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button4": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button5": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button6": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button7": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button8": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button9": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button10": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button11": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button12": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            }
+          },
+          "uhd-proposal-join-right.png": {
+            "surround": {
+              "raw": 144,
+              "occluded_grip": 0,
+              "registered_rail": 144,
+              "visible_new_ink": 0
+            },
+            "aux": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "status": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "chat1": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "chat2": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "action": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "minimap": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "chat3": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button1": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button2": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button3": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button4": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button5": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button6": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button7": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button8": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button9": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button10": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button11": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar1-button12": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button1": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button2": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button3": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button4": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button5": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button6": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button7": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button8": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button9": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button10": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button11": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar2-button12": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button1": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button2": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button3": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button4": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button5": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button6": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button7": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button8": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button9": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button10": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button11": {
+              "raw": 0,
+              "occluded_grip": 0,
+              "registered_rail": 0,
+              "visible_new_ink": 0
+            },
+            "bar3-button12": {
+              "raw": 4,
+              "occluded_grip": 0,
+              "registered_rail": 4,
+              "visible_new_ink": 0
+            }
+          }
+        }
+      },
+      "specification": "zero visible new ink in each protected rectangle on each page, including the 36 full button footprints"
+    },
+    {
+      "check": "uhd-painted-flat-blocks",
+      "passed": true,
+      "observed": {
+        "painted": {
+          "end_left": 0,
+          "end_right": 0,
+          "uhd-proposal-join-left.png": 0,
+          "uhd-proposal-join-right.png": 0,
+          "band_cap_left": 0,
+          "band_cap_right": 0,
+          "band_fill": 0,
+          "deck_cap_left": 0,
+          "deck_cap_right": 0,
+          "deck_fill": 0,
+          "deck_joint": 0,
+          "rivet": 0,
+          "surround_corner_bl": 0,
+          "surround_corner_br": 0,
+          "surround_corner_tl": 0,
+          "surround_corner_tr": 0,
+          "surround_edge_bottom": 0,
+          "surround_edge_left": 0,
+          "surround_edge_right": 0,
+          "surround_edge_top": 0,
+          "uncropped_sword_capture": 0
+        },
+        "all_native_part_windows": {
+          "band_cap_left": 0,
+          "band_cap_right": 0,
+          "band_fill": 0,
+          "deck_cap_left": 20700,
+          "deck_cap_right": 20700,
+          "deck_fill": 68172,
+          "deck_joint": 0,
+          "rivet": 0,
+          "surround_corner_bl": 0,
+          "surround_corner_br": 0,
+          "surround_corner_tl": 0,
+          "surround_corner_tr": 0,
+          "surround_edge_bottom": 0,
+          "surround_edge_left": 0,
+          "surround_edge_right": 0,
+          "surround_edge_top": 0
+        },
+        "approved_glass_windows": {
+          "band_cap_left": 0,
+          "band_cap_right": 0,
+          "band_fill": 0,
+          "deck_cap_left": 20700,
+          "deck_cap_right": 20700,
+          "deck_fill": 68172,
+          "deck_joint": 0,
+          "rivet": 0,
+          "surround_corner_bl": 0,
+          "surround_corner_br": 0,
+          "surround_corner_tl": 0,
+          "surround_corner_tr": 0,
+          "surround_edge_bottom": 0,
+          "surround_edge_left": 0,
+          "surround_edge_right": 0,
+          "surround_edge_top": 0
+        }
+      },
+      "specification": "no constant-colour 10 by 5 window in painted material; count the approved uniform RGBA(17,19,20,92) backing separately"
+    },
+    {
       "check": "uhd-shoulder-weapon-assignment",
       "passed": true,
       "observed": {
@@ -21448,50 +25085,269 @@
       "specification": "same screen coordinates, alpha, opaque RGB, transform, scale and landmarks as the approved faction"
     },
     {
-      "check": "uhd-right-shalamayne-faction-pixels",
+      "check": "uhd-left-hammer-preserved",
       "passed": true,
       "observed": {
-        "reference_theme": "alliance",
-        "reference_revision": "247b0ca8",
-        "source": "shalamayne-r301-lower.png",
-        "reference_layer_sha256": "1b25591fdd9d676def80a20eedaf913ccbe76573452f82429eaa1229492d6257",
-        "source_sha256": "54b9102abc2685ee929b8f9d1ff92dd5f9fedce6981c4efa5a967df617f8afda",
-        "uniform_scale": 0.6379751461988304,
-        "world_xy": [
-          3405,
-          1732
-        ],
-        "native_half_size": [
-          436,
-          72
-        ],
-        "mask_origin": [
-          0,
-          1616
-        ],
-        "reference_world_bounds_xyxy": [
-          3407,
-          1737,
-          3840,
-          1804
-        ],
-        "staged_world_bounds_xyxy": [
-          3407,
-          1737,
-          3840,
-          1804
-        ],
-        "alpha_different_world_pixels": 0,
-        "occupied_world_pixels": 13356,
-        "opaque_weapon_pixels": 11699,
-        "different_pixels_in_shipped_faction_weapon": 0,
-        "different_opaque_rgba_pixels": 0,
-        "outside_devil_ornament_pixels": 6801,
-        "alpha200_hilt_x": 3407,
-        "surround_outer_x": 3407,
-        "visible_tip_x": 3839
+        "end_left.tga": true,
+        "uhd-doomhammer-mask-left.png": true,
+        "uhd-proposal-join-left.png": true
       },
-      "specification": "same screen coordinates, alpha, opaque RGB, transform, scale and landmarks as the approved faction"
+      "specification": "approved left-side bytes"
+    },
+    {
+      "check": "uhd-right-shalamayne-tucked-capture",
+      "passed": true,
+      "observed": {
+        "uniform_scale": 0.756993006993007,
+        "height_proportional_scale": 0.756993006993007,
+        "unclipped_tip_world_x": 3839,
+        "clipped_width_px": 0,
+        "offscreen_nonzero_texels": 0,
+        "lost_inside_viewport": 0,
+        "scaled_size": [
+          514,
+          79
+        ],
+        "source_alpha_bounds_after_flip": [
+          3,
+          8,
+          682,
+          113
+        ],
+        "source_hook_x": 110,
+        "world_tip_x": 3839,
+        "screen_last_x": 3839,
+        "tall_hook_x": 3407,
+        "surround_outer_x": 3407,
+        "cut_face_y": 1804,
+        "world_bounds_xyxy": [
+          3326,
+          1725,
+          3840,
+          1804
+        ],
+        "ornament_box": [
+          3326,
+          1712,
+          3840,
+          1820
+        ],
+        "grip_inside_px": 81,
+        "retained_nonzero_grip_texels": 1777,
+        "raw_grip_rgba_differences": 0,
+        "clipped_alpha_texels": 0,
+        "saved_mask_differences": 0,
+        "native_layer_matches_cut": true,
+        "outermost_tip_alpha": 121
+      },
+      "specification": "native-height capture, full retained hilt, hook at the outer surround, last displayed column at the screen edge and no loss inside the viewport"
+    },
+    {
+      "check": "uhd-right-sword-foreground-and-sample",
+      "passed": true,
+      "observed": {
+        "compared_button_cells": 36,
+        "per_cell": [
+          {
+            "bar": 1,
+            "button": 1,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 1,
+            "button": 2,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 1,
+            "button": 3,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 1,
+            "button": 4,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 1,
+            "button": 5,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 1,
+            "button": 6,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 1,
+            "button": 7,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 1,
+            "button": 8,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 1,
+            "button": 9,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 1,
+            "button": 10,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 1,
+            "button": 11,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 1,
+            "button": 12,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 2,
+            "button": 1,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 2,
+            "button": 2,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 2,
+            "button": 3,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 2,
+            "button": 4,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 2,
+            "button": 5,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 2,
+            "button": 6,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 2,
+            "button": 7,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 2,
+            "button": 8,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 2,
+            "button": 9,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 2,
+            "button": 10,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 2,
+            "button": 11,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 2,
+            "button": 12,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 3,
+            "button": 1,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 3,
+            "button": 2,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 3,
+            "button": 3,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 3,
+            "button": 4,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 3,
+            "button": 5,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 3,
+            "button": 6,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 3,
+            "button": 7,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 3,
+            "button": 8,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 3,
+            "button": 9,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 3,
+            "button": 10,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 3,
+            "button": 11,
+            "changed_button_pixels": 0
+          },
+          {
+            "bar": 3,
+            "button": 12,
+            "changed_button_pixels": 0
+          }
+        ],
+        "visible_button_overlap_pixels": 0,
+        "visible_grip_inside_frame_pixels": 0,
+        "changed_frame_pixels": 0,
+        "exposed_blade_sample_differences": 0,
+        "visible_crop": [
+          3407,
+          109,
+          3840,
+          188
+        ],
+        "exact_native_zoom": true,
+        "all_native_crops": {
+          "right": true,
+          "corner-left": true,
+          "divider": true
+        },
+        "visible_blade_10x5_flat_windows": 0
+      },
+      "specification": "saved native sample has the complete exposed cut, uninterrupted foreground ring and all 36 protected button cells"
     },
     {
       "check": "uhd-complete-staged-ornament-replay",
@@ -21502,7 +25358,28 @@
         "changed_coordinate_differences": 0,
         "subopaque_pixels_included": true
       },
-      "specification": "every staged TGA and proposed join pixel equals the two approved native weapons over the approved Devil plate and rail"
+      "specification": "all staged and join pixels equal the approved hammer and the independently scaled and viewport-clipped lower sword over the Devil plate and rail"
+    },
+    {
+      "check": "devil2-accepted-uhd-art",
+      "passed": true,
+      "observed": {
+        "devil2-staging/Themes/devil2/Ornaments/uhd/end_left.tga": true,
+        "devil2-staging/Themes/devil2/Ornaments/uhd/end_right.tga": true,
+        "faction-redraw/devil2/uhd-corner-left-1x.png": true,
+        "faction-redraw/devil2/uhd-corner-right-1x.png": true,
+        "faction-redraw/devil2/uhd-divider-1x.png": true,
+        "faction-redraw/devil2/uhd-doomhammer-mask-left.png": true,
+        "faction-redraw/devil2/uhd-gameplay-sample.png": true,
+        "faction-redraw/devil2/uhd-parts-dark.png": true,
+        "faction-redraw/devil2/uhd-proposal-join-left.png": true,
+        "faction-redraw/devil2/uhd-proposal-join-right.png": true,
+        "faction-redraw/devil2/uhd-shalamayne-mask-right.png": true,
+        "faction-redraw/devil2/uhd-shalamayne-right.png": true,
+        "faction-redraw/devil2/uhd-weapon-mask-left.png": true,
+        "faction-redraw/devil2/uhd-weapon-mask-right.png": true
+      },
+      "specification": "the accepted UHD ornaments, joins, captures, masks, gameplay sample and 1:1 crops remain byte-identical"
     },
     {
       "check": "devil2-48-parts-identical",
@@ -21934,12 +25811,12 @@
     }
   ],
   "failed": [],
-  "total": 708,
-  "passed": 708,
+  "total": 722,
+  "passed": 722,
   "input_sha256": {
     "References/codex-appearance/29-theme-decoration/geometry.json": "dcb09f0e1c7c64516e3f7630f77b4ce5a9e1be08f285103a635c04f2e27e44ac",
-    "References/codex-appearance/29-theme-decoration/ornaments.json": "a8b6d4236b41d57a5efb1667f1330d537798770e0ec839c28a3777a2bfc960c2",
-    "Collection/AddOns/DevilForever_Appearance/Composition.lua": "318b9e187925798a2d51ba8eee124049bff897dda3c0b22af8953d3a8cb1a9d6",
+    "References/codex-appearance/29-theme-decoration/ornaments.json": "a905bd70c1197df37c1b4ad6b56d13cc098a0cb58243b7a7de7730811572524f",
+    "Collection/AddOns/DevilForever_Appearance/Composition.lua": "a135c1e2ee40f5bc1808790b92bf3399a2f4cf9509ed74c53f020327cf28dc5e",
     "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Parts/fhd/band_cap_left.tga": "a943d54a593b5d2892c5546d0a09160b023a3203b72f031c918f82e375f1c012",
     "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Parts/fhd/band_cap_right.tga": "14fe9fb6c2cecd96ac372eb0a89bd34738a13f57597653842207e44506e353ef",
     "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Parts/fhd/band_fill.tga": "b7eab0e7054e734ca83b91769b8fa0cd0a3a72101adc6280e90b062faa7475a1",
@@ -21957,7 +25834,8 @@
     "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Parts/fhd/surround_edge_right.tga": "693b2007e96380839402e103bde9812e0699f3eb342e62ff6ef0cb74830b126f",
     "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Parts/fhd/surround_edge_top.tga": "0a4c5584fd5eda9ef8447221a68f1ad8c56d25748a2e1b0181faf8faa8a4725d",
     "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Ornaments/fhd/end_left.tga": "8ac734ab46dc7a10388eabc7ff3996d85653463530c300d5b71ed4c20a1b12f2",
-    "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Ornaments/fhd/end_right.tga": "015aaec080c03b1717b32a52c81577bef6c6909abb9880c1b5c5727ac5edbe95",
+    "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Ornaments/fhd/end_right.tga": "46698b9fba02250f9203797df40fe4a3bcc577065fd26ebeea2dce2cebf15659",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/fhd-proposal-join-right.png": "be1ea6509589b11a7be5d38c2f26f4dfb61ea4888f822f528fe80b093ea9663a",
     "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Parts/qhd/band_cap_left.tga": "6aa4dc7dcd3657eeb3f7ff59939acb4cfd2f3b32f28a9178b956ba7cfa04688f",
     "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Parts/qhd/band_cap_right.tga": "802664668974fd00b14cc851e09779507af98db08e48795ea59e0929307654be",
     "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Parts/qhd/band_fill.tga": "645ddd897edffb0497aa29636a093208052fbdc58f4cb3ac2b557a5d23e5e154",
@@ -21975,9 +25853,9 @@
     "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Parts/qhd/surround_edge_right.tga": "1171ff7ca04e78048bb76d21cff12f5129c16b869a571ea845604d2d12a1b0ec",
     "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Parts/qhd/surround_edge_top.tga": "ea1af64f8fde4147dd818d74192ff2ea7afa63ebbf877c53bdc6f74ba1bf3dcc",
     "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Ornaments/qhd/end_left.tga": "acca8f4ef6f32c3283a8d4618b3555b500fa277f97dda11f7e4d09bc7489c8fa",
-    "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Ornaments/qhd/end_right.tga": "7b54db42fb40becb24cc1c00bdddb34e6653c7b7a65b2c334529cda367b73a71",
+    "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Ornaments/qhd/end_right.tga": "628648ee6a6081af3d2cc48e369754f25eaf86ddf442ebea3ff960e1ea2c670e",
     "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/qhd-proposal-join-left.png": "6d30156ce1a45950fbfe36d4e112ba7054a2b574fd67cfd76d864ba67697b9a2",
-    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/qhd-proposal-join-right.png": "a1e70fc794f200fdcfef629fb9191896165d52f89823af1d41cda17f09670d25",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/qhd-proposal-join-right.png": "62efbd89b01ea7dbdc4ccd1b2c644fc2e7932bb981801f954602712c641b1fdf",
     "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Parts/uhd/band_cap_left.tga": "b9c9ed8faa846715fafd6ce33684a18400627c883a020b2adb9637e597f34b74",
     "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Parts/uhd/band_cap_right.tga": "e04da937ba97b2dffeb0756b3b4a3d1321ab74d97fac61b783996fae1b8ae4b8",
     "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Parts/uhd/band_fill.tga": "22beb0a3bf4dcad9b83ddfd4f1ce62ddb9517cb168a70bd10cde82afa853c334",
@@ -21995,25 +25873,41 @@
     "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Parts/uhd/surround_edge_right.tga": "bcbf15de8fc211b9c9bfb5f7d2f43c7728388102b7e72fdbf85afcd0c914b935",
     "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Parts/uhd/surround_edge_top.tga": "461985a68accf2a38f34e8a1454438356b141fdefb5d0fcf372c72a703aa7ca8",
     "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Ornaments/uhd/end_left.tga": "5a3ef479911cdd1ad6e122cf2a0c63177015627e9f1da8f71d4a3fa90c584e9f",
-    "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Ornaments/uhd/end_right.tga": "e31646734a2a55357e1c4b61df2df7441312bdbe0d359eb2fa2a53e7d7b10330",
+    "References/codex-appearance/29-theme-decoration/devil2-staging/Themes/devil2/Ornaments/uhd/end_right.tga": "815aa491c1764db78a9f28c70834a0e609bd49bb122956412bd9add4852cfb04",
     "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/uhd-proposal-join-left.png": "2885b9253a1fbb5877d53df79a9d84fa5ae25a5e89f3c2b187aa18ef015ecd01",
-    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/uhd-proposal-join-right.png": "71140ee83e3ec51e5285d964ad8130f726f6a5cf306339b9f1b1a00a0be58844",
-    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/weapon-registration.json": "a096fbd00cf429601a9250789aeea973ca70d3502377c32232867e3f8ff9fb04",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/uhd-proposal-join-right.png": "38445d22a5462bfe1f3c26d5e9afecaba903143b1baf5f64cf2e5f05384b0528",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/weapon-registration.json": "61e63eae433380124c27c5aafa4d13806b6a81b561aae0f915bca1005881fc4b",
     "References/codex-appearance/29-theme-decoration/Codex/weapons/registration.json": "7215258d43849731500946f675fd566139c0eb44c7c5cc7074a4b01e4b80ac46",
     "References/codex-appearance/29-theme-decoration/faction-redraw/horde/fhd-round2-weapon-left.png": "d0984283e3cbae614bdf8aba99676ff992514e4baeb181a1f7b67a2bc9fc3427",
     "References/codex-appearance/29-theme-decoration/Codex/weapons/doomhammer-upper.png": "eca24a9cafd4e47399da8d96ea478e0a1325261ab997cfc4721cd16adef54ff2",
     "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/fhd-doomhammer-mask-left.png": "f066346a5a64823968bd6e116bc1d4cec03483fe9735f1a807473a0036796513",
-    "References/codex-appearance/29-theme-decoration/faction-redraw/alliance/fhd-round2-weapon-right.png": "0734a373d4b15997a7cff8949e3f11d8395f4f76199f756f27dde739326e839e",
     "References/codex-appearance/29-theme-decoration/Codex/weapons/shalamayne-r301-lower.png": "54b9102abc2685ee929b8f9d1ff92dd5f9fedce6981c4efa5a967df617f8afda",
-    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/fhd-shalamayne-mask-right.png": "2c0793b1827d1fbb07e6c7db7c3647d9711a512a5283072fa74332ba5171c170",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/fhd-shalamayne-right.png": "2188b017bf8ec0d487e9a1b2cab1110b3fae1cef430b87de71eda4d01ac3624f",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/fhd-shalamayne-mask-right.png": "3441d1229ad959c8d682d43effcfcf4f421d369af80c06be2ba74e099d89a84e",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/fhd-weapon-mask-right.png": "3441d1229ad959c8d682d43effcfcf4f421d369af80c06be2ba74e099d89a84e",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/fhd-gameplay-sample.png": "44e8d882c517ea5fd8441416a11dcdb807d4660107495dc71632bfdf1e838ab9",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/fhd-corner-right-1x.png": "304818dda5b0a45c1e5d3a20408a9eb26e00fa2f9078d39d56780c001fc74aa7",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/fhd-corner-left-1x.png": "902ce8f8e3f1b7b57a1dcbbbf86f95bfbd0d4ebf73d8808f0e65b4dd95de561d",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/fhd-divider-1x.png": "5909e4ca0c81b933be303d431474a9f2d202a31aa8e29924cd235e13621c5aed",
     "References/codex-appearance/29-theme-decoration/faction-redraw/horde/qhd-round2-weapon-left.png": "9c55cb9c9d275a52029854d445097647cb4d71aec513932f2510a252941aaaf4",
     "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/qhd-doomhammer-mask-left.png": "2ba05069a571e8fd2be8858bebb5523e4fd9d0f888e3a9e1818ca02777bc6ea6",
-    "References/codex-appearance/29-theme-decoration/faction-redraw/alliance/qhd-round2-weapon-right.png": "923417191579d25fb517d5e10d9ceb48f71676f7c82e7100937b1b33540ce152",
-    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/qhd-shalamayne-mask-right.png": "a63ebfb3659cf7ea370e7313a56b99bcc1b49cda21c1b78854cdc6ab768bc925",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/qhd-shalamayne-right.png": "b720f3c3cef1b9ed40e8394462217780a457fee0a3e6c89bd01909875b24a965",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/qhd-shalamayne-mask-right.png": "cad55ba93a981ebd8d4c3090f057071819c1366d3e739f0b1894ebd4cd992441",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/qhd-weapon-mask-right.png": "cad55ba93a981ebd8d4c3090f057071819c1366d3e739f0b1894ebd4cd992441",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/qhd-gameplay-sample.png": "623f870dfd8da245f77fa565398b53dac968cd8f4dcba93fb83c51df42ea327f",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/qhd-corner-right-1x.png": "94bc33e1ac0ce77ebae173efe3f33194ec06f11d11c12c15a8c17166bd49c47a",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/qhd-corner-left-1x.png": "1e7e7803870e771bb299e7684279fadfafefe70cb3aceda78c39a426dd66f65e",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/qhd-divider-1x.png": "65c92b2dbd1c077369d1175dde48de63c96256e8f3978f1840ea62025c355744",
     "References/codex-appearance/29-theme-decoration/faction-redraw/horde/uhd-round2-weapon-left.png": "b5fdeb4ecd6111117682ffdaada7a258b5ce7b27d1fe75dc1ff944a18f5fc506",
     "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/uhd-doomhammer-mask-left.png": "a905139755c92ecf93af18552b9c7c64c91d029327355e436bbc3e0b6d14d54f",
-    "References/codex-appearance/29-theme-decoration/faction-redraw/alliance/uhd-round2-weapon-right.png": "1b25591fdd9d676def80a20eedaf913ccbe76573452f82429eaa1229492d6257",
-    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/uhd-shalamayne-mask-right.png": "49851f755550618a751aa4110bcf270eeccdec5b85835f3ebf2f1aa63e17e42c"
+    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/uhd-shalamayne-right.png": "37da691664b7896f3725ceeba621f48b70241e4e46f0ca88885f7d1185b9d236",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/uhd-shalamayne-mask-right.png": "e5822d40d952a4ee390476c4da68eb733589f45f593a9a1683058130bdfc9319",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/uhd-weapon-mask-right.png": "e5822d40d952a4ee390476c4da68eb733589f45f593a9a1683058130bdfc9319",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/uhd-gameplay-sample.png": "8aaeef60014dc1567ddd5fd0652c9e47458e92c3371c2e9e4dc1533e53a9d729",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/uhd-corner-right-1x.png": "5cdfdc5218a148876307a6268f59afa6813e54d685421f72b72a8b68f6a744a3",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/uhd-corner-left-1x.png": "af045c4a359f7362deea6ba6f081d12286a13178d5cb6ab2ba9ff70348ab0ff0",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/uhd-divider-1x.png": "0547be618073181f183d26cbb0afaa81c32f3bb85d57392bb693c0f0e5def4b4",
+    "References/codex-appearance/29-theme-decoration/artwork/faction-redraw/devil2/prompt-set.json": "fd8db7ad08ba72bfa74c0c60658064693b3878f066f0ebd90d37e3afb51ac171"
   },
   "baseline_alpha_revision": "9313a13a",
   "status_strip_check": {
@@ -22350,45 +26244,247 @@
           ]
         },
         "right": {
-          "reference_theme": "alliance",
-          "reference_revision": "247b0ca8",
-          "source": "shalamayne-r301-lower.png",
-          "reference_layer_sha256": "0734a373d4b15997a7cff8949e3f11d8395f4f76199f756f27dde739326e839e",
-          "source_sha256": "54b9102abc2685ee929b8f9d1ff92dd5f9fedce6981c4efa5a967df617f8afda",
-          "uniform_scale": 0.3189875730994152,
-          "world_xy": [
-            1864,
-            814
+          "uniform_scale": 0.3784965034965035,
+          "height_proportional_scale": 0.3784965034965035,
+          "unclipped_tip_world_x": 2081,
+          "clipped_width_px": 162,
+          "offscreen_nonzero_texels": 3417,
+          "lost_inside_viewport": 0,
+          "scaled_size": [
+            257,
+            40
           ],
-          "native_half_size": [
-            218,
-            36
+          "source_alpha_bounds_after_flip": [
+            3,
+            8,
+            682,
+            113
           ],
-          "mask_origin": [
-            0,
-            736
-          ],
-          "reference_world_bounds_xyxy": [
-            1865,
-            820,
-            1920,
-            850
-          ],
-          "staged_world_bounds_xyxy": [
-            1865,
-            820,
-            1920,
-            850
-          ],
-          "alpha_different_world_pixels": 0,
-          "occupied_world_pixels": 582,
-          "opaque_weapon_pixels": 453,
-          "different_pixels_in_shipped_faction_weapon": 0,
-          "different_opaque_rgba_pixels": 0,
-          "outside_devil_ornament_pixels": 539,
-          "alpha200_hilt_x": 1865,
+          "source_hook_x": 110,
+          "world_tip_x": 1919,
+          "screen_last_x": 1919,
+          "tall_hook_x": 1865,
           "surround_outer_x": 1865,
-          "visible_tip_x": 1919
+          "cut_face_y": 850,
+          "world_bounds_xyxy": [
+            1825,
+            810,
+            1920,
+            850
+          ],
+          "ornament_box": [
+            1825,
+            796,
+            1920,
+            860
+          ],
+          "grip_inside_px": 40,
+          "retained_nonzero_grip_texels": 500,
+          "raw_grip_rgba_differences": 0,
+          "clipped_alpha_texels": 3417,
+          "saved_mask_differences": 0,
+          "native_layer_matches_cut": true,
+          "outermost_tip_alpha": 255,
+          "compared_button_cells": 36,
+          "per_cell": [
+            {
+              "bar": 1,
+              "button": 1,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 1,
+              "button": 2,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 1,
+              "button": 3,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 1,
+              "button": 4,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 1,
+              "button": 5,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 1,
+              "button": 6,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 1,
+              "button": 7,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 1,
+              "button": 8,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 1,
+              "button": 9,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 1,
+              "button": 10,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 1,
+              "button": 11,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 1,
+              "button": 12,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 2,
+              "button": 1,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 2,
+              "button": 2,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 2,
+              "button": 3,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 2,
+              "button": 4,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 2,
+              "button": 5,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 2,
+              "button": 6,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 2,
+              "button": 7,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 2,
+              "button": 8,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 2,
+              "button": 9,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 2,
+              "button": 10,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 2,
+              "button": 11,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 2,
+              "button": 12,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 3,
+              "button": 1,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 3,
+              "button": 2,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 3,
+              "button": 3,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 3,
+              "button": 4,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 3,
+              "button": 5,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 3,
+              "button": 6,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 3,
+              "button": 7,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 3,
+              "button": 8,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 3,
+              "button": 9,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 3,
+              "button": 10,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 3,
+              "button": 11,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 3,
+              "button": 12,
+              "changed_button_pixels": 0
+            }
+          ],
+          "visible_button_overlap_pixels": 0,
+          "visible_grip_inside_frame_pixels": 0,
+          "changed_frame_pixels": 0,
+          "exposed_blade_sample_differences": 0,
+          "visible_crop": [
+            1865,
+            74,
+            1920,
+            114
+          ],
+          "exact_native_zoom": true,
+          "all_native_crops": {
+            "right": true,
+            "corner-left": true,
+            "divider": true
+          },
+          "visible_blade_10x5_flat_windows": 0
         }
       },
       "qhd": {
@@ -22439,45 +26535,247 @@
           ]
         },
         "right": {
-          "reference_theme": "alliance",
-          "reference_revision": "247b0ca8",
-          "source": "shalamayne-r301-lower.png",
-          "reference_layer_sha256": "923417191579d25fb517d5e10d9ceb48f71676f7c82e7100937b1b33540ce152",
-          "source_sha256": "54b9102abc2685ee929b8f9d1ff92dd5f9fedce6981c4efa5a967df617f8afda",
-          "uniform_scale": 0.42531676413255365,
-          "world_xy": [
-            2329,
-            1126
+          "uniform_scale": 0.5046620046620046,
+          "height_proportional_scale": 0.5046620046620046,
+          "unclipped_tip_world_x": 2619,
+          "clipped_width_px": 60,
+          "offscreen_nonzero_texels": 1292,
+          "lost_inside_viewport": 0,
+          "scaled_size": [
+            343,
+            53
           ],
-          "native_half_size": [
-            291,
-            48
+          "source_alpha_bounds_after_flip": [
+            3,
+            8,
+            682,
+            113
           ],
-          "mask_origin": [
-            0,
-            1042
-          ],
-          "reference_world_bounds_xyxy": [
-            2331,
-            1129,
-            2560,
-            1174
-          ],
-          "staged_world_bounds_xyxy": [
-            2331,
-            1129,
-            2560,
-            1174
-          ],
-          "alpha_different_world_pixels": 0,
-          "occupied_world_pixels": 4858,
-          "opaque_weapon_pixels": 4209,
-          "different_pixels_in_shipped_faction_weapon": 0,
-          "different_opaque_rgba_pixels": 0,
-          "outside_devil_ornament_pixels": 2979,
-          "alpha200_hilt_x": 2331,
+          "source_hook_x": 110,
+          "world_tip_x": 2559,
+          "screen_last_x": 2559,
+          "tall_hook_x": 2331,
           "surround_outer_x": 2331,
-          "visible_tip_x": 2559
+          "cut_face_y": 1174,
+          "world_bounds_xyxy": [
+            2277,
+            1121,
+            2560,
+            1174
+          ],
+          "ornament_box": [
+            2277,
+            1110,
+            2560,
+            1186
+          ],
+          "grip_inside_px": 54,
+          "retained_nonzero_grip_texels": 847,
+          "raw_grip_rgba_differences": 0,
+          "clipped_alpha_texels": 1292,
+          "saved_mask_differences": 0,
+          "native_layer_matches_cut": true,
+          "outermost_tip_alpha": 255,
+          "compared_button_cells": 36,
+          "per_cell": [
+            {
+              "bar": 1,
+              "button": 1,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 1,
+              "button": 2,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 1,
+              "button": 3,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 1,
+              "button": 4,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 1,
+              "button": 5,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 1,
+              "button": 6,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 1,
+              "button": 7,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 1,
+              "button": 8,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 1,
+              "button": 9,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 1,
+              "button": 10,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 1,
+              "button": 11,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 1,
+              "button": 12,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 2,
+              "button": 1,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 2,
+              "button": 2,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 2,
+              "button": 3,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 2,
+              "button": 4,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 2,
+              "button": 5,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 2,
+              "button": 6,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 2,
+              "button": 7,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 2,
+              "button": 8,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 2,
+              "button": 9,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 2,
+              "button": 10,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 2,
+              "button": 11,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 2,
+              "button": 12,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 3,
+              "button": 1,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 3,
+              "button": 2,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 3,
+              "button": 3,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 3,
+              "button": 4,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 3,
+              "button": 5,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 3,
+              "button": 6,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 3,
+              "button": 7,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 3,
+              "button": 8,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 3,
+              "button": 9,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 3,
+              "button": 10,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 3,
+              "button": 11,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 3,
+              "button": 12,
+              "changed_button_pixels": 0
+            }
+          ],
+          "visible_button_overlap_pixels": 0,
+          "visible_grip_inside_frame_pixels": 0,
+          "changed_frame_pixels": 0,
+          "exposed_blade_sample_differences": 0,
+          "visible_crop": [
+            2331,
+            79,
+            2560,
+            132
+          ],
+          "exact_native_zoom": true,
+          "all_native_crops": {
+            "right": true,
+            "corner-left": true,
+            "divider": true
+          },
+          "visible_blade_10x5_flat_windows": 0
         }
       },
       "uhd": {
@@ -22528,45 +26826,247 @@
           ]
         },
         "right": {
-          "reference_theme": "alliance",
-          "reference_revision": "247b0ca8",
-          "source": "shalamayne-r301-lower.png",
-          "reference_layer_sha256": "1b25591fdd9d676def80a20eedaf913ccbe76573452f82429eaa1229492d6257",
-          "source_sha256": "54b9102abc2685ee929b8f9d1ff92dd5f9fedce6981c4efa5a967df617f8afda",
-          "uniform_scale": 0.6379751461988304,
-          "world_xy": [
-            3405,
-            1732
+          "uniform_scale": 0.756993006993007,
+          "height_proportional_scale": 0.756993006993007,
+          "unclipped_tip_world_x": 3839,
+          "clipped_width_px": 0,
+          "offscreen_nonzero_texels": 0,
+          "lost_inside_viewport": 0,
+          "scaled_size": [
+            514,
+            79
           ],
-          "native_half_size": [
-            436,
-            72
+          "source_alpha_bounds_after_flip": [
+            3,
+            8,
+            682,
+            113
           ],
-          "mask_origin": [
-            0,
-            1616
-          ],
-          "reference_world_bounds_xyxy": [
-            3407,
-            1737,
-            3840,
-            1804
-          ],
-          "staged_world_bounds_xyxy": [
-            3407,
-            1737,
-            3840,
-            1804
-          ],
-          "alpha_different_world_pixels": 0,
-          "occupied_world_pixels": 13356,
-          "opaque_weapon_pixels": 11699,
-          "different_pixels_in_shipped_faction_weapon": 0,
-          "different_opaque_rgba_pixels": 0,
-          "outside_devil_ornament_pixels": 6801,
-          "alpha200_hilt_x": 3407,
+          "source_hook_x": 110,
+          "world_tip_x": 3839,
+          "screen_last_x": 3839,
+          "tall_hook_x": 3407,
           "surround_outer_x": 3407,
-          "visible_tip_x": 3839
+          "cut_face_y": 1804,
+          "world_bounds_xyxy": [
+            3326,
+            1725,
+            3840,
+            1804
+          ],
+          "ornament_box": [
+            3326,
+            1712,
+            3840,
+            1820
+          ],
+          "grip_inside_px": 81,
+          "retained_nonzero_grip_texels": 1777,
+          "raw_grip_rgba_differences": 0,
+          "clipped_alpha_texels": 0,
+          "saved_mask_differences": 0,
+          "native_layer_matches_cut": true,
+          "outermost_tip_alpha": 121,
+          "compared_button_cells": 36,
+          "per_cell": [
+            {
+              "bar": 1,
+              "button": 1,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 1,
+              "button": 2,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 1,
+              "button": 3,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 1,
+              "button": 4,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 1,
+              "button": 5,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 1,
+              "button": 6,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 1,
+              "button": 7,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 1,
+              "button": 8,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 1,
+              "button": 9,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 1,
+              "button": 10,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 1,
+              "button": 11,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 1,
+              "button": 12,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 2,
+              "button": 1,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 2,
+              "button": 2,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 2,
+              "button": 3,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 2,
+              "button": 4,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 2,
+              "button": 5,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 2,
+              "button": 6,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 2,
+              "button": 7,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 2,
+              "button": 8,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 2,
+              "button": 9,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 2,
+              "button": 10,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 2,
+              "button": 11,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 2,
+              "button": 12,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 3,
+              "button": 1,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 3,
+              "button": 2,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 3,
+              "button": 3,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 3,
+              "button": 4,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 3,
+              "button": 5,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 3,
+              "button": 6,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 3,
+              "button": 7,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 3,
+              "button": 8,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 3,
+              "button": 9,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 3,
+              "button": 10,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 3,
+              "button": 11,
+              "changed_button_pixels": 0
+            },
+            {
+              "bar": 3,
+              "button": 12,
+              "changed_button_pixels": 0
+            }
+          ],
+          "visible_button_overlap_pixels": 0,
+          "visible_grip_inside_frame_pixels": 0,
+          "changed_frame_pixels": 0,
+          "exposed_blade_sample_differences": 0,
+          "visible_crop": [
+            3407,
+            109,
+            3840,
+            188
+          ],
+          "exact_native_zoom": true,
+          "all_native_crops": {
+            "right": true,
+            "corner-left": true,
+            "divider": true
+          },
+          "visible_blade_10x5_flat_windows": 0
         }
       }
     }

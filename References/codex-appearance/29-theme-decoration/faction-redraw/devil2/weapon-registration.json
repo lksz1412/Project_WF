@@ -98,35 +98,41 @@
       },
       "right": {
         "shalamayne": {
-          "source_half": "lower",
-          "transform": "flip-top-bottom",
-          "world_xy": [
-            1864,
-            814
-          ],
-          "native_half_size": [
-            218,
-            36
-          ],
-          "uniform_scale": 0.3189875730994152,
-          "scaled_alpha_bounds": [
-            1,
-            3,
-            217,
-            36
-          ],
-          "mount_xy": [
-            1865,
-            796
-          ],
-          "cut_face": "bottom",
-          "cut_face_y": 850,
-          "full_alpha30_height": 33,
           "source": "shalamayne-r301-lower.png",
           "sha256": "54b9102abc2685ee929b8f9d1ff92dd5f9fedce6981c4efa5a967df617f8afda",
-          "reference_theme": "alliance",
-          "reference_revision": "247b0ca8",
-          "reference_layer": "References/codex-appearance/29-theme-decoration/faction-redraw/alliance/fhd-round2-weapon-right.png",
+          "source_half": "lower",
+          "transform": "flip-top-bottom",
+          "flipped_alpha_bounds": [
+            3,
+            8,
+            682,
+            113
+          ],
+          "source_hook_x": 110,
+          "uniform_scale": 0.3784965034965035,
+          "world_xy": [
+            1825,
+            810
+          ],
+          "mount_xy": [
+            1825,
+            810
+          ],
+          "native_half_size": [
+            257,
+            40
+          ],
+          "native_layer": "fhd-shalamayne-right.png",
+          "cut_face": "bottom",
+          "cut_face_y": 850,
+          "first_guard_x": 1865,
+          "tip_x": 1919,
+          "tucked_width": 40,
+          "height_proportional_scale": 0.3784965034965035,
+          "source_tip_world_x": 2081,
+          "clipped_width_px": 162,
+          "clipped_alpha_texels": 3417,
+          "scale_constraint": "approved UHD scale multiplied by physical height/2160; clip only at the screen edge",
           "weapon_mask": "fhd-shalamayne-mask-right.png",
           "mask_origin": [
             0,
@@ -181,35 +187,41 @@
       },
       "right": {
         "shalamayne": {
-          "source_half": "lower",
-          "transform": "flip-top-bottom",
-          "world_xy": [
-            2329,
-            1126
-          ],
-          "native_half_size": [
-            291,
-            48
-          ],
-          "uniform_scale": 0.42531676413255365,
-          "scaled_alpha_bounds": [
-            1,
-            3,
-            290,
-            48
-          ],
-          "mount_xy": [
-            2331,
-            1110
-          ],
-          "cut_face": "bottom",
-          "cut_face_y": 1174,
-          "full_alpha30_height": 44,
           "source": "shalamayne-r301-lower.png",
           "sha256": "54b9102abc2685ee929b8f9d1ff92dd5f9fedce6981c4efa5a967df617f8afda",
-          "reference_theme": "alliance",
-          "reference_revision": "247b0ca8",
-          "reference_layer": "References/codex-appearance/29-theme-decoration/faction-redraw/alliance/qhd-round2-weapon-right.png",
+          "source_half": "lower",
+          "transform": "flip-top-bottom",
+          "flipped_alpha_bounds": [
+            3,
+            8,
+            682,
+            113
+          ],
+          "source_hook_x": 110,
+          "uniform_scale": 0.5046620046620046,
+          "world_xy": [
+            2277,
+            1121
+          ],
+          "mount_xy": [
+            2277,
+            1121
+          ],
+          "native_half_size": [
+            343,
+            53
+          ],
+          "native_layer": "qhd-shalamayne-right.png",
+          "cut_face": "bottom",
+          "cut_face_y": 1174,
+          "first_guard_x": 2331,
+          "tip_x": 2559,
+          "tucked_width": 54,
+          "height_proportional_scale": 0.5046620046620046,
+          "source_tip_world_x": 2619,
+          "clipped_width_px": 60,
+          "clipped_alpha_texels": 1292,
+          "scale_constraint": "approved UHD scale multiplied by physical height/2160; clip only at the screen edge",
           "weapon_mask": "qhd-shalamayne-mask-right.png",
           "mask_origin": [
             0,
@@ -264,35 +276,41 @@
       },
       "right": {
         "shalamayne": {
-          "source_half": "lower",
-          "transform": "flip-top-bottom",
-          "world_xy": [
-            3405,
-            1732
-          ],
-          "native_half_size": [
-            436,
-            72
-          ],
-          "uniform_scale": 0.6379751461988304,
-          "scaled_alpha_bounds": [
-            2,
-            5,
-            435,
-            72
-          ],
-          "mount_xy": [
-            3407,
-            1712
-          ],
-          "cut_face": "bottom",
-          "cut_face_y": 1804,
-          "full_alpha30_height": 67,
           "source": "shalamayne-r301-lower.png",
           "sha256": "54b9102abc2685ee929b8f9d1ff92dd5f9fedce6981c4efa5a967df617f8afda",
-          "reference_theme": "alliance",
-          "reference_revision": "247b0ca8",
-          "reference_layer": "References/codex-appearance/29-theme-decoration/faction-redraw/alliance/uhd-round2-weapon-right.png",
+          "source_half": "lower",
+          "transform": "flip-top-bottom",
+          "flipped_alpha_bounds": [
+            3,
+            8,
+            682,
+            113
+          ],
+          "source_hook_x": 110,
+          "uniform_scale": 0.756993006993007,
+          "world_xy": [
+            3326,
+            1725
+          ],
+          "mount_xy": [
+            3326,
+            1725
+          ],
+          "native_half_size": [
+            514,
+            79
+          ],
+          "native_layer": "uhd-shalamayne-right.png",
+          "cut_face": "bottom",
+          "cut_face_y": 1804,
+          "first_guard_x": 3407,
+          "tip_x": 3839,
+          "tucked_width": 81,
+          "height_proportional_scale": 0.756993006993007,
+          "source_tip_world_x": 3839,
+          "clipped_width_px": 0,
+          "clipped_alpha_texels": 0,
+          "scale_constraint": "approved UHD scale multiplied by physical height/2160; clip only at the screen edge",
           "weapon_mask": "uhd-shalamayne-mask-right.png",
           "mask_origin": [
             0,
@@ -303,7 +321,17 @@
     }
   },
   "proposals": {
-    "fhd": [],
+    "fhd": [
+      {
+        "file": "fhd-proposal-join-right.png",
+        "side": "right",
+        "x": 1859,
+        "y": 850,
+        "width": 6,
+        "height": 6,
+        "layer": "foreground_rail"
+      }
+    ],
     "qhd": [
       {
         "file": "qhd-proposal-join-left.png",
@@ -317,9 +345,10 @@
         "file": "qhd-proposal-join-right.png",
         "side": "right",
         "x": 2323,
-        "y": 1110,
-        "width": 23,
-        "height": 76
+        "y": 1174,
+        "width": 8,
+        "height": 8,
+        "layer": "foreground_rail"
       }
     ],
     "uhd": [
@@ -335,9 +364,10 @@
         "file": "uhd-proposal-join-right.png",
         "side": "right",
         "x": 3395,
-        "y": 1712,
-        "width": 125,
-        "height": 108
+        "y": 1804,
+        "width": 12,
+        "height": 12,
+        "layer": "foreground_rail"
       }
     ]
   }
