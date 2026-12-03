@@ -9,54 +9,6 @@
     ],
     "method": "original-ImageGen-atlas-extraction",
     "cells": {
-      "left": {
-        "source_box": [
-          148,
-          31,
-          730,
-          454
-        ],
-        "component_box": [
-          150,
-          33,
-          728,
-          452
-        ],
-        "component_id": 0,
-        "component_pixels": 125654,
-        "size": [
-          582,
-          423
-        ],
-        "mapping_region": null,
-        "core_alpha_threshold": 200,
-        "antialias_margin": 2,
-        "isolated_component": true
-      },
-      "right": {
-        "source_box": [
-          943,
-          31,
-          1524,
-          454
-        ],
-        "component_box": [
-          945,
-          33,
-          1522,
-          452
-        ],
-        "component_id": 1,
-        "component_pixels": 125909,
-        "size": [
-          581,
-          423
-        ],
-        "mapping_region": null,
-        "core_alpha_threshold": 200,
-        "antialias_margin": 2,
-        "isolated_component": true
-      },
       "rail": {
         "source_box": [
           72,
@@ -105,30 +57,6 @@
         "antialias_margin": 2,
         "isolated_component": true
       },
-      "post": {
-        "source_box": [
-          1284,
-          488,
-          1400,
-          912
-        ],
-        "component_box": [
-          1286,
-          490,
-          1398,
-          910
-        ],
-        "component_id": 2,
-        "component_pixels": 33031,
-        "size": [
-          116,
-          424
-        ],
-        "mapping_region": null,
-        "core_alpha_threshold": 200,
-        "antialias_margin": 2,
-        "isolated_component": true
-      },
       "rivet": {
         "source_box": [
           1477,
@@ -152,83 +80,33 @@
         "core_alpha_threshold": 200,
         "antialias_margin": 2,
         "isolated_component": true
+      },
+      "post": {
+        "source_box": [
+          1284,
+          488,
+          1400,
+          912
+        ],
+        "component_box": [
+          1286,
+          490,
+          1398,
+          910
+        ],
+        "component_id": 2,
+        "component_pixels": 33031,
+        "size": [
+          116,
+          424
+        ],
+        "mapping_region": null,
+        "core_alpha_threshold": 200,
+        "antialias_margin": 2,
+        "isolated_component": true
       }
     },
     "operations": [
-      {
-        "label": "shoulder-left",
-        "source_size": [
-          579,
-          423
-        ],
-        "uniform_scale": 0.09499136442141623,
-        "output_size": [
-          55,
-          40
-        ],
-        "rounding_error": [
-          0.0,
-          -0.18134715025906445
-        ]
-      },
-      {
-        "label": "shoulder-left",
-        "operation": "uniform-fit-and-square-inner-cut",
-        "source_box_in_cell": [
-          0,
-          0,
-          579,
-          423
-        ],
-        "native_size": [
-          55,
-          114
-        ],
-        "top_edge_trim": 0,
-        "transparent_top_margin": 75,
-        "focal_source_copies": 1,
-        "contact_rows": [
-          76,
-          114
-        ]
-      },
-      {
-        "label": "shoulder-right",
-        "source_size": [
-          579,
-          423
-        ],
-        "uniform_scale": 0.09499136442141623,
-        "output_size": [
-          55,
-          40
-        ],
-        "rounding_error": [
-          0.0,
-          -0.18134715025906445
-        ]
-      },
-      {
-        "label": "shoulder-right",
-        "operation": "uniform-fit-and-square-inner-cut",
-        "source_box_in_cell": [
-          2,
-          0,
-          581,
-          423
-        ],
-        "native_size": [
-          55,
-          114
-        ],
-        "top_edge_trim": 0,
-        "transparent_top_margin": 75,
-        "focal_source_copies": 1,
-        "contact_rows": [
-          76,
-          114
-        ]
-      },
       {
         "label": "rail",
         "operation": "opaque-source-face-crop",
@@ -323,37 +201,6 @@
         ]
       },
       {
-        "label": "upright-shaft",
-        "source_size": [
-          76,
-          141
-        ],
-        "uniform_scale": 0.18421052631578946,
-        "output_size": [
-          14,
-          26
-        ],
-        "rounding_error": [
-          0.0,
-          0.02631578947368496
-        ]
-      },
-      {
-        "label": "upright-shaft",
-        "operation": "native-shaft-row-repeat",
-        "source_box_in_middle": [
-          21,
-          0,
-          97,
-          141
-        ],
-        "native_size": [
-          14,
-          180
-        ],
-        "source_rows": 26
-      },
-      {
         "label": "rivet",
         "source_size": [
           77,
@@ -370,35 +217,35 @@
         ]
       },
       {
-        "label": "upright-top",
+        "label": "upright-foot",
         "source_size": [
-          115,
-          105
+          96,
+          92
         ],
-        "uniform_scale": 0.11428571428571428,
+        "uniform_scale": 0.13043478260869565,
         "output_size": [
           13,
           12
         ],
         "rounding_error": [
-          -0.14285714285714235,
+          0.4782608695652186,
           0.0
         ]
       },
       {
-        "label": "upright-top",
+        "label": "upright-foot",
         "operation": "generated-upright-end-crop",
         "source_box_in_cell": [
           0,
-          0,
+          331,
           116,
-          106
+          424
         ],
         "trim_box": [
-          1,
-          1,
-          116,
-          106
+          12,
+          0,
+          108,
+          92
         ]
       },
       {
@@ -434,38 +281,6 @@
         ]
       },
       {
-        "label": "upright-top",
-        "source_size": [
-          115,
-          105
-        ],
-        "uniform_scale": 0.11428571428571428,
-        "output_size": [
-          13,
-          12
-        ],
-        "rounding_error": [
-          -0.14285714285714235,
-          0.0
-        ]
-      },
-      {
-        "label": "upright-top",
-        "operation": "generated-upright-end-crop",
-        "source_box_in_cell": [
-          0,
-          0,
-          116,
-          106
-        ],
-        "trim_box": [
-          1,
-          1,
-          116,
-          106
-        ]
-      },
-      {
         "label": "upright-foot",
         "source_size": [
           96,
@@ -495,102 +310,6 @@
           0,
           108,
           92
-        ]
-      },
-      {
-        "label": "upright-top",
-        "source_size": [
-          115,
-          105
-        ],
-        "uniform_scale": 0.11428571428571428,
-        "output_size": [
-          13,
-          12
-        ],
-        "rounding_error": [
-          -0.14285714285714235,
-          0.0
-        ]
-      },
-      {
-        "label": "upright-top",
-        "operation": "generated-upright-end-crop",
-        "source_box_in_cell": [
-          0,
-          0,
-          116,
-          106
-        ],
-        "trim_box": [
-          1,
-          1,
-          116,
-          106
-        ]
-      },
-      {
-        "label": "upright-foot",
-        "source_size": [
-          96,
-          92
-        ],
-        "uniform_scale": 0.13043478260869565,
-        "output_size": [
-          13,
-          12
-        ],
-        "rounding_error": [
-          0.4782608695652186,
-          0.0
-        ]
-      },
-      {
-        "label": "upright-foot",
-        "operation": "generated-upright-end-crop",
-        "source_box_in_cell": [
-          0,
-          331,
-          116,
-          424
-        ],
-        "trim_box": [
-          12,
-          0,
-          108,
-          92
-        ]
-      },
-      {
-        "label": "upright-top",
-        "source_size": [
-          115,
-          105
-        ],
-        "uniform_scale": 0.11428571428571428,
-        "output_size": [
-          13,
-          12
-        ],
-        "rounding_error": [
-          -0.14285714285714235,
-          0.0
-        ]
-      },
-      {
-        "label": "upright-top",
-        "operation": "generated-upright-end-crop",
-        "source_box_in_cell": [
-          0,
-          0,
-          116,
-          106
-        ],
-        "trim_box": [
-          1,
-          1,
-          116,
-          106
         ]
       },
       {
@@ -644,7 +363,15 @@
         "operation": "grain-on-straight-painted-rows",
         "native_period": 64,
         "max_grain_offset": 2,
-        "tile_world_origin_x": 61
+        "tile_world_origin_x": 61,
+        "reviewed_row_luma_offset": [
+          0,
+          -1,
+          0,
+          0,
+          0,
+          0
+        ]
       },
       {
         "label": "chat-top",
@@ -659,6 +386,69 @@
       }
     ],
     "layout": "six-global-foreground-components",
+    "waterworks": {
+      "sources": [
+        {
+          "file": "r313-v2-fhd-pillars.png",
+          "sha256": "833fbcf228f65aed2fb606b85e6825f2d25d3ee1bd82be8cee53f442e4d9715a",
+          "cells": {
+            "divider": [
+              580,
+              15,
+              658,
+              925
+            ],
+            "surround": [
+              1008,
+              353,
+              1094,
+              924
+            ]
+          }
+        },
+        {
+          "file": "r313-v2-fhd-basins.png",
+          "sha256": "9683c024fad4a3259574f583d77ce1770129ea8e3389669d8982dc72c2e2263a",
+          "cells": {
+            "left": [
+              3,
+              45,
+              765,
+              893
+            ],
+            "right": [
+              859,
+              31,
+              1631,
+              893
+            ]
+          }
+        }
+      ],
+      "hands_per_pool": 3,
+      "shoulder_boxes": {
+        "left": [
+          0,
+          793,
+          55,
+          850
+        ],
+        "right": [
+          1865,
+          793,
+          1920,
+          850
+        ]
+      },
+      "surround": {
+        "visible_edge_rows": 48,
+        "native_tile_rows": 64,
+        "cap_rows": 6,
+        "left_x": 55,
+        "right_x": 1859,
+        "width": 6
+      }
+    },
     "joint_rim_phase": 18,
     "proposals": [],
     "native_ornament_placements": [
@@ -790,54 +580,6 @@
     ],
     "method": "original-ImageGen-atlas-extraction",
     "cells": {
-      "left": {
-        "source_box": [
-          58,
-          143,
-          738,
-          364
-        ],
-        "component_box": [
-          60,
-          145,
-          736,
-          362
-        ],
-        "component_id": 0,
-        "component_pixels": 77139,
-        "size": [
-          680,
-          221
-        ],
-        "mapping_region": null,
-        "core_alpha_threshold": 200,
-        "antialias_margin": 2,
-        "isolated_component": true
-      },
-      "right": {
-        "source_box": [
-          921,
-          143,
-          1622,
-          364
-        ],
-        "component_box": [
-          923,
-          145,
-          1620,
-          362
-        ],
-        "component_id": 1,
-        "component_pixels": 78215,
-        "size": [
-          701,
-          221
-        ],
-        "mapping_region": null,
-        "core_alpha_threshold": 200,
-        "antialias_margin": 2,
-        "isolated_component": true
-      },
       "rail": {
         "source_box": [
           58,
@@ -886,30 +628,6 @@
         "antialias_margin": 2,
         "isolated_component": true
       },
-      "post": {
-        "source_box": [
-          1301,
-          396,
-          1420,
-          852
-        ],
-        "component_box": [
-          1303,
-          398,
-          1418,
-          850
-        ],
-        "component_id": 2,
-        "component_pixels": 38509,
-        "size": [
-          119,
-          456
-        ],
-        "mapping_region": null,
-        "core_alpha_threshold": 200,
-        "antialias_margin": 2,
-        "isolated_component": true
-      },
       "rivet": {
         "source_box": [
           1493,
@@ -933,83 +651,33 @@
         "core_alpha_threshold": 200,
         "antialias_margin": 2,
         "isolated_component": true
+      },
+      "post": {
+        "source_box": [
+          1301,
+          396,
+          1420,
+          852
+        ],
+        "component_box": [
+          1303,
+          398,
+          1418,
+          850
+        ],
+        "component_id": 2,
+        "component_pixels": 38509,
+        "size": [
+          119,
+          456
+        ],
+        "mapping_region": null,
+        "core_alpha_threshold": 200,
+        "antialias_margin": 2,
+        "isolated_component": true
       }
     },
     "operations": [
-      {
-        "label": "shoulder-left",
-        "source_size": [
-          678,
-          221
-        ],
-        "uniform_scale": 0.33775811209439527,
-        "output_size": [
-          229,
-          75
-        ],
-        "rounding_error": [
-          0.0,
-          0.35545722713864336
-        ]
-      },
-      {
-        "label": "shoulder-left",
-        "operation": "uniform-fit-and-square-inner-cut",
-        "source_box_in_cell": [
-          0,
-          0,
-          678,
-          221
-        ],
-        "native_size": [
-          229,
-          132
-        ],
-        "top_edge_trim": 0,
-        "transparent_top_margin": 59,
-        "focal_source_copies": 1,
-        "contact_rows": [
-          61,
-          132
-        ]
-      },
-      {
-        "label": "shoulder-right",
-        "source_size": [
-          698,
-          221
-        ],
-        "uniform_scale": 0.32808022922636104,
-        "output_size": [
-          229,
-          73
-        ],
-        "rounding_error": [
-          0.0,
-          0.4942693409742134
-        ]
-      },
-      {
-        "label": "shoulder-right",
-        "operation": "uniform-fit-and-square-inner-cut",
-        "source_box_in_cell": [
-          3,
-          0,
-          701,
-          221
-        ],
-        "native_size": [
-          229,
-          132
-        ],
-        "top_edge_trim": 0,
-        "transparent_top_margin": 60,
-        "focal_source_copies": 1,
-        "contact_rows": [
-          61,
-          132
-        ]
-      },
       {
         "label": "rail",
         "operation": "opaque-source-face-crop",
@@ -1099,37 +767,6 @@
         "repaired_world_phases": []
       },
       {
-        "label": "upright-shaft",
-        "source_size": [
-          84,
-          152
-        ],
-        "uniform_scale": 0.21428571428571427,
-        "output_size": [
-          18,
-          33
-        ],
-        "rounding_error": [
-          0.0,
-          0.4285714285714306
-        ]
-      },
-      {
-        "label": "upright-shaft",
-        "operation": "native-shaft-row-repeat",
-        "source_box_in_middle": [
-          21,
-          0,
-          105,
-          152
-        ],
-        "native_size": [
-          18,
-          208
-        ],
-        "source_rows": 33
-      },
-      {
         "label": "rivet",
         "source_size": [
           85,
@@ -1146,35 +783,35 @@
         ]
       },
       {
-        "label": "upright-top",
+        "label": "upright-foot",
         "source_size": [
-          117,
-          114
+          106,
+          100
         ],
-        "uniform_scale": 0.14035087719298245,
+        "uniform_scale": 0.16,
         "output_size": [
-          16,
+          17,
           16
         ],
         "rounding_error": [
-          -0.4210526315789451,
+          0.03999999999999915,
           0.0
         ]
       },
       {
-        "label": "upright-top",
+        "label": "upright-foot",
         "operation": "generated-upright-end-crop",
         "source_box_in_cell": [
           0,
-          0,
+          356,
           119,
-          114
+          456
         ],
         "trim_box": [
-          1,
+          10,
           0,
-          118,
-          114
+          116,
+          100
         ]
       },
       {
@@ -1210,38 +847,6 @@
         ]
       },
       {
-        "label": "upright-top",
-        "source_size": [
-          117,
-          114
-        ],
-        "uniform_scale": 0.14035087719298245,
-        "output_size": [
-          16,
-          16
-        ],
-        "rounding_error": [
-          -0.4210526315789451,
-          0.0
-        ]
-      },
-      {
-        "label": "upright-top",
-        "operation": "generated-upright-end-crop",
-        "source_box_in_cell": [
-          0,
-          0,
-          119,
-          114
-        ],
-        "trim_box": [
-          1,
-          0,
-          118,
-          114
-        ]
-      },
-      {
         "label": "upright-foot",
         "source_size": [
           106,
@@ -1271,102 +876,6 @@
           0,
           116,
           100
-        ]
-      },
-      {
-        "label": "upright-top",
-        "source_size": [
-          117,
-          114
-        ],
-        "uniform_scale": 0.14035087719298245,
-        "output_size": [
-          16,
-          16
-        ],
-        "rounding_error": [
-          -0.4210526315789451,
-          0.0
-        ]
-      },
-      {
-        "label": "upright-top",
-        "operation": "generated-upright-end-crop",
-        "source_box_in_cell": [
-          0,
-          0,
-          119,
-          114
-        ],
-        "trim_box": [
-          1,
-          0,
-          118,
-          114
-        ]
-      },
-      {
-        "label": "upright-foot",
-        "source_size": [
-          106,
-          100
-        ],
-        "uniform_scale": 0.16,
-        "output_size": [
-          17,
-          16
-        ],
-        "rounding_error": [
-          0.03999999999999915,
-          0.0
-        ]
-      },
-      {
-        "label": "upright-foot",
-        "operation": "generated-upright-end-crop",
-        "source_box_in_cell": [
-          0,
-          356,
-          119,
-          456
-        ],
-        "trim_box": [
-          10,
-          0,
-          116,
-          100
-        ]
-      },
-      {
-        "label": "upright-top",
-        "source_size": [
-          117,
-          114
-        ],
-        "uniform_scale": 0.14035087719298245,
-        "output_size": [
-          16,
-          16
-        ],
-        "rounding_error": [
-          -0.4210526315789451,
-          0.0
-        ]
-      },
-      {
-        "label": "upright-top",
-        "operation": "generated-upright-end-crop",
-        "source_box_in_cell": [
-          0,
-          0,
-          119,
-          114
-        ],
-        "trim_box": [
-          1,
-          0,
-          118,
-          114
         ]
       },
       {
@@ -1420,7 +929,17 @@
         "operation": "grain-on-straight-painted-rows",
         "native_period": 64,
         "max_grain_offset": 2,
-        "tile_world_origin_x": 237
+        "tile_world_origin_x": 237,
+        "reviewed_row_luma_offset": [
+          0,
+          -1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
       },
       {
         "label": "chat-top",
@@ -1435,84 +954,68 @@
       }
     ],
     "layout": "six-global-foreground-components",
-    "qhd_windows": {
-      "source": "round2-qhd-arches.png",
-      "source_sha256": "d140e641bcfd67d43543d04e0db7bc50698cc78f590f3c5102ce7c445996803a",
-      "face_masks": {
+    "waterworks": {
+      "sources": [
+        {
+          "file": "r313-v2-qhd-pillars.png",
+          "sha256": "638440063ee865da702a357e241fcdcb26add70e73e8caaae7043242c8d0c0c5",
+          "cells": {
+            "divider": [
+              593,
+              9,
+              677,
+              931
+            ],
+            "surround": [
+              990,
+              289,
+              1081,
+              869
+            ]
+          }
+        },
+        {
+          "file": "r313-v2-qhd-basins.png",
+          "sha256": "035e6d74fc695c5d00acc4585121c606523f9e06dbc6059596c6dc66c9a82992",
+          "cells": {
+            "left": [
+              70,
+              5,
+              1941,
+              418
+            ],
+            "right": [
+              43,
+              424,
+              1922,
+              783
+            ]
+          }
+        }
+      ],
+      "hands_per_pool": 4,
+      "shoulder_boxes": {
         "left": [
-          [
-            457,
-            318
-          ],
-          [
-            516,
-            279
-          ],
-          [
-            572,
-            241
-          ],
-          [
-            623,
-            200
-          ],
-          [
-            665,
-            163
-          ],
-          [
-            682,
-            163
-          ],
-          [
-            682,
-            343
-          ],
-          [
-            457,
-            343
-          ]
+          0,
+          1099,
+          229,
+          1174
         ],
         "right": [
-          [
-            1201,
-            318
-          ],
-          [
-            1144,
-            279
-          ],
-          [
-            1086,
-            241
-          ],
-          [
-            1035,
-            200
-          ],
-          [
-            993,
-            163
-          ],
-          [
-            976,
-            163
-          ],
-          [
-            976,
-            343
-          ],
-          [
-            1201,
-            343
-          ]
+          2331,
+          1099,
+          2560,
+          1174
         ]
       },
-      "source_offset_x": {
-        "left": -1,
-        "right": 0
-      },
-      "feather_atlas_px": 3
+      "surround": {
+        "visible_edge_rows": 56,
+        "native_tile_rows": 64,
+        "cap_rows": 8,
+        "left_x": 229,
+        "right_x": 2323,
+        "width": 8
+      }
     },
     "joint_rim_phase": 42,
     "proposals": [
@@ -1662,54 +1165,6 @@
     ],
     "method": "original-ImageGen-atlas-extraction",
     "cells": {
-      "left": {
-        "source_box": [
-          78,
-          156,
-          744,
-          363
-        ],
-        "component_box": [
-          80,
-          158,
-          742,
-          361
-        ],
-        "component_id": 0,
-        "component_pixels": 72811,
-        "size": [
-          666,
-          207
-        ],
-        "mapping_region": null,
-        "core_alpha_threshold": 200,
-        "antialias_margin": 2,
-        "isolated_component": true
-      },
-      "right": {
-        "source_box": [
-          925,
-          156,
-          1591,
-          363
-        ],
-        "component_box": [
-          927,
-          158,
-          1589,
-          361
-        ],
-        "component_id": 1,
-        "component_pixels": 73034,
-        "size": [
-          666,
-          207
-        ],
-        "mapping_region": null,
-        "core_alpha_threshold": 200,
-        "antialias_margin": 2,
-        "isolated_component": true
-      },
       "rail": {
         "source_box": [
           69,
@@ -1758,30 +1213,6 @@
         "antialias_margin": 2,
         "isolated_component": true
       },
-      "post": {
-        "source_box": [
-          1288,
-          390,
-          1407,
-          885
-        ],
-        "component_box": [
-          1290,
-          392,
-          1405,
-          883
-        ],
-        "component_id": 2,
-        "component_pixels": 41593,
-        "size": [
-          119,
-          495
-        ],
-        "mapping_region": null,
-        "core_alpha_threshold": 200,
-        "antialias_margin": 2,
-        "isolated_component": true
-      },
       "rivet": {
         "source_box": [
           1495,
@@ -1805,83 +1236,33 @@
         "core_alpha_threshold": 200,
         "antialias_margin": 2,
         "isolated_component": true
+      },
+      "post": {
+        "source_box": [
+          1288,
+          390,
+          1407,
+          885
+        ],
+        "component_box": [
+          1290,
+          392,
+          1405,
+          883
+        ],
+        "component_id": 2,
+        "component_pixels": 41593,
+        "size": [
+          119,
+          495
+        ],
+        "mapping_region": null,
+        "core_alpha_threshold": 200,
+        "antialias_margin": 2,
+        "isolated_component": true
       }
     },
     "operations": [
-      {
-        "label": "shoulder-left",
-        "source_size": [
-          664,
-          207
-        ],
-        "uniform_scale": 0.6521084337349398,
-        "output_size": [
-          433,
-          135
-        ],
-        "rounding_error": [
-          0.0,
-          0.013554216867476043
-        ]
-      },
-      {
-        "label": "shoulder-left",
-        "operation": "uniform-fit-and-square-inner-cut",
-        "source_box_in_cell": [
-          0,
-          0,
-          664,
-          207
-        ],
-        "native_size": [
-          433,
-          188
-        ],
-        "top_edge_trim": 0,
-        "transparent_top_margin": 55,
-        "focal_source_copies": 1,
-        "contact_rows": [
-          57,
-          188
-        ]
-      },
-      {
-        "label": "shoulder-right",
-        "source_size": [
-          663,
-          207
-        ],
-        "uniform_scale": 0.6530920060331825,
-        "output_size": [
-          433,
-          135
-        ],
-        "rounding_error": [
-          0.0,
-          -0.1900452488687847
-        ]
-      },
-      {
-        "label": "shoulder-right",
-        "operation": "uniform-fit-and-square-inner-cut",
-        "source_box_in_cell": [
-          3,
-          0,
-          666,
-          207
-        ],
-        "native_size": [
-          433,
-          188
-        ],
-        "top_edge_trim": 0,
-        "transparent_top_margin": 55,
-        "focal_source_copies": 1,
-        "contact_rows": [
-          56,
-          188
-        ]
-      },
       {
         "label": "rail",
         "operation": "opaque-source-face-crop",
@@ -1971,37 +1352,6 @@
         "repaired_world_phases": []
       },
       {
-        "label": "upright-shaft",
-        "source_size": [
-          82,
-          165
-        ],
-        "uniform_scale": 0.3170731707317073,
-        "output_size": [
-          26,
-          52
-        ],
-        "rounding_error": [
-          0.0,
-          -0.31707317073171026
-        ]
-      },
-      {
-        "label": "upright-shaft",
-        "operation": "native-shaft-row-repeat",
-        "source_box_in_middle": [
-          19,
-          0,
-          101,
-          165
-        ],
-        "native_size": [
-          26,
-          280
-        ],
-        "source_rows": 52
-      },
-      {
         "label": "rivet",
         "source_size": [
           75,
@@ -2018,35 +1368,35 @@
         ]
       },
       {
-        "label": "upright-top",
+        "label": "upright-foot",
         "source_size": [
-          117,
-          123
+          103,
+          108
         ],
-        "uniform_scale": 0.1951219512195122,
+        "uniform_scale": 0.2222222222222222,
         "output_size": [
           23,
           24
         ],
         "rounding_error": [
-          0.17073170731707066,
+          0.11111111111111072,
           0.0
         ]
       },
       {
-        "label": "upright-top",
+        "label": "upright-foot",
         "operation": "generated-upright-end-crop",
         "source_box_in_cell": [
           0,
-          0,
+          386,
           119,
-          124
+          495
         ],
         "trim_box": [
-          1,
-          1,
-          118,
-          124
+          8,
+          0,
+          111,
+          108
         ]
       },
       {
@@ -2082,38 +1432,6 @@
         ]
       },
       {
-        "label": "upright-top",
-        "source_size": [
-          117,
-          123
-        ],
-        "uniform_scale": 0.1951219512195122,
-        "output_size": [
-          23,
-          24
-        ],
-        "rounding_error": [
-          0.17073170731707066,
-          0.0
-        ]
-      },
-      {
-        "label": "upright-top",
-        "operation": "generated-upright-end-crop",
-        "source_box_in_cell": [
-          0,
-          0,
-          119,
-          124
-        ],
-        "trim_box": [
-          1,
-          1,
-          118,
-          124
-        ]
-      },
-      {
         "label": "upright-foot",
         "source_size": [
           103,
@@ -2143,102 +1461,6 @@
           0,
           111,
           108
-        ]
-      },
-      {
-        "label": "upright-top",
-        "source_size": [
-          117,
-          123
-        ],
-        "uniform_scale": 0.1951219512195122,
-        "output_size": [
-          23,
-          24
-        ],
-        "rounding_error": [
-          0.17073170731707066,
-          0.0
-        ]
-      },
-      {
-        "label": "upright-top",
-        "operation": "generated-upright-end-crop",
-        "source_box_in_cell": [
-          0,
-          0,
-          119,
-          124
-        ],
-        "trim_box": [
-          1,
-          1,
-          118,
-          124
-        ]
-      },
-      {
-        "label": "upright-foot",
-        "source_size": [
-          103,
-          108
-        ],
-        "uniform_scale": 0.2222222222222222,
-        "output_size": [
-          23,
-          24
-        ],
-        "rounding_error": [
-          0.11111111111111072,
-          0.0
-        ]
-      },
-      {
-        "label": "upright-foot",
-        "operation": "generated-upright-end-crop",
-        "source_box_in_cell": [
-          0,
-          386,
-          119,
-          495
-        ],
-        "trim_box": [
-          8,
-          0,
-          111,
-          108
-        ]
-      },
-      {
-        "label": "upright-top",
-        "source_size": [
-          117,
-          123
-        ],
-        "uniform_scale": 0.1951219512195122,
-        "output_size": [
-          23,
-          24
-        ],
-        "rounding_error": [
-          0.17073170731707066,
-          0.0
-        ]
-      },
-      {
-        "label": "upright-top",
-        "operation": "generated-upright-end-crop",
-        "source_box_in_cell": [
-          0,
-          0,
-          119,
-          124
-        ],
-        "trim_box": [
-          1,
-          1,
-          118,
-          124
         ]
       },
       {
@@ -2292,7 +1514,21 @@
         "operation": "grain-on-straight-painted-rows",
         "native_period": 64,
         "max_grain_offset": 2,
-        "tile_world_origin_x": 445
+        "tile_world_origin_x": 445,
+        "reviewed_row_luma_offset": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          -1,
+          0,
+          0,
+          1,
+          0
+        ]
       },
       {
         "label": "chat-top",
@@ -2307,6 +1543,81 @@
       }
     ],
     "layout": "six-global-foreground-components",
+    "waterworks": {
+      "sources": [
+        {
+          "file": "r313-v2-uhd-pillars.png",
+          "sha256": "7ead38a2a6ccdebe73ecc2e44b1881445fec96883ee23fbfe60bca592af1a86b",
+          "cells": {
+            "divider": [
+              555,
+              11,
+              649,
+              924
+            ],
+            "surround": [
+              1024,
+              332,
+              1118,
+              924
+            ]
+          }
+        },
+        {
+          "file": "r313-v2-uhd-basins.png",
+          "sha256": "b6c780c47e2ee185c10a8e12ecdd3f211522d6a4c25864ff1f7efb6e4d89bf25",
+          "cells": {
+            "left": [
+              141,
+              10,
+              2034,
+              353
+            ],
+            "right": [
+              137,
+              363,
+              2032,
+              701
+            ]
+          }
+        }
+      ],
+      "hands_per_pool": 4,
+      "shoulder_boxes": {
+        "left": [
+          0,
+          1691,
+          433,
+          1804
+        ],
+        "right": [
+          3407,
+          1691,
+          3840,
+          1804
+        ]
+      },
+      "jamb_side_stream": {
+        "divider_crop": [
+          66,
+          0,
+          90,
+          913
+        ],
+        "jamb_columns": [
+          77,
+          94
+        ]
+      },
+      "surround": {
+        "visible_edge_rows": 80,
+        "native_tile_rows": 64,
+        "cap_rows": 12,
+        "left_x": 433,
+        "right_x": 3395,
+        "width": 12
+      }
+    },
     "joint_rim_phase": 34,
     "proposals": [
       {

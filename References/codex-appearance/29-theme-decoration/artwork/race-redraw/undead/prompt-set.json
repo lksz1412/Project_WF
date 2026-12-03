@@ -1,7 +1,8 @@
 {
   "theme": "undead",
   "tool": "image_gen.imagegen",
-  "method": "sketch-to-render, three independent native-preset atlases",
+  "method": "sketch-to-render with separate source paintings for each native resolution",
+  "current_art": "r313_review2",
   "presets": {
     "fhd": {
       "prompt": "Use case: sketch-to-render. Production transparent RGBA game-interface texture atlas. Render a fresh original sheet for FHD 1920x1080; compact shoulders drawn to read at 55 pixels. Use the steep, short FHD shape with a small number of bold readable carved masses, and a solid straight inner end. Image 1 is the exact six-island silhouette and spatial guide. Image 2 shows only the native layout of the game UI; do not paint the complete UI. Image 3 gives the quality of the hand-painted relief, the subtle wear of light-catching edges and dimensional undercuts; invent the theme's own forms. Layout: in the upper area, TWO completely separate shoulder sprites side by side. Left sprite has a low left toe and its tall, flat upright attachment cut on the RIGHT. Right sprite has the tall upright on its LEFT and its low toe to the right. Both are solid, square at the inner attachment, flat at the bottom. In the lower left of the atlas paint two separate continuous horizontal rectangular solids: first a narrow rail, below it a much broader very DARK status material swatch. Both are square-ended, straight, with steady lighting across their length, absolutely no centre join, inset badge or vertical border. Never paint corner decorations on these material swatches. In the lower right, a third SEPARATE sprite is a single vertical divider that includes its distinctive capital and foot. On its right a fourth small SEPARATE round stud. Exactly six distinct cuttable islands. Orthographic front, painterly dark-craft game art, not a flat vector diagram. No labels, text, checkerboard, strokes on the background, guide outlines, glows or shadows cast outside an object. Each piece fully contained with generous transparent space. Forsaken Gothic masonry: charcoal-black stone #2B2A2E, rusty old iron #5C4A3A, weathered bone-coloured ridges #BDB49A, a SMALL pool of opaque, dull polluted green water #5E9A3A. The shoulder is a hefty wedge-shaped half-buttress from a pointed Gothic arch. Three pronounced rib-like rusty iron ribs spring out from the high square inner cut and curve down and outward into the flat stone cornice. One short clearly visible trickle of murky green water escapes a crack in each shoulder, runs down the carved face and stops on its own sill, strictly inside the silhouette. One narrow vertical post: pointed-arch capital, basalt shaft, a rusty vertical rib and one green damp stain, blunt stone foot. Round oxidized iron stud. Top rail is dark weathered stone with iron highlights. The STATUS swatch is very dark black stone grain with only a fine continuous rusty iron bottom line.",
@@ -45,6 +46,664 @@
       ],
       "transparent_background": true,
       "paint": "round1-uhd-paint.png"
+    }
+  },
+  "r313": {
+    "tool": "image_gen.imagegen",
+    "method": "sketch-to-render",
+    "reference_use": "R313 statue photograph supplied only to ImageGen for the reaching hands and half-buried skulls. Each preset has its own original atlas.",
+    "presets": {
+      "fhd": {
+        "paint": "r313-fhd-pools.png",
+        "prompt": "Use case: sketch-to-render. Paint an ORIGINAL production sprite atlas for a Forsaken / Undercity game HUD. A genuinely TRANSPARENT PNG with four separate cut-out islands. Image 1 (statue photograph) is only a guide to the charcoal, rough bark-cracked skin, silver-grey highlights with a faint cold bluish sheen, bony hooked fingertips, twisted reaching anatomy and skulls half-buried in knobbly black soil. Design wholly new hands and ground. Omit the angel, wings, gold, chains, pedestal, human legs, lettering. Image 2 is the native monochrome HUD placement stencil: only the narrow two chat-top shoulders and the vertical posts are being supplied as loose art. Image 3 gives only the quality of painterly edge wear. Orthographic straight-on videogame relief, camera slightly above the shallow basin to see the surface. Drawable at real UI pixel sizes: big readable lively silhouettes, broken cold silver edge light on the upper knuckles and forehead of skulls, heavy dark shadows between long bony fingers. Foreground distinct from a busy game wall. Palette: violet-black damp stone and charcoal black flesh, silver grey wear, one luminous accent of sickly yellow-green plague water. No gold, red, cyan lights, black backdrop or shadow cast beyond the islands.\nAtlas layout: on the LEFT THREE QUARTERS, the TOP row is an entire LEFT shoulder ornament, and directly BELOW it is a separate entire RIGHT shoulder ornament. Uniform art scale on both. On the far RIGHT place two separate vertical pillar specimens, with space between all four pieces. Leave transparent breathing room between sprites and around the outside. The pair of shoulders are mirror compositions with different hand poses, finger spacing, drips, skull positions and asymmetric detail. Each is a LOW WIDE, almost horizontally level, shallow broken stone gutter on a straight dark bottom sill sitting on the chat rail. Show a luminous acid-green ellipse of water, tiny surface bubbles, concentric ripples around wrists, dripping green water running over black knuckles. Strong recognisable palms, long bent fingers and a thumb, arms bent and reaching up to the open sky from the water, hands of different heights, with transparent sky gaps. Skull fragments embedded at water level in lumps of black soil. Left composition lowers to the outer LEFT, thicker cut stone at the RIGHT; the right composition lowers toward its outer RIGHT. Include a small pointed Gothic niche carved low into each stone lip. Keep all hand tips clear of the ends. Low attached stone rim stays visible across the bottom, modest in height. Do not draw a triangular solid or ramp behind the arms.\nTwo pillars: far-right strip of atlas. One tall narrow straight rectangular front-on dark violet-black stone divider (fully painted rectangular face, parallel sides; flat cap and foot same width as shaft); next to it a separate shorter slim, equally rectangular stone surround post. The luminous green river banks up at each cap and OVERFLOWS down the FRONT. Show prominent broad liquid fronts splitting into three distinct viscous, irregular rivulets of different lengths with dark stone exposed between. They progressively narrow to hanging pear-shaped luminous drops on the lower half, dark foot below. Each green stream is visually continuous from the top pool meniscus to its drop. Confine all water to the pillar width. No jutting head, no ornate crown, no ribbon wrapped round post, no repeated tiles. These are two different paintings of a working stone aqueduct. No other objects. Keep the painted background transparent.\nPaint specifically for the 1920×1080 FHD layout. At final size each compact shoulder fits just 55×32 pixels. A tight and broad 1.7:1 shoulder silhouette: exactly THREE bold hands per pond, staggered low/medium/high. Give the hands large gaunt palms, at least two clearly separated raised fingers and distinct negative space from the neighboring arm. Commit to big simple shapes with fewer chips and one big ripple. Native full divider is about 14×180, short post about 6×48. Entire props, never clipped.",
+        "referenced_image_paths": [
+          "D:/Projects/Project_WF/.claude/worktrees/adoring-hypatia-000557/References/claude-appearance/81-undead-ref/reaching-hands-statue.jpg",
+          "References/codex-appearance/29-theme-decoration/artwork/native-redraw/fhd-guide.png",
+          "References/codex-appearance/29-theme-decoration/devil-redraw/uhd-support-left.png"
+        ],
+        "transparent_background": true,
+        "cells": {
+          "divider": [
+            1350,
+            50,
+            1484,
+            877
+          ],
+          "surround": [
+            1581,
+            385,
+            1660,
+            877
+          ]
+        },
+        "hands_per_pool": 3,
+        "sha256": "4d505bc9a0f4fe7142ef6c7cc7932f57681fb36547daffe7414d71113fe00ce9",
+        "shoulder_paint": [
+          {
+            "paint": "r313-fhd-basins.png",
+            "prompt": "Sketch-to-render. Two transparent hand-painted Forsaken / Undercity decorative chat-rail sprites. Follow the FIRST supplied grey silhouette stencil closely for the RELATIVE WIDTH, HEIGHT, placement of wrists and surface area of the pools. The light-grey ellipses are OPEN WATER to paint a vivid magical spring-leaf green (#61eb36), with a few white-green glints, dark green depth, readable bubbles and concentric ripples. The elbows and oval placeholders are to be completely replaced by detailed anatomical clawed undead forearms and hands reaching to the sky, as in reference TWO. Different heights and gestures. The photographic reference is for the cracked charcoal-black bark skin, faint cool-blue silver flecks on raised sinews, very long individual knuckles, hooked claws and skulls half-buried in lumpy black soil only. No wings, gold, chains or angel. Image 3 is the native grey HUD geometry guide. Image 4 is the dimensional game-art quality reference only. Front-on illustration with just enough view from above to see the PLENTIFUL GLOWING GREEN WATER between wrists. Almost a THIRD of the total hand-to-bottom height is the surface of this slow bright poison river collected in a low stone pool. Clearly visible green drops hanging beneath claw tips and joining the pool again. Broken dark violet-black stone facing, very low outside toe and flat straight bottom seat, slightly deeper inside docking end with a tiny pointed Gothic niche incised in it. Silver-grey highlights on the black fingers, bright edge light so even one finger separates at native size. Clear dark stone visible under the water. One half-buried skull per shoulder. The right composition mirrors how the left rises toward the frame but each hand is freshly and differently posed, palms and side views. Entire bodies of water, all fingers and all stone ends intact, ample transparent margin around and BETWEEN the sprites. Genuine transparent backdrop. No shadow, foreground glow outside the silhouettes, model stand, wall, image panel, text, UI mockup, sheet guides or any other sprites. Keep the hue BRIGHT PLAGUE GREEN throughout the water.\nFHD: put BOTH complete compact shoulders SIDE BY SIDE as in the guide. Each is 55x30 display pixels, width to maximum finger-tip height ~1.83. Exactly three bold, especially legible widely separated forearms per pool. The low hand at each outside tip still has a palm and long fingers.",
+            "referenced_image_paths": [
+              "References/codex-appearance/29-theme-decoration/artwork/race-redraw/undead/r313-fhd-pool-guide.png",
+              "D:/Projects/Project_WF/.claude/worktrees/adoring-hypatia-000557/References/claude-appearance/81-undead-ref/reaching-hands-statue.jpg",
+              "References/codex-appearance/29-theme-decoration/artwork/native-redraw/fhd-guide.png",
+              "References/codex-appearance/29-theme-decoration/devil-redraw/uhd-support-left.png"
+            ],
+            "transparent_background": true,
+            "cells": {
+              "left": [
+                16,
+                177,
+                816,
+                728
+              ],
+              "right": [
+                882,
+                148,
+                1684,
+                729
+              ]
+            },
+            "sha256": "6933bd34d25cd42dc3dc4a455bc36bf3f684757e3ee9be08a6a63ae76ea7cf1c"
+          }
+        ],
+        "open_water_x": {}
+      },
+      "qhd": {
+        "paint": "r313-qhd-pools.png",
+        "prompt": "Use case: sketch-to-render. Paint an ORIGINAL production sprite atlas for a Forsaken / Undercity game HUD. A genuinely TRANSPARENT PNG with four separate cut-out islands. Image 1 (statue photograph) is only a guide to the charcoal, rough bark-cracked skin, silver-grey highlights with a faint cold bluish sheen, bony hooked fingertips, twisted reaching anatomy and skulls half-buried in knobbly black soil. Design wholly new hands and ground. Omit the angel, wings, gold, chains, pedestal, human legs, lettering. Image 2 is the native monochrome HUD placement stencil: only the narrow two chat-top shoulders and the vertical posts are being supplied as loose art. Image 3 gives only the quality of painterly edge wear. Orthographic straight-on videogame relief, camera slightly above the shallow basin to see the surface. Drawable at real UI pixel sizes: big readable lively silhouettes, broken cold silver edge light on the upper knuckles and forehead of skulls, heavy dark shadows between long bony fingers. Foreground distinct from a busy game wall. Palette: violet-black damp stone and charcoal black flesh, silver grey wear, one luminous accent of sickly yellow-green plague water. No gold, red, cyan lights, black backdrop or shadow cast beyond the islands.\nAtlas layout: on the LEFT THREE QUARTERS, the TOP row is an entire LEFT shoulder ornament, and directly BELOW it is a separate entire RIGHT shoulder ornament. Uniform art scale on both. On the far RIGHT place two separate vertical pillar specimens, with space between all four pieces. Leave transparent breathing room between sprites and around the outside. The pair of shoulders are mirror compositions with different hand poses, finger spacing, drips, skull positions and asymmetric detail. Each is a LOW WIDE, almost horizontally level, shallow broken stone gutter on a straight dark bottom sill sitting on the chat rail. Show a luminous acid-green ellipse of water, tiny surface bubbles, concentric ripples around wrists, dripping green water running over black knuckles. Strong recognisable palms, long bent fingers and a thumb, arms bent and reaching up to the open sky from the water, hands of different heights, with transparent sky gaps. Skull fragments embedded at water level in lumps of black soil. Left composition lowers to the outer LEFT, thicker cut stone at the RIGHT; the right composition lowers toward its outer RIGHT. Include a small pointed Gothic niche carved low into each stone lip. Keep all hand tips clear of the ends. Low attached stone rim stays visible across the bottom, modest in height. Do not draw a triangular solid or ramp behind the arms.\nTwo pillars: far-right strip of atlas. One tall narrow straight rectangular front-on dark violet-black stone divider (fully painted rectangular face, parallel sides; flat cap and foot same width as shaft); next to it a separate shorter slim, equally rectangular stone surround post. The luminous green river banks up at each cap and OVERFLOWS down the FRONT. Show prominent broad liquid fronts splitting into three distinct viscous, irregular rivulets of different lengths with dark stone exposed between. They progressively narrow to hanging pear-shaped luminous drops on the lower half, dark foot below. Each green stream is visually continuous from the top pool meniscus to its drop. Confine all water to the pillar width. No jutting head, no ornate crown, no ribbon wrapped round post, no repeated tiles. These are two different paintings of a working stone aqueduct. No other objects. Keep the painted background transparent.\nPaint a fresh design for 2560×1440 QHD. Each long, shallow shoulder trough fits about 200×42 pixels, approximately five times as wide as high. Exactly FOUR recognisable wet black reaching hands of different heights on each shoulder. Unevenly space the wrists, separated palms and claw fingers. Slender bands of broken black stone, visible green surface, one half-buried skull, individual ripples. Native full divider about 18×208, short post about 8×56. Both shoulders and both pillars entirely visible.",
+        "referenced_image_paths": [
+          "D:/Projects/Project_WF/.claude/worktrees/adoring-hypatia-000557/References/claude-appearance/81-undead-ref/reaching-hands-statue.jpg",
+          "References/codex-appearance/29-theme-decoration/artwork/native-redraw/qhd-guide.png",
+          "References/codex-appearance/29-theme-decoration/devil-redraw/uhd-support-left.png"
+        ],
+        "transparent_background": true,
+        "cells": {
+          "divider": [
+            1351,
+            57,
+            1481,
+            866
+          ],
+          "surround": [
+            1554,
+            366,
+            1634,
+            837
+          ]
+        },
+        "hands_per_pool": 4,
+        "sha256": "3ac574c262cb37b039c5174dfdf2f63a4f1018f79652f043db1893f50905284c",
+        "shoulder_paint": [
+          {
+            "paint": "r313-qhd-basins.png",
+            "prompt": "Sketch-to-render. Two transparent hand-painted Forsaken / Undercity decorative chat-rail sprites. Follow the FIRST supplied grey silhouette stencil closely for the RELATIVE WIDTH, HEIGHT, placement of wrists and surface area of the pools. The light-grey ellipses are OPEN WATER to paint a vivid magical spring-leaf green (#61eb36), with a few white-green glints, dark green depth, readable bubbles and concentric ripples. The elbows and oval placeholders are to be completely replaced by detailed anatomical clawed undead forearms and hands reaching to the sky, as in reference TWO. Different heights and gestures. The photographic reference is for the cracked charcoal-black bark skin, faint cool-blue silver flecks on raised sinews, very long individual knuckles, hooked claws and skulls half-buried in lumpy black soil only. No wings, gold, chains or angel. Image 3 is the native grey HUD geometry guide. Image 4 is the dimensional game-art quality reference only. Front-on illustration with just enough view from above to see the PLENTIFUL GLOWING GREEN WATER between wrists. Almost a THIRD of the total hand-to-bottom height is the surface of this slow bright poison river collected in a low stone pool. Clearly visible green drops hanging beneath claw tips and joining the pool again. Broken dark violet-black stone facing, very low outside toe and flat straight bottom seat, slightly deeper inside docking end with a tiny pointed Gothic niche incised in it. Silver-grey highlights on the black fingers, bright edge light so even one finger separates at native size. Clear dark stone visible under the water. One half-buried skull per shoulder. The right composition mirrors how the left rises toward the frame but each hand is freshly and differently posed, palms and side views. Entire bodies of water, all fingers and all stone ends intact, ample transparent margin around and BETWEEN the sprites. Genuine transparent backdrop. No shadow, foreground glow outside the silhouettes, model stand, wall, image panel, text, UI mockup, sheet guides or any other sprites. Keep the hue BRIGHT PLAGUE GREEN throughout the water.\nQHD: two full-width shallow designs STACKED, one across the upper row and the other across the lower row to match the guide. Each complete ornament including fingertips is 214 by 42 final display pixels; preserve the 5:1 aspect ratio, with water broad and a long, narrow lip. Exactly four individually legible hands per pond, one prominent crooked claw and some open, splayed palms. Fill the long distances between wrists with agitated green water and dark rock.",
+            "referenced_image_paths": [
+              "References/codex-appearance/29-theme-decoration/artwork/race-redraw/undead/r313-qhd-pool-guide.png",
+              "D:/Projects/Project_WF/.claude/worktrees/adoring-hypatia-000557/References/claude-appearance/81-undead-ref/reaching-hands-statue.jpg",
+              "References/codex-appearance/29-theme-decoration/artwork/native-redraw/qhd-guide.png",
+              "References/codex-appearance/29-theme-decoration/devil-redraw/uhd-support-left.png"
+            ],
+            "transparent_background": true,
+            "cells": {
+              "left": [
+                29,
+                6,
+                2146,
+                357
+              ]
+            },
+            "sha256": "146f95339db098d3e61633fbe7fae9a6b8e82b0a4de55d1ab50ca0d27451e6b8"
+          },
+          {
+            "paint": "r313-qhd-right.png",
+            "prompt": "Sketch-to-render. Paint just ONE original game UI sprite, the RIGHT shoulder at 2560×1440, 214×42 native pixels; bolder clean fingers in profile, one open palm and distinct gaps between the hands. First image is a same-resolution styling reference sheet; match the TOP sprite's broad spring-green water, low approximately 5:1 proportions including the highest fingertips, camera, value and violet-black stone. The crucial change for this RIGHT ornament: put the thicker, squared-off dark masonry dock with a narrow Gothic pointed recess at the FAR LEFT. The bottom sill is perfectly level and the stone lip slopes DOWN toward a thin weathered toe at the FAR RIGHT. At the rightmost end there is absolutely no high stone wall or window. Single horizontal stone canal basin, one sprite in the middle of the sheet with transparent empty margins on all sides, every fingertip intact. Arrange FOUR distinct gaunt black arms breaking this broad glowing green pool and reaching to the sky. The taller ones rise in the LEFT half, stepping down to the shorter hands in the RIGHT half. Vary the gestures and silhouettes from the style reference: one twisted knuckle-up hand opening towards the eye, a second in sharp hooked profile with forearm bent the other way, a low splayed hand, one partly submerged claw. Give each palm a thumb and visibly separated long crooked fingers. Use image 2 only for the rough bark-cracked skin with silver-grey glints and subtle blue, and for skulls half-buried among dark rubble. No wings, gold or chains. Green moisture drips from several wrists and claws. Water surface broad enough for distinct bubbles and overlapping rings. The third image is the right-side placement in the actual HUD. The fourth image is the approved painterly material-quality reference. Original WoW-style dark fantasy game sprite, clean detail, dark violet-black masonry and a single plague-green highlight. Fill a long, low single horizontal strip centered in the image. Genuine alpha transparency. No other sprite, border, label or scene.",
+            "referenced_image_paths": [
+              "References/codex-appearance/29-theme-decoration/artwork/race-redraw/undead/r313-qhd-basins.png",
+              "D:/Projects/Project_WF/.claude/worktrees/adoring-hypatia-000557/References/claude-appearance/81-undead-ref/reaching-hands-statue.jpg",
+              "References/codex-appearance/29-theme-decoration/artwork/native-redraw/qhd-guide.png",
+              "References/codex-appearance/29-theme-decoration/devil-redraw/uhd-support-left.png"
+            ],
+            "transparent_background": true,
+            "cells": {
+              "right": [
+                43,
+                45,
+                2133,
+                629
+              ]
+            },
+            "sha256": "1cd9ba81e253c175177e306a0d29dab2eb696384db7405609acf350571c9a429"
+          }
+        ],
+        "open_water_x": {
+          "left": [
+            [
+              476,
+              704
+            ],
+            [
+              978,
+              1205
+            ],
+            [
+              1435,
+              1624
+            ]
+          ],
+          "right": [
+            [
+              649,
+              726
+            ],
+            [
+              1005,
+              1118
+            ],
+            [
+              1397,
+              1535
+            ],
+            [
+              1960,
+              2080
+            ]
+          ]
+        }
+      },
+      "uhd": {
+        "paint": "r313-uhd-pools.png",
+        "prompt": "Use case: sketch-to-render. Paint an ORIGINAL production sprite atlas for a Forsaken / Undercity game HUD. A genuinely TRANSPARENT PNG with four separate cut-out islands. Image 1 (statue photograph) is only a guide to the charcoal, rough bark-cracked skin, silver-grey highlights with a faint cold bluish sheen, bony hooked fingertips, twisted reaching anatomy and skulls half-buried in knobbly black soil. Design wholly new hands and ground. Omit the angel, wings, gold, chains, pedestal, human legs, lettering. Image 2 is the native monochrome HUD placement stencil: only the narrow two chat-top shoulders and the vertical posts are being supplied as loose art. Image 3 gives only the quality of painterly edge wear. Orthographic straight-on videogame relief, camera slightly above the shallow basin to see the surface. Drawable at real UI pixel sizes: big readable lively silhouettes, broken cold silver edge light on the upper knuckles and forehead of skulls, heavy dark shadows between long bony fingers. Foreground distinct from a busy game wall. Palette: violet-black damp stone and charcoal black flesh, silver grey wear, one luminous accent of sickly yellow-green plague water. No gold, red, cyan lights, black backdrop or shadow cast beyond the islands.\nAtlas layout: on the LEFT THREE QUARTERS, the TOP row is an entire LEFT shoulder ornament, and directly BELOW it is a separate entire RIGHT shoulder ornament. Uniform art scale on both. On the far RIGHT place two separate vertical pillar specimens, with space between all four pieces. Leave transparent breathing room between sprites and around the outside. The pair of shoulders are mirror compositions with different hand poses, finger spacing, drips, skull positions and asymmetric detail. Each is a LOW WIDE, almost horizontally level, shallow broken stone gutter on a straight dark bottom sill sitting on the chat rail. Show a luminous acid-green ellipse of water, tiny surface bubbles, concentric ripples around wrists, dripping green water running over black knuckles. Strong recognisable palms, long bent fingers and a thumb, arms bent and reaching up to the open sky from the water, hands of different heights, with transparent sky gaps. Skull fragments embedded at water level in lumps of black soil. Left composition lowers to the outer LEFT, thicker cut stone at the RIGHT; the right composition lowers toward its outer RIGHT. Include a small pointed Gothic niche carved low into each stone lip. Keep all hand tips clear of the ends. Low attached stone rim stays visible across the bottom, modest in height. Do not draw a triangular solid or ramp behind the arms.\nTwo pillars: far-right strip of atlas. One tall narrow straight rectangular front-on dark violet-black stone divider (fully painted rectangular face, parallel sides; flat cap and foot same width as shaft); next to it a separate shorter slim, equally rectangular stone surround post. The luminous green river banks up at each cap and OVERFLOWS down the FRONT. Show prominent broad liquid fronts splitting into three distinct viscous, irregular rivulets of different lengths with dark stone exposed between. They progressively narrow to hanging pear-shaped luminous drops on the lower half, dark foot below. Each green stream is visually continuous from the top pool meniscus to its drop. Confine all water to the pillar width. No jutting head, no ornate crown, no ribbon wrapped round post, no repeated tiles. These are two different paintings of a working stone aqueduct. No other objects. Keep the painted background transparent.\nPaint a fresh fine-detail design for 3840×2160 UHD. Very wide and LOW silhouette for each shoulder pool: the trough and raised hands together about 300×60 display pixels (at least a 5:1 width to FULL height). Exactly FOUR undead arms per pool. Arrange on the left shoulder: a low hand breaking the surface, reaching claw in three-quarter profile, taller open palm and twisted, curled fingers near the inner stone docking end. On the right shoulder reverse the height grouping but design different hands from scratch. Low-walled ancient violet-black canal, bright moving poison water against dark rock, two half-buried skulls, graceful changes of height, keep full hands visible. Native divider 26×280, surround upright 12×80. Make the hottest water highlights read against the skin and stone without a haze. Entire, uncut atlas islands.",
+        "referenced_image_paths": [
+          "D:/Projects/Project_WF/.claude/worktrees/adoring-hypatia-000557/References/claude-appearance/81-undead-ref/reaching-hands-statue.jpg",
+          "References/codex-appearance/29-theme-decoration/artwork/native-redraw/uhd-guide.png",
+          "References/codex-appearance/29-theme-decoration/devil-redraw/uhd-support-left.png"
+        ],
+        "transparent_background": true,
+        "cells": {
+          "divider": [
+            1356,
+            63,
+            1487,
+            895
+          ],
+          "surround": [
+            1552,
+            372,
+            1633,
+            774
+          ]
+        },
+        "hands_per_pool": 4,
+        "sha256": "6a064b4208756ac9ca28fd37a812a8f95ea955e11e32cc43edfa350435c5fe32",
+        "shoulder_paint": [
+          {
+            "paint": "r313-uhd-basins.png",
+            "prompt": "Sketch-to-render. Two transparent hand-painted Forsaken / Undercity decorative chat-rail sprites. Follow the FIRST supplied grey silhouette stencil closely for the RELATIVE WIDTH, HEIGHT, placement of wrists and surface area of the pools. The light-grey ellipses are OPEN WATER to paint a vivid magical spring-leaf green (#61eb36), with a few white-green glints, dark green depth, readable bubbles and concentric ripples. The elbows and oval placeholders are to be completely replaced by detailed anatomical clawed undead forearms and hands reaching to the sky, as in reference TWO. Different heights and gestures. The photographic reference is for the cracked charcoal-black bark skin, faint cool-blue silver flecks on raised sinews, very long individual knuckles, hooked claws and skulls half-buried in lumpy black soil only. No wings, gold, chains or angel. Image 3 is the native grey HUD geometry guide. Image 4 is the dimensional game-art quality reference only. Front-on illustration with just enough view from above to see the PLENTIFUL GLOWING GREEN WATER between wrists. Almost a THIRD of the total hand-to-bottom height is the surface of this slow bright poison river collected in a low stone pool. Clearly visible green drops hanging beneath claw tips and joining the pool again. Broken dark violet-black stone facing, very low outside toe and flat straight bottom seat, slightly deeper inside docking end with a tiny pointed Gothic niche incised in it. Silver-grey highlights on the black fingers, bright edge light so even one finger separates at native size. Clear dark stone visible under the water. One half-buried skull per shoulder. The right composition mirrors how the left rises toward the frame but each hand is freshly and differently posed, palms and side views. Entire bodies of water, all fingers and all stone ends intact, ample transparent margin around and BETWEEN the sprites. Genuine transparent backdrop. No shadow, foreground glow outside the silhouettes, model stand, wall, image panel, text, UI mockup, sheet guides or any other sprites. Keep the hue BRIGHT PLAGUE GREEN throughout the water.\nUHD: two long low designs STACKED. Left pool across the upper row, separately painted right pool across the lower row. Each is a complete 320 by 60 final display pixel silhouette, more than FIVE times as wide as the tall hand tips. Use the guide's low, wide proportions. Four individually legible clawed hands per pool spaced along its length. Expand the pool horizontally and use the full guide, rather than making the arms taller. Preserve subtle sculptural details, wet drips, gleaming flesh ridges, and isolated rings around each wrist. Show the carved ancient stone sill attached to the rail.",
+            "referenced_image_paths": [
+              "References/codex-appearance/29-theme-decoration/artwork/race-redraw/undead/r313-uhd-pool-guide.png",
+              "D:/Projects/Project_WF/.claude/worktrees/adoring-hypatia-000557/References/claude-appearance/81-undead-ref/reaching-hands-statue.jpg",
+              "References/codex-appearance/29-theme-decoration/artwork/native-redraw/uhd-guide.png",
+              "References/codex-appearance/29-theme-decoration/devil-redraw/uhd-support-left.png"
+            ],
+            "transparent_background": true,
+            "cells": {
+              "left": [
+                69,
+                10,
+                2097,
+                358
+              ]
+            },
+            "sha256": "bc437f18a316fb147837045ecd32c4d5c05ae26d614ff6c067cbf5b6ced552d2"
+          },
+          {
+            "paint": "r313-uhd-right.png",
+            "prompt": "Sketch-to-render. Paint just ONE original game UI sprite, the RIGHT shoulder at 3840×2160, 320×60 native pixels; broad cracked palms, silver-grey knuckles and individually hooked fingers, with one shorter arm barely breaking the surface near the far right. First image is a same-resolution styling reference sheet; match the TOP sprite's broad spring-green water, low approximately 5:1 proportions including the highest fingertips, camera, value and violet-black stone. The crucial change for this RIGHT ornament: put the thicker, squared-off dark masonry dock with a narrow Gothic pointed recess at the FAR LEFT. The bottom sill is perfectly level and the stone lip slopes DOWN toward a thin weathered toe at the FAR RIGHT. At the rightmost end there is absolutely no high stone wall or window. Single horizontal stone canal basin, one sprite in the middle of the sheet with transparent empty margins on all sides, every fingertip intact. Arrange FOUR distinct gaunt black arms breaking this broad glowing green pool and reaching to the sky. The taller ones rise in the LEFT half, stepping down to the shorter hands in the RIGHT half. Vary the gestures and silhouettes from the style reference: one twisted knuckle-up hand opening towards the eye, a second in sharp hooked profile with forearm bent the other way, a low splayed hand, one partly submerged claw. Give each palm a thumb and visibly separated long crooked fingers. Use image 2 only for the rough bark-cracked skin with silver-grey glints and subtle blue, and for skulls half-buried among dark rubble. No wings, gold or chains. Green moisture drips from several wrists and claws. Water surface broad enough for distinct bubbles and overlapping rings. The third image is the right-side placement in the actual HUD. The fourth image is the approved painterly material-quality reference. Original WoW-style dark fantasy game sprite, clean detail, dark violet-black masonry and a single plague-green highlight. Fill a long, low single horizontal strip centered in the image. Genuine alpha transparency. No other sprite, border, label or scene.",
+            "referenced_image_paths": [
+              "References/codex-appearance/29-theme-decoration/artwork/race-redraw/undead/r313-uhd-basins.png",
+              "D:/Projects/Project_WF/.claude/worktrees/adoring-hypatia-000557/References/claude-appearance/81-undead-ref/reaching-hands-statue.jpg",
+              "References/codex-appearance/29-theme-decoration/artwork/native-redraw/uhd-guide.png",
+              "References/codex-appearance/29-theme-decoration/devil-redraw/uhd-support-left.png"
+            ],
+            "transparent_background": true,
+            "cells": {
+              "right": [
+                38,
+                74,
+                2138,
+                605
+              ]
+            },
+            "sha256": "ecb5d7a43757f82fe9d3769dbfffc61ee5f786a0a784abdd4952ba58b704a19d"
+          }
+        ],
+        "open_water_x": {
+          "left": [
+            [
+              488,
+              685
+            ],
+            [
+              1000,
+              1147
+            ],
+            [
+              1400,
+              1580
+            ]
+          ],
+          "right": [
+            [
+              689,
+              766
+            ],
+            [
+              1107,
+              1132
+            ],
+            [
+              1524,
+              1624
+            ],
+            [
+              1965,
+              2090
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "r313_review2": {
+    "review": "19:4x · reaching arms and stone basin up to the Dominos outside face",
+    "presets": {
+      "uhd": {
+        "paint": "r313-v2-uhd-pillars.png",
+        "prompt": "Sketch-to-render. Two ORIGINAL cut-out game interface sprites for an Undercity plague aqueduct. Paint ONLY two unbroken vertical rectangular stone post faces on transparent background, substantial clear gutter between them, no environment or other objects. LEFT: a very tall narrow rectangle, about 1:10 front face; RIGHT: separate shorter and slimmer rectangular jamb, about 1:6 front face. Square-cut tops, full darker rectangular feet, parallel plumb sides, head and foot the same width as the face. Both equally magnified, all edges within clear margins. Use the first image's marked native geometry and the second image's hand-painted violet-black damaged stone. Paint the slow, viscous overpowering plague green flow on the posts MUCH wider than the pencil lines in the second reference: one bright, sheet-like cohesive ribbon about one fourth the shaft width on the divider and almost HALF of the short jamb width, one thinner separate drip and one medium stream. They crest over the flat stone lip, diverge around rough stone, leave dark space between the streams, remain attached and flow different distances down the face. Thick green bulbous ends and green-white specular cores. Expose dry, purple-black rock more toward the foot; keep water on the face, squared stone boundary with no drops, shadow or haze outside. Front-on straight precision game painterly relief with visible depth, original worn material, no skulls, embellished bases, extra trim or repeated sections. Transparent background. Native 3840x2160, divider 26 px across and surround 12 px across. Mix ribbons of 2, 4 and 6 native pixels. Artwork specifically for this resolution. No hands, weapons, text, scale marks, arrows, labels or screenshot elements.",
+        "referenced_image_paths": [
+          "References/codex-appearance/29-theme-decoration/artwork/native-redraw/uhd-guide.png",
+          "References/codex-appearance/29-theme-decoration/artwork/race-redraw/undead/r313-v1-uhd-divider-reference.png"
+        ],
+        "transparent_background": true,
+        "cells": {
+          "divider": [
+            555,
+            11,
+            649,
+            924
+          ],
+          "surround": [
+            1024,
+            332,
+            1118,
+            924
+          ]
+        },
+        "hands_per_pool": 4,
+        "sha256": "7ead38a2a6ccdebe73ecc2e44b1881445fec96883ee23fbfe60bca592af1a86b",
+        "shoulder_paint": [
+          {
+            "paint": "r313-v2-uhd-basins.png",
+            "prompt": "Use case: sketch-to-render. Paint two ORIGINAL production-ready fantasy game HUD ornament sprites, on a genuinely transparent background. Reference 1 is a grey placement stencil. Replace the circles and thick strokes with detailed, muscular gnarled undead forearms, hands and hooked fingers, and the lower two bands with plague water and craggy stone. Follow the relative wrist spacing, large height differences, docking face and flat bottom seat. Reference 2 is a photograph: use ONLY the cracked, blackened charcoal skin, wet silver-grey glints with a cold blue cast on raised knuckles, sinews and bent elbows, and the irregular coal-like ground with half-buried skulls. Do not reproduce the statue, its figure, wings, gold, chains or pedestal. Reference 3 gives native HUD placement, and reference 4 is a quality reference for the chipped dimensional stone only. Front-on hand-painted game art with selective strong highlights, readable scale and just enough view from above to see a long pool of glowing plague-green liquid. Big asymmetrical reaching hands have true broad palms, thick knuckles, a clear thumb, four crooked jointed fingers and dark hooked nails. Some forearms lean hard from a bent elbow out of the water, some stand upright. Vary open grasp, clawed profile, curling fist and wrist rotation; each hand has its own recognisable gesture. Green water slowly trickles off fingertips and down wrists. Heavy, rough broken stone at the inner docking face, around one fifth of total silhouette height. The dock's vertical inner end is visibly cut flush for masonry abutment. Lower the broken black stone and water toward the screen-edge toe, where there is just a shallow lip. Between the hands paint bright green ripples, wet lumpy black earth and at least two skulls sunk to their eye sockets, lit from the pool. Keep considerable open sky between different arms and keep all fingertips inside the art. The two sprites balance each other but have clearly different anatomy, skulls, bubbles and gestures. Preserve negative space with real alpha transparency up to the edges; no rectangular backing, ambient haze, cast shadow, text, border or other objects. No bone-white skeletal sticks.\nUHD 3840x2160. Paint two wide 433 by 126-pixel ornaments at enlarged working scale, independently hand-illustrated in two stacked rows as in reference 1. Upper row left HUD shoulder with its deepest cut stone face on the RIGHT, lower row right HUD shoulder with the deepest face on the LEFT. The highest arm rises 96 native pixels from its waterline, the others about 75, 57 and 39 pixels. Exactly four distinctly separated arms in each pool. Forearms typically 13–22 display pixels thick and palms 25–34 px wide. The chipped dark lip at the dock rises 24–30 px. Two of the hands cluster near the deeper dock, leaving open water between their palms. The art fills the wide low footprint, with the outermost toe diminishing to almost nothing. Leave generous clear margins between the two complete, horizontal sprites.",
+            "referenced_image_paths": [
+              "References/codex-appearance/29-theme-decoration/artwork/race-redraw/undead/r313-v2-uhd-guide.png",
+              "D:/Projects/Project_WF/.claude/worktrees/adoring-hypatia-000557/References/claude-appearance/81-undead-ref/reaching-hands-statue.jpg",
+              "References/codex-appearance/29-theme-decoration/artwork/native-redraw/uhd-guide.png",
+              "References/codex-appearance/29-theme-decoration/devil-redraw/uhd-support-left.png"
+            ],
+            "transparent_background": true,
+            "cells": {
+              "left": [
+                141,
+                10,
+                2034,
+                353
+              ],
+              "right": [
+                137,
+                363,
+                2032,
+                701
+              ]
+            },
+            "sha256": "b6c780c47e2ee185c10a8e12ecdd3f211522d6a4c25864ff1f7efb6e4d89bf25"
+          }
+        ],
+        "basin_fit": {
+          "left": {
+            "dock_x": 2027,
+            "dock_top": 230,
+            "rows": [
+              86,
+              27
+            ],
+            "open_water_x": [
+              [
+                185,
+                383
+              ],
+              [
+                567,
+                781
+              ],
+              [
+                1058,
+                1307
+              ],
+              [
+                1488,
+                1553
+              ],
+              [
+                1821,
+                1954
+              ]
+            ],
+            "figure_scale": 0.294,
+            "reaches": [
+              [
+                40,
+                115,
+                9,
+                1.49
+              ],
+              [
+                117,
+                230,
+                10,
+                0.86
+              ]
+            ]
+          },
+          "right": {
+            "dock_x": 146,
+            "dock_top": 571,
+            "rows": [
+              86,
+              27
+            ],
+            "open_water_x": [
+              [
+                199,
+                277
+              ],
+              [
+                559,
+                631
+              ],
+              [
+                808,
+                1118
+              ],
+              [
+                1323,
+                1626
+              ],
+              [
+                1751,
+                1950
+              ]
+            ],
+            "figure_scale": 0.294,
+            "reaches": [
+              [
+                40,
+                106,
+                9,
+                1.22
+              ]
+            ]
+          }
+        },
+        "jamb_side_stream": {
+          "divider_crop": [
+            66,
+            0,
+            90,
+            913
+          ],
+          "jamb_columns": [
+            77,
+            94
+          ]
+        }
+      },
+      "qhd": {
+        "paint": "r313-v2-qhd-pillars.png",
+        "prompt": "Sketch-to-render. Two ORIGINAL cut-out game interface sprites for an Undercity plague aqueduct. Paint ONLY two unbroken vertical rectangular stone post faces on transparent background, substantial clear gutter between them, no environment or other objects. LEFT: a very tall narrow rectangle, about 1:10 front face; RIGHT: separate shorter and slimmer rectangular jamb, about 1:6 front face. Square-cut tops, full darker rectangular feet, parallel plumb sides, head and foot the same width as the face. Both equally magnified, all edges within clear margins. Use the first image's marked native geometry and the second image's hand-painted violet-black damaged stone. Paint the slow, viscous overpowering plague green flow on the posts MUCH wider than the pencil lines in the second reference: one bright, sheet-like cohesive ribbon about one fourth the shaft width on the divider and almost HALF of the short jamb width, one thinner separate drip and one medium stream. They crest over the flat stone lip, diverge around rough stone, leave dark space between the streams, remain attached and flow different distances down the face. Thick green bulbous ends and green-white specular cores. Expose dry, purple-black rock more toward the foot; keep water on the face, squared stone boundary with no drops, shadow or haze outside. Front-on straight precision game painterly relief with visible depth, original worn material, no skulls, embellished bases, extra trim or repeated sections. Transparent background. Native 2560x1440, divider 18 px across and surround 8 px across. Mix 1–4 pixel rivulets. Artwork specifically for this resolution. No hands, weapons, text, scale marks, arrows, labels or screenshot elements.",
+        "referenced_image_paths": [
+          "References/codex-appearance/29-theme-decoration/artwork/native-redraw/qhd-guide.png",
+          "References/codex-appearance/29-theme-decoration/artwork/race-redraw/undead/r313-v1-qhd-divider-reference.png"
+        ],
+        "transparent_background": true,
+        "cells": {
+          "divider": [
+            593,
+            9,
+            677,
+            931
+          ],
+          "surround": [
+            990,
+            289,
+            1081,
+            869
+          ]
+        },
+        "hands_per_pool": 4,
+        "sha256": "638440063ee865da702a357e241fcdcb26add70e73e8caaae7043242c8d0c0c5",
+        "shoulder_paint": [
+          {
+            "paint": "r313-v2-qhd-basins.png",
+            "prompt": "Use case: sketch-to-render. Paint two ORIGINAL production-ready fantasy game HUD ornament sprites, on a genuinely transparent background. Reference 1 is a grey placement stencil. Replace the circles and thick strokes with detailed, muscular gnarled undead forearms, hands and hooked fingers, and the lower two bands with plague water and craggy stone. Follow the relative wrist spacing, large height differences, docking face and flat bottom seat. Reference 2 is a photograph: use ONLY the cracked, blackened charcoal skin, wet silver-grey glints with a cold blue cast on raised knuckles, sinews and bent elbows, and the irregular coal-like ground with half-buried skulls. Do not reproduce the statue, its figure, wings, gold, chains or pedestal. Reference 3 gives native HUD placement, and reference 4 is a quality reference for the chipped dimensional stone only. Front-on hand-painted game art with selective strong highlights, readable scale and just enough view from above to see a long pool of glowing plague-green liquid. Big asymmetrical reaching hands have true broad palms, thick knuckles, a clear thumb, four crooked jointed fingers and dark hooked nails. Some forearms lean hard from a bent elbow out of the water, some stand upright. Vary open grasp, clawed profile, curling fist and wrist rotation; each hand has its own recognisable gesture. Green water slowly trickles off fingertips and down wrists. Heavy, rough broken stone at the inner docking face, around one fifth of total silhouette height. The dock's vertical inner end is visibly cut flush for masonry abutment. Lower the broken black stone and water toward the screen-edge toe, where there is just a shallow lip. Between the hands paint bright green ripples, wet lumpy black earth and at least two skulls sunk to their eye sockets, lit from the pool. Keep considerable open sky between different arms and keep all fingertips inside the art. The two sprites balance each other but have clearly different anatomy, skulls, bubbles and gestures. Preserve negative space with real alpha transparency up to the edges; no rectangular backing, ambient haze, cast shadow, text, border or other objects. No bone-white skeletal sticks.\nQHD 2560x1440. Two 229 by 84-pixel ornaments. Two separate rows, as in reference 1: top left shoulder, its vertical dock on the RIGHT; bottom right shoulder, dock on the LEFT. Purpose-paint these native mid-sized silhouettes. Each has FOUR strong, quite different hands, about 64, 48, 36 and 26 native pixels from waterline to tip. Use boldly articulated swollen knuckles, a foreshortened reaching palm, a crooked side profile with a bent elbow, a cupped palm and low fingers. Broad patches of cool light, little fussy microdetail. The deeply broken inner black lip is 16–20 display pixels high. Squared inside docking face, long flat bottom and very shallow outside shore. Separate both sprites completely with clear space.",
+            "referenced_image_paths": [
+              "References/codex-appearance/29-theme-decoration/artwork/race-redraw/undead/r313-v2-qhd-guide.png",
+              "D:/Projects/Project_WF/.claude/worktrees/adoring-hypatia-000557/References/claude-appearance/81-undead-ref/reaching-hands-statue.jpg",
+              "References/codex-appearance/29-theme-decoration/artwork/native-redraw/qhd-guide.png",
+              "References/codex-appearance/29-theme-decoration/devil-redraw/uhd-support-left.png"
+            ],
+            "transparent_background": true,
+            "cells": {
+              "left": [
+                70,
+                5,
+                1941,
+                418
+              ],
+              "right": [
+                43,
+                424,
+                1922,
+                783
+              ]
+            },
+            "sha256": "035e6d74fc695c5d00acc4585121c606523f9e06dbc6059596c6dc66c9a82992"
+          }
+        ],
+        "basin_fit": {
+          "left": {
+            "dock_x": 1932,
+            "dock_top": 253,
+            "rows": [
+              57,
+              18
+            ],
+            "open_water_x": [
+              [
+                100,
+                321
+              ],
+              [
+                460,
+                707
+              ],
+              [
+                959,
+                1145
+              ],
+              [
+                1352,
+                1421
+              ],
+              [
+                1719,
+                1857
+              ]
+            ],
+            "figure_scale": 0.159,
+            "reaches": [
+              [
+                19,
+                53,
+                5,
+                2.18
+              ]
+            ]
+          },
+          "right": {
+            "dock_x": 53,
+            "dock_top": 603,
+            "rows": [
+              57,
+              18
+            ],
+            "open_water_x": [
+              [
+                95,
+                187
+              ],
+              [
+                570,
+                632
+              ],
+              [
+                805,
+                1016
+              ],
+              [
+                1316,
+                1440
+              ],
+              [
+                1663,
+                1858
+              ]
+            ],
+            "figure_scale": 0.163,
+            "reaches": [
+              [
+                12,
+                56,
+                5,
+                2.48
+              ]
+            ]
+          }
+        }
+      },
+      "fhd": {
+        "paint": "r313-v2-fhd-pillars.png",
+        "prompt": "Sketch-to-render. Two ORIGINAL cut-out game interface sprites for an Undercity plague aqueduct. Paint ONLY two unbroken vertical rectangular stone post faces on transparent background, substantial clear gutter between them, no environment or other objects. LEFT: a very tall narrow rectangle, about 1:10 front face; RIGHT: separate shorter and slimmer rectangular jamb, about 1:6 front face. Square-cut tops, full darker rectangular feet, parallel plumb sides, head and foot the same width as the face. Both equally magnified, all edges within clear margins. Use the first image's marked native geometry and the second image's hand-painted violet-black damaged stone. Paint the slow, viscous overpowering plague green flow on the posts MUCH wider than the pencil lines in the second reference: one bright, sheet-like cohesive ribbon about one fourth the shaft width on the divider and almost HALF of the short jamb width, one thinner separate drip and one medium stream. They crest over the flat stone lip, diverge around rough stone, leave dark space between the streams, remain attached and flow different distances down the face. Thick green bulbous ends and green-white specular cores. Expose dry, purple-black rock more toward the foot; keep water on the face, squared stone boundary with no drops, shadow or haze outside. Front-on straight precision game painterly relief with visible depth, original worn material, no skulls, embellished bases, extra trim or repeated sections. Transparent background. Native 1920x1080, divider 14 px across and surround 6 px across. Mix 1–3 pixel rivulets. Artwork specifically for this resolution. No hands, weapons, text, scale marks, arrows, labels or screenshot elements.",
+        "referenced_image_paths": [
+          "References/codex-appearance/29-theme-decoration/artwork/native-redraw/fhd-guide.png",
+          "References/codex-appearance/29-theme-decoration/artwork/race-redraw/undead/r313-v1-fhd-divider-reference.png"
+        ],
+        "transparent_background": true,
+        "cells": {
+          "divider": [
+            580,
+            15,
+            658,
+            925
+          ],
+          "surround": [
+            1008,
+            353,
+            1094,
+            924
+          ]
+        },
+        "hands_per_pool": 3,
+        "sha256": "833fbcf228f65aed2fb606b85e6825f2d25d3ee1bd82be8cee53f442e4d9715a",
+        "shoulder_paint": [
+          {
+            "paint": "r313-v2-fhd-basins.png",
+            "prompt": "Use case: sketch-to-render. Paint two ORIGINAL production-ready fantasy game HUD ornament sprites, on a genuinely transparent background. Reference 1 is a grey placement stencil. Replace the circles and thick strokes with detailed, muscular gnarled undead forearms, hands and hooked fingers, and the lower two bands with plague water and craggy stone. Follow the relative wrist spacing, large height differences, docking face and flat bottom seat. Reference 2 is a photograph: use ONLY the cracked, blackened charcoal skin, wet silver-grey glints with a cold blue cast on raised knuckles, sinews and bent elbows, and the irregular coal-like ground with half-buried skulls. Do not reproduce the statue, its figure, wings, gold, chains or pedestal. Reference 3 gives native HUD placement, and reference 4 is a quality reference for the chipped dimensional stone only. Front-on hand-painted game art with selective strong highlights, readable scale and just enough view from above to see a long pool of glowing plague-green liquid. Big asymmetrical reaching hands have true broad palms, thick knuckles, a clear thumb, four crooked jointed fingers and dark hooked nails. Some forearms lean hard from a bent elbow out of the water, some stand upright. Vary open grasp, clawed profile, curling fist and wrist rotation; each hand has its own recognisable gesture. Green water slowly trickles off fingertips and down wrists. Heavy, rough broken stone at the inner docking face, around one fifth of total silhouette height. The dock's vertical inner end is visibly cut flush for masonry abutment. Lower the broken black stone and water toward the screen-edge toe, where there is just a shallow lip. Between the hands paint bright green ripples, wet lumpy black earth and at least two skulls sunk to their eye sockets, lit from the pool. Keep considerable open sky between different arms and keep all fingertips inside the art. The two sprites balance each other but have clearly different anatomy, skulls, bubbles and gestures. Preserve negative space with real alpha transparency up to the edges; no rectangular backing, ambient haze, cast shadow, text, border or other objects. No bone-white skeletal sticks.\nFHD 1920x1080. Paint a PAIR SIDE BY SIDE on a landscape sheet like reference 1. Each individual sprite has a compact 55 px wide by 63 px tall footprint, with a FULL DIFFERENT composition of exactly THREE readable hands. The left sprite gets the highest hand and deep vertical cut edge on the RIGHT; the right sprite gets its highest hand and tall cut edge on the LEFT. The hands rise about 48, 32 and 20 native pixels above the water. Anatomical simplification for the small native screen: massive palms and knuckles, thick jointed fingers in a few clear silhouette gaps, strong broad cold-grey highlights, one conspicuously bent elbow and an angled forearm, one prominent submerged skull. Still show bright sick green water, luminous drops and a roughly 13-pixel broken rock rim near the inner edge; flatten toward each outside toe. Large transparent gutter splitting the two independent sprites. No large matching uniform palms.",
+            "referenced_image_paths": [
+              "References/codex-appearance/29-theme-decoration/artwork/race-redraw/undead/r313-v2-fhd-guide.png",
+              "D:/Projects/Project_WF/.claude/worktrees/adoring-hypatia-000557/References/claude-appearance/81-undead-ref/reaching-hands-statue.jpg",
+              "References/codex-appearance/29-theme-decoration/artwork/native-redraw/fhd-guide.png",
+              "References/codex-appearance/29-theme-decoration/devil-redraw/uhd-support-left.png"
+            ],
+            "transparent_background": true,
+            "cells": {
+              "left": [
+                3,
+                45,
+                765,
+                893
+              ],
+              "right": [
+                859,
+                31,
+                1631,
+                893
+              ]
+            },
+            "sha256": "9683c024fad4a3259574f583d77ce1770129ea8e3389669d8982dc72c2e2263a"
+          }
+        ],
+        "basin_fit": {
+          "left": {
+            "dock_x": 750,
+            "dock_top": 597,
+            "rows": [
+              44,
+              13
+            ],
+            "open_water_x": [],
+            "finger_margin": 37,
+            "reaches": [
+              [
+                4,
+                19,
+                4,
+                1.57
+              ],
+              [
+                19,
+                31,
+                9,
+                1.21
+              ]
+            ]
+          },
+          "right": {
+            "dock_x": 884,
+            "dock_top": 597,
+            "rows": [
+              44,
+              13
+            ],
+            "open_water_x": [],
+            "finger_margin": 92,
+            "reaches": [
+              [
+                4,
+                21,
+                4,
+                1.38
+              ],
+              [
+                21,
+                33,
+                9,
+                1.33
+              ]
+            ]
+          }
+        }
+      }
     }
   }
 }
