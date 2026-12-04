@@ -174,9 +174,7 @@ def decorations(checks, theme, preset, v, manifest, images, baseline, placed, fi
         padding = int(np.count_nonzero(a[h:])) + int(np.count_nonzero(a[:h, w:]))
         checks.add(f"{preset}-ornament-padding-{anchor}", padding == 0, padding, 0)
         tucked = theme == "devil2" and anchor == "end_right" and entry.get("layer") == "below_surround_and_buttons"
-        if theme=="alliance" and Path(entry["file"]).stem=="raised_step":
-            box=[0,top,width,v["desired_surround_outer"][1]]
-        elif tucked:
+        if tucked:
             rightmost_cell = max(int(button["onyx_alpha"][0]) for bar in v["bars"] for button in bar["buttons"])
             box = [rightmost_cell, top, width, split+3*v["border"]]
         elif anchor.startswith("end_"):

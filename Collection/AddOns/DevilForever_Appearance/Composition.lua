@@ -75,9 +75,8 @@ local PANE_BACKINGS = {
 -- replaces border for that panel's backing only),
 -- rivets = false leaves out the rivets on the panel joints (the rivet part still ships).
 local THEME_EXTENSIONS = {
-  alliance = {parts = {"pane_backing", "pane_backing_aux"}, surround = {fhd = 14, qhd = 19, uhd = 28},
-    textInset = {fhd = 10, qhd = 14, uhd = 20}, edge = {fhd = 512, qhd = 512, uhd = 512},
-    backingInset = {aux = 0}},
+  alliance = {parts = {"pane_backing"}, surround = {fhd = 14, qhd = 19, uhd = 28},
+    textInset = {fhd = 10, qhd = 14, uhd = 20}, edge = {fhd = 512, qhd = 512, uhd = 512}},
   tauren = {rivets = false},
 }
 

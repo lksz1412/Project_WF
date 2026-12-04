@@ -468,35 +468,6 @@ def body_end(side,width,top,roof,rail,split):
     return Image.fromarray(pixels)
 
 
-def raised_step(preset,t,outer,shoulder):
-    g=native.GEOM[preset]
-    l,y,r,_=map(int,g["aux"])
-    t=min(t,y-g["surface_bounds"]["top"]-2)
-    start=y-t
-    bottom=outer[1]
-    yy,xx=np.indices((bottom-start,r-l+2*t))
-    x=xx+l-t; world_y=yy+start
-    u=np.interp(x,[l-t,l,r-1,r+t-1],[393,417,798,822])
-    v=np.interp(world_y,[y-t,y,bottom],[39,63,99])
-    pixels=np.array(fitted_source(u,v))
-    pixels[(x>=l)&(x<r)&(world_y>=y)]=0
-    width=pixels.shape[1]
-    along=xx-t;across=yy.copy()
-    for rightward in (False,True):
-        distance=width-1-xx if rightward else xx
-        pillar=(distance<t)&(yy>=t)
-        turn=(distance<t)&(yy<t)
-        angle=np.arctan2(np.maximum(t-distance,0),np.maximum(t-yy,0))
-        offset=width-2*t if rightward else 0
-        sign=1 if rightward else -1
-        along=np.where(pillar,offset+sign*(t*np.pi/2+yy-t),along)
-        along=np.where(turn,offset+sign*t*angle,along)
-        across=np.where(pillar,distance,across)
-        across=np.where(turn,t-np.hypot(t-distance,t-yy),across)
-    return Image.fromarray(paint_pewter(pixels,preset,np.rint(along).astype(int),
-                                       np.rint(across).astype(int),shoulder)),(l-t,start)
-
-
 def ship_parts(preset,parts,t,outer):
     g=native.GEOM[preset]; b=g["border"];cap=g["part_sizes"]["cap"]
     width=g["screen"][0]; split=g["surface_bounds"]["split"]
@@ -535,4 +506,3 @@ def ship_parts(preset,parts,t,outer):
         parts[name]=Image.fromarray(pixels)
     parts.update(cast_ring(preset,t,parts))
     parts["pane_backing"]=backing()
-    parts["pane_backing_aux"]=parts["pane_backing"].copy()

@@ -154,21 +154,21 @@ Claude 후속 작업은 둘레 하단이 64픽셀보다 긴 텍스처를 받을 
 ## alliance · 처음 원화 alliance-whole.png (R329) · 검수 21:4x·21:5x
 
 
-처음 원화와 지정된 재질 견본 네 장을 픽셀로 대조했다. 원화에서 양끝의 휘는 은판과 잎, 개구부의 가는 금 테, 네 칸막이의 T자 연결부를 재단했다. 둥근 도미노스 단과 은판 양끝은 배포하는 장식과 이음 조각에 들어 있다. 커진 둘레에 맞춘 UHD 검끝은 화면 양끝인 x=0과 3839에 닿는다. 세 해상도에서 둘레와 버튼 36칸의 겹침은 각각 0픽셀이다. [처음 원화](faction-pilot/inputs/alliance/alliance-whole.png) · [부품과 장식 재단 기록](faction-redraw/alliance/round2-sources.json)
+처음 원화와 지정된 재질 견본 네 장을 픽셀로 대조했다. 원화에서 양끝의 휘는 은판과 잎, 개구부의 가는 금 테, 네 칸막이의 T자 연결부를 재단했다. 은판 양끝은 배포하는 끝 장식과 이음 조각에 들어 있다. 커진 둘레에 맞춘 UHD 검끝은 화면 양끝인 x=0과 3839에 닿는다. 세 해상도에서 둘레와 버튼 36칸의 겹침은 각각 0픽셀이다. [처음 원화](faction-pilot/inputs/alliance/alliance-whole.png) · [부품과 장식 재단 기록](faction-redraw/alliance/round2-sources.json)
 
 채팅 바탕은 원화에서 남색 마블 128×128픽셀을 잘라 좌우·상하로 맞붙인 256×256 타일이다. 배포 타일의 RGB와 원화의 차이는 0픽셀이다. 투명도는 바탕 부품의 알파 241/255로 정했다. 세 해상도의 채팅 세 칸 가운데 48×48픽셀씩 측정한 결과, 목표색 (11, 20, 33)에서 채널당 최대 차이는 5.39였다. 밝기 표준편차는 2.08–2.34, 흰 글자 명암비는 17.38∶1 이상이다.
 
-게임 코드에 적용된 둘레 두께는 FHD·QHD·UHD 순서로 14·19·28픽셀(기본값에서 바깥으로 8·11·16픽셀 추가), 채팅 글자 여백은 10·14·20픽셀이다. 네 모서리 부품의 둥근 바깥 끝은 투명하다. 채팅에는 `pane_backing`, 위쪽 보조 바에는 `pane_backing_aux`를 쓴다. [Claude 적용값](faction-redraw/alliance/theme-extensions.json)
+게임 코드에 적용된 둘레 두께는 FHD·QHD·UHD 순서로 14·19·28픽셀(기본값에서 바깥으로 8·11·16픽셀 추가), 채팅 글자 여백은 10·14·20픽셀이다. 네 모서리 부품의 둥근 바깥 끝은 투명하다. 바탕 부품 `pane_backing`은 채팅 세 칸에만 깔고, 위쪽 보조 바에는 바탕을 깔지 않는다. [Claude 적용값](faction-redraw/alliance/theme-extensions.json)
 
-게임 코드의 Alliance 선언과 전달한 설정 파일의 값이 일치한다. 세 견본은 배포 텍스처와 게임의 Lua 배치 함수로 합성했다. 공식 부품 검사는 Alliance 57장과 저장소 전체 663장에서 문제 0건을 기록했다. 게임 클라이언트에서의 육안 확인은 별도다.
+게임 코드의 Alliance 선언과 전달한 설정 파일의 값이 일치한다. 세 견본은 배포 텍스처와 게임의 Lua 배치 함수로 합성했다. 공식 부품 검사는 Alliance 54장과 저장소 전체 660장에서 문제 0건을 기록했다. 게임 클라이언트에서의 육안 확인은 별도다.
 
 | 해상도 | 배포 부품 합성 | 1:1 확대 | 상태띠 흰 글자 최소 명암비 |
 |---|---|---|---:|
-| FHD | [전체](faction-redraw/alliance/fhd-gameplay-sample.png) | [왼쪽](faction-redraw/alliance/fhd-corner-left-1x.png) · [오른쪽](faction-redraw/alliance/fhd-corner-right-1x.png) · [칸막이](faction-redraw/alliance/fhd-divider-1x.png) · [검 아래](faction-redraw/alliance/fhd-under-sword-1x.png) · [둥근 단](faction-redraw/alliance/fhd-raised-step-1x.png) · [채팅](faction-redraw/alliance/fhd-chat-detail-1x.png) · [모서리 24곳](faction-redraw/alliance/fhd-chat-frame-corners-1x.png) | 9.10∶1 |
-| QHD | [전체](faction-redraw/alliance/qhd-gameplay-sample.png) | [왼쪽](faction-redraw/alliance/qhd-corner-left-1x.png) · [오른쪽](faction-redraw/alliance/qhd-corner-right-1x.png) · [칸막이](faction-redraw/alliance/qhd-divider-1x.png) · [검 아래](faction-redraw/alliance/qhd-under-sword-1x.png) · [둥근 단](faction-redraw/alliance/qhd-raised-step-1x.png) · [채팅](faction-redraw/alliance/qhd-chat-detail-1x.png) · [모서리 24곳](faction-redraw/alliance/qhd-chat-frame-corners-1x.png) | 9.10∶1 |
-| UHD | [전체](faction-redraw/alliance/uhd-gameplay-sample.png) | [왼쪽](faction-redraw/alliance/uhd-corner-left-1x.png) · [오른쪽](faction-redraw/alliance/uhd-corner-right-1x.png) · [칸막이](faction-redraw/alliance/uhd-divider-1x.png) · [검 아래](faction-redraw/alliance/uhd-under-sword-1x.png) · [둥근 단](faction-redraw/alliance/uhd-raised-step-1x.png) · [채팅](faction-redraw/alliance/uhd-chat-detail-1x.png) · [모서리 24곳](faction-redraw/alliance/uhd-chat-frame-corners-1x.png) | 9.19∶1 |
+| FHD | [전체](faction-redraw/alliance/fhd-gameplay-sample.png) | [왼쪽](faction-redraw/alliance/fhd-corner-left-1x.png) · [오른쪽](faction-redraw/alliance/fhd-corner-right-1x.png) · [칸막이](faction-redraw/alliance/fhd-divider-1x.png) · [검 아래](faction-redraw/alliance/fhd-under-sword-1x.png) · [채팅](faction-redraw/alliance/fhd-chat-detail-1x.png) · [모서리 24곳](faction-redraw/alliance/fhd-chat-frame-corners-1x.png) | 9.10∶1 |
+| QHD | [전체](faction-redraw/alliance/qhd-gameplay-sample.png) | [왼쪽](faction-redraw/alliance/qhd-corner-left-1x.png) · [오른쪽](faction-redraw/alliance/qhd-corner-right-1x.png) · [칸막이](faction-redraw/alliance/qhd-divider-1x.png) · [검 아래](faction-redraw/alliance/qhd-under-sword-1x.png) · [채팅](faction-redraw/alliance/qhd-chat-detail-1x.png) · [모서리 24곳](faction-redraw/alliance/qhd-chat-frame-corners-1x.png) | 9.10∶1 |
+| UHD | [전체](faction-redraw/alliance/uhd-gameplay-sample.png) | [왼쪽](faction-redraw/alliance/uhd-corner-left-1x.png) · [오른쪽](faction-redraw/alliance/uhd-corner-right-1x.png) · [칸막이](faction-redraw/alliance/uhd-divider-1x.png) · [검 아래](faction-redraw/alliance/uhd-under-sword-1x.png) · [채팅](faction-redraw/alliance/uhd-chat-detail-1x.png) · [모서리 24곳](faction-redraw/alliance/uhd-chat-frame-corners-1x.png) | 9.19∶1 |
 
-배포 텍스처를 Lua 배치로 게임 배경에 합성했다. 세 해상도 상태띠의 전체 폭에서 최소 알파 255. 테마 검사 768/768. [픽셀 검사](faction-redraw/alliance/checks.json) · [공통 시험](faction-redraw/alliance/section-6.json) · [배치와 재단 좌표](faction-redraw/alliance/sample-sources.json) · [기본 부품](faction-redraw/alliance/uhd-parts-dark.png) · [작화 기록](artwork/faction-redraw/alliance/prompt-set.json)
+배포 텍스처를 Lua 배치로 게임 배경에 합성했다. 세 해상도 상태띠의 전체 폭에서 최소 알파 255. 테마 검사 571/571. [픽셀 검사](faction-redraw/alliance/checks.json) · [공통 시험(R350 이전 기록)](faction-redraw/alliance/section-6.json) · [배치와 재단 좌표](faction-redraw/alliance/sample-sources.json) · [기본 부품](faction-redraw/alliance/uhd-parts-dark.png) · [작화 기록](artwork/faction-redraw/alliance/prompt-set.json)
 
 ## horde · 2026-12-03
 

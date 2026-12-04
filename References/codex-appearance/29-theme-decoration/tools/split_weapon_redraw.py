@@ -234,7 +234,7 @@ def bare_corners(preset):
 
 
 def pack_alliance(preset, chat):
-    from alliance_band import NAVY_CROP, GLASS_ALPHA, body_end, raised_step, ship_parts
+    from alliance_band import NAVY_CROP, GLASS_ALPHA, body_end, ship_parts
     from shipped_ornament_samples import extension
     declaration=extension("alliance")
     g=native.GEOM[preset]
@@ -264,13 +264,7 @@ def pack_alliance(preset, chat):
         body=body_end(side,sword.width,y,outer[1],rail,split)
         body.alpha_composite(sword)
         corners[side]=body
-    pack=register_frame_pages(preset,register_mounts("alliance",preset,pack,corners,proof))
-    step,(x,y)=raised_step(preset,t,outer,parts["band_fill"])
-    entry,page=native.packed_ornament("alliance",preset,"raised_step",step,[x-g["joints"][0],y-split])
-    entry.update(anchor="divider1_top",layer="above_surround")
-    pack["entries"].append(entry)
-    pack["ornaments"]["raised_step"]=page
-    return pack
+    return register_frame_pages(preset,register_mounts("alliance",preset,pack,corners,proof))
 
 
 def pack_split_preset(theme,preset,chat):

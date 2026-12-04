@@ -19,7 +19,6 @@ DevilForever_OrnamentsData = {
         {anchor = "divider2_top", file = "Themes\\alliance\\Ornaments\\fhd\\divider2_top.tga", width = 14, height = 6, canvas = {16, 8}, offset = {-7, 4}},
         {anchor = "divider3_top", file = "Themes\\alliance\\Ornaments\\fhd\\divider3_top.tga", width = 14, height = 6, canvas = {16, 8}, offset = {-7, 4}},
         {anchor = "divider4_top", file = "Themes\\alliance\\Ornaments\\fhd\\divider4_top.tga", width = 14, height = 6, canvas = {16, 8}, offset = {-7, 4}},
-        {anchor = "divider1_top", file = "Themes\\alliance\\Ornaments\\fhd\\raised_step.tga", width = 418, height = 50, canvas = {512, 64}, offset = {-188, -122}, layer = "above_surround"},
       },
       qhd = {
         {anchor = "end_left", file = "Themes\\alliance\\Ornaments\\qhd\\end_left.tga", width = 214, height = 87, canvas = {256, 128}, offset = {0, -87}},
@@ -28,7 +27,6 @@ DevilForever_OrnamentsData = {
         {anchor = "divider2_top", file = "Themes\\alliance\\Ornaments\\qhd\\divider2_top.tga", width = 18, height = 8, canvas = {32, 8}, offset = {-9, 7}},
         {anchor = "divider3_top", file = "Themes\\alliance\\Ornaments\\qhd\\divider3_top.tga", width = 18, height = 8, canvas = {32, 8}, offset = {-9, 7}},
         {anchor = "divider4_top", file = "Themes\\alliance\\Ornaments\\qhd\\divider4_top.tga", width = 18, height = 8, canvas = {32, 8}, offset = {-9, 7}},
-        {anchor = "divider1_top", file = "Themes\\alliance\\Ornaments\\qhd\\raised_step.tga", width = 486, height = 55, canvas = {512, 64}, offset = {-157, -142}, layer = "above_surround"},
         {anchor = "end_left", file = "Themes\\alliance\\Ornaments\\qhd\\join_left.tga", width = 4, height = 87, canvas = {4, 128}, offset = {214, -87}, layer = "join"},
         {anchor = "end_right", file = "Themes\\alliance\\Ornaments\\qhd\\join_right.tga", width = 4, height = 87, canvas = {4, 128}, offset = {-218, -87}, layer = "join"},
       },
@@ -39,7 +37,6 @@ DevilForever_OrnamentsData = {
         {anchor = "divider2_top", file = "Themes\\alliance\\Ornaments\\uhd\\divider2_top.tga", width = 26, height = 12, canvas = {32, 16}, offset = {-13, 12}},
         {anchor = "divider3_top", file = "Themes\\alliance\\Ornaments\\uhd\\divider3_top.tga", width = 26, height = 12, canvas = {32, 16}, offset = {-13, 12}},
         {anchor = "divider4_top", file = "Themes\\alliance\\Ornaments\\uhd\\divider4_top.tga", width = 26, height = 12, canvas = {32, 16}, offset = {-13, 12}},
-        {anchor = "divider1_top", file = "Themes\\alliance\\Ornaments\\uhd\\raised_step.tga", width = 690, height = 78, canvas = {1024, 128}, offset = {-212, -202}, layer = "above_surround"},
         {anchor = "end_left", file = "Themes\\alliance\\Ornaments\\uhd\\join_left.tga", width = 97, height = 124, canvas = {128, 128}, offset = {320, -124}, layer = "join"},
         {anchor = "end_right", file = "Themes\\alliance\\Ornaments\\uhd\\join_right.tga", width = 97, height = 124, canvas = {128, 128}, offset = {-417, -124}, layer = "join"},
       },

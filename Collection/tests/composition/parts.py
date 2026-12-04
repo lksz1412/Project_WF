@@ -894,7 +894,7 @@ def backing_inset_extension_moves_only_the_declared_panel():
     lua = session(registered=True)
     comp = lua.globals().DevilForever_Composition
     for theme in THEMES:
-        eq(comp.parts.BackingInset(theme, "aux", 12), 0 if theme == "alliance" else 12, "%s shipped aux inset" % theme)
+        eq(comp.parts.BackingInset(theme, "aux", 12), 12, "%s shipped aux inset" % theme)
 
 
 def preview(out):

@@ -15,7 +15,6 @@
           "Themes/alliance/Ornaments/fhd/divider4_top.tga",
           "Themes/alliance/Ornaments/fhd/end_left.tga",
           "Themes/alliance/Ornaments/fhd/end_right.tga",
-          "Themes/alliance/Ornaments/fhd/raised_step.tga",
           "Themes/alliance/Ornaments/qhd/divider1_top.tga",
           "Themes/alliance/Ornaments/qhd/divider2_top.tga",
           "Themes/alliance/Ornaments/qhd/divider3_top.tga",
@@ -24,7 +23,6 @@
           "Themes/alliance/Ornaments/qhd/end_right.tga",
           "Themes/alliance/Ornaments/qhd/join_left.tga",
           "Themes/alliance/Ornaments/qhd/join_right.tga",
-          "Themes/alliance/Ornaments/qhd/raised_step.tga",
           "Themes/alliance/Ornaments/uhd/divider1_top.tga",
           "Themes/alliance/Ornaments/uhd/divider2_top.tga",
           "Themes/alliance/Ornaments/uhd/divider3_top.tga",
@@ -32,8 +30,7 @@
           "Themes/alliance/Ornaments/uhd/end_left.tga",
           "Themes/alliance/Ornaments/uhd/end_right.tga",
           "Themes/alliance/Ornaments/uhd/join_left.tga",
-          "Themes/alliance/Ornaments/uhd/join_right.tga",
-          "Themes/alliance/Ornaments/uhd/raised_step.tga"
+          "Themes/alliance/Ornaments/uhd/join_right.tga"
         ],
         "disk": [
           "Themes/alliance/Ornaments/fhd/divider1_top.tga",
@@ -42,7 +39,6 @@
           "Themes/alliance/Ornaments/fhd/divider4_top.tga",
           "Themes/alliance/Ornaments/fhd/end_left.tga",
           "Themes/alliance/Ornaments/fhd/end_right.tga",
-          "Themes/alliance/Ornaments/fhd/raised_step.tga",
           "Themes/alliance/Ornaments/qhd/divider1_top.tga",
           "Themes/alliance/Ornaments/qhd/divider2_top.tga",
           "Themes/alliance/Ornaments/qhd/divider3_top.tga",
@@ -51,7 +47,6 @@
           "Themes/alliance/Ornaments/qhd/end_right.tga",
           "Themes/alliance/Ornaments/qhd/join_left.tga",
           "Themes/alliance/Ornaments/qhd/join_right.tga",
-          "Themes/alliance/Ornaments/qhd/raised_step.tga",
           "Themes/alliance/Ornaments/uhd/divider1_top.tga",
           "Themes/alliance/Ornaments/uhd/divider2_top.tga",
           "Themes/alliance/Ornaments/uhd/divider3_top.tga",
@@ -59,8 +54,7 @@
           "Themes/alliance/Ornaments/uhd/end_left.tga",
           "Themes/alliance/Ornaments/uhd/end_right.tga",
           "Themes/alliance/Ornaments/uhd/join_left.tga",
-          "Themes/alliance/Ornaments/uhd/join_right.tga",
-          "Themes/alliance/Ornaments/uhd/raised_step.tga"
+          "Themes/alliance/Ornaments/uhd/join_right.tga"
         ],
         "runtime_joins": {
           "fhd-registry-matches-all-placements": true,
@@ -123,7 +117,6 @@
         "deck_fill",
         "deck_joint",
         "pane_backing",
-        "pane_backing_aux",
         "rivet",
         "surround_corner_bl",
         "surround_corner_br",
@@ -144,7 +137,6 @@
         "deck_fill",
         "deck_joint",
         "pane_backing",
-        "pane_backing_aux",
         "rivet",
         "surround_corner_bl",
         "surround_corner_br",
@@ -641,53 +633,6 @@
     },
     {
       "check": "fhd-tile-both-axes-pane_backing",
-      "passed": true,
-      "observed": {
-        "size": [
-          256,
-          256
-        ]
-      },
-      "specification": "native 256px tile is continuous along both alpha boundaries"
-    },
-    {
-      "check": "fhd-format-pane_backing_aux",
-      "passed": true,
-      "observed": [],
-      "specification": "32-bit uncompressed RGBA TGA"
-    },
-    {
-      "check": "fhd-native-pane_backing_aux",
-      "passed": true,
-      "observed": {
-        "canvas": [
-          256,
-          256
-        ],
-        "drawn": [
-          256,
-          256
-        ]
-      },
-      "specification": {
-        "canvas": [
-          256,
-          256
-        ],
-        "drawn": [
-          256,
-          256
-        ]
-      }
-    },
-    {
-      "check": "fhd-padding-pane_backing_aux",
-      "passed": true,
-      "observed": 0,
-      "specification": 0
-    },
-    {
-      "check": "fhd-tile-both-axes-pane_backing_aux",
       "passed": true,
       "observed": {
         "size": [
@@ -1940,34 +1885,6 @@
             0.703125
           ],
           "native": true
-        },
-        {
-          "part": "pane_backing_aux",
-          "x": 260,
-          "y": 748,
-          "width": 256,
-          "height": 48,
-          "coords": [
-            0,
-            1,
-            0,
-            0.1875
-          ],
-          "native": true
-        },
-        {
-          "part": "pane_backing_aux",
-          "x": 516,
-          "y": 748,
-          "width": 142,
-          "height": 48,
-          "coords": [
-            0,
-            0.5546875,
-            0,
-            0.1875
-          ],
-          "native": true
         }
       ],
       "specification": "integer native texels; top-left crop without scaling"
@@ -2321,61 +2238,6 @@
       ]
     },
     {
-      "check": "fhd-ornament-format-divider1_top",
-      "passed": true,
-      "observed": [],
-      "specification": "32-bit uncompressed RGBA TGA"
-    },
-    {
-      "check": "fhd-ornament-native-divider1_top",
-      "passed": true,
-      "observed": {
-        "actual_canvas": [
-          512,
-          64
-        ],
-        "manifest_canvas": [
-          512,
-          64
-        ],
-        "drawn": [
-          418,
-          50
-        ],
-        "x": 250,
-        "y": 738
-      },
-      "specification": {
-        "canvas": [
-          512,
-          64
-        ],
-        "resampling": false
-      }
-    },
-    {
-      "check": "fhd-ornament-padding-divider1_top",
-      "passed": true,
-      "observed": 0,
-      "specification": 0
-    },
-    {
-      "check": "fhd-ornament-box-divider1_top",
-      "passed": true,
-      "observed": [
-        250,
-        738,
-        668,
-        788
-      ],
-      "specification": [
-        0,
-        736,
-        1920,
-        788
-      ]
-    },
-    {
       "check": "fhd-ornament-anchor-set",
       "passed": true,
       "observed": [
@@ -2384,8 +2246,7 @@
         "divider1_top",
         "divider2_top",
         "divider3_top",
-        "divider4_top",
-        "divider1_top"
+        "divider4_top"
       ],
       "specification": "both screen ends are registered; a layout anchor can be shared"
     },
@@ -2902,9 +2763,9 @@
       "check": "fhd-upper-body-transparent",
       "passed": true,
       "observed": {
-        "transparent_pixels": 83760,
+        "transparent_pixels": 104098,
         "total_pixels": 105668,
-        "fraction": 0.7926713858500208
+        "fraction": 0.9851421433168036
       },
       "specification": {
         "minimum_fraction": 0.75,
@@ -4069,7 +3930,6 @@
         "deck_fill",
         "deck_joint",
         "pane_backing",
-        "pane_backing_aux",
         "rivet",
         "surround_corner_bl",
         "surround_corner_br",
@@ -4090,7 +3950,6 @@
         "deck_fill",
         "deck_joint",
         "pane_backing",
-        "pane_backing_aux",
         "rivet",
         "surround_corner_bl",
         "surround_corner_br",
@@ -4587,53 +4446,6 @@
     },
     {
       "check": "qhd-tile-both-axes-pane_backing",
-      "passed": true,
-      "observed": {
-        "size": [
-          256,
-          256
-        ]
-      },
-      "specification": "native 256px tile is continuous along both alpha boundaries"
-    },
-    {
-      "check": "qhd-format-pane_backing_aux",
-      "passed": true,
-      "observed": [],
-      "specification": "32-bit uncompressed RGBA TGA"
-    },
-    {
-      "check": "qhd-native-pane_backing_aux",
-      "passed": true,
-      "observed": {
-        "canvas": [
-          256,
-          256
-        ],
-        "drawn": [
-          256,
-          256
-        ]
-      },
-      "specification": {
-        "canvas": [
-          256,
-          256
-        ],
-        "drawn": [
-          256,
-          256
-        ]
-      }
-    },
-    {
-      "check": "qhd-padding-pane_backing_aux",
-      "passed": true,
-      "observed": 0,
-      "specification": 0
-    },
-    {
-      "check": "qhd-tile-both-axes-pane_backing_aux",
       "passed": true,
       "observed": {
         "size": [
@@ -6012,34 +5824,6 @@
             0.8125
           ],
           "native": true
-        },
-        {
-          "part": "pane_backing_aux",
-          "x": 474,
-          "y": 1056,
-          "width": 256,
-          "height": 56,
-          "coords": [
-            0,
-            1,
-            0,
-            0.21875
-          ],
-          "native": true
-        },
-        {
-          "part": "pane_backing_aux",
-          "x": 730,
-          "y": 1056,
-          "width": 206,
-          "height": 56,
-          "coords": [
-            0,
-            0.8046875,
-            0,
-            0.21875
-          ],
-          "native": true
         }
       ],
       "specification": "integer native texels; top-left crop without scaling"
@@ -6393,61 +6177,6 @@
       ]
     },
     {
-      "check": "qhd-ornament-format-divider1_top",
-      "passed": true,
-      "observed": [],
-      "specification": "32-bit uncompressed RGBA TGA"
-    },
-    {
-      "check": "qhd-ornament-native-divider1_top",
-      "passed": true,
-      "observed": {
-        "actual_canvas": [
-          512,
-          64
-        ],
-        "manifest_canvas": [
-          512,
-          64
-        ],
-        "drawn": [
-          486,
-          55
-        ],
-        "x": 462,
-        "y": 1044
-      },
-      "specification": {
-        "canvas": [
-          512,
-          64
-        ],
-        "resampling": false
-      }
-    },
-    {
-      "check": "qhd-ornament-padding-divider1_top",
-      "passed": true,
-      "observed": 0,
-      "specification": 0
-    },
-    {
-      "check": "qhd-ornament-box-divider1_top",
-      "passed": true,
-      "observed": [
-        462,
-        1044,
-        948,
-        1099
-      ],
-      "specification": [
-        0,
-        1042,
-        2560,
-        1099
-      ]
-    },
-    {
       "check": "qhd-ornament-anchor-set",
       "passed": true,
       "observed": [
@@ -6456,8 +6185,7 @@
         "divider1_top",
         "divider2_top",
         "divider3_top",
-        "divider4_top",
-        "divider1_top"
+        "divider4_top"
       ],
       "specification": "both screen ends are registered; a layout anchor can be shared"
     },
@@ -7037,9 +6765,9 @@
       "check": "qhd-upper-body-transparent",
       "passed": true,
       "observed": {
-        "transparent_pixels": 140311,
+        "transparent_pixels": 166329,
         "total_pixels": 178620,
-        "fraction": 0.7855279364012988
+        "fraction": 0.9311891165602956
       },
       "specification": {
         "minimum_fraction": 0.75,
@@ -8360,7 +8088,6 @@
         "deck_fill",
         "deck_joint",
         "pane_backing",
-        "pane_backing_aux",
         "rivet",
         "surround_corner_bl",
         "surround_corner_br",
@@ -8381,7 +8108,6 @@
         "deck_fill",
         "deck_joint",
         "pane_backing",
-        "pane_backing_aux",
         "rivet",
         "surround_corner_bl",
         "surround_corner_br",
@@ -8878,53 +8604,6 @@
     },
     {
       "check": "uhd-tile-both-axes-pane_backing",
-      "passed": true,
-      "observed": {
-        "size": [
-          256,
-          256
-        ]
-      },
-      "specification": "native 256px tile is continuous along both alpha boundaries"
-    },
-    {
-      "check": "uhd-format-pane_backing_aux",
-      "passed": true,
-      "observed": [],
-      "specification": "32-bit uncompressed RGBA TGA"
-    },
-    {
-      "check": "uhd-native-pane_backing_aux",
-      "passed": true,
-      "observed": {
-        "canvas": [
-          256,
-          256
-        ],
-        "drawn": [
-          256,
-          256
-        ]
-      },
-      "specification": {
-        "canvas": [
-          256,
-          256
-        ],
-        "drawn": [
-          256,
-          256
-        ]
-      }
-    },
-    {
-      "check": "uhd-padding-pane_backing_aux",
-      "passed": true,
-      "observed": 0,
-      "specification": 0
-    },
-    {
-      "check": "uhd-tile-both-axes-pane_backing_aux",
       "passed": true,
       "observed": {
         "size": [
@@ -10681,48 +10360,6 @@
             0.09375
           ],
           "native": true
-        },
-        {
-          "part": "pane_backing_aux",
-          "x": 760,
-          "y": 1636,
-          "width": 256,
-          "height": 80,
-          "coords": [
-            0,
-            1,
-            0,
-            0.3125
-          ],
-          "native": true
-        },
-        {
-          "part": "pane_backing_aux",
-          "x": 1016,
-          "y": 1636,
-          "width": 256,
-          "height": 80,
-          "coords": [
-            0,
-            1,
-            0,
-            0.3125
-          ],
-          "native": true
-        },
-        {
-          "part": "pane_backing_aux",
-          "x": 1272,
-          "y": 1636,
-          "width": 142,
-          "height": 80,
-          "coords": [
-            0,
-            0.5546875,
-            0,
-            0.3125
-          ],
-          "native": true
         }
       ],
       "specification": "integer native texels; top-left crop without scaling"
@@ -11076,61 +10713,6 @@
       ]
     },
     {
-      "check": "uhd-ornament-format-divider1_top",
-      "passed": true,
-      "observed": [],
-      "specification": "32-bit uncompressed RGBA TGA"
-    },
-    {
-      "check": "uhd-ornament-native-divider1_top",
-      "passed": true,
-      "observed": {
-        "actual_canvas": [
-          1024,
-          128
-        ],
-        "manifest_canvas": [
-          1024,
-          128
-        ],
-        "drawn": [
-          690,
-          78
-        ],
-        "x": 742,
-        "y": 1618
-      },
-      "specification": {
-        "canvas": [
-          1024,
-          128
-        ],
-        "resampling": false
-      }
-    },
-    {
-      "check": "uhd-ornament-padding-divider1_top",
-      "passed": true,
-      "observed": 0,
-      "specification": 0
-    },
-    {
-      "check": "uhd-ornament-box-divider1_top",
-      "passed": true,
-      "observed": [
-        742,
-        1618,
-        1432,
-        1696
-      ],
-      "specification": [
-        0,
-        1616,
-        3840,
-        1696
-      ]
-    },
-    {
       "check": "uhd-ornament-anchor-set",
       "passed": true,
       "observed": [
@@ -11139,8 +10721,7 @@
         "divider1_top",
         "divider2_top",
         "divider3_top",
-        "divider4_top",
-        "divider1_top"
+        "divider4_top"
       ],
       "specification": "both screen ends are registered; a layout anchor can be shared"
     },
@@ -11770,9 +11351,9 @@
       "check": "uhd-upper-body-transparent",
       "passed": true,
       "observed": {
-        "transparent_pixels": 311870,
+        "transparent_pixels": 364541,
         "total_pixels": 397272,
-        "fraction": 0.7850288970780724
+        "fraction": 0.9176106043214725
       },
       "specification": {
         "minimum_fraction": 0.75,
@@ -13710,55 +13291,9 @@
             "bar3-button10": 0,
             "bar3-button11": 0,
             "bar3-button12": 0
-          },
-          "Themes/alliance/Ornaments/fhd/raised_step.tga": {
-            "surround": 0,
-            "aux": 0,
-            "status": 0,
-            "chat1": 0,
-            "chat2": 0,
-            "action": 0,
-            "minimap": 0,
-            "chat3": 0,
-            "bar1-button1": 0,
-            "bar1-button2": 0,
-            "bar1-button3": 0,
-            "bar1-button4": 0,
-            "bar1-button5": 0,
-            "bar1-button6": 0,
-            "bar1-button7": 0,
-            "bar1-button8": 0,
-            "bar1-button9": 0,
-            "bar1-button10": 0,
-            "bar1-button11": 0,
-            "bar1-button12": 0,
-            "bar2-button1": 0,
-            "bar2-button2": 0,
-            "bar2-button3": 0,
-            "bar2-button4": 0,
-            "bar2-button5": 0,
-            "bar2-button6": 0,
-            "bar2-button7": 0,
-            "bar2-button8": 0,
-            "bar2-button9": 0,
-            "bar2-button10": 0,
-            "bar2-button11": 0,
-            "bar2-button12": 0,
-            "bar3-button1": 0,
-            "bar3-button2": 0,
-            "bar3-button3": 0,
-            "bar3-button4": 0,
-            "bar3-button5": 0,
-            "bar3-button6": 0,
-            "bar3-button7": 0,
-            "bar3-button8": 0,
-            "bar3-button9": 0,
-            "bar3-button10": 0,
-            "bar3-button11": 0,
-            "bar3-button12": 0
           }
         },
-        "manifest_pages": 7,
+        "manifest_pages": 6,
         "runtime_join_pages": 0
       },
       "specification": "every shipped ornament and generated join; alpha-positive overlap per protected box and every full button rectangle"
@@ -13773,7 +13308,6 @@
         "Themes/alliance/Ornaments/fhd/divider2_top.tga": 0,
         "Themes/alliance/Ornaments/fhd/divider3_top.tga": 0,
         "Themes/alliance/Ornaments/fhd/divider4_top.tga": 0,
-        "Themes/alliance/Ornaments/fhd/raised_step.tga": 0,
         "band_cap_left": 0,
         "band_cap_right": 0,
         "band_fill": 0,
@@ -13783,7 +13317,6 @@
         "deck_fill": 0,
         "deck_joint": 0,
         "pane_backing": 0,
-        "pane_backing_aux": 0,
         "rivet": 0,
         "surround_corner_bl": 0,
         "surround_corner_br": 0,
@@ -13795,30 +13328,6 @@
         "surround_edge_top": 0
       },
       "specification": "zero visible constant-colour 10 by 5 windows in painted Parts, every ornament and every join"
-    },
-    {
-      "check": "fhd-R347-raised-navy-ring",
-      "passed": true,
-      "observed": {
-        "opening_pixels": 15920,
-        "opening_rgba_HEAD_exact": true,
-        "retained_nonzero_fringe_pixels": 89,
-        "fringe_canonical_rgb_alpha_exact": true,
-        "actual_backing": [
-          260,
-          748,
-          658,
-          796
-        ],
-        "geometry_aux": [
-          260,
-          748,
-          658,
-          796
-        ],
-        "aux_rgba_exact": true
-      },
-      "specification": "nonempty original opening and all aux texels equal HEAD transparent RGBA; only the existing HEAD-nonzero, nongold, outside-aux canonical navy fringe retains alpha 255; no protected-box exceptions"
     },
     {
       "check": "fhd-R347-master-metal",
@@ -14023,34 +13532,9 @@
           "white_row_max_fraction": 0.0,
           "extra_gold_core": 0,
           "reference": "locked R347 canonical source-coordinate footprint"
-        },
-        "raised_step": {
-          "metal_mean_rgb": [
-            117.00956284153006,
-            111.12090163934427,
-            105.19330601092896
-          ],
-          "master_reference_rgb": [
-            115.8624916051041,
-            108.57824042981866,
-            101.10376091336468
-          ],
-          "mean_channel_error": [
-            1.1470712364259583,
-            2.5426612095256047,
-            4.089545097564283
-          ],
-          "mean_luma": 112.20586543715848,
-          "gold_rgba": true,
-          "gold_pixels": 1401,
-          "alpha": true,
-          "padding_rgba": true,
-          "white_row_max_fraction": 0.10526315789473684,
-          "extra_gold_core": 0,
-          "reference": "canonical (450,40)-(780,62) non-gold metal"
         }
       },
-      "specification": "canonical same-footprint RGB means within 8; raised-step canonical small-panel mean and 110.1 within 8; prior footprint evidence bound to unchanged canonical SHA256"
+      "specification": "canonical same-footprint RGB means within 8; prior footprint evidence bound to unchanged canonical SHA256"
     },
     {
       "check": "fhd-R347-HEAD-gold",
@@ -14255,31 +13739,6 @@
           "white_row_max_fraction": 0.0,
           "extra_gold_core": 0,
           "reference": "locked R347 canonical source-coordinate footprint"
-        },
-        "raised_step": {
-          "metal_mean_rgb": [
-            117.00956284153006,
-            111.12090163934427,
-            105.19330601092896
-          ],
-          "master_reference_rgb": [
-            115.8624916051041,
-            108.57824042981866,
-            101.10376091336468
-          ],
-          "mean_channel_error": [
-            1.1470712364259583,
-            2.5426612095256047,
-            4.089545097564283
-          ],
-          "mean_luma": 112.20586543715848,
-          "gold_rgba": true,
-          "gold_pixels": 1401,
-          "alpha": true,
-          "padding_rgba": true,
-          "white_row_max_fraction": 0.10526315789473684,
-          "extra_gold_core": 0,
-          "reference": "canonical (450,40)-(780,62) non-gold metal"
         }
       },
       "specification": "all HEAD gold/antialias RGBA exact; no new gold core outside immutable support"
@@ -14487,34 +13946,9 @@
           "white_row_max_fraction": 0.0,
           "extra_gold_core": 0,
           "reference": "locked R347 canonical source-coordinate footprint"
-        },
-        "raised_step": {
-          "metal_mean_rgb": [
-            117.00956284153006,
-            111.12090163934427,
-            105.19330601092896
-          ],
-          "master_reference_rgb": [
-            115.8624916051041,
-            108.57824042981866,
-            101.10376091336468
-          ],
-          "mean_channel_error": [
-            1.1470712364259583,
-            2.5426612095256047,
-            4.089545097564283
-          ],
-          "mean_luma": 112.20586543715848,
-          "gold_rgba": true,
-          "gold_pixels": 1401,
-          "alpha": true,
-          "padding_rgba": true,
-          "white_row_max_fraction": 0.10526315789473684,
-          "extra_gold_core": 0,
-          "reference": "canonical (450,40)-(780,62) non-gold metal"
         }
       },
-      "specification": "HEAD alpha and zero-alpha RGBA exact; only the checked existing nonzero outside-aux fringe keeps alpha 255"
+      "specification": "HEAD alpha and zero-alpha RGBA exact"
     },
     {
       "check": "fhd-R347-no-white-metal-row",
@@ -14719,31 +14153,6 @@
           "white_row_max_fraction": 0.0,
           "extra_gold_core": 0,
           "reference": "locked R347 canonical source-coordinate footprint"
-        },
-        "raised_step": {
-          "metal_mean_rgb": [
-            117.00956284153006,
-            111.12090163934427,
-            105.19330601092896
-          ],
-          "master_reference_rgb": [
-            115.8624916051041,
-            108.57824042981866,
-            101.10376091336468
-          ],
-          "mean_channel_error": [
-            1.1470712364259583,
-            2.5426612095256047,
-            4.089545097564283
-          ],
-          "mean_luma": 112.20586543715848,
-          "gold_rgba": true,
-          "gold_pixels": 1401,
-          "alpha": true,
-          "padding_rgba": true,
-          "white_row_max_fraction": 0.10526315789473684,
-          "extra_gold_core": 0,
-          "reference": "canonical (450,40)-(780,62) non-gold metal"
         }
       },
       "specification": "zero metal rows with at least 30 percent of drawn width brighter than 200"
@@ -14820,7 +14229,7 @@
     {
       "check": "fhd-saved-runtime-sample",
       "passed": true,
-      "observed": "2ddd18c03b88225780d2d5ce584b2990301b5c8c5dc64b50c6b84e1c0a3988dd",
+      "observed": "f0d765378822bab31ab93bba1ddffef24df129f45f967338d1b2c89e895fd187",
       "specification": "every displayed RGB pixel matches recomposition from registered shipped TGA files"
     },
     {
@@ -14835,90 +14244,18 @@
       "specification": "every RGB triple is an unchanged native source pixel; both tile edges meet"
     },
     {
-      "check": "fhd-original-rgb-pane_backing_aux",
-      "passed": true,
-      "observed": {
-        "rgb_different": 0,
-        "alpha_min": 241,
-        "alpha_max": 241,
-        "continuous_xy": true
-      },
-      "specification": "every RGB triple is an unchanged native source pixel; both tile edges meet"
-    },
-    {
       "check": "fhd-backing-placement",
       "passed": true,
       "observed": {
-        "total_tiles": 8,
-        "clipped_tiles": 8,
+        "total_tiles": 6,
+        "clipped_tiles": 6,
         "text_inset_px": 10,
-        "aux_box": [
-          260,
-          748,
-          658,
-          796
+        "declared_parts": [
+          "pane_backing"
         ],
-        "aux_tiles": [
-          [
-            260,
-            748,
-            256,
-            48
-          ],
-          [
-            516,
-            748,
-            142,
-            48
-          ]
-        ],
-        "expected_aux_tiles": [
-          [
-            260,
-            748,
-            256,
-            48
-          ],
-          [
-            516,
-            748,
-            142,
-            48
-          ]
-        ],
-        "aux_interior_rgba_differences": 0
+        "retired_part_tiles": 0
       },
-      "specification": "composition-frame BACKGROUND 0; aux inset 0 covers exactly the entire original aux rectangle once with the native tile; every interior RGBA texel matches"
-    },
-    {
-      "check": "fhd-raised-opening-backed",
-      "passed": true,
-      "observed": {
-        "opening_pixels": 15920,
-        "composite_alpha_min": 241,
-        "composite_alpha_max": 241,
-        "transparent_holes": 0,
-        "translucent_pixels": 15920,
-        "backing_tile_alpha": 241,
-        "unchanged_game_background_pixels": 0,
-        "leakage": {
-          "outside_opening_partial_backing_pixels": 0,
-          "outside_opening_uncovered_backing_pixels": 0,
-          "partial_bbox": null,
-          "uncovered_bbox": null,
-          "row_counts": [],
-          "focus_box": [
-            260,
-            788,
-            658,
-            796
-          ],
-          "focus_partial_pixels": 0,
-          "focus_uncovered_pixels": 0,
-          "definition": "aux backing outside the fixed gold-derived step interior where foreground alpha is below 255 (partial) or zero (uncovered); diagnostic, not a zero-leak acceptance rule"
-        }
-      },
-      "specification": "every original transparent gold-interior texel has the below-bar backing, zero transparent holes and zero unchanged gameplay-background pixels; outside-gold exposure is measured separately"
+      "specification": "composition-frame BACKGROUND 0 chat backing only; no aux backing tile and no backingInset (R350)"
     },
     {
       "check": "fhd-native-rounded-surround",
@@ -15118,31 +14455,14 @@
       "specification": "actual end and join form the continuous curved original casting under the sword"
     },
     {
-      "check": "fhd-raised-step",
+      "check": "fhd-raised-step-absent",
       "passed": true,
-      "observed": [
-        {
-          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\alliance\\Ornaments\\fhd\\raised_step.tga",
-          "above": true,
-          "coords": [
-            0,
-            0.81640625,
-            0,
-            0.78125
-          ],
-          "width": 418,
-          "y": 738,
-          "x": 250,
-          "height": 50,
-          "gated": true,
-          "sublevel": 0,
-          "layer": "OVERLAY",
-          "below": false,
-          "file": "Themes/alliance/Ornaments/fhd/raised_step.tga",
-          "draw_order": 156
-        }
-      ],
-      "specification": "an actual registered upper ornament meets the main frame at its outside top edge"
+      "observed": {
+        "drawn": [],
+        "shipped_files": [],
+        "manifest_entries": []
+      },
+      "specification": "R350: no raised box above Dominos is drawn, listed or shipped, and no aux backing file is shipped"
     },
     {
       "check": "fhd-single-gold-dividers",
@@ -15215,19 +14535,6 @@
           52,
           71,
           130
-        ]
-      },
-      "specification": "unscaled crop of the visible Lua composition"
-    },
-    {
-      "check": "fhd-raised-step-1x",
-      "passed": true,
-      "observed": {
-        "box": [
-          244,
-          0,
-          674,
-          66
         ]
       },
       "specification": "unscaled crop of the visible Lua composition"
@@ -15535,52 +14842,6 @@
             "bar3-button11": 0,
             "bar3-button12": 0
           },
-          "Themes/alliance/Ornaments/qhd/raised_step.tga": {
-            "surround": 0,
-            "aux": 0,
-            "status": 0,
-            "chat1": 0,
-            "chat2": 0,
-            "action": 0,
-            "minimap": 0,
-            "chat3": 0,
-            "bar1-button1": 0,
-            "bar1-button2": 0,
-            "bar1-button3": 0,
-            "bar1-button4": 0,
-            "bar1-button5": 0,
-            "bar1-button6": 0,
-            "bar1-button7": 0,
-            "bar1-button8": 0,
-            "bar1-button9": 0,
-            "bar1-button10": 0,
-            "bar1-button11": 0,
-            "bar1-button12": 0,
-            "bar2-button1": 0,
-            "bar2-button2": 0,
-            "bar2-button3": 0,
-            "bar2-button4": 0,
-            "bar2-button5": 0,
-            "bar2-button6": 0,
-            "bar2-button7": 0,
-            "bar2-button8": 0,
-            "bar2-button9": 0,
-            "bar2-button10": 0,
-            "bar2-button11": 0,
-            "bar2-button12": 0,
-            "bar3-button1": 0,
-            "bar3-button2": 0,
-            "bar3-button3": 0,
-            "bar3-button4": 0,
-            "bar3-button5": 0,
-            "bar3-button6": 0,
-            "bar3-button7": 0,
-            "bar3-button8": 0,
-            "bar3-button9": 0,
-            "bar3-button10": 0,
-            "bar3-button11": 0,
-            "bar3-button12": 0
-          },
           "Themes/alliance/Ornaments/qhd/join_left.tga": {
             "surround": 0,
             "aux": 0,
@@ -15674,7 +14935,7 @@
             "bar3-button12": 0
           }
         },
-        "manifest_pages": 7,
+        "manifest_pages": 6,
         "runtime_join_pages": 2
       },
       "specification": "every shipped ornament and generated join; alpha-positive overlap per protected box and every full button rectangle"
@@ -15689,7 +14950,6 @@
         "Themes/alliance/Ornaments/qhd/divider2_top.tga": 0,
         "Themes/alliance/Ornaments/qhd/divider3_top.tga": 0,
         "Themes/alliance/Ornaments/qhd/divider4_top.tga": 0,
-        "Themes/alliance/Ornaments/qhd/raised_step.tga": 0,
         "Themes/alliance/Ornaments/qhd/join_left.tga": 0,
         "Themes/alliance/Ornaments/qhd/join_right.tga": 0,
         "band_cap_left": 0,
@@ -15701,7 +14961,6 @@
         "deck_fill": 0,
         "deck_joint": 0,
         "pane_backing": 0,
-        "pane_backing_aux": 0,
         "rivet": 0,
         "surround_corner_bl": 0,
         "surround_corner_br": 0,
@@ -15713,30 +14972,6 @@
         "surround_edge_top": 0
       },
       "specification": "zero visible constant-colour 10 by 5 windows in painted Parts, every ornament and every join"
-    },
-    {
-      "check": "qhd-R347-raised-navy-ring",
-      "passed": true,
-      "observed": {
-        "opening_pixels": 19866,
-        "opening_rgba_HEAD_exact": true,
-        "retained_nonzero_fringe_pixels": 131,
-        "fringe_canonical_rgb_alpha_exact": true,
-        "actual_backing": [
-          474,
-          1056,
-          936,
-          1112
-        ],
-        "geometry_aux": [
-          474,
-          1056,
-          936,
-          1112
-        ],
-        "aux_rgba_exact": true
-      },
-      "specification": "nonempty original opening and all aux texels equal HEAD transparent RGBA; only the existing HEAD-nonzero, nongold, outside-aux canonical navy fringe retains alpha 255; no protected-box exceptions"
     },
     {
       "check": "qhd-R347-master-metal",
@@ -15941,34 +15176,9 @@
           "white_row_max_fraction": 0.05263157894736842,
           "extra_gold_core": 0,
           "reference": "locked R347 canonical source-coordinate footprint"
-        },
-        "raised_step": {
-          "metal_mean_rgb": [
-            118.85150038471403,
-            112.8132854578097,
-            107.06668376506796
-          ],
-          "master_reference_rgb": [
-            115.8624916051041,
-            108.57824042981866,
-            101.10376091336468
-          ],
-          "mean_channel_error": [
-            2.9890087796099323,
-            4.235045027991035,
-            5.962922851703283
-          ],
-          "mean_luma": 113.96359912798152,
-          "gold_rgba": true,
-          "gold_pixels": 2122,
-          "alpha": true,
-          "padding_rgba": true,
-          "white_row_max_fraction": 0.12962962962962962,
-          "extra_gold_core": 0,
-          "reference": "canonical (450,40)-(780,62) non-gold metal"
         }
       },
-      "specification": "canonical same-footprint RGB means within 8; raised-step canonical small-panel mean and 110.1 within 8; prior footprint evidence bound to unchanged canonical SHA256"
+      "specification": "canonical same-footprint RGB means within 8; prior footprint evidence bound to unchanged canonical SHA256"
     },
     {
       "check": "qhd-R347-HEAD-gold",
@@ -16173,31 +15383,6 @@
           "white_row_max_fraction": 0.05263157894736842,
           "extra_gold_core": 0,
           "reference": "locked R347 canonical source-coordinate footprint"
-        },
-        "raised_step": {
-          "metal_mean_rgb": [
-            118.85150038471403,
-            112.8132854578097,
-            107.06668376506796
-          ],
-          "master_reference_rgb": [
-            115.8624916051041,
-            108.57824042981866,
-            101.10376091336468
-          ],
-          "mean_channel_error": [
-            2.9890087796099323,
-            4.235045027991035,
-            5.962922851703283
-          ],
-          "mean_luma": 113.96359912798152,
-          "gold_rgba": true,
-          "gold_pixels": 2122,
-          "alpha": true,
-          "padding_rgba": true,
-          "white_row_max_fraction": 0.12962962962962962,
-          "extra_gold_core": 0,
-          "reference": "canonical (450,40)-(780,62) non-gold metal"
         }
       },
       "specification": "all HEAD gold/antialias RGBA exact; no new gold core outside immutable support"
@@ -16405,34 +15590,9 @@
           "white_row_max_fraction": 0.05263157894736842,
           "extra_gold_core": 0,
           "reference": "locked R347 canonical source-coordinate footprint"
-        },
-        "raised_step": {
-          "metal_mean_rgb": [
-            118.85150038471403,
-            112.8132854578097,
-            107.06668376506796
-          ],
-          "master_reference_rgb": [
-            115.8624916051041,
-            108.57824042981866,
-            101.10376091336468
-          ],
-          "mean_channel_error": [
-            2.9890087796099323,
-            4.235045027991035,
-            5.962922851703283
-          ],
-          "mean_luma": 113.96359912798152,
-          "gold_rgba": true,
-          "gold_pixels": 2122,
-          "alpha": true,
-          "padding_rgba": true,
-          "white_row_max_fraction": 0.12962962962962962,
-          "extra_gold_core": 0,
-          "reference": "canonical (450,40)-(780,62) non-gold metal"
         }
       },
-      "specification": "HEAD alpha and zero-alpha RGBA exact; only the checked existing nonzero outside-aux fringe keeps alpha 255"
+      "specification": "HEAD alpha and zero-alpha RGBA exact"
     },
     {
       "check": "qhd-R347-no-white-metal-row",
@@ -16637,31 +15797,6 @@
           "white_row_max_fraction": 0.05263157894736842,
           "extra_gold_core": 0,
           "reference": "locked R347 canonical source-coordinate footprint"
-        },
-        "raised_step": {
-          "metal_mean_rgb": [
-            118.85150038471403,
-            112.8132854578097,
-            107.06668376506796
-          ],
-          "master_reference_rgb": [
-            115.8624916051041,
-            108.57824042981866,
-            101.10376091336468
-          ],
-          "mean_channel_error": [
-            2.9890087796099323,
-            4.235045027991035,
-            5.962922851703283
-          ],
-          "mean_luma": 113.96359912798152,
-          "gold_rgba": true,
-          "gold_pixels": 2122,
-          "alpha": true,
-          "padding_rgba": true,
-          "white_row_max_fraction": 0.12962962962962962,
-          "extra_gold_core": 0,
-          "reference": "canonical (450,40)-(780,62) non-gold metal"
         }
       },
       "specification": "zero metal rows with at least 30 percent of drawn width brighter than 200"
@@ -16738,7 +15873,7 @@
     {
       "check": "qhd-saved-runtime-sample",
       "passed": true,
-      "observed": "40147b38c08f96210825b9c6310cb06a754024a0b3ec41dabf354d4bb2f4b652",
+      "observed": "0ffbe4a38d300a6375d06ba626501124eb267a69711bdd3ba8e4c9ae1f94ea46",
       "specification": "every displayed RGB pixel matches recomposition from registered shipped TGA files"
     },
     {
@@ -16753,90 +15888,18 @@
       "specification": "every RGB triple is an unchanged native source pixel; both tile edges meet"
     },
     {
-      "check": "qhd-original-rgb-pane_backing_aux",
-      "passed": true,
-      "observed": {
-        "rgb_different": 0,
-        "alpha_min": 241,
-        "alpha_max": 241,
-        "continuous_xy": true
-      },
-      "specification": "every RGB triple is an unchanged native source pixel; both tile edges meet"
-    },
-    {
       "check": "qhd-backing-placement",
       "passed": true,
       "observed": {
-        "total_tiles": 11,
-        "clipped_tiles": 11,
+        "total_tiles": 9,
+        "clipped_tiles": 9,
         "text_inset_px": 14,
-        "aux_box": [
-          474,
-          1056,
-          936,
-          1112
+        "declared_parts": [
+          "pane_backing"
         ],
-        "aux_tiles": [
-          [
-            474,
-            1056,
-            256,
-            56
-          ],
-          [
-            730,
-            1056,
-            206,
-            56
-          ]
-        ],
-        "expected_aux_tiles": [
-          [
-            474,
-            1056,
-            256,
-            56
-          ],
-          [
-            730,
-            1056,
-            206,
-            56
-          ]
-        ],
-        "aux_interior_rgba_differences": 0
+        "retired_part_tiles": 0
       },
-      "specification": "composition-frame BACKGROUND 0; aux inset 0 covers exactly the entire original aux rectangle once with the native tile; every interior RGBA texel matches"
-    },
-    {
-      "check": "qhd-raised-opening-backed",
-      "passed": true,
-      "observed": {
-        "opening_pixels": 19866,
-        "composite_alpha_min": 241,
-        "composite_alpha_max": 241,
-        "transparent_holes": 0,
-        "translucent_pixels": 19866,
-        "backing_tile_alpha": 241,
-        "unchanged_game_background_pixels": 0,
-        "leakage": {
-          "outside_opening_partial_backing_pixels": 0,
-          "outside_opening_uncovered_backing_pixels": 0,
-          "partial_bbox": null,
-          "uncovered_bbox": null,
-          "row_counts": [],
-          "focus_box": [
-            474,
-            1099,
-            936,
-            1112
-          ],
-          "focus_partial_pixels": 0,
-          "focus_uncovered_pixels": 0,
-          "definition": "aux backing outside the fixed gold-derived step interior where foreground alpha is below 255 (partial) or zero (uncovered); diagnostic, not a zero-leak acceptance rule"
-        }
-      },
-      "specification": "every original transparent gold-interior texel has the below-bar backing, zero transparent holes and zero unchanged gameplay-background pixels; outside-gold exposure is measured separately"
+      "specification": "composition-frame BACKGROUND 0 chat backing only; no aux backing tile and no backingInset (R350)"
     },
     {
       "check": "qhd-native-rounded-surround",
@@ -17036,31 +16099,14 @@
       "specification": "actual end and join form the continuous curved original casting under the sword"
     },
     {
-      "check": "qhd-raised-step",
+      "check": "qhd-raised-step-absent",
       "passed": true,
-      "observed": [
-        {
-          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\alliance\\Ornaments\\qhd\\raised_step.tga",
-          "above": true,
-          "coords": [
-            0,
-            0.94921875,
-            0,
-            0.859375
-          ],
-          "width": 486,
-          "y": 1044,
-          "x": 462,
-          "height": 55,
-          "gated": true,
-          "sublevel": 0,
-          "layer": "OVERLAY",
-          "below": false,
-          "file": "Themes/alliance/Ornaments/qhd/raised_step.tga",
-          "draw_order": 171
-        }
-      ],
-      "specification": "an actual registered upper ornament meets the main frame at its outside top edge"
+      "observed": {
+        "drawn": [],
+        "shipped_files": [],
+        "manifest_entries": []
+      },
+      "specification": "R350: no raised box above Dominos is drawn, listed or shipped, and no aux backing file is shipped"
     },
     {
       "check": "qhd-single-gold-dividers",
@@ -17133,19 +16179,6 @@
           57,
           250,
           152
-        ]
-      },
-      "specification": "unscaled crop of the visible Lua composition"
-    },
-    {
-      "check": "qhd-raised-step-1x",
-      "passed": true,
-      "observed": {
-        "box": [
-          454,
-          0,
-          956,
-          76
         ]
       },
       "specification": "unscaled crop of the visible Lua composition"
@@ -17453,52 +16486,6 @@
             "bar3-button11": 0,
             "bar3-button12": 0
           },
-          "Themes/alliance/Ornaments/uhd/raised_step.tga": {
-            "surround": 0,
-            "aux": 0,
-            "status": 0,
-            "chat1": 0,
-            "chat2": 0,
-            "action": 0,
-            "minimap": 0,
-            "chat3": 0,
-            "bar1-button1": 0,
-            "bar1-button2": 0,
-            "bar1-button3": 0,
-            "bar1-button4": 0,
-            "bar1-button5": 0,
-            "bar1-button6": 0,
-            "bar1-button7": 0,
-            "bar1-button8": 0,
-            "bar1-button9": 0,
-            "bar1-button10": 0,
-            "bar1-button11": 0,
-            "bar1-button12": 0,
-            "bar2-button1": 0,
-            "bar2-button2": 0,
-            "bar2-button3": 0,
-            "bar2-button4": 0,
-            "bar2-button5": 0,
-            "bar2-button6": 0,
-            "bar2-button7": 0,
-            "bar2-button8": 0,
-            "bar2-button9": 0,
-            "bar2-button10": 0,
-            "bar2-button11": 0,
-            "bar2-button12": 0,
-            "bar3-button1": 0,
-            "bar3-button2": 0,
-            "bar3-button3": 0,
-            "bar3-button4": 0,
-            "bar3-button5": 0,
-            "bar3-button6": 0,
-            "bar3-button7": 0,
-            "bar3-button8": 0,
-            "bar3-button9": 0,
-            "bar3-button10": 0,
-            "bar3-button11": 0,
-            "bar3-button12": 0
-          },
           "Themes/alliance/Ornaments/uhd/join_left.tga": {
             "surround": 0,
             "aux": 0,
@@ -17592,7 +16579,7 @@
             "bar3-button12": 0
           }
         },
-        "manifest_pages": 7,
+        "manifest_pages": 6,
         "runtime_join_pages": 2
       },
       "specification": "every shipped ornament and generated join; alpha-positive overlap per protected box and every full button rectangle"
@@ -17607,7 +16594,6 @@
         "Themes/alliance/Ornaments/uhd/divider2_top.tga": 0,
         "Themes/alliance/Ornaments/uhd/divider3_top.tga": 0,
         "Themes/alliance/Ornaments/uhd/divider4_top.tga": 0,
-        "Themes/alliance/Ornaments/uhd/raised_step.tga": 0,
         "Themes/alliance/Ornaments/uhd/join_left.tga": 0,
         "Themes/alliance/Ornaments/uhd/join_right.tga": 0,
         "band_cap_left": 0,
@@ -17619,7 +16605,6 @@
         "deck_fill": 0,
         "deck_joint": 0,
         "pane_backing": 0,
-        "pane_backing_aux": 0,
         "rivet": 0,
         "surround_corner_bl": 0,
         "surround_corner_br": 0,
@@ -17631,30 +16616,6 @@
         "surround_edge_top": 0
       },
       "specification": "zero visible constant-colour 10 by 5 windows in painted Parts, every ornament and every join"
-    },
-    {
-      "check": "uhd-R347-raised-navy-ring",
-      "passed": true,
-      "observed": {
-        "opening_pixels": 39240,
-        "opening_rgba_HEAD_exact": true,
-        "retained_nonzero_fringe_pixels": 739,
-        "fringe_canonical_rgb_alpha_exact": true,
-        "actual_backing": [
-          760,
-          1636,
-          1414,
-          1716
-        ],
-        "geometry_aux": [
-          760,
-          1636,
-          1414,
-          1716
-        ],
-        "aux_rgba_exact": true
-      },
-      "specification": "nonempty original opening and all aux texels equal HEAD transparent RGBA; only the existing HEAD-nonzero, nongold, outside-aux canonical navy fringe retains alpha 255; no protected-box exceptions"
     },
     {
       "check": "uhd-R347-master-metal",
@@ -17859,34 +16820,9 @@
           "white_row_max_fraction": 0.03571428571428571,
           "extra_gold_core": 0,
           "reference": "locked R347 canonical source-coordinate footprint"
-        },
-        "raised_step": {
-          "metal_mean_rgb": [
-            111.80565485862853,
-            105.57642725598527,
-            99.42747264651717
-          ],
-          "master_reference_rgb": [
-            115.8624916051041,
-            108.57824042981866,
-            101.10376091336468
-          ],
-          "mean_channel_error": [
-            4.056836746475568,
-            3.0018131738333977,
-            1.6762882668475072
-          ],
-          "mean_luma": 106.73798548369624,
-          "gold_rgba": true,
-          "gold_pixels": 3461,
-          "alpha": true,
-          "padding_rgba": true,
-          "white_row_max_fraction": 0.12753623188405797,
-          "extra_gold_core": 0,
-          "reference": "canonical (450,40)-(780,62) non-gold metal"
         }
       },
-      "specification": "canonical same-footprint RGB means within 8; raised-step canonical small-panel mean and 110.1 within 8; prior footprint evidence bound to unchanged canonical SHA256"
+      "specification": "canonical same-footprint RGB means within 8; prior footprint evidence bound to unchanged canonical SHA256"
     },
     {
       "check": "uhd-R347-HEAD-gold",
@@ -18091,31 +17027,6 @@
           "white_row_max_fraction": 0.03571428571428571,
           "extra_gold_core": 0,
           "reference": "locked R347 canonical source-coordinate footprint"
-        },
-        "raised_step": {
-          "metal_mean_rgb": [
-            111.80565485862853,
-            105.57642725598527,
-            99.42747264651717
-          ],
-          "master_reference_rgb": [
-            115.8624916051041,
-            108.57824042981866,
-            101.10376091336468
-          ],
-          "mean_channel_error": [
-            4.056836746475568,
-            3.0018131738333977,
-            1.6762882668475072
-          ],
-          "mean_luma": 106.73798548369624,
-          "gold_rgba": true,
-          "gold_pixels": 3461,
-          "alpha": true,
-          "padding_rgba": true,
-          "white_row_max_fraction": 0.12753623188405797,
-          "extra_gold_core": 0,
-          "reference": "canonical (450,40)-(780,62) non-gold metal"
         }
       },
       "specification": "all HEAD gold/antialias RGBA exact; no new gold core outside immutable support"
@@ -18323,34 +17234,9 @@
           "white_row_max_fraction": 0.03571428571428571,
           "extra_gold_core": 0,
           "reference": "locked R347 canonical source-coordinate footprint"
-        },
-        "raised_step": {
-          "metal_mean_rgb": [
-            111.80565485862853,
-            105.57642725598527,
-            99.42747264651717
-          ],
-          "master_reference_rgb": [
-            115.8624916051041,
-            108.57824042981866,
-            101.10376091336468
-          ],
-          "mean_channel_error": [
-            4.056836746475568,
-            3.0018131738333977,
-            1.6762882668475072
-          ],
-          "mean_luma": 106.73798548369624,
-          "gold_rgba": true,
-          "gold_pixels": 3461,
-          "alpha": true,
-          "padding_rgba": true,
-          "white_row_max_fraction": 0.12753623188405797,
-          "extra_gold_core": 0,
-          "reference": "canonical (450,40)-(780,62) non-gold metal"
         }
       },
-      "specification": "HEAD alpha and zero-alpha RGBA exact; only the checked existing nonzero outside-aux fringe keeps alpha 255"
+      "specification": "HEAD alpha and zero-alpha RGBA exact"
     },
     {
       "check": "uhd-R347-no-white-metal-row",
@@ -18555,31 +17441,6 @@
           "white_row_max_fraction": 0.03571428571428571,
           "extra_gold_core": 0,
           "reference": "locked R347 canonical source-coordinate footprint"
-        },
-        "raised_step": {
-          "metal_mean_rgb": [
-            111.80565485862853,
-            105.57642725598527,
-            99.42747264651717
-          ],
-          "master_reference_rgb": [
-            115.8624916051041,
-            108.57824042981866,
-            101.10376091336468
-          ],
-          "mean_channel_error": [
-            4.056836746475568,
-            3.0018131738333977,
-            1.6762882668475072
-          ],
-          "mean_luma": 106.73798548369624,
-          "gold_rgba": true,
-          "gold_pixels": 3461,
-          "alpha": true,
-          "padding_rgba": true,
-          "white_row_max_fraction": 0.12753623188405797,
-          "extra_gold_core": 0,
-          "reference": "canonical (450,40)-(780,62) non-gold metal"
         }
       },
       "specification": "zero metal rows with at least 30 percent of drawn width brighter than 200"
@@ -18680,7 +17541,7 @@
     {
       "check": "uhd-saved-runtime-sample",
       "passed": true,
-      "observed": "32cc681b5ffcdab6586afe1d583b99e592d0f5184a6242bccae63d31fd3183f5",
+      "observed": "1190a834370d9a23ca0034b8b9f9b2a82261bf525b006bdc64b40b7a368d11e0",
       "specification": "every displayed RGB pixel matches recomposition from registered shipped TGA files"
     },
     {
@@ -18695,102 +17556,18 @@
       "specification": "every RGB triple is an unchanged native source pixel; both tile edges meet"
     },
     {
-      "check": "uhd-original-rgb-pane_backing_aux",
-      "passed": true,
-      "observed": {
-        "rgb_different": 0,
-        "alpha_min": 241,
-        "alpha_max": 241,
-        "continuous_xy": true
-      },
-      "specification": "every RGB triple is an unchanged native source pixel; both tile edges meet"
-    },
-    {
       "check": "uhd-backing-placement",
       "passed": true,
       "observed": {
-        "total_tiles": 27,
-        "clipped_tiles": 18,
+        "total_tiles": 24,
+        "clipped_tiles": 15,
         "text_inset_px": 20,
-        "aux_box": [
-          760,
-          1636,
-          1414,
-          1716
+        "declared_parts": [
+          "pane_backing"
         ],
-        "aux_tiles": [
-          [
-            760,
-            1636,
-            256,
-            80
-          ],
-          [
-            1016,
-            1636,
-            256,
-            80
-          ],
-          [
-            1272,
-            1636,
-            142,
-            80
-          ]
-        ],
-        "expected_aux_tiles": [
-          [
-            760,
-            1636,
-            256,
-            80
-          ],
-          [
-            1016,
-            1636,
-            256,
-            80
-          ],
-          [
-            1272,
-            1636,
-            142,
-            80
-          ]
-        ],
-        "aux_interior_rgba_differences": 0
+        "retired_part_tiles": 0
       },
-      "specification": "composition-frame BACKGROUND 0; aux inset 0 covers exactly the entire original aux rectangle once with the native tile; every interior RGBA texel matches"
-    },
-    {
-      "check": "uhd-raised-opening-backed",
-      "passed": true,
-      "observed": {
-        "opening_pixels": 39240,
-        "composite_alpha_min": 241,
-        "composite_alpha_max": 241,
-        "transparent_holes": 0,
-        "translucent_pixels": 39240,
-        "backing_tile_alpha": 241,
-        "unchanged_game_background_pixels": 0,
-        "leakage": {
-          "outside_opening_partial_backing_pixels": 0,
-          "outside_opening_uncovered_backing_pixels": 0,
-          "partial_bbox": null,
-          "uncovered_bbox": null,
-          "row_counts": [],
-          "focus_box": [
-            760,
-            1696,
-            1414,
-            1716
-          ],
-          "focus_partial_pixels": 0,
-          "focus_uncovered_pixels": 0,
-          "definition": "aux backing outside the fixed gold-derived step interior where foreground alpha is below 255 (partial) or zero (uncovered); diagnostic, not a zero-leak acceptance rule"
-        }
-      },
-      "specification": "every original transparent gold-interior texel has the below-bar backing, zero transparent holes and zero unchanged gameplay-background pixels; outside-gold exposure is measured separately"
+      "specification": "composition-frame BACKGROUND 0 chat backing only; no aux backing tile and no backingInset (R350)"
     },
     {
       "check": "uhd-native-rounded-surround",
@@ -18990,31 +17767,14 @@
       "specification": "actual end and join form the continuous curved original casting under the sword"
     },
     {
-      "check": "uhd-raised-step",
+      "check": "uhd-raised-step-absent",
       "passed": true,
-      "observed": [
-        {
-          "path": "Interface\\AddOns\\DevilForever_Appearance\\Themes\\alliance\\Ornaments\\uhd\\raised_step.tga",
-          "above": true,
-          "coords": [
-            0,
-            0.673828125,
-            0,
-            0.609375
-          ],
-          "width": 690,
-          "y": 1618,
-          "x": 742,
-          "height": 78,
-          "gated": true,
-          "sublevel": 0,
-          "layer": "OVERLAY",
-          "below": false,
-          "file": "Themes/alliance/Ornaments/uhd/raised_step.tga",
-          "draw_order": 227
-        }
-      ],
-      "specification": "an actual registered upper ornament meets the main frame at its outside top edge"
+      "observed": {
+        "drawn": [],
+        "shipped_files": [],
+        "manifest_entries": []
+      },
+      "specification": "R350: no raised box above Dominos is drawn, listed or shipped, and no aux backing file is shipped"
     },
     {
       "check": "uhd-single-gold-dividers",
@@ -19087,19 +17847,6 @@
           80,
           465,
           216
-        ]
-      },
-      "specification": "unscaled crop of the visible Lua composition"
-    },
-    {
-      "check": "uhd-raised-step-1x",
-      "passed": true,
-      "observed": {
-        "box": [
-          730,
-          0,
-          1444,
-          108
         ]
       },
       "specification": "unscaled crop of the visible Lua composition"
@@ -19539,13 +18286,13 @@
     }
   ],
   "failed": [],
-  "total": 607,
-  "passed": 607,
+  "total": 571,
+  "passed": 571,
   "input_sha256": {
     "References/codex-appearance/29-theme-decoration/geometry.json": "dcb09f0e1c7c64516e3f7630f77b4ce5a9e1be08f285103a635c04f2e27e44ac",
-    "References/codex-appearance/29-theme-decoration/ornaments.json": "f871961127651e84cf6862ff59838ca664965675a9a59a083ce278c84a12a29b",
-    "Collection/AddOns/DevilForever_Appearance/Composition.lua": "2d8176f16a4002212df07ca2b3cf23a9653f3d5ebf92940d6377deb7df052fc5",
-    "Collection/AddOns/DevilForever_Appearance/OrnamentsData.lua": "096e9eb2a21b07ed15c0fcddae40170df8421fb4a2bffe5415e2c41f26f17649",
+    "References/codex-appearance/29-theme-decoration/ornaments.json": "9985f455f2ca8b54161fea978f1025c6ae7547177f38ce300dc9687214ccd9ee",
+    "Collection/AddOns/DevilForever_Appearance/Composition.lua": "4f0e6df8353f01bdb6cedd7078f0cd741808335634bd074c1eacaa004f17e19d",
+    "Collection/AddOns/DevilForever_Appearance/OrnamentsData.lua": "65f0c75e3579c7840ad963c37ea7a79af00662b6369e5eaa2f3f41c17353c818",
     "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/qhd/join_left.tga": "556afba83fd392e9bf31bf2372655a2d1491178a0fb157a596ef4e2ec39ff70d",
     "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/qhd/join_right.tga": "1e29b33bec8fd1e907ae036d2b5284fdaa6671cac045aaa0aa376bf9cd8ba250",
     "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/uhd/join_left.tga": "8d42c6679ad958ef9531dd026ff30ec9f11e319e5d1b6de319060ded37249110",
@@ -19559,7 +18306,6 @@
     "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/fhd/deck_fill.tga": "c176f859313223b2099f541939d1b2ca42ccc929dafa0e884893545956e06f24",
     "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/fhd/deck_joint.tga": "8d2d0062dd30560f11564e52c37d941995d7464585731389b2adab038d78c957",
     "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/fhd/pane_backing.tga": "4aefd5183247c0f8b448ba6ed65b2c84813d19743043452a2228b32c28e90fbf",
-    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/fhd/pane_backing_aux.tga": "4aefd5183247c0f8b448ba6ed65b2c84813d19743043452a2228b32c28e90fbf",
     "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/fhd/rivet.tga": "85f10ca84b5f97639b2c907d9654ceb0be83d3869f43ffc696592fe6f6a4a082",
     "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/fhd/surround_corner_bl.tga": "599e739a584dad5899949c583b68496a445dcad9bfa441675a493a7704e71691",
     "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/fhd/surround_corner_br.tga": "ee627876a65564f7239f0945bdcad932e1e8ec4cc440f9b92ec336ca48df3d02",
@@ -19575,7 +18321,6 @@
     "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/fhd/divider2_top.tga": "d468e01168481431834c448cf6914b0d4a841476ff4cb4d90bc9ce7cb62e43f9",
     "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/fhd/divider3_top.tga": "d468e01168481431834c448cf6914b0d4a841476ff4cb4d90bc9ce7cb62e43f9",
     "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/fhd/divider4_top.tga": "d468e01168481431834c448cf6914b0d4a841476ff4cb4d90bc9ce7cb62e43f9",
-    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/fhd/raised_step.tga": "0dad6cab3ac3f904c1da875f436c7b90cb78b87953f0dfe6ce4754ed52840839",
     "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/qhd/band_cap_left.tga": "9851f468d88f17eea508625d2119482ff795df8fff85d29cc8122eac0100b341",
     "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/qhd/band_cap_right.tga": "3ce6f4d76053616fc46d85d4d9775b1807bd2fa1dc11ffc3abac069ff52f0fb3",
     "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/qhd/band_fill.tga": "50b82b03cec48b54614d8c68061ca6c1310ee05bc9cff826b2f8fc327f7950e5",
@@ -19585,7 +18330,6 @@
     "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/qhd/deck_fill.tga": "3fa7108ac273c294442deafecd804b2699af80e41977e522082656145570c0dc",
     "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/qhd/deck_joint.tga": "9fabd846e73043e47f776be7f7ef00860382f7b329e64237a51f7eca665767c2",
     "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/qhd/pane_backing.tga": "4aefd5183247c0f8b448ba6ed65b2c84813d19743043452a2228b32c28e90fbf",
-    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/qhd/pane_backing_aux.tga": "4aefd5183247c0f8b448ba6ed65b2c84813d19743043452a2228b32c28e90fbf",
     "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/qhd/rivet.tga": "fffb3b9a233fbd27a58c411e8eb2cb6828f21b0041cd514dd97ed2a9cdaff122",
     "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/qhd/surround_corner_bl.tga": "11f33aff54a24db7a3f987a09456c11fa078cec27d577b6cf0986f9d6b393759",
     "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/qhd/surround_corner_br.tga": "114fae769371260e8028b1f554b25ff225e48d48ef46653f9fcbe3ebf7444313",
@@ -19601,7 +18345,6 @@
     "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/qhd/divider2_top.tga": "32e9858ab49996f188494110a792fcf6bfbc62f482bb822959e1f048669ad1ff",
     "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/qhd/divider3_top.tga": "32e9858ab49996f188494110a792fcf6bfbc62f482bb822959e1f048669ad1ff",
     "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/qhd/divider4_top.tga": "32e9858ab49996f188494110a792fcf6bfbc62f482bb822959e1f048669ad1ff",
-    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/qhd/raised_step.tga": "b3a84cb1b83274bf7194fdbd55ea6d401def3450a7cbef73c09c685dade17685",
     "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/uhd/band_cap_left.tga": "62f060ddfcdedbf86de034c46ee0948e7c8bce60065734cc9252acdc48c0dd5b",
     "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/uhd/band_cap_right.tga": "d4d2d038435253aa4cebc7fad39d5f29644e9f1a89db3b6029f97bb237da9daa",
     "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/uhd/band_fill.tga": "d90d797a9ff808dbeb560ea0f673fd5a8788084fa68c000023f2dcccb0e26ca6",
@@ -19611,7 +18354,6 @@
     "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/uhd/deck_fill.tga": "b308b10e974702bcb8884881b6956136998e8a7ec3137e9483047a6e5f043d16",
     "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/uhd/deck_joint.tga": "56b12d20d371a154e462ce4f4a26ccc63b44a61beac8bbf2174e12e3b74f5b9c",
     "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/uhd/pane_backing.tga": "4aefd5183247c0f8b448ba6ed65b2c84813d19743043452a2228b32c28e90fbf",
-    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/uhd/pane_backing_aux.tga": "4aefd5183247c0f8b448ba6ed65b2c84813d19743043452a2228b32c28e90fbf",
     "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/uhd/rivet.tga": "fffb3b9a233fbd27a58c411e8eb2cb6828f21b0041cd514dd97ed2a9cdaff122",
     "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/uhd/surround_corner_bl.tga": "4fc7579e7c3637bde2a60a6f329131942811ac499d12bc17695417bc94fa43bb",
     "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/uhd/surround_corner_br.tga": "dbd8e2d2fe71cefa94311677ac1dc0e8913265d136590ca7c015ec2d6ef2bd56",
@@ -19627,11 +18369,10 @@
     "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/uhd/divider2_top.tga": "63ace191c4632b68f19ff8eb2456ba110f0b3287e038feafa643ec0bcc43f2b4",
     "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/uhd/divider3_top.tga": "63ace191c4632b68f19ff8eb2456ba110f0b3287e038feafa643ec0bcc43f2b4",
     "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/uhd/divider4_top.tga": "63ace191c4632b68f19ff8eb2456ba110f0b3287e038feafa643ec0bcc43f2b4",
-    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/uhd/raised_step.tga": "aecfee6c640027f65152c4f5ca8e1a0ff8da8c2edf1cf8c776b5199f93f42144",
     "References/codex-appearance/29-theme-decoration/faction-pilot/inputs/alliance/alliance-whole.png": "16caa59b2935adfa862a356a516cd1020516b6dde7bbba39d08d44808b971ee0",
     "References/codex-appearance/22/racial-masters/alliance-whole.png": "16caa59b2935adfa862a356a516cd1020516b6dde7bbba39d08d44808b971ee0",
     "References/codex-appearance/29-theme-decoration/faction-redraw/alliance/records/r347/measurements.json": "180826a0f34b4839ba3195486307849a160830c63716231423c31f4b7d6385f5",
-    "References/codex-appearance/29-theme-decoration/faction-redraw/alliance/theme-extensions.json": "629924a0b5782472f3475694c22d52c2195bb057cda3fe099d7e32a848130551"
+    "References/codex-appearance/29-theme-decoration/faction-redraw/alliance/theme-extensions.json": "21bcf69e498051c604d0630907788d82ebb209ca9894559c4404084df266425b"
   },
   "baseline_alpha_revision": "9313a13a",
   "status_strip_check": {
@@ -19904,8 +18645,7 @@
   "additional_measurements": {
     "handoff": {
       "parts": [
-        "pane_backing",
-        "pane_backing_aux"
+        "pane_backing"
       ],
       "surround": {
         "fhd": 14,
@@ -19921,9 +18661,6 @@
         "fhd": 512,
         "qhd": 512,
         "uhd": 512
-      },
-      "backingInset": {
-        "aux": 0
       }
     },
     "casting": {
@@ -20000,12 +18737,6 @@
         ],
         "backings": {
           "pane_backing": {
-            "rgb_different": 0,
-            "alpha_min": 241,
-            "alpha_max": 241,
-            "continuous_xy": true
-          },
-          "pane_backing_aux": {
             "rgb_different": 0,
             "alpha_min": 241,
             "alpha_max": 241,
@@ -20132,12 +18863,6 @@
             "alpha_min": 241,
             "alpha_max": 241,
             "continuous_xy": true
-          },
-          "pane_backing_aux": {
-            "rgb_different": 0,
-            "alpha_min": 241,
-            "alpha_max": 241,
-            "continuous_xy": true
           }
         },
         "weapons": {
@@ -20256,12 +18981,6 @@
         ],
         "backings": {
           "pane_backing": {
-            "rgb_different": 0,
-            "alpha_min": 241,
-            "alpha_max": 241,
-            "continuous_xy": true
-          },
-          "pane_backing_aux": {
             "rgb_different": 0,
             "alpha_min": 241,
             "alpha_max": 241,

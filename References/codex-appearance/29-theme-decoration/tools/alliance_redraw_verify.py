@@ -1,15 +1,15 @@
 """Check the Alliance casting, its original material and every native or proposed ornament page."""
 import hashlib
 import json
+from pathlib import Path
 import sys
 
 import numpy as np
-from PIL import Image, ImageOps
+from PIL import Image
 
 import native_redraw_verify as native
-import native_redraw as art
 from alliance_band import CHAT_PANES, GLASS_ALPHA, NAVY_CROP, SOURCE, SWATCHES, body_end
-from shipped_ornament_samples import alliance_corners, captured_game, extension, native_layout, scene
+from shipped_ornament_samples import alliance_corners, extension, native_layout, scene
 from ornament_page_checks import audit
 
 
@@ -40,30 +40,9 @@ def head_reference(kind,preset,name):
     return before,gold&(before[:,:,3]>0)
 
 
-def raised_geometry(preset,g,plan,gold):
-    placed,_,_=native_layout("alliance",preset)
-    tiles=[p for p in placed if p["part"]=="pane_backing_aux"]
-    backing=[min(p["x"] for p in tiles),min(p["y"] for p in tiles),
-             max(p["x"]+p["width"] for p in tiles),max(p["y"]+p["height"] for p in tiles)]
-    step=next(p for p in plan["ornaments"] if p["file"].endswith("/raised_step.tga"))
-    dw,dh=step["width"],step["height"]
-    t=min(extension("alliance")["surround"][preset],g["aux"][1]-plan["bounds"]["top"]-2)+2
-    yy,xx=np.indices(gold.shape);roof=np.full(dw,t)
-    for x in range(dw):
-        rows=np.flatnonzero(gold[:t,x])
-        if len(rows):roof[x]=rows[-1]+1
-    inside=np.zeros(gold.shape,bool)
-    for y in range(dh):
-        left=np.flatnonzero(gold[y,:min(t*3,dw//2)])
-        offset=max(dw-t*3,dw//2);right=np.flatnonzero(gold[y,offset:dw])+offset
-        if len(left) and len(right):inside[y,left[-1]+1:right[0]]=True
-    inside[:,:dw]&=yy[:,:dw]>=roof[None,:]
-    inside&=~gold
-    l,y,r,b=np.array(g["aux"])-[step["x"],step["y"],step["x"],step["y"]]
-    inside|=(xx>=l)&(xx<r)&(yy>=y)&(yy<y+2)&~gold
-    l,y,r,b=np.array(backing)-[step["x"],step["y"],step["x"],step["y"]]
-    aux=(xx>=l)&(xx<r)&(yy>=y)&(yy<b)
-    return inside&(yy<dh)&(xx<dw),aux,backing,step
+# Retired alliance pages: the raised box above Dominos and its navy aux backing must stay absent.
+RETIRED_ORNAMENTS = ("raised_step",)
+RETIRED_PARTS = ("pane_backing_aux",)
 
 
 def verify_pewter(checks,preset,g,root,original,sample,outer,top):
@@ -71,38 +50,18 @@ def verify_pewter(checks,preset,g,root,original,sample,outer,top):
     proof_path=native.artifact_folder("alliance")/"records/r347/measurements.json"
     prior=json.loads(proof_path.read_bytes())
     master_path=native.ROOT/prior["master"]
-    source=np.asarray(Image.open(master_path).convert("RGB"))
     source_valid=hashlib.sha256(master_path.read_bytes()).hexdigest()==prior["master_sha256"]
     pages={};alliance_root=root.parents[1]
-    names=[("Parts","surround_"+s) for s in ("edge_top","edge_bottom","edge_left","edge_right","corner_tl","corner_tr","corner_bl","corner_br")]+[("Ornaments","raised_step")]
+    names=[("Parts","surround_"+s) for s in ("edge_top","edge_bottom","edge_left","edge_right","corner_tl","corner_tr","corner_bl","corner_br")]
     for kind,name in names:
         before,gold=head_reference(kind,preset,name)
         pixels=np.asarray(Image.open(alliance_root/kind/preset/(name+".tga")).convert("RGBA"))
         metal=(before[:,:,3]>0)&~gold
         expected_alpha=before[:,:,3].copy()
-        if name=="raised_step":
-            inside,aux,backing,step=raised_geometry(preset,g,plan,gold)
-            opening=inside&(before[:,:,3]==0)
-            fringe=inside&(before[:,:,3]>0)&~aux
-            expected_alpha[fringe]=255;metal&=~fringe
-            donor=source[40:62,450:780].astype(float)
-            ref=donor[donor[:,:,0]-donor[:,:,2]<35].mean(0)
-            yy,xx=np.indices(gold.shape)
-            navy=source[75+(yy%20),450+(xx%330)]
-            clear_exact=bool(opening.any() and np.array_equal(pixels[opening],before[opening]))
-            fringe_exact=bool(np.array_equal(pixels[fringe,:3],navy[fringe]) and np.all(pixels[fringe,3]==255))
-            aux_exact=np.array_equal(pixels[aux],before[aux])
-            checks.add(preset+"-R347-raised-navy-ring",clear_exact and fringe_exact and aux_exact and backing==g["aux"],
-                       dict(opening_pixels=int(opening.sum()),opening_rgba_HEAD_exact=clear_exact,
-                            retained_nonzero_fringe_pixels=int(fringe.sum()),fringe_canonical_rgb_alpha_exact=fringe_exact,
-                            actual_backing=backing,geometry_aux=g["aux"],aux_rgba_exact=aux_exact),
-                       "nonempty original opening and all aux texels equal HEAD transparent RGBA; only the existing HEAD-nonzero, nongold, outside-aux canonical navy fringe retains alpha 255; no protected-box exceptions")
-        else:
-            ref=np.array(prior["presets"][preset]["pages"][name]["matched_master_metal_mean_rgb"])
+        ref=np.array(prior["presets"][preset]["pages"][name]["matched_master_metal_mean_rgb"])
         body=pixels[metal,:3].astype(float);mean=body.mean(0)
-        size=plan["part_sizes"].get(name)
-        drawn=(size["width"],size["height"]) if size else (step["width"],step["height"])
-        w,h=drawn
+        size=plan["part_sizes"][name]
+        w,h=size["width"],size["height"]
         white=metal[:h,:w]&(pixels[:h,:w,:3].mean(2)>200)
         row_fraction=white.sum(1)/w
         empty=before[:,:,3]==0
@@ -113,14 +72,13 @@ def verify_pewter(checks,preset,g,root,original,sample,outer,top):
                          gold_rgba=np.array_equal(pixels[gold],before[gold]),gold_pixels=int(gold.sum()),
                          alpha=np.array_equal(pixels[:,:,3],expected_alpha),padding_rgba=np.array_equal(pixels[empty],before[empty]),
                          white_row_max_fraction=float(row_fraction.max()),extra_gold_core=int(extra.sum()),
-                         reference="canonical (450,40)-(780,62) non-gold metal" if name=="raised_step" else "locked R347 canonical source-coordinate footprint")
-    checks.add(preset+"-R347-master-metal",source_valid and all(max(p["mean_channel_error"])<=8 for p in pages.values())
-               and abs(pages["raised_step"]["mean_luma"]-110.1)<=8,pages,
-               "canonical same-footprint RGB means within 8; raised-step canonical small-panel mean and 110.1 within 8; prior footprint evidence bound to unchanged canonical SHA256")
+                         reference="locked R347 canonical source-coordinate footprint")
+    checks.add(preset+"-R347-master-metal",source_valid and all(max(p["mean_channel_error"])<=8 for p in pages.values()),pages,
+               "canonical same-footprint RGB means within 8; prior footprint evidence bound to unchanged canonical SHA256")
     checks.add(preset+"-R347-HEAD-gold",all(p["gold_rgba"] and p["extra_gold_core"]==0 for p in pages.values()),pages,
                "all HEAD gold/antialias RGBA exact; no new gold core outside immutable support")
     checks.add(preset+"-R347-alpha-padding",all(p["alpha"] and p["padding_rgba"] for p in pages.values()),pages,
-               "HEAD alpha and zero-alpha RGBA exact; only the checked existing nonzero outside-aux fringe keeps alpha 255")
+               "HEAD alpha and zero-alpha RGBA exact")
     checks.add(preset+"-R347-no-white-metal-row",all(p["white_row_max_fraction"]<.30 for p in pages.values()),pages,
                "zero metal rows with at least 30 percent of drawn width brighter than 200")
     repeats={}
@@ -208,53 +166,14 @@ def verify_alliance(checks,geometry,fingerprints):
                        np.all(pix[:,:,3]==GLASS_ALPHA),tiles[name],
                        "every RGB triple is an unchanged native source pixel; both tile edges meet")
         backings=[p for p in placements if p["part"] in cfg["parts"]]
-        aux_tiles=[p for p in backings if p["part"]=="pane_backing_aux"]
-        l,y,r,b=g["aux"]
-        expected_aux=[(x0,y0,min(256,r-x0),min(256,b-y0)) for y0 in range(y,b,256) for x0 in range(l,r,256)]
-        actual_aux=[tuple(p[k] for k in ("x","y","width","height")) for p in aux_tiles]
-        yy,xx=np.indices((b-y,r-l))
-        expected_interior=np.dstack((reference_tile[yy%256,xx%256],np.full(xx.shape,GLASS_ALPHA,np.uint8)))
-        actual_interior=np.asarray(base)[y-top:b-top,l:r]
-        interior_differences=int(np.any(actual_interior!=expected_interior,axis=2).sum())
         checks.add(prefix+"backing-placement",all(p["layer"]=="BACKGROUND" and p["sublevel"]==0
                    and p["frame"]=="DevilForever_CompositionFrame" for p in backings)
                    and set(p["part"] for p in backings)==set(cfg["parts"])
-                   and cfg.get("backingInset")=={"aux":0} and sorted(actual_aux)==sorted(expected_aux) and interior_differences==0,
+                   and not any(p["part"] in RETIRED_PARTS for p in placements) and "backingInset" not in cfg,
                    dict(total_tiles=len(backings),clipped_tiles=sum(p["width"]<256 or p["height"]<256 for p in backings),
-                        text_inset_px=plan["textInset"],aux_box=g["aux"],aux_tiles=actual_aux,
-                        expected_aux_tiles=expected_aux,aux_interior_rgba_differences=interior_differences),
-                   "composition-frame BACKGROUND 0; aux inset 0 covers exactly the entire original aux rectangle once with the native tile; every interior RGBA texel matches")
-        head,gold=head_reference("Ornaments",preset,"raised_step")
-        inside,_,_,step=raised_geometry(preset,g,plan,gold)
-        opening=inside&(head[:,:,3]==0)
-        product=base.copy()
-        foreground=lower.copy()
-        for layer in (lower,ring,upper):product.alpha_composite(layer)
-        for layer in (ring,upper):foreground.alpha_composite(layer)
-        box=(step["x"],step["y"]-top,step["x"]+head.shape[1],step["y"]-top+head.shape[0])
-        opening_alpha=np.asarray(product.crop(box))[:,:,3][opening]
-        backdrop=ImageOps.fit(captured_game().crop(art.gameplay.WALL),base.size,Image.Resampling.LANCZOS).convert("RGB")
-        raw_background=int(np.all(np.asarray(sample.crop(box))==np.asarray(backdrop.crop(box)),axis=2)[opening].sum())
-        inside_image=Image.new("L",base.size)
-        inside_image.paste(Image.fromarray(inside.astype(np.uint8)*255),(step["x"],step["y"]-top))
-        outside=~(np.asarray(inside_image)[y-top:b-top,l:r]>0)
-        above=np.asarray(foreground)[y-top:b-top,l:r,3]
-        exposed=outside&(above<255)
-        uncovered=outside&(above==0)
-        focus=max(y,step["y"]+step["height"])
-        def extent(mask):
-            rows,cols=np.nonzero(mask)
-            return [int(cols.min()+l),int(rows.min()+y),int(cols.max()+l+1),int(rows.max()+y+1)] if len(rows) else None
-        leakage=dict(outside_opening_partial_backing_pixels=int(exposed.sum()),outside_opening_uncovered_backing_pixels=int(uncovered.sum()),
-                     partial_bbox=extent(exposed),uncovered_bbox=extent(uncovered),
-                     row_counts=[dict(y=int(row+y),partial=int(exposed[row].sum()),uncovered=int(uncovered[row].sum())) for row in range(b-y) if exposed[row].any()],
-                     focus_box=[l,focus,r,b],focus_partial_pixels=int(exposed[focus-y:].sum()),focus_uncovered_pixels=int(uncovered[focus-y:].sum()),
-                     definition="aux backing outside the fixed gold-derived step interior where foreground alpha is below 255 (partial) or zero (uncovered); diagnostic, not a zero-leak acceptance rule")
-        checks.add(prefix+"raised-opening-backed",bool(opening.any()) and not np.count_nonzero(opening_alpha==0) and raw_background==0,
-                   dict(opening_pixels=int(opening.sum()),composite_alpha_min=int(opening_alpha.min()),composite_alpha_max=int(opening_alpha.max()),
-                        transparent_holes=int(np.count_nonzero(opening_alpha==0)),translucent_pixels=int(np.count_nonzero(opening_alpha<255)),
-                        backing_tile_alpha=GLASS_ALPHA,unchanged_game_background_pixels=raw_background,leakage=leakage),
-                   "every original transparent gold-interior texel has the below-bar backing, zero transparent holes and zero unchanged gameplay-background pixels; outside-gold exposure is measured separately")
+                        text_inset_px=plan["textInset"],declared_parts=cfg["parts"],
+                        retired_part_tiles=sum(p["part"] in RETIRED_PARTS for p in placements)),
+                   "composition-frame BACKGROUND 0 chat backing only; no aux backing tile and no backingInset (R350)")
         alpha=np.asarray(ring)[:,:,3]
         full={}
         for bar in g["bars"]:
@@ -315,10 +234,13 @@ def verify_alliance(checks,geometry,fingerprints):
             checks.add(prefix+"original-body-end-"+side,delta==0 and exposed.sum()>thickness and np.ptp(tops)>=thickness,
                        dict(different_native_pixels=delta,exposed_body_pixels=int(exposed.sum()),
                             silhouette_rise=int(np.ptp(tops))),"actual end and join form the continuous curved original casting under the sword")
-        step=[p for p in plan["ornaments"] if p["file"].endswith("/raised_step.tga")]
-        checks.add(prefix+"raised-step",len(step)==1 and step[0]["above"] and
-                   step[0]["y"]+step[0]["height"]==outer[1],step,
-                   "an actual registered upper ornament meets the main frame at its outside top edge")
+        step=[p for p in plan["ornaments"] if Path(p["file"]).stem in RETIRED_ORNAMENTS]
+        shipped=sorted(p.relative_to(native.APPEARANCE).as_posix() for kind,names in (("Ornaments",RETIRED_ORNAMENTS),("Parts",RETIRED_PARTS))
+                       for name in names for p in native.APPEARANCE.glob(f"Themes/alliance/{kind}/{preset}/{name}.tga"))
+        listed=[e["file"] for e in entries[preset] if Path(e["file"]).stem in RETIRED_ORNAMENTS]
+        checks.add(prefix+"raised-step-absent",not step and not shipped and not listed,
+                   dict(drawn=step,shipped_files=shipped,manifest_entries=listed),
+                   "R350: no raised box above Dominos is drawn, listed or shipped, and no aux backing file is shipped")
         profiles={}
         for c in g["joints"]:
             y=(g["surface_bounds"]["split"]+g["status"][1])//2-top

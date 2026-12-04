@@ -238,11 +238,7 @@ def render(theme, presets=None, folder=None, source=None, appearance=None):
             b,top=g["border"],plan["bounds"]["top"]
             left,roof,_,_=plan["surround_outer"]
             split=plan["bounds"]["split"]
-            t=plan["part_sizes"]["surround_corner_tl"]["width"]
-            step=next((p for p in plan["ornaments"] if p["file"].endswith("/raised_step.tga")),None)
             boxes["under-sword-1x"]=(0,roof-top,left+4*b,split-top+b)
-            if step is not None:
-                boxes["raised-step-1x"]=(max(0,step["x"]-b),0,step["x"]+step["width"]+b,roof-top+t)
             joint=g["joints"][0]
             boxes["chat-detail-1x"]=(joint-10*b,split-top-b,joint+10*b,g["status"][1]-top+2*b)
             art.save_image(folder/f"{preset}-chat-frame-corners-1x.png",alliance_corners(sample,g))
