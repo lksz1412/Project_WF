@@ -712,3 +712,374 @@ PASS theme_numbers_select_and_save_the_built_in_themes
 PASS troll_is_no_longer_offered_and_a_saved_troll_falls_back_to_devil
 lupa=2.8 cases=111 passed=111 failed=0
 ```
+
+---
+
+## 13차 — alliance raised_step·aux 바탕 제거 (사용자 R350)
+
+바꾼 줄: OrnamentsData.lua 22·31·42 삭제(alliance fhd/qhd/uhd raised_step, layer above_surround) · Composition.lua 78-80 → 78-79(alliance parts = {"pane_backing"}, backingInset 제거; surround·textInset·edge 유지; 일반 장치·주석 유지) · parts.py 897(출하 aux 여백 = 모든 테마 12). 파일 삭제 없음(raised_step.tga·pane_backing_aux.tga 는 디스크에 남음).
+
+영향 지도(확인만 — grep raised_step·backing_aux·backingInset, Collection/tests·Collection/tools):
+| 자리 | 판정 |
+|---|---|
+| parts.py 875-892(nightelf 주입 사례) | 영향 없음 — 일반 장치 시험 |
+| parts.py 897(alliance 0 기대) | 함께 고침 |
+| hud_parts.py --check 출하 표 대조 | 걸림: `problems=1` — PARTS_SHIPPED.alliance 에 pane_backing_aux 없음 vs 디스크 완비 세트에 있음(미선언 출하 파일). 시험 기대값이 아니라 검사기 규칙이라 고치지 않음 |
+| ornaments_data.py --check | 걸림: `DIFFERS OrnamentsData.lua` — ornaments.json(Codex)에 raised_step 3 항목이 남아 있어 생성기가 다시 넣음 |
+| build.py runtime_files | 확인만 — raised_step.tga·pane_backing_aux.tga 는 쓰이지 않아도 출하 zip 에 들어감 |
+
+판정 줄(scratch after13.RbZc): `python -B -X utf8 Collection/tests/composition/run.py` → `cases=9 passed=9 failed=0` (exit 0) · `python -B -X utf8 Collection/tests/composition/parts.py` → `cases=20 passed=20 failed=0` (exit 0) · luacheck 8/0 · scratch alliance_uhd_check.py: 지금 raised_step 0·pane_backing_aux 0(HEAD: raised_step 1 at (742,1618) 둘레 틀 위 프레임, aux 조각 3) · 둘레 틀 18조각 동일 · 채팅 pane_backing 24조각 동일 · 그 밖 부품·장식 배치 동일.
+
+---
+
+## 14차 — 검사기 두 건 정리 (ornaments.json raised_step 제거 · 쓰지 않는 alliance 파일 git mv)
+
+영향 지도: ornaments.json alliance raised_step 3 항목 = 함께 고침(json indent 2·ensure_ascii 재직렬화가 원본 바이트를 그대로 재현함을 먼저 확인 → 3 항목만 빠진 diff 45줄) · OrnamentsData.lua = 생성기 재생성(written=0, 13차 손편집본과 바이트 동일 — cmp) · Parts/<p>/pane_backing_aux.tga 3·Ornaments/<p>/raised_step.tga 3 = git mv 로 References/codex-appearance/29-theme-decoration/retired/alliance-r350/Themes/alliance/<같은 상대 경로> (삭제 없음 · git mv 라 이름 바꿈이 index 에 올라감) · hud_parts 출하 표 대조 = 해소 · build.runtime_files = 두 파일 선정 안 됨 · 다른 테마·코드 = 영향 없음.
+
+### 14차 — 게이트 출력 (scratch after14.UdT2/gates.txt 그대로)
+```text
+$ python -B -X utf8 Collection/tools/hud_parts.py --check
+part files=660 problems=0 shipped table compared=True
+$ build.runtime_files selection
+kept raised_step [] kept pane_backing_aux [] kept files 1131
+$ python -B -X utf8 Collection/tests/composition/run.py
+PASS shipped_set_has_reviewed_decks_only
+PASS every_theme_paints_reviewed_deck_from_shipped_files
+PASS unknown_reviewed_deck_keeps_individual_shell
+PASS failed_texture_does_not_fall_back_to_legacy_deck
+PASS failed_texture_without_lookup_api_keeps_shell
+PASS without_lookup_api_still_only_shipped_names
+PASS calibrated_slices_remove_aux_and_keep_theme_lips
+PASS invalid_upper_geometry_retains_individual_shell
+PASS devil_variant_paints_devil_surfaces_and_troll_is_retired
+lupa=2.8 cases=9 passed=9 failed=0
+exit=0
+$ python -B -X utf8 Collection/tests/composition/parts.py
+PASS part_table_matches_tool_and_preset_bounds
+PASS placeholders_pass_check_and_bad_art_is_caught
+PASS parts_keep_one_texel_per_pixel
+PASS strips_tile_the_length_without_gaps_or_overlap
+PASS joints_and_rivets_sit_on_the_panel_boundaries
+PASS orc_studs_center_on_horizontal_rail_intersections
+PASS surround_is_bar_rectangle_plus_even_margin
+PASS surround_draws_above_buttons_and_onyx_without_mouse
+PASS surround_follows_dominos_layout_changes
+PASS missing_or_failing_part_draws_todays_picture_call_for_call
+PASS themes_without_parts_are_unaffected
+PASS edits_combat_and_missing_dominos
+PASS optional_crest_sits_in_the_last_panel
+PASS production_registration_uses_all_shipped_parts_and_corner_crests
+PASS onyx_visible_normal_touches_ring_at_all_scales_and_insets
+PASS unknown_cropped_or_mixed_normals_keep_compatible_frame_bounds
+PASS normal_reskin_batch_schedules_one_surround_paint
+PASS mixed_rings_merge_only_at_outer_touch_without_covering_onyx
+PASS surround_edge_extension_repeats_longer_and_clips
+PASS backing_inset_extension_moves_only_the_declared_panel
+lupa=2.8 cases=20 passed=20 failed=0
+$ python -B -X utf8 Collection/tools/luacheck.py Collection/AddOns/DevilForever_Appearance
+runtime=Lua 5.1 luajit=False lupa=2.8 checked=8 failed=0
+$ python -B -X utf8 Collection/tools/ornaments_data.py --check
+themes=13 entries=348 join files=54 join themes=alliance,devil,devil2,dwarf,gnome,horde,human,nightelf,orc,skyborne,skyborne-horde,tauren,undead differing=0 stray joins=0
+$ python -B -X utf8 scratchpad/alliance_uhd_check.py
+now raised_step: []
+now pane_backing_aux: []
+HEAD raised_step: []
+HEAD pane_backing_aux tiles: 0
+surround unchanged: True 18 pieces
+chat pane_backing unchanged: True 24 tiles
+every other part placement unchanged: True
+every other ornament unchanged: True
+```
+
+---
+
+## 15차 — References 도구·견본을 R350 제거에 맞춤 — 영향 지도 먼저
+
+grep(raised_step·pane_backing_aux·backingInset) 대상: References/codex-appearance 전체 + Collection/tools. 읽은 범위(전문): tools/alliance_redraw_verify.py 1-345 · split_weapon_redraw.py 1-286 · alliance_band.py 1-538 · shipped_ornament_samples.py 1-290 · native_redraw_verify.py 1-735 · faction-redraw/alliance/theme-extensions.json 1-24.
+
+| 자리 | 판정 | 이유 |
+|---|---|---|
+| faction-redraw/alliance/theme-extensions.json 4·21 | 함께 고침 | Lua alliance 확장과 같게(parts pane_backing 하나, backingInset 없음) — shipped_ornament_samples.py:52-53 대조 오류 해소 |
+| tools/alliance_redraw_verify.py 43-66(raised_geometry) · 77·83-99·104·116-119(verify_pewter raised_step 페이지) · 210-257(aux 바탕·raised opening) · 318-321(raised-step) | 함께 고침 | 존재 확인 → 부재 확인으로, 나머지 검사 유지 |
+| tools/native_redraw_verify.py 177-178 | 함께 고침 | alliance raised_step 상자 분기 제거(일반 동작 유지) |
+| tools/shipped_ornament_samples.py 242-245 | 함께 고침 | raised-step-1x 자르기 분기 제거 |
+| tools/split_weapon_redraw.py 237·268-272 | 함께 고침 | raised_step import·packed_ornament 제거 → 다시 돌려도 장식 페이지 안 만듦 |
+| tools/alliance_band.py 471-497(raised_step 함수) · 538(parts["pane_backing_aux"]) | 함께 고침 | 생성·출하 경로 제거(쓰는 곳이 없어지는 함수도 제거 — orphan 방지) |
+| faction-redraw/alliance/<p>-gameplay-sample.png · 자르기 PNG · native-paint · chat-frame-master · sample-sources.json | 함께 고침(도구 재생성) | 견본 = 출하 파일 |
+| faction-redraw/alliance/checks.json | 함께 고침(검증 도구 재실행 출력) | |
+| faction-redraw/alliance/<p>-raised-step-1x.png | 확인만 | 더는 생성·참조 안 함(sample-sources 에서 빠짐) · 삭제 금지라 그대로 둠 |
+| index.md 167-169(「둥근 단」 링크) | 확인만 — 남은 항목 | 문서 링크가 옛 자르기 PNG 를 가리킴 · 이번 지시 범위 밖 |
+| faction-redraw/alliance/round2-sources.json · section-6.json · race-redraw/undead/section-6.json · Codex/theme-done.txt · Codex/plans·results·handoffs · faction-redraw/alliance/records/** | 영향 없음(기록) | 당시 실행 기록 |
+| Collection/tools | 영향 없음 | 해당 낱말 없음 |
+
+### 15차 — 결과
+- 생성기 건조 실행(split_weapon_redraw.pack_alliance 메모리 호출, 파일 쓰기 없음): fhd/qhd/uhd 모두 parts 의 pane 계열 = ['pane_backing'] · ornaments = divider1-4_top·end_left·end_right · raised_step 항목·페이지 0 · pane_backing_aux 0 · 실행 뒤 Collection·References 어디에도 새 raised_step*·pane_backing_aux* 파일 없음(find)
+- 견본 재생성: tools 에서 `shipped_ornament_samples.render('alliance')` — 바뀐 파일 = {fhd,qhd,uhd}-gameplay-sample.png · {fhd,qhd,uhd}-native-paint.png · uhd-parts-dark.png · sample-sources.json(raised-step-1x 자르기 빠짐) · 그 밖 자르기 PNG 는 바이트 같음 · 옛 <p>-raised-step-1x.png 는 지우지 않고 남김(더는 생성·참조 안 함)
+- Review B 렌더 대조: References/claude-appearance/81-codex-snapshots/alliance-r350/uhd-gameplay-no-aux.png(Claude worktree 쪽에 있음) 와 새 uhd-gameplay-sample.png, 영역 (700,1616)-(1460,1716) 76000 px 중 차이 0 px(최대 채널 차 0) · 전체 그림은 286502 px 다름(bbox (25,1696)-(3520,2147), 영역 밖)
+- checks.json(alliance_redraw_verify 기본 출력) 갱신: 571/571, 새 검사 <p>-raised-step-absent 3·<p>-backing-placement 3 통과
+
+### 15차 — 게이트 출력 (scratch after15.YsGE/gates.txt)
+```text
+$ python -B -X utf8 Collection/tools/hud_parts.py --check
+part files=660 problems=0 shipped table compared=True
+$ python -B -X utf8 Collection/tools/ornaments_data.py --check
+themes=13 entries=348 join files=54 join themes=alliance,devil,devil2,dwarf,gnome,horde,human,nightelf,orc,skyborne,skyborne-horde,tauren,undead differing=0 stray joins=0
+$ python -B -X utf8 Collection/tests/composition/run.py
+lupa=2.8 cases=9 passed=9 failed=0
+$ python -B -X utf8 Collection/tests/composition/parts.py
+lupa=2.8 cases=20 passed=20 failed=0
+$ (References tools) python -B -X utf8 alliance_redraw_verify.py
+RESULT PASS
+alliance redraw checks=571 passed=571 failed=0 actual_Lua_Apply=True game_observed=False
+RESULT PASS
+$ (References tools) python -B -X utf8 native_redraw_verify.py alliance --output <scratch>
+RESULT PASS
+alliance redraw checks=484 passed=484 failed=0 actual_Lua_Apply=True game_observed=False
+RESULT PASS
+```
+
+### 15차 — diff (도구·extension, -U0)
+```diff
+diff --git a/References/codex-appearance/29-theme-decoration/faction-redraw/alliance/theme-extensions.json b/References/codex-appearance/29-theme-decoration/faction-redraw/alliance/theme-extensions.json
+index c7aed594..81635e62 100644
+--- a/References/codex-appearance/29-theme-decoration/faction-redraw/alliance/theme-extensions.json
++++ b/References/codex-appearance/29-theme-decoration/faction-redraw/alliance/theme-extensions.json
+@@ -3,2 +3 @@
+-    "pane_backing",
+-    "pane_backing_aux"
++    "pane_backing"
+@@ -20,3 +18,0 @@
+-  },
+-  "backingInset": {
+-    "aux": 0
+diff --git a/References/codex-appearance/29-theme-decoration/tools/alliance_band.py b/References/codex-appearance/29-theme-decoration/tools/alliance_band.py
+index 11960b01..05438cd9 100644
+--- a/References/codex-appearance/29-theme-decoration/tools/alliance_band.py
++++ b/References/codex-appearance/29-theme-decoration/tools/alliance_band.py
+@@ -471,29 +470,0 @@ def body_end(side,width,top,roof,rail,split):
+-def raised_step(preset,t,outer,shoulder):
+-    g=native.GEOM[preset]
+-    l,y,r,_=map(int,g["aux"])
+-    t=min(t,y-g["surface_bounds"]["top"]-2)
+-    start=y-t
+-    bottom=outer[1]
+-    yy,xx=np.indices((bottom-start,r-l+2*t))
+-    x=xx+l-t; world_y=yy+start
+-    u=np.interp(x,[l-t,l,r-1,r+t-1],[393,417,798,822])
+-    v=np.interp(world_y,[y-t,y,bottom],[39,63,99])
+-    pixels=np.array(fitted_source(u,v))
+-    pixels[(x>=l)&(x<r)&(world_y>=y)]=0
+-    width=pixels.shape[1]
+-    along=xx-t;across=yy.copy()
+-    for rightward in (False,True):
+-        distance=width-1-xx if rightward else xx
+-        pillar=(distance<t)&(yy>=t)
+-        turn=(distance<t)&(yy<t)
+-        angle=np.arctan2(np.maximum(t-distance,0),np.maximum(t-yy,0))
+-        offset=width-2*t if rightward else 0
+-        sign=1 if rightward else -1
+-        along=np.where(pillar,offset+sign*(t*np.pi/2+yy-t),along)
+-        along=np.where(turn,offset+sign*t*angle,along)
+-        across=np.where(pillar,distance,across)
+-        across=np.where(turn,t-np.hypot(t-distance,t-yy),across)
+-    return Image.fromarray(paint_pewter(pixels,preset,np.rint(along).astype(int),
+-                                       np.rint(across).astype(int),shoulder)),(l-t,start)
+-
+-
+@@ -538 +508,0 @@ def ship_parts(preset,parts,t,outer):
+-    parts["pane_backing_aux"]=parts["pane_backing"].copy()
+diff --git a/References/codex-appearance/29-theme-decoration/tools/alliance_redraw_verify.py b/References/codex-appearance/29-theme-decoration/tools/alliance_redraw_verify.py
+index 12b91993..ebd30e97 100644
+--- a/References/codex-appearance/29-theme-decoration/tools/alliance_redraw_verify.py
++++ b/References/codex-appearance/29-theme-decoration/tools/alliance_redraw_verify.py
+@@ -3,0 +4 @@ import json
++from pathlib import Path
+@@ -7 +8 @@ import numpy as np
+-from PIL import Image, ImageOps
++from PIL import Image
+@@ -10 +10,0 @@ import native_redraw_verify as native
+-import native_redraw as art
+@@ -12 +12 @@ from alliance_band import CHAT_PANES, GLASS_ALPHA, NAVY_CROP, SOURCE, SWATCHES,
+-from shipped_ornament_samples import alliance_corners, captured_game, extension, native_layout, scene
++from shipped_ornament_samples import alliance_corners, extension, native_layout, scene
+@@ -43,24 +43,3 @@ def head_reference(kind,preset,name):
+-def raised_geometry(preset,g,plan,gold):
+-    placed,_,_=native_layout("alliance",preset)
+-    tiles=[p for p in placed if p["part"]=="pane_backing_aux"]
+-    backing=[min(p["x"] for p in tiles),min(p["y"] for p in tiles),
+-             max(p["x"]+p["width"] for p in tiles),max(p["y"]+p["height"] for p in tiles)]
+-    step=next(p for p in plan["ornaments"] if p["file"].endswith("/raised_step.tga"))
+-    dw,dh=step["width"],step["height"]
+-    t=min(extension("alliance")["surround"][preset],g["aux"][1]-plan["bounds"]["top"]-2)+2
+-    yy,xx=np.indices(gold.shape);roof=np.full(dw,t)
+-    for x in range(dw):
+-        rows=np.flatnonzero(gold[:t,x])
+-        if len(rows):roof[x]=rows[-1]+1
+-    inside=np.zeros(gold.shape,bool)
+-    for y in range(dh):
+-        left=np.flatnonzero(gold[y,:min(t*3,dw//2)])
+-        offset=max(dw-t*3,dw//2);right=np.flatnonzero(gold[y,offset:dw])+offset
+-        if len(left) and len(right):inside[y,left[-1]+1:right[0]]=True
+-    inside[:,:dw]&=yy[:,:dw]>=roof[None,:]
+-    inside&=~gold
+-    l,y,r,b=np.array(g["aux"])-[step["x"],step["y"],step["x"],step["y"]]
+-    inside|=(xx>=l)&(xx<r)&(yy>=y)&(yy<y+2)&~gold
+-    l,y,r,b=np.array(backing)-[step["x"],step["y"],step["x"],step["y"]]
+-    aux=(xx>=l)&(xx<r)&(yy>=y)&(yy<b)
+-    return inside&(yy<dh)&(xx<dw),aux,backing,step
++# Retired alliance pages: the raised box above Dominos and its navy aux backing must stay absent.
++RETIRED_ORNAMENTS = ("raised_step",)
++RETIRED_PARTS = ("pane_backing_aux",)
+@@ -74 +52,0 @@ def verify_pewter(checks,preset,g,root,original,sample,outer,top):
+-    source=np.asarray(Image.open(master_path).convert("RGB"))
+@@ -77 +55 @@ def verify_pewter(checks,preset,g,root,original,sample,outer,top):
+-    names=[("Parts","surround_"+s) for s in ("edge_top","edge_bottom","edge_left","edge_right","corner_tl","corner_tr","corner_bl","corner_br")]+[("Ornaments","raised_step")]
++    names=[("Parts","surround_"+s) for s in ("edge_top","edge_bottom","edge_left","edge_right","corner_tl","corner_tr","corner_bl","corner_br")]
+@@ -83,19 +61 @@ def verify_pewter(checks,preset,g,root,original,sample,outer,top):
+-        if name=="raised_step":
+-            inside,aux,backing,step=raised_geometry(preset,g,plan,gold)
+-            opening=inside&(before[:,:,3]==0)
+-            fringe=inside&(before[:,:,3]>0)&~aux
+-            expected_alpha[fringe]=255;metal&=~fringe
+-            donor=source[40:62,450:780].astype(float)
+-            ref=donor[donor[:,:,0]-donor[:,:,2]<35].mean(0)
+-            yy,xx=np.indices(gold.shape)
+-            navy=source[75+(yy%20),450+(xx%330)]
+-            clear_exact=bool(opening.any() and np.array_equal(pixels[opening],before[opening]))
+-            fringe_exact=bool(np.array_equal(pixels[fringe,:3],navy[fringe]) and np.all(pixels[fringe,3]==255))
+-            aux_exact=np.array_equal(pixels[aux],before[aux])
+-            checks.add(preset+"-R347-raised-navy-ring",clear_exact and fringe_exact and aux_exact and backing==g["aux"],
+-                       dict(opening_pixels=int(opening.sum()),opening_rgba_HEAD_exact=clear_exact,
+-                            retained_nonzero_fringe_pixels=int(fringe.sum()),fringe_canonical_rgb_alpha_exact=fringe_exact,
+-                            actual_backing=backing,geometry_aux=g["aux"],aux_rgba_exact=aux_exact),
+-                       "nonempty original opening and all aux texels equal HEAD transparent RGBA; only the existing HEAD-nonzero, nongold, outside-aux canonical navy fringe retains alpha 255; no protected-box exceptions")
+-        else:
+-            ref=np.array(prior["presets"][preset]["pages"][name]["matched_master_metal_mean_rgb"])
++        ref=np.array(prior["presets"][preset]["pages"][name]["matched_master_metal_mean_rgb"])
+@@ -103,3 +63,2 @@ def verify_pewter(checks,preset,g,root,original,sample,outer,top):
+-        size=plan["part_sizes"].get(name)
+-        drawn=(size["width"],size["height"]) if size else (step["width"],step["height"])
+-        w,h=drawn
++        size=plan["part_sizes"][name]
++        w,h=size["width"],size["height"]
+@@ -116,4 +75,3 @@ def verify_pewter(checks,preset,g,root,original,sample,outer,top):
+-                         reference="canonical (450,40)-(780,62) non-gold metal" if name=="raised_step" else "locked R347 canonical source-coordinate footprint")
+-    checks.add(preset+"-R347-master-metal",source_valid and all(max(p["mean_channel_error"])<=8 for p in pages.values())
+-               and abs(pages["raised_step"]["mean_luma"]-110.1)<=8,pages,
+-               "canonical same-footprint RGB means within 8; raised-step canonical small-panel mean and 110.1 within 8; prior footprint evidence bound to unchanged canonical SHA256")
++                         reference="locked R347 canonical source-coordinate footprint")
++    checks.add(preset+"-R347-master-metal",source_valid and all(max(p["mean_channel_error"])<=8 for p in pages.values()),pages,
++               "canonical same-footprint RGB means within 8; prior footprint evidence bound to unchanged canonical SHA256")
+@@ -123 +81 @@ def verify_pewter(checks,preset,g,root,original,sample,outer,top):
+-               "HEAD alpha and zero-alpha RGBA exact; only the checked existing nonzero outside-aux fringe keeps alpha 255")
++               "HEAD alpha and zero-alpha RGBA exact")
+@@ -211,8 +168,0 @@ def verify_alliance(checks,geometry,fingerprints):
+-        aux_tiles=[p for p in backings if p["part"]=="pane_backing_aux"]
+-        l,y,r,b=g["aux"]
+-        expected_aux=[(x0,y0,min(256,r-x0),min(256,b-y0)) for y0 in range(y,b,256) for x0 in range(l,r,256)]
+-        actual_aux=[tuple(p[k] for k in ("x","y","width","height")) for p in aux_tiles]
+-        yy,xx=np.indices((b-y,r-l))
+-        expected_interior=np.dstack((reference_tile[yy%256,xx%256],np.full(xx.shape,GLASS_ALPHA,np.uint8)))
+-        actual_interior=np.asarray(base)[y-top:b-top,l:r]
+-        interior_differences=int(np.any(actual_interior!=expected_interior,axis=2).sum())
+@@ -222 +172 @@ def verify_alliance(checks,geometry,fingerprints):
+-                   and cfg.get("backingInset")=={"aux":0} and sorted(actual_aux)==sorted(expected_aux) and interior_differences==0,
++                   and not any(p["part"] in RETIRED_PARTS for p in placements) and "backingInset" not in cfg,
+@@ -224,34 +174,3 @@ def verify_alliance(checks,geometry,fingerprints):
+-                        text_inset_px=plan["textInset"],aux_box=g["aux"],aux_tiles=actual_aux,
+-                        expected_aux_tiles=expected_aux,aux_interior_rgba_differences=interior_differences),
+-                   "composition-frame BACKGROUND 0; aux inset 0 covers exactly the entire original aux rectangle once with the native tile; every interior RGBA texel matches")
+-        head,gold=head_reference("Ornaments",preset,"raised_step")
+-        inside,_,_,step=raised_geometry(preset,g,plan,gold)
+-        opening=inside&(head[:,:,3]==0)
+-        product=base.copy()
+-        foreground=lower.copy()
+-        for layer in (lower,ring,upper):product.alpha_composite(layer)
+-        for layer in (ring,upper):foreground.alpha_composite(layer)
+-        box=(step["x"],step["y"]-top,step["x"]+head.shape[1],step["y"]-top+head.shape[0])
+-        opening_alpha=np.asarray(product.crop(box))[:,:,3][opening]
+-        backdrop=ImageOps.fit(captured_game().crop(art.gameplay.WALL),base.size,Image.Resampling.LANCZOS).convert("RGB")
+-        raw_background=int(np.all(np.asarray(sample.crop(box))==np.asarray(backdrop.crop(box)),axis=2)[opening].sum())
+-        inside_image=Image.new("L",base.size)
+-        inside_image.paste(Image.fromarray(inside.astype(np.uint8)*255),(step["x"],step["y"]-top))
+-        outside=~(np.asarray(inside_image)[y-top:b-top,l:r]>0)
+-        above=np.asarray(foreground)[y-top:b-top,l:r,3]
+-        exposed=outside&(above<255)
+-        uncovered=outside&(above==0)
+-        focus=max(y,step["y"]+step["height"])
+-        def extent(mask):
+-            rows,cols=np.nonzero(mask)
+-            return [int(cols.min()+l),int(rows.min()+y),int(cols.max()+l+1),int(rows.max()+y+1)] if len(rows) else None
+-        leakage=dict(outside_opening_partial_backing_pixels=int(exposed.sum()),outside_opening_uncovered_backing_pixels=int(uncovered.sum()),
+-                     partial_bbox=extent(exposed),uncovered_bbox=extent(uncovered),
+-                     row_counts=[dict(y=int(row+y),partial=int(exposed[row].sum()),uncovered=int(uncovered[row].sum())) for row in range(b-y) if exposed[row].any()],
+-                     focus_box=[l,focus,r,b],focus_partial_pixels=int(exposed[focus-y:].sum()),focus_uncovered_pixels=int(uncovered[focus-y:].sum()),
+-                     definition="aux backing outside the fixed gold-derived step interior where foreground alpha is below 255 (partial) or zero (uncovered); diagnostic, not a zero-leak acceptance rule")
+-        checks.add(prefix+"raised-opening-backed",bool(opening.any()) and not np.count_nonzero(opening_alpha==0) and raw_background==0,
+-                   dict(opening_pixels=int(opening.sum()),composite_alpha_min=int(opening_alpha.min()),composite_alpha_max=int(opening_alpha.max()),
+-                        transparent_holes=int(np.count_nonzero(opening_alpha==0)),translucent_pixels=int(np.count_nonzero(opening_alpha<255)),
+-                        backing_tile_alpha=GLASS_ALPHA,unchanged_game_background_pixels=raw_background,leakage=leakage),
+-                   "every original transparent gold-interior texel has the below-bar backing, zero transparent holes and zero unchanged gameplay-background pixels; outside-gold exposure is measured separately")
++                        text_inset_px=plan["textInset"],declared_parts=cfg["parts"],
++                        retired_part_tiles=sum(p["part"] in RETIRED_PARTS for p in placements)),
++                   "composition-frame BACKGROUND 0 chat backing only; no aux backing tile and no backingInset (R350)")
+@@ -318,4 +237,7 @@ def verify_alliance(checks,geometry,fingerprints):
+-        step=[p for p in plan["ornaments"] if p["file"].endswith("/raised_step.tga")]
+-        checks.add(prefix+"raised-step",len(step)==1 and step[0]["above"] and
+-                   step[0]["y"]+step[0]["height"]==outer[1],step,
+-                   "an actual registered upper ornament meets the main frame at its outside top edge")
++        step=[p for p in plan["ornaments"] if Path(p["file"]).stem in RETIRED_ORNAMENTS]
++        shipped=sorted(p.relative_to(native.APPEARANCE).as_posix() for kind,names in (("Ornaments",RETIRED_ORNAMENTS),("Parts",RETIRED_PARTS))
++                       for name in names for p in native.APPEARANCE.glob(f"Themes/alliance/{kind}/{preset}/{name}.tga"))
++        listed=[e["file"] for e in entries[preset] if Path(e["file"]).stem in RETIRED_ORNAMENTS]
++        checks.add(prefix+"raised-step-absent",not step and not shipped and not listed,
++                   dict(drawn=step,shipped_files=shipped,manifest_entries=listed),
++                   "R350: no raised box above Dominos is drawn, listed or shipped, and no aux backing file is shipped")
+diff --git a/References/codex-appearance/29-theme-decoration/tools/native_redraw_verify.py b/References/codex-appearance/29-theme-decoration/tools/native_redraw_verify.py
+index aa1a73b8..7798c3e4 100644
+--- a/References/codex-appearance/29-theme-decoration/tools/native_redraw_verify.py
++++ b/References/codex-appearance/29-theme-decoration/tools/native_redraw_verify.py
+@@ -177,3 +177 @@ def decorations(checks, theme, preset, v, manifest, images, baseline, placed, fi
+-        if theme=="alliance" and Path(entry["file"]).stem=="raised_step":
+-            box=[0,top,width,v["desired_surround_outer"][1]]
+-        elif tucked:
++        if tucked:
+diff --git a/References/codex-appearance/29-theme-decoration/tools/shipped_ornament_samples.py b/References/codex-appearance/29-theme-decoration/tools/shipped_ornament_samples.py
+index f529a2a8..3eeebdc1 100644
+--- a/References/codex-appearance/29-theme-decoration/tools/shipped_ornament_samples.py
++++ b/References/codex-appearance/29-theme-decoration/tools/shipped_ornament_samples.py
+@@ -241,2 +240,0 @@ def render(theme, presets=None, folder=None, source=None, appearance=None):
+-            t=plan["part_sizes"]["surround_corner_tl"]["width"]
+-            step=next((p for p in plan["ornaments"] if p["file"].endswith("/raised_step.tga")),None)
+@@ -244,2 +241,0 @@ def render(theme, presets=None, folder=None, source=None, appearance=None):
+-            if step is not None:
+-                boxes["raised-step-1x"]=(max(0,step["x"]-b),0,step["x"]+step["width"]+b,roof-top+t)
+diff --git a/References/codex-appearance/29-theme-decoration/tools/split_weapon_redraw.py b/References/codex-appearance/29-theme-decoration/tools/split_weapon_redraw.py
+index 3447c671..6e6cbd5c 100644
+--- a/References/codex-appearance/29-theme-decoration/tools/split_weapon_redraw.py
++++ b/References/codex-appearance/29-theme-decoration/tools/split_weapon_redraw.py
+@@ -237 +237 @@ def pack_alliance(preset, chat):
+-    from alliance_band import NAVY_CROP, GLASS_ALPHA, body_end, raised_step, ship_parts
++    from alliance_band import NAVY_CROP, GLASS_ALPHA, body_end, ship_parts
+@@ -267,7 +267 @@ def pack_alliance(preset, chat):
+-    pack=register_frame_pages(preset,register_mounts("alliance",preset,pack,corners,proof))
+-    step,(x,y)=raised_step(preset,t,outer,parts["band_fill"])
+-    entry,page=native.packed_ornament("alliance",preset,"raised_step",step,[x-g["joints"][0],y-split])
+-    entry.update(anchor="divider1_top",layer="above_surround")
+-    pack["entries"].append(entry)
+-    pack["ornaments"]["raised_step"]=page
+-    return pack
++    return register_frame_pages(preset,register_mounts("alliance",preset,pack,corners,proof))
+```
+
+---
+
+## 16차 — index.md 현행화 · section-6.json · round2-sources.json
+
+영향 지도: index.md 157·161·163·171 = 함께 고침(R350 이후 배포 상태만 서술 · 수치는 이번 재실행 값) · index.md 167-169 「둥근 단」 링크 = 이미 작업 트리에서 빠져 있음(다른 작업자 변경, 손대지 않음) · index.md 110 devil2 절 「663장」 = 영향 없음(devil2 당시 검사 기록) · faction-redraw/alliance/section-6.json = 재생성 못 함(아래) · round2-sources.json = 재생성 안 함(아래).
+측정값: `ls Themes/alliance/Parts/*/*.tga | wc -l` → 54 · `hud_parts.py --check` → `part files=660 problems=0 shipped table compared=True` · checks.json → passed 571 / total 571.
+
+section-6.json: fa8ee389 커밋 자체는 출력 파일만 담음. 저장소 안에서 같은 키(hud_parts_with_handoff·actual_handoff_original_and_swatches·protected_files_since_entry)를 쓰는 스크립트는 work/r341-four-theme-closeout/suite.py 와 work/dwarf-grain-00x-20261204-003513179/suite.py(동일본)뿐인데, 커밋된 파일의 문구(「Registered names and per-theme sizes matched in all three presets」, shipped_part_count)를 쓰는 스크립트는 저장소 어디에도 없음(grep) → 같은 도구를 찾지 못함. 가장 가까운 suite.py 는 ① alliance 분기의 `table["size"]=lambda p,n:` 가 지금 hud_parts.check 의 `parts["size"](preset,name,theme)` 호출과 맞지 않아 멈추고 ② protected_files_since_entry 가 그 당시 scope.json 기준이라 실패하며 ③ 결과를 바로 section-6.json 에 씀 → 실행하지 않음, 손편집도 하지 않음.
+round2-sources.json: 쓰는 쪽은 split_weapon_redraw.build_split_faction → native.build_imagegen 이며 alliance 배포 TGA(Collection/AddOns 아트)를 다시 씀 → 아트 수정 금지에 걸려 실행하지 않음. 남은 glass_parts 의 pane_backing_aux 3곳(81·449·834)은 당시 생성 기록.
+
+게이트 grep(alliance 절·JSON): index.md alliance 절 안 pane_backing_aux·raised·둥근 단·663·57장·768 = 0건 · index.md 전체 = 110줄 devil2 「663장」만 · section-6.json = 14(663)·20(files 57)·27(pane_backing_aux) 남음(재생성 못 함) · round2-sources.json = 81·449·834 남음 · sample-sources.json·theme-extensions.json = 0 · checks.json = raised-step-absent 검사 이름과 그 설명문의 「raised」만.
