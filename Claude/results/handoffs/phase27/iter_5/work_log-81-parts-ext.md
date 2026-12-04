@@ -1083,3 +1083,20 @@ section-6.json: fa8ee389 커밋 자체는 출력 파일만 담음. 저장소 안
 round2-sources.json: 쓰는 쪽은 split_weapon_redraw.build_split_faction → native.build_imagegen 이며 alliance 배포 TGA(Collection/AddOns 아트)를 다시 씀 → 아트 수정 금지에 걸려 실행하지 않음. 남은 glass_parts 의 pane_backing_aux 3곳(81·449·834)은 당시 생성 기록.
 
 게이트 grep(alliance 절·JSON): index.md alliance 절 안 pane_backing_aux·raised·둥근 단·663·57장·768 = 0건 · index.md 전체 = 110줄 devil2 「663장」만 · section-6.json = 14(663)·20(files 57)·27(pane_backing_aux) 남음(재생성 못 함) · round2-sources.json = 81·449·834 남음 · sample-sources.json·theme-extensions.json = 0 · checks.json = raised-step-absent 검사 이름과 그 설명문의 「raised」만.
+
+---
+
+## 17차 — R353 aux(직업·태세) 바와 둘레 겹침 — 조사 후 정지(편집 없음)
+
+작업 위치: 병합 worktree(HEAD 068b3c69). 읽은 범위: !DevilForever_Core/Presets/uhd.lua 110-132, 320-345(Dominos fragment, `["class"] = {x = 760, y = -1636, scale = pixel, spacing = 2}`) · Presets.lua 1-80 머리 설명(fragment = 대상 애드온 saved variable 에 버전별 한 번 기록) · DevilForever_Skin_Dominos/Skin.lua 1-176 전문(위치는 Dominos 가 소유 · dfGeometry 관리 표지가 있을 때만 크기 보정 — grep 결과 Dominos 막대에 dfGeometry 를 쓰는 곳 없음) · Dominos/core/buttonBar.lua 200-215 · Composition.lua 224(readBounds 의 appearance.aux 사용).
+
+사실: 직업 바 버튼 위치는 Core.Edit 의 appearance.aux 가 아니라 DominosDB(프로필 저장값)의 frames.class 이며, 프리셋 fragment 가 한 번 써 넣은 뒤로는 Dominos/사용자 소유 저장값이다. 테마 전환은 이 값을 다시 쓰지 않는다. appearance.aux 를 옮겨도 버튼은 움직이지 않고, 띠 윗선(top = aux.y − aux.h/4)만 바뀐다.
+측정(Onyx 막대·현재 Composition, aux 패널 높이 = 버튼 높이 80/56/48 가정): 겹침 px = aux 아래변 − 둘레 바깥 윗선
+| preset | 다른 12 테마 | alliance |
+|---|---|---|
+| fhd | 0 | 8 |
+| qhd | 2 | 13 |
+| uhd | 4 | 20 |
+→ 모든 테마가 qhd 2·uhd 4 px 겹침(Onyx 아닌 프레임 대체 측정이면 +3).
+
+판단: 버튼을 옮기려면 (1) DominosDB 저장값을 고치거나 (2) Dominos 가 관리하는 프레임 위치를 실행 중에 덮어써야 한다. (1)은 사용자 저장 배치를 건드림. (2)는 저장값은 안 쓰지만 Dominos 의 RestorePosition·드래그 저장과 맞물리는 새 동작이고 「기본 위치」 판정 기준(프리셋 값과 같은지)을 새로 정해야 함 → 지시대로 정지·선택지 보고. 파일 변경 없음.
