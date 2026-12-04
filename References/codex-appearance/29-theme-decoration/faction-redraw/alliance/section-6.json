@@ -1,0 +1,202 @@
+{
+  "theme": "alliance",
+  "commands": {
+    "hud_parts": {
+      "command": [
+        "C:\\Users\\lksz1\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "Collection/tools/hud_parts.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "output": "part files=663 problems=0 shipped table compared=True",
+      "stderr": "",
+      "passed": true
+    },
+    "hud_parts_with_handoff": {
+      "passed": true,
+      "files": 57,
+      "problems": [],
+      "method": "Unmodified validator on shipped Alliance files, using the live Lua declaration. Registered names and per-theme sizes matched in all three presets.",
+      "source": "Collection/tools/hud_parts.py",
+      "extension": {
+        "parts": [
+          "pane_backing",
+          "pane_backing_aux"
+        ],
+        "surround": {
+          "fhd": 14,
+          "qhd": 19,
+          "uhd": 28
+        },
+        "textInset": {
+          "fhd": 10,
+          "qhd": 14,
+          "uhd": 20
+        }
+      },
+      "shipped_part_count": {
+        "fhd": 19,
+        "qhd": 19,
+        "uhd": 19
+      }
+    },
+    "actual_handoff_original_and_swatches": {
+      "passed": true,
+      "external_original": "D:\\Projects\\Project_WF\\.claude\\worktrees\\adoring-hypatia-000557\\References\\claude-appearance\\81-alliance-frame-guide\\original-alliance-whole.png",
+      "local_original": "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/faction-pilot/inputs/alliance/alliance-whole.png",
+      "identical_rgba": true,
+      "swatches": {
+        "silver-body-swatch": true,
+        "navy-marble-swatch": true,
+        "gold-rim-divider-corner": true,
+        "body-outer-corner": true
+      }
+    },
+    "parts.py": {
+      "command": [
+        "C:\\Users\\lksz1\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "Collection/tests/composition/parts.py"
+      ],
+      "exit_code": 0,
+      "output": "PASS part_table_matches_tool_and_preset_bounds\nPASS placeholders_pass_check_and_bad_art_is_caught\nPASS parts_keep_one_texel_per_pixel\nPASS strips_tile_the_length_without_gaps_or_overlap\nPASS joints_and_rivets_sit_on_the_panel_boundaries\nPASS orc_studs_center_on_horizontal_rail_intersections\nPASS surround_is_bar_rectangle_plus_even_margin\nPASS surround_draws_above_buttons_and_onyx_without_mouse\nPASS surround_follows_dominos_layout_changes\nPASS missing_or_failing_part_draws_todays_picture_call_for_call\nPASS themes_without_parts_are_unaffected\nPASS edits_combat_and_missing_dominos\nPASS optional_crest_sits_in_the_last_panel\nPASS production_registration_uses_all_shipped_parts_and_corner_crests\nPASS onyx_visible_normal_touches_ring_at_all_scales_and_insets\nPASS unknown_cropped_or_mixed_normals_keep_compatible_frame_bounds\nPASS normal_reskin_batch_schedules_one_surround_paint\nPASS mixed_rings_merge_only_at_outer_touch_without_covering_onyx\nlupa=2.8 cases=18 passed=18 failed=0",
+      "stderr": "",
+      "passed": true
+    },
+    "run.py": {
+      "command": [
+        "C:\\Users\\lksz1\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "Collection/tests/composition/run.py"
+      ],
+      "exit_code": 0,
+      "output": "PASS shipped_set_has_reviewed_decks_only\nPASS every_theme_paints_reviewed_deck_from_shipped_files\nPASS unknown_reviewed_deck_keeps_individual_shell\nPASS failed_texture_does_not_fall_back_to_legacy_deck\nPASS failed_texture_without_lookup_api_keeps_shell\nPASS without_lookup_api_still_only_shipped_names\nPASS calibrated_slices_remove_aux_and_keep_theme_lips\nPASS invalid_upper_geometry_retains_individual_shell\nPASS devil_variant_paints_devil_surfaces_and_troll_is_retired\nlupa=2.8 cases=9 passed=9 failed=0",
+      "stderr": "",
+      "passed": true
+    },
+    "ornaments_data": {
+      "command": [
+        "C:\\Users\\lksz1\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "Collection/tools/ornaments_data.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "output": "NOTE left out theme troll\nthemes=13 entries=351 join files=54 join themes=alliance,devil,devil2,dwarf,gnome,horde,human,nightelf,orc,skyborne,skyborne-horde,tauren,undead differing=0 stray joins=0",
+      "stderr": "",
+      "passed": true
+    },
+    "status": {
+      "command": [
+        "C:\\Users\\lksz1\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "References\\codex-appearance\\29-theme-decoration\\tools\\status_strip_check.py",
+        "alliance"
+      ],
+      "exit_code": 0,
+      "output": "alliance fhd deck_fill alpha_min=255 white_text_contrast_p95=9.37 PASS\nalliance fhd deck_cap_left alpha_min=255 white_text_contrast_p95=9.79 PASS\nalliance fhd deck_cap_right alpha_min=255 white_text_contrast_p95=9.10 PASS\nalliance fhd composited_status_rect 1920x22 alpha_min=255 PASS\nalliance qhd deck_fill alpha_min=255 white_text_contrast_p95=9.36 PASS\nalliance qhd deck_cap_left alpha_min=255 white_text_contrast_p95=9.60 PASS\nalliance qhd deck_cap_right alpha_min=255 white_text_contrast_p95=9.10 PASS\nalliance qhd composited_status_rect 2560x24 alpha_min=255 PASS\nalliance uhd deck_fill alpha_min=255 white_text_contrast_p95=9.31 PASS\nalliance uhd deck_cap_left alpha_min=255 white_text_contrast_p95=9.19 PASS\nalliance uhd deck_cap_right alpha_min=255 white_text_contrast_p95=9.27 PASS\nalliance uhd composited_status_rect 3840x28 alpha_min=255 PASS\nRESULT PASS",
+      "stderr": "",
+      "passed": true
+    },
+    "geometry": {
+      "command": [
+        "git",
+        "diff",
+        "--exit-code",
+        "382a0d8d",
+        "--",
+        "References\\codex-appearance\\29-theme-decoration\\geometry.json"
+      ],
+      "exit_code": 0,
+      "output": "",
+      "stderr": "",
+      "passed": true
+    },
+    "crest": {
+      "command": [
+        "git",
+        "diff",
+        "--exit-code",
+        "feaf3e94",
+        "--",
+        "Collection/AddOns/DevilForever_Appearance/Themes/*/Parts/*/deck_crest.tga"
+      ],
+      "exit_code": 0,
+      "output": "",
+      "stderr": "",
+      "passed": true
+    },
+    "devil-approved-parts": {
+      "command": [
+        "git",
+        "diff",
+        "--exit-code",
+        "d4bcae92",
+        "--",
+        "Collection\\AddOns\\DevilForever_Appearance\\Themes\\devil\\Parts"
+      ],
+      "exit_code": 0,
+      "output": "",
+      "stderr": "",
+      "passed": true
+    },
+    "orc-approved-parts": {
+      "command": [
+        "git",
+        "diff",
+        "--exit-code",
+        "aca43980",
+        "--",
+        "Collection\\AddOns\\DevilForever_Appearance\\Themes\\orc\\Parts"
+      ],
+      "exit_code": 0,
+      "output": "",
+      "stderr": "",
+      "passed": true
+    },
+    "tauren-approved-parts": {
+      "command": [
+        "git",
+        "diff",
+        "--exit-code",
+        "2c1e73df",
+        "--",
+        "Collection\\AddOns\\DevilForever_Appearance\\Themes\\tauren\\Parts"
+      ],
+      "exit_code": 0,
+      "output": "",
+      "stderr": "",
+      "passed": true
+    },
+    "approved_manifest": {
+      "passed": true,
+      "equal": {
+        "devil": true,
+        "orc": true,
+        "tauren": true
+      }
+    },
+    "theme_checks": {
+      "passed": true,
+      "checks": 768
+    },
+    "protected_files_since_entry": {
+      "passed": true,
+      "changed": []
+    }
+  },
+  "art_checks_passed": true,
+  "game_observed": false,
+  "repository_wide_tests_passed": true
+}

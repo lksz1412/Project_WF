@@ -1,0 +1,2932 @@
+[
+  {
+    "preset": "fhd",
+    "source": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\artwork\\faction-redraw\\alliance\\round2-fhd-paint.png",
+    "source_sha256": "385dda1154d99ce44438dbc5d17a18623bdcc931464c0cf036b1529823a8f506",
+    "raw_source_size": [
+      1341,
+      1173
+    ],
+    "method": "original-painted-bases-and-exact-captured-grip-split",
+    "cells": {
+      "left": {
+        "source_box": [
+          646,
+          45,
+          890,
+          343
+        ],
+        "component_box": [
+          648,
+          47,
+          888,
+          341
+        ],
+        "component_id": 0,
+        "component_pixels": 38356,
+        "size": [
+          244,
+          298
+        ],
+        "mapping_region": [
+          648,
+          47,
+          888,
+          341
+        ],
+        "core_alpha_threshold": 200,
+        "antialias_margin": 2,
+        "isolated_component": true
+      },
+      "right": {
+        "source_box": [
+          646,
+          399,
+          890,
+          695
+        ],
+        "component_box": [
+          648,
+          401,
+          888,
+          693
+        ],
+        "component_id": 1,
+        "component_pixels": 38651,
+        "size": [
+          244,
+          296
+        ],
+        "mapping_region": [
+          648,
+          401,
+          888,
+          693
+        ],
+        "core_alpha_threshold": 200,
+        "antialias_margin": 2,
+        "isolated_component": true
+      },
+      "rail": {
+        "source_box": [
+          89,
+          862,
+          1448,
+          909
+        ],
+        "component_box": [
+          91,
+          864,
+          1446,
+          907
+        ],
+        "component_id": 2,
+        "component_pixels": 57298,
+        "size": [
+          1359,
+          47
+        ],
+        "mapping_region": [
+          91,
+          864,
+          1446,
+          907
+        ],
+        "core_alpha_threshold": 200,
+        "antialias_margin": 2,
+        "isolated_component": true
+      }
+    },
+    "operations": [
+      {
+        "label": "shoulder-left",
+        "source_size": [
+          242,
+          298
+        ],
+        "uniform_scale": 0.22727272727272727,
+        "output_size": [
+          55,
+          68
+        ],
+        "rounding_error": [
+          0.0,
+          0.2727272727272805
+        ]
+      },
+      {
+        "label": "shoulder-left",
+        "operation": "uniform-fit-and-square-inner-cut",
+        "source_box_in_cell": [
+          0,
+          0,
+          242,
+          298
+        ],
+        "native_size": [
+          55,
+          64
+        ],
+        "top_edge_trim": 4,
+        "transparent_top_margin": 0,
+        "focal_source_copies": 1,
+        "contact_rows": [
+          0,
+          63
+        ]
+      },
+      {
+        "label": "shoulder-right",
+        "source_size": [
+          241,
+          296
+        ],
+        "uniform_scale": 0.22821576763485477,
+        "output_size": [
+          55,
+          68
+        ],
+        "rounding_error": [
+          0.0,
+          0.44813278008298596
+        ]
+      },
+      {
+        "label": "shoulder-right",
+        "operation": "uniform-fit-and-square-inner-cut",
+        "source_box_in_cell": [
+          3,
+          0,
+          244,
+          296
+        ],
+        "native_size": [
+          55,
+          64
+        ],
+        "top_edge_trim": 4,
+        "transparent_top_margin": 0,
+        "focal_source_copies": 1,
+        "contact_rows": [
+          0,
+          63
+        ]
+      }
+    ],
+    "layout": "two-shoulders-stacked-full-width-rows",
+    "row_separator_y": 581,
+    "alliance_preservation": {
+      "band_cap_left": {
+        "changed_pixels": 1208,
+        "changed_outside_allowed_pixels": 0
+      },
+      "band_cap_right": {
+        "changed_pixels": 1234,
+        "changed_outside_allowed_pixels": 0
+      },
+      "band_fill": {
+        "changed_pixels": 0,
+        "changed_outside_allowed_pixels": 0
+      },
+      "deck_cap_left": {
+        "changed_pixels": 7560,
+        "changed_outside_allowed_pixels": 0
+      },
+      "deck_cap_right": {
+        "changed_pixels": 7560,
+        "changed_outside_allowed_pixels": 0
+      },
+      "deck_fill": {
+        "changed_pixels": 46080,
+        "changed_outside_allowed_pixels": 0
+      },
+      "deck_joint": {
+        "changed_pixels": 0,
+        "changed_outside_allowed_pixels": 0
+      },
+      "rivet": {
+        "changed_pixels": 0,
+        "changed_outside_allowed_pixels": 0
+      },
+      "surround_corner_tl": {
+        "changed_pixels": 0,
+        "changed_outside_allowed_pixels": 0
+      },
+      "surround_corner_tr": {
+        "changed_pixels": 0,
+        "changed_outside_allowed_pixels": 0
+      },
+      "surround_corner_bl": {
+        "changed_pixels": 0,
+        "changed_outside_allowed_pixels": 0
+      },
+      "surround_corner_br": {
+        "changed_pixels": 0,
+        "changed_outside_allowed_pixels": 0
+      },
+      "surround_edge_top": {
+        "changed_pixels": 0,
+        "changed_outside_allowed_pixels": 0
+      },
+      "surround_edge_bottom": {
+        "changed_pixels": 0,
+        "changed_outside_allowed_pixels": 0
+      },
+      "surround_edge_left": {
+        "changed_pixels": 0,
+        "changed_outside_allowed_pixels": 0
+      },
+      "surround_edge_right": {
+        "changed_pixels": 0,
+        "changed_outside_allowed_pixels": 0
+      },
+      "deck_crest": {
+        "changed_pixels": 0,
+        "changed_outside_allowed_pixels": 0
+      }
+    },
+    "proposals": [],
+    "native_ornament_placements": [
+      {
+        "anchor": "end_left",
+        "position": [
+          0,
+          796
+        ],
+        "drawn": [
+          55,
+          64
+        ]
+      },
+      {
+        "anchor": "end_right",
+        "position": [
+          1865,
+          796
+        ],
+        "drawn": [
+          55,
+          64
+        ]
+      }
+    ],
+    "preserved_product_revision": "2ed5e5f5",
+    "official_shoulder_alpha30_heights": {
+      "left": 64,
+      "right": 64
+    },
+    "official_shoulder_height_spec": {
+      "minimum": 30,
+      "uhd_target": [
+        55,
+        70
+      ]
+    },
+    "registered_shoulder_alpha30_heights": {
+      "left": 64,
+      "right": 64
+    },
+    "chat_background_rgba": [
+      42,
+      74,
+      154,
+      92
+    ],
+    "round2_base_source": {
+      "preset": "fhd",
+      "source": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\artwork\\faction-redraw\\alliance\\round2-fhd-paint.png",
+      "source_sha256": "385dda1154d99ce44438dbc5d17a18623bdcc931464c0cf036b1529823a8f506",
+      "raw_source_size": [
+        1536,
+        1024
+      ],
+      "method": "original-ImageGen-atlas-extraction",
+      "cells": {
+        "left": {
+          "source_box": [
+            646,
+            45,
+            890,
+            343
+          ],
+          "component_box": [
+            648,
+            47,
+            888,
+            341
+          ],
+          "component_id": 0,
+          "component_pixels": 38356,
+          "size": [
+            244,
+            298
+          ],
+          "mapping_region": [
+            648,
+            47,
+            888,
+            341
+          ],
+          "core_alpha_threshold": 200,
+          "antialias_margin": 2,
+          "isolated_component": true
+        },
+        "right": {
+          "source_box": [
+            646,
+            399,
+            890,
+            695
+          ],
+          "component_box": [
+            648,
+            401,
+            888,
+            693
+          ],
+          "component_id": 1,
+          "component_pixels": 38651,
+          "size": [
+            244,
+            296
+          ],
+          "mapping_region": [
+            648,
+            401,
+            888,
+            693
+          ],
+          "core_alpha_threshold": 200,
+          "antialias_margin": 2,
+          "isolated_component": true
+        },
+        "rail": {
+          "source_box": [
+            89,
+            862,
+            1448,
+            909
+          ],
+          "component_box": [
+            91,
+            864,
+            1446,
+            907
+          ],
+          "component_id": 2,
+          "component_pixels": 57298,
+          "size": [
+            1359,
+            47
+          ],
+          "mapping_region": [
+            91,
+            864,
+            1446,
+            907
+          ],
+          "core_alpha_threshold": 200,
+          "antialias_margin": 2,
+          "isolated_component": true
+        }
+      },
+      "operations": [
+        {
+          "label": "shoulder-left",
+          "source_size": [
+            242,
+            298
+          ],
+          "uniform_scale": 0.22727272727272727,
+          "output_size": [
+            55,
+            68
+          ],
+          "rounding_error": [
+            0.0,
+            0.2727272727272805
+          ]
+        },
+        {
+          "label": "shoulder-left",
+          "operation": "uniform-fit-and-square-inner-cut",
+          "source_box_in_cell": [
+            0,
+            0,
+            242,
+            298
+          ],
+          "native_size": [
+            55,
+            64
+          ],
+          "top_edge_trim": 4,
+          "transparent_top_margin": 0,
+          "focal_source_copies": 1,
+          "contact_rows": [
+            0,
+            63
+          ]
+        },
+        {
+          "label": "shoulder-right",
+          "source_size": [
+            241,
+            296
+          ],
+          "uniform_scale": 0.22821576763485477,
+          "output_size": [
+            55,
+            68
+          ],
+          "rounding_error": [
+            0.0,
+            0.44813278008298596
+          ]
+        },
+        {
+          "label": "shoulder-right",
+          "operation": "uniform-fit-and-square-inner-cut",
+          "source_box_in_cell": [
+            3,
+            0,
+            244,
+            296
+          ],
+          "native_size": [
+            55,
+            64
+          ],
+          "top_edge_trim": 4,
+          "transparent_top_margin": 0,
+          "focal_source_copies": 1,
+          "contact_rows": [
+            0,
+            63
+          ]
+        }
+      ],
+      "cell_mapping": {
+        "file": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\artwork\\faction-redraw\\alliance\\round2-fhd-paint.cells.json",
+        "sha256": "d9051f596d6fd67669ce24e4704cc952fd9ee6143d6e0bcdfc578b67ffef8ce7"
+      }
+    },
+    "registration_name": "round2_shoulders",
+    "weapon": {
+      "name": "shalamayne",
+      "registration": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\Codex\\weapons\\registration.json",
+      "registration_sha256": "acc269e0d02763fd232d2e0d571ee54f238e8b93306255d49a478ed8f1d4a954",
+      "captured_files": {
+        "whole": {
+          "file": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\Codex\\weapons\\shalamayne-whole.png",
+          "sha256": "572ac75f93e952786e41384b4e891311c469f51e79979db506f1d08bd12b9e0d",
+          "size": [
+            680,
+            183
+          ]
+        },
+        "upper": {
+          "file": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\Codex\\weapons\\shalamayne-upper.png",
+          "sha256": "17690a44a6accac90e4961e2f83e83eabfd6286fa567ecfe229fe10d92b779da",
+          "size": [
+            680,
+            80
+          ]
+        },
+        "lower": {
+          "file": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\Codex\\weapons\\shalamayne-lower.png",
+          "sha256": "c6d280bd588ee615777b3a9a6bd34e64db0d6ddaa25def77103387ae8c2401b1",
+          "size": [
+            680,
+            103
+          ]
+        }
+      },
+      "source_record": {
+        "whole": "shalamayne-whole.png",
+        "grip_end": "shalamayne-grip-end.png",
+        "head_end": "shalamayne-head-end.png",
+        "upper": "shalamayne-upper.png",
+        "lower": "shalamayne-lower.png",
+        "source": "References/claude-appearance/81-weapon-refs/browser/shalamayne-bfa-model.jpg",
+        "source_sha256": "18cac552e3cf5838089973634a8260bc82483d0f3ae8e06767d93b963dddd723",
+        "crop_rect": [
+          60,
+          191,
+          740,
+          374
+        ],
+        "source_grip_cut_x": 189,
+        "cut_x": 129,
+        "source_grip_center_y": 271,
+        "cut_y": 80,
+        "split_axis": "longitudinal",
+        "source_usable_grip_endpoints": [
+          138,
+          241
+        ],
+        "grip_centerline": [
+          [
+            78,
+            80
+          ],
+          [
+            181,
+            80
+          ]
+        ],
+        "head_bounds": [
+          160,
+          0,
+          680,
+          183
+        ],
+        "foreground_source_rgb_mismatches": 0,
+        "rejoined_rgba_mismatches": 0,
+        "edge_softening_sigma_px": 0.48,
+        "sha256": {
+          "whole": "572ac75f93e952786e41384b4e891311c469f51e79979db506f1d08bd12b9e0d",
+          "grip_end": "d0732459b63bd92e3389a998b6d6dc61b5efd86737927587f4b440dfa7b464d3",
+          "head_end": "dc2ebd5e041d851f8562663013c7a44a6644e841d9a11213a21f657bf16fc2dd",
+          "upper": "17690a44a6accac90e4961e2f83e83eabfd6286fa567ecfe229fe10d92b779da",
+          "lower": "c6d280bd588ee615777b3a9a6bd34e64db0d6ddaa25def77103387ae8c2401b1"
+        },
+        "source_boxes": {
+          "grip_end": [
+            0,
+            0,
+            129,
+            183
+          ],
+          "head_end": [
+            129,
+            0,
+            680,
+            183
+          ],
+          "upper": [
+            0,
+            0,
+            680,
+            80
+          ],
+          "lower": [
+            0,
+            80,
+            680,
+            183
+          ]
+        }
+      },
+      "split_axis": "longitudinal",
+      "registered_split_axis": "transverse",
+      "requested_split_axis": "longitudinal",
+      "cut_y": 80,
+      "complementary_source_boxes": {
+        "upper": [
+          0,
+          0,
+          680,
+          80
+        ],
+        "lower": [
+          0,
+          80,
+          680,
+          183
+        ]
+      },
+      "whole_crop_equality": true,
+      "generated_weapon": false,
+      "copies_per_half": 1,
+      "flipped": false,
+      "rotated": true,
+      "uniform_scale": 0.08088235294117647,
+      "fit_uniform_scale": 0.08088235294117647,
+      "rotation_degrees": {
+        "left": 0,
+        "right": 180
+      },
+      "operations": [
+        "exact-longitudinal-crop",
+        "right-half-180-degree-rotation",
+        "uniform-fit-complete-halves",
+        "native-translation"
+      ],
+      "native_placements": {
+        "left": {
+          "position": [
+            0,
+            48
+          ],
+          "source_half": "upper",
+          "rotation_degrees": 0,
+          "mirrored": false,
+          "native_half_size": [
+            55,
+            6
+          ],
+          "cut_face": "bottom",
+          "cut_face_y": 54,
+          "straight_rail_y": 54,
+          "head_direction": "right-facing-centre",
+          "visible": {
+            "pixels": 143,
+            "bounds": [
+              0,
+              48,
+              55,
+              54
+            ],
+            "height": 6
+          },
+          "official": {
+            "pixels": 143,
+            "bounds": [
+              0,
+              48,
+              55,
+              54
+            ],
+            "height": 6
+          },
+          "whole_half_preserved": true
+        },
+        "right": {
+          "position": [
+            0,
+            46
+          ],
+          "source_half": "lower",
+          "rotation_degrees": 180,
+          "mirrored": false,
+          "native_half_size": [
+            55,
+            8
+          ],
+          "cut_face": "bottom",
+          "cut_face_y": 54,
+          "straight_rail_y": 54,
+          "head_direction": "left-facing-centre",
+          "visible": {
+            "pixels": 220,
+            "bounds": [
+              1,
+              46,
+              55,
+              54
+            ],
+            "height": 8
+          },
+          "official": {
+            "pixels": 220,
+            "bounds": [
+              1,
+              46,
+              55,
+              54
+            ],
+            "height": 8
+          },
+          "whole_half_preserved": true
+        }
+      },
+      "straight_bottom_cut_faces": true,
+      "mirrored": false,
+      "projected_head": null
+    },
+    "shoulder_measurements": {
+      "left": {
+        "base": {
+          "pixels": 2029,
+          "bounds": [
+            0,
+            0,
+            55,
+            64
+          ],
+          "height": 64
+        },
+        "combined": {
+          "pixels": 2031,
+          "bounds": [
+            0,
+            0,
+            55,
+            64
+          ],
+          "height": 64
+        },
+        "official": {
+          "pixels": 928,
+          "bounds": [
+            0,
+            0,
+            55,
+            64
+          ],
+          "height": 64
+        }
+      },
+      "right": {
+        "base": {
+          "pixels": 2049,
+          "bounds": [
+            0,
+            0,
+            55,
+            64
+          ],
+          "height": 64
+        },
+        "combined": {
+          "pixels": 2051,
+          "bounds": [
+            0,
+            0,
+            55,
+            64
+          ],
+          "height": 64
+        },
+        "official": {
+          "pixels": 928,
+          "bounds": [
+            0,
+            0,
+            55,
+            64
+          ],
+          "height": 64
+        }
+      }
+    },
+    "round1_material_source": {
+      "preset": "fhd",
+      "source": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\artwork\\faction-redraw\\alliance\\round1-fhd-paint.png",
+      "source_sha256": "a3a17b8db182faab598c713592139b18d314a32c91726225ea33b5d338495e34",
+      "raw_source_size": [
+        1341,
+        1173
+      ],
+      "method": "original-ImageGen-atlas-extraction",
+      "cells": {
+        "left": {
+          "source_box": [
+            60,
+            180,
+            1212,
+            497
+          ],
+          "component_box": [
+            62,
+            182,
+            1210,
+            495
+          ],
+          "component_id": 0,
+          "component_pixels": 125062,
+          "size": [
+            1152,
+            317
+          ],
+          "mapping_region": [
+            0,
+            0,
+            1341,
+            581
+          ],
+          "core_alpha_threshold": 200,
+          "antialias_margin": 2,
+          "isolated_component": true
+        },
+        "right": {
+          "source_box": [
+            92,
+            665,
+            1293,
+            978
+          ],
+          "component_box": [
+            94,
+            667,
+            1291,
+            976
+          ],
+          "component_id": 1,
+          "component_pixels": 152426,
+          "size": [
+            1201,
+            313
+          ],
+          "mapping_region": [
+            0,
+            581,
+            1341,
+            1173
+          ],
+          "core_alpha_threshold": 200,
+          "antialias_margin": 2,
+          "isolated_component": true
+        }
+      },
+      "operations": [],
+      "layout": "two-shoulders-stacked-full-width-rows",
+      "row_separator_y": 581,
+      "alliance_preservation": {
+        "band_cap_left": {
+          "changed_pixels": 1208,
+          "changed_outside_allowed_pixels": 0
+        },
+        "band_cap_right": {
+          "changed_pixels": 1234,
+          "changed_outside_allowed_pixels": 0
+        },
+        "band_fill": {
+          "changed_pixels": 0,
+          "changed_outside_allowed_pixels": 0
+        },
+        "deck_cap_left": {
+          "changed_pixels": 7560,
+          "changed_outside_allowed_pixels": 0
+        },
+        "deck_cap_right": {
+          "changed_pixels": 7560,
+          "changed_outside_allowed_pixels": 0
+        },
+        "deck_fill": {
+          "changed_pixels": 46080,
+          "changed_outside_allowed_pixels": 0
+        },
+        "deck_joint": {
+          "changed_pixels": 0,
+          "changed_outside_allowed_pixels": 0
+        },
+        "rivet": {
+          "changed_pixels": 0,
+          "changed_outside_allowed_pixels": 0
+        },
+        "surround_corner_tl": {
+          "changed_pixels": 0,
+          "changed_outside_allowed_pixels": 0
+        },
+        "surround_corner_tr": {
+          "changed_pixels": 0,
+          "changed_outside_allowed_pixels": 0
+        },
+        "surround_corner_bl": {
+          "changed_pixels": 0,
+          "changed_outside_allowed_pixels": 0
+        },
+        "surround_corner_br": {
+          "changed_pixels": 0,
+          "changed_outside_allowed_pixels": 0
+        },
+        "surround_edge_top": {
+          "changed_pixels": 0,
+          "changed_outside_allowed_pixels": 0
+        },
+        "surround_edge_bottom": {
+          "changed_pixels": 0,
+          "changed_outside_allowed_pixels": 0
+        },
+        "surround_edge_left": {
+          "changed_pixels": 0,
+          "changed_outside_allowed_pixels": 0
+        },
+        "surround_edge_right": {
+          "changed_pixels": 0,
+          "changed_outside_allowed_pixels": 0
+        },
+        "deck_crest": {
+          "changed_pixels": 0,
+          "changed_outside_allowed_pixels": 0
+        }
+      },
+      "proposals": [],
+      "native_ornament_placements": [
+        {
+          "anchor": "end_left",
+          "position": [
+            0,
+            796
+          ],
+          "drawn": [
+            55,
+            64
+          ]
+        },
+        {
+          "anchor": "end_right",
+          "position": [
+            1865,
+            796
+          ],
+          "drawn": [
+            55,
+            64
+          ]
+        }
+      ],
+      "preserved_product_revision": "2ed5e5f5",
+      "official_shoulder_alpha30_heights": {
+        "left": 64,
+        "right": 64
+      },
+      "official_shoulder_height_spec": {
+        "minimum": 30,
+        "uhd_target": [
+          55,
+          70
+        ]
+      },
+      "registered_shoulder_alpha30_heights": {
+        "left": 64,
+        "right": 64
+      },
+      "chat_background_rgba": [
+        42,
+        74,
+        154,
+        92
+      ]
+    },
+    "material_policy": "2ed5e5f5 outside shoulder/backplate ownership"
+  },
+  {
+    "preset": "qhd",
+    "source": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\artwork\\faction-redraw\\alliance\\round2-qhd-paint.png",
+    "source_sha256": "c42d07ad69eee92efac3c43f6e6cacbae9d2e4b4d054bea1a1ee5cab1537f0b5",
+    "raw_source_size": [
+      2176,
+      723
+    ],
+    "method": "original-painted-bases-and-exact-captured-grip-split",
+    "cells": {
+      "left": {
+        "source_box": [
+          339,
+          49,
+          1198,
+          344
+        ],
+        "component_box": [
+          341,
+          51,
+          1196,
+          342
+        ],
+        "component_id": 0,
+        "component_pixels": 138293,
+        "size": [
+          859,
+          295
+        ],
+        "mapping_region": [
+          341,
+          51,
+          1196,
+          342
+        ],
+        "core_alpha_threshold": 200,
+        "antialias_margin": 2,
+        "isolated_component": true
+      },
+      "right": {
+        "source_box": [
+          339,
+          400,
+          1198,
+          694
+        ],
+        "component_box": [
+          341,
+          402,
+          1196,
+          692
+        ],
+        "component_id": 1,
+        "component_pixels": 135741,
+        "size": [
+          859,
+          294
+        ],
+        "mapping_region": [
+          341,
+          402,
+          1196,
+          692
+        ],
+        "core_alpha_threshold": 200,
+        "antialias_margin": 2,
+        "isolated_component": true
+      },
+      "rail": {
+        "source_box": [
+          89,
+          860,
+          1448,
+          907
+        ],
+        "component_box": [
+          91,
+          862,
+          1446,
+          905
+        ],
+        "component_id": 2,
+        "component_pixels": 58231,
+        "size": [
+          1359,
+          47
+        ],
+        "mapping_region": [
+          91,
+          862,
+          1446,
+          905
+        ],
+        "core_alpha_threshold": 200,
+        "antialias_margin": 2,
+        "isolated_component": true
+      }
+    },
+    "operations": [
+      {
+        "label": "shoulder-left",
+        "source_size": [
+          856,
+          295
+        ],
+        "uniform_scale": 0.2675233644859813,
+        "output_size": [
+          229,
+          79
+        ],
+        "rounding_error": [
+          0.0,
+          0.08060747663552092
+        ]
+      },
+      {
+        "label": "shoulder-left",
+        "operation": "uniform-fit-and-square-inner-cut",
+        "source_box_in_cell": [
+          0,
+          0,
+          856,
+          295
+        ],
+        "native_size": [
+          229,
+          76
+        ],
+        "top_edge_trim": 3,
+        "transparent_top_margin": 0,
+        "focal_source_copies": 1,
+        "contact_rows": [
+          0,
+          75
+        ]
+      },
+      {
+        "label": "shoulder-right",
+        "source_size": [
+          856,
+          294
+        ],
+        "uniform_scale": 0.2675233644859813,
+        "output_size": [
+          229,
+          79
+        ],
+        "rounding_error": [
+          0.0,
+          0.3481308411215025
+        ]
+      },
+      {
+        "label": "shoulder-right",
+        "operation": "uniform-fit-and-square-inner-cut",
+        "source_box_in_cell": [
+          3,
+          0,
+          859,
+          294
+        ],
+        "native_size": [
+          229,
+          76
+        ],
+        "top_edge_trim": 3,
+        "transparent_top_margin": 0,
+        "focal_source_copies": 1,
+        "contact_rows": [
+          0,
+          75
+        ]
+      }
+    ],
+    "layout": "two-shoulders-stacked-full-width-rows",
+    "row_separator_y": 364,
+    "alliance_preservation": {
+      "band_cap_left": {
+        "changed_pixels": 756,
+        "changed_outside_allowed_pixels": 0
+      },
+      "band_cap_right": {
+        "changed_pixels": 1102,
+        "changed_outside_allowed_pixels": 0
+      },
+      "band_fill": {
+        "changed_pixels": 0,
+        "changed_outside_allowed_pixels": 0
+      },
+      "deck_cap_left": {
+        "changed_pixels": 11648,
+        "changed_outside_allowed_pixels": 0
+      },
+      "deck_cap_right": {
+        "changed_pixels": 11648,
+        "changed_outside_allowed_pixels": 0
+      },
+      "deck_fill": {
+        "changed_pixels": 53248,
+        "changed_outside_allowed_pixels": 0
+      },
+      "deck_joint": {
+        "changed_pixels": 0,
+        "changed_outside_allowed_pixels": 0
+      },
+      "rivet": {
+        "changed_pixels": 0,
+        "changed_outside_allowed_pixels": 0
+      },
+      "surround_corner_tl": {
+        "changed_pixels": 0,
+        "changed_outside_allowed_pixels": 0
+      },
+      "surround_corner_tr": {
+        "changed_pixels": 0,
+        "changed_outside_allowed_pixels": 0
+      },
+      "surround_corner_bl": {
+        "changed_pixels": 0,
+        "changed_outside_allowed_pixels": 0
+      },
+      "surround_corner_br": {
+        "changed_pixels": 0,
+        "changed_outside_allowed_pixels": 0
+      },
+      "surround_edge_top": {
+        "changed_pixels": 0,
+        "changed_outside_allowed_pixels": 0
+      },
+      "surround_edge_bottom": {
+        "changed_pixels": 0,
+        "changed_outside_allowed_pixels": 0
+      },
+      "surround_edge_left": {
+        "changed_pixels": 0,
+        "changed_outside_allowed_pixels": 0
+      },
+      "surround_edge_right": {
+        "changed_pixels": 0,
+        "changed_outside_allowed_pixels": 0
+      },
+      "deck_crest": {
+        "changed_pixels": 0,
+        "changed_outside_allowed_pixels": 0
+      }
+    },
+    "proposals": [
+      {
+        "file": "qhd-proposal-join-left.png",
+        "side": "left",
+        "x": 214,
+        "y": 1110,
+        "width": 15,
+        "height": 76
+      },
+      {
+        "file": "qhd-proposal-join-right.png",
+        "side": "right",
+        "x": 2331,
+        "y": 1110,
+        "width": 15,
+        "height": 76
+      }
+    ],
+    "native_ornament_placements": [
+      {
+        "anchor": "end_left",
+        "position": [
+          0,
+          1110
+        ],
+        "drawn": [
+          214,
+          76
+        ]
+      },
+      {
+        "anchor": "end_right",
+        "position": [
+          2346,
+          1110
+        ],
+        "drawn": [
+          214,
+          76
+        ]
+      }
+    ],
+    "preserved_product_revision": "2ed5e5f5",
+    "official_shoulder_alpha30_heights": {
+      "left": 76,
+      "right": 76
+    },
+    "official_shoulder_height_spec": {
+      "minimum": 40,
+      "uhd_target": [
+        55,
+        70
+      ]
+    },
+    "registered_shoulder_alpha30_heights": {
+      "left": 76,
+      "right": 76
+    },
+    "chat_background_rgba": [
+      42,
+      74,
+      154,
+      92
+    ],
+    "round2_base_source": {
+      "preset": "qhd",
+      "source": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\artwork\\faction-redraw\\alliance\\round2-qhd-paint.png",
+      "source_sha256": "c42d07ad69eee92efac3c43f6e6cacbae9d2e4b4d054bea1a1ee5cab1537f0b5",
+      "raw_source_size": [
+        1536,
+        1024
+      ],
+      "method": "original-ImageGen-atlas-extraction",
+      "cells": {
+        "left": {
+          "source_box": [
+            339,
+            49,
+            1198,
+            344
+          ],
+          "component_box": [
+            341,
+            51,
+            1196,
+            342
+          ],
+          "component_id": 0,
+          "component_pixels": 138293,
+          "size": [
+            859,
+            295
+          ],
+          "mapping_region": [
+            341,
+            51,
+            1196,
+            342
+          ],
+          "core_alpha_threshold": 200,
+          "antialias_margin": 2,
+          "isolated_component": true
+        },
+        "right": {
+          "source_box": [
+            339,
+            400,
+            1198,
+            694
+          ],
+          "component_box": [
+            341,
+            402,
+            1196,
+            692
+          ],
+          "component_id": 1,
+          "component_pixels": 135741,
+          "size": [
+            859,
+            294
+          ],
+          "mapping_region": [
+            341,
+            402,
+            1196,
+            692
+          ],
+          "core_alpha_threshold": 200,
+          "antialias_margin": 2,
+          "isolated_component": true
+        },
+        "rail": {
+          "source_box": [
+            89,
+            860,
+            1448,
+            907
+          ],
+          "component_box": [
+            91,
+            862,
+            1446,
+            905
+          ],
+          "component_id": 2,
+          "component_pixels": 58231,
+          "size": [
+            1359,
+            47
+          ],
+          "mapping_region": [
+            91,
+            862,
+            1446,
+            905
+          ],
+          "core_alpha_threshold": 200,
+          "antialias_margin": 2,
+          "isolated_component": true
+        }
+      },
+      "operations": [
+        {
+          "label": "shoulder-left",
+          "source_size": [
+            856,
+            295
+          ],
+          "uniform_scale": 0.2675233644859813,
+          "output_size": [
+            229,
+            79
+          ],
+          "rounding_error": [
+            0.0,
+            0.08060747663552092
+          ]
+        },
+        {
+          "label": "shoulder-left",
+          "operation": "uniform-fit-and-square-inner-cut",
+          "source_box_in_cell": [
+            0,
+            0,
+            856,
+            295
+          ],
+          "native_size": [
+            229,
+            76
+          ],
+          "top_edge_trim": 3,
+          "transparent_top_margin": 0,
+          "focal_source_copies": 1,
+          "contact_rows": [
+            0,
+            75
+          ]
+        },
+        {
+          "label": "shoulder-right",
+          "source_size": [
+            856,
+            294
+          ],
+          "uniform_scale": 0.2675233644859813,
+          "output_size": [
+            229,
+            79
+          ],
+          "rounding_error": [
+            0.0,
+            0.3481308411215025
+          ]
+        },
+        {
+          "label": "shoulder-right",
+          "operation": "uniform-fit-and-square-inner-cut",
+          "source_box_in_cell": [
+            3,
+            0,
+            859,
+            294
+          ],
+          "native_size": [
+            229,
+            76
+          ],
+          "top_edge_trim": 3,
+          "transparent_top_margin": 0,
+          "focal_source_copies": 1,
+          "contact_rows": [
+            0,
+            75
+          ]
+        }
+      ],
+      "cell_mapping": {
+        "file": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\artwork\\faction-redraw\\alliance\\round2-qhd-paint.cells.json",
+        "sha256": "0a8cc30969c9ee696971db55a09fe8e34c344cdce379d1788172b9de4ae16b29"
+      }
+    },
+    "registration_name": "round2_shoulders",
+    "weapon": {
+      "name": "shalamayne",
+      "registration": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\Codex\\weapons\\registration.json",
+      "registration_sha256": "acc269e0d02763fd232d2e0d571ee54f238e8b93306255d49a478ed8f1d4a954",
+      "captured_files": {
+        "whole": {
+          "file": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\Codex\\weapons\\shalamayne-whole.png",
+          "sha256": "572ac75f93e952786e41384b4e891311c469f51e79979db506f1d08bd12b9e0d",
+          "size": [
+            680,
+            183
+          ]
+        },
+        "upper": {
+          "file": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\Codex\\weapons\\shalamayne-upper.png",
+          "sha256": "17690a44a6accac90e4961e2f83e83eabfd6286fa567ecfe229fe10d92b779da",
+          "size": [
+            680,
+            80
+          ]
+        },
+        "lower": {
+          "file": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\Codex\\weapons\\shalamayne-lower.png",
+          "sha256": "c6d280bd588ee615777b3a9a6bd34e64db0d6ddaa25def77103387ae8c2401b1",
+          "size": [
+            680,
+            103
+          ]
+        }
+      },
+      "source_record": {
+        "whole": "shalamayne-whole.png",
+        "grip_end": "shalamayne-grip-end.png",
+        "head_end": "shalamayne-head-end.png",
+        "upper": "shalamayne-upper.png",
+        "lower": "shalamayne-lower.png",
+        "source": "References/claude-appearance/81-weapon-refs/browser/shalamayne-bfa-model.jpg",
+        "source_sha256": "18cac552e3cf5838089973634a8260bc82483d0f3ae8e06767d93b963dddd723",
+        "crop_rect": [
+          60,
+          191,
+          740,
+          374
+        ],
+        "source_grip_cut_x": 189,
+        "cut_x": 129,
+        "source_grip_center_y": 271,
+        "cut_y": 80,
+        "split_axis": "longitudinal",
+        "source_usable_grip_endpoints": [
+          138,
+          241
+        ],
+        "grip_centerline": [
+          [
+            78,
+            80
+          ],
+          [
+            181,
+            80
+          ]
+        ],
+        "head_bounds": [
+          160,
+          0,
+          680,
+          183
+        ],
+        "foreground_source_rgb_mismatches": 0,
+        "rejoined_rgba_mismatches": 0,
+        "edge_softening_sigma_px": 0.48,
+        "sha256": {
+          "whole": "572ac75f93e952786e41384b4e891311c469f51e79979db506f1d08bd12b9e0d",
+          "grip_end": "d0732459b63bd92e3389a998b6d6dc61b5efd86737927587f4b440dfa7b464d3",
+          "head_end": "dc2ebd5e041d851f8562663013c7a44a6644e841d9a11213a21f657bf16fc2dd",
+          "upper": "17690a44a6accac90e4961e2f83e83eabfd6286fa567ecfe229fe10d92b779da",
+          "lower": "c6d280bd588ee615777b3a9a6bd34e64db0d6ddaa25def77103387ae8c2401b1"
+        },
+        "source_boxes": {
+          "grip_end": [
+            0,
+            0,
+            129,
+            183
+          ],
+          "head_end": [
+            129,
+            0,
+            680,
+            183
+          ],
+          "upper": [
+            0,
+            0,
+            680,
+            80
+          ],
+          "lower": [
+            0,
+            80,
+            680,
+            183
+          ]
+        }
+      },
+      "split_axis": "longitudinal",
+      "registered_split_axis": "transverse",
+      "requested_split_axis": "longitudinal",
+      "cut_y": 80,
+      "complementary_source_boxes": {
+        "upper": [
+          0,
+          0,
+          680,
+          80
+        ],
+        "lower": [
+          0,
+          80,
+          680,
+          183
+        ]
+      },
+      "whole_crop_equality": true,
+      "generated_weapon": false,
+      "copies_per_half": 1,
+      "flipped": false,
+      "rotated": true,
+      "uniform_scale": 0.31470588235294117,
+      "fit_uniform_scale": 0.31470588235294117,
+      "rotation_degrees": {
+        "left": 0,
+        "right": 180
+      },
+      "operations": [
+        "exact-longitudinal-crop",
+        "right-half-180-degree-rotation",
+        "uniform-fit-complete-halves",
+        "native-translation"
+      ],
+      "native_placements": {
+        "left": {
+          "position": [
+            0,
+            39
+          ],
+          "source_half": "upper",
+          "rotation_degrees": 0,
+          "mirrored": false,
+          "native_half_size": [
+            214,
+            25
+          ],
+          "cut_face": "bottom",
+          "cut_face_y": 64,
+          "straight_rail_y": 64,
+          "head_direction": "right-facing-centre",
+          "visible": {
+            "pixels": 1973,
+            "bounds": [
+              0,
+              39,
+              214,
+              64
+            ],
+            "height": 25
+          },
+          "official": {
+            "pixels": 1973,
+            "bounds": [
+              0,
+              39,
+              214,
+              64
+            ],
+            "height": 25
+          },
+          "whole_half_preserved": true
+        },
+        "right": {
+          "position": [
+            15,
+            32
+          ],
+          "source_half": "lower",
+          "rotation_degrees": 180,
+          "mirrored": false,
+          "native_half_size": [
+            214,
+            32
+          ],
+          "cut_face": "bottom",
+          "cut_face_y": 64,
+          "straight_rail_y": 64,
+          "head_direction": "left-facing-centre",
+          "visible": {
+            "pixels": 2992,
+            "bounds": [
+              18,
+              32,
+              229,
+              64
+            ],
+            "height": 32
+          },
+          "official": {
+            "pixels": 2992,
+            "bounds": [
+              3,
+              32,
+              214,
+              64
+            ],
+            "height": 32
+          },
+          "whole_half_preserved": true
+        }
+      },
+      "straight_bottom_cut_faces": true,
+      "mirrored": false,
+      "projected_head": null
+    },
+    "shoulder_measurements": {
+      "left": {
+        "base": {
+          "pixels": 10070,
+          "bounds": [
+            0,
+            0,
+            229,
+            76
+          ],
+          "height": 76
+        },
+        "combined": {
+          "pixels": 10314,
+          "bounds": [
+            0,
+            0,
+            229,
+            76
+          ],
+          "height": 76
+        },
+        "official": {
+          "pixels": 8524,
+          "bounds": [
+            0,
+            0,
+            214,
+            76
+          ],
+          "height": 76
+        }
+      },
+      "right": {
+        "base": {
+          "pixels": 9914,
+          "bounds": [
+            0,
+            0,
+            229,
+            76
+          ],
+          "height": 76
+        },
+        "combined": {
+          "pixels": 10610,
+          "bounds": [
+            0,
+            0,
+            229,
+            76
+          ],
+          "height": 76
+        },
+        "official": {
+          "pixels": 8576,
+          "bounds": [
+            0,
+            0,
+            214,
+            76
+          ],
+          "height": 76
+        }
+      }
+    },
+    "round1_material_source": {
+      "preset": "qhd",
+      "source": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\artwork\\faction-redraw\\alliance\\round1-qhd-paint.png",
+      "source_sha256": "157f7d7afbd2c799311e50208976b0be74b6a0c813c651dcffdd5d7f1427856c",
+      "raw_source_size": [
+        2176,
+        723
+      ],
+      "method": "original-ImageGen-atlas-extraction",
+      "cells": {
+        "left": {
+          "source_box": [
+            23,
+            21,
+            2151,
+            344
+          ],
+          "component_box": [
+            25,
+            23,
+            2149,
+            342
+          ],
+          "component_id": 0,
+          "component_pixels": 218606,
+          "size": [
+            2128,
+            323
+          ],
+          "mapping_region": [
+            0,
+            0,
+            2176,
+            364
+          ],
+          "core_alpha_threshold": 200,
+          "antialias_margin": 2,
+          "isolated_component": true
+        },
+        "right": {
+          "source_box": [
+            25,
+            384,
+            2154,
+            707
+          ],
+          "component_box": [
+            27,
+            386,
+            2152,
+            705
+          ],
+          "component_id": 1,
+          "component_pixels": 306967,
+          "size": [
+            2129,
+            323
+          ],
+          "mapping_region": [
+            0,
+            364,
+            2176,
+            723
+          ],
+          "core_alpha_threshold": 200,
+          "antialias_margin": 2,
+          "isolated_component": true
+        }
+      },
+      "operations": [],
+      "layout": "two-shoulders-stacked-full-width-rows",
+      "row_separator_y": 364,
+      "alliance_preservation": {
+        "band_cap_left": {
+          "changed_pixels": 756,
+          "changed_outside_allowed_pixels": 0
+        },
+        "band_cap_right": {
+          "changed_pixels": 1102,
+          "changed_outside_allowed_pixels": 0
+        },
+        "band_fill": {
+          "changed_pixels": 0,
+          "changed_outside_allowed_pixels": 0
+        },
+        "deck_cap_left": {
+          "changed_pixels": 11648,
+          "changed_outside_allowed_pixels": 0
+        },
+        "deck_cap_right": {
+          "changed_pixels": 11648,
+          "changed_outside_allowed_pixels": 0
+        },
+        "deck_fill": {
+          "changed_pixels": 53248,
+          "changed_outside_allowed_pixels": 0
+        },
+        "deck_joint": {
+          "changed_pixels": 0,
+          "changed_outside_allowed_pixels": 0
+        },
+        "rivet": {
+          "changed_pixels": 0,
+          "changed_outside_allowed_pixels": 0
+        },
+        "surround_corner_tl": {
+          "changed_pixels": 0,
+          "changed_outside_allowed_pixels": 0
+        },
+        "surround_corner_tr": {
+          "changed_pixels": 0,
+          "changed_outside_allowed_pixels": 0
+        },
+        "surround_corner_bl": {
+          "changed_pixels": 0,
+          "changed_outside_allowed_pixels": 0
+        },
+        "surround_corner_br": {
+          "changed_pixels": 0,
+          "changed_outside_allowed_pixels": 0
+        },
+        "surround_edge_top": {
+          "changed_pixels": 0,
+          "changed_outside_allowed_pixels": 0
+        },
+        "surround_edge_bottom": {
+          "changed_pixels": 0,
+          "changed_outside_allowed_pixels": 0
+        },
+        "surround_edge_left": {
+          "changed_pixels": 0,
+          "changed_outside_allowed_pixels": 0
+        },
+        "surround_edge_right": {
+          "changed_pixels": 0,
+          "changed_outside_allowed_pixels": 0
+        },
+        "deck_crest": {
+          "changed_pixels": 0,
+          "changed_outside_allowed_pixels": 0
+        }
+      },
+      "proposals": [
+        {
+          "file": "qhd-proposal-join-left.png",
+          "side": "left",
+          "x": 214,
+          "y": 1110,
+          "width": 15,
+          "height": 76
+        },
+        {
+          "file": "qhd-proposal-join-right.png",
+          "side": "right",
+          "x": 2331,
+          "y": 1110,
+          "width": 15,
+          "height": 76
+        }
+      ],
+      "native_ornament_placements": [
+        {
+          "anchor": "end_left",
+          "position": [
+            0,
+            1110
+          ],
+          "drawn": [
+            214,
+            76
+          ]
+        },
+        {
+          "anchor": "end_right",
+          "position": [
+            2346,
+            1110
+          ],
+          "drawn": [
+            214,
+            76
+          ]
+        }
+      ],
+      "preserved_product_revision": "2ed5e5f5",
+      "official_shoulder_alpha30_heights": {
+        "left": 76,
+        "right": 76
+      },
+      "official_shoulder_height_spec": {
+        "minimum": 40,
+        "uhd_target": [
+          55,
+          70
+        ]
+      },
+      "registered_shoulder_alpha30_heights": {
+        "left": 76,
+        "right": 76
+      },
+      "chat_background_rgba": [
+        42,
+        74,
+        154,
+        92
+      ]
+    },
+    "material_policy": "2ed5e5f5 outside shoulder/backplate ownership"
+  },
+  {
+    "preset": "uhd",
+    "source": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\artwork\\faction-redraw\\alliance\\round2-uhd-paint.png",
+    "source_sha256": "a2ac54594ad82cd7a749c2b81bcabae23dd0cbd890674fb3d8115c596fef9112",
+    "raw_source_size": [
+      2172,
+      724
+    ],
+    "method": "original-painted-bases-and-exact-captured-grip-split",
+    "cells": {
+      "left": {
+        "source_box": [
+          66,
+          96,
+          1470,
+          344
+        ],
+        "component_box": [
+          68,
+          98,
+          1468,
+          342
+        ],
+        "component_id": 0,
+        "component_pixels": 190360,
+        "size": [
+          1404,
+          248
+        ],
+        "mapping_region": [
+          68,
+          98,
+          1468,
+          342
+        ],
+        "core_alpha_threshold": 200,
+        "antialias_margin": 2,
+        "isolated_component": true
+      },
+      "right": {
+        "source_box": [
+          66,
+          446,
+          1471,
+          693
+        ],
+        "component_box": [
+          68,
+          448,
+          1469,
+          691
+        ],
+        "component_id": 1,
+        "component_pixels": 184991,
+        "size": [
+          1405,
+          247
+        ],
+        "mapping_region": [
+          68,
+          448,
+          1469,
+          691
+        ],
+        "core_alpha_threshold": 200,
+        "antialias_margin": 2,
+        "isolated_component": true
+      },
+      "rail": {
+        "source_box": [
+          87,
+          830,
+          1450,
+          932
+        ],
+        "component_box": [
+          89,
+          832,
+          1448,
+          930
+        ],
+        "component_id": 2,
+        "component_pixels": 131704,
+        "size": [
+          1363,
+          102
+        ],
+        "mapping_region": [
+          89,
+          832,
+          1448,
+          930
+        ],
+        "core_alpha_threshold": 200,
+        "antialias_margin": 2,
+        "isolated_component": true
+      }
+    },
+    "operations": [
+      {
+        "label": "shoulder-left",
+        "source_size": [
+          1401,
+          248
+        ],
+        "uniform_scale": 0.30906495360456815,
+        "output_size": [
+          433,
+          77
+        ],
+        "rounding_error": [
+          0.0,
+          0.35189150606710484
+        ]
+      },
+      {
+        "label": "shoulder-left",
+        "operation": "uniform-fit-and-square-inner-cut",
+        "source_box_in_cell": [
+          0,
+          0,
+          1401,
+          248
+        ],
+        "native_size": [
+          433,
+          108
+        ],
+        "top_edge_trim": 0,
+        "transparent_top_margin": 31,
+        "focal_source_copies": 1,
+        "contact_rows": [
+          32,
+          107
+        ]
+      },
+      {
+        "label": "shoulder-right",
+        "source_size": [
+          1402,
+          247
+        ],
+        "uniform_scale": 0.30884450784593437,
+        "output_size": [
+          433,
+          76
+        ],
+        "rounding_error": [
+          0.0,
+          -0.2845934379457873
+        ]
+      },
+      {
+        "label": "shoulder-right",
+        "operation": "uniform-fit-and-square-inner-cut",
+        "source_box_in_cell": [
+          3,
+          0,
+          1405,
+          247
+        ],
+        "native_size": [
+          433,
+          108
+        ],
+        "top_edge_trim": 0,
+        "transparent_top_margin": 32,
+        "focal_source_copies": 1,
+        "contact_rows": [
+          33,
+          107
+        ]
+      }
+    ],
+    "layout": "two-shoulders-stacked-full-width-rows",
+    "row_separator_y": 354,
+    "alliance_preservation": {
+      "band_cap_left": {
+        "changed_pixels": 1280,
+        "changed_outside_allowed_pixels": 0
+      },
+      "band_cap_right": {
+        "changed_pixels": 1950,
+        "changed_outside_allowed_pixels": 0
+      },
+      "band_fill": {
+        "changed_pixels": 0,
+        "changed_outside_allowed_pixels": 0
+      },
+      "deck_cap_left": {
+        "changed_pixels": 23520,
+        "changed_outside_allowed_pixels": 0
+      },
+      "deck_cap_right": {
+        "changed_pixels": 23520,
+        "changed_outside_allowed_pixels": 0
+      },
+      "deck_fill": {
+        "changed_pixels": 71680,
+        "changed_outside_allowed_pixels": 0
+      },
+      "deck_joint": {
+        "changed_pixels": 0,
+        "changed_outside_allowed_pixels": 0
+      },
+      "rivet": {
+        "changed_pixels": 0,
+        "changed_outside_allowed_pixels": 0
+      },
+      "surround_corner_tl": {
+        "changed_pixels": 0,
+        "changed_outside_allowed_pixels": 0
+      },
+      "surround_corner_tr": {
+        "changed_pixels": 0,
+        "changed_outside_allowed_pixels": 0
+      },
+      "surround_corner_bl": {
+        "changed_pixels": 0,
+        "changed_outside_allowed_pixels": 0
+      },
+      "surround_corner_br": {
+        "changed_pixels": 0,
+        "changed_outside_allowed_pixels": 0
+      },
+      "surround_edge_top": {
+        "changed_pixels": 0,
+        "changed_outside_allowed_pixels": 0
+      },
+      "surround_edge_bottom": {
+        "changed_pixels": 0,
+        "changed_outside_allowed_pixels": 0
+      },
+      "surround_edge_left": {
+        "changed_pixels": 0,
+        "changed_outside_allowed_pixels": 0
+      },
+      "surround_edge_right": {
+        "changed_pixels": 0,
+        "changed_outside_allowed_pixels": 0
+      },
+      "deck_crest": {
+        "changed_pixels": 0,
+        "changed_outside_allowed_pixels": 0
+      }
+    },
+    "proposals": [
+      {
+        "file": "uhd-proposal-join-left.png",
+        "side": "left",
+        "x": 320,
+        "y": 1712,
+        "width": 113,
+        "height": 108
+      },
+      {
+        "file": "uhd-proposal-join-right.png",
+        "side": "right",
+        "x": 3407,
+        "y": 1712,
+        "width": 113,
+        "height": 108
+      }
+    ],
+    "native_ornament_placements": [
+      {
+        "anchor": "end_left",
+        "position": [
+          0,
+          1712
+        ],
+        "drawn": [
+          320,
+          108
+        ]
+      },
+      {
+        "anchor": "end_right",
+        "position": [
+          3520,
+          1712
+        ],
+        "drawn": [
+          320,
+          108
+        ]
+      }
+    ],
+    "preserved_product_revision": "2ed5e5f5",
+    "official_shoulder_alpha30_heights": {
+      "left": 64,
+      "right": 63
+    },
+    "official_shoulder_height_spec": {
+      "minimum": 55,
+      "uhd_target": [
+        55,
+        70
+      ]
+    },
+    "registered_shoulder_alpha30_heights": {
+      "left": 77,
+      "right": 76
+    },
+    "chat_background_rgba": [
+      42,
+      74,
+      154,
+      92
+    ],
+    "round2_base_source": {
+      "preset": "uhd",
+      "source": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\artwork\\faction-redraw\\alliance\\round2-uhd-paint.png",
+      "source_sha256": "a2ac54594ad82cd7a749c2b81bcabae23dd0cbd890674fb3d8115c596fef9112",
+      "raw_source_size": [
+        1536,
+        1024
+      ],
+      "method": "original-ImageGen-atlas-extraction",
+      "cells": {
+        "left": {
+          "source_box": [
+            66,
+            96,
+            1470,
+            344
+          ],
+          "component_box": [
+            68,
+            98,
+            1468,
+            342
+          ],
+          "component_id": 0,
+          "component_pixels": 190360,
+          "size": [
+            1404,
+            248
+          ],
+          "mapping_region": [
+            68,
+            98,
+            1468,
+            342
+          ],
+          "core_alpha_threshold": 200,
+          "antialias_margin": 2,
+          "isolated_component": true
+        },
+        "right": {
+          "source_box": [
+            66,
+            446,
+            1471,
+            693
+          ],
+          "component_box": [
+            68,
+            448,
+            1469,
+            691
+          ],
+          "component_id": 1,
+          "component_pixels": 184991,
+          "size": [
+            1405,
+            247
+          ],
+          "mapping_region": [
+            68,
+            448,
+            1469,
+            691
+          ],
+          "core_alpha_threshold": 200,
+          "antialias_margin": 2,
+          "isolated_component": true
+        },
+        "rail": {
+          "source_box": [
+            87,
+            830,
+            1450,
+            932
+          ],
+          "component_box": [
+            89,
+            832,
+            1448,
+            930
+          ],
+          "component_id": 2,
+          "component_pixels": 131704,
+          "size": [
+            1363,
+            102
+          ],
+          "mapping_region": [
+            89,
+            832,
+            1448,
+            930
+          ],
+          "core_alpha_threshold": 200,
+          "antialias_margin": 2,
+          "isolated_component": true
+        }
+      },
+      "operations": [
+        {
+          "label": "shoulder-left",
+          "source_size": [
+            1401,
+            248
+          ],
+          "uniform_scale": 0.30906495360456815,
+          "output_size": [
+            433,
+            77
+          ],
+          "rounding_error": [
+            0.0,
+            0.35189150606710484
+          ]
+        },
+        {
+          "label": "shoulder-left",
+          "operation": "uniform-fit-and-square-inner-cut",
+          "source_box_in_cell": [
+            0,
+            0,
+            1401,
+            248
+          ],
+          "native_size": [
+            433,
+            108
+          ],
+          "top_edge_trim": 0,
+          "transparent_top_margin": 31,
+          "focal_source_copies": 1,
+          "contact_rows": [
+            32,
+            107
+          ]
+        },
+        {
+          "label": "shoulder-right",
+          "source_size": [
+            1402,
+            247
+          ],
+          "uniform_scale": 0.30884450784593437,
+          "output_size": [
+            433,
+            76
+          ],
+          "rounding_error": [
+            0.0,
+            -0.2845934379457873
+          ]
+        },
+        {
+          "label": "shoulder-right",
+          "operation": "uniform-fit-and-square-inner-cut",
+          "source_box_in_cell": [
+            3,
+            0,
+            1405,
+            247
+          ],
+          "native_size": [
+            433,
+            108
+          ],
+          "top_edge_trim": 0,
+          "transparent_top_margin": 32,
+          "focal_source_copies": 1,
+          "contact_rows": [
+            33,
+            107
+          ]
+        }
+      ],
+      "cell_mapping": {
+        "file": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\artwork\\faction-redraw\\alliance\\round2-uhd-paint.cells.json",
+        "sha256": "cedff885b379699ff307b45d7cd81ed1f11c261e7ab9421ceca0c3a790dcf89a"
+      }
+    },
+    "registration_name": "round2_shoulders",
+    "weapon": {
+      "name": "shalamayne",
+      "registration": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\Codex\\weapons\\registration.json",
+      "registration_sha256": "acc269e0d02763fd232d2e0d571ee54f238e8b93306255d49a478ed8f1d4a954",
+      "captured_files": {
+        "whole": {
+          "file": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\Codex\\weapons\\shalamayne-whole.png",
+          "sha256": "572ac75f93e952786e41384b4e891311c469f51e79979db506f1d08bd12b9e0d",
+          "size": [
+            680,
+            183
+          ]
+        },
+        "upper": {
+          "file": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\Codex\\weapons\\shalamayne-upper.png",
+          "sha256": "17690a44a6accac90e4961e2f83e83eabfd6286fa567ecfe229fe10d92b779da",
+          "size": [
+            680,
+            80
+          ]
+        },
+        "lower": {
+          "file": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\Codex\\weapons\\shalamayne-lower.png",
+          "sha256": "c6d280bd588ee615777b3a9a6bd34e64db0d6ddaa25def77103387ae8c2401b1",
+          "size": [
+            680,
+            103
+          ]
+        }
+      },
+      "source_record": {
+        "whole": "shalamayne-whole.png",
+        "grip_end": "shalamayne-grip-end.png",
+        "head_end": "shalamayne-head-end.png",
+        "upper": "shalamayne-upper.png",
+        "lower": "shalamayne-lower.png",
+        "source": "References/claude-appearance/81-weapon-refs/browser/shalamayne-bfa-model.jpg",
+        "source_sha256": "18cac552e3cf5838089973634a8260bc82483d0f3ae8e06767d93b963dddd723",
+        "crop_rect": [
+          60,
+          191,
+          740,
+          374
+        ],
+        "source_grip_cut_x": 189,
+        "cut_x": 129,
+        "source_grip_center_y": 271,
+        "cut_y": 80,
+        "split_axis": "longitudinal",
+        "source_usable_grip_endpoints": [
+          138,
+          241
+        ],
+        "grip_centerline": [
+          [
+            78,
+            80
+          ],
+          [
+            181,
+            80
+          ]
+        ],
+        "head_bounds": [
+          160,
+          0,
+          680,
+          183
+        ],
+        "foreground_source_rgb_mismatches": 0,
+        "rejoined_rgba_mismatches": 0,
+        "edge_softening_sigma_px": 0.48,
+        "sha256": {
+          "whole": "572ac75f93e952786e41384b4e891311c469f51e79979db506f1d08bd12b9e0d",
+          "grip_end": "d0732459b63bd92e3389a998b6d6dc61b5efd86737927587f4b440dfa7b464d3",
+          "head_end": "dc2ebd5e041d851f8562663013c7a44a6644e841d9a11213a21f657bf16fc2dd",
+          "upper": "17690a44a6accac90e4961e2f83e83eabfd6286fa567ecfe229fe10d92b779da",
+          "lower": "c6d280bd588ee615777b3a9a6bd34e64db0d6ddaa25def77103387ae8c2401b1"
+        },
+        "source_boxes": {
+          "grip_end": [
+            0,
+            0,
+            129,
+            183
+          ],
+          "head_end": [
+            129,
+            0,
+            680,
+            183
+          ],
+          "upper": [
+            0,
+            0,
+            680,
+            80
+          ],
+          "lower": [
+            0,
+            80,
+            680,
+            183
+          ]
+        }
+      },
+      "split_axis": "longitudinal",
+      "registered_split_axis": "transverse",
+      "requested_split_axis": "longitudinal",
+      "cut_y": 80,
+      "complementary_source_boxes": {
+        "upper": [
+          0,
+          0,
+          680,
+          80
+        ],
+        "lower": [
+          0,
+          80,
+          680,
+          183
+        ]
+      },
+      "whole_crop_equality": true,
+      "generated_weapon": false,
+      "copies_per_half": 1,
+      "flipped": false,
+      "rotated": true,
+      "uniform_scale": 0.47058823529411764,
+      "fit_uniform_scale": 0.47058823529411764,
+      "rotation_degrees": {
+        "left": 0,
+        "right": 180
+      },
+      "operations": [
+        "exact-longitudinal-crop",
+        "right-half-180-degree-rotation",
+        "uniform-fit-complete-halves",
+        "native-translation"
+      ],
+      "native_placements": {
+        "left": {
+          "position": [
+            0,
+            54
+          ],
+          "source_half": "upper",
+          "rotation_degrees": 0,
+          "mirrored": false,
+          "native_half_size": [
+            320,
+            38
+          ],
+          "cut_face": "bottom",
+          "cut_face_y": 92,
+          "straight_rail_y": 92,
+          "head_direction": "right-facing-centre",
+          "visible": {
+            "pixels": 4356,
+            "bounds": [
+              0,
+              54,
+              320,
+              92
+            ],
+            "height": 38
+          },
+          "official": {
+            "pixels": 4356,
+            "bounds": [
+              0,
+              54,
+              320,
+              92
+            ],
+            "height": 38
+          },
+          "whole_half_preserved": true
+        },
+        "right": {
+          "position": [
+            113,
+            44
+          ],
+          "source_half": "lower",
+          "rotation_degrees": 180,
+          "mirrored": false,
+          "native_half_size": [
+            320,
+            48
+          ],
+          "cut_face": "bottom",
+          "cut_face_y": 92,
+          "straight_rail_y": 92,
+          "head_direction": "left-facing-centre",
+          "visible": {
+            "pixels": 6599,
+            "bounds": [
+              117,
+              44,
+              433,
+              92
+            ],
+            "height": 48
+          },
+          "official": {
+            "pixels": 6599,
+            "bounds": [
+              4,
+              44,
+              320,
+              92
+            ],
+            "height": 48
+          },
+          "whole_half_preserved": true
+        }
+      },
+      "straight_bottom_cut_faces": true,
+      "mirrored": false,
+      "projected_head": null
+    },
+    "shoulder_measurements": {
+      "left": {
+        "base": {
+          "pixels": 18768,
+          "bounds": [
+            0,
+            31,
+            433,
+            108
+          ],
+          "height": 77
+        },
+        "combined": {
+          "pixels": 20603,
+          "bounds": [
+            0,
+            31,
+            433,
+            108
+          ],
+          "height": 77
+        },
+        "official": {
+          "pixels": 11219,
+          "bounds": [
+            0,
+            44,
+            320,
+            108
+          ],
+          "height": 64
+        }
+      },
+      "right": {
+        "base": {
+          "pixels": 18058,
+          "bounds": [
+            0,
+            32,
+            433,
+            108
+          ],
+          "height": 76
+        },
+        "combined": {
+          "pixels": 21510,
+          "bounds": [
+            0,
+            32,
+            433,
+            108
+          ],
+          "height": 76
+        },
+        "official": {
+          "pixels": 11688,
+          "bounds": [
+            0,
+            45,
+            320,
+            108
+          ],
+          "height": 63
+        }
+      }
+    },
+    "round1_material_source": {
+      "preset": "uhd",
+      "source": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\artwork\\faction-redraw\\alliance\\round1-uhd-paint.png",
+      "source_sha256": "41ef7e60dba644f0cab683c510bcd426bf8f07ed3b67395daa603b13f2c7a112",
+      "raw_source_size": [
+        2172,
+        724
+      ],
+      "method": "original-ImageGen-atlas-extraction",
+      "cells": {
+        "left": {
+          "source_box": [
+            63,
+            10,
+            2109,
+            325
+          ],
+          "component_box": [
+            65,
+            12,
+            2107,
+            323
+          ],
+          "component_id": 0,
+          "component_pixels": 238927,
+          "size": [
+            2046,
+            315
+          ],
+          "mapping_region": [
+            0,
+            0,
+            2172,
+            354
+          ],
+          "core_alpha_threshold": 200,
+          "antialias_margin": 2,
+          "isolated_component": true
+        },
+        "right": {
+          "source_box": [
+            64,
+            384,
+            2109,
+            702
+          ],
+          "component_box": [
+            66,
+            386,
+            2107,
+            700
+          ],
+          "component_id": 1,
+          "component_pixels": 254237,
+          "size": [
+            2045,
+            318
+          ],
+          "mapping_region": [
+            0,
+            354,
+            2172,
+            724
+          ],
+          "core_alpha_threshold": 200,
+          "antialias_margin": 2,
+          "isolated_component": true
+        }
+      },
+      "operations": [],
+      "layout": "two-shoulders-stacked-full-width-rows",
+      "row_separator_y": 354,
+      "alliance_preservation": {
+        "band_cap_left": {
+          "changed_pixels": 1280,
+          "changed_outside_allowed_pixels": 0
+        },
+        "band_cap_right": {
+          "changed_pixels": 1950,
+          "changed_outside_allowed_pixels": 0
+        },
+        "band_fill": {
+          "changed_pixels": 0,
+          "changed_outside_allowed_pixels": 0
+        },
+        "deck_cap_left": {
+          "changed_pixels": 23520,
+          "changed_outside_allowed_pixels": 0
+        },
+        "deck_cap_right": {
+          "changed_pixels": 23520,
+          "changed_outside_allowed_pixels": 0
+        },
+        "deck_fill": {
+          "changed_pixels": 71680,
+          "changed_outside_allowed_pixels": 0
+        },
+        "deck_joint": {
+          "changed_pixels": 0,
+          "changed_outside_allowed_pixels": 0
+        },
+        "rivet": {
+          "changed_pixels": 0,
+          "changed_outside_allowed_pixels": 0
+        },
+        "surround_corner_tl": {
+          "changed_pixels": 0,
+          "changed_outside_allowed_pixels": 0
+        },
+        "surround_corner_tr": {
+          "changed_pixels": 0,
+          "changed_outside_allowed_pixels": 0
+        },
+        "surround_corner_bl": {
+          "changed_pixels": 0,
+          "changed_outside_allowed_pixels": 0
+        },
+        "surround_corner_br": {
+          "changed_pixels": 0,
+          "changed_outside_allowed_pixels": 0
+        },
+        "surround_edge_top": {
+          "changed_pixels": 0,
+          "changed_outside_allowed_pixels": 0
+        },
+        "surround_edge_bottom": {
+          "changed_pixels": 0,
+          "changed_outside_allowed_pixels": 0
+        },
+        "surround_edge_left": {
+          "changed_pixels": 0,
+          "changed_outside_allowed_pixels": 0
+        },
+        "surround_edge_right": {
+          "changed_pixels": 0,
+          "changed_outside_allowed_pixels": 0
+        },
+        "deck_crest": {
+          "changed_pixels": 0,
+          "changed_outside_allowed_pixels": 0
+        }
+      },
+      "proposals": [
+        {
+          "file": "uhd-proposal-join-left.png",
+          "side": "left",
+          "x": 320,
+          "y": 1712,
+          "width": 113,
+          "height": 108
+        },
+        {
+          "file": "uhd-proposal-join-right.png",
+          "side": "right",
+          "x": 3407,
+          "y": 1712,
+          "width": 113,
+          "height": 108
+        }
+      ],
+      "native_ornament_placements": [
+        {
+          "anchor": "end_left",
+          "position": [
+            0,
+            1712
+          ],
+          "drawn": [
+            320,
+            108
+          ]
+        },
+        {
+          "anchor": "end_right",
+          "position": [
+            3520,
+            1712
+          ],
+          "drawn": [
+            320,
+            108
+          ]
+        }
+      ],
+      "preserved_product_revision": "2ed5e5f5",
+      "official_shoulder_alpha30_heights": {
+        "left": 64,
+        "right": 63
+      },
+      "official_shoulder_height_spec": {
+        "minimum": 55,
+        "uhd_target": [
+          55,
+          70
+        ]
+      },
+      "registered_shoulder_alpha30_heights": {
+        "left": 77,
+        "right": 76
+      },
+      "chat_background_rgba": [
+        42,
+        74,
+        154,
+        92
+      ]
+    },
+    "material_policy": "2ed5e5f5 outside shoulder/backplate ownership"
+  }
+]

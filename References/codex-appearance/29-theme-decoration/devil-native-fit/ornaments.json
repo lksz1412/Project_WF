@@ -1,0 +1,97 @@
+{
+  "schema": "devil-forever-ornaments/1",
+  "themes": {
+    "devil": {
+      "uhd": [
+        {
+          "anchor": "end_left",
+          "file": "Themes/devil/Ornaments/uhd/end_left.tga",
+          "width": 96,
+          "height": 12,
+          "canvas": [
+            128,
+            16
+          ],
+          "offset": [
+            0,
+            0
+          ]
+        },
+        {
+          "anchor": "end_right",
+          "file": "Themes/devil/Ornaments/uhd/end_right.tga",
+          "width": 96,
+          "height": 12,
+          "canvas": [
+            128,
+            16
+          ],
+          "offset": [
+            -96,
+            0
+          ]
+        }
+      ],
+      "fhd": [
+        {
+          "anchor": "end_left",
+          "file": "Themes/devil/Ornaments/fhd/end_left.tga",
+          "width": 48,
+          "height": 6,
+          "canvas": [
+            64,
+            8
+          ],
+          "offset": [
+            0,
+            0
+          ]
+        },
+        {
+          "anchor": "end_right",
+          "file": "Themes/devil/Ornaments/fhd/end_right.tga",
+          "width": 48,
+          "height": 6,
+          "canvas": [
+            64,
+            8
+          ],
+          "offset": [
+            -48,
+            0
+          ]
+        }
+      ],
+      "qhd": [
+        {
+          "anchor": "end_left",
+          "file": "Themes/devil/Ornaments/qhd/end_left.tga",
+          "width": 64,
+          "height": 8,
+          "canvas": [
+            64,
+            8
+          ],
+          "offset": [
+            0,
+            0
+          ]
+        },
+        {
+          "anchor": "end_right",
+          "file": "Themes/devil/Ornaments/qhd/end_right.tga",
+          "width": 64,
+          "height": 8,
+          "canvas": [
+            64,
+            8
+          ],
+          "offset": [
+            -64,
+            0
+          ]
+        }
+      ]
+    }
+  }
+}

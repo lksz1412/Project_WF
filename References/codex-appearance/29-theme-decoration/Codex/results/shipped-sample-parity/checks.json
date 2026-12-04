@@ -1,0 +1,989 @@
+{
+  "samples": {
+    "horde/fhd": {
+      "pixel_count": 660480,
+      "rgb_different_pixels": 0,
+      "previous_rgb_sha256": "aed4af4738945bdd68c574487e211d94bd31f58f5085503a7a8d7373b7d07921",
+      "new_rgb_sha256": "aed4af4738945bdd68c574487e211d94bd31f58f5085503a7a8d7373b7d07921",
+      "accepted_png_sha256": "724ee43d4966db1bae181ab45dbee03d778460e8bbdb518cf6ae45d65a1c81bf",
+      "native_boxes": {
+        "fhd-corner-left-1x.png": [
+          0,
+          23,
+          127,
+          160
+        ],
+        "fhd-corner-right-1x.png": [
+          1793,
+          23,
+          1920,
+          160
+        ],
+        "fhd-divider-1x.png": [
+          396,
+          114,
+          480,
+          338
+        ]
+      },
+      "visible_flat": [
+        "Themes/horde/Ornaments/fhd/end_left.tga",
+        "Themes/horde/Ornaments/fhd/end_right.tga",
+        "Themes/horde/Ornaments/fhd/divider1_top.tga",
+        "Themes/horde/Ornaments/fhd/divider1_foot.tga",
+        "Themes/horde/Ornaments/fhd/divider2_top.tga",
+        "Themes/horde/Ornaments/fhd/divider2_foot.tga",
+        "Themes/horde/Ornaments/fhd/divider3_top.tga",
+        "Themes/horde/Ornaments/fhd/divider3_foot.tga",
+        "Themes/horde/Ornaments/fhd/divider4_top.tga",
+        "Themes/horde/Ornaments/fhd/divider4_foot.tga"
+      ],
+      "visible_above": [],
+      "registered_tgas": 34
+    },
+    "horde/qhd": {
+      "pixel_count": 1018880,
+      "rgb_different_pixels": 0,
+      "previous_rgb_sha256": "6d7e739c5caaf08c57a5bad759f871b2e144b8e053b1abac25a000e9be001a09",
+      "new_rgb_sha256": "6d7e739c5caaf08c57a5bad759f871b2e144b8e053b1abac25a000e9be001a09",
+      "accepted_png_sha256": "73cdc0f44ea095be174151017cdea93056bf270c8a2fbae8cc9da01c2152b01e",
+      "native_boxes": {
+        "qhd-corner-left-1x.png": [
+          0,
+          24,
+          325,
+          192
+        ],
+        "qhd-corner-right-1x.png": [
+          2235,
+          24,
+          2560,
+          192
+        ],
+        "qhd-divider-1x.png": [
+          563,
+          132,
+          675,
+          392
+        ]
+      },
+      "visible_flat": [
+        "Themes/horde/Ornaments/qhd/end_left.tga",
+        "Themes/horde/Ornaments/qhd/end_right.tga",
+        "Themes/horde/Ornaments/qhd/divider1_top.tga",
+        "Themes/horde/Ornaments/qhd/divider1_foot.tga",
+        "Themes/horde/Ornaments/qhd/divider2_top.tga",
+        "Themes/horde/Ornaments/qhd/divider2_foot.tga",
+        "Themes/horde/Ornaments/qhd/divider3_top.tga",
+        "Themes/horde/Ornaments/qhd/divider3_foot.tga",
+        "Themes/horde/Ornaments/qhd/divider4_top.tga",
+        "Themes/horde/Ornaments/qhd/divider4_foot.tga",
+        "Themes/horde/Ornaments/qhd/join_left.tga",
+        "Themes/horde/Ornaments/qhd/join_right.tga"
+      ],
+      "visible_above": [],
+      "registered_tgas": 34
+    },
+    "horde/uhd": {
+      "pixel_count": 2088960,
+      "rgb_different_pixels": 0,
+      "previous_rgb_sha256": "80f342614fda6db1cfb3266935624e833fa6e46f626ee2a8eba3516291941d6e",
+      "new_rgb_sha256": "80f342614fda6db1cfb3266935624e833fa6e46f626ee2a8eba3516291941d6e",
+      "accepted_png_sha256": "8ad7baa654697325d4f29223a6778d3361c242e7861b6544ba97ff3be23cf493",
+      "native_boxes": {
+        "uhd-corner-left-1x.png": [
+          0,
+          32,
+          577,
+          276
+        ],
+        "uhd-corner-right-1x.png": [
+          3263,
+          32,
+          3840,
+          276
+        ],
+        "uhd-divider-1x.png": [
+          870,
+          188,
+          1038,
+          536
+        ]
+      },
+      "visible_flat": [
+        "Themes/horde/Ornaments/uhd/end_left.tga",
+        "Themes/horde/Ornaments/uhd/end_right.tga",
+        "Themes/horde/Ornaments/uhd/divider1_top.tga",
+        "Themes/horde/Ornaments/uhd/divider1_foot.tga",
+        "Themes/horde/Ornaments/uhd/divider2_top.tga",
+        "Themes/horde/Ornaments/uhd/divider2_foot.tga",
+        "Themes/horde/Ornaments/uhd/divider3_top.tga",
+        "Themes/horde/Ornaments/uhd/divider3_foot.tga",
+        "Themes/horde/Ornaments/uhd/divider4_top.tga",
+        "Themes/horde/Ornaments/uhd/divider4_foot.tga",
+        "Themes/horde/Ornaments/uhd/join_left.tga",
+        "Themes/horde/Ornaments/uhd/join_right.tga"
+      ],
+      "visible_above": [],
+      "registered_tgas": 34
+    },
+    "devil2/fhd": {
+      "pixel_count": 660480,
+      "rgb_different_pixels": 35,
+      "previous_rgb_sha256": "d18a40e37f7c64b5c8da1fbce0ee0fd92c25a6d6f8983f721b0208a11ecabb8f",
+      "new_rgb_sha256": "438e652fc8251afba63a7daa50cbea432299ea9264538273c4e4ffc672c7dc3d",
+      "accepted_png_sha256": "44e8d882c517ea5fd8441416a11dcdb807d4660107495dc71632bfdf1e838ab9",
+      "native_boxes": {
+        "fhd-corner-left-1x.png": [
+          0,
+          23,
+          127,
+          160
+        ],
+        "fhd-corner-right-1x.png": [
+          1793,
+          48,
+          1920,
+          160
+        ],
+        "fhd-divider-1x.png": [
+          396,
+          114,
+          480,
+          338
+        ]
+      },
+      "visible_flat": [
+        "Themes/devil2/Ornaments/fhd/end_left.tga",
+        "Themes/devil2/Ornaments/fhd/end_right.tga"
+      ],
+      "visible_above": [
+        "Themes/devil2/Ornaments/fhd/join_right.tga"
+      ],
+      "registered_tgas": 11,
+      "difference_cause": "The accepted FHD sample placed end_left above the lower-left surround corner. Production places that default ornament below the ring. Every old RGB equals end_left and every new RGB equals surround_corner_bl; the R341 art subsequently moves the rail patch to a generated join.",
+      "changed_screen_pixels": [
+        {
+          "x": 55,
+          "y": 850,
+          "accepted": [
+            33,
+            32,
+            31
+          ],
+          "shipped": [
+            92,
+            88,
+            85
+          ]
+        },
+        {
+          "x": 56,
+          "y": 850,
+          "accepted": [
+            33,
+            32,
+            30
+          ],
+          "shipped": [
+            107,
+            102,
+            96
+          ]
+        },
+        {
+          "x": 57,
+          "y": 850,
+          "accepted": [
+            34,
+            33,
+            31
+          ],
+          "shipped": [
+            39,
+            38,
+            36
+          ]
+        },
+        {
+          "x": 58,
+          "y": 850,
+          "accepted": [
+            36,
+            35,
+            33
+          ],
+          "shipped": [
+            39,
+            39,
+            38
+          ]
+        },
+        {
+          "x": 59,
+          "y": 850,
+          "accepted": [
+            35,
+            34,
+            32
+          ],
+          "shipped": [
+            48,
+            47,
+            45
+          ]
+        },
+        {
+          "x": 60,
+          "y": 850,
+          "accepted": [
+            35,
+            34,
+            32
+          ],
+          "shipped": [
+            36,
+            34,
+            33
+          ]
+        },
+        {
+          "x": 55,
+          "y": 851,
+          "accepted": [
+            47,
+            46,
+            45
+          ],
+          "shipped": [
+            92,
+            88,
+            85
+          ]
+        },
+        {
+          "x": 56,
+          "y": 851,
+          "accepted": [
+            46,
+            45,
+            45
+          ],
+          "shipped": [
+            107,
+            102,
+            96
+          ]
+        },
+        {
+          "x": 57,
+          "y": 851,
+          "accepted": [
+            49,
+            47,
+            45
+          ],
+          "shipped": [
+            39,
+            38,
+            36
+          ]
+        },
+        {
+          "x": 58,
+          "y": 851,
+          "accepted": [
+            48,
+            46,
+            44
+          ],
+          "shipped": [
+            39,
+            39,
+            38
+          ]
+        },
+        {
+          "x": 59,
+          "y": 851,
+          "accepted": [
+            47,
+            46,
+            44
+          ],
+          "shipped": [
+            48,
+            47,
+            45
+          ]
+        },
+        {
+          "x": 60,
+          "y": 851,
+          "accepted": [
+            47,
+            46,
+            45
+          ],
+          "shipped": [
+            48,
+            47,
+            45
+          ]
+        },
+        {
+          "x": 55,
+          "y": 852,
+          "accepted": [
+            40,
+            39,
+            39
+          ],
+          "shipped": [
+            92,
+            88,
+            85
+          ]
+        },
+        {
+          "x": 56,
+          "y": 852,
+          "accepted": [
+            38,
+            38,
+            37
+          ],
+          "shipped": [
+            107,
+            102,
+            96
+          ]
+        },
+        {
+          "x": 57,
+          "y": 852,
+          "accepted": [
+            39,
+            38,
+            37
+          ],
+          "shipped": [
+            39,
+            38,
+            36
+          ]
+        },
+        {
+          "x": 58,
+          "y": 852,
+          "accepted": [
+            38,
+            38,
+            37
+          ],
+          "shipped": [
+            39,
+            39,
+            38
+          ]
+        },
+        {
+          "x": 59,
+          "y": 852,
+          "accepted": [
+            40,
+            40,
+            39
+          ],
+          "shipped": [
+            39,
+            39,
+            38
+          ]
+        },
+        {
+          "x": 55,
+          "y": 853,
+          "accepted": [
+            43,
+            42,
+            41
+          ],
+          "shipped": [
+            92,
+            88,
+            85
+          ]
+        },
+        {
+          "x": 56,
+          "y": 853,
+          "accepted": [
+            37,
+            36,
+            35
+          ],
+          "shipped": [
+            107,
+            102,
+            96
+          ]
+        },
+        {
+          "x": 57,
+          "y": 853,
+          "accepted": [
+            35,
+            34,
+            33
+          ],
+          "shipped": [
+            39,
+            38,
+            36
+          ]
+        },
+        {
+          "x": 58,
+          "y": 853,
+          "accepted": [
+            36,
+            35,
+            34
+          ],
+          "shipped": [
+            39,
+            38,
+            36
+          ]
+        },
+        {
+          "x": 59,
+          "y": 853,
+          "accepted": [
+            38,
+            37,
+            36
+          ],
+          "shipped": [
+            39,
+            38,
+            36
+          ]
+        },
+        {
+          "x": 60,
+          "y": 853,
+          "accepted": [
+            39,
+            38,
+            37
+          ],
+          "shipped": [
+            39,
+            38,
+            36
+          ]
+        },
+        {
+          "x": 55,
+          "y": 854,
+          "accepted": [
+            113,
+            108,
+            104
+          ],
+          "shipped": [
+            92,
+            88,
+            85
+          ]
+        },
+        {
+          "x": 56,
+          "y": 854,
+          "accepted": [
+            105,
+            100,
+            96
+          ],
+          "shipped": [
+            107,
+            102,
+            96
+          ]
+        },
+        {
+          "x": 57,
+          "y": 854,
+          "accepted": [
+            99,
+            94,
+            90
+          ],
+          "shipped": [
+            107,
+            102,
+            96
+          ]
+        },
+        {
+          "x": 58,
+          "y": 854,
+          "accepted": [
+            100,
+            94,
+            90
+          ],
+          "shipped": [
+            107,
+            102,
+            96
+          ]
+        },
+        {
+          "x": 59,
+          "y": 854,
+          "accepted": [
+            105,
+            99,
+            93
+          ],
+          "shipped": [
+            107,
+            102,
+            96
+          ]
+        },
+        {
+          "x": 60,
+          "y": 854,
+          "accepted": [
+            108,
+            101,
+            96
+          ],
+          "shipped": [
+            107,
+            102,
+            96
+          ]
+        },
+        {
+          "x": 55,
+          "y": 855,
+          "accepted": [
+            94,
+            90,
+            87
+          ],
+          "shipped": [
+            92,
+            88,
+            85
+          ]
+        },
+        {
+          "x": 56,
+          "y": 855,
+          "accepted": [
+            91,
+            88,
+            85
+          ],
+          "shipped": [
+            92,
+            88,
+            85
+          ]
+        },
+        {
+          "x": 57,
+          "y": 855,
+          "accepted": [
+            89,
+            86,
+            83
+          ],
+          "shipped": [
+            92,
+            88,
+            85
+          ]
+        },
+        {
+          "x": 58,
+          "y": 855,
+          "accepted": [
+            89,
+            85,
+            82
+          ],
+          "shipped": [
+            92,
+            88,
+            85
+          ]
+        },
+        {
+          "x": 59,
+          "y": 855,
+          "accepted": [
+            91,
+            87,
+            83
+          ],
+          "shipped": [
+            92,
+            88,
+            85
+          ]
+        },
+        {
+          "x": 60,
+          "y": 855,
+          "accepted": [
+            92,
+            88,
+            84
+          ],
+          "shipped": [
+            92,
+            88,
+            85
+          ]
+        }
+      ]
+    },
+    "devil2/qhd": {
+      "pixel_count": 1018880,
+      "rgb_different_pixels": 0,
+      "previous_rgb_sha256": "45266c26b2bd4df53aba0f154549de89680a927928b06974d29d91a66ef1c0a4",
+      "new_rgb_sha256": "45266c26b2bd4df53aba0f154549de89680a927928b06974d29d91a66ef1c0a4",
+      "accepted_png_sha256": "623f870dfd8da245f77fa565398b53dac968cd8f4dcba93fb83c51df42ea327f",
+      "native_boxes": {
+        "qhd-corner-left-1x.png": [
+          0,
+          24,
+          325,
+          192
+        ],
+        "qhd-corner-right-1x.png": [
+          2235,
+          52,
+          2560,
+          192
+        ],
+        "qhd-divider-1x.png": [
+          563,
+          132,
+          675,
+          392
+        ]
+      },
+      "visible_flat": [
+        "Themes/devil2/Ornaments/qhd/end_left.tga",
+        "Themes/devil2/Ornaments/qhd/end_right.tga"
+      ],
+      "visible_above": [
+        "Themes/devil2/Ornaments/qhd/join_left.tga",
+        "Themes/devil2/Ornaments/qhd/join_right.tga"
+      ],
+      "registered_tgas": 11
+    },
+    "devil2/uhd": {
+      "pixel_count": 2088960,
+      "rgb_different_pixels": 0,
+      "previous_rgb_sha256": "eec522a2cb97fa0d84af26a2571b26635ba899ab7b6de5711506acfeb04ce12e",
+      "new_rgb_sha256": "eec522a2cb97fa0d84af26a2571b26635ba899ab7b6de5711506acfeb04ce12e",
+      "accepted_png_sha256": "8aaeef60014dc1567ddd5fd0652c9e47458e92c3371c2e9e4dc1533e53a9d729",
+      "native_boxes": {
+        "uhd-corner-left-1x.png": [
+          0,
+          32,
+          577,
+          276
+        ],
+        "uhd-corner-right-1x.png": [
+          3263,
+          72,
+          3840,
+          276
+        ],
+        "uhd-divider-1x.png": [
+          870,
+          188,
+          1038,
+          536
+        ]
+      },
+      "visible_flat": [
+        "Themes/devil2/Ornaments/uhd/end_left.tga",
+        "Themes/devil2/Ornaments/uhd/end_right.tga"
+      ],
+      "visible_above": [
+        "Themes/devil2/Ornaments/uhd/join_left.tga",
+        "Themes/devil2/Ornaments/uhd/join_right.tga"
+      ],
+      "registered_tgas": 11
+    },
+    "undead/fhd": {
+      "pixel_count": 660480,
+      "rgb_different_pixels": 0,
+      "previous_rgb_sha256": "9c0a00a09569de37352863b7f4edc2254496333016d8965a002cf84f05bcac7a",
+      "new_rgb_sha256": "9c0a00a09569de37352863b7f4edc2254496333016d8965a002cf84f05bcac7a",
+      "accepted_png_sha256": "0fc23003885d0c876b979b507e2df6c6d808f7a5152183342f3d92e5db0021b1",
+      "native_boxes": {
+        "fhd-corner-left-1x.png": [
+          0,
+          48,
+          127,
+          160
+        ],
+        "fhd-corner-right-1x.png": [
+          1793,
+          48,
+          1920,
+          160
+        ],
+        "fhd-divider-1x.png": [
+          396,
+          114,
+          480,
+          338
+        ]
+      },
+      "visible_flat": [
+        "Themes/undead/Ornaments/fhd/end_left.tga",
+        "Themes/undead/Ornaments/fhd/end_right.tga",
+        "Themes/undead/Ornaments/fhd/divider1_top.tga",
+        "Themes/undead/Ornaments/fhd/divider1_foot.tga",
+        "Themes/undead/Ornaments/fhd/divider2_top.tga",
+        "Themes/undead/Ornaments/fhd/divider2_foot.tga",
+        "Themes/undead/Ornaments/fhd/divider3_top.tga",
+        "Themes/undead/Ornaments/fhd/divider3_foot.tga",
+        "Themes/undead/Ornaments/fhd/divider4_top.tga",
+        "Themes/undead/Ornaments/fhd/divider4_foot.tga"
+      ],
+      "visible_above": [],
+      "registered_tgas": 34
+    },
+    "undead/qhd": {
+      "pixel_count": 1018880,
+      "rgb_different_pixels": 0,
+      "previous_rgb_sha256": "802b6e03bb521242aac225e5e8784d2d6109600799d46c6915f0e7d4f8d54443",
+      "new_rgb_sha256": "802b6e03bb521242aac225e5e8784d2d6109600799d46c6915f0e7d4f8d54443",
+      "accepted_png_sha256": "70bcab1f65a37aa2d5682f79ba251d2b94a6e7b22507714df53d0edd53e1245f",
+      "native_boxes": {
+        "qhd-corner-left-1x.png": [
+          0,
+          45,
+          325,
+          192
+        ],
+        "qhd-corner-right-1x.png": [
+          2235,
+          49,
+          2560,
+          192
+        ],
+        "qhd-divider-1x.png": [
+          563,
+          132,
+          675,
+          392
+        ]
+      },
+      "visible_flat": [
+        "Themes/undead/Ornaments/qhd/end_left.tga",
+        "Themes/undead/Ornaments/qhd/end_right.tga",
+        "Themes/undead/Ornaments/qhd/divider1_top.tga",
+        "Themes/undead/Ornaments/qhd/divider1_foot.tga",
+        "Themes/undead/Ornaments/qhd/divider2_top.tga",
+        "Themes/undead/Ornaments/qhd/divider2_foot.tga",
+        "Themes/undead/Ornaments/qhd/divider3_top.tga",
+        "Themes/undead/Ornaments/qhd/divider3_foot.tga",
+        "Themes/undead/Ornaments/qhd/divider4_top.tga",
+        "Themes/undead/Ornaments/qhd/divider4_foot.tga",
+        "Themes/undead/Ornaments/qhd/join_left.tga",
+        "Themes/undead/Ornaments/qhd/join_right.tga"
+      ],
+      "visible_above": [],
+      "registered_tgas": 34
+    },
+    "undead/uhd": {
+      "pixel_count": 2088960,
+      "rgb_different_pixels": 0,
+      "previous_rgb_sha256": "249e5315da233c00178b2882695dd9ef89b71b48e544652fdfe6dd680966230e",
+      "new_rgb_sha256": "249e5315da233c00178b2882695dd9ef89b71b48e544652fdfe6dd680966230e",
+      "accepted_png_sha256": "28feba2bcbc6833ddbfb31d85d91a7f384feca9aafdf86f0c711c305f25487f4",
+      "native_boxes": {
+        "uhd-corner-left-1x.png": [
+          0,
+          63,
+          577,
+          276
+        ],
+        "uhd-corner-right-1x.png": [
+          3263,
+          63,
+          3840,
+          276
+        ],
+        "uhd-divider-1x.png": [
+          870,
+          188,
+          1038,
+          536
+        ]
+      },
+      "visible_flat": [
+        "Themes/undead/Ornaments/uhd/end_left.tga",
+        "Themes/undead/Ornaments/uhd/end_right.tga",
+        "Themes/undead/Ornaments/uhd/divider1_top.tga",
+        "Themes/undead/Ornaments/uhd/divider1_foot.tga",
+        "Themes/undead/Ornaments/uhd/divider2_top.tga",
+        "Themes/undead/Ornaments/uhd/divider2_foot.tga",
+        "Themes/undead/Ornaments/uhd/divider3_top.tga",
+        "Themes/undead/Ornaments/uhd/divider3_foot.tga",
+        "Themes/undead/Ornaments/uhd/divider4_top.tga",
+        "Themes/undead/Ornaments/uhd/divider4_foot.tga",
+        "Themes/undead/Ornaments/uhd/join_left.tga",
+        "Themes/undead/Ornaments/uhd/join_right.tga"
+      ],
+      "visible_above": [],
+      "registered_tgas": 34
+    },
+    "dwarf/fhd": {
+      "pixel_count": 660480,
+      "rgb_different_pixels": 0,
+      "previous_rgb_sha256": "a3afa6115bc8c8fa687bd1da65b274ee21e3f03c61213ec0c4045729b96e5a16",
+      "new_rgb_sha256": "a3afa6115bc8c8fa687bd1da65b274ee21e3f03c61213ec0c4045729b96e5a16",
+      "accepted_png_sha256": "b823921694188234fdc34ba7656ab72a8ca72875fbfff5d5b8fe841d2f704a43",
+      "native_boxes": {
+        "fhd-corner-left-1x.png": [
+          0,
+          48,
+          127,
+          160
+        ],
+        "fhd-corner-right-1x.png": [
+          1793,
+          48,
+          1920,
+          160
+        ],
+        "fhd-divider-1x.png": [
+          396,
+          114,
+          480,
+          338
+        ]
+      },
+      "visible_flat": [
+        "Themes/dwarf/Ornaments/fhd/end_left.tga",
+        "Themes/dwarf/Ornaments/fhd/end_right.tga",
+        "Themes/dwarf/Ornaments/fhd/divider1_top.tga",
+        "Themes/dwarf/Ornaments/fhd/divider1_foot.tga",
+        "Themes/dwarf/Ornaments/fhd/divider2_top.tga",
+        "Themes/dwarf/Ornaments/fhd/divider2_foot.tga",
+        "Themes/dwarf/Ornaments/fhd/divider3_top.tga",
+        "Themes/dwarf/Ornaments/fhd/divider3_foot.tga",
+        "Themes/dwarf/Ornaments/fhd/divider4_top.tga",
+        "Themes/dwarf/Ornaments/fhd/divider4_foot.tga"
+      ],
+      "visible_above": [],
+      "registered_tgas": 34
+    },
+    "dwarf/qhd": {
+      "pixel_count": 1018880,
+      "rgb_different_pixels": 0,
+      "previous_rgb_sha256": "ad84cdbb995caa28015a419d4914a81d20aa4673627cce54259bde3c1de89758",
+      "new_rgb_sha256": "ad84cdbb995caa28015a419d4914a81d20aa4673627cce54259bde3c1de89758",
+      "accepted_png_sha256": "ae59f525e1bb9bad35214a970f5343eebe4e637163f339e1c3fbf6457d3bedbc",
+      "native_boxes": {
+        "qhd-corner-left-1x.png": [
+          0,
+          52,
+          325,
+          192
+        ],
+        "qhd-corner-right-1x.png": [
+          2235,
+          52,
+          2560,
+          192
+        ],
+        "qhd-divider-1x.png": [
+          563,
+          132,
+          675,
+          392
+        ]
+      },
+      "visible_flat": [
+        "Themes/dwarf/Ornaments/qhd/end_left.tga",
+        "Themes/dwarf/Ornaments/qhd/end_right.tga",
+        "Themes/dwarf/Ornaments/qhd/divider1_top.tga",
+        "Themes/dwarf/Ornaments/qhd/divider1_foot.tga",
+        "Themes/dwarf/Ornaments/qhd/divider2_top.tga",
+        "Themes/dwarf/Ornaments/qhd/divider2_foot.tga",
+        "Themes/dwarf/Ornaments/qhd/divider3_top.tga",
+        "Themes/dwarf/Ornaments/qhd/divider3_foot.tga",
+        "Themes/dwarf/Ornaments/qhd/divider4_top.tga",
+        "Themes/dwarf/Ornaments/qhd/divider4_foot.tga",
+        "Themes/dwarf/Ornaments/qhd/join_left.tga",
+        "Themes/dwarf/Ornaments/qhd/join_right.tga"
+      ],
+      "visible_above": [],
+      "registered_tgas": 34
+    },
+    "dwarf/uhd": {
+      "pixel_count": 2088960,
+      "rgb_different_pixels": 0,
+      "previous_rgb_sha256": "4ead6e1c13e42ee80a8367c17d25fb63f79b0717cc0035fed88462f082998829",
+      "new_rgb_sha256": "4ead6e1c13e42ee80a8367c17d25fb63f79b0717cc0035fed88462f082998829",
+      "accepted_png_sha256": "15f8a05039eb84ffe46127a6e51903ab542ca67abe86774a849a9caa1de94a76",
+      "native_boxes": {
+        "uhd-corner-left-1x.png": [
+          0,
+          72,
+          577,
+          276
+        ],
+        "uhd-corner-right-1x.png": [
+          3263,
+          72,
+          3840,
+          276
+        ],
+        "uhd-divider-1x.png": [
+          870,
+          188,
+          1038,
+          536
+        ]
+      },
+      "visible_flat": [
+        "Themes/dwarf/Ornaments/uhd/end_left.tga",
+        "Themes/dwarf/Ornaments/uhd/end_right.tga",
+        "Themes/dwarf/Ornaments/uhd/divider1_top.tga",
+        "Themes/dwarf/Ornaments/uhd/divider1_foot.tga",
+        "Themes/dwarf/Ornaments/uhd/divider2_top.tga",
+        "Themes/dwarf/Ornaments/uhd/divider2_foot.tga",
+        "Themes/dwarf/Ornaments/uhd/divider3_top.tga",
+        "Themes/dwarf/Ornaments/uhd/divider3_foot.tga",
+        "Themes/dwarf/Ornaments/uhd/divider4_top.tga",
+        "Themes/dwarf/Ornaments/uhd/divider4_foot.tga",
+        "Themes/dwarf/Ornaments/uhd/join_left.tga",
+        "Themes/dwarf/Ornaments/uhd/join_right.tga"
+      ],
+      "visible_above": [],
+      "registered_tgas": 34
+    }
+  },
+  "source_registry_sha256": "1e0fe8a8e34dce8858b5397c9b9a77c8a190eab67078805590f791988922bf10",
+  "composition_sha256": "f81294f78b7f5c4a2f3d101a6586bdff76eb481b7f15eacbd9082100c702fadc",
+  "registry_revision": "d22f2344",
+  "baseline_note": "Before Jobs 1–3; art snapshot for each of the four accepted samples, production registry after the join-only cover rule."
+}

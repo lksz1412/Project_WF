@@ -1,0 +1,556 @@
+{
+  "tool": "ImageGen",
+  "revision": "R46",
+  "theme": "alliance",
+  "geometry": "9313a13a",
+  "concept": "477eb062",
+  "previous_product": "2f8ec068",
+  "geometry_reference": "References/codex-appearance/28-devil-structure/geometry.json",
+  "geometry_sha256": "dbfe69b9c7ff87c9ebf0554ed6c00bd4c1b1e99cff836ff1885c7319d6072245",
+  "geometry_sha256_basis": "Git blob at 9313a13a (LF line endings)",
+  "geometry_worktree_raw_sha256": "dcb09f0e1c7c64516e3f7630f77b4ce5a9e1be08f285103a635c04f2e27e44ac",
+  "geometry_worktree_line_endings": "CRLF",
+  "master_reference": "References/codex-appearance/22/racial-masters/alliance-whole.png",
+  "supplied_claude_copy": "D:/Projects/Project_WF/outputs/capital-hud-477-931/claude-images/concept-masters/alliance-whole.png",
+  "concept_sha256": "16caa59b2935adfa862a356a516cd1020516b6dde7bbba39d08d44808b971ee0",
+  "native_layout": "References/codex-appearance/29-theme-decoration/artwork/faction-redraw/alliance/native-layout.json",
+  "native_registration": "References/codex-appearance/29-theme-decoration/artwork/faction-redraw/alliance/native-registration.json",
+  "working_artboard": [
+    1536,
+    1024
+  ],
+  "method": "해상도마다 실제 테두리 두께로 단축바 하나와 하단 다섯 칸을 함께 그린다. 긴 직선의 길이만 제작판에서 줄인다. 구형의 픽셀이나 끝 윤곽은 제작 입력으로 가져오지 않는다. 첫 입력은 해당 해상도 규격 안내판과 Claude 사본의 전체 원화다. 보완할 때는 그 해상도에서 이번에 나온 전체 시안과 규격을 사용한다.",
+  "packing": "실제 원화의 원배율 정수 좌표로 모서리, 가로대, 기둥과 바닥띠를 추출한다. 반복되는 직선의 끝과 상태띠 명암 등 각 마감 연산은 해당 해상도 sources.json에 기록한다.",
+  "presets": {
+    "fhd": {
+      "exterior_mask": "fhd-exterior-matte.png",
+      "exterior_mask_sha256": "e410e5f40817b9ce64f1d136def4ed0ec2bcd83b8e90f29f91a698d61e452e56",
+      "paint": "References/codex-appearance/29-theme-decoration/artwork/faction-redraw/alliance/fhd-paint.png",
+      "generated_file": "exec-51309c05-185f-438f-beec-637e0e414997.png",
+      "generated_sha256": "8273e141e9e9cfdd8f5319f590285757093213988e33f86ec91b70ede8dee027",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "guide_sha256": "1b2dba1477393d2e8ebed3b7c03841fb8e03b649b64891106ee3989f9a314567",
+      "art_passes": [
+        {
+          "pass": 1,
+          "source_file": "exec-252e03e4-1861-4191-8b21-54c7dea64a1b.png",
+          "prompt": "Paint one complete, continuous World of Warcraft Alliance lower interface chassis. Production art, front orthographic, true alpha outside, 1536 × 1024 landscape. Reference 1 is a technical flat stencil in the actual final pixel pitch. Lock its canvas, margins, line positions and occupied rectangle. Paint over that composition in place. Reference 2 is our previously approved WHOLE Alliance master: use it like a restorer commissioned to forge another size of the very same frame. Preserve its distinctive physical character and material order while redesigning for this set of functional apertures. Don't transfer or distort sections of that image. It is a finish/model reference, not a layout reference. Use the entire empty space exactly like the first drawing; do not recenter or zoom to fill the canvas. No labels, no game icons, buttons, minimap, heraldic logos or text. No extra raised lobe, pet tray or secondary top opening.\n\nArtwork: a single understated, high-craft Stormwind silversmith's casting, richly modeled with a large convex pewter upper surface and a brushed charcoal front face. The silver reads as metal shaped by a hand, softly specular cool pewter with warm worn edges and fine unpatterned tooling. Carefully forged turnbacks, shadowed undercut, one slender aged-gold inner bead. Study the material order on the original across its entire center. The horizontal shelf beneath the upper blue opening is ONE sculpted architectural molding running the WHOLE WIDTH from the outer left wall all the way to the outer right. Under the button opening, the navy inner recess meets one thin old-gold liner; then the same silver shelf from its ends continues below as an uninterrupted clean convex face with one narrow natural highlight, rolls away into a single dark front apron, and finishes against the fine gilded upper bezel of the lower five openings. The entire shelf has volume, a smooth swelled body and a dark undercut. Do not create a separate stacked rail, a silver wedge sitting on a gold striped ladder, a vertical joint where a wing meets the live bar or a second border on the horizontal shelf. Include some natural iron casting grain in the close-up, but the middle of each long horizontal length must have stable coarseness and lighting with no eye-catching repeated glint, seams, bands or decoration.\n\nAt each end, the casting itself rolls up from the shallow sill into the side of the SINGLE blue action-button opening, making a rounded architectural cove then a short upright return. The original has three elegant, shallow, lanceolate leaves cut into the convex silver underside at the turn, not a separate ornament. Newly sculpt these exact three tapered silver leaves from scratch on each return: one shared root curls along the ledge; natural flesh at the tips, smooth convex ridge, varied length, undercut shadow, refined royal medieval silversmithing. Left tips point high/outside left toward one lower-right root, right group opposite. Keep the relief characteristic of the whole original. Preserve the native-scale cast leaf proportions and local radius; use the straight runs to absorb the width. At the distant screen ends the face rolls DOWN around the OUTER CHAT corner as in reference 2, not a square-cut rod lying on top of the rail.\n\nThe lower five internal bays are placeholders for working game widgets. Paint their interiors uniformly deep midnight blue, with only a restrained fine surface, surrounded by a narrow dark iron web and fine warm-gold interior trim. The narrow vertical separators meet the lower lip of the silver shelf through small sculpted inner corners; they must not look like thick bright flat metal bars nailed onto a crossbar. No studs, screws, rivets, pins, round fasteners, sockets, diamonds, bolts, badges, patterns, blue triangular insert, decoration in the central swath, or added window. Carry the same fine dark finishing and subtle steel bottom glint across the entire status band. All coordinates square to the canvas, no perspective or wrapping shadow outside the chassis. Genuine fully transparent exterior including the expanse above the top opening. Leave the dark blue temporary panels filled inside for registration. Paint the whole assembled frame, not cutout sprites floating separately.\n\nFHD. This drawing is the separately commissioned 1920×1080 native variant. Each end owns only 55 pixels width and 64 rise. Its cove and three genuine leaves are compact and naturally stockier, not a miniaturized panorama. Only two or three well-chosen highlights; the three leaves are small architectural relief, no blurred downsampling. Follow y416..476 for the action frame.\nPrecisely match this 1:1 registration. Outer chassis x=48 inclusive .. 1488 exclusive. Top frame bounds 103, 416, 1433, 476; its dark inner opening 109, 422, 1427, 470. The single convex shelf meets the lower deck at y480. Chat top inner edge y486, lower inner edge y666, divider CENTER columns 376, 706, 1014, 1160. Bottom status runs y672 .. 693. Keep all outer edges, especially x48 and x1487, at these native positions; emit one clean transparent product illustration.\n\nThis technical revision locks the main shelf thickness and contour in advance. The full central gold-to-gold interval must fit within 14 pixels (upper gold center y471, silver highlight y478, lower bay gold center y483–484, navy visible from y486). This is a delicate FHD 6-pixel rim. The left cast relief and right cast relief must each fit entirely within the native 55-pixel end at each outside edge with a short, rich cluster of original understated leaves that grows from the cove; the long single action opening is at x103..1433. Slim curved cast shelf of SILVER AND CHARCOAL unmistakably continuous between the two turns. Firm dark front bevel above the gold outline of the dark chat wells. Faint steel grain. Full-width darker charcoal status band from the stencil. No thick parallel horizontal silver pipes, straight black drop shadow, cut petals or exposed stems. All the leaves end naturally before the gold liner of the top opening. Strict straight orthographic technical sprite on transparency at these exact pixels. Do not enlarge the drawing in the surrounding transparent artboard.",
+          "transparent_background": true,
+          "generated_sha256": "aa36d8fccd837835910cf4661114188f4bb97cfc24e42e5cc69355b89c65c51e",
+          "reference_files": [
+            {
+              "role": "이번 해상도 규격",
+              "path": "References/codex-appearance/29-theme-decoration/artwork/faction-redraw/alliance/fhd-native-layout.png",
+              "sha256": "1b2dba1477393d2e8ebed3b7c03841fb8e03b649b64891106ee3989f9a314567"
+            },
+            {
+              "role": "477 전체 원화 Claude 사본",
+              "path": "D:/Projects/Project_WF/outputs/capital-hud-477-931/claude-images/concept-masters/alliance-whole.png",
+              "sha256": "16caa59b2935adfa862a356a516cd1020516b6dde7bbba39d08d44808b971ee0"
+            }
+          ]
+        },
+        {
+          "pass": 2,
+          "source_file": "exec-11ec9f77-1c00-4dd7-aaa3-e6554cb91cdd.png",
+          "prompt": "Edit the first full product illustration at the same 1536 x 1024 pixel registration. The second technical image is exact CAD geometry. It already shows the desired extremely slim sill and how high the lower windows begin. Preserve the overall canvas, bottom, top, scale, lighting and five navy wells. The single change is to RE-FORGE THE WHOLE HORIZONTAL SILL MUCH THINNER, drawing the lower windows TALLER at the top and the few silver leaves much smaller on the shallow bend. The metal between the deep blue of the upper opening and the lower openings in the middle currently has about 40 rows; the correct number is only 12. Take more than HALF of that vertical thickness away by moving the tops of all five lower blue windows vertically UP, while retaining the exact same bottom and top of the whole object. The upper gold bottom lip stays at y470 and the single lower-gold hairline goes at y481 in the middle. The previous opening tops of y510 are prohibited. It should look almost as thin as a ruled hairline, just one silvery ridge about 6 pixels in total with a very narrow dark undercut, small metal bevel and hairline of bronze. Draw the top of the five lower windows at that height throughout the WHOLE length, including the left and right outer frame and true upper corners of the four slender separator posts. The outside wings gradually rise already well above the hairline near the bent ends, allowing sculptural relief, but in the middle there is almost no space between lower and upper navy. Three very small slanting, integrated, pointed lance-leaves in the native external shoulder on each side (left cluster confined to x51..99), growing away from the curved vertical shoulder, the leaf root tapered and gone before x102. Dark shell, quiet pale silver wear, warm old-gold thin inner bead, deep midnight inside. Keep the original visual idea and spend the attention on native pixel execution; this is an asset pack commissioned to fit a precise software panel. Do not change the positional scale of the surrounding chassis. Exact widths and entire bottom location remain. Front orthographic. Authentic alpha around silhouette. No studs, fasteners, knobs, second upper opening or text. Finish the top five corners and surrounding complete object as a continuous new painting. No isotropic or asymmetric scaling of the prior painting.",
+          "transparent_background": true,
+          "generated_sha256": "6ffc480b2637abb13bea1a9b4ad7bcdb1baa97d0e5a484d0fb2b120b6ccf7d5d",
+          "reference_files": [
+            {
+              "role": "같은 해상도의 R46 직전 작화",
+              "path": "C:/Users/lksz1/.codex/generated_images/01a21a6a-c62a-7401-86ea-99d4fd890d3b/exec-252e03e4-1861-4191-8b21-54c7dea64a1b.png",
+              "sha256": "aa36d8fccd837835910cf4661114188f4bb97cfc24e42e5cc69355b89c65c51e"
+            },
+            {
+              "role": "이번 해상도 규격",
+              "path": "References/codex-appearance/29-theme-decoration/artwork/faction-redraw/alliance/fhd-native-layout.png",
+              "sha256": "1b2dba1477393d2e8ebed3b7c03841fb8e03b649b64891106ee3989f9a314567"
+            }
+          ]
+        },
+        {
+          "pass": 3,
+          "source_file": "exec-90727abd-b1f6-4238-b40f-2b2b3e3ba915.png",
+          "prompt": "Tightly local edit to the first actual finished videogame Alliance lower panel, at EXACTLY THE EXISTING native 1536×1024 canvas framing and position. A silversmith is re-cutting just two small groups of three slim silver relief leaves. The SECOND image is an accurately registered position diagram ONLY for the leaves of the first image; its cyan shapes mark the exact final occupied space, and the red safety lines mark the actual button frame wall. Do not render the diagram or overlay colors. Keep every other piece of the finished silver frame in place: unchanged y registration of the top and silver shelf/gold edges, matching divisions and blue wells, all light, fit and outer margins. The issue: currently the tail of the inmost leaf travels under the navy button opening, past the red wall, and would be cut square when mounted. Physically carve three new, narrower, slightly smaller raised pewter leaves further OUTBOARD on the same rounded face; the whole group including ALL tips and its tapered shared base must stop BEFORE the red wall with clearly plain uninterrupted silver between the last tip and the inner button wall. Carve within x55..91 on the left and x1445..1481 on the right. The left inner end vanishes at x90–91, certainly before x100. The right inner end vanishes at x1445 or later. Fit three short pointed silver embossed strokes with breathing room around each. Roots fade at y476–477 or higher. Paint away all traces of the previous more inward leaves and reconstruct the underlying rounded silver in those now bare positions. Place the three leaves as slim relief sunk into solid metal under the technical silhouette; preserve the native silhouette of the frame. The tiny engraved areas should look like the rest of the used nickel-silver and bronzed rim from the existing artwork. Leave the center shelf, its thin horizontal cross-section, depth of five lower wells and geometry of the single upper opening exactly unchanged. No changes to other frame details or additional ornaments. No letters, studs, symbols, ruler lines, outlines of selection, crop marks or ghost double leaves. Produce the full corrected original painting, not a zoom of the region. Truly clear outside alpha with no drop shadow. No rescaling of any existing pixels.",
+          "transparent_background": true,
+          "generated_sha256": "564d42e029d1df686b242e543cd33ccd560d105ddb87438d9fd74430bed83962",
+          "reference_files": [
+            {
+              "role": "같은 해상도의 R46 직전 작화",
+              "path": "C:/Users/lksz1/.codex/generated_images/01a21a6a-c62a-7401-86ea-99d4fd890d3b/exec-11ec9f77-1c00-4dd7-aaa3-e6554cb91cdd.png",
+              "sha256": "6ffc480b2637abb13bea1a9b4ad7bcdb1baa97d0e5a484d0fb2b120b6ccf7d5d"
+            },
+            {
+              "role": "새 작화의 잎 위치 안내",
+              "path": "D:/Projects/Project_WF/_local_only/rf27-r46/fhd-relief-boundary.png",
+              "sha256": "a230f64238963444afbcec64af569f1e0706cbd28c0564c763a05f2dc21a0139",
+              "repository_copy": "References/codex-appearance/29-theme-decoration/artwork/faction-redraw/alliance/fhd-relief-boundary.png"
+            }
+          ]
+        },
+        {
+          "pass": 4,
+          "source_file": "exec-51309c05-185f-438f-beec-637e0e414997.png",
+          "prompt": "Edit image 1 directly. It is the output canvas, same framing and exact geometry. Image 2 is an EXTREME CLOSEUP schematic of the left end, clarifying the location of the tiny carving with a long plain metal gap to the navy opening. The motif needs to change RADICALLY IN SIZE AND PLACEMENT. Erase the entire conspicuous current 65-pixel leaf carving at both outer upper corners, paint smooth silver across that area first. Now engrave a genuinely TINY triple sprig at the very far outside edge of the shelf in place of that old decoration. Make the NEW carving ONE THIRD of the length of the old one (only 18–23px wide and 7–9px high), next to the OUTERMOST WORLD SCREEN EDGE, with a large bare silver stretch between it and the vertical navy button frame above. The left motif should end well LEFT of the vertical line through the start of the action window, leaving at least its own width of bare metal in front of it. From left to right the order is outer corner, a cluster of three fine 19px silver oak/acanthus strokes at x53..76, then plain bare pewter at x79..103, and only after that the gold and navy button opening. At the right end do the same facing the other way. This is a miniature FHD variant for the real life 55-pixel shoulder. Do not reproduce the previous dominant raised, oversized long leaves. They are GONE. The new ones at each extreme end are tiny and secondary, the way three shallow hand-engraved details read on a stamped silver lip. All surrounding decoration, lighting and 6-pixel thicknesses, central horizontal gilt lines, lower five compartments, bottom rail are otherwise in the exact current position and material. No annotated guides, no text, no extra sockets or studs. Full 1536x1024 assembled object same as image 1 with transparent outer background.",
+          "transparent_background": true,
+          "generated_sha256": "8273e141e9e9cfdd8f5319f590285757093213988e33f86ec91b70ede8dee027",
+          "reference_files": [
+            {
+              "role": "같은 해상도의 R46 직전 작화",
+              "path": "C:/Users/lksz1/.codex/generated_images/01a21a6a-c62a-7401-86ea-99d4fd890d3b/exec-90727abd-b1f6-4238-b40f-2b2b3e3ba915.png",
+              "sha256": "564d42e029d1df686b242e543cd33ccd560d105ddb87438d9fd74430bed83962"
+            },
+            {
+              "role": "새 작화의 잎 위치 안내",
+              "path": "D:/Projects/Project_WF/_local_only/rf27-r46/fhd-relief-detail-guide.png",
+              "sha256": "bb2776a5cb4a9505a37849740f240bc136cd97d6138c8d4284e320827a1a9de2",
+              "repository_copy": "References/codex-appearance/29-theme-decoration/artwork/faction-redraw/alliance/fhd-relief-detail-guide.png"
+            }
+          ]
+        }
+      ]
+    },
+    "qhd": {
+      "exterior_mask": "qhd-exterior-matte.png",
+      "exterior_mask_sha256": "efe85f012e13726bccb25a05af8b086302cb06fd763ec1d1858103cfbaa98a7c",
+      "paint": "References/codex-appearance/29-theme-decoration/artwork/faction-redraw/alliance/qhd-paint.png",
+      "generated_file": "exec-34d48f39-1012-4aca-8086-59c5765bf055.png",
+      "generated_sha256": "031632cbe8f6b21774cae457b5de8784d48c05ecc3e705ae2cb629badc0db771",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "guide_sha256": "e83f433e6f75002e518c82507adcbba0e139998338870985921f18384289cec7",
+      "art_passes": [
+        {
+          "pass": 1,
+          "source_file": "exec-5ccc4b48-38fb-4e72-8c55-2df276cca03e.png",
+          "prompt": "Paint one complete, continuous World of Warcraft Alliance lower interface chassis. Production art, front orthographic, true alpha outside, 1536 × 1024 landscape. Reference 1 is a technical flat stencil in the actual final pixel pitch. Lock its canvas, margins, line positions and occupied rectangle. Paint over that composition in place. Reference 2 is our previously approved WHOLE Alliance master: use it like a restorer commissioned to forge another size of the very same frame. Preserve its distinctive physical character and material order while redesigning for this set of functional apertures. Don't transfer or distort sections of that image. It is a finish/model reference, not a layout reference. Use the entire empty space exactly like the first drawing; do not recenter or zoom to fill the canvas. No labels, no game icons, buttons, minimap, heraldic logos or text. No extra raised lobe, pet tray or secondary top opening.\n\nArtwork: a single understated, high-craft Stormwind silversmith's casting, richly modeled with a large convex pewter upper surface and a brushed charcoal front face. The silver reads as metal shaped by a hand, softly specular cool pewter with warm worn edges and fine unpatterned tooling. Carefully forged turnbacks, shadowed undercut, one slender aged-gold inner bead. Study the material order on the original across its entire center. The horizontal shelf beneath the upper blue opening is ONE sculpted architectural molding running the WHOLE WIDTH from the outer left wall all the way to the outer right. Under the button opening, the navy inner recess meets one thin old-gold liner; then the same silver shelf from its ends continues below as an uninterrupted clean convex face with one narrow natural highlight, rolls away into a single dark front apron, and finishes against the fine gilded upper bezel of the lower five openings. The entire shelf has volume, a smooth swelled body and a dark undercut. Do not create a separate stacked rail, a silver wedge sitting on a gold striped ladder, a vertical joint where a wing meets the live bar or a second border on the horizontal shelf. Include some natural iron casting grain in the close-up, but the middle of each long horizontal length must have stable coarseness and lighting with no eye-catching repeated glint, seams, bands or decoration.\n\nAt each end, the casting itself rolls up from the shallow sill into the side of the SINGLE blue action-button opening, making a rounded architectural cove then a short upright return. The original has three elegant, shallow, lanceolate leaves cut into the convex silver underside at the turn, not a separate ornament. Newly sculpt these exact three tapered silver leaves from scratch on each return: one shared root curls along the ledge; natural flesh at the tips, smooth convex ridge, varied length, undercut shadow, refined royal medieval silversmithing. Left tips point high/outside left toward one lower-right root, right group opposite. Keep the relief characteristic of the whole original. Preserve the native-scale cast leaf proportions and local radius; use the straight runs to absorb the width. At the distant screen ends the face rolls DOWN around the OUTER CHAT corner as in reference 2, not a square-cut rod lying on top of the rail.\n\nThe lower five internal bays are placeholders for working game widgets. Paint their interiors uniformly deep midnight blue, with only a restrained fine surface, surrounded by a narrow dark iron web and fine warm-gold interior trim. The narrow vertical separators meet the lower lip of the silver shelf through small sculpted inner corners; they must not look like thick bright flat metal bars nailed onto a crossbar. No studs, screws, rivets, pins, round fasteners, sockets, diamonds, bolts, badges, patterns, blue triangular insert, decoration in the central swath, or added window. Carry the same fine dark finishing and subtle steel bottom glint across the entire status band. All coordinates square to the canvas, no perspective or wrapping shadow outside the chassis. Genuine fully transparent exterior including the expanse above the top opening. Leave the dark blue temporary panels filled inside for registration. Paint the whole assembled frame, not cutout sprites floating separately.\n\nQHD. This drawing is the separately commissioned 2560×1440 native pixel version. Each end occupies 229 pixels, rise 76 pixels. Paint all features at that pitch: the local radius and leaf volume belong to this narrower shelf. Follow y404..476 for the action frame.\nPrecisely match this 1:1 registration. Outer chassis x=48 inclusive .. 1488 exclusive. Top frame bounds 277, 404, 1259, 476; its dark inner opening 285, 412, 1251, 468. The single convex shelf meets the lower deck at y480. Chat top inner edge y488, lower inner edge y696, divider CENTER columns 396, 745, 1013, 1140. Bottom status runs y704 .. 727. Keep all outer edges, especially x48 and x1487, at these native positions; emit one clean transparent product illustration.\n\nThis technical revision locks the main shelf thickness and contour in advance. The full central gold-to-gold interval must fit within 17 pixels (upper gold center y469, silver highlight y478, lower bay gold center y485–486, navy visible from y488). This is a delicate QHD 8-pixel rim. The left cast relief and right cast relief must each fit fully into its 229-pixel end, x48..277 and x1259..1488. Keep three leaves restrained and worked into the metal face, as in the whole master. Slim curved cast shelf of SILVER AND CHARCOAL unmistakably continuous between the two turns. Firm dark front bevel above the gold outline of the dark chat wells. Faint steel grain. Full-width darker charcoal status band from the stencil. No thick parallel horizontal silver pipes, straight black drop shadow, cut petals or exposed stems. All the leaves end naturally before the gold liner of the top opening. Strict straight orthographic technical sprite on transparency at these exact pixels. Do not enlarge the drawing in the surrounding transparent artboard.",
+          "transparent_background": true,
+          "generated_sha256": "7bd2bb969115216e628dbcf01893c04a3cc704e443f6347d579308c9398d9da7",
+          "reference_files": [
+            {
+              "role": "이번 해상도 규격",
+              "path": "References/codex-appearance/29-theme-decoration/artwork/faction-redraw/alliance/qhd-native-layout.png",
+              "sha256": "e83f433e6f75002e518c82507adcbba0e139998338870985921f18384289cec7"
+            },
+            {
+              "role": "477 전체 원화 Claude 사본",
+              "path": "D:/Projects/Project_WF/outputs/capital-hud-477-931/claude-images/concept-masters/alliance-whole.png",
+              "sha256": "16caa59b2935adfa862a356a516cd1020516b6dde7bbba39d08d44808b971ee0"
+            }
+          ]
+        },
+        {
+          "pass": 2,
+          "source_file": "exec-34d48f39-1012-4aca-8086-59c5765bf055.png",
+          "prompt": "Edit the first full product illustration at the same 1536 x 1024 pixel registration. The second technical image is exact CAD geometry. It already shows the desired extremely slim sill and how high the lower windows begin. Preserve the overall canvas, bottom, top, scale, lighting and five navy wells. The single change is to RE-FORGE THE WHOLE HORIZONTAL SILL MUCH THINNER, drawing the lower windows TALLER at the top and the few silver leaves much smaller on the shallow bend. The metal between the deep blue of the upper opening and the lower openings in the middle currently has about 36 rows; the correct number is only 15. Take more than HALF of that vertical thickness away by moving the tops of all five lower blue windows vertically UP, while retaining the exact same bottom and top of the whole object. The upper gold bottom lip stays at y470 and the single lower-gold hairline goes at y484 in the middle. The previous opening tops of y510 are prohibited. It should look almost as thin as a ruled hairline, just one silvery ridge about 8 pixels in total with a very narrow dark undercut, small metal bevel and hairline of bronze. Draw the top of the five lower windows at that height throughout the WHOLE length, including the left and right outer frame and true upper corners of the four slender separator posts. The outside wings gradually rise already well above the hairline near the bent ends, allowing sculptural relief, but in the middle there is almost no space between lower and upper navy. Three very small slanting, integrated, pointed lance-leaves in the native external shoulder on each side (left cluster confined to x140..270), growing away from the curved vertical shoulder, the leaf root tapered and gone before x275. Dark shell, quiet pale silver wear, warm old-gold thin inner bead, deep midnight inside. Keep the original visual idea and spend the attention on native pixel execution; this is an asset pack commissioned to fit a precise software panel. Do not change the positional scale of the surrounding chassis. Exact widths and entire bottom location remain. Front orthographic. Authentic alpha around silhouette. No studs, fasteners, knobs, second upper opening or text. Finish the top five corners and surrounding complete object as a continuous new painting. No isotropic or asymmetric scaling of the prior painting.",
+          "transparent_background": true,
+          "generated_sha256": "031632cbe8f6b21774cae457b5de8784d48c05ecc3e705ae2cb629badc0db771",
+          "reference_files": [
+            {
+              "role": "같은 해상도의 R46 직전 작화",
+              "path": "C:/Users/lksz1/.codex/generated_images/01a21a6a-c62a-7401-86ea-99d4fd890d3b/exec-5ccc4b48-38fb-4e72-8c55-2df276cca03e.png",
+              "sha256": "7bd2bb969115216e628dbcf01893c04a3cc704e443f6347d579308c9398d9da7"
+            },
+            {
+              "role": "이번 해상도 규격",
+              "path": "References/codex-appearance/29-theme-decoration/artwork/faction-redraw/alliance/qhd-native-layout.png",
+              "sha256": "e83f433e6f75002e518c82507adcbba0e139998338870985921f18384289cec7"
+            }
+          ]
+        }
+      ]
+    },
+    "uhd": {
+      "exterior_mask": null,
+      "exterior_mask_sha256": null,
+      "paint": "References/codex-appearance/29-theme-decoration/artwork/faction-redraw/alliance/uhd-paint.png",
+      "generated_file": "exec-8cd4c8a7-82a8-4bed-af36-9d437fc3e3a3.png",
+      "generated_sha256": "4ae73baaac7d751e481911042f36bb7bdfb4e4876703612d5177cffec07362b6",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "guide_sha256": "b5217db9847f048d6cd7f777e0346849ac6344ffaae095cce8d962cd71af71d7",
+      "art_passes": [
+        {
+          "pass": 1,
+          "source_file": "exec-6d4b3d68-0067-4b88-b065-b56e5ac528e3.png",
+          "prompt": "Paint one complete, continuous World of Warcraft Alliance lower interface chassis. Production art, front orthographic, true alpha outside, 1536 × 1024 landscape. Reference 1 is a technical flat stencil in the actual final pixel pitch. Lock its canvas, margins, line positions and occupied rectangle. Paint over that composition in place. Reference 2 is our previously approved WHOLE Alliance master: use it like a restorer commissioned to forge another size of the very same frame. Preserve its distinctive physical character and material order while redesigning for this set of functional apertures. Don't transfer or distort sections of that image. It is a finish/model reference, not a layout reference. Use the entire empty space exactly like the first drawing; do not recenter or zoom to fill the canvas. No labels, no game icons, buttons, minimap, heraldic logos or text. No extra raised lobe, pet tray or secondary top opening.\n\nArtwork: a single understated, high-craft Stormwind silversmith's casting, richly modeled with a large convex pewter upper surface and a brushed charcoal front face. The silver reads as metal shaped by a hand, softly specular cool pewter with warm worn edges and fine unpatterned tooling. Carefully forged turnbacks, shadowed undercut, one slender aged-gold inner bead. Study the material order on the original across its entire center. The horizontal shelf beneath the upper blue opening is ONE sculpted architectural molding running the WHOLE WIDTH from the outer left wall all the way to the outer right. Under the button opening, the navy inner recess meets one thin old-gold liner; then the same silver shelf from its ends continues below as an uninterrupted clean convex face with one narrow natural highlight, rolls away into a single dark front apron, and finishes against the fine gilded upper bezel of the lower five openings. The entire shelf has volume, a smooth swelled body and a dark undercut. Do not create a separate stacked rail, a silver wedge sitting on a gold striped ladder, a vertical joint where a wing meets the live bar or a second border on the horizontal shelf. Include some natural iron casting grain in the close-up, but the middle of each long horizontal length must have stable coarseness and lighting with no eye-catching repeated glint, seams, bands or decoration.\n\nAt each end, the casting itself rolls up from the shallow sill into the side of the SINGLE blue action-button opening, making a rounded architectural cove then a short upright return. The original has three elegant, shallow, lanceolate leaves cut into the convex silver underside at the turn, not a separate ornament. Newly sculpt these exact three tapered silver leaves from scratch on each return: one shared root curls along the ledge; natural flesh at the tips, smooth convex ridge, varied length, undercut shadow, refined royal medieval silversmithing. Left tips point high/outside left toward one lower-right root, right group opposite. Keep the relief characteristic of the whole original. Preserve the native-scale cast leaf proportions and local radius; use the straight runs to absorb the width. At the distant screen ends the face rolls DOWN around the OUTER CHAT corner as in reference 2, not a square-cut rod lying on top of the rail.\n\nThe lower five internal bays are placeholders for working game widgets. Paint their interiors uniformly deep midnight blue, with only a restrained fine surface, surrounded by a narrow dark iron web and fine warm-gold interior trim. The narrow vertical separators meet the lower lip of the silver shelf through small sculpted inner corners; they must not look like thick bright flat metal bars nailed onto a crossbar. No studs, screws, rivets, pins, round fasteners, sockets, diamonds, bolts, badges, patterns, blue triangular insert, decoration in the central swath, or added window. Carry the same fine dark finishing and subtle steel bottom glint across the entire status band. All coordinates square to the canvas, no perspective or wrapping shadow outside the chassis. Genuine fully transparent exterior including the expanse above the top opening. Leave the dark blue temporary panels filled inside for registration. Paint the whole assembled frame, not cutout sprites floating separately.\n\nUHD. At native 4K scale each end casting owns 433 pixels of the length and 108 pixels rise. The middle has been shortened ONLY in this artwork board by omitting plain straight runs. Long low shoulder, a localized rounded return and full relief, with light travelling across the silver ledge underneath the central navy window. Set the top of the middle window frame at y372 and its lower outside edge at y476.\nPrecisely match this 1:1 registration. Outer chassis x=48 inclusive .. 1488 exclusive. Top frame bounds 481, 372, 1055, 476; its dark inner opening 493, 384, 1043, 464. The single convex shelf meets the lower deck at y480. Chat top inner edge y492, lower inner edge y772, divider CENTER columns 406, 764, 1016, 1130. Bottom status runs y784 .. 811. Keep all outer edges, especially x48 and x1487, at these native positions; emit one clean transparent product illustration.",
+          "transparent_background": true,
+          "generated_sha256": "821173d3520c609c4bcaa459c2d342a621b12af9be687fbbc7f63ebe7195ed3e",
+          "reference_files": [
+            {
+              "role": "이번 해상도 규격",
+              "path": "References/codex-appearance/29-theme-decoration/artwork/faction-redraw/alliance/uhd-native-layout.png",
+              "sha256": "b5217db9847f048d6cd7f777e0346849ac6344ffaae095cce8d962cd71af71d7"
+            },
+            {
+              "role": "477 전체 원화 Claude 사본",
+              "path": "D:/Projects/Project_WF/outputs/capital-hud-477-931/claude-images/concept-masters/alliance-whole.png",
+              "sha256": "16caa59b2935adfa862a356a516cd1020516b6dde7bbba39d08d44808b971ee0"
+            }
+          ]
+        },
+        {
+          "pass": 2,
+          "source_file": "exec-5e50c97d-a6a2-4c57-98cc-47f6d0aa32f5.png",
+          "prompt": "Revise the first full Alliance chassis painting, still 1536x1024 transparent. It is the new continuous casting for a native HUD. The second image is the actual paint register. Style, five lower panels, one top panel, patinated satin-silver, original three-leaf relief and inward gold trim are right. The broad HORIZONTAL SILL is currently TOO THICK for the live button and chat slots. This is a physical re-cast of the shelf at a lower depth and smaller corner relief, not a transform, pasted detail or rescale of the picture. Repaint the shelf, lower-window upper edges, cove feet and the leaves as one continuous molding at the precise screen pitch. There is ample room inside each lower blue window: extend the top of each blue window upward, leaving all the bottom edges, panel widths, outermost chassis ends x45 and x1490, the upper frame top around y369-371, its blue opening, and bottom row y812 positioned as in the first illustration. Exterior transparent; don't zoom, center, stretch, add a cast shadow, trim the canvas, or add a socket or stud.\n\nSpecifically, at the middle (x700) in image 1 the upper gold thread is y466, the bright crease is y490, the lower gold thread at the top of chat is y508. These last two features must be REDRAWN SIGNIFICANTLY HIGHER. Upper window's bottom gold stays centered on y464 or 465. Put the crest of the silver convex reflection on y477. The dark turned-down front is y479..486. The top gold band of ALL FIVE lower navy panel windows must be centered on y489, not y508. At y494 there should already be NAVY CHAT WINDOW across the full width of each lower bay. The combined central trim, satin upper face, dark front and both hairlines occupy only ~27 pixels. The five chat bays grow taller as a result. On long horizontal lengths make ONE subtle and continuous reflection, one front roll, thin antique gold inside, and fine tool wear at native scale. No horizontal seam through the silver roll, stripe stack, strong white chrome or repeated bright spots.\n\nThe two corner leaf-relief groups and their roots must move WITH the shelf highlight, not get cut off: use the new shelf as their support, paint the three naturally tapered small leaves with tips at y451–456 and their root flowing into the new y476 crest. Bring the curved upper face down into that same folded lip all the way to where the live button housing begins. Make the outer corners sweep downward into the left and right chat walls. The unbroken silver mass reads across the whole object. The vertical dividers are a slim dark web between delicate internal warm-gold lines. Keep the silhouette and canvas register otherwise. Finished crisp game UI illustration of one complete cast object with exactly the first image's composition, transparent outside and deep blue within the six apertures.",
+          "transparent_background": true,
+          "generated_sha256": "3f88ec10f97e19f41c5036c28f2b30f75dd95efcbf9ecff174cbae916cfaf14e",
+          "reference_files": [
+            {
+              "role": "같은 해상도의 R46 직전 작화",
+              "path": "C:/Users/lksz1/.codex/generated_images/01a21a6a-c62a-7401-86ea-99d4fd890d3b/exec-6d4b3d68-0067-4b88-b065-b56e5ac528e3.png",
+              "sha256": "821173d3520c609c4bcaa459c2d342a621b12af9be687fbbc7f63ebe7195ed3e"
+            },
+            {
+              "role": "이번 해상도 규격",
+              "path": "References/codex-appearance/29-theme-decoration/artwork/faction-redraw/alliance/uhd-native-layout.png",
+              "sha256": "b5217db9847f048d6cd7f777e0346849ac6344ffaae095cce8d962cd71af71d7"
+            }
+          ]
+        },
+        {
+          "pass": 3,
+          "source_file": "exec-e225803b-7de9-446e-9410-02de7a06ec2f.png",
+          "prompt": "Refit the newly painted single Alliance casting to the supplied registered 1536×1024 stencil. Repaint its small horizontal molding beneath the upper window. Current two gilded inner rims are still 30 pixels apart at the middle. Make them visibly closer: keep the upper opening's lower gold hairline at y465, bring the top gold line of all lower bays up to y487 or earlier. NAVY of each lower bay must already be visible at y492. The central silver roll is an exceptionally lean UI molding, not an architectural mantelpiece: a six-to-eight-pixel-wide sweep of satin silver, a slender muted reflection at y476 followed by its four-to-five pixel charcoal front and one thin gold sill at y487. Leave the wide outside shoulders broad enough to receive their carving. Absolutely keep the metal chassis continuous all the way across; a single cast crescent of light travelling horizontally. Move the two clusters of three leaf carvings toward the steeply rising foot, closer to the central window, where the silver has enough actual depth for them. Carve them fully within the silver: no leaf tip crosses into the surrounding transparent sky. On the left their outside/high ends may begin near x398 rather than x340, their common low root turns into the sole shelf ridge near x472 and y476; on the right use the counterpart. The silver should rise smoothly but fairly steeply from the outer leaf to the upright opening, as in the original master. The leaves curve and taper in real relief, slight charcoal undercut, fine dark-silver texture. At the outermost ends, keep the rolled lip curving down into the outer chat wall.\n\nKeep the extents x45..1491, centered high frame top y369, inner button rectangle left near x490, right near x1044, four lower dividers at x404/765/1017/1130, and lower chat finishes and bottom at y812. Make the five dark blue lower openings taller at the top, including the gilded vertical stroke transitions below the new higher sill; draw them joined naturally. No bolts, rivets, studs, crest, type, extra slots, secondary upper tray or texture atlas cutaways. Output one finished detailed front-on product artwork in the same exact pixel registration with transparent exterior. Do not resize any previous art. Repaint the thinner molding and integral relief, make the warm-gold threads fine rather than chrome-bright.",
+          "transparent_background": true,
+          "generated_sha256": "bf098809840219c2eeb552b75a332992af86503d94fcc5594ecf5aefe5158fc6",
+          "reference_files": [
+            {
+              "role": "같은 해상도의 R46 직전 작화",
+              "path": "C:/Users/lksz1/.codex/generated_images/01a21a6a-c62a-7401-86ea-99d4fd890d3b/exec-5e50c97d-a6a2-4c57-98cc-47f6d0aa32f5.png",
+              "sha256": "3f88ec10f97e19f41c5036c28f2b30f75dd95efcbf9ecff174cbae916cfaf14e"
+            },
+            {
+              "role": "이번 해상도 규격",
+              "path": "References/codex-appearance/29-theme-decoration/artwork/faction-redraw/alliance/uhd-native-layout.png",
+              "sha256": "b5217db9847f048d6cd7f777e0346849ac6344ffaae095cce8d962cd71af71d7"
+            }
+          ]
+        },
+        {
+          "pass": 4,
+          "source_file": "exec-8cd4c8a7-82a8-4bed-af36-9d437fc3e3a3.png",
+          "prompt": "Tightly local edit to the first actual finished videogame Alliance lower panel, at EXACTLY THE EXISTING native 1536×1024 canvas framing and position. A silversmith is re-cutting just two small groups of three slim silver relief leaves. The SECOND image is an accurately registered position diagram ONLY for the leaves of the first image; its cyan shapes mark the exact final occupied space, and the red safety lines mark the actual button frame wall. Do not render the diagram or overlay colors. Keep every other piece of the finished silver frame in place: unchanged y registration of the top and silver shelf/gold edges, matching divisions and blue wells, all light, fit and outer margins. The issue: currently the tail of the inmost leaf travels under the navy button opening, past the red wall, and would be cut square when mounted. Physically carve three new, narrower, slightly smaller raised pewter leaves further OUTBOARD on the same rounded face; the whole group including ALL tips and its tapered shared base must stop BEFORE the red wall with clearly plain uninterrupted silver between the last tip and the inner button wall. Move the left carving about 35 physical pixels LEFT so its final last tip ends at x445–450 rather than x490. Move the right group symmetrically RIGHT and stop at x1086–1091. The mostly horizontal left bases follow the face near y474–476, never lower than y477. Paint away all traces of the previous more inward leaves and reconstruct the underlying rounded silver in those now bare positions. Place the three leaves as slim relief sunk into solid metal under the technical silhouette; preserve the native silhouette of the frame. The tiny engraved areas should look like the rest of the used nickel-silver and bronzed rim from the existing artwork. Leave the center shelf, its thin horizontal cross-section, depth of five lower wells and geometry of the single upper opening exactly unchanged. No changes to other frame details or additional ornaments. No letters, studs, symbols, ruler lines, outlines of selection, crop marks or ghost double leaves. Produce the full corrected original painting, not a zoom of the region. Truly clear outside alpha with no drop shadow. No rescaling of any existing pixels.",
+          "transparent_background": true,
+          "generated_sha256": "4ae73baaac7d751e481911042f36bb7bdfb4e4876703612d5177cffec07362b6",
+          "reference_files": [
+            {
+              "role": "같은 해상도의 R46 직전 작화",
+              "path": "C:/Users/lksz1/.codex/generated_images/01a21a6a-c62a-7401-86ea-99d4fd890d3b/exec-e225803b-7de9-446e-9410-02de7a06ec2f.png",
+              "sha256": "bf098809840219c2eeb552b75a332992af86503d94fcc5594ecf5aefe5158fc6"
+            },
+            {
+              "role": "새 작화의 잎 위치 안내",
+              "path": "D:/Projects/Project_WF/_local_only/rf27-r46/uhd-relief-boundary.png",
+              "sha256": "9a07d916d85ca265a2f0860bbf7560a14a68bcddc910467277bdd1adb648a1ac",
+              "repository_copy": "References/codex-appearance/29-theme-decoration/artwork/faction-redraw/alliance/uhd-relief-boundary.png"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "active_set": "R329",
+  "review-round-1": {
+    "method": "ImageGen sketch-to-render, one original transparent atlas per preset",
+    "geometry_revision": "9313a13a",
+    "layout_manifest": "../../../geometry.json",
+    "presets": {
+      "fhd": {
+        "preset": "fhd",
+        "tool": "ImageGen",
+        "method": "sketch-to-render",
+        "prompt": "Use case: sketch-to-render. Create a production quality FHD alliance game HUD sprite sheet on transparent alpha. Image 1 is the precise grayscale GEOMETRY GUIDE, preserving the registration, scale and silhouettes of each island, including square inner contact faces. Image 2 is the original approved silver Alliance artwork (surface finish and leaves), image 3 the appearance at native size. Paint only the two new shoulders. UPPER ROW is the LEFT shoulder: the tall vertical square contact face is at its far RIGHT, low terminal at LEFT. SECOND ROW is the RIGHT shoulder: high square contact at its far LEFT, low terminal at far RIGHT. Keep both within their separate rows, plus clear horizontal gutters. Two original, individually painted objects. Width55 height64, compact and tall; the focal material must read in the small game sprite. Orthographic, flat front elevation, physical material relief and aged surface, no perspective, ink outlines, UI mockup frame, typography, external shadows or background. Keep all black/dark guide ground fully TRANSPARENT RGBA. No other objects. \n\nPreserve the design of the approved Alliance reference exactly. The only painted revision is a higher sculptural silver shoulder with three slender leaves at the bend, the same dark underside and delicate gold pinstripe. The LEFT shoulder is the broad noble silver PLATE ALONE with three leaves, absolutely NO sword, hilt or weapon on it. The RIGHT shoulder only includes ONE ornate Stormwind king's straight long double-edged sword resting on its silver plate: slim cool bright silver steel with a fuller, fine restrained gold etched motif, swept gold winged crossguard, deep navy leather grip, small gold orb pommel. Right hilt high on its INNER LEFT side at the action-bar socket, long blade directed towards the outer RIGHT end along the chat top. It lies almost horizontally, integrated with the shoulder. Asymmetric composition essential. A broad rise should already be visible before the inner socket so the visible section inside the shipped box measures near 60 native UHD px. Do not add a crest or stud. Existing chat gold edges, status tone and all other approved art remain as reference.\n\nOnly these TWO shoulder parts. Keep the TOP-ROW silver plate (the game's left side) completely free of a weapon; the sword is on the right gameplay shoulder / BOTTOM ROW only. Never use art from another resolution.",
+        "transparent_background": true,
+        "referenced_image_paths": [
+          "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/artwork/faction-redraw/alliance/round1-fhd-shoulders-guide.png",
+          "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/artwork/faction-redraw/alliance/fhd-paint.png",
+          "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/faction-redraw/alliance/uhd-gameplay-left-1x.png"
+        ],
+        "generated_file": "exec-400a137e-4f36-429f-a463-3c6392cd1ad6.png",
+        "paint": "round1-fhd-paint.png",
+        "sha256": "a3a17b8db182faab598c713592139b18d314a32c91726225ea33b5d338495e34",
+        "reference_sha256": [
+          "e398f7d2e3f5bececc7f3da82428f402fcffd92c4e01814d8998e011d02ce772",
+          "8273e141e9e9cfdd8f5319f590285757093213988e33f86ec91b70ede8dee027",
+          "8ac7e720b893d1ea0f6272331cbfa6f809ef63a85f3cf28a6cfdbf0bbbfec9e2"
+        ],
+        "separate_shoulder_painting": {
+          "preset": "fhd-shoulders",
+          "tool": "ImageGen",
+          "method": "sketch-to-render",
+          "prompt": "Sketch-to-render INPAINT. Precisely replace EVERY mid-grey pixel in reference 1 with painted silver Alliance metal and KEEP THE SILHOUETTE. Replace all dark gray areas with transparent alpha. Two independent parts stacked, one per row. Do not reinterpret their proportions. Build the plate right up to the stencil outline for 100% of its area, including its central body. GOLD PINSTRIPE along the lower rim; worn softly polished silver, dark lower bevel, the three SMALL sculpted leaves together at the bend. The second reference is a macro of the approved material and workmanship, only. Top row is the left hand plate: silver plate and three leaves only. Bottom row is the right hand plate: also three leaves. On THIS ROW ONLY paint a Stormwind king's straight silver double-edged sword with a narrow fuller and thin gold etching, wing-shaped gold crossguard, navy leather hilt and bead pommel. Pommel and hilt high at inner LEFT, blade integral and slanting lower along the plate toward outer RIGHT edge. No frame, slot, hollow socket, rectangle, or unused bar. Socket face is a straight, completely SOLID cut filled in silver metal and vertically flush up from baseline. SQUAT AND STEEP: overall width 55 x height 34. Each near 1.62 times wider than tall; DO NOT draw a long thin blade. Give the lower shoulder a compact sword pointing diagonally downward along it. This is a FHD native fit on its own original painting. The finished result is solid 3D silver relief with steel grain, worn edges and softly shaded leaves, suited to an in-game HUD. No typography. Keep two rows registered to the guide and true transparent gutters.",
+          "transparent_background": true,
+          "referenced_image_paths": [
+            "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/artwork/faction-redraw/alliance/round1-fhd-60px-guide.png",
+            "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/artwork/faction-redraw/alliance/round1-silver-leaf-material.png"
+          ],
+          "generated_file": "exec-f7d3bd19-79e5-4e66-bdba-e8d1607acb7a.png",
+          "paint": "round1-fhd-shoulders.png",
+          "sha256": "421315b5795d34f1d261ca40d48ce5c75fada51bd45806e9f43a4ca572b257e4",
+          "reference_sha256": [
+            "be68bbc03e57ba041451b327fddc63bb929b9423fadfbb036c6db6a7af7588ab",
+            "32e3ce7d87735f9ea96a321325678f151576796b99bfea1d2f0f87481c958960"
+          ]
+        }
+      },
+      "qhd": {
+        "preset": "qhd",
+        "tool": "ImageGen",
+        "method": "sketch-to-render",
+        "prompt": "Use case: sketch-to-render. Create a production quality QHD alliance game HUD sprite sheet on transparent alpha. Image 1 is the precise grayscale GEOMETRY GUIDE, preserving the registration, scale and silhouettes of each island, including square inner contact faces. Image 2 is the original approved silver Alliance artwork (surface finish and leaves), image 3 the appearance at native size. Paint only the two new shoulders. UPPER ROW is the LEFT shoulder: the tall vertical square contact face is at its far RIGHT, low terminal at LEFT. SECOND ROW is the RIGHT shoulder: high square contact at its far LEFT, low terminal at far RIGHT. Keep both within their separate rows, plus clear horizontal gutters. Two original, individually painted objects. Width229 height76; wide low physical objects. Orthographic, flat front elevation, physical material relief and aged surface, no perspective, ink outlines, UI mockup frame, typography, external shadows or background. Keep all black/dark guide ground fully TRANSPARENT RGBA. No other objects. \n\nPreserve the design of the approved Alliance reference exactly. The only painted revision is a higher sculptural silver shoulder with three slender leaves at the bend, the same dark underside and delicate gold pinstripe. The LEFT shoulder is the broad noble silver PLATE ALONE with three leaves, absolutely NO sword, hilt or weapon on it. The RIGHT shoulder only includes ONE ornate Stormwind king's straight long double-edged sword resting on its silver plate: slim cool bright silver steel with a fuller, fine restrained gold etched motif, swept gold winged crossguard, deep navy leather grip, small gold orb pommel. Right hilt high on its INNER LEFT side at the action-bar socket, long blade directed towards the outer RIGHT end along the chat top. It lies almost horizontally, integrated with the shoulder. Asymmetric composition essential. A broad rise should already be visible before the inner socket so the visible section inside the shipped box measures near 60 native UHD px. Do not add a crest or stud. Existing chat gold edges, status tone and all other approved art remain as reference.\n\nOnly these TWO shoulder parts. Keep the TOP-ROW silver plate (the game's left side) completely free of a weapon; the sword is on the right gameplay shoulder / BOTTOM ROW only. Never use art from another resolution.",
+        "transparent_background": true,
+        "referenced_image_paths": [
+          "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/artwork/faction-redraw/alliance/round1-qhd-shoulders-guide.png",
+          "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/artwork/faction-redraw/alliance/qhd-paint.png",
+          "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/faction-redraw/alliance/uhd-gameplay-left-1x.png"
+        ],
+        "generated_file": "exec-179e3fab-ed0e-41f9-a9ca-d013e3b44eb9.png",
+        "paint": "round1-qhd-paint.png",
+        "sha256": "157f7d7afbd2c799311e50208976b0be74b6a0c813c651dcffdd5d7f1427856c",
+        "reference_sha256": [
+          "209127f2163b730388751680cdf11f956c7d9fc2e8ddad60a66ea7d438e7c683",
+          "031632cbe8f6b21774cae457b5de8784d48c05ecc3e705ae2cb629badc0db771",
+          "8ac7e720b893d1ea0f6272331cbfa6f809ef63a85f3cf28a6cfdbf0bbbfec9e2"
+        ],
+        "separate_shoulder_painting": {
+          "preset": "qhd-shoulders",
+          "tool": "ImageGen",
+          "method": "sketch-to-render",
+          "prompt": "Sketch-to-render INPAINT. Precisely replace EVERY mid-grey pixel in reference 1 with painted silver Alliance metal and KEEP THE SILHOUETTE. Replace all dark gray areas with transparent alpha. Two independent parts stacked, one per row. Do not reinterpret their proportions. Build the plate right up to the stencil outline for 100% of its area, including its central body. GOLD PINSTRIPE along the lower rim; worn softly polished silver, dark lower bevel, the three SMALL sculpted leaves together at the bend. The second reference is a macro of the approved material and workmanship, only. Top row is the left hand plate: silver plate and three leaves only. Bottom row is the right hand plate: also three leaves. On THIS ROW ONLY paint a Stormwind king's straight silver double-edged sword with a narrow fuller and thin gold etching, wing-shaped gold crossguard, navy leather hilt and bead pommel. Pommel and hilt high at inner LEFT, blade integral and slanting lower along the plate toward outer RIGHT edge. No frame, slot, hollow socket, rectangle, or unused bar. Socket face is a straight, completely SOLID cut filled in silver metal and vertically flush up from baseline. WIDE and TALL: basic ratio approximately 5.2:1 per plate, so about 44 native pixels high at the socket. This is a QHD native fit on its own original painting. The finished result is solid 3D silver relief with steel grain, worn edges and softly shaded leaves, suited to an in-game HUD. No typography. Keep two rows registered to the guide and true transparent gutters.",
+          "transparent_background": true,
+          "referenced_image_paths": [
+            "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/artwork/faction-redraw/alliance/round1-qhd-60px-guide.png",
+            "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/artwork/faction-redraw/alliance/round1-silver-leaf-material.png"
+          ],
+          "generated_file": "exec-fe057e67-f98b-41f4-82bc-57cf3a65da5c.png",
+          "paint": "round1-qhd-shoulders.png",
+          "sha256": "406bcaa27354d353703cdaca9605384c98b2e4d3038174d2d2fcf7b1617b402f",
+          "reference_sha256": [
+            "30e71890577bf21fed2d18cf9bed290f9d9c6980dd74a6cb2ce931918f8a8cc2",
+            "32e3ce7d87735f9ea96a321325678f151576796b99bfea1d2f0f87481c958960"
+          ]
+        }
+      },
+      "uhd": {
+        "preset": "uhd",
+        "tool": "ImageGen",
+        "method": "sketch-to-render",
+        "prompt": "Use case: sketch-to-render. Create a production quality UHD alliance game HUD sprite sheet on transparent alpha. Image 1 is the precise grayscale GEOMETRY GUIDE, preserving the registration, scale and silhouettes of each island, including square inner contact faces. Image 2 is the original approved silver Alliance artwork (surface finish and leaves), image 3 the appearance at native size. Paint only the two new shoulders. UPPER ROW is the LEFT shoulder: the tall vertical square contact face is at its far RIGHT, low terminal at LEFT. SECOND ROW is the RIGHT shoulder: high square contact at its far LEFT, low terminal at far RIGHT. Keep both within their separate rows, plus clear horizontal gutters. Two original, individually painted objects. Native width433 height108; wide, shallow, with the LAST outside curve at the tip. Orthographic, flat front elevation, physical material relief and aged surface, no perspective, ink outlines, UI mockup frame, typography, external shadows or background. Keep all black/dark guide ground fully TRANSPARENT RGBA. No other objects. \n\nPreserve the design of the approved Alliance reference exactly. The only painted revision is a higher sculptural silver shoulder with three slender leaves at the bend, the same dark underside and delicate gold pinstripe. The LEFT shoulder is the broad noble silver PLATE ALONE with three leaves, absolutely NO sword, hilt or weapon on it. The RIGHT shoulder only includes ONE ornate Stormwind king's straight long double-edged sword resting on its silver plate: slim cool bright silver steel with a fuller, fine restrained gold etched motif, swept gold winged crossguard, deep navy leather grip, small gold orb pommel. Right hilt high on its INNER LEFT side at the action-bar socket, long blade directed towards the outer RIGHT end along the chat top. It lies almost horizontally, integrated with the shoulder. Asymmetric composition essential. A broad rise should already be visible before the inner socket so the visible section inside the shipped box measures near 60 native UHD px. Do not add a crest or stud. Existing chat gold edges, status tone and all other approved art remain as reference.\n\nOnly these TWO shoulder parts. Keep the TOP-ROW silver plate (the game's left side) completely free of a weapon; the sword is on the right gameplay shoulder / BOTTOM ROW only. Never use art from another resolution.",
+        "transparent_background": true,
+        "referenced_image_paths": [
+          "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/artwork/faction-redraw/alliance/round1-uhd-shoulders-guide.png",
+          "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/artwork/faction-redraw/alliance/uhd-paint.png",
+          "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/faction-redraw/alliance/uhd-gameplay-left-1x.png"
+        ],
+        "generated_file": "exec-d953fb2c-5628-41c3-a45c-f49d89b18799.png",
+        "paint": "round1-uhd-paint.png",
+        "sha256": "41ef7e60dba644f0cab683c510bcd426bf8f07ed3b67395daa603b13f2c7a112",
+        "reference_sha256": [
+          "29758e1bf55abb5ea127d530e80b8113ff3a76ba3040f518e70e516355b538df",
+          "4ae73baaac7d751e481911042f36bb7bdfb4e4876703612d5177cffec07362b6",
+          "8ac7e720b893d1ea0f6272331cbfa6f809ef63a85f3cf28a6cfdbf0bbbfec9e2"
+        ],
+        "separate_shoulder_painting": {
+          "preset": "uhd-shoulders",
+          "tool": "ImageGen",
+          "method": "sketch-to-render",
+          "prompt": "Sketch-to-render INPAINT. Precisely replace EVERY mid-grey pixel in reference 1 with painted silver Alliance metal and KEEP THE SILHOUETTE. Replace all dark gray areas with transparent alpha. Two independent parts stacked, one per row. Do not reinterpret their proportions. Build the plate right up to the stencil outline for 100% of its area, including its central body. GOLD PINSTRIPE along the lower rim; worn softly polished silver, dark lower bevel, the three SMALL sculpted leaves together at the bend. The second reference is a macro of the approved material and workmanship, only. Top row is the left hand plate: silver plate and three leaves only. Bottom row is the right hand plate: also three leaves. On THIS ROW ONLY paint a Stormwind king's straight silver double-edged sword with a narrow fuller and thin gold etching, wing-shaped gold crossguard, navy leather hilt and bead pommel. Pommel and hilt high at inner LEFT, blade integral and slanting lower along the plate toward outer RIGHT edge. No frame, slot, hollow socket, rectangle, or unused bar. Socket face is a straight, completely SOLID cut filled in silver metal and vertically flush up from baseline. WIDE WITH AN EARLY RISE: start lifting already one-quarter in, around 75% of full height at 70% width. Outer 3/4 alone must contain a rise of around 60 pixels in a 433-wide native sprite, with a broad convex backplate and an 72px high butt. The finished silhouette is 5:1 overall per row. This is a UHD native fit on its own original painting. The finished result is solid 3D silver relief with steel grain, worn edges and softly shaded leaves, suited to an in-game HUD. No typography. Keep two rows registered to the guide and true transparent gutters.",
+          "transparent_background": true,
+          "referenced_image_paths": [
+            "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/artwork/faction-redraw/alliance/round1-uhd-60px-guide.png",
+            "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/artwork/faction-redraw/alliance/round1-silver-leaf-material.png"
+          ],
+          "generated_file": "exec-713c3fc3-5144-44bc-8750-c9737752cad5.png",
+          "paint": "round1-uhd-shoulders.png",
+          "sha256": "81f4fd2e199e64d4ac293706312882ecee7f62f3193a168ce46be8821f140a58",
+          "reference_sha256": [
+            "433b2ffeda9eb1951d14c6dc736cd862d6441164e58e71c8649f3b553712e190",
+            "32e3ce7d87735f9ea96a321325678f151576796b99bfea1d2f0f87481c958960"
+          ]
+        }
+      }
+    }
+  },
+  "review-round-2": {
+    "method": "ImageGen sketch-to-render for bare plates, banner and material surfaces at each preset. Captured weapon RGBA comes directly from the specified models; see Codex/weapons/registration.json and the native placement proof.",
+    "geometry_revision": "9313a13a",
+    "layout_manifest": "../../../geometry.json",
+    "presets": {
+      "fhd": {
+        "preset": "fhd",
+        "tool": "ImageGen",
+        "method": "sketch-to-render",
+        "prompt": "A production Warcraft bottom-HUD texture atlas for the FHD native layout. Sketch-to-render precisely over the three separate opaque grey stencil islands in reference 1. Their original pixel contours, aspect ratios, positions and valuable transparent breathing room are essential. Paint every grey pixel; transparent ground in between. Top row is the left shoulder BASE with tallest vertical butt on the RIGHT, middle row the right shoulder base with butt on LEFT, bottom is one low straight material rail. Lay the two shoulder bases exactly on each flat bottom, independent, front-on orthographic. These are mounted plate materials ONLY. The weapons are separate photographed assets and must be absent here. No illustration beyond these three islands, no HUD mock-up, words, action buttons, gradients on background, typography or decorative border around the canvas. Finish the existing Stormwind Alliance plates following the silver material swatch, three distinct overlapping elongated silver LEAVES with a restrained warm gold chased border, cold hand-brushed plate layers and refined shadow. Preserve the understated old look, no blade, hilt, sword, crossguard or banner. Continuous slim silver/gold rail in bottom row. Paint the tall vertical abutments to their full guide height, using broad shapes with deeply shaded overlap and bright thin silver edge. Restrict the FHD compact sprites to the unusually upright footprint shown. At QHD and UHD keep a tall broad top shoulder shelf over the last 35% beside each socket so it is equally tall at the boundary between the official shoulder and the connecting seam. Match the material reference's narrow bright silver line along a cool darker silver plate and its curved ivy leaf form.",
+        "transparent_background": true,
+        "referenced_image_paths": [
+          "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/artwork/faction-redraw/alliance/round2-fhd-base-guide.png",
+          "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/artwork/faction-redraw/alliance/round1-silver-leaf-material.png"
+        ],
+        "generated_file": "exec-5799563f-823e-4105-966b-45917aeeb649.png",
+        "paint": "round2-fhd-paint.png",
+        "sha256": "385dda1154d99ce44438dbc5d17a18623bdcc931464c0cf036b1529823a8f506",
+        "reference_sha256": [
+          "e0ee792647abbf173646df7e8af619a1eef02efa1f9637eda732e0731fe44176",
+          "32e3ce7d87735f9ea96a321325678f151576796b99bfea1d2f0f87481c958960"
+        ]
+      },
+      "qhd": {
+        "preset": "qhd",
+        "tool": "ImageGen",
+        "method": "sketch-to-render",
+        "prompt": "A production Warcraft bottom-HUD texture atlas for the QHD native layout. Sketch-to-render precisely over the three separate opaque grey stencil islands in reference 1. Their original pixel contours, aspect ratios, positions and valuable transparent breathing room are essential. Paint every grey pixel; transparent ground in between. Top row is the left shoulder BASE with tallest vertical butt on the RIGHT, middle row the right shoulder base with butt on LEFT, bottom is one low straight material rail. Lay the two shoulder bases exactly on each flat bottom, independent, front-on orthographic. These are mounted plate materials ONLY. The weapons are separate photographed assets and must be absent here. No illustration beyond these three islands, no HUD mock-up, words, action buttons, gradients on background, typography or decorative border around the canvas. Finish the existing Stormwind Alliance plates following the silver material swatch, three distinct overlapping elongated silver LEAVES with a restrained warm gold chased border, cold hand-brushed plate layers and refined shadow. Preserve the understated old look, no blade, hilt, sword, crossguard or banner. Continuous slim silver/gold rail in bottom row. Paint the tall vertical abutments to their full guide height, using broad shapes with deeply shaded overlap and bright thin silver edge. Restrict the FHD compact sprites to the unusually upright footprint shown. At QHD and UHD keep a tall broad top shoulder shelf over the last 35% beside each socket so it is equally tall at the boundary between the official shoulder and the connecting seam. Match the material reference's narrow bright silver line along a cool darker silver plate and its curved ivy leaf form.",
+        "transparent_background": true,
+        "referenced_image_paths": [
+          "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/artwork/faction-redraw/alliance/round2-qhd-base-guide.png",
+          "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/artwork/faction-redraw/alliance/round1-silver-leaf-material.png"
+        ],
+        "generated_file": "exec-24a54a00-6a38-4f8b-b58c-230ef2314026.png",
+        "paint": "round2-qhd-paint.png",
+        "sha256": "c42d07ad69eee92efac3c43f6e6cacbae9d2e4b4d054bea1a1ee5cab1537f0b5",
+        "reference_sha256": [
+          "7e2cc981943354c0b6eb3128956bc34682ac941d9e85932a206cf1e6f3615486",
+          "32e3ce7d87735f9ea96a321325678f151576796b99bfea1d2f0f87481c958960"
+        ]
+      },
+      "uhd": {
+        "preset": "uhd",
+        "tool": "ImageGen",
+        "method": "sketch-to-render",
+        "prompt": "A production Warcraft bottom-HUD texture atlas for the UHD native layout. Sketch-to-render precisely over the three separate opaque grey stencil islands in reference 1. Their original pixel contours, aspect ratios, positions and valuable transparent breathing room are essential. Paint every grey pixel; transparent ground in between. Top row is the left shoulder BASE with tallest vertical butt on the RIGHT, middle row the right shoulder base with butt on LEFT, bottom is one low straight material rail. Lay the two shoulder bases exactly on each flat bottom, independent, front-on orthographic. These are mounted plate materials ONLY. The weapons are separate photographed assets and must be absent here. No illustration beyond these three islands, no HUD mock-up, words, action buttons, gradients on background, typography or decorative border around the canvas. Finish the existing Stormwind Alliance plates following the silver material swatch, three distinct overlapping elongated silver LEAVES with a restrained warm gold chased border, cold hand-brushed plate layers and refined shadow. Preserve the understated old look, no blade, hilt, sword, crossguard or banner. Continuous slim silver/gold rail in bottom row. Paint the tall vertical abutments to their full guide height, using broad shapes with deeply shaded overlap and bright thin silver edge. Restrict the FHD compact sprites to the unusually upright footprint shown. At QHD and UHD keep a tall broad top shoulder shelf over the last 35% beside each socket so it is equally tall at the boundary between the official shoulder and the connecting seam. Match the material reference's narrow bright silver line along a cool darker silver plate and its curved ivy leaf form.",
+        "transparent_background": true,
+        "referenced_image_paths": [
+          "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/artwork/faction-redraw/alliance/round2-uhd-base-guide.png",
+          "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/artwork/faction-redraw/alliance/round1-silver-leaf-material.png"
+        ],
+        "generated_file": "exec-898d4c8e-93e3-42d6-a0da-ce70322d3e97.png",
+        "paint": "round2-uhd-paint.png",
+        "sha256": "a2ac54594ad82cd7a749c2b81bcabae23dd0cbd890674fb3d8115c596fef9112",
+        "reference_sha256": [
+          "46b18ea1e59fcd7eada27793292bc5d1332ad0b23e4ffa028684b3d323facf67",
+          "32e3ce7d87735f9ea96a321325678f151576796b99bfea1d2f0f87481c958960"
+        ]
+      }
+    },
+    "weapon_sources": "../../../Codex/weapons/registration.json"
+  },
+  "r292-capture-placement": {
+    "weapon_generation": false,
+    "cutouts": "../../../Codex/weapons/registration.json",
+    "transforms": {
+      "shalamayne": {
+        "left": "upper mirrored left-right",
+        "right": "lower flipped top-bottom"
+      }
+    },
+    "artwork": "Same-preset ImageGen material and round-2 shoulder paintings listed above",
+    "placement_record": "../../../faction-redraw/alliance/round2-sources.json"
+  },
+  "r295-bare-swords": {
+    "method": "Bare captured swords on the original rail. Both halves share the scale of the taller half. Frame, strip and #2A4A9A alpha 92 chat remain.",
+    "weapon_generation": false,
+    "cutouts": "../../../Codex/weapons/registration.json",
+    "placement_record": "../../../faction-redraw/alliance/round2-sources.json"
+  },
+  "r299-outside-surround": {
+    "method": "Only the two Shalamayne halves on the original rail. The taller half sets their common scale. Each true pommel edge meets the exterior column without clipping its outline.",
+    "weapon_generation": false,
+    "cutouts": "../../../Codex/weapons/registration.json",
+    "placement_record": "../../../faction-redraw/alliance/round2-sources.json"
+  },
+  "r301-screen-edge": {
+    "method": "Level the original captured sword along the pommel and bevel tip through the grip, crop its complementary halves, and select one UHD scale by both visible endpoints. Multiply by the preset screen height divided by 2160.",
+    "weapon_generation": false,
+    "source": "../../../Codex/weapons/registration.json",
+    "placement_record": "../../../faction-redraw/alliance/round2-sources.json"
+  },
+  "r306-r310": {
+    "frame": "Each native frame master uses a closed rounded contour. Its outer gold wire, silver face and inner gold wire sample the existing same-resolution ImageGen painting. The source record gives the actual swatch coordinates and RGB profile.",
+    "paintings": [
+      "round1-fhd-paint.png",
+      "round1-qhd-paint.png",
+      "round1-uhd-paint.png"
+    ],
+    "source": "../../../Codex/weapons/shalamayne-r301-lower.png",
+    "right": "Flip top to bottom and preserve the native placement and sampling of 247b0ca8.",
+    "left": "Reflect the finished right sword about the vertical screen centre after sampling.",
+    "placement_record": "../../../faction-redraw/alliance/round2-sources.json"
+  },
+  "r316-master-band": {
+    "method": "Use Claude's isolated 450x28 painted swatch for every face; native wrap, quarter-arc transform and registered cuts. Both swords retain the R306 mount.",
+    "source": "master-band-uhd-1x.png",
+    "sha256": "56c06ee45a6adf989aac4dfa2edd2d73db2d0a054f13c0a8efbe04cc44415b31",
+    "direction": "얼라이언스 채팅 테두리 — Claude 지정서 (R316)",
+    "guides": [
+      "D:/Projects/Project_WF/.claude/worktrees/adoring-hypatia-000557/References/claude-appearance/81-alliance-frame-guide/master-band-profile-12x.png",
+      "D:/Projects/Project_WF/.claude/worktrees/adoring-hypatia-000557/References/claude-appearance/81-alliance-frame-guide/region-map-uhd-left.png"
+    ],
+    "native_dimensions": {
+      "fhd": [
+        225,
+        14
+      ],
+      "qhd": [
+        300,
+        19
+      ],
+      "uhd": [
+        450,
+        28
+      ]
+    },
+    "new_imagegen_call": false,
+    "paint_provenance": "The supplied original is the mandatory painted source. Native race atlases and the 19:03 generated colour profile are not used to repaint the frame."
+  },
+  "R329": {
+    "original": "D:\\Projects\\Project_WF\\.claude\\worktrees\\adoring-hypatia-000557\\References\\claude-appearance\\81-alliance-frame-guide\\original-alliance-whole.png",
+    "original_file_sha256": "900d7c58b27e4cff6baa2b267e960d9e5a81734fd8648714dd8477c3b20a611a",
+    "project_source": "References/codex-appearance/29-theme-decoration/faction-pilot/inputs/alliance/alliance-whole.png",
+    "original_rgba_sha256": "5a3a433a9d3e7ed3a0b528a5a11bb06e772343368a987f4bc43345152545b4ff",
+    "swatch_rgb_sha256": {
+      "silver-body-swatch": "502d71d6fb3d0cae69ba77f1aab2d257aface49591624f5c618466b4e7382cec",
+      "navy-marble-swatch": "e1dc51ceb03b28bd2268e4766a9eebfae99ece35a87f2eeef378a80ede0667d0",
+      "gold-rim-divider-corner": "cd3d951566360f9593fe2889be2551ea2302aa9c2fe3440d4f1f4f3f7cae7aa1",
+      "body-outer-corner": "c06082f91d36cfbea4d8b840ed1a47b16570b123fb30945a1546928d724a182d"
+    },
+    "swatch_rectangles": {
+      "silver-body-swatch": [
+        1167,
+        271,
+        1466,
+        325
+      ],
+      "navy-marble-swatch": [
+        597,
+        407,
+        1031,
+        638
+      ],
+      "gold-rim-divider-corner": [
+        488,
+        325,
+        610,
+        434
+      ],
+      "body-outer-corner": [
+        0,
+        312,
+        162,
+        447
+      ]
+    },
+    "method": "Cut the curved silver body, leaves, thin gold lips, T joints and raised Dominos step from the original painting. Register the two R306 lower sword halves at the enlarged surround. The three samples use shipped textures and the Lua composition with the handoff values.",
+    "navy_source_crop_xyxy": [687, 422, 815, 550],
+    "navy_backing": "Reflect the native 128px square along each axis into a seamless 256px tile. Each RGB triple comes directly from the original. Both backing parts carry alpha 241/255, with transparent chat interiors in the deck fill and caps.",
+    "extension_handoff": "References/codex-appearance/29-theme-decoration/faction-redraw/alliance/theme-extensions.json",
+    "new_imagegen_call": false
+  }
+}

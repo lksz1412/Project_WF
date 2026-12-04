@@ -2,6 +2,7 @@
 
 Usage:
   python -I Collection/tools/hud_parts.py --spec                 # print every part's size per preset
+  python -I Collection/tools/hud_parts.py --spec --theme alliance   # the same with a theme's extensions
   python -I Collection/tools/hud_parts.py --placeholders OUT     # write plain placeholder parts under OUT
   python -I Collection/tools/hud_parts.py --check [ROOT]         # check the part files under ROOT
 
@@ -16,9 +17,10 @@ Placeholders (flat colour, 1-pixel outline, round rivet) go to
 
 ``--check`` looks at ``ROOT/Themes/<theme>/Parts/<preset>/*.tga`` (ROOT defaults to
 ``Collection/AddOns/DevilForever_Appearance``): known part names only, 32-bit uncompressed TGA
-(type 2, 8 alpha bits), canvas size, transparency outside the drawing, seamless repeat edges and
-no lighting ramp along the repeat axis of strip parts, every required part or none per theme and
-preset, and - for the default ROOT - that the PARTS_SHIPPED table in Composition.lua lists exactly
+(type 2, 8 alpha bits), canvas size (surround parts: the theme's declared surround thickness),
+transparency outside the drawing, seamless repeat edges and
+no lighting ramp along the repeat axis of strip parts (both axes for a part repeating on x and y),
+every required part or none per theme and preset, and - for the default ROOT - that the PARTS_SHIPPED table in Composition.lua lists exactly
 the complete sets on disk. Exit 1 when a problem is found.
 """
 
@@ -31,11 +33,13 @@ import sys
 from PIL import Image, ImageDraw
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from build import RETIRED_THEMES  # noqa: E402  (retired themes are not shipped and not checked)
 ADDONS = os.path.join(REPO, "Collection", "AddOns")
 APPEARANCE = os.path.join(ADDONS, "DevilForever_Appearance")
 COMPOSITION = os.path.join(APPEARANCE, "Composition.lua")
-THEMES = ("devil", "alliance", "horde", "human", "dwarf", "gnome", "nightelf", "orc", "tauren", "troll",
-          "undead", "skyborne", "skyborne-horde")
+THEMES = ("devil", "alliance", "horde", "human", "dwarf", "gnome", "nightelf", "orc", "tauren",
+          "undead", "skyborne", "skyborne-horde", "devil2")
 PRESETS = ("fhd", "qhd", "uhd")
 
 # Seam check: mean absolute RGBA difference between the first and last line of a strip may be at
@@ -65,14 +69,16 @@ def load_parts(path=COMPOSITION):
         return value
 
     table = {key: plain(parts[key]) for key in ("sizes", "shapes", "required", "optional", "shipped")}
-    table["size"] = lambda preset, name: plain(parts.Size(preset, name))
+    # With a theme, the surround parts take that theme's surround thickness (Composition.lua extensions).
+    table["size"] = lambda preset, name, theme=None: plain(parts.Size(preset, name, theme))
     return table
 
 
-def spec(parts):
-    """{preset: {part: {width, height, canvasWidth, canvasHeight, tile}}} for every known part."""
+def spec(parts, theme=None):
+    """{preset: {part: {width, height, canvasWidth, canvasHeight, tile}}} for every known part; with a theme,
+    the surround parts take its declared thickness and edge repeat length."""
     names = parts["required"] + parts["optional"]
-    return {preset: {name: parts["size"](preset, name) for name in names} for preset in PRESETS}
+    return {preset: {name: parts["size"](preset, name, theme) for name in names} for preset in PRESETS}
 
 
 def tga_bytes(image):
@@ -105,10 +111,10 @@ def placeholder(theme, name, size):
         return canvas
     draw.rectangle((0, 0, width - 1, height - 1), fill=base + (255,))
     tile = size.get("tile")
-    if tile != "x":
+    if tile not in ("x", "xy"):
         draw.line((0, 0, 0, height - 1), fill=dark)
         draw.line((width - 1, 0, width - 1, height - 1), fill=dark)
-    if tile != "y":
+    if tile not in ("y", "xy"):
         draw.line((0, 0, width - 1, 0), fill=dark)
         draw.line((0, height - 1, width - 1, height - 1), fill=dark)
     return canvas
@@ -165,8 +171,16 @@ def line_difference(a, b):
 
 
 def strip_problems(image, size):
-    """Seam and lighting-ramp problems of a repeating strip's drawn area."""
-    width, height, axis = size["width"], size["height"], size["tile"]
+    """Seam and lighting-ramp problems of a repeating strip's drawn area; a part repeating on x and y
+    ("xy") is checked along both axes."""
+    if size["tile"] == "xy":
+        return ["%s (%s axis)" % (text, axis) for axis in ("x", "y")
+                for text in axis_problems(image, size["width"], size["height"], axis)]
+    return axis_problems(image, size["width"], size["height"], size["tile"])
+
+
+def axis_problems(image, width, height, axis):
+    """Seam and lighting-ramp problems along one repeat axis of the drawn area."""
     area = image.crop((0, 0, width, height))
     pixels = area.load()
     count = width if axis == "x" else height
@@ -195,6 +209,8 @@ def check(root, parts, compare_shipped):
     required, known = set(parts["required"]), set(parts["required"]) | set(parts["optional"])
     files = 0
     for theme in sorted(os.listdir(themes_dir)) if os.path.isdir(themes_dir) else []:
+        if theme in RETIRED_THEMES:
+            continue
         for preset in PRESETS:
             folder = os.path.join(themes_dir, theme, "Parts", preset)
             if not os.path.isdir(folder):
@@ -208,7 +224,7 @@ def check(root, parts, compare_shipped):
                     continue
                 files += 1
                 present.add(name)
-                size = table[preset][name]
+                size = parts["size"](preset, name, theme) if name.startswith("surround_") else table[preset][name]
                 header, image = read_tga(os.path.join(folder, entry))
                 problems.extend("%s: %s" % (rel, text) for text in header)
                 if image is None:
@@ -244,10 +260,11 @@ def main():
     group.add_argument("--spec", action="store_true", help="print the part sizes")
     group.add_argument("--placeholders", metavar="OUT", help="write placeholder parts under OUT")
     group.add_argument("--check", nargs="?", const=APPEARANCE, metavar="ROOT", help="check part files under ROOT")
+    parser.add_argument("--theme", help="with --spec: sizes with this theme's extensions")
     args = parser.parse_args()
     parts = load_parts()
     if args.spec:
-        for preset, sizes in spec(parts).items():
+        for preset, sizes in spec(parts, args.theme).items():
             for name, size in sizes.items():
                 print("%s %-20s %4dx%-4d canvas %4dx%-4d %s" % (preset, name, size["width"], size["height"],
                                                                size["canvasWidth"], size["canvasHeight"],

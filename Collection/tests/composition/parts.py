@@ -494,11 +494,30 @@ def joints_and_rivets_sit_on_the_panel_boundaries():
 
 
 @case
+def orc_studs_center_on_horizontal_rail_intersections():
+    for preset in PRESETS:
+        lua = session()
+        ship(lua, "orc", preset, part_names(lua))
+        apply(lua, "orc", preset)
+        placed = visible_parts(lua)
+        sizes = lua.globals().DevilForever_Composition.parts.sizes[preset]
+        chat = GEOMETRY[preset]["items"]["chat1"]
+        upper = -chat["y"] + sizes.border / 2
+        lower = -chat["y"] + chat["height"] - sizes.border / 2
+        joints = [p["x"] + p["width"] / 2 for p in placed if p["part"] == "deck_joint"]
+        studs = [(p["x"] + p["width"] / 2, p["y"] + p["height"] / 2)
+                 for p in placed if p["part"] == "rivet"]
+        eq(len(joints), 4, "%s orc panel dividers" % preset)
+        eq(sorted(studs), sorted((x,y) for x in joints for y in (upper,lower)),
+           "%s orc studs on all eight rail intersections" % preset)
+
+
+@case
 def surround_is_bar_rectangle_plus_even_margin():
     for preset in PRESETS:
         lua = session()
-        ship(lua, "troll", preset, part_names(lua))
-        apply(lua, "troll", preset)
+        ship(lua, "nightelf", preset, part_names(lua))
+        apply(lua, "nightelf", preset)
         comp = lua.globals().DevilForever_Composition
         sizes = comp.parts.sizes[preset]
         margin = sizes.gap + sizes.border
@@ -522,8 +541,8 @@ def surround_is_bar_rectangle_plus_even_margin():
             rect["x1"] += index * 200
             rect["x2"] += index * 200
         lua2 = session()
-        ship(lua2, "troll", preset, part_names(lua2))
-        apply(lua2, "troll", preset, bars=apart)
+        ship(lua2, "nightelf", preset, part_names(lua2))
+        apply(lua2, "nightelf", preset, bars=apart)
         groups = lua2.globals().DevilForever_Composition.surroundPlan.groups
         got = [(groups[i].outer.x1, groups[i].outer.y1, groups[i].outer.x2, groups[i].outer.y2) for i in range(1, len(groups) + 1)]
         want = [(b[0] - margin, b[1] - margin, b[2] + margin, b[3] + margin) for b in map(bar_rect, apart)]
@@ -686,7 +705,7 @@ def production_registration_uses_all_shipped_parts_and_corner_crests():
             placed = visible_parts(lua)
             eq(all(p["part"] in part_names(lua) for p in placed), True, "known part names")
             crests = [p for p in placed if p["part"] == "deck_crest"]
-            eq(len(crests), int(theme != "devil"), "%s crest count" % theme)
+            eq(len(crests), int(theme not in ("devil", "devil2")), "%s crest count" % theme)
             if crests:
                 c, chat = crests[0], GEOMETRY[preset]["items"]["chat3"]
                 border = comp.parts.sizes[preset].border
@@ -815,6 +834,68 @@ def mixed_rings_merge_only_at_outer_touch_without_covering_onyx():
                 eq(any(p["x"] < b["x2"] and p["x"] + p["width"] > b["x1"] and
                        p["y"] < b["y2"] and p["y"] + p["height"] > b["y1"] for b in boxes), False,
                    "%s mixed ring leaves visible buttons clear" % preset)
+
+@case
+def surround_edge_extension_repeats_longer_and_clips():
+    for preset in PRESETS:
+        base = session(); ship(base, "nightelf", preset, part_names(base)); apply(base, "nightelf", preset)
+        lua = session(); ship(lua, "nightelf", preset, part_names(lua))
+        lua.execute("DevilForever_Composition.parts.extensions.nightelf = {edge = {%s = 512}}" % preset)
+        apply(lua, "nightelf", preset)
+        comp = lua.globals().DevilForever_Composition
+        eq(comp.parts.SurroundEdge("nightelf", preset), 512, "%s declared edge" % preset)
+        eq(comp.parts.SurroundEdge("horde", preset), comp.parts.sizes[preset].edge, "%s other theme: preset edge" % preset)
+        size = comp.parts.Size(preset, "surround_edge_top", "nightelf")
+        eq((size.width, size.canvasWidth), (512, 512), "%s top edge 512 on a 512 canvas" % preset)
+        outer = comp.surroundPlan.groups[1].outer
+        border = comp.parts.sizes[preset].border
+        ring = visible_parts(lua, "DevilForever_CompositionSurround")
+        for part, axis in (("surround_edge_top", "x"), ("surround_edge_left", "y")):
+            pieces = sorted((p for p in ring if p["part"] == part), key=lambda p: (p["x"], p["y"]))
+            key, extent = ("x", "width") if axis == "x" else ("y", "height")
+            run = (outer.x2 - outer.x1 if axis == "x" else outer.y2 - outer.y1) - 2 * border
+            eq(sum(p[extent] for p in pieces), run, "%s %s covers the run" % (preset, part))
+            eq([p[extent] for p in pieces[:-1]], [512] * (len(pieces) - 1), "%s %s full repeats of 512" % (preset, part))
+            for p in pieces:
+                u1, u2, v1, v2 = p["coords"]
+                along = (u2 - u1) * 512 if axis == "x" else (v2 - v1) * 512
+                eq(round(along, 9), p[extent], "%s %s cut by texcoords, not stretched" % (preset, part))
+        eq([(p["part"], p["x"], p["y"]) for p in ring if not p["part"].startswith("surround_edge")],
+           [(p["part"], p["x"], p["y"]) for p in visible_parts(base, "DevilForever_CompositionSurround")
+            if not p["part"].startswith("surround_edge")], "%s corners unchanged" % preset)
+    lua = session(registered=True)
+    for theme in THEMES:
+        expected = 512 if theme == "alliance" else lua.globals().DevilForever_Composition.parts.sizes.fhd.edge
+        eq(lua.globals().DevilForever_Composition.parts.SurroundEdge(theme, "fhd"), expected, "%s shipped edge" % theme)
+
+
+@case
+def backing_inset_extension_moves_only_the_declared_panel():
+    for preset in PRESETS:
+        names = part_names(session(), optional=False) + ["pane_backing", "pane_backing_minimap", "pane_backing_aux"]
+        base = session(); ship(base, "nightelf", preset, names); apply(base, "nightelf", preset)
+        lua = session(); ship(lua, "nightelf", preset, names)
+        lua.execute("DevilForever_Composition.parts.extensions.nightelf = {backingInset = {aux = 0}}")
+        apply(lua, "nightelf", preset)
+        comp = lua.globals().DevilForever_Composition
+        border = comp.parts.sizes[preset].border
+        eq((comp.parts.BackingInset("nightelf", "aux", border), comp.parts.BackingInset("nightelf", "chat1", border),
+            comp.parts.BackingInset("horde", "aux", border)), (0, border, border), "%s declared inset only" % preset)
+        it = GEOMETRY[preset]["items"]["aux"]
+        aux = [p for p in visible_parts(lua) if p["part"] == "pane_backing_aux"]
+        eq(sum(p["width"] * p["height"] for p in aux), it["width"] * it["height"], "%s aux backing covers the whole aux rect" % preset)
+        eq((min(p["x"] for p in aux), min(p["y"] for p in aux), max(p["x"] + p["width"] for p in aux),
+            max(p["y"] + p["height"] for p in aux)),
+           (it["x"], -it["y"], it["x"] + it["width"], -it["y"] + it["height"]), "%s aux backing rect = aux rect" % preset)
+        eq(all((p["layer"], p["sublevel"], p["frame"]) == ("BACKGROUND", 0, "DevilForever_CompositionFrame") for p in aux),
+           True, "%s aux backing on the composition frame, BACKGROUND 0" % preset)
+        others = lambda s: [p for p in visible_parts(s) if p["part"] != "pane_backing_aux"]
+        eq(others(lua), others(base), "%s every other placement unchanged" % preset)
+    lua = session(registered=True)
+    comp = lua.globals().DevilForever_Composition
+    for theme in THEMES:
+        eq(comp.parts.BackingInset(theme, "aux", 12), 12, "%s shipped aux inset" % theme)
+
 
 def preview(out):
     """One PNG per preset: placeholder parts pasted at the planned places (horde)."""

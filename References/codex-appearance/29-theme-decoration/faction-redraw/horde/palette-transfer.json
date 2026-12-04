@@ -1,0 +1,91 @@
+{
+  "request": "R45",
+  "approved_source_revision": "d4bcae92",
+  "metal_samples": [
+    {
+      "file": "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/uhd/deck_fill.tga",
+      "revision": "d4bcae92",
+      "x": 73,
+      "y": 5,
+      "rgb": [
+        41,
+        35,
+        32
+      ],
+      "sha256": "ff3c31fa2edc55983f6745db53142067a5a385d4884bf95723106819befecc77"
+    },
+    {
+      "file": "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/uhd/deck_fill.tga",
+      "revision": "d4bcae92",
+      "x": 2,
+      "y": 8,
+      "rgb": [
+        56,
+        48,
+        44
+      ],
+      "sha256": "ff3c31fa2edc55983f6745db53142067a5a385d4884bf95723106819befecc77"
+    },
+    {
+      "file": "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/uhd/deck_fill.tga",
+      "revision": "d4bcae92",
+      "x": 11,
+      "y": 2,
+      "rgb": [
+        187,
+        173,
+        162
+      ],
+      "sha256": "ff3c31fa2edc55983f6745db53142067a5a385d4884bf95723106819befecc77"
+    }
+  ],
+  "red_sample": {
+    "file": "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/uhd/deck_joint.tga",
+    "revision": "d4bcae92",
+    "x": 11,
+    "y": 194,
+    "rgb": [
+      76,
+      32,
+      26
+    ],
+    "sha256": "b89d669d0a8e686e2bc1446c6c09d8637a90bd404fad7b5172933dc4210ae657"
+  },
+  "method": "identity pixel mapping; preserve luminance, interpolate sampled chroma",
+  "records": [
+    {
+      "preset": "fhd",
+      "source": "References/codex-appearance/29-theme-decoration/artwork/devil-redraw/fhd-paint.png",
+      "source_sha256": "7fa0c0131a7995cf54c83cd03e3e53c859566294902eef7f05d8203e34007a3d",
+      "output": "References/codex-appearance/29-theme-decoration/artwork/faction-redraw/horde/fhd-paint.png",
+      "output_sha256": "79493848f8f2cd98286addbdaefed3aa8d2f37f7994d0c50fc800bdae6f3e5ff",
+      "alpha_different_pixels": 0,
+      "max_luminance_error": 0.4960000000000022,
+      "mean_luminance_error": 0.2101017894820259,
+      "pixel_coordinates_unchanged": true
+    },
+    {
+      "preset": "qhd",
+      "source": "References/codex-appearance/29-theme-decoration/artwork/devil-redraw/qhd-paint.png",
+      "source_sha256": "f31a8240b71eb215f25f62a7583c76e5ae0197eaf8727040e98e597d9f85636d",
+      "output": "References/codex-appearance/29-theme-decoration/artwork/faction-redraw/horde/qhd-paint.png",
+      "output_sha256": "51f0091ffdf31754aa8b6bd4b5415e435b325ed2e12775387277faff19e3c6b6",
+      "alpha_different_pixels": 0,
+      "max_luminance_error": 0.4930000000000092,
+      "mean_luminance_error": 0.20794468398834134,
+      "pixel_coordinates_unchanged": true
+    },
+    {
+      "preset": "uhd",
+      "source": "References/codex-appearance/29-theme-decoration/artwork/devil-redraw/uhd-paint.png",
+      "source_sha256": "f36bf040bb52908e10e74f207485e0a564074b877db202b3ef4e27a1f1f0d9b1",
+      "output": "References/codex-appearance/29-theme-decoration/artwork/faction-redraw/horde/uhd-paint.png",
+      "output_sha256": "5f5f9663e1fefae5aba8cb5ae0731389a9ead56cf3b8b22a4d1decc6e0350a23",
+      "alpha_different_pixels": 0,
+      "max_luminance_error": 0.49200000000000443,
+      "mean_luminance_error": 0.20069417649882512,
+      "pixel_coordinates_unchanged": true
+    }
+  ],
+  "game_observed": false
+}

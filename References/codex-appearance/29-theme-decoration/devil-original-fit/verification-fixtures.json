@@ -1,0 +1,40 @@
+{
+  "schema": "devil-original-fit-verification/1",
+  "lower_housing": {
+    "qhd": {
+      "git_blob": "eb026be3b15bb22c45a67e0639766fa6aa8a4cea",
+      "lower_start_row": 152,
+      "lower_RGBA_sha256": "7b6106c72e764c7a1aa168a624bb35da64de42c13a49ff688316446e171b3afb",
+      "source_PNG_sha256": "b12d9bd0cee183d37e55e54231072dec89225694c269e3cc58bce09ed2871e19",
+      "image_size": [
+        2560,
+        398
+      ]
+    },
+    "fhd": {
+      "git_blob": "01277b132ff62bb85b2ae3cdce258dd39b63aa95",
+      "lower_start_row": 130,
+      "lower_RGBA_sha256": "b5db7482625139d5dd26f9e5d436b6cdaa024d5b770ecbcd73047a38e984963b",
+      "source_PNG_sha256": "321f1a749941b3b1d5d1eba2bb98b0098a7d0a7b33d47df0be32cb6313f66764",
+      "image_size": [
+        1920,
+        344
+      ]
+    },
+    "uhd": {
+      "git_blob": "1ab0dcfbf103e3e7643a3b85e28f97ea95be21b2",
+      "lower_start_row": 216,
+      "lower_RGBA_sha256": "d4940e9b55a62967d80c3a8af08432f63d55f3b68a9cb9806ad6ab93744eaf0b",
+      "source_PNG_sha256": "7296739a58c731746dccd66b63444bdfc20e754c024464ffc8a8d57f00a98e4f",
+      "image_size": [
+        3840,
+        544
+      ]
+    }
+  },
+  "pet_PNG_sha256": {
+    "devil-pet-removed.png": "6ff185b87f8bdb484bb9d198c46138191f51ed392b809bac1ce5c6285629d7e3",
+    "alliance-pet-removed.png": "30389ec2e9d1e7dbb24740108e3302f292c56e1d318ebdac388947f5fc70f56f"
+  },
+  "lower_fixture_origin": "Earlier staged original-fit PNG blobs, before screen-edge relocation; current art not used to derive fixtures"
+}

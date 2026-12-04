@@ -1,0 +1,333 @@
+{
+  "tool": "Native palette transfer of each approved, separately painted Devil resolution",
+  "concept": "477eb062",
+  "geometry": "9313a13a",
+  "approved_devil": "d4bcae92",
+  "theme": "horde",
+  "revision": "R45",
+  "previous_product": "5e77cde5",
+  "preferred_product": "9a03bc2f",
+  "previous_attempt": "R43 independently repainted fittings; superseded by the colour-only instruction",
+  "shape_reference": "d4bcae92",
+  "colour_reference": "aca43980",
+  "palette_tool": "References/codex-appearance/29-theme-decoration/tools/make_horde_devil_palette.py",
+  "palette_measurements": "References/codex-appearance/29-theme-decoration/faction-redraw/horde/palette-transfer.json",
+  "reference_sources": [
+    {
+      "repository_path": "References/codex-appearance/29-theme-decoration/artwork/faction-redraw/references/devil-477-relief.png",
+      "sha256": "d43430bb1a47729f97cb0e54cff8cd1d16affce1e8db268bdff8d03cd830f4ca",
+      "master_at_477eb062": "References/codex-appearance/22/racial-masters/devil-whole.png",
+      "master_sha256": "3180dd87484f55212b90b05cf80cbee3dfdaf3991ff2644b019ad84408e228e6",
+      "claude_copy": "claude-images/concept-masters/devil-whole.png",
+      "crop_xyxy": [
+        0,
+        175,
+        220,
+        340
+      ],
+      "matte_srgb": "#292b2e"
+    },
+    {
+      "repository_path": "References/codex-appearance/29-theme-decoration/artwork/faction-redraw/references/devil-477-shoulder.png",
+      "sha256": "f3425ce10bd63efe12d1ffcedc41dac1f98588c2dfd342f1dabcef5a18b6d71b",
+      "master_at_477eb062": "References/codex-appearance/22/racial-masters/devil-whole.png",
+      "master_sha256": "3180dd87484f55212b90b05cf80cbee3dfdaf3991ff2644b019ad84408e228e6",
+      "claude_copy": "claude-images/concept-masters/devil-whole.png",
+      "crop_xyxy": [
+        0,
+        90,
+        405,
+        345
+      ],
+      "matte_srgb": "#27292d"
+    },
+    {
+      "repository_path": "References/codex-appearance/29-theme-decoration/artwork/faction-redraw/references/horde-477-shoulder.png",
+      "sha256": "36cdde006c0b04fe5495a92384947f2c29dbf37eca28c3a60dfe14c874abd367",
+      "master_at_477eb062": "References/codex-appearance/22/racial-masters/horde-whole.png",
+      "master_sha256": "cd4911bce92663764c2136e67c31227ac291c5715e2ae1fc5126fa690a7258e1",
+      "claude_copy": "claude-images/concept-masters/horde-whole.png",
+      "crop_xyxy": [
+        0,
+        90,
+        405,
+        345
+      ],
+      "matte_srgb": "#27292d"
+    }
+  ],
+  "presets": {
+    "fhd": {
+      "paint": "fhd-paint.png",
+      "source_size": [
+        1536,
+        1024
+      ],
+      "native": [
+        55,
+        64
+      ],
+      "accepted_paint_sha256": "79493848f8f2cd98286addbdaefed3aa8d2f37f7994d0c50fc800bdae6f3e5ff",
+      "approved_devil_paint": "References/codex-appearance/29-theme-decoration/artwork/devil-redraw/fhd-paint.png",
+      "approved_devil_sha256": "7fa0c0131a7995cf54c83cd03e3e53c859566294902eef7f05d8203e34007a3d",
+      "reference_files": [
+        "References/codex-appearance/29-theme-decoration/artwork/devil-redraw/fhd-paint.png",
+        "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/uhd/deck_fill.tga",
+        "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/uhd/deck_joint.tga"
+      ],
+      "alpha_different_pixels": 0,
+      "max_luminance_error": 0.4960000000000022,
+      "former_r43_source_sha256": "c93db6d90533ff28b775f1dcf556210b3a9fd15957a52bfce03d5e0a7f534336"
+    },
+    "qhd": {
+      "paint": "qhd-paint.png",
+      "source_size": [
+        1536,
+        1024
+      ],
+      "native": [
+        229,
+        76
+      ],
+      "accepted_paint_sha256": "51f0091ffdf31754aa8b6bd4b5415e435b325ed2e12775387277faff19e3c6b6",
+      "approved_devil_paint": "References/codex-appearance/29-theme-decoration/artwork/devil-redraw/qhd-paint.png",
+      "approved_devil_sha256": "f31a8240b71eb215f25f62a7583c76e5ae0197eaf8727040e98e597d9f85636d",
+      "reference_files": [
+        "References/codex-appearance/29-theme-decoration/artwork/devil-redraw/qhd-paint.png",
+        "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/uhd/deck_fill.tga",
+        "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/uhd/deck_joint.tga"
+      ],
+      "alpha_different_pixels": 0,
+      "max_luminance_error": 0.4930000000000092,
+      "former_r43_source_sha256": "f9472a3aef49532a8a8c965bda45f1806b1363004e6562823018c057aa7c9032"
+    },
+    "uhd": {
+      "paint": "uhd-paint.png",
+      "source_size": [
+        1536,
+        1024
+      ],
+      "native": [
+        433,
+        108
+      ],
+      "accepted_paint_sha256": "5f5f9663e1fefae5aba8cb5ae0731389a9ead56cf3b8b22a4d1decc6e0350a23",
+      "approved_devil_paint": "References/codex-appearance/29-theme-decoration/artwork/devil-redraw/uhd-paint.png",
+      "approved_devil_sha256": "f36bf040bb52908e10e74f207485e0a564074b877db202b3ef4e27a1f1f0d9b1",
+      "reference_files": [
+        "References/codex-appearance/29-theme-decoration/artwork/devil-redraw/uhd-paint.png",
+        "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/uhd/deck_fill.tga",
+        "Collection/AddOns/DevilForever_Appearance/Themes/orc/Parts/uhd/deck_joint.tga"
+      ],
+      "alpha_different_pixels": 0,
+      "max_luminance_error": 0.49200000000000443,
+      "former_r43_source_sha256": "017d01f2f11b656da17fa3b9c1762776f814f2e56c46e753c16cfae216892847"
+    }
+  },
+  "active_set": "r300-riveted-band",
+  "review-round-1": {
+    "method": "ImageGen sketch-to-render, one original transparent atlas per preset",
+    "geometry_revision": "9313a13a",
+    "layout_manifest": "../../../geometry.json",
+    "presets": {
+      "fhd": {
+        "preset": "fhd",
+        "tool": "ImageGen",
+        "method": "sketch-to-render",
+        "prompt": "Use case: sketch-to-render. EDIT the supplied grayscale six-island physical layout stencil (image 1) into hand-painted, transparent World of Warcraft-style game HUD material assets. Keep exact geometry and position of the six stencil islands. Leave vast EMPTY transparent space above the dark left/right ornaments. Background/gutters transparent RGBA. Orthographic frontal UI relief painting. Image 2 is horde-whole.png: use the weathered materials and Horde banner emblem from it only. Image 3 supplies hand-painted finish quality only. This new shape follows the written R273 commission.\n\nTwo huge ancient TWO-HANDED WAR HAMMERS lie sideways along a flat horizontal chat rail. The hammer is the instantly recognisable protagonist, NOT a flag or an axe. In the LEFT island the high inner RIGHT end is a massive quadrangular striking head in soot-black stone-like forged iron #2A2522, broad unmistakable rectangular side face with deeply incised angular rune grooves, scratched facets and brighter softly battered steel arrises #8A7F72. The squared right flank of the hammer head exactly abuts the vertical socket, with a solid vertical inner cut. A thick long dark wooden shaft wrapped in broad flat #6E2A1C worn hide runs horizontally and slightly downhill to the far LEFT edge where an iron end ring finishes the silhouette. A deep blood-red #7A1414 torn war pennon with a small black faction emblem is tied around the shaft, two distinct tattered folds lying along the handle; no freestanding flag. Modest worn tusk binding / heavy rough iron collars, deliberately different from Orc overlap-plate armour. For the RIGHT island paint a separate opposite-handed counterpart, head flush to its LEFT end, long horizontal haft stretching to the RIGHT. Head and wrapped grip should be instantly legible at native game size. Good material depth, irregular brushwork, no drawn outlines.\n\nLower assets: preserve their exact centres and footprints from image 1. Lower left upper bar x58–982 y565–646, almost straight seamless dark hammered iron top rail with worn arris. Lower left separate status strip x58–982 y719–813, dark hammered iron, a flat dark red-brown leather binding line broad enough for two native pixels and a thin dull silver rim along its bottom. Lower middle-right post at x1071–1164 y551–950 with a distinctive miniature rectangular HAMMER HEAD iron finial, dark iron and wood column with two flat red leather wraps, heavy iron foot. Lower far right dome at x1275–1447 y618–790 is one round worn iron/brass fastener. Render transparency, six separate foreground objects, no labels, text, presentation board, gradients or surface outside their silhouettes.\nFHD. Short compact footprint 55 by 64: use foreshortened thick haft and prominent head, good separation of head, grip, cloth and ring.",
+        "transparent_background": true,
+        "referenced_image_paths": [
+          "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/artwork/devil-redraw/fhd-guide.png",
+          "D:/Projects/Project_WF/.claude/worktrees/adoring-hypatia-000557/References/codex-appearance/22/racial-masters/horde-whole.png",
+          "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/artwork/devil-redraw/fhd-paint.png"
+        ],
+        "generated_file": "exec-0fadb4de-479d-45d7-87a6-bfcf02f1736b.png",
+        "paint": "round1-fhd-paint.png",
+        "sha256": "5228463899d16032a607a536bdad46dcceceeb866a92529e996828138f543dd3",
+        "reference_sha256": [
+          "e817917a07e5d7e630c8395b35e3b598e871e28762db4ee01c0c64574f565eda",
+          "cd4911bce92663764c2136e67c31227ac291c5715e2ae1fc5126fa690a7258e1",
+          "7fa0c0131a7995cf54c83cd03e3e53c859566294902eef7f05d8203e34007a3d"
+        ]
+      },
+      "qhd": {
+        "preset": "qhd",
+        "tool": "ImageGen",
+        "method": "sketch-to-render",
+        "prompt": "Use case: sketch-to-render. EDIT the supplied grayscale six-island physical layout stencil (image 1) into hand-painted, transparent World of Warcraft-style game HUD material assets. Keep exact geometry and position of the six stencil islands. Leave vast EMPTY transparent space above the dark left/right ornaments. Background/gutters transparent RGBA. Orthographic frontal UI relief painting. Image 2 is horde-whole.png: use the weathered materials and Horde banner emblem from it only. Image 3 supplies hand-painted finish quality only. This new shape follows the written R273 commission.\n\nTwo huge ancient TWO-HANDED WAR HAMMERS lie sideways along a flat horizontal chat rail. The hammer is the instantly recognisable protagonist, NOT a flag or an axe. In the LEFT island the high inner RIGHT end is a massive quadrangular striking head in soot-black stone-like forged iron #2A2522, broad unmistakable rectangular side face with deeply incised angular rune grooves, scratched facets and brighter softly battered steel arrises #8A7F72. The squared right flank of the hammer head exactly abuts the vertical socket, with a solid vertical inner cut. A thick long dark wooden shaft wrapped in broad flat #6E2A1C worn hide runs horizontally and slightly downhill to the far LEFT edge where an iron end ring finishes the silhouette. A deep blood-red #7A1414 torn war pennon with a small black faction emblem is tied around the shaft, two distinct tattered folds lying along the handle; no freestanding flag. Modest worn tusk binding / heavy rough iron collars, deliberately different from Orc overlap-plate armour. For the RIGHT island paint a separate opposite-handed counterpart, head flush to its LEFT end, long horizontal haft stretching to the RIGHT. Head and wrapped grip should be instantly legible at native game size. Good material depth, irregular brushwork, no drawn outlines.\n\nLower assets: preserve their exact centres and footprints from image 1. Lower left upper bar x58–982 y565–646, almost straight seamless dark hammered iron top rail with worn arris. Lower left separate status strip x58–982 y719–813, dark hammered iron, a flat dark red-brown leather binding line broad enough for two native pixels and a thin dull silver rim along its bottom. Lower middle-right post at x1071–1164 y551–950 with a distinctive miniature rectangular HAMMER HEAD iron finial, dark iron and wood column with two flat red leather wraps, heavy iron foot. Lower far right dome at x1275–1447 y618–790 is one round worn iron/brass fastener. Render transparency, six separate foreground objects, no labels, text, presentation board, gradients or surface outside their silhouettes.\nQHD. Each upper hammer is a long low 229 by 76 game sprite, aspect 3.01:1. On your 1536 sheet keep the entire object 672 wide by at most 215 tall. Its shaft is unusually LONG. Retain clean empty space all the way from the top of the page to y250.",
+        "transparent_background": true,
+        "referenced_image_paths": [
+          "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/artwork/devil-redraw/qhd-guide.png",
+          "D:/Projects/Project_WF/.claude/worktrees/adoring-hypatia-000557/References/codex-appearance/22/racial-masters/horde-whole.png",
+          "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/artwork/devil-redraw/fhd-paint.png"
+        ],
+        "generated_file": "exec-7fe4fe6c-fbed-48ad-b609-0c30d60a90ef.png",
+        "paint": "round1-qhd-paint.png",
+        "sha256": "308c219f08f8677210aaa295cdab743b5e121e8dfb6c00bc6b274f357708b18f",
+        "reference_sha256": [
+          "616008655ca9dde1f92918198b51d2d5202479997d92dced373d59dddb90e272",
+          "cd4911bce92663764c2136e67c31227ac291c5715e2ae1fc5126fa690a7258e1",
+          "7fa0c0131a7995cf54c83cd03e3e53c859566294902eef7f05d8203e34007a3d"
+        ],
+        "separate_shoulder_painting": {
+          "preset": "qhd-shoulders",
+          "tool": "ImageGen",
+          "method": "sketch-to-render",
+          "prompt": "Use case: sketch-to-render. Paint exactly the two very long horizontal gray shapes in image 1, as independent transparent layered fantasy game interface ornaments, one per row, x68..1468. This is a QHD NEW painting; no other objects or bars. Top ornament has its upright inner face on far RIGHT. Bottom ornament has its upright inner face on far LEFT. Image 2 is Horde faction horde-whole.png, material/emblem reference, no copying. Image 3 shows the approved direction for these newly commissioned hammer fittings, not its layout. Each scene is a single ancient two-handed hammer laid almost horizontally along the chat edge, one continuous unbroken thick leather-bound wooden handle, large fully visible squared runic soot-dark stone/iron hammer head at inner end, short broken/tusk fitting, subtly warm worn metal, an iron ring at the very outer tip, small #7A1414 torn cloth streamer with black Horde mark lying under the grip. A few flint-grey nicks catch light along the head. Thick pigskin wraps and the ring feel handmade. STRAIGHT square vertical face of head against the inner edge should be solid. The left/right hammer heads are distinct. Long wrapped handles follow the shallow downward slope of the prescribed grey shoulders. Do not draw the silhouette in front of a solid slab: the two hammers themselves are the two forms. Retain the two independently placed rows and their empty surrounding space exactly. Each whole hammer is at least 4.3 times longer than it is tall, slim staff and ring, no vertical spikes. Rendering is aged and tactile with dark shadows and hand-painted wear, no text, labels, borders or scene. Background completely transparent.",
+          "transparent_background": true,
+          "referenced_image_paths": [
+            "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/artwork/faction-redraw/horde/round1-qhd-shoulders-guide.png",
+            "D:/Projects/Project_WF/.claude/worktrees/adoring-hypatia-000557/References/codex-appearance/22/racial-masters/horde-whole.png",
+            "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/artwork/faction-redraw/horde/round1-qhd-paint.png"
+          ],
+          "generated_file": "exec-d2360e50-3f12-4a11-8812-031963218a33.png",
+          "paint": "round1-qhd-shoulders.png",
+          "sha256": "a5042c2e70ddd258b36c6446b82e7f3f4a939000cec126cf9b0d272953ead7da",
+          "reference_sha256": [
+            "aba92e35de69060d501d632a425940d81880ab77acbbe85a5ec04858d0e64b84",
+            "cd4911bce92663764c2136e67c31227ac291c5715e2ae1fc5126fa690a7258e1",
+            "308c219f08f8677210aaa295cdab743b5e121e8dfb6c00bc6b274f357708b18f"
+          ]
+        }
+      },
+      "uhd": {
+        "preset": "uhd",
+        "tool": "ImageGen",
+        "method": "sketch-to-render",
+        "prompt": "Use case: sketch-to-render. EDIT the supplied grayscale six-island physical layout stencil (image 1) into hand-painted, transparent World of Warcraft-style game HUD material assets. Keep exact geometry and position of the six stencil islands. Leave vast EMPTY transparent space above the dark left/right ornaments. Background/gutters transparent RGBA. Orthographic frontal UI relief painting. Image 2 is horde-whole.png: use the weathered materials and Horde banner emblem from it only. Image 3 supplies hand-painted finish quality only. This new shape follows the written R273 commission.\n\nTwo huge ancient TWO-HANDED WAR HAMMERS lie sideways along a flat horizontal chat rail. The hammer is the instantly recognisable protagonist, NOT a flag or an axe. In the LEFT island the high inner RIGHT end is a massive quadrangular striking head in soot-black stone-like forged iron #2A2522, broad unmistakable rectangular side face with deeply incised angular rune grooves, scratched facets and brighter softly battered steel arrises #8A7F72. The squared right flank of the hammer head exactly abuts the vertical socket, with a solid vertical inner cut. A thick long dark wooden shaft wrapped in broad flat #6E2A1C worn hide runs horizontally and slightly downhill to the far LEFT edge where an iron end ring finishes the silhouette. A deep blood-red #7A1414 torn war pennon with a small black faction emblem is tied around the shaft, two distinct tattered folds lying along the handle; no freestanding flag. Modest worn tusk binding / heavy rough iron collars, deliberately different from Orc overlap-plate armour. For the RIGHT island paint a separate opposite-handed counterpart, head flush to its LEFT end, long horizontal haft stretching to the RIGHT. Head and wrapped grip should be instantly legible at native game size. Good material depth, irregular brushwork, no drawn outlines.\n\nLower assets: preserve their exact centres and footprints from image 1. Lower left upper bar x58–982 y565–646, almost straight seamless dark hammered iron top rail with worn arris. Lower left separate status strip x58–982 y719–813, dark hammered iron, a flat dark red-brown leather binding line broad enough for two native pixels and a thin dull silver rim along its bottom. Lower middle-right post at x1071–1164 y551–950 with a distinctive miniature rectangular HAMMER HEAD iron finial, dark iron and wood column with two flat red leather wraps, heavy iron foot. Lower far right dome at x1275–1447 y618–790 is one round worn iron/brass fastener. Render transparency, six separate foreground objects, no labels, text, presentation board, gradients or surface outside their silhouettes.\nUHD. Each upper hammer is a VERY long low 433 by 108 game sprite, aspect 4.01:1. Paint each on the exact grey area only, just 672 wide by 158–168 high. Entire left hammer fits between x54..726 and y312..480 and right hammer x810..1482 and y312..480. The TOP 300 pixels of the sheet remain entirely empty. Upright hammer head is at most 160 sheet pixels high, and the massive long horizontal shaft occupies most of its width. Do not enlarge the head into the empty upper third.",
+        "transparent_background": true,
+        "referenced_image_paths": [
+          "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/artwork/devil-redraw/uhd-guide.png",
+          "D:/Projects/Project_WF/.claude/worktrees/adoring-hypatia-000557/References/codex-appearance/22/racial-masters/horde-whole.png",
+          "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/artwork/devil-redraw/fhd-paint.png"
+        ],
+        "generated_file": "exec-f13cc6f1-8eaf-49a2-bbd9-0ab1b5a80d4c.png",
+        "paint": "round1-uhd-paint.png",
+        "sha256": "5ac981cd2d55a0a90787ea60dc06e765629b67b0818253b572740c30ee9f61ad",
+        "reference_sha256": [
+          "34462ee3d595f2fa2fda95ec5110c40a8b0ca72126b1b8270e5b8a3c61d4dcf0",
+          "cd4911bce92663764c2136e67c31227ac291c5715e2ae1fc5126fa690a7258e1",
+          "7fa0c0131a7995cf54c83cd03e3e53c859566294902eef7f05d8203e34007a3d"
+        ],
+        "separate_shoulder_painting": {
+          "preset": "uhd-shoulders",
+          "tool": "ImageGen",
+          "method": "sketch-to-render",
+          "prompt": "Use case: sketch-to-render. Paint exactly the two very long horizontal gray shapes in image 1, as independent transparent layered fantasy game interface ornaments, one per row, x68..1468. This is a UHD NEW painting; no other objects or bars. Top ornament has its upright inner face on far RIGHT. Bottom ornament has its upright inner face on far LEFT. Image 2 is Horde faction horde-whole.png, material/emblem reference, no copying. Image 3 shows the approved direction for these newly commissioned hammer fittings, not its layout. Each scene is a single ancient two-handed hammer laid almost horizontally along the chat edge, one continuous unbroken thick leather-bound wooden handle, large fully visible squared runic soot-dark stone/iron hammer head at inner end, short broken/tusk fitting, subtly warm worn metal, an iron ring at the very outer tip, small #7A1414 torn cloth streamer with black Horde mark lying under the grip. A few flint-grey nicks catch light along the head. Thick pigskin wraps and the ring feel handmade. STRAIGHT square vertical face of head against the inner edge should be solid. The left/right hammer heads are distinct. Long wrapped handles follow the shallow downward slope of the prescribed grey shoulders. Do not draw the silhouette in front of a solid slab: the two hammers themselves are the two forms. Retain the two independently placed rows and their empty surrounding space exactly. Each whole hammer is at least 5.6 times longer than it is tall, slim staff and ring, no vertical spikes. Rendering is aged and tactile with dark shadows and hand-painted wear, no text, labels, borders or scene. Background completely transparent.",
+          "transparent_background": true,
+          "referenced_image_paths": [
+            "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/artwork/faction-redraw/horde/round1-uhd-shoulders-guide.png",
+            "D:/Projects/Project_WF/.claude/worktrees/adoring-hypatia-000557/References/codex-appearance/22/racial-masters/horde-whole.png",
+            "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/artwork/faction-redraw/horde/round1-uhd-paint.png"
+          ],
+          "generated_file": "exec-32bdfa47-a8f7-428b-884c-12c00cea9281.png",
+          "paint": "round1-uhd-shoulders.png",
+          "sha256": "162d1a62af8d78a668849b005ff428e492dbe8727ee4b39893f98a36a0f8c2c2",
+          "reference_sha256": [
+            "55b78fe559dde4f27d8276cf6ec9a68ae43ae80f6e19061c0c125f63a3cdab57",
+            "cd4911bce92663764c2136e67c31227ac291c5715e2ae1fc5126fa690a7258e1",
+            "5ac981cd2d55a0a90787ea60dc06e765629b67b0818253b572740c30ee9f61ad"
+          ]
+        }
+      }
+    }
+  },
+  "review-round-2": {
+    "method": "ImageGen sketch-to-render for bare plates, banner and material surfaces at each preset. Captured weapon RGBA comes directly from the specified models; see Codex/weapons/registration.json and the native placement proof.",
+    "geometry_revision": "9313a13a",
+    "layout_manifest": "../../../geometry.json",
+    "presets": {
+      "fhd": {
+        "preset": "fhd",
+        "tool": "ImageGen",
+        "method": "sketch-to-render",
+        "prompt": "A production Warcraft bottom-HUD texture atlas for the FHD native layout. Sketch-to-render precisely over the three separate opaque grey stencil islands in reference 1. Their original pixel contours, aspect ratios, positions and valuable transparent breathing room are essential. Paint every grey pixel; transparent ground in between. Top row is the left shoulder BASE with tallest vertical butt on the RIGHT, middle row the right shoulder base with butt on LEFT, bottom is one low straight material rail. Lay the two shoulder bases exactly on each flat bottom, independent, front-on orthographic. These are mounted plate materials ONLY. The weapons are separate photographed assets and must be absent here. No illustration beyond these three islands, no HUD mock-up, words, action buttons, gradients on background, typography or decorative border around the canvas. Horde faction battle standard carpentry, original hand-painted, unusually high quality forged material matching reference 3 in brushwork only. Strong blackened battered iron edging #2A2522, stout dark scarred wooden post inside; flat knotted rawhide tie, hanging crimson #7A1414 two-tailed cloth with one bold black Horde emblem on the wide middle-to-outer portion of each shoulder. The cloth looks tied to a horizontal shaft seam along this base, substantial and plainly readable even at small native size. One coherent emblem banner with two free ragged ends. No layered orc pauldrons. Bottom rail is solid coal-forged steel, pitted with shallow irregular hammer strikes, faint asymmetric broad scratches and a worn high edge, no rope, braid, twist, repeating diagonal stripes or pattern. Reference 2 is faction banner culture and palette only; do not copy composition.",
+        "transparent_background": true,
+        "referenced_image_paths": [
+          "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/artwork/faction-redraw/horde/round2-fhd-base-guide.png",
+          "D:/Projects/Project_WF/.claude/worktrees/adoring-hypatia-000557/References/codex-appearance/22/racial-masters/horde-whole.png",
+          "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/artwork/devil-redraw/fhd-paint.png"
+        ],
+        "generated_file": "exec-44a0a1f8-a9cb-4528-a501-e25dd500bf49.png",
+        "paint": "round2-fhd-paint.png",
+        "sha256": "119e5553d8a46e0cb2d89d175f6d7da89626764ad2ab6eb8af4e5f495a5c1bd9",
+        "reference_sha256": [
+          "7821f83c41b6707725ed49806c65f8277138fee238065f078be9826220d8bea3",
+          "cd4911bce92663764c2136e67c31227ac291c5715e2ae1fc5126fa690a7258e1",
+          "7fa0c0131a7995cf54c83cd03e3e53c859566294902eef7f05d8203e34007a3d"
+        ]
+      },
+      "qhd": {
+        "preset": "qhd",
+        "tool": "ImageGen",
+        "method": "sketch-to-render",
+        "prompt": "A production Warcraft bottom-HUD texture atlas for the QHD native layout. Sketch-to-render precisely over the three separate opaque grey stencil islands in reference 1. Their original pixel contours, aspect ratios, positions and valuable transparent breathing room are essential. Paint every grey pixel; transparent ground in between. Top row is the left shoulder BASE with tallest vertical butt on the RIGHT, middle row the right shoulder base with butt on LEFT, bottom is one low straight material rail. Lay the two shoulder bases exactly on each flat bottom, independent, front-on orthographic. These are mounted plate materials ONLY. The weapons are separate photographed assets and must be absent here. No illustration beyond these three islands, no HUD mock-up, words, action buttons, gradients on background, typography or decorative border around the canvas. Horde faction battle standard carpentry, original hand-painted, unusually high quality forged material matching reference 3 in brushwork only. Strong blackened battered iron edging #2A2522, stout dark scarred wooden post inside; flat knotted rawhide tie, hanging crimson #7A1414 two-tailed cloth with one bold black Horde emblem on the wide middle-to-outer portion of each shoulder. The cloth looks tied to a horizontal shaft seam along this base, substantial and plainly readable even at small native size. One coherent emblem banner with two free ragged ends. No layered orc pauldrons. Bottom rail is solid coal-forged steel, pitted with shallow irregular hammer strikes, faint asymmetric broad scratches and a worn high edge, no rope, braid, twist, repeating diagonal stripes or pattern. Reference 2 is faction banner culture and palette only; do not copy composition.",
+        "transparent_background": true,
+        "referenced_image_paths": [
+          "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/artwork/faction-redraw/horde/round2-qhd-base-guide.png",
+          "D:/Projects/Project_WF/.claude/worktrees/adoring-hypatia-000557/References/codex-appearance/22/racial-masters/horde-whole.png",
+          "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/artwork/devil-redraw/fhd-paint.png"
+        ],
+        "generated_file": "exec-8bdcfeb6-a591-4f77-b0a2-d8749714521b.png",
+        "paint": "round2-qhd-paint.png",
+        "sha256": "23dd68a5b85c82e7245bec629d14e40219b748d137e8b88deba55ccc8ef419c8",
+        "reference_sha256": [
+          "fa460dcef93bba04c2d0953d35c9913e77f28ed4a4bc8b1f0c680ef2b78b4ce7",
+          "cd4911bce92663764c2136e67c31227ac291c5715e2ae1fc5126fa690a7258e1",
+          "7fa0c0131a7995cf54c83cd03e3e53c859566294902eef7f05d8203e34007a3d"
+        ]
+      },
+      "uhd": {
+        "preset": "uhd",
+        "tool": "ImageGen",
+        "method": "sketch-to-render",
+        "prompt": "A production Warcraft bottom-HUD texture atlas for the UHD native layout. Sketch-to-render precisely over the three separate opaque grey stencil islands in reference 1. Their original pixel contours, aspect ratios, positions and valuable transparent breathing room are essential. Paint every grey pixel; transparent ground in between. Top row is the left shoulder BASE with tallest vertical butt on the RIGHT, middle row the right shoulder base with butt on LEFT, bottom is one low straight material rail. Lay the two shoulder bases exactly on each flat bottom, independent, front-on orthographic. These are mounted plate materials ONLY. The weapons are separate photographed assets and must be absent here. No illustration beyond these three islands, no HUD mock-up, words, action buttons, gradients on background, typography or decorative border around the canvas. Horde faction battle standard carpentry, original hand-painted, unusually high quality forged material matching reference 3 in brushwork only. Strong blackened battered iron edging #2A2522, stout dark scarred wooden post inside; flat knotted rawhide tie, hanging crimson #7A1414 two-tailed cloth with one bold black Horde emblem on the wide middle-to-outer portion of each shoulder. The cloth looks tied to a horizontal shaft seam along this base, substantial and plainly readable even at small native size. One coherent emblem banner with two free ragged ends. No layered orc pauldrons. Bottom rail is solid coal-forged steel, pitted with shallow irregular hammer strikes, faint asymmetric broad scratches and a worn high edge, no rope, braid, twist, repeating diagonal stripes or pattern. Reference 2 is faction banner culture and palette only; do not copy composition.",
+        "transparent_background": true,
+        "referenced_image_paths": [
+          "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/artwork/faction-redraw/horde/round2-uhd-base-guide.png",
+          "D:/Projects/Project_WF/.claude/worktrees/adoring-hypatia-000557/References/codex-appearance/22/racial-masters/horde-whole.png",
+          "D:/Projects/Project_WF/_local_only/rf27/References/codex-appearance/29-theme-decoration/artwork/devil-redraw/fhd-paint.png"
+        ],
+        "generated_file": "exec-ca3b36e6-333c-4e39-947f-f79a69125e67.png",
+        "paint": "round2-uhd-paint.png",
+        "sha256": "e8cf7cb2f41852c73deb11ae46cab04d9a43d5a20f9bfba0db5bb9826d2bf932",
+        "reference_sha256": [
+          "46b18ea1e59fcd7eada27793292bc5d1332ad0b23e4ffa028684b3d323facf67",
+          "cd4911bce92663764c2136e67c31227ac291c5715e2ae1fc5126fa690a7258e1",
+          "7fa0c0131a7995cf54c83cd03e3e53c859566294902eef7f05d8203e34007a3d"
+        ]
+      }
+    },
+    "weapon_sources": "../../../Codex/weapons/registration.json"
+  },
+  "r292-capture-placement": {
+    "weapon_generation": false,
+    "cutouts": "../../../Codex/weapons/registration.json",
+    "transforms": {
+      "doomhammer": {
+        "left": "upper unchanged",
+        "right": "lower rotated 180 degrees"
+      }
+    },
+    "artwork": "Same-preset ImageGen material and round-2 shoulder paintings listed above",
+    "placement_record": "../../../faction-redraw/horde/round2-sources.json"
+  },
+  "r298-rail-mount": {
+    "method": "Existing rail and painted pennants. Captured head at 1.2 times outer height with a half-border gap beside the body. Only the top cap wraps over the corner.",
+    "weapon_generation": false,
+    "cutouts": "../../../Codex/weapons/registration.json",
+    "placement_record": "../../../faction-redraw/horde/round2-sources.json"
+  },
+  "r299-outside-surround": {
+    "method": "Registered upper/lower hammer halves at 1.2 times surround height. The entire nonzero-alpha bounds are outside the side edge; both cut faces stay on the original rail.",
+    "weapon_generation": false,
+    "cutouts": "../../../Codex/weapons/registration.json",
+    "placement_record": "../../../faction-redraw/horde/round2-sources.json"
+  },
+  "r300-riveted-band": {
+    "method": "Use the registered capture at the half-pixel centre of its leather grip. Set one isotropic scale for both faces, register the upper bevel on the top border and the inner end against the outside jamb. The cap wraps above the jamb.",
+    "weapon_generation": false,
+    "source": "../../../Codex/weapons/registration.json",
+    "placement_record": "../../../faction-redraw/horde/round2-sources.json"
+  }
+}

@@ -1,0 +1,3439 @@
+[
+  {
+    "preset": "fhd",
+    "source": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\artwork\\faction-redraw\\horde\\round1-fhd-paint.png",
+    "source_sha256": "5228463899d16032a607a536bdad46dcceceeb866a92529e996828138f543dd3",
+    "raw_source_size": [
+      1536,
+      1024
+    ],
+    "method": "Doomhammer-outside-surround-with-painted-pennants",
+    "cells": {
+      "left": {
+        "source_box": [
+          87,
+          81,
+          565,
+          495
+        ],
+        "component_box": [
+          89,
+          83,
+          563,
+          493
+        ],
+        "component_id": 0,
+        "component_pixels": 74935,
+        "size": [
+          478,
+          414
+        ],
+        "mapping_region": null,
+        "core_alpha_threshold": 200,
+        "antialias_margin": 2,
+        "isolated_component": true
+      },
+      "right": {
+        "source_box": [
+          972,
+          81,
+          1452,
+          492
+        ],
+        "component_box": [
+          974,
+          83,
+          1450,
+          490
+        ],
+        "component_id": 1,
+        "component_pixels": 75311,
+        "size": [
+          480,
+          411
+        ],
+        "mapping_region": null,
+        "core_alpha_threshold": 200,
+        "antialias_margin": 2,
+        "isolated_component": true
+      },
+      "rail": {
+        "source_box": [
+          80,
+          829,
+          1456,
+          936
+        ],
+        "component_box": [
+          82,
+          831,
+          1454,
+          934
+        ],
+        "component_id": 2,
+        "component_pixels": 138730,
+        "size": [
+          1376,
+          107
+        ],
+        "mapping_region": [
+          82,
+          831,
+          1454,
+          934
+        ],
+        "core_alpha_threshold": 200,
+        "antialias_margin": 2,
+        "isolated_component": true,
+        "source": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\artwork\\faction-redraw\\horde\\round2-fhd-paint.png",
+        "source_sha256": "119e5553d8a46e0cb2d89d175f6d7da89626764ad2ab6eb8af4e5f495a5c1bd9"
+      },
+      "status": {
+        "source_box": [
+          49,
+          718,
+          990,
+          818
+        ],
+        "component_box": [
+          51,
+          720,
+          988,
+          816
+        ],
+        "component_id": 5,
+        "component_pixels": 89856,
+        "size": [
+          941,
+          100
+        ],
+        "mapping_region": null,
+        "core_alpha_threshold": 200,
+        "antialias_margin": 2,
+        "isolated_component": true
+      },
+      "post": {
+        "source_box": [
+          1040,
+          527,
+          1202,
+          961
+        ],
+        "component_box": [
+          1042,
+          529,
+          1200,
+          959
+        ],
+        "component_id": 2,
+        "component_pixels": 45075,
+        "size": [
+          162,
+          434
+        ],
+        "mapping_region": null,
+        "core_alpha_threshold": 200,
+        "antialias_margin": 2,
+        "isolated_component": true
+      },
+      "rivet": {
+        "source_box": [
+          1264,
+          612,
+          1454,
+          805
+        ],
+        "component_box": [
+          1266,
+          614,
+          1452,
+          803
+        ],
+        "component_id": 4,
+        "component_pixels": 27547,
+        "size": [
+          190,
+          193
+        ],
+        "mapping_region": null,
+        "core_alpha_threshold": 200,
+        "antialias_margin": 2,
+        "isolated_component": true
+      }
+    },
+    "operations": [
+      {
+        "label": "rail",
+        "operation": "opaque-source-face-crop",
+        "source_box_in_cell": [
+          9,
+          3,
+          1368,
+          104
+        ]
+      },
+      {
+        "label": "rail",
+        "source_size": [
+          1359,
+          101
+        ],
+        "uniform_scale": 0.0594059405940594,
+        "output_size": [
+          81,
+          6
+        ],
+        "rounding_error": [
+          0.26732673267326845,
+          0.0
+        ]
+      },
+      {
+        "label": "rail",
+        "operation": "native-window-and-wrap-seam-blend",
+        "native_window_x": 5,
+        "native_period": 64,
+        "source_copies": 1,
+        "seam_blend_columns": 8,
+        "quarter_brightness": [
+          57.36936458333333,
+          57.77284374999999,
+          57.74496875,
+          56.54392708333333
+        ]
+      },
+      {
+        "label": "status",
+        "operation": "opaque-source-face-crop",
+        "source_box_in_cell": [
+          11,
+          2,
+          929,
+          98
+        ]
+      },
+      {
+        "label": "status",
+        "source_size": [
+          918,
+          96
+        ],
+        "uniform_scale": 0.22916666666666666,
+        "output_size": [
+          210,
+          22
+        ],
+        "rounding_error": [
+          -0.375,
+          0.0
+        ]
+      },
+      {
+        "label": "status",
+        "operation": "native-window-and-wrap-seam-blend",
+        "native_window_x": 8,
+        "native_period": 256,
+        "source_copies": 2,
+        "seam_blend_columns": 8,
+        "quarter_brightness": [
+          48.89996306818181,
+          48.93555255681818,
+          46.74378551136363,
+          47.0964893465909
+        ]
+      },
+      {
+        "label": "upright-shaft",
+        "source_size": [
+          80,
+          145
+        ],
+        "uniform_scale": 0.175,
+        "output_size": [
+          14,
+          25
+        ],
+        "rounding_error": [
+          0.0,
+          -0.375
+        ]
+      },
+      {
+        "label": "upright-shaft",
+        "operation": "native-shaft-row-repeat",
+        "source_box_in_middle": [
+          40,
+          0,
+          120,
+          145
+        ],
+        "native_size": [
+          14,
+          180
+        ],
+        "source_rows": 25
+      },
+      {
+        "label": "rivet",
+        "source_size": [
+          190,
+          190
+        ],
+        "uniform_scale": 0.042105263157894736,
+        "output_size": [
+          8,
+          8
+        ],
+        "rounding_error": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "label": "upright-top",
+        "source_size": [
+          161,
+          107
+        ],
+        "uniform_scale": 0.12149532710280374,
+        "output_size": [
+          20,
+          13
+        ],
+        "rounding_error": [
+          0.43925233644859674,
+          0.0
+        ]
+      },
+      {
+        "label": "upright-top",
+        "operation": "generated-upright-end-crop",
+        "source_box_in_cell": [
+          0,
+          0,
+          162,
+          108
+        ],
+        "trim_box": [
+          0,
+          1,
+          161,
+          108
+        ]
+      },
+      {
+        "label": "upright-foot",
+        "source_size": [
+          133,
+          94
+        ],
+        "uniform_scale": 0.1276595744680851,
+        "output_size": [
+          17,
+          12
+        ],
+        "rounding_error": [
+          0.02127659574468055,
+          1.7763568394002505e-15
+        ]
+      },
+      {
+        "label": "upright-foot",
+        "operation": "generated-upright-end-crop",
+        "source_box_in_cell": [
+          0,
+          339,
+          162,
+          434
+        ],
+        "trim_box": [
+          14,
+          0,
+          147,
+          94
+        ]
+      },
+      {
+        "label": "upright-top",
+        "source_size": [
+          161,
+          107
+        ],
+        "uniform_scale": 0.12149532710280374,
+        "output_size": [
+          20,
+          13
+        ],
+        "rounding_error": [
+          0.43925233644859674,
+          0.0
+        ]
+      },
+      {
+        "label": "upright-top",
+        "operation": "generated-upright-end-crop",
+        "source_box_in_cell": [
+          0,
+          0,
+          162,
+          108
+        ],
+        "trim_box": [
+          0,
+          1,
+          161,
+          108
+        ]
+      },
+      {
+        "label": "upright-foot",
+        "source_size": [
+          133,
+          94
+        ],
+        "uniform_scale": 0.1276595744680851,
+        "output_size": [
+          17,
+          12
+        ],
+        "rounding_error": [
+          0.02127659574468055,
+          1.7763568394002505e-15
+        ]
+      },
+      {
+        "label": "upright-foot",
+        "operation": "generated-upright-end-crop",
+        "source_box_in_cell": [
+          0,
+          339,
+          162,
+          434
+        ],
+        "trim_box": [
+          14,
+          0,
+          147,
+          94
+        ]
+      },
+      {
+        "label": "upright-top",
+        "source_size": [
+          161,
+          107
+        ],
+        "uniform_scale": 0.12149532710280374,
+        "output_size": [
+          20,
+          13
+        ],
+        "rounding_error": [
+          0.43925233644859674,
+          0.0
+        ]
+      },
+      {
+        "label": "upright-top",
+        "operation": "generated-upright-end-crop",
+        "source_box_in_cell": [
+          0,
+          0,
+          162,
+          108
+        ],
+        "trim_box": [
+          0,
+          1,
+          161,
+          108
+        ]
+      },
+      {
+        "label": "upright-foot",
+        "source_size": [
+          133,
+          94
+        ],
+        "uniform_scale": 0.1276595744680851,
+        "output_size": [
+          17,
+          12
+        ],
+        "rounding_error": [
+          0.02127659574468055,
+          1.7763568394002505e-15
+        ]
+      },
+      {
+        "label": "upright-foot",
+        "operation": "generated-upright-end-crop",
+        "source_box_in_cell": [
+          0,
+          339,
+          162,
+          434
+        ],
+        "trim_box": [
+          14,
+          0,
+          147,
+          94
+        ]
+      },
+      {
+        "label": "upright-top",
+        "source_size": [
+          161,
+          107
+        ],
+        "uniform_scale": 0.12149532710280374,
+        "output_size": [
+          20,
+          13
+        ],
+        "rounding_error": [
+          0.43925233644859674,
+          0.0
+        ]
+      },
+      {
+        "label": "upright-top",
+        "operation": "generated-upright-end-crop",
+        "source_box_in_cell": [
+          0,
+          0,
+          162,
+          108
+        ],
+        "trim_box": [
+          0,
+          1,
+          161,
+          108
+        ]
+      },
+      {
+        "label": "upright-foot",
+        "source_size": [
+          133,
+          94
+        ],
+        "uniform_scale": 0.1276595744680851,
+        "output_size": [
+          17,
+          12
+        ],
+        "rounding_error": [
+          0.02127659574468055,
+          1.7763568394002505e-15
+        ]
+      },
+      {
+        "label": "upright-foot",
+        "operation": "generated-upright-end-crop",
+        "source_box_in_cell": [
+          0,
+          339,
+          162,
+          434
+        ],
+        "trim_box": [
+          14,
+          0,
+          147,
+          94
+        ]
+      }
+    ],
+    "layout": "six-global-foreground-components",
+    "joint_rim_phase": 35,
+    "proposals": [],
+    "native_ornament_placements": [
+      {
+        "anchor": "end_left",
+        "position": [
+          0,
+          765
+        ],
+        "drawn": [
+          71,
+          95
+        ]
+      },
+      {
+        "anchor": "end_right",
+        "position": [
+          1848,
+          765
+        ],
+        "drawn": [
+          72,
+          95
+        ]
+      },
+      {
+        "anchor": "divider1_top",
+        "position": [
+          420,
+          856
+        ],
+        "drawn": [
+          36,
+          13
+        ]
+      },
+      {
+        "anchor": "divider1_foot",
+        "position": [
+          420,
+          1040
+        ],
+        "drawn": [
+          36,
+          12
+        ]
+      },
+      {
+        "anchor": "divider2_top",
+        "position": [
+          859,
+          856
+        ],
+        "drawn": [
+          36,
+          13
+        ]
+      },
+      {
+        "anchor": "divider2_foot",
+        "position": [
+          859,
+          1040
+        ],
+        "drawn": [
+          36,
+          12
+        ]
+      },
+      {
+        "anchor": "divider3_top",
+        "position": [
+          1270,
+          856
+        ],
+        "drawn": [
+          36,
+          13
+        ]
+      },
+      {
+        "anchor": "divider3_foot",
+        "position": [
+          1270,
+          1040
+        ],
+        "drawn": [
+          36,
+          12
+        ]
+      },
+      {
+        "anchor": "divider4_top",
+        "position": [
+          1464,
+          856
+        ],
+        "drawn": [
+          36,
+          13
+        ]
+      },
+      {
+        "anchor": "divider4_foot",
+        "position": [
+          1464,
+          1040
+        ],
+        "drawn": [
+          36,
+          12
+        ]
+      }
+    ],
+    "chat_background_rgba": [
+      26,
+      15,
+      11,
+      92
+    ],
+    "round2_base_source": {
+      "preset": "fhd",
+      "source": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\artwork\\faction-redraw\\horde\\round2-fhd-paint.png",
+      "source_sha256": "119e5553d8a46e0cb2d89d175f6d7da89626764ad2ab6eb8af4e5f495a5c1bd9",
+      "raw_source_size": [
+        1536,
+        1024
+      ],
+      "method": "original-ImageGen-atlas-extraction",
+      "cells": {
+        "left": {
+          "source_box": [
+            586,
+            128,
+            943,
+            418
+          ],
+          "component_box": [
+            588,
+            130,
+            941,
+            416
+          ],
+          "component_id": 0,
+          "component_pixels": 66336,
+          "size": [
+            357,
+            290
+          ],
+          "mapping_region": [
+            588,
+            130,
+            941,
+            416
+          ],
+          "core_alpha_threshold": 200,
+          "antialias_margin": 2,
+          "isolated_component": true
+        },
+        "right": {
+          "source_box": [
+            587,
+            479,
+            947,
+            771
+          ],
+          "component_box": [
+            589,
+            481,
+            945,
+            769
+          ],
+          "component_id": 1,
+          "component_pixels": 67973,
+          "size": [
+            360,
+            292
+          ],
+          "mapping_region": [
+            589,
+            481,
+            945,
+            769
+          ],
+          "core_alpha_threshold": 200,
+          "antialias_margin": 2,
+          "isolated_component": true
+        },
+        "rail": {
+          "source_box": [
+            80,
+            829,
+            1456,
+            936
+          ],
+          "component_box": [
+            82,
+            831,
+            1454,
+            934
+          ],
+          "component_id": 2,
+          "component_pixels": 138730,
+          "size": [
+            1376,
+            107
+          ],
+          "mapping_region": [
+            82,
+            831,
+            1454,
+            934
+          ],
+          "core_alpha_threshold": 200,
+          "antialias_margin": 2,
+          "isolated_component": true
+        }
+      },
+      "operations": [
+        {
+          "label": "flag-left",
+          "source_size": [
+            275,
+            150
+          ],
+          "uniform_scale": 0.02909090909090909,
+          "output_size": [
+            8,
+            4
+          ],
+          "rounding_error": [
+            0.0,
+            -0.3636363636363633
+          ]
+        },
+        {
+          "label": "flag-right",
+          "source_size": [
+            272,
+            164
+          ],
+          "uniform_scale": 0.029411764705882353,
+          "output_size": [
+            8,
+            5
+          ],
+          "rounding_error": [
+            0.0,
+            0.17647058823529438
+          ]
+        },
+        {
+          "label": "rail",
+          "operation": "opaque-source-face-crop",
+          "source_box_in_cell": [
+            9,
+            3,
+            1368,
+            104
+          ]
+        },
+        {
+          "label": "rail",
+          "source_size": [
+            1359,
+            101
+          ],
+          "uniform_scale": 0.09900990099009901,
+          "output_size": [
+            135,
+            10
+          ],
+          "rounding_error": [
+            0.44554455445543795,
+            0.0
+          ]
+        },
+        {
+          "label": "rail",
+          "operation": "native-window-and-wrap-seam-blend",
+          "native_window_x": 36,
+          "native_period": 64,
+          "source_copies": 1,
+          "seam_blend_columns": 8,
+          "quarter_brightness": [
+            56.9978375,
+            55.92628749999999,
+            57.310075,
+            55.51600625
+          ]
+        }
+      ],
+      "cell_mapping": {
+        "file": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\artwork\\faction-redraw\\horde\\round2-fhd-paint.cells.json",
+        "sha256": "372ba2b2fe2321091f602caabe07f4dadf8d66041d7e9cadbbd8cd2a7684bf02"
+      }
+    },
+    "painted_flags": {
+      "left": {
+        "source": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\artwork\\faction-redraw\\horde\\round2-fhd-paint.png",
+        "source_sha256": "119e5553d8a46e0cb2d89d175f6d7da89626764ad2ab6eb8af4e5f495a5c1bd9",
+        "source_box": [
+          625,
+          258,
+          900,
+          408
+        ],
+        "knot_polygon": [
+          [
+            874,
+            258
+          ],
+          [
+            891,
+            258
+          ],
+          [
+            899,
+            269
+          ],
+          [
+            892,
+            281
+          ],
+          [
+            875,
+            275
+          ]
+        ],
+        "uniform_scale": 0.02909090909090909,
+        "native_size": [
+          8,
+          4
+        ],
+        "world_xy": [
+          -286,
+          847
+        ],
+        "visible_grip_width": 0,
+        "grip_attachment_x": -278,
+        "shoulder_width": 55
+      },
+      "right": {
+        "source": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\artwork\\faction-redraw\\horde\\round2-fhd-paint.png",
+        "source_sha256": "119e5553d8a46e0cb2d89d175f6d7da89626764ad2ab6eb8af4e5f495a5c1bd9",
+        "source_box": [
+          626,
+          598,
+          898,
+          762
+        ],
+        "knot_polygon": [
+          [
+            626,
+            598
+          ],
+          [
+            646,
+            602
+          ],
+          [
+            657,
+            613
+          ],
+          [
+            648,
+            628
+          ],
+          [
+            631,
+            621
+          ]
+        ],
+        "uniform_scale": 0.029411764705882353,
+        "native_size": [
+          8,
+          5
+        ],
+        "world_xy": [
+          2198,
+          847
+        ],
+        "visible_grip_width": 0,
+        "grip_attachment_x": 2198,
+        "shoulder_width": 55
+      }
+    },
+    "cap_shoulder_decoration": false,
+    "weapon": {
+      "name": "doomhammer",
+      "registration": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\Codex\\weapons\\registration.json",
+      "captured_files": {
+        "whole": {
+          "file": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\Codex\\weapons\\doomhammer-whole.png",
+          "sha256": "3d7783f1371c48f8d4140413fd0d449f3c1315131db7ee37f8bb9fa30ec02e52",
+          "size": [
+            537,
+            247
+          ]
+        },
+        "upper": {
+          "file": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\Codex\\weapons\\doomhammer-upper.png",
+          "sha256": "eca24a9cafd4e47399da8d96ea478e0a1325261ab997cfc4721cd16adef54ff2",
+          "size": [
+            537,
+            123
+          ]
+        },
+        "lower": {
+          "file": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\Codex\\weapons\\doomhammer-lower.png",
+          "sha256": "a8f4952a5d37d4953bfdaf97816daf248754487a7aeb3efc5c6343a12b24fe80",
+          "size": [
+            537,
+            124
+          ]
+        }
+      },
+      "source_record": {
+        "whole": "doomhammer-whole.png",
+        "grip_end": "doomhammer-grip-end.png",
+        "head_end": "doomhammer-head-end.png",
+        "upper": "doomhammer-upper.png",
+        "lower": "doomhammer-lower.png",
+        "source": "References/claude-appearance/81-weapon-refs/browser/doomhammer-legion-artifact.jpg",
+        "source_sha256": "10110f5afed9e45ee58ad196f8e66af2b2f9f9956dcb55dd24e4351cdf0fdf5c",
+        "crop_rect": [
+          137,
+          141,
+          674,
+          388
+        ],
+        "source_grip_cut_x": 320,
+        "cut_x": 183,
+        "source_grip_center_y": 264,
+        "cut_y": 123,
+        "split_axis": "longitudinal",
+        "source_usable_grip_endpoints": [
+          238,
+          402
+        ],
+        "grip_centerline": [
+          [
+            101,
+            123
+          ],
+          [
+            265,
+            123
+          ]
+        ],
+        "head_bounds": [
+          353,
+          1,
+          537,
+          247
+        ],
+        "foreground_source_rgb_mismatches": 0,
+        "rejoined_rgba_mismatches": 0,
+        "edge_softening_sigma_px": 0.48,
+        "sha256": {
+          "whole": "3d7783f1371c48f8d4140413fd0d449f3c1315131db7ee37f8bb9fa30ec02e52",
+          "grip_end": "ccce0debc2c982dd769a760b5e65ce2e0ccdc401461d7cf83902f3ff76442581",
+          "head_end": "a77d25669af83da62c4b0078907568443e0cdd212910d8f376761318c15155fa",
+          "upper": "eca24a9cafd4e47399da8d96ea478e0a1325261ab997cfc4721cd16adef54ff2",
+          "lower": "a8f4952a5d37d4953bfdaf97816daf248754487a7aeb3efc5c6343a12b24fe80"
+        },
+        "source_boxes": {
+          "grip_end": [
+            0,
+            0,
+            183,
+            247
+          ],
+          "head_end": [
+            183,
+            0,
+            537,
+            247
+          ],
+          "upper": [
+            0,
+            0,
+            537,
+            123
+          ],
+          "lower": [
+            0,
+            123,
+            537,
+            247
+          ]
+        }
+      },
+      "split_axis": "longitudinal",
+      "cut_y": 123,
+      "complementary_source_boxes": {
+        "upper": [
+          0,
+          0,
+          537,
+          123
+        ],
+        "lower": [
+          0,
+          123,
+          537,
+          247
+        ]
+      },
+      "whole_crop_equality": true,
+      "generated_weapon": false,
+      "copies_per_half": 1,
+      "source_cut_y": 123.5,
+      "sampling": "bilinear",
+      "reference": "three-copper-rivet pale band",
+      "surround_outer_height": 60,
+      "native_placements": {
+        "left": {
+          "source_half": "upper",
+          "transform": "identity",
+          "world_xy": [
+            -296,
+            765
+          ],
+          "native_half_size": [
+            368,
+            85
+          ],
+          "uniform_scale": 0.6852886405959032,
+          "scaled_alpha_bounds": [
+            0,
+            0,
+            367,
+            85
+          ],
+          "mount_xy": [
+            0,
+            765
+          ],
+          "cut_face": "bottom",
+          "cut_face_y": 850,
+          "full_alpha30_height": 85,
+          "band_top_y": 796,
+          "band_bottom_y_exclusive": 816,
+          "surround_top_y": 796,
+          "band_end_x": 55,
+          "surround_outer_x": 55
+        },
+        "right": {
+          "source_half": "lower",
+          "transform": "rotate-180",
+          "world_xy": [
+            1848,
+            765
+          ],
+          "native_half_size": [
+            368,
+            85
+          ],
+          "uniform_scale": 0.6852886405959032,
+          "scaled_alpha_bounds": [
+            0,
+            0,
+            368,
+            85
+          ],
+          "mount_xy": [
+            1848,
+            765
+          ],
+          "cut_face": "bottom",
+          "cut_face_y": 850,
+          "full_alpha30_height": 85,
+          "band_top_y": 796,
+          "band_bottom_y_exclusive": 815,
+          "surround_top_y": 796,
+          "band_end_x": 1865,
+          "surround_outer_x": 1865
+        }
+      },
+      "straight_bottom_cut_faces": true,
+      "common_scale": 0.6852886405959032
+    },
+    "registration_name": "mounted_weapons"
+  },
+  {
+    "preset": "qhd",
+    "source": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\artwork\\faction-redraw\\horde\\round1-qhd-paint.png",
+    "source_sha256": "308c219f08f8677210aaa295cdab743b5e121e8dfb6c00bc6b274f357708b18f",
+    "raw_source_size": [
+      1536,
+      1024
+    ],
+    "method": "Doomhammer-outside-surround-with-painted-pennants",
+    "cells": {
+      "left": {
+        "source_box": [
+          48,
+          355,
+          749,
+          620
+        ],
+        "component_box": [
+          50,
+          357,
+          747,
+          618
+        ],
+        "component_id": 0,
+        "component_pixels": 71538,
+        "size": [
+          701,
+          265
+        ],
+        "mapping_region": null,
+        "core_alpha_threshold": 200,
+        "antialias_margin": 2,
+        "isolated_component": true
+      },
+      "right": {
+        "source_box": [
+          788,
+          355,
+          1489,
+          617
+        ],
+        "component_box": [
+          790,
+          357,
+          1487,
+          615
+        ],
+        "component_id": 1,
+        "component_pixels": 67723,
+        "size": [
+          701,
+          262
+        ],
+        "mapping_region": null,
+        "core_alpha_threshold": 200,
+        "antialias_margin": 2,
+        "isolated_component": true
+      },
+      "rail": {
+        "source_box": [
+          88,
+          830,
+          1448,
+          936
+        ],
+        "component_box": [
+          90,
+          832,
+          1446,
+          934
+        ],
+        "component_id": 2,
+        "component_pixels": 136696,
+        "size": [
+          1360,
+          106
+        ],
+        "mapping_region": [
+          90,
+          832,
+          1446,
+          934
+        ],
+        "core_alpha_threshold": 200,
+        "antialias_margin": 2,
+        "isolated_component": true,
+        "source": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\artwork\\faction-redraw\\horde\\round2-qhd-paint.png",
+        "source_sha256": "23dd68a5b85c82e7245bec629d14e40219b748d137e8b88deba55ccc8ef419c8"
+      },
+      "status": {
+        "source_box": [
+          50,
+          799,
+          988,
+          897
+        ],
+        "component_box": [
+          52,
+          801,
+          986,
+          895
+        ],
+        "component_id": 5,
+        "component_pixels": 86908,
+        "size": [
+          938,
+          98
+        ],
+        "mapping_region": null,
+        "core_alpha_threshold": 200,
+        "antialias_margin": 2,
+        "isolated_component": true
+      },
+      "post": {
+        "source_box": [
+          1033,
+          619,
+          1177,
+          1006
+        ],
+        "component_box": [
+          1035,
+          621,
+          1175,
+          1004
+        ],
+        "component_id": 2,
+        "component_pixels": 35971,
+        "size": [
+          144,
+          387
+        ],
+        "mapping_region": null,
+        "core_alpha_threshold": 200,
+        "antialias_margin": 2,
+        "isolated_component": true
+      },
+      "rivet": {
+        "source_box": [
+          1258,
+          686,
+          1442,
+          871
+        ],
+        "component_box": [
+          1260,
+          688,
+          1440,
+          869
+        ],
+        "component_id": 4,
+        "component_pixels": 25542,
+        "size": [
+          184,
+          185
+        ],
+        "mapping_region": null,
+        "core_alpha_threshold": 200,
+        "antialias_margin": 2,
+        "isolated_component": true
+      }
+    },
+    "operations": [
+      {
+        "label": "rail",
+        "operation": "opaque-source-face-crop",
+        "source_box_in_cell": [
+          7,
+          3,
+          1354,
+          103
+        ]
+      },
+      {
+        "label": "rail",
+        "source_size": [
+          1347,
+          100
+        ],
+        "uniform_scale": 0.08,
+        "output_size": [
+          108,
+          8
+        ],
+        "rounding_error": [
+          0.23999999999999488,
+          0.0
+        ]
+      },
+      {
+        "label": "rail",
+        "operation": "native-window-and-wrap-seam-blend",
+        "native_window_x": 22,
+        "native_period": 64,
+        "source_copies": 1,
+        "seam_blend_columns": 8,
+        "quarter_brightness": [
+          59.568578125,
+          58.660875,
+          59.5964296875,
+          60.23506249999999
+        ]
+      },
+      {
+        "label": "status",
+        "operation": "opaque-source-face-crop",
+        "source_box_in_cell": [
+          6,
+          2,
+          932,
+          95
+        ]
+      },
+      {
+        "label": "status",
+        "source_size": [
+          926,
+          93
+        ],
+        "uniform_scale": 0.25806451612903225,
+        "output_size": [
+          239,
+          24
+        ],
+        "rounding_error": [
+          0.032258064516128115,
+          0.0
+        ]
+      },
+      {
+        "label": "status",
+        "operation": "native-window-and-wrap-seam-blend",
+        "native_window_x": 166,
+        "native_period": 256,
+        "source_copies": 2,
+        "seam_blend_columns": 8,
+        "quarter_brightness": [
+          46.915712890625,
+          46.87526627604168,
+          49.103680338541665,
+          49.27015755208333
+        ]
+      },
+      {
+        "label": "upright-shaft",
+        "source_size": [
+          71,
+          129
+        ],
+        "uniform_scale": 0.2535211267605634,
+        "output_size": [
+          18,
+          33
+        ],
+        "rounding_error": [
+          0.0,
+          0.29577464788732755
+        ]
+      },
+      {
+        "label": "upright-shaft",
+        "operation": "native-shaft-row-repeat",
+        "source_box_in_middle": [
+          38,
+          0,
+          109,
+          129
+        ],
+        "native_size": [
+          18,
+          208
+        ],
+        "source_rows": 33
+      },
+      {
+        "label": "rivet",
+        "source_size": [
+          184,
+          184
+        ],
+        "uniform_scale": 0.05434782608695652,
+        "output_size": [
+          10,
+          10
+        ],
+        "rounding_error": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "label": "upright-top",
+        "source_size": [
+          144,
+          96
+        ],
+        "uniform_scale": 0.16666666666666666,
+        "output_size": [
+          24,
+          16
+        ],
+        "rounding_error": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "label": "upright-top",
+        "operation": "generated-upright-end-crop",
+        "source_box_in_cell": [
+          0,
+          0,
+          144,
+          97
+        ],
+        "trim_box": [
+          0,
+          1,
+          144,
+          97
+        ]
+      },
+      {
+        "label": "upright-foot",
+        "source_size": [
+          123,
+          84
+        ],
+        "uniform_scale": 0.19047619047619047,
+        "output_size": [
+          23,
+          16
+        ],
+        "rounding_error": [
+          -0.42857142857142705,
+          0.0
+        ]
+      },
+      {
+        "label": "upright-foot",
+        "operation": "generated-upright-end-crop",
+        "source_box_in_cell": [
+          0,
+          302,
+          144,
+          387
+        ],
+        "trim_box": [
+          14,
+          0,
+          137,
+          84
+        ]
+      },
+      {
+        "label": "upright-top",
+        "source_size": [
+          144,
+          96
+        ],
+        "uniform_scale": 0.16666666666666666,
+        "output_size": [
+          24,
+          16
+        ],
+        "rounding_error": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "label": "upright-top",
+        "operation": "generated-upright-end-crop",
+        "source_box_in_cell": [
+          0,
+          0,
+          144,
+          97
+        ],
+        "trim_box": [
+          0,
+          1,
+          144,
+          97
+        ]
+      },
+      {
+        "label": "upright-foot",
+        "source_size": [
+          123,
+          84
+        ],
+        "uniform_scale": 0.19047619047619047,
+        "output_size": [
+          23,
+          16
+        ],
+        "rounding_error": [
+          -0.42857142857142705,
+          0.0
+        ]
+      },
+      {
+        "label": "upright-foot",
+        "operation": "generated-upright-end-crop",
+        "source_box_in_cell": [
+          0,
+          302,
+          144,
+          387
+        ],
+        "trim_box": [
+          14,
+          0,
+          137,
+          84
+        ]
+      },
+      {
+        "label": "upright-top",
+        "source_size": [
+          144,
+          96
+        ],
+        "uniform_scale": 0.16666666666666666,
+        "output_size": [
+          24,
+          16
+        ],
+        "rounding_error": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "label": "upright-top",
+        "operation": "generated-upright-end-crop",
+        "source_box_in_cell": [
+          0,
+          0,
+          144,
+          97
+        ],
+        "trim_box": [
+          0,
+          1,
+          144,
+          97
+        ]
+      },
+      {
+        "label": "upright-foot",
+        "source_size": [
+          123,
+          84
+        ],
+        "uniform_scale": 0.19047619047619047,
+        "output_size": [
+          23,
+          16
+        ],
+        "rounding_error": [
+          -0.42857142857142705,
+          0.0
+        ]
+      },
+      {
+        "label": "upright-foot",
+        "operation": "generated-upright-end-crop",
+        "source_box_in_cell": [
+          0,
+          302,
+          144,
+          387
+        ],
+        "trim_box": [
+          14,
+          0,
+          137,
+          84
+        ]
+      },
+      {
+        "label": "upright-top",
+        "source_size": [
+          144,
+          96
+        ],
+        "uniform_scale": 0.16666666666666666,
+        "output_size": [
+          24,
+          16
+        ],
+        "rounding_error": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "label": "upright-top",
+        "operation": "generated-upright-end-crop",
+        "source_box_in_cell": [
+          0,
+          0,
+          144,
+          97
+        ],
+        "trim_box": [
+          0,
+          1,
+          144,
+          97
+        ]
+      },
+      {
+        "label": "upright-foot",
+        "source_size": [
+          123,
+          84
+        ],
+        "uniform_scale": 0.19047619047619047,
+        "output_size": [
+          23,
+          16
+        ],
+        "rounding_error": [
+          -0.42857142857142705,
+          0.0
+        ]
+      },
+      {
+        "label": "upright-foot",
+        "operation": "generated-upright-end-crop",
+        "source_box_in_cell": [
+          0,
+          302,
+          144,
+          387
+        ],
+        "trim_box": [
+          14,
+          0,
+          137,
+          84
+        ]
+      }
+    ],
+    "layout": "six-global-foreground-components",
+    "joint_rim_phase": 13,
+    "proposals": [
+      {
+        "file": "qhd-proposal-join-left.png",
+        "side": "left",
+        "x": 214,
+        "y": 1074,
+        "width": 34,
+        "height": 112
+      },
+      {
+        "file": "qhd-proposal-join-right.png",
+        "side": "right",
+        "x": 2311,
+        "y": 1074,
+        "width": 35,
+        "height": 112
+      }
+    ],
+    "native_ornament_placements": [
+      {
+        "anchor": "end_left",
+        "position": [
+          0,
+          1074
+        ],
+        "drawn": [
+          214,
+          112
+        ]
+      },
+      {
+        "anchor": "end_right",
+        "position": [
+          2346,
+          1074
+        ],
+        "drawn": [
+          214,
+          112
+        ]
+      },
+      {
+        "anchor": "divider1_top",
+        "position": [
+          595,
+          1182
+        ],
+        "drawn": [
+          48,
+          16
+        ]
+      },
+      {
+        "anchor": "divider1_foot",
+        "position": [
+          595,
+          1394
+        ],
+        "drawn": [
+          48,
+          16
+        ]
+      },
+      {
+        "anchor": "divider2_top",
+        "position": [
+          1215,
+          1182
+        ],
+        "drawn": [
+          48,
+          16
+        ]
+      },
+      {
+        "anchor": "divider2_foot",
+        "position": [
+          1215,
+          1394
+        ],
+        "drawn": [
+          48,
+          16
+        ]
+      },
+      {
+        "anchor": "divider3_top",
+        "position": [
+          1691,
+          1182
+        ],
+        "drawn": [
+          48,
+          16
+        ]
+      },
+      {
+        "anchor": "divider3_foot",
+        "position": [
+          1691,
+          1394
+        ],
+        "drawn": [
+          48,
+          16
+        ]
+      },
+      {
+        "anchor": "divider4_top",
+        "position": [
+          1917,
+          1182
+        ],
+        "drawn": [
+          48,
+          16
+        ]
+      },
+      {
+        "anchor": "divider4_foot",
+        "position": [
+          1917,
+          1394
+        ],
+        "drawn": [
+          48,
+          16
+        ]
+      }
+    ],
+    "chat_background_rgba": [
+      26,
+      15,
+      11,
+      92
+    ],
+    "round2_base_source": {
+      "preset": "qhd",
+      "source": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\artwork\\faction-redraw\\horde\\round2-qhd-paint.png",
+      "source_sha256": "23dd68a5b85c82e7245bec629d14e40219b748d137e8b88deba55ccc8ef419c8",
+      "raw_source_size": [
+        1536,
+        1024
+      ],
+      "method": "original-ImageGen-atlas-extraction",
+      "cells": {
+        "left": {
+          "source_box": [
+            99,
+            48,
+            1436,
+            366
+          ],
+          "component_box": [
+            101,
+            50,
+            1434,
+            364
+          ],
+          "component_id": 0,
+          "component_pixels": 243391,
+          "size": [
+            1337,
+            318
+          ],
+          "mapping_region": [
+            101,
+            50,
+            1434,
+            364
+          ],
+          "core_alpha_threshold": 200,
+          "antialias_margin": 2,
+          "isolated_component": true
+        },
+        "right": {
+          "source_box": [
+            99,
+            398,
+            1438,
+            717
+          ],
+          "component_box": [
+            101,
+            400,
+            1436,
+            715
+          ],
+          "component_id": 1,
+          "component_pixels": 245939,
+          "size": [
+            1339,
+            319
+          ],
+          "mapping_region": [
+            101,
+            400,
+            1436,
+            715
+          ],
+          "core_alpha_threshold": 200,
+          "antialias_margin": 2,
+          "isolated_component": true
+        },
+        "rail": {
+          "source_box": [
+            88,
+            830,
+            1448,
+            936
+          ],
+          "component_box": [
+            90,
+            832,
+            1446,
+            934
+          ],
+          "component_id": 2,
+          "component_pixels": 136696,
+          "size": [
+            1360,
+            106
+          ],
+          "mapping_region": [
+            90,
+            832,
+            1446,
+            934
+          ],
+          "core_alpha_threshold": 200,
+          "antialias_margin": 2,
+          "isolated_component": true
+        }
+      },
+      "operations": [
+        {
+          "label": "flag-left",
+          "source_size": [
+            780,
+            258
+          ],
+          "uniform_scale": 0.06976744186046512,
+          "output_size": [
+            54,
+            18
+          ],
+          "rounding_error": [
+            -0.4186046511627879,
+            0.0
+          ]
+        },
+        {
+          "label": "flag-right",
+          "source_size": [
+            780,
+            267
+          ],
+          "uniform_scale": 0.06741573033707865,
+          "output_size": [
+            53,
+            18
+          ],
+          "rounding_error": [
+            0.4157303370786565,
+            0.0
+          ]
+        },
+        {
+          "label": "rail",
+          "operation": "opaque-source-face-crop",
+          "source_box_in_cell": [
+            7,
+            3,
+            1354,
+            103
+          ]
+        },
+        {
+          "label": "rail",
+          "source_size": [
+            1347,
+            100
+          ],
+          "uniform_scale": 0.12,
+          "output_size": [
+            162,
+            12
+          ],
+          "rounding_error": [
+            0.36000000000001364,
+            0.0
+          ]
+        },
+        {
+          "label": "rail",
+          "operation": "native-window-and-wrap-seam-blend",
+          "native_window_x": 24,
+          "native_period": 64,
+          "source_copies": 1,
+          "seam_blend_columns": 8,
+          "quarter_brightness": [
+            58.67174479166666,
+            58.964921874999995,
+            57.94249479166666,
+            56.79517708333333
+          ]
+        }
+      ],
+      "cell_mapping": {
+        "file": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\artwork\\faction-redraw\\horde\\round2-qhd-paint.cells.json",
+        "sha256": "334b150841e54494e0c8345c947f036ec6190397f1c8779f564c10a6ab4fdbc3"
+      }
+    },
+    "painted_flags": {
+      "left": {
+        "source": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\artwork\\faction-redraw\\horde\\round2-qhd-paint.png",
+        "source_sha256": "23dd68a5b85c82e7245bec629d14e40219b748d137e8b88deba55ccc8ef419c8",
+        "source_box": [
+          596,
+          91,
+          1376,
+          349
+        ],
+        "knot_polygon": [
+          [
+            1336,
+            91
+          ],
+          [
+            1375,
+            94
+          ],
+          [
+            1375,
+            141
+          ],
+          [
+            1350,
+            156
+          ],
+          [
+            1337,
+            137
+          ]
+        ],
+        "uniform_scale": 0.06976744186046512,
+        "native_size": [
+          54,
+          18
+        ],
+        "world_xy": [
+          -43,
+          1163
+        ],
+        "visible_grip_width": 100,
+        "grip_attachment_x": 10,
+        "shoulder_width": 229
+      },
+      "right": {
+        "source": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\artwork\\faction-redraw\\horde\\round2-qhd-paint.png",
+        "source_sha256": "23dd68a5b85c82e7245bec629d14e40219b748d137e8b88deba55ccc8ef419c8",
+        "source_box": [
+          155,
+          433,
+          935,
+          700
+        ],
+        "knot_polygon": [
+          [
+            155,
+            433
+          ],
+          [
+            184,
+            435
+          ],
+          [
+            196,
+            450
+          ],
+          [
+            187,
+            483
+          ],
+          [
+            161,
+            477
+          ]
+        ],
+        "uniform_scale": 0.06741573033707865,
+        "native_size": [
+          53,
+          18
+        ],
+        "world_xy": [
+          2549,
+          1163
+        ],
+        "visible_grip_width": 100,
+        "grip_attachment_x": 2550,
+        "shoulder_width": 229
+      }
+    },
+    "cap_shoulder_decoration": false,
+    "weapon": {
+      "name": "doomhammer",
+      "registration": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\Codex\\weapons\\registration.json",
+      "captured_files": {
+        "whole": {
+          "file": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\Codex\\weapons\\doomhammer-whole.png",
+          "sha256": "3d7783f1371c48f8d4140413fd0d449f3c1315131db7ee37f8bb9fa30ec02e52",
+          "size": [
+            537,
+            247
+          ]
+        },
+        "upper": {
+          "file": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\Codex\\weapons\\doomhammer-upper.png",
+          "sha256": "eca24a9cafd4e47399da8d96ea478e0a1325261ab997cfc4721cd16adef54ff2",
+          "size": [
+            537,
+            123
+          ]
+        },
+        "lower": {
+          "file": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\Codex\\weapons\\doomhammer-lower.png",
+          "sha256": "a8f4952a5d37d4953bfdaf97816daf248754487a7aeb3efc5c6343a12b24fe80",
+          "size": [
+            537,
+            124
+          ]
+        }
+      },
+      "source_record": {
+        "whole": "doomhammer-whole.png",
+        "grip_end": "doomhammer-grip-end.png",
+        "head_end": "doomhammer-head-end.png",
+        "upper": "doomhammer-upper.png",
+        "lower": "doomhammer-lower.png",
+        "source": "References/claude-appearance/81-weapon-refs/browser/doomhammer-legion-artifact.jpg",
+        "source_sha256": "10110f5afed9e45ee58ad196f8e66af2b2f9f9956dcb55dd24e4351cdf0fdf5c",
+        "crop_rect": [
+          137,
+          141,
+          674,
+          388
+        ],
+        "source_grip_cut_x": 320,
+        "cut_x": 183,
+        "source_grip_center_y": 264,
+        "cut_y": 123,
+        "split_axis": "longitudinal",
+        "source_usable_grip_endpoints": [
+          238,
+          402
+        ],
+        "grip_centerline": [
+          [
+            101,
+            123
+          ],
+          [
+            265,
+            123
+          ]
+        ],
+        "head_bounds": [
+          353,
+          1,
+          537,
+          247
+        ],
+        "foreground_source_rgb_mismatches": 0,
+        "rejoined_rgba_mismatches": 0,
+        "edge_softening_sigma_px": 0.48,
+        "sha256": {
+          "whole": "3d7783f1371c48f8d4140413fd0d449f3c1315131db7ee37f8bb9fa30ec02e52",
+          "grip_end": "ccce0debc2c982dd769a760b5e65ce2e0ccdc401461d7cf83902f3ff76442581",
+          "head_end": "a77d25669af83da62c4b0078907568443e0cdd212910d8f376761318c15155fa",
+          "upper": "eca24a9cafd4e47399da8d96ea478e0a1325261ab997cfc4721cd16adef54ff2",
+          "lower": "a8f4952a5d37d4953bfdaf97816daf248754487a7aeb3efc5c6343a12b24fe80"
+        },
+        "source_boxes": {
+          "grip_end": [
+            0,
+            0,
+            183,
+            247
+          ],
+          "head_end": [
+            183,
+            0,
+            537,
+            247
+          ],
+          "upper": [
+            0,
+            0,
+            537,
+            123
+          ],
+          "lower": [
+            0,
+            123,
+            537,
+            247
+          ]
+        }
+      },
+      "split_axis": "longitudinal",
+      "cut_y": 123,
+      "complementary_source_boxes": {
+        "upper": [
+          0,
+          0,
+          537,
+          123
+        ],
+        "lower": [
+          0,
+          123,
+          537,
+          247
+        ]
+      },
+      "whole_crop_equality": true,
+      "generated_weapon": false,
+      "copies_per_half": 1,
+      "source_cut_y": 123.5,
+      "sampling": "bilinear",
+      "reference": "three-copper-rivet pale band",
+      "surround_outer_height": 72,
+      "native_placements": {
+        "left": {
+          "source_half": "upper",
+          "transform": "identity",
+          "world_xy": [
+            -186,
+            1074
+          ],
+          "native_half_size": [
+            435,
+            100
+          ],
+          "uniform_scale": 0.8100558659217877,
+          "scaled_alpha_bounds": [
+            0,
+            0,
+            434,
+            100
+          ],
+          "mount_xy": [
+            0,
+            1074
+          ],
+          "cut_face": "bottom",
+          "cut_face_y": 1174,
+          "full_alpha30_height": 100,
+          "band_top_y": 1110,
+          "band_bottom_y_exclusive": 1134,
+          "surround_top_y": 1110,
+          "band_end_x": 229,
+          "surround_outer_x": 229
+        },
+        "right": {
+          "source_half": "lower",
+          "transform": "rotate-180",
+          "world_xy": [
+            2311,
+            1074
+          ],
+          "native_half_size": [
+            435,
+            100
+          ],
+          "uniform_scale": 0.8100558659217877,
+          "scaled_alpha_bounds": [
+            0,
+            0,
+            435,
+            100
+          ],
+          "mount_xy": [
+            2311,
+            1074
+          ],
+          "cut_face": "bottom",
+          "cut_face_y": 1174,
+          "full_alpha30_height": 100,
+          "band_top_y": 1110,
+          "band_bottom_y_exclusive": 1133,
+          "surround_top_y": 1110,
+          "band_end_x": 2331,
+          "surround_outer_x": 2331
+        }
+      },
+      "straight_bottom_cut_faces": true,
+      "common_scale": 0.8100558659217877
+    },
+    "registration_name": "mounted_weapons"
+  },
+  {
+    "preset": "uhd",
+    "source": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\artwork\\faction-redraw\\horde\\round1-uhd-paint.png",
+    "source_sha256": "5ac981cd2d55a0a90787ea60dc06e765629b67b0818253b572740c30ee9f61ad",
+    "raw_source_size": [
+      1536,
+      1024
+    ],
+    "method": "Doomhammer-outside-surround-with-painted-pennants",
+    "cells": {
+      "left": {
+        "source_box": [
+          47,
+          308,
+          730,
+          532
+        ],
+        "component_box": [
+          49,
+          310,
+          728,
+          530
+        ],
+        "component_id": 0,
+        "component_pixels": 68302,
+        "size": [
+          683,
+          224
+        ],
+        "mapping_region": null,
+        "core_alpha_threshold": 200,
+        "antialias_margin": 2,
+        "isolated_component": true
+      },
+      "right": {
+        "source_box": [
+          807,
+          308,
+          1490,
+          530
+        ],
+        "component_box": [
+          809,
+          310,
+          1488,
+          528
+        ],
+        "component_id": 1,
+        "component_pixels": 67829,
+        "size": [
+          683,
+          222
+        ],
+        "mapping_region": null,
+        "core_alpha_threshold": 200,
+        "antialias_margin": 2,
+        "isolated_component": true
+      },
+      "rail": {
+        "source_box": [
+          74,
+          853,
+          1463,
+          959
+        ],
+        "component_box": [
+          76,
+          855,
+          1461,
+          957
+        ],
+        "component_id": 2,
+        "component_pixels": 141173,
+        "size": [
+          1389,
+          106
+        ],
+        "mapping_region": [
+          76,
+          855,
+          1461,
+          957
+        ],
+        "core_alpha_threshold": 200,
+        "antialias_margin": 2,
+        "isolated_component": true,
+        "source": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\artwork\\faction-redraw\\horde\\round2-uhd-paint.png",
+        "source_sha256": "e8cf7cb2f41852c73deb11ae46cab04d9a43d5a20f9bfba0db5bb9826d2bf932"
+      },
+      "status": {
+        "source_box": [
+          47,
+          717,
+          990,
+          819
+        ],
+        "component_box": [
+          49,
+          719,
+          988,
+          817
+        ],
+        "component_id": 5,
+        "component_pixels": 90651,
+        "size": [
+          943,
+          102
+        ],
+        "mapping_region": null,
+        "core_alpha_threshold": 200,
+        "antialias_margin": 2,
+        "isolated_component": true
+      },
+      "post": {
+        "source_box": [
+          1029,
+          533,
+          1189,
+          966
+        ],
+        "component_box": [
+          1031,
+          535,
+          1187,
+          964
+        ],
+        "component_id": 2,
+        "component_pixels": 42937,
+        "size": [
+          160,
+          433
+        ],
+        "mapping_region": null,
+        "core_alpha_threshold": 200,
+        "antialias_margin": 2,
+        "isolated_component": true
+      },
+      "rivet": {
+        "source_box": [
+          1265,
+          615,
+          1449,
+          803
+        ],
+        "component_box": [
+          1267,
+          617,
+          1447,
+          801
+        ],
+        "component_id": 4,
+        "component_pixels": 26166,
+        "size": [
+          184,
+          188
+        ],
+        "mapping_region": null,
+        "core_alpha_threshold": 200,
+        "antialias_margin": 2,
+        "isolated_component": true
+      }
+    },
+    "operations": [
+      {
+        "label": "rail",
+        "operation": "opaque-source-face-crop",
+        "source_box_in_cell": [
+          6,
+          3,
+          1384,
+          103
+        ]
+      },
+      {
+        "label": "rail",
+        "source_size": [
+          1378,
+          100
+        ],
+        "uniform_scale": 0.12,
+        "output_size": [
+          165,
+          12
+        ],
+        "rounding_error": [
+          -0.3599999999999852,
+          0.0
+        ]
+      },
+      {
+        "label": "rail",
+        "operation": "native-window-and-wrap-seam-blend",
+        "native_window_x": 43,
+        "native_period": 64,
+        "source_copies": 1,
+        "seam_blend_columns": 8,
+        "quarter_brightness": [
+          54.823828125,
+          54.958609375,
+          55.04171354166666,
+          54.96023437499999
+        ]
+      },
+      {
+        "label": "status",
+        "operation": "opaque-source-face-crop",
+        "source_box_in_cell": [
+          8,
+          3,
+          935,
+          99
+        ]
+      },
+      {
+        "label": "status",
+        "source_size": [
+          927,
+          96
+        ],
+        "uniform_scale": 0.2916666666666667,
+        "output_size": [
+          270,
+          28
+        ],
+        "rounding_error": [
+          -0.375,
+          0.0
+        ]
+      },
+      {
+        "label": "status",
+        "operation": "native-window-and-wrap-seam-blend",
+        "native_window_x": 3,
+        "native_period": 256,
+        "source_copies": 1,
+        "seam_blend_columns": 8,
+        "quarter_brightness": [
+          47.689155133928566,
+          48.351773995535716,
+          48.073321428571425,
+          46.58678515625
+        ]
+      },
+      {
+        "label": "upright-shaft",
+        "source_size": [
+          78,
+          144
+        ],
+        "uniform_scale": 0.3333333333333333,
+        "output_size": [
+          26,
+          48
+        ],
+        "rounding_error": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "label": "upright-shaft",
+        "operation": "native-shaft-row-repeat",
+        "source_box_in_middle": [
+          42,
+          0,
+          120,
+          144
+        ],
+        "native_size": [
+          26,
+          280
+        ],
+        "source_rows": 48
+      },
+      {
+        "label": "rivet",
+        "source_size": [
+          184,
+          184
+        ],
+        "uniform_scale": 0.08695652173913043,
+        "output_size": [
+          16,
+          16
+        ],
+        "rounding_error": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "label": "upright-top",
+        "source_size": [
+          159,
+          107
+        ],
+        "uniform_scale": 0.205607476635514,
+        "output_size": [
+          33,
+          22
+        ],
+        "rounding_error": [
+          0.3084112149532743,
+          0.0
+        ]
+      },
+      {
+        "label": "upright-top",
+        "operation": "generated-upright-end-crop",
+        "source_box_in_cell": [
+          0,
+          0,
+          160,
+          108
+        ],
+        "trim_box": [
+          0,
+          1,
+          159,
+          108
+        ]
+      },
+      {
+        "label": "upright-foot",
+        "source_size": [
+          125,
+          94
+        ],
+        "uniform_scale": 0.2553191489361702,
+        "output_size": [
+          32,
+          24
+        ],
+        "rounding_error": [
+          0.08510638297872575,
+          3.552713678800501e-15
+        ]
+      },
+      {
+        "label": "upright-foot",
+        "operation": "generated-upright-end-crop",
+        "source_box_in_cell": [
+          0,
+          338,
+          160,
+          433
+        ],
+        "trim_box": [
+          18,
+          0,
+          143,
+          94
+        ]
+      },
+      {
+        "label": "upright-top",
+        "source_size": [
+          159,
+          107
+        ],
+        "uniform_scale": 0.205607476635514,
+        "output_size": [
+          33,
+          22
+        ],
+        "rounding_error": [
+          0.3084112149532743,
+          0.0
+        ]
+      },
+      {
+        "label": "upright-top",
+        "operation": "generated-upright-end-crop",
+        "source_box_in_cell": [
+          0,
+          0,
+          160,
+          108
+        ],
+        "trim_box": [
+          0,
+          1,
+          159,
+          108
+        ]
+      },
+      {
+        "label": "upright-foot",
+        "source_size": [
+          125,
+          94
+        ],
+        "uniform_scale": 0.2553191489361702,
+        "output_size": [
+          32,
+          24
+        ],
+        "rounding_error": [
+          0.08510638297872575,
+          3.552713678800501e-15
+        ]
+      },
+      {
+        "label": "upright-foot",
+        "operation": "generated-upright-end-crop",
+        "source_box_in_cell": [
+          0,
+          338,
+          160,
+          433
+        ],
+        "trim_box": [
+          18,
+          0,
+          143,
+          94
+        ]
+      },
+      {
+        "label": "upright-top",
+        "source_size": [
+          159,
+          107
+        ],
+        "uniform_scale": 0.205607476635514,
+        "output_size": [
+          33,
+          22
+        ],
+        "rounding_error": [
+          0.3084112149532743,
+          0.0
+        ]
+      },
+      {
+        "label": "upright-top",
+        "operation": "generated-upright-end-crop",
+        "source_box_in_cell": [
+          0,
+          0,
+          160,
+          108
+        ],
+        "trim_box": [
+          0,
+          1,
+          159,
+          108
+        ]
+      },
+      {
+        "label": "upright-foot",
+        "source_size": [
+          125,
+          94
+        ],
+        "uniform_scale": 0.2553191489361702,
+        "output_size": [
+          32,
+          24
+        ],
+        "rounding_error": [
+          0.08510638297872575,
+          3.552713678800501e-15
+        ]
+      },
+      {
+        "label": "upright-foot",
+        "operation": "generated-upright-end-crop",
+        "source_box_in_cell": [
+          0,
+          338,
+          160,
+          433
+        ],
+        "trim_box": [
+          18,
+          0,
+          143,
+          94
+        ]
+      },
+      {
+        "label": "upright-top",
+        "source_size": [
+          159,
+          107
+        ],
+        "uniform_scale": 0.205607476635514,
+        "output_size": [
+          33,
+          22
+        ],
+        "rounding_error": [
+          0.3084112149532743,
+          0.0
+        ]
+      },
+      {
+        "label": "upright-top",
+        "operation": "generated-upright-end-crop",
+        "source_box_in_cell": [
+          0,
+          0,
+          160,
+          108
+        ],
+        "trim_box": [
+          0,
+          1,
+          159,
+          108
+        ]
+      },
+      {
+        "label": "upright-foot",
+        "source_size": [
+          125,
+          94
+        ],
+        "uniform_scale": 0.2553191489361702,
+        "output_size": [
+          32,
+          24
+        ],
+        "rounding_error": [
+          0.08510638297872575,
+          3.552713678800501e-15
+        ]
+      },
+      {
+        "label": "upright-foot",
+        "operation": "generated-upright-end-crop",
+        "source_box_in_cell": [
+          0,
+          338,
+          160,
+          433
+        ],
+        "trim_box": [
+          18,
+          0,
+          143,
+          94
+        ]
+      }
+    ],
+    "layout": "six-global-foreground-components",
+    "joint_rim_phase": 15,
+    "proposals": [
+      {
+        "file": "uhd-proposal-join-left.png",
+        "side": "left",
+        "x": 320,
+        "y": 1660,
+        "width": 140,
+        "height": 160
+      },
+      {
+        "file": "uhd-proposal-join-right.png",
+        "side": "right",
+        "x": 3377,
+        "y": 1660,
+        "width": 143,
+        "height": 160
+      }
+    ],
+    "native_ornament_placements": [
+      {
+        "anchor": "end_left",
+        "position": [
+          0,
+          1660
+        ],
+        "drawn": [
+          320,
+          160
+        ]
+      },
+      {
+        "anchor": "end_right",
+        "position": [
+          3520,
+          1660
+        ],
+        "drawn": [
+          320,
+          160
+        ]
+      },
+      {
+        "anchor": "divider1_top",
+        "position": [
+          918,
+          1816
+        ],
+        "drawn": [
+          72,
+          22
+        ]
+      },
+      {
+        "anchor": "divider1_foot",
+        "position": [
+          918,
+          2100
+        ],
+        "drawn": [
+          72,
+          24
+        ]
+      },
+      {
+        "anchor": "divider2_top",
+        "position": [
+          1873,
+          1816
+        ],
+        "drawn": [
+          72,
+          22
+        ]
+      },
+      {
+        "anchor": "divider2_foot",
+        "position": [
+          1873,
+          2100
+        ],
+        "drawn": [
+          72,
+          24
+        ]
+      },
+      {
+        "anchor": "divider3_top",
+        "position": [
+          2544,
+          1816
+        ],
+        "drawn": [
+          72,
+          22
+        ]
+      },
+      {
+        "anchor": "divider3_foot",
+        "position": [
+          2544,
+          2100
+        ],
+        "drawn": [
+          72,
+          24
+        ]
+      },
+      {
+        "anchor": "divider4_top",
+        "position": [
+          2850,
+          1816
+        ],
+        "drawn": [
+          72,
+          22
+        ]
+      },
+      {
+        "anchor": "divider4_foot",
+        "position": [
+          2850,
+          2100
+        ],
+        "drawn": [
+          72,
+          24
+        ]
+      }
+    ],
+    "chat_background_rgba": [
+      26,
+      15,
+      11,
+      92
+    ],
+    "round2_base_source": {
+      "preset": "uhd",
+      "source": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\artwork\\faction-redraw\\horde\\round2-uhd-paint.png",
+      "source_sha256": "e8cf7cb2f41852c73deb11ae46cab04d9a43d5a20f9bfba0db5bb9826d2bf932",
+      "raw_source_size": [
+        1536,
+        1024
+      ],
+      "method": "original-ImageGen-atlas-extraction",
+      "cells": {
+        "left": {
+          "source_box": [
+            57,
+            98,
+            1478,
+            404
+          ],
+          "component_box": [
+            59,
+            100,
+            1476,
+            402
+          ],
+          "component_id": 0,
+          "component_pixels": 258641,
+          "size": [
+            1421,
+            306
+          ],
+          "mapping_region": [
+            59,
+            100,
+            1476,
+            402
+          ],
+          "core_alpha_threshold": 200,
+          "antialias_margin": 2,
+          "isolated_component": true
+        },
+        "right": {
+          "source_box": [
+            58,
+            451,
+            1479,
+            763
+          ],
+          "component_box": [
+            60,
+            453,
+            1477,
+            761
+          ],
+          "component_id": 1,
+          "component_pixels": 264893,
+          "size": [
+            1421,
+            312
+          ],
+          "mapping_region": [
+            60,
+            453,
+            1477,
+            761
+          ],
+          "core_alpha_threshold": 200,
+          "antialias_margin": 2,
+          "isolated_component": true
+        },
+        "rail": {
+          "source_box": [
+            74,
+            853,
+            1463,
+            959
+          ],
+          "component_box": [
+            76,
+            855,
+            1461,
+            957
+          ],
+          "component_id": 2,
+          "component_pixels": 141173,
+          "size": [
+            1389,
+            106
+          ],
+          "mapping_region": [
+            76,
+            855,
+            1461,
+            957
+          ],
+          "core_alpha_threshold": 200,
+          "antialias_margin": 2,
+          "isolated_component": true
+        }
+      },
+      "operations": [
+        {
+          "label": "flag-left",
+          "source_size": [
+            988,
+            257
+          ],
+          "uniform_scale": 0.09727626459143969,
+          "output_size": [
+            96,
+            25
+          ],
+          "rounding_error": [
+            -0.10894941634241206,
+            0.0
+          ]
+        },
+        {
+          "label": "flag-right",
+          "source_size": [
+            961,
+            253
+          ],
+          "uniform_scale": 0.09881422924901186,
+          "output_size": [
+            95,
+            25
+          ],
+          "rounding_error": [
+            0.039525691699608956,
+            0.0
+          ]
+        },
+        {
+          "label": "rail",
+          "operation": "opaque-source-face-crop",
+          "source_box_in_cell": [
+            6,
+            3,
+            1384,
+            103
+          ]
+        },
+        {
+          "label": "rail",
+          "source_size": [
+            1378,
+            100
+          ],
+          "uniform_scale": 0.16,
+          "output_size": [
+            220,
+            16
+          ],
+          "rounding_error": [
+            -0.4800000000000182,
+            0.0
+          ]
+        },
+        {
+          "label": "rail",
+          "operation": "native-window-and-wrap-seam-blend",
+          "native_window_x": 58,
+          "native_period": 64,
+          "source_copies": 1,
+          "seam_blend_columns": 8,
+          "quarter_brightness": [
+            54.6521171875,
+            55.28386718749999,
+            55.32840624999999,
+            54.806613281249994
+          ]
+        }
+      ],
+      "cell_mapping": {
+        "file": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\artwork\\faction-redraw\\horde\\round2-uhd-paint.cells.json",
+        "sha256": "97e8361d239c56ad0ed4ea31587e94c08bbbdf01c1e0ad83a45eaed721737217"
+      }
+    },
+    "painted_flags": {
+      "left": {
+        "source": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\artwork\\faction-redraw\\horde\\round2-uhd-paint.png",
+        "source_sha256": "e8cf7cb2f41852c73deb11ae46cab04d9a43d5a20f9bfba0db5bb9826d2bf932",
+        "source_box": [
+          425,
+          123,
+          1413,
+          380
+        ],
+        "knot_polygon": [
+          [
+            1193,
+            128
+          ],
+          [
+            1224,
+            123
+          ],
+          [
+            1251,
+            135
+          ],
+          [
+            1243,
+            172
+          ],
+          [
+            1214,
+            178
+          ],
+          [
+            1200,
+            156
+          ]
+        ],
+        "uniform_scale": 0.09727626459143969,
+        "native_size": [
+          96,
+          25
+        ],
+        "world_xy": [
+          -52,
+          1788
+        ],
+        "visible_grip_width": 248,
+        "grip_attachment_x": 25,
+        "shoulder_width": 433
+      },
+      "right": {
+        "source": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\artwork\\faction-redraw\\horde\\round2-uhd-paint.png",
+        "source_sha256": "e8cf7cb2f41852c73deb11ae46cab04d9a43d5a20f9bfba0db5bb9826d2bf932",
+        "source_box": [
+          186,
+          490,
+          1147,
+          743
+        ],
+        "knot_polygon": [
+          [
+            186,
+            490
+          ],
+          [
+            212,
+            494
+          ],
+          [
+            229,
+            516
+          ],
+          [
+            221,
+            550
+          ],
+          [
+            195,
+            543
+          ]
+        ],
+        "uniform_scale": 0.09881422924901186,
+        "native_size": [
+          95,
+          25
+        ],
+        "world_xy": [
+          3813,
+          1788
+        ],
+        "visible_grip_width": 249,
+        "grip_attachment_x": 3815,
+        "shoulder_width": 433
+      }
+    },
+    "cap_shoulder_decoration": false,
+    "weapon": {
+      "name": "doomhammer",
+      "registration": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\Codex\\weapons\\registration.json",
+      "captured_files": {
+        "whole": {
+          "file": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\Codex\\weapons\\doomhammer-whole.png",
+          "sha256": "3d7783f1371c48f8d4140413fd0d449f3c1315131db7ee37f8bb9fa30ec02e52",
+          "size": [
+            537,
+            247
+          ]
+        },
+        "upper": {
+          "file": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\Codex\\weapons\\doomhammer-upper.png",
+          "sha256": "eca24a9cafd4e47399da8d96ea478e0a1325261ab997cfc4721cd16adef54ff2",
+          "size": [
+            537,
+            123
+          ]
+        },
+        "lower": {
+          "file": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\Codex\\weapons\\doomhammer-lower.png",
+          "sha256": "a8f4952a5d37d4953bfdaf97816daf248754487a7aeb3efc5c6343a12b24fe80",
+          "size": [
+            537,
+            124
+          ]
+        }
+      },
+      "source_record": {
+        "whole": "doomhammer-whole.png",
+        "grip_end": "doomhammer-grip-end.png",
+        "head_end": "doomhammer-head-end.png",
+        "upper": "doomhammer-upper.png",
+        "lower": "doomhammer-lower.png",
+        "source": "References/claude-appearance/81-weapon-refs/browser/doomhammer-legion-artifact.jpg",
+        "source_sha256": "10110f5afed9e45ee58ad196f8e66af2b2f9f9956dcb55dd24e4351cdf0fdf5c",
+        "crop_rect": [
+          137,
+          141,
+          674,
+          388
+        ],
+        "source_grip_cut_x": 320,
+        "cut_x": 183,
+        "source_grip_center_y": 264,
+        "cut_y": 123,
+        "split_axis": "longitudinal",
+        "source_usable_grip_endpoints": [
+          238,
+          402
+        ],
+        "grip_centerline": [
+          [
+            101,
+            123
+          ],
+          [
+            265,
+            123
+          ]
+        ],
+        "head_bounds": [
+          353,
+          1,
+          537,
+          247
+        ],
+        "foreground_source_rgb_mismatches": 0,
+        "rejoined_rgba_mismatches": 0,
+        "edge_softening_sigma_px": 0.48,
+        "sha256": {
+          "whole": "3d7783f1371c48f8d4140413fd0d449f3c1315131db7ee37f8bb9fa30ec02e52",
+          "grip_end": "ccce0debc2c982dd769a760b5e65ce2e0ccdc401461d7cf83902f3ff76442581",
+          "head_end": "a77d25669af83da62c4b0078907568443e0cdd212910d8f376761318c15155fa",
+          "upper": "eca24a9cafd4e47399da8d96ea478e0a1325261ab997cfc4721cd16adef54ff2",
+          "lower": "a8f4952a5d37d4953bfdaf97816daf248754487a7aeb3efc5c6343a12b24fe80"
+        },
+        "source_boxes": {
+          "grip_end": [
+            0,
+            0,
+            183,
+            247
+          ],
+          "head_end": [
+            183,
+            0,
+            537,
+            247
+          ],
+          "upper": [
+            0,
+            0,
+            537,
+            123
+          ],
+          "lower": [
+            0,
+            123,
+            537,
+            247
+          ]
+        }
+      },
+      "split_axis": "longitudinal",
+      "cut_y": 123,
+      "complementary_source_boxes": {
+        "upper": [
+          0,
+          0,
+          537,
+          123
+        ],
+        "lower": [
+          0,
+          123,
+          537,
+          247
+        ]
+      },
+      "whole_crop_equality": true,
+      "generated_weapon": false,
+      "copies_per_half": 1,
+      "source_cut_y": 123.5,
+      "sampling": "bilinear",
+      "reference": "three-copper-rivet pale band",
+      "surround_outer_height": 104,
+      "native_placements": {
+        "left": {
+          "source_half": "upper",
+          "transform": "identity",
+          "world_xy": [
+            -163,
+            1660
+          ],
+          "native_half_size": [
+            625,
+            144
+          ],
+          "uniform_scale": 1.1638733705772812,
+          "scaled_alpha_bounds": [
+            0,
+            0,
+            623,
+            144
+          ],
+          "mount_xy": [
+            0,
+            1660
+          ],
+          "cut_face": "bottom",
+          "cut_face_y": 1804,
+          "full_alpha30_height": 143,
+          "band_top_y": 1712,
+          "band_bottom_y_exclusive": 1746,
+          "surround_top_y": 1712,
+          "band_end_x": 433,
+          "surround_outer_x": 433
+        },
+        "right": {
+          "source_half": "lower",
+          "transform": "rotate-180",
+          "world_xy": [
+            3377,
+            1660
+          ],
+          "native_half_size": [
+            625,
+            144
+          ],
+          "uniform_scale": 1.1638733705772812,
+          "scaled_alpha_bounds": [
+            0,
+            0,
+            625,
+            144
+          ],
+          "mount_xy": [
+            3377,
+            1660
+          ],
+          "cut_face": "bottom",
+          "cut_face_y": 1804,
+          "full_alpha30_height": 143,
+          "band_top_y": 1712,
+          "band_bottom_y_exclusive": 1745,
+          "surround_top_y": 1712,
+          "band_end_x": 3407,
+          "surround_outer_x": 3407
+        }
+      },
+      "straight_bottom_cut_faces": true,
+      "common_scale": 1.1638733705772812
+    },
+    "registration_name": "mounted_weapons"
+  }
+]

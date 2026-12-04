@@ -16,22 +16,22 @@ local ART = {
 local SHIPPED = {
   fhd = {
     "name_devil", "name_alliance", "name_horde", "name_human", "name_dwarf", "name_gnome",
-    "name_nightelf", "name_orc", "name_tauren", "name_troll", "name_undead", "name_skyborne",
-    "name_skyborne-horde", "arrow_prev_normal", "arrow_prev_hover", "arrow_prev_pushed",
+    "name_nightelf", "name_orc", "name_tauren", "name_undead", "name_skyborne",
+    "name_skyborne-horde", "name_devil2", "arrow_prev_normal", "arrow_prev_hover", "arrow_prev_pushed",
     "arrow_prev_disabled", "arrow_next_normal", "arrow_next_hover", "arrow_next_pushed",
     "arrow_next_disabled",
   },
   qhd = {
     "name_devil", "name_alliance", "name_horde", "name_human", "name_dwarf", "name_gnome",
-    "name_nightelf", "name_orc", "name_tauren", "name_troll", "name_undead", "name_skyborne",
-    "name_skyborne-horde", "arrow_prev_normal", "arrow_prev_hover", "arrow_prev_pushed",
+    "name_nightelf", "name_orc", "name_tauren", "name_undead", "name_skyborne",
+    "name_skyborne-horde", "name_devil2", "arrow_prev_normal", "arrow_prev_hover", "arrow_prev_pushed",
     "arrow_prev_disabled", "arrow_next_normal", "arrow_next_hover", "arrow_next_pushed",
     "arrow_next_disabled",
   },
   uhd = {
     "name_devil", "name_alliance", "name_horde", "name_human", "name_dwarf", "name_gnome",
-    "name_nightelf", "name_orc", "name_tauren", "name_troll", "name_undead", "name_skyborne",
-    "name_skyborne-horde", "arrow_prev_normal", "arrow_prev_hover", "arrow_prev_pushed",
+    "name_nightelf", "name_orc", "name_tauren", "name_undead", "name_skyborne",
+    "name_skyborne-horde", "name_devil2", "arrow_prev_normal", "arrow_prev_hover", "arrow_prev_pushed",
     "arrow_prev_disabled", "arrow_next_normal", "arrow_next_hover", "arrow_next_pushed",
     "arrow_next_disabled",
   },

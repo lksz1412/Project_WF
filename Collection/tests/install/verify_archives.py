@@ -61,7 +61,10 @@ def verify_theme_assets(archive):
     return len(caps), len(surfaces)
 
 
-RACE_SURFACES = ("human", "dwarf", "gnome", "nightelf", "orc", "tauren", "troll", "undead", "skyborne", "skyborne-horde")
+RACE_SURFACES = ("human", "dwarf", "gnome", "nightelf", "orc", "tauren", "undead", "skyborne", "skyborne-horde")
+# devil variants: no crest texture, the devil surfaces and pet edge
+DEVIL_VARIANTS = ("devil2",)
+RETIRED_THEMES = ("troll",)
 
 
 SOURCE_ADDONS = Path(__file__).resolve().parents[2] / "AddOns"
@@ -76,12 +79,17 @@ def verify_composition_assets(archive, races, reviewed_chat=False, reviewed_only
     crests = runtime.globals().DevilForever_ChatCrests
     expected = {"horde": "horde", "alliance": "alliance", "human": "alliance", "dwarf": "alliance",
                 "gnome": "alliance", "nightelf": "alliance", "orc": "horde", "tauren": "horde",
-                "troll": "horde", "undead": "horde", "skyborne": "alliance", "skyborne-horde": "horde"}
+                "undead": "horde", "skyborne": "alliance", "skyborne-horde": "horde", "devil2": "devil"}
     assert set(crests.keys()) == set(expected) and crests["devil"] is None
     assert crests["skyborne"].texture == crests["skyborne-horde"].texture
     unique_paths = set()
     for id, crest in crests.items():
         assert crest.family == expected[id]
+        if id in DEVIL_VARIANTS:
+            assert crest.texture is None
+            assert crest.composition.replace("\\", "/") == root + "Themes/devil/Composition/"
+            assert crest.petEdge.replace("\\", "/") == root + "Themes/devil/PetEdge.tga"
+            continue
         path = crest.texture.replace("\\", "/")
         filename = "skyborne" if id == "skyborne-horde" else id
         assert path == root + f"Themes/Crests/{filename}.tga"
@@ -91,7 +99,7 @@ def verify_composition_assets(archive, races, reviewed_chat=False, reviewed_only
         unique_paths.add(path)
         with Image.open(BytesIO(archive.read(path))) as image:
             assert image.format == "TGA" and image.width > 0 and image.height > 0
-    assert len(unique_paths) == 11
+    assert len(unique_paths) == 10
     variants = ("devil", "horde", "alliance", *races)
     paths = set(archive.namelist())
     actual = {name.removeprefix(root + "Themes/").split("/")[0] for name in paths
@@ -153,7 +161,7 @@ def verify_composition_assets(archive, races, reviewed_chat=False, reviewed_only
     assert count == 6 * len(variants)
     if reviewed_chat:
         assert {path for path in paths if path.endswith("_deck_reviewed.tga")} == reviewed_paths
-        assert len(reviewed_paths) == 3 * len(expected)
+        assert len(reviewed_paths) == 3 * (len(expected) - len(DEVIL_VARIANTS))
     return count, len(list(crests.keys()))
 
 
@@ -188,6 +196,13 @@ def verify(path, variant, races, version, reviewed_chat):
             guide = archive.read(prefix + "설치안내.md").decode("utf-8")
             assert "PitBull4만 켜고" in guide and "/dfcheck comparison" in guide
         assert verify_theme_assets(archive) == (6, 9)
+        for theme in RETIRED_THEMES:
+            assert not any(name.startswith("Interface/AddOns/DevilForever_Appearance/Themes/%s/" % theme)
+                           or name.endswith(("/Crests/%s.tga" % theme, "/name_%s.tga" % theme)) for name in names), theme
+        for theme in DEVIL_VARIANTS:
+            for preset in ("fhd", "qhd", "uhd"):
+                assert "Interface/AddOns/DevilForever_Appearance/Themes/%s/Parts/%s/deck_fill.tga" % (theme, preset) in names
+                assert "Interface/AddOns/DevilForever_Skin_StatusStrip/Media/ThemeSwitcher/%s/name_%s.tga" % (preset, theme) in names
         assert verify_composition_assets(archive, races, reviewed_chat,
                                          version_at_least(version, (0, 1, 5))) == (6 * (3 + len(races)), 12)
         dev_only = {"Interface/AddOns/DevilForever_Skin_Nameplates/SessionProbe.lua",

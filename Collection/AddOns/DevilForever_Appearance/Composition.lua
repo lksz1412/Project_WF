@@ -20,7 +20,6 @@ local lips = {
   skyborne = {fhd = {83, 1956, 149, 239}, qhd = {206, 1835, 148, 240}, uhd = {252, 1787.5, 147, 241}},
   ["skyborne-horde"] = {fhd = {137, 1829.25, 148, 235}, qhd = {254, 1724.75, 147, 235}, uhd = {294.75, 1689.5, 147, 236}},
   tauren = {fhd = {136, 1897, 154, 229}, qhd = {253, 1784, 153, 228}, uhd = {293, 1739, 153, 230}},
-  troll = {fhd = {82, 1952, 154, 244}, qhd = {206, 1832, 153, 243}, uhd = {251.25, 1786, 154, 244}},
   undead = {fhd = {75.25, 1970, 149, 237}, qhd = {198, 1856.0, 148, 236}, uhd = {245, 1802.0, 148, 238}},
 }
 
@@ -32,11 +31,15 @@ Composition.covered = covered
 -- One texel is one physical pixel of the preset. Sizes in pixels: band and deck = heights of the
 -- two surfaces, cap = end cap width, fill = repeat length of a fill strip, joint = width of the
 -- piece over a panel boundary, rivet = rivet side, crest = crest side, border = thickness of the
--- bar surround, edge = repeat length of a surround edge, gap = space between a bar and its surround.
+-- bar surround, edge = repeat length of a surround edge, gap = space between a bar and its surround,
+-- backing = repeat length of a pane backing on both axes.
 local PART_SIZES = {
-  fhd = {band = 124, deck = 214, cap = 48, fill = 256, joint = 16, rivet = 8, crest = 128, border = 6, edge = 64, gap = 2},
-  qhd = {band = 144, deck = 248, cap = 64, fill = 256, joint = 20, rivet = 10, crest = 160, border = 8, edge = 64, gap = 2},
-  uhd = {band = 204, deck = 332, cap = 96, fill = 256, joint = 32, rivet = 16, crest = 224, border = 12, edge = 64, gap = 2},
+  fhd = {band = 124, deck = 214, cap = 48, fill = 256, joint = 16, rivet = 8, crest = 128, border = 6, edge = 64, gap = 2,
+    backing = 256},
+  qhd = {band = 144, deck = 248, cap = 64, fill = 256, joint = 20, rivet = 10, crest = 160, border = 8, edge = 64, gap = 2,
+    backing = 256},
+  uhd = {band = 204, deck = 332, cap = 96, fill = 256, joint = 32, rivet = 16, crest = 224, border = 12, edge = 64, gap = 2,
+    backing = 256},
 }
 
 -- Part name -> {width size key, height size key, repeat axis or nil}.
@@ -48,21 +51,46 @@ local PART_SHAPES = {
   surround_corner_bl = {"border", "border"}, surround_corner_br = {"border", "border"},
   surround_edge_top = {"edge", "border", "x"}, surround_edge_bottom = {"edge", "border", "x"},
   surround_edge_left = {"border", "edge", "y"}, surround_edge_right = {"border", "edge", "y"},
+  pane_backing = {"backing", "backing", "xy"}, pane_backing_minimap = {"backing", "backing", "xy"},
+  pane_backing_aux = {"backing", "backing", "xy"},
 }
 local REQUIRED_PARTS = {"band_cap_left", "band_cap_right", "band_fill", "deck_cap_left", "deck_cap_right",
   "deck_fill", "deck_joint", "rivet", "surround_corner_tl", "surround_corner_tr", "surround_corner_bl",
   "surround_corner_br", "surround_edge_top", "surround_edge_bottom", "surround_edge_left", "surround_edge_right"}
-local OPTIONAL_PARTS = {"deck_crest"}
+local OPTIONAL_PARTS = {"deck_crest", "pane_backing", "pane_backing_minimap", "pane_backing_aux"}
+-- Pane backing part -> the appearance panels it lies under.
+local PANE_BACKINGS = {
+  {part = "pane_backing", panels = {"chat1", "chat2", "chat3"}},
+  {part = "pane_backing_minimap", panels = {"minimap"}},
+  {part = "pane_backing_aux", panels = {"aux"}},
+}
+
+-- Optional per-theme extensions; a theme without an entry draws exactly as without this table.
+-- parts = optional part names the theme ships besides its standard set, surround = thickness of the
+-- bar surround per preset (pixels; replaces border for the surround parts and their margin only),
+-- textInset = distance of the chat text from the panel edge per preset (pixels; replaces border there),
+-- edge = repeat length of the surround edge parts per preset (pixels; replaces edge for them only; a run
+-- shorter than one repeat is cut through the texture coordinates, never stretched),
+-- backingInset = distance of a pane backing from its panel edge per panel key (pixels, every preset;
+-- replaces border for that panel's backing only),
+-- rivets = false leaves out the rivets on the panel joints (the rivet part still ships).
+local THEME_EXTENSIONS = {
+  alliance = {parts = {"pane_backing"}, surround = {fhd = 14, qhd = 19, uhd = 28},
+    textInset = {fhd = 10, qhd = 14, uhd = 20}, edge = {fhd = 512, qhd = 512, uhd = 512}},
+  tauren = {rivets = false},
+}
 
 local PARTS_SHIPPED = {}
 local PART_THEMES = {"devil", "alliance", "horde", "human", "dwarf", "gnome", "nightelf", "orc",
-  "tauren", "troll", "undead", "skyborne", "skyborne-horde"}
+  "tauren", "undead", "skyborne", "skyborne-horde", "devil2"}
 for _, theme in ipairs(PART_THEMES) do
   PARTS_SHIPPED[theme] = {}
+  local extension = THEME_EXTENSIONS[theme]
   for preset in pairs(PART_SIZES) do
     local names = {}
     for _, name in ipairs(REQUIRED_PARTS) do names[#names + 1] = name end
-    if theme ~= "devil" then names[#names + 1] = "deck_crest" end
+    if theme ~= "devil" and theme ~= "devil2" then names[#names + 1] = "deck_crest" end
+    for _, name in ipairs(extension and extension.parts or {}) do names[#names + 1] = name end
     PARTS_SHIPPED[theme][preset] = names
   end
 end
@@ -81,11 +109,48 @@ local function powerOfTwo(n)
   return value
 end
 
--- Drawn size, power-of-two canvas (the drawing sits at its top-left) and repeat axis of a part.
-local function partSize(preset, name)
+-- Thickness of a theme's bar surround in a preset: its surround extension, else the section border.
+local function surroundBorder(theme, preset)
+  local extension = theme and THEME_EXTENSIONS[theme]
+  local value = extension and extension.surround and extension.surround[preset]
+  if type(value) == "number" and value > 0 then return value end
+  return PART_SIZES[preset] and PART_SIZES[preset].border
+end
+
+-- Repeat length of a theme's surround edges in a preset: its edge extension, else the preset edge.
+local function surroundEdge(theme, preset)
+  local extension = theme and THEME_EXTENSIONS[theme]
+  local value = extension and extension.edge and extension.edge[preset]
+  if type(value) == "number" and value > 0 then return value end
+  return PART_SIZES[preset] and PART_SIZES[preset].edge
+end
+
+-- Distance of a theme's pane backing from the edge of panel `key`: its backingInset extension, else `border`.
+local function backingInset(theme, key, border)
+  local extension = theme and THEME_EXTENSIONS[theme]
+  local value = extension and extension.backingInset and extension.backingInset[key]
+  if type(value) == "number" and value >= 0 then return value end
+  return border
+end
+
+-- Chat text inset of a theme in a preset (pixels from the panel edge), or nil for the section border.
+local function textInset(theme, preset)
+  local extension = theme and THEME_EXTENSIONS[theme]
+  local value = extension and extension.textInset and extension.textInset[preset]
+  if type(value) == "number" and value >= 0 then return value end
+end
+
+-- Drawn size, power-of-two canvas (the drawing sits at its top-left) and repeat axis of a part; with a
+-- theme, the surround parts take that theme's surround thickness and edge repeat length.
+local function partSize(preset, name, theme)
   local sizes, shape = PART_SIZES[preset], PART_SHAPES[name]
   if not sizes or not shape then return end
   local width, height = sizes[shape[1]], sizes[shape[2]]
+  if theme and name:sub(1, 9) == "surround_" then
+    local border, edge = surroundBorder(theme, preset), surroundEdge(theme, preset)
+    if shape[1] == "border" then width = border elseif shape[1] == "edge" then width = edge end
+    if shape[2] == "border" then height = border elseif shape[2] == "edge" then height = edge end
+  end
   return {width = width, height = height, canvasWidth = powerOfTwo(width), canvasHeight = powerOfTwo(height),
     tile = shape[3]}
 end
@@ -95,21 +160,24 @@ local function partPath(theme, preset, name)
 end
 
 Composition.parts = {sizes = PART_SIZES, shapes = PART_SHAPES, required = REQUIRED_PARTS, optional = OPTIONAL_PARTS,
-  shipped = PARTS_SHIPPED, bars = SURROUND_BARS, Size = partSize, Path = partPath}
+  shipped = PARTS_SHIPPED, bars = SURROUND_BARS, backings = PANE_BACKINGS, extensions = THEME_EXTENSIONS,
+  Size = partSize, Path = partPath, SurroundBorder = surroundBorder, SurroundEdge = surroundEdge,
+  TextInset = textInset, BackingInset = backingInset}
 
 -- B. Layout geometry -------------------------------------------------------
 
+-- A crest entry of family "devil" (no crest texture) is a devil variant: devil tokens and surfaces.
 function Composition:GetFamily(name)
   if families[name] then return name end
   local crest = DevilForever_ChatCrests and DevilForever_ChatCrests[name]
-  if type(crest) == "table" and (crest.family == "horde" or crest.family == "alliance") then return crest.family end
+  if type(crest) == "table" and families[crest.family] then return crest.family end
 end
 
 function Composition:RegisterCrestThemes()
   for id, crest in pairs(DevilForever_ChatCrests or {}) do
     if type(id) == "string" and not families[id] and type(crest) == "table"
-        and type(crest.texture) == "string" and crest.texture ~= ""
-        and (crest.family == "horde" or crest.family == "alliance") then
+        and ((type(crest.texture) == "string" and crest.texture ~= ""
+          and (crest.family == "horde" or crest.family == "alliance")) or crest.family == "devil") then
       local values = {}
       for _, token in ipairs(Core.Theme:ListTokens()) do values[token] = Core.Theme:GetFromSet(crest.family, token) end
       Core.Theme:RegisterSet(id, values)
@@ -166,7 +234,7 @@ local function readBounds()
   if x <= 0 or wide <= 4 * tall or tall <= 0 or x + wide >= width
       or y <= top or y + tall >= split then return end
   return {preset = preset, active = active, family = family, top = top, split = split, bottom = bottom,
-    width = width, upper = {x = x, y = y, width = wide, height = tall}}
+    statusTop = -status.position.y, width = width, upper = {x = x, y = y, width = wide, height = tall}}
 end
 
 -- C. Prepared surfaces -----------------------------------------------------
@@ -185,12 +253,14 @@ function Composition:GetPlan()
     if type(crest) ~= "table" or type(crest.composition) ~= "string" then return end
     path = crest.composition .. preset
   end
-  local reviewed = active ~= "devil"
+  -- A devil variant reads the devil surfaces, so it takes the devil deck, lips and slicing.
+  local look = family == "devil" and "devil" or active
+  local reviewed = look ~= "devil"
   local deck = path .. (reviewed and "_deck_reviewed.tga" or "_deck.tga")
   if not known(path .. "_top.tga") or not known(deck) then return end
   local x, y, wide, tall = bounds.upper.x, bounds.upper.y, bounds.upper.width, bounds.upper.height
   local xs, ys = {0, x, x + wide, width}, {top, y, y + tall, split}
-  local lip = lips[active] and lips[active][preset]
+  local lip = lips[look] and lips[look][preset]
   if not lip then return end
   local us = {0, lip[1] / 2048, lip[2] / 2048, 1}
   local vs = {0, lip[3] / 256, lip[4] / 256, 1}
@@ -198,7 +268,7 @@ function Composition:GetPlan()
   for row = 1, 3 do
     for column = 1, 3 do
       local u1, u2 = us[column], us[column + 1]
-      if families[active] and column == 2 then u1 = 0.5 end
+      if families[look] and column == 2 then u1 = 0.5 end
       pieces[#pieces + 1] = {x = xs[column], y = ys[row], width = xs[column + 1] - xs[column],
         height = ys[row + 1] - ys[row], coords = {u1, u2, vs[row], vs[row + 1]}}
     end
@@ -230,14 +300,14 @@ end
 -- so every placement keeps one texel per pixel on both axes.
 
 local function place(list, theme, preset, name, x, y, width, height, layer, sublevel)
-  local size = partSize(preset, name)
+  local size = partSize(preset, name, theme)
   list[#list + 1] = {part = name, path = partPath(theme, preset, name), x = x, y = y, width = width, height = height,
     coords = {0, width / size.canvasWidth, 0, height / size.canvasHeight}, layer = layer, sublevel = sublevel}
 end
 
 -- Repeats a strip part along its axis over length pixels; the last copy is cut, never scaled.
 local function tile(list, theme, preset, name, x, y, length, layer, sublevel)
-  local size = partSize(preset, name)
+  local size = partSize(preset, name, theme)
   local step = size.tile == "x" and size.width or size.height
   local done = 0
   while done < length do
@@ -248,6 +318,22 @@ local function tile(list, theme, preset, name, x, y, length, layer, sublevel)
       place(list, theme, preset, name, x, y + done, size.width, piece, layer, sublevel)
     end
     done = done + piece
+  end
+end
+
+-- Covers a rectangle with a part repeating on both axes; the last row and column are cut, never scaled.
+local function tileArea(list, theme, preset, name, x, y, width, height, layer, sublevel)
+  local size = partSize(preset, name, theme)
+  local row = 0
+  while row < height do
+    local tall = math.min(size.height, height - row)
+    local column = 0
+    while column < width do
+      local wide = math.min(size.width, width - column)
+      place(list, theme, preset, name, x + column, y + row, wide, tall, layer, sublevel)
+      column = column + wide
+    end
+    row = row + tall
   end
 end
 
@@ -266,6 +352,96 @@ local function readPanels()
   end
   table.sort(panels, function(a, b) return a.left < b.left end)
   return panels
+end
+
+-- Inner rectangle of an appearance panel (its rectangle one section border in from every side), or nil.
+local function paneInner(key, border)
+  local item = Core.Edit:Get("appearance." .. key)
+  if not anchoredToRoot(item) then return end
+  local width, height = item.size.width - 2 * border, item.size.height - 2 * border
+  if width <= 0 or height <= 0 then return end
+  return {x = item.position.x + border, y = -item.position.y + border, width = width, height = height}
+end
+
+-- Ornament list entries (DevilForever_OrnamentsData) lie on the composition frame just over its parts
+-- (BACKGROUND strata, under the surround, the bars and the chat windows). Entries with layer ORNAMENT_JOIN
+-- (shoulder joins) or ORNAMENT_ABOVE are shown only while the surround is the preset's default box
+-- (DevilForever_OrnamentsData.surround, grown by the theme's extra surround thickness); ORNAMENT_ABOVE
+-- entries, and joins of a theme with a thicker surround, lie one level over the surround instead.
+local ORNAMENT_ABOVE, ORNAMENT_JOIN = "above_surround", "join"
+local ORNAMENT_ROOT = "Interface\\AddOns\\DevilForever_Appearance\\"
+
+local loggedErrors = {}
+-- Logs an ornament error once per distinct message; the ornaments are left out and the parts stay.
+local function logOrnamentError(message)
+  message = tostring(message)
+  if loggedErrors[message] then return end
+  loggedErrors[message] = true
+  if type(Core) == "table" and type(Core.Log) == "function" then Core:Log("skip", "Composition", "ornaments: " .. message) end
+end
+
+local function positive(value)
+  return type(value) == "number" and value > 0
+end
+
+-- An entry the code can place: a file, a drawing inside a power-of-two canvas and a numeric offset.
+local function validOrnament(entry)
+  local offset, canvas = entry.offset, entry.canvas
+  return type(entry.file) == "string" and positive(entry.width) and positive(entry.height)
+    and type(offset) == "table" and type(offset[1]) == "number" and type(offset[2]) == "number"
+    and type(canvas) == "table" and positive(canvas[1]) and positive(canvas[2])
+    and entry.width <= canvas[1] and entry.height <= canvas[2]
+    and (entry.sublevel == nil or (type(entry.sublevel) == "number" and entry.sublevel >= -8 and entry.sublevel <= 7))
+end
+
+-- Root pixel point an ornament anchor names: the screen ends at the deck top, a panel joint at the deck
+-- top (dividerN_top) or at the status strip top (dividerN_foot); nil for an unknown anchor.
+local function ornamentBase(anchor, bounds, joints)
+  if anchor == "end_left" then return 0, bounds.split end
+  if anchor == "end_right" then return bounds.width, bounds.split end
+  local index, edge = tostring(anchor):match("^divider([1-4])_(%a+)$")
+  local x = index and joints[tonumber(index)]
+  if not x or (edge ~= "top" and edge ~= "foot") then return end
+  return x, edge == "foot" and bounds.statusTop or bounds.split
+end
+
+-- Ornament placements of a theme and preset; an invalid entry, an unknown anchor or a file the client does
+-- not know is left out. The drawing is the top-left width x height texels of the entry's canvas.
+local function ornamentPlacements(theme, preset, bounds, joints)
+  local data = DevilForever_OrnamentsData
+  local themes = type(data) == "table" and data.themes
+  local entries = type(themes) == "table" and type(themes[theme]) == "table" and themes[theme][preset]
+  local list = {}
+  local thicker = PART_SIZES[preset] and surroundBorder(theme, preset) > PART_SIZES[preset].border
+  for _, entry in ipairs(type(entries) == "table" and entries or {}) do
+    local x, y
+    if type(entry) == "table" and validOrnament(entry) then x, y = ornamentBase(entry.anchor, bounds, joints) end
+    local path = x and ORNAMENT_ROOT .. entry.file
+    if path and known(path) then
+      list[#list + 1] = {path = path, x = math.floor(x + entry.offset[1]), y = math.floor(y + entry.offset[2]),
+        width = entry.width, height = entry.height,
+        coords = {0, entry.width / entry.canvas[1], 0, entry.height / entry.canvas[2]},
+        layer = "OVERLAY", sublevel = entry.sublevel or 0,
+        gated = entry.layer == ORNAMENT_ABOVE or entry.layer == ORNAMENT_JOIN,
+        above = entry.layer == ORNAMENT_ABOVE or (entry.layer == ORNAMENT_JOIN and thicker)}
+    end
+  end
+  return list
+end
+
+-- Whether the surround plan is one ring on the preset's default box (within one pixel), grown outwards
+-- by the theme's surround thickness beyond the section border.
+local function defaultSurround(plan, theme, preset)
+  local data = DevilForever_OrnamentsData
+  local box = type(data) == "table" and type(data.surround) == "table" and data.surround[preset]
+  if not plan or #plan.groups ~= 1 or type(box) ~= "table" or not PART_SIZES[preset] then return false end
+  local grow = surroundBorder(theme, preset) - PART_SIZES[preset].border
+  local outer = plan.groups[1].outer
+  local want = {box[1] - grow, box[2] - grow, box[3] + grow, box[4] + grow}
+  for index, value in ipairs({outer.x1, outer.y1, outer.x2, outer.y2}) do
+    if type(want[index]) ~= "number" or math.abs(value - want[index]) > 1 then return false end
+  end
+  return true
 end
 
 function Composition:GetPartsPlan()
@@ -295,10 +471,16 @@ function Composition:GetPartsPlan()
     joints[#joints + 1] = centre
     place(list, active, preset, "deck_joint", round(centre - sizes.joint / 2), split, sizes.joint, sizes.deck, "BORDER", 0)
   end
-  for _, centre in ipairs(joints) do
+  local upperRivetY, lowerRivetY = split + sizes.rivet, bottom - 2 * sizes.rivet
+  if active == "orc" then
+    upperRivetY = round(split + (sizes.border - sizes.rivet) / 2)
+    lowerRivetY = round(panels[1].bottom - (sizes.border + sizes.rivet) / 2)
+  end
+  local extension = THEME_EXTENSIONS[active]
+  for _, centre in ipairs(extension and extension.rivets == false and {} or joints) do
     local x = round(centre - sizes.rivet / 2)
-    place(list, active, preset, "rivet", x, split + sizes.rivet, sizes.rivet, sizes.rivet, "ARTWORK", 0)
-    place(list, active, preset, "rivet", x, bottom - 2 * sizes.rivet, sizes.rivet, sizes.rivet, "ARTWORK", 0)
+    place(list, active, preset, "rivet", x, upperRivetY, sizes.rivet, sizes.rivet, "ARTWORK", 0)
+    place(list, active, preset, "rivet", x, lowerRivetY, sizes.rivet, sizes.rivet, "ARTWORK", 0)
   end
   if shipped.deck_crest and known(partPath(active, preset, "deck_crest")) then
     for _, panel in ipairs(panels) do
@@ -309,7 +491,20 @@ function Composition:GetPartsPlan()
       end
     end
   end
-  return {theme = active, preset = preset, placements = list, joints = joints, bounds = bounds}
+  for _, backing in ipairs(PANE_BACKINGS) do
+    if shipped[backing.part] and known(partPath(active, preset, backing.part)) then
+      for _, key in ipairs(backing.panels) do
+        local rect = paneInner(key, backingInset(active, key, sizes.border))
+        if rect then
+          tileArea(list, active, preset, backing.part, rect.x, rect.y, rect.width, rect.height, "BACKGROUND", 0)
+        end
+      end
+    end
+  end
+  local ok, ornaments = pcall(ornamentPlacements, active, preset, bounds, joints)
+  if not ok then logOrnamentError(ornaments) end
+  return {theme = active, preset = preset, placements = list, joints = joints, bounds = bounds,
+    ornaments = ok and ornaments or {}}
 end
 
 -- Rectangle of a frame in root pixels: {x1, y1, x2, y2}, rounded to whole pixels.
@@ -422,7 +617,8 @@ function Composition:GetSurroundPlan(root, theme, preset)
     end
   end
   if #rects == 0 then return end
-  local margin, border = sizes.border, sizes.border
+  local border = surroundBorder(theme, preset)
+  local margin = border
   local groups, list = mergeRects(rects, margin), {}
   for _, group in ipairs(groups) do
     local x1, y1, x2, y2 = group.x1 - margin, group.y1 - margin, group.x2 + margin, group.y2 + margin
@@ -461,8 +657,67 @@ local function paintPlacements(pool, frame, root, placements)
   return true
 end
 
+local function hideTextures(pool)
+  for _, texture in ipairs(pool or {}) do texture:Hide() end
+end
+
+-- Ornaments on the composition frame over its parts (gated ones in their own pool there); above-surround
+-- ones on their own frame. layerOrnaments shows or hides the gated pool and the frame.
+local function paintOrnaments(self, root, ornaments)
+  local flat, gated, above = {}, {}, {}
+  for _, ornament in ipairs(ornaments or {}) do
+    if ornament.above then
+      above[#above + 1] = ornament
+    elseif ornament.gated then
+      gated[#gated + 1] = ornament
+    else
+      flat[#flat + 1] = ornament
+    end
+  end
+  if #flat > 0 or self.ornamentBelowPool then
+    self.ornamentBelowPool = self.ornamentBelowPool or {}
+    if not paintPlacements(self.ornamentBelowPool, self.frame, root, flat) then hideTextures(self.ornamentBelowPool) end
+  end
+  if #gated > 0 or self.ornamentJoinPool then
+    self.ornamentJoinPool = self.ornamentJoinPool or {}
+    self.ornamentJoins = #gated > 0 and paintPlacements(self.ornamentJoinPool, self.frame, root, gated) and #gated or 0
+    hideTextures(self.ornamentJoinPool)
+  end
+  if #above > 0 and not self.ornamentFrame then
+    local frame = CreateFrame("Frame", "DevilForever_CompositionOrnaments", self.frame)
+    frame:EnableMouse(false)
+    frame:EnableKeyboard(false)
+    frame:SetAllPoints(root)
+    self.ornamentFrame, self.ornamentPool = frame, {}
+  end
+  if not self.ornamentFrame then return end
+  self.ornamentsAbove = #above > 0 and paintPlacements(self.ornamentPool, self.ornamentFrame, root, above)
+  if not self.ornamentsAbove then hideTextures(self.ornamentPool) end
+  self.ornamentFrame:Hide()
+end
+
+-- Gated ornaments: shown while the surround is the default box, else hidden; above-surround ones one level
+-- over the surround.
+local function layerOrnaments(self, plan, theme, preset)
+  local frame, joins = self.ornamentFrame, self.ornamentJoins or 0
+  if not frame and joins == 0 then return end
+  local shown = defaultSurround(plan, theme, preset)
+  for index = 1, joins do
+    if shown then self.ornamentJoinPool[index]:Show() else self.ornamentJoinPool[index]:Hide() end
+  end
+  if not frame then return end
+  if not (self.ornamentsAbove and shown) then frame:Hide(); return end
+  frame:SetFrameStrata(plan.strata)
+  frame:SetFrameLevel(math.min(plan.level + 1, MAX_LEVEL))
+  frame:Show()
+end
+
 local function hideParts(self)
   for _, texture in ipairs(self.partPool or {}) do texture:Hide() end
+  hideTextures(self.ornamentBelowPool)
+  hideTextures(self.ornamentJoinPool)
+  self.ornamentJoins = 0
+  if self.ornamentFrame then self.ornamentFrame:Hide() end
   if self.surround then self.surround:Hide() end
   self.partsPlan = nil
   self.partsShown = false
@@ -480,6 +735,7 @@ function Composition:PaintSurround()
     self.surround, self.surroundPool = surround, {}
   end
   self.surroundPlan = plan
+  layerOrnaments(self, plan, parts.theme, parts.preset)
   if not plan then self.surround:Hide(); return end
   self.surround:SetFrameStrata(plan.strata)
   self.surround:SetFrameLevel(plan.level)
@@ -552,6 +808,14 @@ local function paintParts(self, root, frames, plan)
   self.deck:Hide()
   if self.crest then self.crest:Hide() end
   if not paintPlacements(self.partPool, self.frame, root, plan.placements) then return false end
+  local ok, message = pcall(paintOrnaments, self, root, plan.ornaments)
+  if not ok then
+    logOrnamentError(message)
+    hideTextures(self.ornamentBelowPool)
+    hideTextures(self.ornamentJoinPool)
+    if self.ornamentFrame then self.ornamentFrame:Hide() end
+    self.ornamentsAbove, self.ornamentJoins = false, 0
+  end
   self.frame:Show()
   self.active, self.reviewed, self.partsPlan, self.root = true, false, plan, root
   hideCovered(frames)

@@ -31,7 +31,10 @@ conditions are ignored, so a file loaded for any game type or locale is kept;
 TOC path tokens such as ``[Family]`` match any name; ``Bindings.xml`` in a
 folder root is loaded by the client and kept), the files in DEV_FILES, and a ``<name>_deck.tga`` whose sibling
 ``<name>_deck_reviewed.tga`` is in the same directory (the reviewed deck replaces
-it; Composition.lua loads only the reviewed deck for those themes). Other
+it; Composition.lua loads only the reviewed deck for those themes), and the files
+of a theme in RETIRED_THEMES (kept in the tree, no longer offered by Theme.lua:
+DevilForever_Appearance ``Themes/<theme>/`` and ``Themes/Crests/<theme>.tga``,
+DevilForever_Skin_StatusStrip ``Media/ThemeSwitcher/<preset>/name_<theme>.tga``). Other
 textures, fonts, sounds, licences and data files are kept.
 
 Archive layout: ``Interface/AddOns/<folder>/...``. Entries are sorted and carry
@@ -63,6 +66,8 @@ FIXED_TIME = (2026, 1, 1, 0, 0, 0)
 SKIP_NAMES = {".gitkeep", ".DS_Store", "Thumbs.db"}
 # Development files inside shipped folders that the game never reads: (folder, path).
 DEV_FILES = {(CORE_FOLDER, "registry_extra.json")}
+# Themes kept in Collection/AddOns but no longer shipped or offered (Theme.lua CHOICES, Crests.lua).
+RETIRED_THEMES = ("troll",)
 CODE_EXT = (".lua", ".xml")
 DECK_SUFFIX = "_deck.tga"
 REVIEWED_SUFFIX = "_deck_reviewed.tga"
@@ -254,6 +259,18 @@ def loaded_code(folder):
     return loaded
 
 
+def retired_theme(folder_name, rel):
+    """The retired theme a shipped-folder file belongs to, or None."""
+    for theme in RETIRED_THEMES:
+        if folder_name == "DevilForever_Appearance" and (rel.startswith("Themes/%s/" % theme)
+                                                         or rel == "Themes/Crests/%s.tga" % theme):
+            return theme
+        if folder_name == "DevilForever_Skin_StatusStrip" and re.fullmatch(
+                r"Media/ThemeSwitcher/[^/]+/name_%s\.tga" % re.escape(theme), rel):
+            return theme
+    return None
+
+
 def runtime_files(folder_name, folder):
     """(kept [(rel, path)], excluded [(rel, reason)]) of one shipped folder."""
     files = folder_files(folder)
@@ -263,6 +280,8 @@ def runtime_files(folder_name, folder):
         low = rel.lower()
         if (folder_name, rel) in DEV_FILES:
             excluded.append((rel, "development file"))
+        elif retired_theme(folder_name, rel):
+            excluded.append((rel, "retired theme " + retired_theme(folder_name, rel)))
         elif low.endswith(CODE_EXT) and low not in loaded and low != "bindings.xml":
             excluded.append((rel, "not loaded by any TOC"))
         elif low.endswith(DECK_SUFFIX) and rel[:-len(DECK_SUFFIX)] + REVIEWED_SUFFIX in files:

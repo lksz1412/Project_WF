@@ -1,0 +1,386 @@
+[
+  {
+    "preset": "fhd",
+    "screen": [
+      1920,
+      1080
+    ],
+    "dominos_outer": [
+      55,
+      796,
+      1865,
+      856
+    ],
+    "protected_overlap_pixels": 0,
+    "alpha_diff": {
+      "band_fill": 0,
+      "deck_cap_left": 0,
+      "deck_cap_right": 0,
+      "deck_crest": 0,
+      "deck_fill": 0,
+      "deck_joint": 0,
+      "rivet": 0,
+      "surround_corner_bl": 0,
+      "surround_corner_br": 0,
+      "surround_corner_tl": 0,
+      "surround_corner_tr": 0,
+      "surround_edge_bottom": 0,
+      "surround_edge_left": 0,
+      "surround_edge_right": 0,
+      "surround_edge_top": 0
+    },
+    "upper_body_clear_fraction": 0.9930328545484564,
+    "status_luma_spread": {
+      "deck_fill": 129.016,
+      "deck_cap_left": 126.82,
+      "deck_cap_right": 129.016
+    },
+    "status_alpha_minimum": 255,
+    "joint_status_overlay_alpha": 0,
+    "tga_roundtrip_rgba_diff": 0,
+    "post_opaque_width": 14,
+    "protected_render_rgba_diff": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "7": 0
+    },
+    "sources": {
+      "tauren-post.png": {
+        "sha256": "b938cb087b74324ac17107a6bf9a87b2721e278c059178292325923add791d84",
+        "canvas": [
+          724,
+          2172
+        ],
+        "alpha_bbox": [
+          0,
+          26,
+          706,
+          2145
+        ]
+      },
+      "tauren-half-log.png": {
+        "sha256": "8aa5817ca29be02dd659c73457ee450846a2dfa802f44f359c558b9bd42ee660",
+        "canvas": [
+          2172,
+          724
+        ],
+        "alpha_bbox": [
+          0,
+          0,
+          2172,
+          724
+        ]
+      },
+      "tauren-wings.png": {
+        "sha256": "df8f95e48f1028a1659bb73ad98013222eb0ce546456f0ab80afdef94cce60e6",
+        "canvas": [
+          2172,
+          724
+        ],
+        "alpha_bbox": [
+          0,
+          0,
+          2169,
+          724
+        ]
+      }
+    },
+    "contact": {
+      "left": {
+        "opaque_side_rows": 15,
+        "gap_rows": 5,
+        "gap_min_alpha": 252
+      },
+      "right": {
+        "opaque_side_rows": 15,
+        "gap_rows": 5,
+        "gap_min_alpha": 252
+      }
+    },
+    "proposal_rivets_omitted": true,
+    "ornaments": 6,
+    "wing_support": {
+      "native_size": [
+        78,
+        14
+      ],
+      "paint_height": 15,
+      "crown_trim": 1,
+      "centre_width": 14,
+      "shoulder_widths": [
+        32,
+        32
+      ],
+      "screen_top": 856,
+      "top_contact_alpha_threshold": 150,
+      "top_contact_pixels": 27,
+      "top_contact_span": [
+        0,
+        78
+      ],
+      "outside_post_below_rail_alpha_pixels": 0,
+      "tga_roundtrip_rgba_diff": 0
+    }
+  },
+  {
+    "preset": "qhd",
+    "screen": [
+      2560,
+      1440
+    ],
+    "dominos_outer": [
+      229,
+      1110,
+      2331,
+      1182
+    ],
+    "protected_overlap_pixels": 0,
+    "alpha_diff": {
+      "band_fill": 0,
+      "deck_cap_left": 0,
+      "deck_cap_right": 0,
+      "deck_crest": 0,
+      "deck_fill": 0,
+      "deck_joint": 0,
+      "rivet": 0,
+      "surround_corner_bl": 0,
+      "surround_corner_br": 0,
+      "surround_corner_tl": 0,
+      "surround_corner_tr": 0,
+      "surround_edge_bottom": 0,
+      "surround_edge_left": 0,
+      "surround_edge_right": 0,
+      "surround_edge_top": 0
+    },
+    "upper_body_clear_fraction": 0.9372148363750786,
+    "status_luma_spread": {
+      "deck_fill": 132.397,
+      "deck_cap_left": 132.212,
+      "deck_cap_right": 132.212
+    },
+    "status_alpha_minimum": 255,
+    "joint_status_overlay_alpha": 0,
+    "tga_roundtrip_rgba_diff": 0,
+    "post_opaque_width": 18,
+    "protected_render_rgba_diff": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "7": 0
+    },
+    "sources": {
+      "tauren-post.png": {
+        "sha256": "b938cb087b74324ac17107a6bf9a87b2721e278c059178292325923add791d84",
+        "canvas": [
+          724,
+          2172
+        ],
+        "alpha_bbox": [
+          0,
+          26,
+          706,
+          2145
+        ]
+      },
+      "tauren-half-log.png": {
+        "sha256": "8aa5817ca29be02dd659c73457ee450846a2dfa802f44f359c558b9bd42ee660",
+        "canvas": [
+          2172,
+          724
+        ],
+        "alpha_bbox": [
+          0,
+          0,
+          2172,
+          724
+        ]
+      },
+      "tauren-wings.png": {
+        "sha256": "df8f95e48f1028a1659bb73ad98013222eb0ce546456f0ab80afdef94cce60e6",
+        "canvas": [
+          2172,
+          724
+        ],
+        "alpha_bbox": [
+          0,
+          0,
+          2169,
+          724
+        ]
+      }
+    },
+    "contact": {
+      "left": {
+        "opaque_side_rows": 47,
+        "gap_rows": 5,
+        "gap_min_alpha": 251
+      },
+      "right": {
+        "opaque_side_rows": 47,
+        "gap_rows": 5,
+        "gap_min_alpha": 251
+      }
+    },
+    "proposal_rivets_omitted": true,
+    "ornaments": 6,
+    "wing_support": {
+      "native_size": [
+        94,
+        16
+      ],
+      "paint_height": 18,
+      "crown_trim": 2,
+      "centre_width": 18,
+      "shoulder_widths": [
+        38,
+        38
+      ],
+      "screen_top": 1182,
+      "top_contact_alpha_threshold": 150,
+      "top_contact_pixels": 39,
+      "top_contact_span": [
+        0,
+        94
+      ],
+      "outside_post_below_rail_alpha_pixels": 0,
+      "tga_roundtrip_rgba_diff": 0
+    }
+  },
+  {
+    "preset": "uhd",
+    "screen": [
+      3840,
+      2160
+    ],
+    "dominos_outer": [
+      433,
+      1712,
+      3407,
+      1816
+    ],
+    "protected_overlap_pixels": 0,
+    "alpha_diff": {
+      "band_fill": 0,
+      "deck_cap_left": 0,
+      "deck_cap_right": 0,
+      "deck_crest": 0,
+      "deck_fill": 0,
+      "deck_joint": 0,
+      "rivet": 0,
+      "surround_corner_bl": 0,
+      "surround_corner_br": 0,
+      "surround_corner_tl": 0,
+      "surround_corner_tr": 0,
+      "surround_edge_bottom": 0,
+      "surround_edge_left": 0,
+      "surround_edge_right": 0,
+      "surround_edge_top": 0
+    },
+    "upper_body_clear_fraction": 0.8849372758257642,
+    "status_luma_spread": {
+      "deck_fill": 149.425,
+      "deck_cap_left": 149.425,
+      "deck_cap_right": 149.425
+    },
+    "status_alpha_minimum": 255,
+    "joint_status_overlay_alpha": 0,
+    "tga_roundtrip_rgba_diff": 0,
+    "post_opaque_width": 26,
+    "protected_render_rgba_diff": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "7": 0
+    },
+    "sources": {
+      "tauren-post.png": {
+        "sha256": "b938cb087b74324ac17107a6bf9a87b2721e278c059178292325923add791d84",
+        "canvas": [
+          724,
+          2172
+        ],
+        "alpha_bbox": [
+          0,
+          26,
+          706,
+          2145
+        ]
+      },
+      "tauren-half-log.png": {
+        "sha256": "8aa5817ca29be02dd659c73457ee450846a2dfa802f44f359c558b9bd42ee660",
+        "canvas": [
+          2172,
+          724
+        ],
+        "alpha_bbox": [
+          0,
+          0,
+          2172,
+          724
+        ]
+      },
+      "tauren-wings.png": {
+        "sha256": "df8f95e48f1028a1659bb73ad98013222eb0ce546456f0ab80afdef94cce60e6",
+        "canvas": [
+          2172,
+          724
+        ],
+        "alpha_bbox": [
+          0,
+          0,
+          2169,
+          724
+        ]
+      }
+    },
+    "contact": {
+      "left": {
+        "opaque_side_rows": 95,
+        "gap_rows": 5,
+        "gap_min_alpha": 251
+      },
+      "right": {
+        "opaque_side_rows": 95,
+        "gap_rows": 5,
+        "gap_min_alpha": 251
+      }
+    },
+    "proposal_rivets_omitted": true,
+    "ornaments": 6,
+    "wing_support": {
+      "native_size": [
+        126,
+        22
+      ],
+      "paint_height": 24,
+      "crown_trim": 2,
+      "centre_width": 26,
+      "shoulder_widths": [
+        50,
+        50
+      ],
+      "screen_top": 1816,
+      "top_contact_alpha_threshold": 150,
+      "top_contact_pixels": 47,
+      "top_contact_span": [
+        0,
+        126
+      ],
+      "outside_post_below_rail_alpha_pixels": 0,
+      "tga_roundtrip_rgba_diff": 0
+    }
+  }
+]

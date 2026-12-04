@@ -1,0 +1,3357 @@
+{
+  "master": "References/codex-appearance/22/racial-masters/alliance-whole.png",
+  "master_sha256": "16caa59b2935adfa862a356a516cd1020516b6dde7bbba39d08d44808b971ee0",
+  "master_rgba_sha256": "5a3a433a9d3e7ed3a0b528a5a11bb06e772343368a987f4bc43345152545b4ff",
+  "guide": "original-top-rim-1x.png",
+  "guide_sha256": "16850a1a6ed619dc9b32520a186cf5edf2914dc4c716400138a29ed4159cf884",
+  "guide_crop": [
+    140,
+    60,
+    1200,
+    330
+  ],
+  "resolution_native_scene_crop": [
+    150,
+    40,
+    1300,
+    240
+  ],
+  "both_scales": 1,
+  "scene_input": "Shipped Alliance textures in actual Lua Apply placements",
+  "game_client_observed": false,
+  "original_vs_shipped": "original-vs-shipped-uhd-1x.png",
+  "donor_rectangles": {
+    "top": {
+      "metal": [
+        1320,
+        100,
+        1832,
+        118
+      ],
+      "gold": [
+        1320,
+        118,
+        1832,
+        125
+      ]
+    },
+    "bottom": {
+      "metal": [
+        400,
+        260,
+        912,
+        304
+      ],
+      "gold": [
+        400,
+        251,
+        912,
+        260
+      ]
+    },
+    "left": {
+      "metal": [
+        149,
+        145,
+        165,
+        225
+      ],
+      "gold": [
+        165,
+        145,
+        173,
+        225
+      ]
+    }
+  },
+  "source_reference_method": "Separate canonical-image nearest-texel lookup under the documented UV and original geometry mask; 41 nearest-texel area samples across gold footprint vs five bilinear area samples in output. Source-only blend contributions retain the same weights. No generated RGB is read to form reference means. Raw donor box means are additional diagnostics, not a whole-piece face+shadow reference.",
+  "source_cross_section_checks": {
+    "Themes/alliance/Parts/fhd/surround_edge_bottom.tga": {
+      "metal_texels": 5632,
+      "max_channel_error": 0.5937507276071585,
+      "fitted_cross_sections": [
+        {
+          "cross_texel": 1,
+          "master_y": 248.0,
+          "pixels": 512,
+          "max_channel_error": 0.49206349206349387
+        },
+        {
+          "cross_texel": 4,
+          "master_y": 261.701435869115,
+          "pixels": 512,
+          "max_channel_error": 0.5215380367251115
+        },
+        {
+          "cross_texel": 5,
+          "master_y": 266.10759597059626,
+          "pixels": 512,
+          "max_channel_error": 0.5239141050739136
+        },
+        {
+          "cross_texel": 6,
+          "master_y": 270.5007408661784,
+          "pixels": 512,
+          "max_channel_error": 0.5096312603192104
+        },
+        {
+          "cross_texel": 7,
+          "master_y": 274.89090116279067,
+          "pixels": 512,
+          "max_channel_error": 0.5336803248431181
+        },
+        {
+          "cross_texel": 8,
+          "master_y": 279.31169081504805,
+          "pixels": 512,
+          "max_channel_error": 0.5875438105335036
+        },
+        {
+          "cross_texel": 9,
+          "master_y": 283.6892360706885,
+          "pixels": 512,
+          "max_channel_error": 0.5937507276071585
+        },
+        {
+          "cross_texel": 10,
+          "master_y": 288.10821954846557,
+          "pixels": 512,
+          "max_channel_error": 0.5425333307582889
+        },
+        {
+          "cross_texel": 11,
+          "master_y": 292.4986283076655,
+          "pixels": 512,
+          "max_channel_error": 0.5260621543553157
+        },
+        {
+          "cross_texel": 12,
+          "master_y": 296.8940816050699,
+          "pixels": 512,
+          "max_channel_error": 0.5420414783222469
+        },
+        {
+          "cross_texel": 13,
+          "master_y": 301.3036200566577,
+          "pixels": 512,
+          "max_channel_error": 0.560399115076109
+        }
+      ]
+    },
+    "Themes/alliance/Parts/fhd/surround_edge_left.tga": {
+      "metal_texels": 391,
+      "max_channel_error": 0.6192133291152686,
+      "fitted_cross_sections": [
+        {
+          "cross_texel": 0,
+          "master_x": 149.49986013762458,
+          "pixels": 48,
+          "max_channel_error": 0.5062938068940497
+        },
+        {
+          "cross_texel": 1,
+          "master_x": 151.4996794045914,
+          "pixels": 48,
+          "max_channel_error": 0.5157091750211436
+        },
+        {
+          "cross_texel": 2,
+          "master_x": 153.50248653980518,
+          "pixels": 48,
+          "max_channel_error": 0.5555327223157747
+        },
+        {
+          "cross_texel": 3,
+          "master_x": 155.5001711714199,
+          "pixels": 48,
+          "max_channel_error": 0.5080450567350425
+        },
+        {
+          "cross_texel": 4,
+          "master_x": 157.500368248879,
+          "pixels": 48,
+          "max_channel_error": 0.5170621980597332
+        },
+        {
+          "cross_texel": 5,
+          "master_x": 159.4979085380857,
+          "pixels": 48,
+          "max_channel_error": 0.6192133291152686
+        },
+        {
+          "cross_texel": 6,
+          "master_x": 161.50811458446793,
+          "pixels": 48,
+          "max_channel_error": 0.5405729223396065
+        },
+        {
+          "cross_texel": 7,
+          "master_x": 163.50004105785564,
+          "pixels": 48,
+          "max_channel_error": 0.5010264463912684
+        },
+        {
+          "cross_texel": 8,
+          "master_x": 164.49796259185038,
+          "pixels": 7,
+          "max_channel_error": 0.5346359385437509
+        }
+      ],
+      "master_rows_in_display_order": [
+        145.0,
+        207.66666666666666
+      ],
+      "master_outer_metal_columns_in_display_order": [
+        149.49986013762458,
+        151.4996794045914,
+        153.50248653980518,
+        155.5001711714199,
+        157.500368248879,
+        159.4979085380857,
+        161.50811458446793,
+        163.50004105785564
+      ]
+    },
+    "Themes/alliance/Parts/fhd/surround_edge_right.tga": {
+      "metal_texels": 391,
+      "max_channel_error": 0.6192133291152686,
+      "fitted_cross_sections": [
+        {
+          "cross_texel": 5,
+          "master_x": 174.50079493783585,
+          "pixels": 7,
+          "max_channel_error": 0.5166936945530836
+        },
+        {
+          "cross_texel": 6,
+          "master_x": 149.49986013762458,
+          "pixels": 48,
+          "max_channel_error": 0.5062938068940497
+        },
+        {
+          "cross_texel": 7,
+          "master_x": 151.4996794045914,
+          "pixels": 48,
+          "max_channel_error": 0.5157091750211436
+        },
+        {
+          "cross_texel": 8,
+          "master_x": 153.50248653980518,
+          "pixels": 48,
+          "max_channel_error": 0.5555327223157747
+        },
+        {
+          "cross_texel": 9,
+          "master_x": 155.5001711714199,
+          "pixels": 48,
+          "max_channel_error": 0.5080450567350425
+        },
+        {
+          "cross_texel": 10,
+          "master_x": 157.500368248879,
+          "pixels": 48,
+          "max_channel_error": 0.5170621980597332
+        },
+        {
+          "cross_texel": 11,
+          "master_x": 159.4979085380857,
+          "pixels": 48,
+          "max_channel_error": 0.6192133291152686
+        },
+        {
+          "cross_texel": 12,
+          "master_x": 161.50811458446793,
+          "pixels": 48,
+          "max_channel_error": 0.5405729223396065
+        },
+        {
+          "cross_texel": 13,
+          "master_x": 163.50004105785564,
+          "pixels": 48,
+          "max_channel_error": 0.5010264463912684
+        }
+      ],
+      "master_rows_in_display_order": [
+        145.0,
+        207.66666666666666
+      ],
+      "master_outer_metal_columns_in_display_order": [
+        149.49986013762458,
+        151.4996794045914,
+        153.50248653980518,
+        155.5001711714199,
+        157.500368248879,
+        159.4979085380857,
+        161.50811458446793,
+        163.50004105785564
+      ]
+    },
+    "Themes/alliance/Parts/fhd/surround_edge_top.tga": {
+      "metal_texels": 4176,
+      "max_channel_error": 0.5199149908775595,
+      "fitted_cross_sections": [
+        {
+          "cross_texel": 0,
+          "master_y": 100.62463104562252,
+          "pixels": 512,
+          "max_channel_error": 0.510330722569563
+        },
+        {
+          "cross_texel": 1,
+          "master_y": 102.87441906191906,
+          "pixels": 512,
+          "max_channel_error": 0.5116187616187631
+        },
+        {
+          "cross_texel": 2,
+          "master_y": 105.12430074717365,
+          "pixels": 512,
+          "max_channel_error": 0.5139850565270194
+        },
+        {
+          "cross_texel": 3,
+          "master_y": 107.37419383613576,
+          "pixels": 512,
+          "max_channel_error": 0.5161232772846915
+        },
+        {
+          "cross_texel": 4,
+          "master_y": 109.6252679991951,
+          "pixels": 512,
+          "max_channel_error": 0.5117919645842903
+        },
+        {
+          "cross_texel": 5,
+          "master_y": 111.8748653432501,
+          "pixels": 512,
+          "max_channel_error": 0.5134656749913518
+        },
+        {
+          "cross_texel": 6,
+          "master_y": 114.1264337566068,
+          "pixels": 512,
+          "max_channel_error": 0.5172050792815313
+        },
+        {
+          "cross_texel": 7,
+          "master_y": 116.3742887503258,
+          "pixels": 512,
+          "max_channel_error": 0.5199149908775595
+        },
+        {
+          "cross_texel": 8,
+          "master_y": 117.4993874650855,
+          "pixels": 80,
+          "max_channel_error": 0.5116381633753164
+        }
+      ]
+    },
+    "Themes/alliance/Parts/qhd/surround_edge_bottom.tga": {
+      "metal_texels": 7168,
+      "max_channel_error": 0.5147507228814732,
+      "fitted_cross_sections": [
+        {
+          "cross_texel": 1,
+          "master_y": 247.33311670713036,
+          "pixels": 512,
+          "max_channel_error": 0.4974997782047694
+        },
+        {
+          "cross_texel": 2,
+          "master_y": 248.66727572339718,
+          "pixels": 512,
+          "max_channel_error": 0.4993431701280855
+        },
+        {
+          "cross_texel": 5,
+          "master_y": 261.33317883276464,
+          "pixels": 512,
+          "max_channel_error": 0.49886026480176326
+        },
+        {
+          "cross_texel": 6,
+          "master_y": 265.0,
+          "pixels": 512,
+          "max_channel_error": 0.49206349206349387
+        },
+        {
+          "cross_texel": 7,
+          "master_y": 268.66764791043335,
+          "pixels": 512,
+          "max_channel_error": 0.49355872066036
+        },
+        {
+          "cross_texel": 8,
+          "master_y": 272.33733319540704,
+          "pixels": 512,
+          "max_channel_error": 0.5147507228814732
+        },
+        {
+          "cross_texel": 9,
+          "master_y": 276.0,
+          "pixels": 512,
+          "max_channel_error": 0.49206349206349387
+        },
+        {
+          "cross_texel": 10,
+          "master_y": 279.66691296944776,
+          "pixels": 512,
+          "max_channel_error": 0.49867593132282195
+        },
+        {
+          "cross_texel": 11,
+          "master_y": 283.3323476681646,
+          "pixels": 512,
+          "max_channel_error": 0.4976489280198422
+        },
+        {
+          "cross_texel": 12,
+          "master_y": 287.0,
+          "pixels": 512,
+          "max_channel_error": 0.4761904761904816
+        },
+        {
+          "cross_texel": 13,
+          "master_y": 290.6680155617705,
+          "pixels": 512,
+          "max_channel_error": 0.4952133940150105
+        },
+        {
+          "cross_texel": 14,
+          "master_y": 294.3331968256428,
+          "pixels": 512,
+          "max_channel_error": 0.4926095228256884
+        },
+        {
+          "cross_texel": 15,
+          "master_y": 298.0,
+          "pixels": 512,
+          "max_channel_error": 0.49206349206349387
+        },
+        {
+          "cross_texel": 16,
+          "master_y": 301.6665465074819,
+          "pixels": 512,
+          "max_channel_error": 0.4921378763207258
+        }
+      ]
+    },
+    "Themes/alliance/Parts/qhd/surround_edge_left.tga": {
+      "metal_texels": 728,
+      "max_channel_error": 0.6383841417630265,
+      "fitted_cross_sections": [
+        {
+          "cross_texel": 0,
+          "master_x": 149.16480420915397,
+          "pixels": 56,
+          "max_channel_error": 0.5055873725380522
+        },
+        {
+          "cross_texel": 1,
+          "master_x": 150.4996030673603,
+          "pixels": 56,
+          "max_channel_error": 0.5138926423890098
+        },
+        {
+          "cross_texel": 2,
+          "master_x": 151.83793286564745,
+          "pixels": 56,
+          "max_channel_error": 0.5425678004787997
+        },
+        {
+          "cross_texel": 3,
+          "master_x": 153.16464956908777,
+          "pixels": 56,
+          "max_channel_error": 0.49957844493461323
+        },
+        {
+          "cross_texel": 4,
+          "master_x": 154.50728337588225,
+          "pixels": 56,
+          "max_channel_error": 0.6383841417630265
+        },
+        {
+          "cross_texel": 5,
+          "master_x": 155.83830285336566,
+          "pixels": 56,
+          "max_channel_error": 0.5305827916713497
+        },
+        {
+          "cross_texel": 6,
+          "master_x": 157.1653571841428,
+          "pixels": 56,
+          "max_channel_error": 0.4960715524284467
+        },
+        {
+          "cross_texel": 7,
+          "master_x": 158.5010315355143,
+          "pixels": 56,
+          "max_channel_error": 0.5464190981432466
+        },
+        {
+          "cross_texel": 8,
+          "master_x": 159.83444667501382,
+          "pixels": 56,
+          "max_channel_error": 0.5011133416804725
+        },
+        {
+          "cross_texel": 9,
+          "master_x": 161.1530707485533,
+          "pixels": 56,
+          "max_channel_error": 0.5169560077157271
+        },
+        {
+          "cross_texel": 10,
+          "master_x": 162.5112055641422,
+          "pixels": 56,
+          "max_channel_error": 0.5336166924265768
+        },
+        {
+          "cross_texel": 11,
+          "master_x": 163.8346713386433,
+          "pixels": 56,
+          "max_channel_error": 0.4959859840701313
+        },
+        {
+          "cross_texel": 12,
+          "master_x": 164.49570164348924,
+          "pixels": 2,
+          "max_channel_error": 0.4021070375052709
+        },
+        {
+          "cross_texel": 17,
+          "master_x": 164.49624303843694,
+          "pixels": 54,
+          "max_channel_error": 0.5638683465717094
+        }
+      ],
+      "master_rows_in_display_order": [
+        145.0,
+        218.33333333333331
+      ],
+      "master_outer_metal_columns_in_display_order": [
+        149.16480420915397,
+        150.4996030673603,
+        151.83793286564745,
+        153.16464956908777,
+        154.50728337588225,
+        155.83830285336566,
+        157.1653571841428,
+        158.5010315355143,
+        159.83444667501382,
+        161.1530707485533,
+        162.5112055641422,
+        163.8346713386433
+      ]
+    },
+    "Themes/alliance/Parts/qhd/surround_edge_right.tga": {
+      "metal_texels": 728,
+      "max_channel_error": 0.6383841417630265,
+      "fitted_cross_sections": [
+        {
+          "cross_texel": 1,
+          "master_x": 173.50092239576927,
+          "pixels": 54,
+          "max_channel_error": 0.5101463534620585
+        },
+        {
+          "cross_texel": 6,
+          "master_x": 174.50074421799863,
+          "pixels": 2,
+          "max_channel_error": 0.3457369666437664
+        },
+        {
+          "cross_texel": 7,
+          "master_x": 149.16480420915397,
+          "pixels": 56,
+          "max_channel_error": 0.5055873725380522
+        },
+        {
+          "cross_texel": 8,
+          "master_x": 150.4996030673603,
+          "pixels": 56,
+          "max_channel_error": 0.5138926423890098
+        },
+        {
+          "cross_texel": 9,
+          "master_x": 151.83793286564745,
+          "pixels": 56,
+          "max_channel_error": 0.5425678004787997
+        },
+        {
+          "cross_texel": 10,
+          "master_x": 153.16464956908777,
+          "pixels": 56,
+          "max_channel_error": 0.49957844493461323
+        },
+        {
+          "cross_texel": 11,
+          "master_x": 154.50728337588225,
+          "pixels": 56,
+          "max_channel_error": 0.6383841417630265
+        },
+        {
+          "cross_texel": 12,
+          "master_x": 155.83830285336566,
+          "pixels": 56,
+          "max_channel_error": 0.5305827916713497
+        },
+        {
+          "cross_texel": 13,
+          "master_x": 157.1653571841428,
+          "pixels": 56,
+          "max_channel_error": 0.4960715524284467
+        },
+        {
+          "cross_texel": 14,
+          "master_x": 158.5010315355143,
+          "pixels": 56,
+          "max_channel_error": 0.5464190981432466
+        },
+        {
+          "cross_texel": 15,
+          "master_x": 159.83444667501382,
+          "pixels": 56,
+          "max_channel_error": 0.5011133416804725
+        },
+        {
+          "cross_texel": 16,
+          "master_x": 161.1530707485533,
+          "pixels": 56,
+          "max_channel_error": 0.5169560077157271
+        },
+        {
+          "cross_texel": 17,
+          "master_x": 162.5112055641422,
+          "pixels": 56,
+          "max_channel_error": 0.5336166924265768
+        },
+        {
+          "cross_texel": 18,
+          "master_x": 163.8346713386433,
+          "pixels": 56,
+          "max_channel_error": 0.4959859840701313
+        }
+      ],
+      "master_rows_in_display_order": [
+        145.0,
+        218.33333333333331
+      ],
+      "master_outer_metal_columns_in_display_order": [
+        149.16480420915397,
+        150.4996030673603,
+        151.83793286564745,
+        153.16464956908777,
+        154.50728337588225,
+        155.83830285336566,
+        157.1653571841428,
+        158.5010315355143,
+        159.83444667501382,
+        161.1530707485533,
+        162.5112055641422,
+        163.8346713386433
+      ]
+    },
+    "Themes/alliance/Parts/qhd/surround_edge_top.tga": {
+      "metal_texels": 6640,
+      "max_channel_error": 0.5748902770359763,
+      "fitted_cross_sections": [
+        {
+          "cross_texel": 0,
+          "master_y": 100.25044158319194,
+          "pixels": 512,
+          "max_channel_error": 0.5132474957584634
+        },
+        {
+          "cross_texel": 1,
+          "master_y": 101.7501935910487,
+          "pixels": 512,
+          "max_channel_error": 0.5042590030713541
+        },
+        {
+          "cross_texel": 2,
+          "master_y": 103.25249634256787,
+          "pixels": 512,
+          "max_channel_error": 0.5748902770359763
+        },
+        {
+          "cross_texel": 3,
+          "master_y": 104.7483461094193,
+          "pixels": 512,
+          "max_channel_error": 0.523154468129789
+        },
+        {
+          "cross_texel": 4,
+          "master_y": 106.25077183296969,
+          "pixels": 512,
+          "max_channel_error": 0.5138929934543626
+        },
+        {
+          "cross_texel": 5,
+          "master_y": 107.75031443735783,
+          "pixels": 512,
+          "max_channel_error": 0.508175371303679
+        },
+        {
+          "cross_texel": 6,
+          "master_y": 109.25028265681482,
+          "pixels": 512,
+          "max_channel_error": 0.513002213481542
+        },
+        {
+          "cross_texel": 7,
+          "master_y": 110.0,
+          "pixels": 512,
+          "max_channel_error": 0.49206349206349387
+        },
+        {
+          "cross_texel": 8,
+          "master_y": 112.24999728882976,
+          "pixels": 512,
+          "max_channel_error": 0.5003214673275806
+        },
+        {
+          "cross_texel": 9,
+          "master_y": 113.74938038906473,
+          "pixels": 512,
+          "max_channel_error": 0.5185883280582431
+        },
+        {
+          "cross_texel": 10,
+          "master_y": 115.25023313360661,
+          "pixels": 512,
+          "max_channel_error": 0.5069940081983404
+        },
+        {
+          "cross_texel": 11,
+          "master_y": 116.74946568558654,
+          "pixels": 512,
+          "max_channel_error": 0.5160294324037125
+        },
+        {
+          "cross_texel": 12,
+          "master_y": 117.50397456279809,
+          "pixels": 16,
+          "max_channel_error": 0.5596184419713808
+        },
+        {
+          "cross_texel": 17,
+          "master_y": 117.49986551361573,
+          "pixels": 480,
+          "max_channel_error": 0.5030931868382638
+        }
+      ]
+    },
+    "Themes/alliance/Parts/uhd/surround_edge_bottom.tga": {
+      "metal_texels": 10672,
+      "max_channel_error": 0.889505582445338,
+      "fitted_cross_sections": [
+        {
+          "cross_texel": 2,
+          "master_y": 248.0,
+          "pixels": 512,
+          "max_channel_error": 0.49206349206349387
+        },
+        {
+          "cross_texel": 3,
+          "master_y": 249.0,
+          "pixels": 512,
+          "max_channel_error": 0.49206349206349387
+        },
+        {
+          "cross_texel": 4,
+          "master_y": 250.0,
+          "pixels": 432,
+          "max_channel_error": 0.49206349206349387
+        },
+        {
+          "cross_texel": 8,
+          "master_y": 260.79962818964214,
+          "pixels": 512,
+          "max_channel_error": 0.5755699833912153
+        },
+        {
+          "cross_texel": 9,
+          "master_y": 263.39425430926804,
+          "pixels": 512,
+          "max_channel_error": 0.5857107169622822
+        },
+        {
+          "cross_texel": 10,
+          "master_y": 266.0,
+          "pixels": 512,
+          "max_channel_error": 0.6825396825396837
+        },
+        {
+          "cross_texel": 11,
+          "master_y": 268.5572821156259,
+          "pixels": 512,
+          "max_channel_error": 0.48364363922707554
+        },
+        {
+          "cross_texel": 12,
+          "master_y": 271.1410676728937,
+          "pixels": 512,
+          "max_channel_error": 0.5579655714815885
+        },
+        {
+          "cross_texel": 13,
+          "master_y": 273.7239973647369,
+          "pixels": 512,
+          "max_channel_error": 0.5880342584204925
+        },
+        {
+          "cross_texel": 14,
+          "master_y": 276.3337060434953,
+          "pixels": 512,
+          "max_channel_error": 0.5259925404723305
+        },
+        {
+          "cross_texel": 15,
+          "master_y": 278.9142879395615,
+          "pixels": 512,
+          "max_channel_error": 0.5002364355532336
+        },
+        {
+          "cross_texel": 16,
+          "master_y": 281.5040650406504,
+          "pixels": 512,
+          "max_channel_error": 0.5691056910569046
+        },
+        {
+          "cross_texel": 17,
+          "master_y": 284.08679169418997,
+          "pixels": 512,
+          "max_channel_error": 0.4970356906943181
+        },
+        {
+          "cross_texel": 18,
+          "master_y": 286.6669561543517,
+          "pixels": 512,
+          "max_channel_error": 0.660876912965918
+        },
+        {
+          "cross_texel": 19,
+          "master_y": 289.2659528386171,
+          "pixels": 512,
+          "max_channel_error": 0.5211982564907771
+        },
+        {
+          "cross_texel": 20,
+          "master_y": 291.8578312549283,
+          "pixels": 512,
+          "max_channel_error": 0.5927689027773653
+        },
+        {
+          "cross_texel": 21,
+          "master_y": 294.4405472113692,
+          "pixels": 512,
+          "max_channel_error": 0.4987167047289489
+        },
+        {
+          "cross_texel": 22,
+          "master_y": 297.00801379590183,
+          "pixels": 512,
+          "max_channel_error": 0.889505582445338
+        },
+        {
+          "cross_texel": 23,
+          "master_y": 299.6188280253057,
+          "pixels": 512,
+          "max_channel_error": 0.5014558668556646
+        },
+        {
+          "cross_texel": 24,
+          "master_y": 302.2050788473716,
+          "pixels": 512,
+          "max_channel_error": 0.545437382518486
+        },
+        {
+          "cross_texel": 27,
+          "master_y": 303.5002900116633,
+          "pixels": 512,
+          "max_channel_error": 0.5182707347869382
+        }
+      ]
+    },
+    "Themes/alliance/Parts/uhd/surround_edge_left.tga": {
+      "metal_texels": 1551,
+      "max_channel_error": 0.6049389676655466,
+      "fitted_cross_sections": [
+        {
+          "cross_texel": 0,
+          "master_x": 148.9501028951597,
+          "pixels": 80,
+          "max_channel_error": 0.6049389676655466
+        },
+        {
+          "cross_texel": 1,
+          "master_x": 149.83661005401723,
+          "pixels": 80,
+          "max_channel_error": 0.5233831329991716
+        },
+        {
+          "cross_texel": 2,
+          "master_x": 150.7234802711081,
+          "pixels": 80,
+          "max_channel_error": 0.46960542216150714
+        },
+        {
+          "cross_texel": 3,
+          "master_x": 151.616403277729,
+          "pixels": 80,
+          "max_channel_error": 0.5608721100380478
+        },
+        {
+          "cross_texel": 4,
+          "master_x": 152.49925343811395,
+          "pixels": 80,
+          "max_channel_error": 0.5306090373281052
+        },
+        {
+          "cross_texel": 5,
+          "master_x": 153.39069631577024,
+          "pixels": 80,
+          "max_channel_error": 0.5488005257969135
+        },
+        {
+          "cross_texel": 6,
+          "master_x": 154.27613347299118,
+          "pixels": 80,
+          "max_channel_error": 0.48520125692054705
+        },
+        {
+          "cross_texel": 7,
+          "master_x": 155.16107382550337,
+          "pixels": 80,
+          "max_channel_error": 0.5234899328859086
+        },
+        {
+          "cross_texel": 8,
+          "master_x": 156.0564889318645,
+          "pixels": 80,
+          "max_channel_error": 0.5588027074627888
+        },
+        {
+          "cross_texel": 9,
+          "master_x": 156.9435110681355,
+          "pixels": 80,
+          "max_channel_error": 0.5588027074627888
+        },
+        {
+          "cross_texel": 10,
+          "master_x": 157.83606154494308,
+          "pixels": 80,
+          "max_channel_error": 0.4918153651707584
+        },
+        {
+          "cross_texel": 11,
+          "master_x": 158.7223071855442,
+          "pixels": 80,
+          "max_channel_error": 0.49923533010211685
+        },
+        {
+          "cross_texel": 12,
+          "master_x": 159.6099731903485,
+          "pixels": 80,
+          "max_channel_error": 0.5102412868632697
+        },
+        {
+          "cross_texel": 13,
+          "master_x": 160.49273323956868,
+          "pixels": 80,
+          "max_channel_error": 0.5654008438818536
+        },
+        {
+          "cross_texel": 14,
+          "master_x": 161.40039447731755,
+          "pixels": 80,
+          "max_channel_error": 0.4023668639053284
+        },
+        {
+          "cross_texel": 15,
+          "master_x": 162.31147540983608,
+          "pixels": 80,
+          "max_channel_error": 0.5573770491803316
+        },
+        {
+          "cross_texel": 16,
+          "master_x": 163.16412253240537,
+          "pixels": 80,
+          "max_channel_error": 0.49236759721610923
+        },
+        {
+          "cross_texel": 17,
+          "master_x": 164.05923176242737,
+          "pixels": 80,
+          "max_channel_error": 0.5330858618463523
+        },
+        {
+          "cross_texel": 24,
+          "master_x": 164.50216959623447,
+          "pixels": 31,
+          "max_channel_error": 0.5368831359858799
+        },
+        {
+          "cross_texel": 25,
+          "master_x": 164.50166774262965,
+          "pixels": 80,
+          "max_channel_error": 0.5350225952227241
+        }
+      ],
+      "master_rows_in_display_order": [
+        145.0,
+        224.0
+      ],
+      "master_outer_metal_columns_in_display_order": [
+        148.9501028951597,
+        149.83661005401723,
+        150.7234802711081,
+        151.616403277729,
+        152.49925343811395,
+        153.39069631577024,
+        154.27613347299118,
+        155.16107382550337,
+        156.0564889318645,
+        156.9435110681355,
+        157.83606154494308,
+        158.7223071855442,
+        159.6099731903485,
+        160.49273323956868,
+        161.40039447731755,
+        162.31147540983608,
+        163.16412253240537,
+        164.05923176242737
+      ]
+    },
+    "Themes/alliance/Parts/uhd/surround_edge_right.tga": {
+      "metal_texels": 1551,
+      "max_channel_error": 0.6049389676655466,
+      "fitted_cross_sections": [
+        {
+          "cross_texel": 2,
+          "master_x": 173.50341886625984,
+          "pixels": 80,
+          "max_channel_error": 0.5581207264171759
+        },
+        {
+          "cross_texel": 3,
+          "master_x": 174.50064750863345,
+          "pixels": 31,
+          "max_channel_error": 0.5135976813024179
+        },
+        {
+          "cross_texel": 10,
+          "master_x": 148.9501028951597,
+          "pixels": 80,
+          "max_channel_error": 0.6049389676655466
+        },
+        {
+          "cross_texel": 11,
+          "master_x": 149.83661005401723,
+          "pixels": 80,
+          "max_channel_error": 0.5233831329991716
+        },
+        {
+          "cross_texel": 12,
+          "master_x": 150.7234802711081,
+          "pixels": 80,
+          "max_channel_error": 0.46960542216150714
+        },
+        {
+          "cross_texel": 13,
+          "master_x": 151.616403277729,
+          "pixels": 80,
+          "max_channel_error": 0.5608721100380478
+        },
+        {
+          "cross_texel": 14,
+          "master_x": 152.49925343811395,
+          "pixels": 80,
+          "max_channel_error": 0.5306090373281052
+        },
+        {
+          "cross_texel": 15,
+          "master_x": 153.39069631577024,
+          "pixels": 80,
+          "max_channel_error": 0.5488005257969135
+        },
+        {
+          "cross_texel": 16,
+          "master_x": 154.27613347299118,
+          "pixels": 80,
+          "max_channel_error": 0.48520125692054705
+        },
+        {
+          "cross_texel": 17,
+          "master_x": 155.16107382550337,
+          "pixels": 80,
+          "max_channel_error": 0.5234899328859086
+        },
+        {
+          "cross_texel": 18,
+          "master_x": 156.0564889318645,
+          "pixels": 80,
+          "max_channel_error": 0.5588027074627888
+        },
+        {
+          "cross_texel": 19,
+          "master_x": 156.9435110681355,
+          "pixels": 80,
+          "max_channel_error": 0.5588027074627888
+        },
+        {
+          "cross_texel": 20,
+          "master_x": 157.83606154494308,
+          "pixels": 80,
+          "max_channel_error": 0.4918153651707584
+        },
+        {
+          "cross_texel": 21,
+          "master_x": 158.7223071855442,
+          "pixels": 80,
+          "max_channel_error": 0.49923533010211685
+        },
+        {
+          "cross_texel": 22,
+          "master_x": 159.6099731903485,
+          "pixels": 80,
+          "max_channel_error": 0.5102412868632697
+        },
+        {
+          "cross_texel": 23,
+          "master_x": 160.49273323956868,
+          "pixels": 80,
+          "max_channel_error": 0.5654008438818536
+        },
+        {
+          "cross_texel": 24,
+          "master_x": 161.40039447731755,
+          "pixels": 80,
+          "max_channel_error": 0.4023668639053284
+        },
+        {
+          "cross_texel": 25,
+          "master_x": 162.31147540983608,
+          "pixels": 80,
+          "max_channel_error": 0.5573770491803316
+        },
+        {
+          "cross_texel": 26,
+          "master_x": 163.16412253240537,
+          "pixels": 80,
+          "max_channel_error": 0.49236759721610923
+        },
+        {
+          "cross_texel": 27,
+          "master_x": 164.05923176242737,
+          "pixels": 80,
+          "max_channel_error": 0.5330858618463523
+        }
+      ],
+      "master_rows_in_display_order": [
+        145.0,
+        224.0
+      ],
+      "master_outer_metal_columns_in_display_order": [
+        148.9501028951597,
+        149.83661005401723,
+        150.7234802711081,
+        151.616403277729,
+        152.49925343811395,
+        153.39069631577024,
+        154.27613347299118,
+        155.16107382550337,
+        156.0564889318645,
+        156.9435110681355,
+        157.83606154494308,
+        158.7223071855442,
+        159.6099731903485,
+        160.49273323956868,
+        161.40039447731755,
+        162.31147540983608,
+        163.16412253240537,
+        164.05923176242737
+      ]
+    },
+    "Themes/alliance/Parts/uhd/surround_edge_top.tga": {
+      "metal_texels": 9952,
+      "max_channel_error": 0.5389505714440936,
+      "fitted_cross_sections": [
+        {
+          "cross_texel": 0,
+          "master_y": 100.0,
+          "pixels": 512,
+          "max_channel_error": 0.49206349206349387
+        },
+        {
+          "cross_texel": 1,
+          "master_y": 101.0,
+          "pixels": 512,
+          "max_channel_error": 0.49206349206349387
+        },
+        {
+          "cross_texel": 2,
+          "master_y": 102.0,
+          "pixels": 512,
+          "max_channel_error": 0.49206349206349387
+        },
+        {
+          "cross_texel": 3,
+          "master_y": 103.0,
+          "pixels": 512,
+          "max_channel_error": 0.49206349206349387
+        },
+        {
+          "cross_texel": 4,
+          "master_y": 104.0,
+          "pixels": 512,
+          "max_channel_error": 0.49206349206349387
+        },
+        {
+          "cross_texel": 5,
+          "master_y": 105.0,
+          "pixels": 512,
+          "max_channel_error": 0.49206349206349387
+        },
+        {
+          "cross_texel": 6,
+          "master_y": 106.0,
+          "pixels": 512,
+          "max_channel_error": 0.49206349206349387
+        },
+        {
+          "cross_texel": 7,
+          "master_y": 107.0,
+          "pixels": 512,
+          "max_channel_error": 0.49206349206349387
+        },
+        {
+          "cross_texel": 8,
+          "master_y": 108.0,
+          "pixels": 512,
+          "max_channel_error": 0.49206349206349387
+        },
+        {
+          "cross_texel": 9,
+          "master_y": 109.0,
+          "pixels": 512,
+          "max_channel_error": 0.49206349206349387
+        },
+        {
+          "cross_texel": 10,
+          "master_y": 110.0,
+          "pixels": 512,
+          "max_channel_error": 0.49206349206349387
+        },
+        {
+          "cross_texel": 11,
+          "master_y": 110.0,
+          "pixels": 512,
+          "max_channel_error": 0.49206349206349387
+        },
+        {
+          "cross_texel": 12,
+          "master_y": 112.0,
+          "pixels": 512,
+          "max_channel_error": 0.49206349206349387
+        },
+        {
+          "cross_texel": 13,
+          "master_y": 113.0,
+          "pixels": 512,
+          "max_channel_error": 0.49206349206349387
+        },
+        {
+          "cross_texel": 14,
+          "master_y": 114.0,
+          "pixels": 512,
+          "max_channel_error": 0.49206349206349387
+        },
+        {
+          "cross_texel": 15,
+          "master_y": 115.0,
+          "pixels": 512,
+          "max_channel_error": 0.49206349206349387
+        },
+        {
+          "cross_texel": 16,
+          "master_y": 116.0,
+          "pixels": 512,
+          "max_channel_error": 0.49206349206349387
+        },
+        {
+          "cross_texel": 17,
+          "master_y": 117.0,
+          "pixels": 512,
+          "max_channel_error": 0.47619047619047805
+        },
+        {
+          "cross_texel": 24,
+          "master_y": 117.49830649689373,
+          "pixels": 224,
+          "max_channel_error": 0.5389505714440936
+        },
+        {
+          "cross_texel": 25,
+          "master_y": 117.4999052606847,
+          "pixels": 512,
+          "max_channel_error": 0.5021790042519001
+        }
+      ]
+    }
+  },
+  "corner_geometry": {
+    "tl": [
+      198.0,
+      151.0,
+      30.0,
+      24.0
+    ],
+    "tr": [
+      1971.0,
+      151.0,
+      30.0,
+      24.0
+    ],
+    "bl": [
+      208.0,
+      218.0,
+      38.0,
+      32.0
+    ],
+    "br": [
+      1946.0,
+      216.0,
+      55.0,
+      32.0
+    ]
+  },
+  "presets": {
+    "fhd": {
+      "max_metal_mean_channel_difference": 2.6453430560159035,
+      "max_metal_mean_luma_difference": 2.5361763341067203,
+      "largest_10px_shoulder_difference": 4.903049999999979,
+      "longest_near_white_metal_run": 0,
+      "outside_registered_alphas": 0,
+      "registered_crops": 6,
+      "changed_visible_pixels": 53066,
+      "shoulder_seams": {
+        "left": {
+          "x": 47,
+          "screen_y": [
+            850,
+            860
+          ],
+          "outside_luma": 81.89874,
+          "inside_luma": 86.80178999999998,
+          "inside_minus_outside": 4.903049999999979
+        },
+        "right": {
+          "x": 1873,
+          "screen_y": [
+            850,
+            860
+          ],
+          "outside_luma": 88.12627999999997,
+          "inside_luma": 92.12301000000001,
+          "inside_minus_outside": 3.996730000000042
+        }
+      },
+      "pages": {
+        "raised_step": {
+          "file": "Themes/alliance/Ornaments/fhd/raised_step.tga",
+          "sha256": "ffd6b59551508ed57918ac8117ef53dba97d3245ee34689a1d7053b6c039f2a8",
+          "shape": [
+            512,
+            64
+          ],
+          "alpha_mismatches": 0,
+          "transparent_rgba_mismatches": 0,
+          "gold_pixels": 1401,
+          "changed_gold": 1387,
+          "metal_pixels": 3017,
+          "changed_metal": 3015,
+          "metal_mean_rgb": [
+            104.3370898243288,
+            99.02452767649983,
+            93.43685780576732
+          ],
+          "metal_luma": 99.97598939343719,
+          "metal_luma_p99": 172.40499999999997,
+          "metal_max_luma": 185.138,
+          "near_white_metal": 0,
+          "longest_near_white_line": 0,
+          "matched_master_metal_mean_rgb": [
+            101.6917467683129,
+            96.4971826317534,
+            91.1415313225058
+          ],
+          "metal_mean_rgb_delta": [
+            2.6453430560159035,
+            2.5273450447464256,
+            2.295326483261519
+          ],
+          "metal_mean_luma_delta": 2.5361763341067203,
+          "matched_master_gold_mean_rgb": [
+            107.19914346895075,
+            79.89221984296931,
+            44.790863668807994
+          ],
+          "gold_mean_rgb": [
+            107.19914346895075,
+            79.89221984296931,
+            44.790863668807994
+          ],
+          "packed_header_and_footer_match": true,
+          "original_gold_mask_matches": true
+        },
+        "surround_corner_bl": {
+          "file": "Themes/alliance/Parts/fhd/surround_corner_bl.tga",
+          "sha256": "9bf208959d4d2398019749159267b430894db347cd0a526ceb336d7fe11ccd1e",
+          "shape": [
+            16,
+            16
+          ],
+          "alpha_mismatches": 0,
+          "transparent_rgba_mismatches": 0,
+          "gold_pixels": 21,
+          "changed_gold": 21,
+          "metal_pixels": 151,
+          "changed_metal": 151,
+          "metal_mean_rgb": [
+            83.20529801324503,
+            81.13245033112582,
+            79.6158940397351
+          ],
+          "metal_luma": 81.57934437086092,
+          "metal_luma_p99": 166.811,
+          "metal_max_luma": 171.77899999999997,
+          "near_white_metal": 0,
+          "longest_near_white_line": 0,
+          "matched_master_metal_mean_rgb": [
+            82.77273333566932,
+            80.75003422217554,
+            79.182094210262
+          ],
+          "metal_mean_rgb_delta": [
+            0.43256467757571215,
+            0.3824161089502809,
+            0.43379982947310225
+          ],
+          "metal_mean_luma_delta": 0.4032682751088864,
+          "matched_master_gold_mean_rgb": [
+            96.9910531824895,
+            75.1186167595614,
+            45.78046854996139
+          ],
+          "gold_mean_rgb": [
+            96.76190476190476,
+            75.0952380952381,
+            45.80952380952381
+          ],
+          "packed_header_and_footer_match": true,
+          "original_gold_mask_matches": true
+        },
+        "surround_corner_br": {
+          "file": "Themes/alliance/Parts/fhd/surround_corner_br.tga",
+          "sha256": "8b902f80efdbb675a1967e979c6782add2c0ffbe15509a63c09650e6bafc6025",
+          "shape": [
+            16,
+            16
+          ],
+          "alpha_mismatches": 0,
+          "transparent_rgba_mismatches": 0,
+          "gold_pixels": 21,
+          "changed_gold": 21,
+          "metal_pixels": 151,
+          "changed_metal": 151,
+          "metal_mean_rgb": [
+            87.88079470198676,
+            85.30463576158941,
+            83.33774834437087
+          ],
+          "metal_luma": 85.8506821192053,
+          "metal_luma_p99": 172.7435,
+          "metal_max_luma": 175.893,
+          "near_white_metal": 0,
+          "longest_near_white_line": 0,
+          "matched_master_metal_mean_rgb": [
+            87.10542719319761,
+            84.41911863298179,
+            82.52203254026654
+          ],
+          "metal_mean_rgb_delta": [
+            0.7753675087891452,
+            0.8855171286076171,
+            0.8157158041043289
+          ],
+          "metal_mean_luma_delta": 0.844625041288519,
+          "matched_master_gold_mean_rgb": [
+            105.18492766091683,
+            83.09734417344173,
+            51.41378529129207
+          ],
+          "gold_mean_rgb": [
+            104.52380952380952,
+            82.57142857142857,
+            51.04761904761905
+          ],
+          "packed_header_and_footer_match": true,
+          "original_gold_mask_matches": true
+        },
+        "surround_corner_tl": {
+          "file": "Themes/alliance/Parts/fhd/surround_corner_tl.tga",
+          "sha256": "cfd3988366a44f7ba48a721dc35da39c91342ee4c0c5a66d67b8b4726a785fda",
+          "shape": [
+            16,
+            16
+          ],
+          "alpha_mismatches": 0,
+          "transparent_rgba_mismatches": 0,
+          "gold_pixels": 31,
+          "changed_gold": 31,
+          "metal_pixels": 141,
+          "changed_metal": 141,
+          "metal_mean_rgb": [
+            85.04255319148936,
+            82.177304964539,
+            79.63120567375887
+          ],
+          "metal_luma": 82.74375886524822,
+          "metal_luma_p99": 177.87779999999998,
+          "metal_max_luma": 185.95299999999997,
+          "near_white_metal": 0,
+          "longest_near_white_line": 0,
+          "matched_master_metal_mean_rgb": [
+            86.61844722128409,
+            83.81342639498668,
+            81.23074036549214
+          ],
+          "metal_mean_rgb_delta": [
+            -1.5758940297947248,
+            -1.6361214304476732,
+            -1.5995346917332682
+          ],
+          "metal_mean_luma_delta": -1.6139425494389994,
+          "matched_master_gold_mean_rgb": [
+            83.53124163090072,
+            61.67910531639878,
+            33.35899463961358
+          ],
+          "gold_mean_rgb": [
+            82.16129032258064,
+            60.54838709677419,
+            32.45161290322581
+          ],
+          "packed_header_and_footer_match": true,
+          "original_gold_mask_matches": true
+        },
+        "surround_corner_tr": {
+          "file": "Themes/alliance/Parts/fhd/surround_corner_tr.tga",
+          "sha256": "d92ff59988b229698a57049511050450b9d89a71126ed225de92a5e7cccdd146",
+          "shape": [
+            16,
+            16
+          ],
+          "alpha_mismatches": 0,
+          "transparent_rgba_mismatches": 0,
+          "gold_pixels": 31,
+          "changed_gold": 31,
+          "metal_pixels": 141,
+          "changed_metal": 141,
+          "metal_mean_rgb": [
+            76.44680851063829,
+            74.80851063829788,
+            72.91489361702128
+          ],
+          "metal_luma": 75.08248936170212,
+          "metal_luma_p99": 150.89019999999994,
+          "metal_max_luma": 178.10999999999999,
+          "near_white_metal": 0,
+          "longest_near_white_line": 0,
+          "matched_master_metal_mean_rgb": [
+            77.02844384404665,
+            75.5602086382228,
+            73.72306653157716
+          ],
+          "metal_mean_rgb_delta": [
+            -0.5816353334083573,
+            -0.7516979999249287,
+            -0.8081729145558825
+          ],
+          "metal_mean_luma_delta": -0.7072874029044025,
+          "matched_master_gold_mean_rgb": [
+            76.63956223279591,
+            55.15520420949217,
+            29.041466328641786
+          ],
+          "gold_mean_rgb": [
+            75.61290322580645,
+            54.25806451612903,
+            28.612903225806452
+          ],
+          "packed_header_and_footer_match": true,
+          "original_gold_mask_matches": true
+        },
+        "surround_edge_bottom": {
+          "file": "Themes/alliance/Parts/fhd/surround_edge_bottom.tga",
+          "sha256": "a0bbd28d227ccee63b0535005dcbc4f65f1da099aa39baa8ca220edd537e3db0",
+          "shape": [
+            512,
+            16
+          ],
+          "alpha_mismatches": 0,
+          "transparent_rgba_mismatches": 0,
+          "gold_pixels": 1024,
+          "changed_gold": 1024,
+          "metal_pixels": 5632,
+          "changed_metal": 5632,
+          "metal_mean_rgb": [
+            71.64098011363636,
+            72.14328835227273,
+            73.49254261363636
+          ],
+          "metal_luma": 72.1469131747159,
+          "metal_luma_p99": 133.0857299999999,
+          "metal_max_luma": 165.611,
+          "near_white_metal": 0,
+          "longest_near_white_line": 0,
+          "tile_length": 512,
+          "endpoint_delta_max": 0,
+          "final_to_first_mean_abs_rgba": 0.0,
+          "actual_tile_checks": [],
+          "changed_from_64_shift": 0.9231305803571429,
+          "matched_master_metal_mean_rgb": [
+            71.48183847402603,
+            72.03529716810955,
+            73.46029209505775
+          ],
+          "metal_mean_rgb_delta": [
+            0.15914163961032557,
+            0.10799118416318265,
+            0.03225051857860706
+          ],
+          "metal_mean_luma_delta": 0.11465073446523677,
+          "matched_master_gold_mean_rgb": [
+            106.60420787662117,
+            84.64913617886165,
+            51.23599050583138
+          ],
+          "gold_mean_rgb": [
+            108.859375,
+            87.82421875,
+            54.642578125
+          ],
+          "packed_header_and_footer_match": true,
+          "original_gold_mask_matches": true
+        },
+        "surround_edge_left": {
+          "file": "Themes/alliance/Parts/fhd/surround_edge_left.tga",
+          "sha256": "13e142a0ce76042144c01ff769739e9211d6c35508f251d4ecd4016e7df6a466",
+          "shape": [
+            16,
+            512
+          ],
+          "alpha_mismatches": 0,
+          "transparent_rgba_mismatches": 0,
+          "gold_pixels": 2480,
+          "changed_gold": 2478,
+          "metal_pixels": 4176,
+          "changed_metal": 4175,
+          "metal_mean_rgb": [
+            46.45378352490422,
+            46.14774904214559,
+            46.19252873563219
+          ],
+          "metal_luma": 46.24435823754789,
+          "metal_luma_p99": 99.21300000000001,
+          "metal_max_luma": 111.69699999999999,
+          "near_white_metal": 0,
+          "longest_near_white_line": 0,
+          "tile_length": 512,
+          "endpoint_delta_max": 0,
+          "final_to_first_mean_abs_rgba": 0.0,
+          "actual_tile_checks": [],
+          "changed_from_64_shift": 0.9162946428571429,
+          "matched_master_metal_mean_rgb": [
+            44.86333493820403,
+            44.459359555231174,
+            44.61280575320806
+          ],
+          "metal_mean_rgb_delta": [
+            1.590448586700191,
+            1.6883894869144171,
+            1.57972298242413
+          ],
+          "metal_mean_luma_delta": 1.6467171762384707,
+          "matched_master_gold_mean_rgb": [
+            60.58615343221547,
+            44.13924935648984,
+            24.812944579737724
+          ],
+          "gold_mean_rgb": [
+            61.67177419354839,
+            45.41612903225806,
+            25.881048387096776
+          ],
+          "packed_header_and_footer_match": true,
+          "original_gold_mask_matches": true
+        },
+        "surround_edge_right": {
+          "file": "Themes/alliance/Parts/fhd/surround_edge_right.tga",
+          "sha256": "bd6476341a2add2f5a3886cdd9d0543eeeb3ef70682f6bd819d86c056cc59b08",
+          "shape": [
+            16,
+            512
+          ],
+          "alpha_mismatches": 0,
+          "transparent_rgba_mismatches": 0,
+          "gold_pixels": 2480,
+          "changed_gold": 2479,
+          "metal_pixels": 4176,
+          "changed_metal": 4173,
+          "metal_mean_rgb": [
+            46.39774904214559,
+            46.19683908045977,
+            46.40900383141762
+          ],
+          "metal_luma": 46.28109794061302,
+          "metal_luma_p99": 99.21300000000001,
+          "metal_max_luma": 111.69699999999999,
+          "near_white_metal": 0,
+          "longest_near_white_line": 0,
+          "tile_length": 512,
+          "endpoint_delta_max": 0,
+          "final_to_first_mean_abs_rgba": 0.0,
+          "actual_tile_checks": [],
+          "changed_from_64_shift": 0.916015625,
+          "matched_master_metal_mean_rgb": [
+            44.61440190692424,
+            44.25928931257474,
+            44.53162490624176
+          ],
+          "metal_mean_rgb_delta": [
+            1.783347135221348,
+            1.9375497678850309,
+            1.8773789251758615
+          ],
+          "metal_mean_luma_delta": 1.8845837046497442,
+          "matched_master_gold_mean_rgb": [
+            60.27584415401516,
+            43.932189153092104,
+            24.633500593208776
+          ],
+          "gold_mean_rgb": [
+            61.40806451612903,
+            45.252016129032256,
+            25.74233870967742
+          ],
+          "packed_header_and_footer_match": true,
+          "original_gold_mask_matches": true
+        },
+        "surround_edge_top": {
+          "file": "Themes/alliance/Parts/fhd/surround_edge_top.tga",
+          "sha256": "fd35637a4763530b474ffcf1f9a6fbdc98f651464b63e7feb4f9ff5dd65cb2a3",
+          "shape": [
+            512,
+            16
+          ],
+          "alpha_mismatches": 0,
+          "transparent_rgba_mismatches": 0,
+          "gold_pixels": 2480,
+          "changed_gold": 2474,
+          "metal_pixels": 4176,
+          "changed_metal": 4176,
+          "metal_mean_rgb": [
+            105.71958812260536,
+            102.04310344827586,
+            97.63673371647509
+          ],
+          "metal_luma": 102.6400462164751,
+          "metal_luma_p99": 169.05399999999997,
+          "metal_max_luma": 183.62199999999999,
+          "near_white_metal": 0,
+          "longest_near_white_line": 0,
+          "tile_length": 512,
+          "endpoint_delta_max": 0,
+          "final_to_first_mean_abs_rgba": 0.0,
+          "actual_tile_checks": [],
+          "changed_from_64_shift": 0.9250837053571429,
+          "matched_master_metal_mean_rgb": [
+            106.8834800523018,
+            103.34467934683454,
+            98.81638083074864
+          ],
+          "metal_mean_rgb_delta": [
+            -1.1638919296964474,
+            -1.3015758985586814,
+            -1.1796471142735498
+          ],
+          "metal_mean_luma_delta": -1.2465085104603686,
+          "matched_master_gold_mean_rgb": [
+            78.73087307831608,
+            56.459886759581565,
+            29.314449002784983
+          ],
+          "gold_mean_rgb": [
+            78.59879032258064,
+            56.43790322580645,
+            29.468145161290323
+          ],
+          "packed_header_and_footer_match": true,
+          "original_gold_mask_matches": true,
+          "source_support": {
+            "outer_and_bevel_face": {
+              "pixels": 4096,
+              "source_nearest_mean_rgb": [
+                108.25740559895826,
+                104.91271003844248,
+                100.55026584201389
+              ],
+              "output_mean_rgb": [
+                107.218017578125,
+                103.643310546875,
+                99.314453125
+              ],
+              "target_rows": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            },
+            "inner_shadow_and_gold_antialias_neighbours": {
+              "pixels": 80,
+              "source_nearest_mean_rgb": [
+                36.538492063492065,
+                23.061507936507933,
+                10.041468253968254
+              ],
+              "output_mean_rgb": [
+                29.0,
+                20.1125,
+                11.7375
+              ],
+              "target_rows": [
+                8
+              ]
+            }
+          },
+          "outer_face_master_box_mean_rgb": [
+            106.96820746527777,
+            103.39680989583333,
+            98.9931640625
+          ],
+          "outer_face_master_box_delta": [
+            0.24981011284722854,
+            0.2465006510416714,
+            0.3212890625
+          ]
+        }
+      }
+    },
+    "qhd": {
+      "max_metal_mean_channel_difference": 1.741700133868875,
+      "max_metal_mean_luma_difference": 1.6210276895943616,
+      "largest_10px_shoulder_difference": 5.069558333333319,
+      "longest_near_white_metal_run": 1,
+      "outside_registered_alphas": 0,
+      "registered_crops": 6,
+      "changed_visible_pixels": 84104,
+      "shoulder_seams": {
+        "left": {
+          "x": 218,
+          "screen_y": [
+            1174,
+            1186
+          ],
+          "outside_luma": 84.97981666666668,
+          "inside_luma": 81.5568,
+          "inside_minus_outside": -3.4230166666666832
+        },
+        "right": {
+          "x": 2342,
+          "screen_y": [
+            1174,
+            1186
+          ],
+          "outside_luma": 96.27019999999999,
+          "inside_luma": 91.20064166666667,
+          "inside_minus_outside": -5.069558333333319
+        }
+      },
+      "pages": {
+        "raised_step": {
+          "file": "Themes/alliance/Ornaments/qhd/raised_step.tga",
+          "sha256": "7758045b5b773bc30e6528b493b6d217f82fde5af8f463bfc0b26deda58e5824",
+          "shape": [
+            512,
+            64
+          ],
+          "alpha_mismatches": 0,
+          "transparent_rgba_mismatches": 0,
+          "gold_pixels": 2122,
+          "changed_gold": 1731,
+          "metal_pixels": 4030,
+          "changed_metal": 4029,
+          "metal_mean_rgb": [
+            106.0759305210918,
+            100.61389578163772,
+            95.2471464019851
+          ],
+          "metal_luma": 101.63523473945408,
+          "metal_luma_p99": 181.44294,
+          "metal_max_luma": 209.25199999999998,
+          "near_white_metal": 2,
+          "longest_near_white_line": 1,
+          "matched_master_metal_mean_rgb": [
+            104.42655086848636,
+            99.07394540942929,
+            93.80322580645161
+          ],
+          "metal_mean_rgb_delta": [
+            1.6493796526054467,
+            1.5399503722084376,
+            1.4439205955334984
+          ],
+          "metal_mean_luma_delta": 1.5617223325062002,
+          "matched_master_gold_mean_rgb": [
+            89.88925541941565,
+            65.00235626767201,
+            34.58576814326108
+          ],
+          "gold_mean_rgb": [
+            89.88925541941565,
+            65.00235626767201,
+            34.58576814326108
+          ],
+          "packed_header_and_footer_match": true,
+          "original_gold_mask_matches": true
+        },
+        "surround_corner_bl": {
+          "file": "Themes/alliance/Parts/qhd/surround_corner_bl.tga",
+          "sha256": "6f49ef1b08f227d6c5183848d0194dae0fa5e1b5dc919eceec58d5a704422ea6",
+          "shape": [
+            32,
+            32
+          ],
+          "alpha_mismatches": 0,
+          "transparent_rgba_mismatches": 0,
+          "gold_pixels": 60,
+          "changed_gold": 60,
+          "metal_pixels": 256,
+          "changed_metal": 256,
+          "metal_mean_rgb": [
+            72.484375,
+            70.32421875,
+            68.69140625
+          ],
+          "metal_luma": 70.78396484375,
+          "metal_luma_p99": 138.60754999999983,
+          "metal_max_luma": 191.49099999999999,
+          "near_white_metal": 0,
+          "longest_near_white_line": 0,
+          "matched_master_metal_mean_rgb": [
+            72.30791645998679,
+            70.31177124669313,
+            68.74144262566139
+          ],
+          "metal_mean_rgb_delta": [
+            0.17645854001321482,
+            0.012447503306873386,
+            -0.050036375661392185
+          ],
+          "metal_mean_luma_delta": 0.0543636410796872,
+          "matched_master_gold_mean_rgb": [
+            85.24611637343887,
+            63.03606535610333,
+            35.205655697509364
+          ],
+          "gold_mean_rgb": [
+            85.03333333333333,
+            63.06666666666667,
+            35.38333333333333
+          ],
+          "packed_header_and_footer_match": true,
+          "original_gold_mask_matches": true
+        },
+        "surround_corner_br": {
+          "file": "Themes/alliance/Parts/qhd/surround_corner_br.tga",
+          "sha256": "6e0783d0014c6a3f09212c9c50af682e5563fa6516330cd6e25bc86550b52eb6",
+          "shape": [
+            32,
+            32
+          ],
+          "alpha_mismatches": 0,
+          "transparent_rgba_mismatches": 0,
+          "gold_pixels": 60,
+          "changed_gold": 60,
+          "metal_pixels": 256,
+          "changed_metal": 256,
+          "metal_mean_rgb": [
+            81.11328125,
+            78.1640625,
+            75.5078125
+          ],
+          "metal_luma": 78.74306640625,
+          "metal_luma_p99": 176.04979999999964,
+          "metal_max_luma": 216.665,
+          "near_white_metal": 1,
+          "longest_near_white_line": 1,
+          "matched_master_metal_mean_rgb": [
+            80.77512152777778,
+            77.79674045138887,
+            75.3042578125
+          ],
+          "metal_mean_rgb_delta": [
+            0.33815972222221546,
+            0.36732204861112905,
+            0.20355468750000227
+          ],
+          "metal_mean_luma_delta": 0.33993303385417545,
+          "matched_master_gold_mean_rgb": [
+            84.86347967479676,
+            62.89954411321891,
+            35.17169165913881
+          ],
+          "gold_mean_rgb": [
+            84.56666666666666,
+            62.68333333333333,
+            34.983333333333334
+          ],
+          "packed_header_and_footer_match": true,
+          "original_gold_mask_matches": true
+        },
+        "surround_corner_tl": {
+          "file": "Themes/alliance/Parts/qhd/surround_corner_tl.tga",
+          "sha256": "e7d93f3e10b3cbfea2aac8474220456f7bc18e3a547e1f3d0ca23be74e6dd4d0",
+          "shape": [
+            32,
+            32
+          ],
+          "alpha_mismatches": 0,
+          "transparent_rgba_mismatches": 0,
+          "gold_pixels": 47,
+          "changed_gold": 47,
+          "metal_pixels": 269,
+          "changed_metal": 269,
+          "metal_mean_rgb": [
+            83.82899628252788,
+            80.99628252788104,
+            78.42007434944237
+          ],
+          "metal_luma": 81.54957620817842,
+          "metal_luma_p99": 177.89851999999996,
+          "metal_max_luma": 199.88199999999998,
+          "near_white_metal": 1,
+          "longest_near_white_line": 1,
+          "matched_master_metal_mean_rgb": [
+            85.20892586691843,
+            82.39263586475478,
+            79.71391200015739
+          ],
+          "metal_mean_rgb_delta": [
+            -1.3799295843905526,
+            -1.3963533368737444,
+            -1.2938376507150195
+          ],
+          "metal_mean_luma_delta": -1.3797558466591753,
+          "matched_master_gold_mean_rgb": [
+            82.88947647328548,
+            60.99293159767128,
+            32.651941362372085
+          ],
+          "gold_mean_rgb": [
+            81.93617021276596,
+            60.234042553191486,
+            32.212765957446805
+          ],
+          "packed_header_and_footer_match": true,
+          "original_gold_mask_matches": true
+        },
+        "surround_corner_tr": {
+          "file": "Themes/alliance/Parts/qhd/surround_corner_tr.tga",
+          "sha256": "b83b2617e7eedceeff76bd374bd1789860a199ea5191a3c8181e0384811eefaf",
+          "shape": [
+            32,
+            32
+          ],
+          "alpha_mismatches": 0,
+          "transparent_rgba_mismatches": 0,
+          "gold_pixels": 46,
+          "changed_gold": 46,
+          "metal_pixels": 270,
+          "changed_metal": 270,
+          "metal_mean_rgb": [
+            75.72962962962963,
+            73.85555555555555,
+            71.81481481481481
+          ],
+          "metal_luma": 74.18325925925926,
+          "metal_luma_p99": 165.82464,
+          "metal_max_luma": 191.551,
+          "near_white_metal": 0,
+          "longest_near_white_line": 0,
+          "matched_master_metal_mean_rgb": [
+            77.32137958063885,
+            75.48549872623947,
+            73.46672545561434
+          ],
+          "metal_mean_rgb_delta": [
+            -1.59174995100922,
+            -1.6299431706839158,
+            -1.651910640799528
+          ],
+          "metal_mean_luma_delta": -1.6210276895943616,
+          "matched_master_gold_mean_rgb": [
+            76.56483866080896,
+            54.701394850387445,
+            28.65728537202556
+          ],
+          "gold_mean_rgb": [
+            76.17391304347827,
+            54.56521739130435,
+            28.67391304347826
+          ],
+          "packed_header_and_footer_match": true,
+          "original_gold_mask_matches": true
+        },
+        "surround_edge_bottom": {
+          "file": "Themes/alliance/Parts/qhd/surround_edge_bottom.tga",
+          "sha256": "0b7dfcf8e907aca07f5e747cc7e473405aced26f0f23e0d2c176f96c0989029d",
+          "shape": [
+            512,
+            32
+          ],
+          "alpha_mismatches": 0,
+          "transparent_rgba_mismatches": 0,
+          "gold_pixels": 2048,
+          "changed_gold": 2048,
+          "metal_pixels": 7168,
+          "changed_metal": 7163,
+          "metal_mean_rgb": [
+            70.27287946428571,
+            71.24260602678571,
+            72.95661272321429
+          ],
+          "metal_luma": 71.14805454799107,
+          "metal_luma_p99": 133.62963,
+          "metal_max_luma": 166.91,
+          "near_white_metal": 0,
+          "longest_near_white_line": 0,
+          "tile_length": 512,
+          "endpoint_delta_max": 0,
+          "final_to_first_mean_abs_rgba": 0.0,
+          "actual_tile_checks": [],
+          "changed_from_64_shift": 0.9434621710526315,
+          "matched_master_metal_mean_rgb": [
+            70.7320432079082,
+            71.64550559807256,
+            73.27878977111672
+          ],
+          "metal_mean_rgb_delta": [
+            -0.4591637436224971,
+            -0.40289957128685217,
+            -0.3221770479024286
+          ],
+          "metal_mean_luma_delta": -0.4105201911493857,
+          "matched_master_gold_mean_rgb": [
+            106.6042078766211,
+            84.6491361788619,
+            51.23599050583141
+          ],
+          "gold_mean_rgb": [
+            108.859375,
+            87.82421875,
+            54.642578125
+          ],
+          "packed_header_and_footer_match": true,
+          "original_gold_mask_matches": true
+        },
+        "surround_edge_left": {
+          "file": "Themes/alliance/Parts/qhd/surround_edge_left.tga",
+          "sha256": "55fef8b4b7ddbdcad69e47c020baf3b0ee8191ef613e5584d67519aa7fcbc26f",
+          "shape": [
+            32,
+            512
+          ],
+          "alpha_mismatches": 0,
+          "transparent_rgba_mismatches": 0,
+          "gold_pixels": 2576,
+          "changed_gold": 2576,
+          "metal_pixels": 6640,
+          "changed_metal": 6638,
+          "metal_mean_rgb": [
+            44.654066265060244,
+            44.3210843373494,
+            44.19789156626506
+          ],
+          "metal_luma": 44.40660195783133,
+          "metal_luma_p99": 101.523,
+          "metal_max_luma": 118.28399999999999,
+          "near_white_metal": 0,
+          "longest_near_white_line": 0,
+          "tile_length": 512,
+          "endpoint_delta_max": 0,
+          "final_to_first_mean_abs_rgba": 0.0,
+          "actual_tile_checks": [],
+          "changed_from_64_shift": 0.9392475328947368,
+          "matched_master_metal_mean_rgb": [
+            44.66430583710496,
+            44.340966022821554,
+            44.44134804827783
+          ],
+          "metal_mean_rgb_delta": [
+            -0.010239572044717704,
+            -0.019881685472157073,
+            -0.2434564820127676
+          ],
+          "metal_mean_luma_delta": -0.0424862203629823,
+          "matched_master_gold_mean_rgb": [
+            66.69075898726778,
+            48.80361309293372,
+            27.31349347688491
+          ],
+          "gold_mean_rgb": [
+            66.6013198757764,
+            49.037655279503106,
+            27.460403726708076
+          ],
+          "packed_header_and_footer_match": true,
+          "original_gold_mask_matches": true
+        },
+        "surround_edge_right": {
+          "file": "Themes/alliance/Parts/qhd/surround_edge_right.tga",
+          "sha256": "3336b014a0fabd3e0c207a689ee6cc0c772c1587c604f242cb36b6e83afe89d6",
+          "shape": [
+            32,
+            512
+          ],
+          "alpha_mismatches": 0,
+          "transparent_rgba_mismatches": 0,
+          "gold_pixels": 2576,
+          "changed_gold": 2574,
+          "metal_pixels": 6640,
+          "changed_metal": 6637,
+          "metal_mean_rgb": [
+            43.96310240963855,
+            43.85346385542169,
+            44.24503012048193
+          ],
+          "metal_luma": 43.93088433734939,
+          "metal_luma_p99": 101.523,
+          "metal_max_luma": 118.28399999999999,
+          "near_white_metal": 0,
+          "longest_near_white_line": 0,
+          "tile_length": 512,
+          "endpoint_delta_max": 0,
+          "final_to_first_mean_abs_rgba": 0.0,
+          "actual_tile_checks": [],
+          "changed_from_64_shift": 0.9369860197368421,
+          "matched_master_metal_mean_rgb": [
+            43.75552734748516,
+            43.61133694566638,
+            44.15577013875615
+          ],
+          "metal_mean_rgb_delta": [
+            0.2075750621533885,
+            0.24212690975530649,
+            0.08925998172578176
+          ],
+          "metal_mean_luma_delta": 0.21436907752696718,
+          "matched_master_gold_mean_rgb": [
+            68.29683313374812,
+            49.90187471194446,
+            28.384590055966722
+          ],
+          "gold_mean_rgb": [
+            67.90644409937889,
+            49.83462732919255,
+            28.22864906832298
+          ],
+          "packed_header_and_footer_match": true,
+          "original_gold_mask_matches": true
+        },
+        "surround_edge_top": {
+          "file": "Themes/alliance/Parts/qhd/surround_edge_top.tga",
+          "sha256": "c9247cf2ecbeecc0748ca2854b1c36070ece23dfd2c8a09bfffb11955f98afeb",
+          "shape": [
+            512,
+            32
+          ],
+          "alpha_mismatches": 0,
+          "transparent_rgba_mismatches": 0,
+          "gold_pixels": 2576,
+          "changed_gold": 2575,
+          "metal_pixels": 6640,
+          "changed_metal": 6640,
+          "metal_mean_rgb": [
+            98.2222891566265,
+            94.22665662650603,
+            89.54623493975903
+          ],
+          "metal_luma": 94.88778268072289,
+          "metal_luma_p99": 173.80311999999995,
+          "metal_max_luma": 193.921,
+          "near_white_metal": 0,
+          "longest_near_white_line": 0,
+          "tile_length": 512,
+          "endpoint_delta_max": 0,
+          "final_to_first_mean_abs_rgba": 0.0,
+          "actual_tile_checks": [],
+          "changed_from_64_shift": 0.9442845394736842,
+          "matched_master_metal_mean_rgb": [
+            99.96398929049538,
+            95.45110680818524,
+            90.4842249952191
+          ],
+          "metal_mean_rgb_delta": [
+            -1.741700133868875,
+            -1.2244501816792166,
+            -0.9379900554600624
+          ],
+          "metal_mean_luma_delta": -1.346451462994941,
+          "matched_master_gold_mean_rgb": [
+            88.62933225605546,
+            63.28481615339637,
+            32.72830355189083
+          ],
+          "gold_mean_rgb": [
+            89.42973602484471,
+            63.94875776397515,
+            33.11801242236025
+          ],
+          "packed_header_and_footer_match": true,
+          "original_gold_mask_matches": true,
+          "source_support": {
+            "outer_and_bevel_face": {
+              "pixels": 6144,
+              "source_nearest_mean_rgb": [
+                105.12115575396827,
+                101.31390283978187,
+                96.99655619626337
+              ],
+              "output_mean_rgb": [
+                103.84309895833333,
+                100.22428385416667,
+                95.84537760416667
+              ],
+              "target_rows": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ]
+            },
+            "inner_shadow_and_gold_antialias_neighbours": {
+              "pixels": 496,
+              "source_nearest_mean_rgb": [
+                36.08166922683053,
+                22.828084997439838,
+                9.815348182283664
+              ],
+              "output_mean_rgb": [
+                28.596774193548388,
+                19.933467741935484,
+                11.518145161290322
+              ],
+              "target_rows": [
+                12,
+                17
+              ]
+            }
+          },
+          "outer_face_master_box_mean_rgb": [
+            106.96820746527777,
+            103.39680989583333,
+            98.9931640625
+          ],
+          "outer_face_master_box_delta": [
+            -3.125108506944443,
+            -3.172526041666657,
+            -3.1477864583333286
+          ]
+        }
+      }
+    },
+    "uhd": {
+      "max_metal_mean_channel_difference": 1.3341023069207552,
+      "max_metal_mean_luma_difference": 1.2020629889668986,
+      "largest_10px_shoulder_difference": 2.6886750000000035,
+      "longest_near_white_metal_run": 2,
+      "outside_registered_alphas": 0,
+      "registered_crops": 6,
+      "changed_visible_pixels": 173342,
+      "shoulder_seams": {
+        "left": {
+          "x": 417,
+          "screen_y": [
+            1804,
+            1820
+          ],
+          "outside_luma": 85.77867499999999,
+          "inside_luma": 88.46735,
+          "inside_minus_outside": 2.6886750000000035
+        },
+        "right": {
+          "x": 3423,
+          "screen_y": [
+            1804,
+            1820
+          ],
+          "outside_luma": 96.36654374999998,
+          "inside_luma": 96.76580625,
+          "inside_minus_outside": 0.3992625000000203
+        }
+      },
+      "pages": {
+        "raised_step": {
+          "file": "Themes/alliance/Ornaments/uhd/raised_step.tga",
+          "sha256": "13d0c3ed417397be026e5f0e937cd17d32c7a71ed0fdfb1b48e7f8a2a221d9e3",
+          "shape": [
+            1024,
+            128
+          ],
+          "alpha_mismatches": 0,
+          "transparent_rgba_mismatches": 0,
+          "gold_pixels": 3461,
+          "changed_gold": 3180,
+          "metal_pixels": 9970,
+          "changed_metal": 9969,
+          "metal_mean_rgb": [
+            97.26900702106319,
+            91.80330992978936,
+            86.134704112337
+          ],
+          "metal_luma": 92.79133229689066,
+          "metal_luma_p99": 177.29441,
+          "metal_max_luma": 209.25199999999998,
+          "near_white_metal": 1,
+          "longest_near_white_line": 1,
+          "matched_master_metal_mean_rgb": [
+            95.93490471414243,
+            90.63510531594784,
+            85.10461384152457
+          ],
+          "metal_mean_rgb_delta": [
+            1.3341023069207552,
+            1.1682046138415245,
+            1.0300902708124369
+          ],
+          "metal_mean_luma_delta": 1.2020629889668986,
+          "matched_master_gold_mean_rgb": [
+            107.0517191563132,
+            79.20572088991621,
+            43.65559086969084
+          ],
+          "gold_mean_rgb": [
+            107.0517191563132,
+            79.20572088991621,
+            43.65559086969084
+          ],
+          "packed_header_and_footer_match": true,
+          "original_gold_mask_matches": true
+        },
+        "surround_corner_bl": {
+          "file": "Themes/alliance/Parts/uhd/surround_corner_bl.tga",
+          "sha256": "1c008f16bcdb0c5e546d1f23627f8d5caa74c8a6f92370e4f8d4cda65aca5d46",
+          "shape": [
+            32,
+            32
+          ],
+          "alpha_mismatches": 0,
+          "transparent_rgba_mismatches": 0,
+          "gold_pixels": 97,
+          "changed_gold": 97,
+          "metal_pixels": 578,
+          "changed_metal": 577,
+          "metal_mean_rgb": [
+            70.80968858131487,
+            68.37024221453287,
+            66.41868512110727
+          ],
+          "metal_luma": 68.87715916955017,
+          "metal_luma_p99": 179.82432000000003,
+          "metal_max_luma": 215.36599999999999,
+          "near_white_metal": 1,
+          "longest_near_white_line": 1,
+          "matched_master_metal_mean_rgb": [
+            71.13612673987178,
+            68.7980611033935,
+            66.77346614505306
+          ],
+          "metal_mean_rgb_delta": [
+            -0.32643815855691116,
+            -0.427818888860628,
+            -0.35478102394579025
+          ],
+          "metal_mean_luma_delta": -0.38917973389952515,
+          "matched_master_gold_mean_rgb": [
+            78.1493518950899,
+            57.10879860786826,
+            31.549371585026602
+          ],
+          "gold_mean_rgb": [
+            78.09278350515464,
+            57.123711340206185,
+            31.649484536082475
+          ],
+          "packed_header_and_footer_match": true,
+          "original_gold_mask_matches": true
+        },
+        "surround_corner_br": {
+          "file": "Themes/alliance/Parts/uhd/surround_corner_br.tga",
+          "sha256": "b593fd55edbe7ede0f0e38f70399d68067fe9db200a453a3a3cb88f791df6174",
+          "shape": [
+            32,
+            32
+          ],
+          "alpha_mismatches": 0,
+          "transparent_rgba_mismatches": 0,
+          "gold_pixels": 97,
+          "changed_gold": 97,
+          "metal_pixels": 578,
+          "changed_metal": 578,
+          "metal_mean_rgb": [
+            76.6401384083045,
+            73.8044982698962,
+            71.16435986159169
+          ],
+          "metal_luma": 74.35137889273355,
+          "metal_luma_p99": 185.80499000000003,
+          "metal_max_luma": 224.725,
+          "near_white_metal": 3,
+          "longest_near_white_line": 1,
+          "matched_master_metal_mean_rgb": [
+            75.90960301385022,
+            73.09846916289231,
+            70.59234370457888
+          ],
+          "metal_mean_rgb_delta": [
+            0.7305353944542787,
+            0.7060291070038858,
+            0.5720161570128113
+          ],
+          "metal_mean_luma_delta": 0.6980790106525707,
+          "matched_master_gold_mean_rgb": [
+            77.71695024166739,
+            56.59027742854748,
+            30.901734976112657
+          ],
+          "gold_mean_rgb": [
+            78.19587628865979,
+            57.41237113402062,
+            31.762886597938145
+          ],
+          "packed_header_and_footer_match": true,
+          "original_gold_mask_matches": true
+        },
+        "surround_corner_tl": {
+          "file": "Themes/alliance/Parts/uhd/surround_corner_tl.tga",
+          "sha256": "95a8078bdb9016681429cd373095dcdfc3d53780685ff7d2fe0016b9d59dd884",
+          "shape": [
+            32,
+            32
+          ],
+          "alpha_mismatches": 0,
+          "transparent_rgba_mismatches": 0,
+          "gold_pixels": 86,
+          "changed_gold": 86,
+          "metal_pixels": 589,
+          "changed_metal": 589,
+          "metal_mean_rgb": [
+            81.91341256366724,
+            79.00848896434636,
+            76.33786078098473
+          ],
+          "metal_luma": 79.57260950764005,
+          "metal_luma_p99": 183.54616000000001,
+          "metal_max_luma": 226.355,
+          "near_white_metal": 3,
+          "longest_near_white_line": 1,
+          "matched_master_metal_mean_rgb": [
+            82.43222752221051,
+            79.56280785596009,
+            76.90552845674515
+          ],
+          "metal_mean_rgb_delta": [
+            -0.518814958543274,
+            -0.5543188916137325,
+            -0.5676676757604184
+          ],
+          "metal_mean_luma_delta": -0.5452249770183876,
+          "matched_master_gold_mean_rgb": [
+            73.20278085394365,
+            52.864284063660115,
+            27.7759170725705
+          ],
+          "gold_mean_rgb": [
+            73.82558139534883,
+            53.36046511627907,
+            28.209302325581394
+          ],
+          "packed_header_and_footer_match": true,
+          "original_gold_mask_matches": true
+        },
+        "surround_corner_tr": {
+          "file": "Themes/alliance/Parts/uhd/surround_corner_tr.tga",
+          "sha256": "fcae37c85ba54ecc5450fcd43b6af4a2eb6fc507c8fd5461f0de28af50ebce75",
+          "shape": [
+            32,
+            32
+          ],
+          "alpha_mismatches": 0,
+          "transparent_rgba_mismatches": 0,
+          "gold_pixels": 84,
+          "changed_gold": 84,
+          "metal_pixels": 591,
+          "changed_metal": 591,
+          "metal_mean_rgb": [
+            74.24365482233503,
+            72.24365482233503,
+            70.09983079526226
+          ],
+          "metal_luma": 72.59725888324873,
+          "metal_luma_p99": 173.97060000000005,
+          "metal_max_luma": 203.92499999999998,
+          "near_white_metal": 2,
+          "longest_near_white_line": 2,
+          "matched_master_metal_mean_rgb": [
+            75.04167450021934,
+            73.10889981109948,
+            70.97490577355214
+          ],
+          "metal_mean_rgb_delta": [
+            -0.7980196778843123,
+            -0.8652449887644451,
+            -0.8750749782898737
+          ],
+          "metal_mean_luma_delta": -0.8462652396171843,
+          "matched_master_gold_mean_rgb": [
+            69.69028722600152,
+            49.686260592764654,
+            26.112922404734253
+          ],
+          "gold_mean_rgb": [
+            69.57142857142857,
+            49.55952380952381,
+            25.916666666666668
+          ],
+          "packed_header_and_footer_match": true,
+          "original_gold_mask_matches": true
+        },
+        "surround_edge_bottom": {
+          "file": "Themes/alliance/Parts/uhd/surround_edge_bottom.tga",
+          "sha256": "0b8441b50438f8234a66454984748b218c0a688f6773a4f28699967858ded238",
+          "shape": [
+            512,
+            32
+          ],
+          "alpha_mismatches": 0,
+          "transparent_rgba_mismatches": 0,
+          "gold_pixels": 2640,
+          "changed_gold": 2640,
+          "metal_pixels": 10672,
+          "changed_metal": 10661,
+          "metal_mean_rgb": [
+            74.20764617691154,
+            74.49578335832084,
+            75.54076086956522
+          ],
+          "metal_luma": 74.52875777736132,
+          "metal_luma_p99": 170.3248699999999,
+          "metal_max_luma": 190.32299999999998,
+          "near_white_metal": 0,
+          "longest_near_white_line": 0,
+          "tile_length": 512,
+          "endpoint_delta_max": 0,
+          "final_to_first_mean_abs_rgba": 0.0,
+          "actual_tile_checks": [],
+          "changed_from_64_shift": 0.9251534598214286,
+          "matched_master_metal_mean_rgb": [
+            73.74559446467242,
+            74.0867795269032,
+            75.15328496466054
+          ],
+          "metal_mean_rgb_delta": [
+            0.46205171223911634,
+            0.4090038314176354,
+            0.38747590490467587
+          ],
+          "metal_mean_luma_delta": 0.4224109641607808,
+          "matched_master_gold_mean_rgb": [
+            118.79938833749839,
+            95.62059121998148,
+            58.19304103755331
+          ],
+          "gold_mean_rgb": [
+            119.45681818181818,
+            96.49507575757576,
+            59.17462121212121
+          ],
+          "packed_header_and_footer_match": true,
+          "original_gold_mask_matches": true
+        },
+        "surround_edge_left": {
+          "file": "Themes/alliance/Parts/uhd/surround_edge_left.tga",
+          "sha256": "6a632de45eff02afea9e074a5588ba45ede0a94607e896ccc5b9e166679d1ef5",
+          "shape": [
+            32,
+            512
+          ],
+          "alpha_mismatches": 0,
+          "transparent_rgba_mismatches": 0,
+          "gold_pixels": 3360,
+          "changed_gold": 3358,
+          "metal_pixels": 9952,
+          "changed_metal": 9949,
+          "metal_mean_rgb": [
+            44.42604501607717,
+            44.10188906752411,
+            44.0376808681672
+          ],
+          "metal_luma": 44.19149196141479,
+          "metal_luma_p99": 101.94525999999975,
+          "metal_max_luma": 135.028,
+          "near_white_metal": 0,
+          "longest_near_white_line": 0,
+          "tile_length": 512,
+          "endpoint_delta_max": 0,
+          "final_to_first_mean_abs_rgba": 0.0,
+          "actual_tile_checks": [],
+          "changed_from_64_shift": 0.9204799107142857,
+          "matched_master_metal_mean_rgb": [
+            44.563057384439965,
+            44.38096801153478,
+            44.53062977423917
+          ],
+          "metal_mean_rgb_delta": [
+            -0.13701236836279662,
+            -0.2790789440106707,
+            -0.49294890607197317
+          ],
+          "metal_mean_luma_delta": -0.26098221356694484,
+          "matched_master_gold_mean_rgb": [
+            61.72103105469829,
+            45.30902483576975,
+            25.55200250877217
+          ],
+          "gold_mean_rgb": [
+            62.92202380952381,
+            46.3264880952381,
+            26.297619047619047
+          ],
+          "packed_header_and_footer_match": true,
+          "original_gold_mask_matches": true
+        },
+        "surround_edge_right": {
+          "file": "Themes/alliance/Parts/uhd/surround_edge_right.tga",
+          "sha256": "d98004aa0501e3bd58d54e82e33274138f3ac28361fb67dc3b0437623b673312",
+          "shape": [
+            32,
+            512
+          ],
+          "alpha_mismatches": 0,
+          "transparent_rgba_mismatches": 0,
+          "gold_pixels": 3360,
+          "changed_gold": 3359,
+          "metal_pixels": 9952,
+          "changed_metal": 9951,
+          "metal_mean_rgb": [
+            43.95639067524116,
+            43.88454581993569,
+            44.33299839228296
+          ],
+          "metal_luma": 43.95715102491961,
+          "metal_luma_p99": 101.94525999999975,
+          "metal_max_luma": 135.028,
+          "near_white_metal": 0,
+          "longest_near_white_line": 0,
+          "tile_length": 512,
+          "endpoint_delta_max": 0,
+          "final_to_first_mean_abs_rgba": 0.0,
+          "actual_tile_checks": [],
+          "changed_from_64_shift": 0.9206891741071429,
+          "matched_master_metal_mean_rgb": [
+            43.729878974633756,
+            43.70097994181592,
+            44.27585308953887
+          ],
+          "metal_mean_rgb_delta": [
+            0.22651170060740355,
+            0.1835658781197651,
+            0.05714530274408958
+          ],
+          "metal_mean_luma_delta": 0.18199473345074196,
+          "matched_master_gold_mean_rgb": [
+            62.41294879062744,
+            45.81032600212609,
+            26.047066772056542
+          ],
+          "gold_mean_rgb": [
+            63.49970238095238,
+            46.7014880952381,
+            26.63422619047619
+          ],
+          "packed_header_and_footer_match": true,
+          "original_gold_mask_matches": true
+        },
+        "surround_edge_top": {
+          "file": "Themes/alliance/Parts/uhd/surround_edge_top.tga",
+          "sha256": "4bf7c546867323ab75be8c432dfc47bd99bbea328d701e45251e3f04f0887334",
+          "shape": [
+            512,
+            32
+          ],
+          "alpha_mismatches": 0,
+          "transparent_rgba_mismatches": 0,
+          "gold_pixels": 3360,
+          "changed_gold": 3360,
+          "metal_pixels": 9952,
+          "changed_metal": 9952,
+          "metal_mean_rgb": [
+            97.88032556270096,
+            93.95217041800643,
+            89.24015273311898
+          ],
+          "metal_luma": 94.58951879019291,
+          "metal_luma_p99": 176.52367999999998,
+          "metal_max_luma": 193.921,
+          "near_white_metal": 0,
+          "longest_near_white_line": 0,
+          "tile_length": 512,
+          "endpoint_delta_max": 0,
+          "final_to_first_mean_abs_rgba": 0.0,
+          "actual_tile_checks": [],
+          "changed_from_64_shift": 0.9266183035714286,
+          "matched_master_metal_mean_rgb": [
+            98.43241527586387,
+            94.16634927014755,
+            89.11416704945667
+          ],
+          "metal_mean_rgb_delta": [
+            -0.5520897131629141,
+            -0.2141788521411172,
+            0.12598568366230722
+          ],
+          "metal_mean_luma_delta": -0.2764354425050441,
+          "matched_master_gold_mean_rgb": [
+            82.83681027966745,
+            59.23746693121683,
+            30.696882086167793
+          ],
+          "gold_mean_rgb": [
+            82.10922619047619,
+            58.77946428571428,
+            30.56904761904762
+          ],
+          "packed_header_and_footer_match": true,
+          "original_gold_mask_matches": true,
+          "source_support": {
+            "outer_and_bevel_face": {
+              "pixels": 9216,
+              "source_nearest_mean_rgb": [
+                103.41845444775132,
+                99.86435081845242,
+                95.44746713789705
+              ],
+              "output_mean_rgb": [
+                103.41970486111111,
+                99.86480034722223,
+                95.44737413194444
+              ],
+              "target_rows": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17
+              ]
+            },
+            "inner_shadow_and_gold_antialias_neighbours": {
+              "pixels": 736,
+              "source_nearest_mean_rgb": [
+                35.99853347135956,
+                22.817460317460313,
+                9.810235507246375
+              ],
+              "output_mean_rgb": [
+                28.51766304347826,
+                19.91576086956522,
+                11.514945652173912
+              ],
+              "target_rows": [
+                24,
+                25
+              ]
+            }
+          },
+          "outer_face_master_box_mean_rgb": [
+            106.96820746527777,
+            103.39680989583333,
+            98.9931640625
+          ],
+          "outer_face_master_box_delta": [
+            -3.548502604166657,
+            -3.5320095486111,
+            -3.545789930555557
+          ]
+        }
+      }
+    }
+  },
+  "vertical_source_registration": {
+    "source_feature": "Left vertical rim of the navy upper panel in the canonical painting",
+    "direction": "Both jambs preserve the original x and y direction within each material band",
+    "right_material_x_intervals": {
+      "outer_metal": [
+        149,
+        165
+      ],
+      "gold": [
+        165,
+        173
+      ],
+      "inner_shadow": [
+        173,
+        175
+      ]
+    },
+    "visible_rows_in_tile": {
+      "fhd": 48,
+      "qhd": 56,
+      "uhd": 80
+    },
+    "tile_length": 512,
+    "end_overlap": 64,
+    "unused_tail": "Short forward scans of the same painted jamb are overlapped beyond the native visible rows.",
+    "all_512_rows_source_check": {
+      "fhd/left": {
+        "shipped_sha256": "13e142a0ce76042144c01ff769739e9211d6c35508f251d4ecd4016e7df6a466",
+        "zones": {
+          "metal": {
+            "footprints": 4176,
+            "mean_abs_rgb_error": [
+              0.2511721440622029,
+              0.24252108574852554,
+              0.24829764607701982
+            ],
+            "max_abs_error": 0.5,
+            "rounding_only": true
+          },
+          "gold": {
+            "footprints": 2480,
+            "mean_abs_rgb_error": [
+              0.24433253452428,
+              0.2370371365610354,
+              0.2407807080464994
+            ],
+            "max_abs_error": 0.4999999999999325,
+            "rounding_only": true
+          },
+          "full_visible": {
+            "footprints": 6656,
+            "mean_abs_rgb_error": [
+              0.24862373185456338,
+              0.24047778737337838,
+              0.24549686387814745
+            ],
+            "max_abs_error": 0.5,
+            "rounding_only": true
+          }
+        },
+        "displayed_original_y": [
+          145.0,
+          207.66666666666666
+        ],
+        "metal_x_centres": [
+          149.5,
+          151.5,
+          153.5,
+          155.5,
+          157.5,
+          159.5,
+          161.5,
+          163.5
+        ],
+        "gold_x_centres": [
+          165.3,
+          166.9,
+          168.5,
+          170.1,
+          171.7
+        ]
+      },
+      "fhd/right": {
+        "shipped_sha256": "bd6476341a2add2f5a3886cdd9d0543eeeb3ef70682f6bd819d86c056cc59b08",
+        "zones": {
+          "metal": {
+            "footprints": 4176,
+            "mean_abs_rgb_error": [
+              0.2508664753210299,
+              0.24272784377456838,
+              0.24853329177562852
+            ],
+            "max_abs_error": 0.5,
+            "rounding_only": true
+          },
+          "gold": {
+            "footprints": 2480,
+            "mean_abs_rgb_error": [
+              0.24503195183098692,
+              0.23649762196810203,
+              0.24170921575543755
+            ],
+            "max_abs_error": 0.4999999999999325,
+            "rounding_only": true
+          },
+          "full_visible": {
+            "footprints": 6656,
+            "mean_abs_rgb_error": [
+              0.24869255430911463,
+              0.2404064870918704,
+              0.24599066729695138
+            ],
+            "max_abs_error": 0.5,
+            "rounding_only": true
+          }
+        },
+        "displayed_original_y": [
+          145.0,
+          207.66666666666666
+        ],
+        "metal_x_centres": [
+          149.5,
+          151.5,
+          153.5,
+          155.5,
+          157.5,
+          159.5,
+          161.5,
+          163.5
+        ],
+        "gold_x_centres": [
+          165.3,
+          166.9,
+          168.5,
+          170.1,
+          171.7
+        ]
+      },
+      "qhd/left": {
+        "shipped_sha256": "55fef8b4b7ddbdcad69e47c020baf3b0ee8191ef613e5584d67519aa7fcbc26f",
+        "zones": {
+          "metal": {
+            "footprints": 6640,
+            "mean_abs_rgb_error": [
+              0.2499841381988886,
+              0.2520101894940117,
+              0.24206456868036927
+            ],
+            "max_abs_error": 0.5000000000000071,
+            "rounding_only": true
+          },
+          "gold": {
+            "footprints": 2576,
+            "mean_abs_rgb_error": [
+              0.26050396874083886,
+              0.2482060971320049,
+              0.2460014737403315
+            ],
+            "max_abs_error": 0.5000000000000036,
+            "rounding_only": true
+          },
+          "full_visible": {
+            "footprints": 9216,
+            "mean_abs_rgb_error": [
+              0.2529245769441207,
+              0.25094689284421423,
+              0.24316498832386685
+            ],
+            "max_abs_error": 0.5000000000000071,
+            "rounding_only": true
+          }
+        },
+        "displayed_original_y": [
+          145.0,
+          218.33333333333331
+        ],
+        "metal_x_centres": [
+          149.16666666666666,
+          150.5,
+          151.83333333333334,
+          153.16666666666666,
+          154.5,
+          155.83333333333334,
+          157.16666666666666,
+          158.5,
+          159.83333333333334,
+          161.16666666666666,
+          162.5,
+          163.83333333333334
+        ],
+        "gold_x_centres": [
+          165.16666666666666,
+          166.5,
+          167.83333333333334,
+          169.16666666666666,
+          170.5,
+          171.83333333333334
+        ]
+      },
+      "qhd/right": {
+        "shipped_sha256": "3336b014a0fabd3e0c207a689ee6cc0c772c1587c604f242cb36b6e83afe89d6",
+        "zones": {
+          "metal": {
+            "footprints": 6640,
+            "mean_abs_rgb_error": [
+              0.24779783035729305,
+              0.25320256393002766,
+              0.23951932421042615
+            ],
+            "max_abs_error": 0.5000000000000071,
+            "rounding_only": true
+          },
+          "gold": {
+            "footprints": 2576,
+            "mean_abs_rgb_error": [
+              0.25829093140924453,
+              0.24959798182290088,
+              0.24479846424524734
+            ],
+            "max_abs_error": 0.5000000000000036,
+            "rounding_only": true
+          },
+          "full_visible": {
+            "footprints": 9216,
+            "mean_abs_rgb_error": [
+              0.2507307978388278,
+              0.25219503316744485,
+              0.24099491717154953
+            ],
+            "max_abs_error": 0.5000000000000071,
+            "rounding_only": true
+          }
+        },
+        "displayed_original_y": [
+          145.0,
+          218.33333333333331
+        ],
+        "metal_x_centres": [
+          149.16666666666666,
+          150.5,
+          151.83333333333334,
+          153.16666666666666,
+          154.5,
+          155.83333333333334,
+          157.16666666666666,
+          158.5,
+          159.83333333333334,
+          161.16666666666666,
+          162.5,
+          163.83333333333334
+        ],
+        "gold_x_centres": [
+          165.16666666666666,
+          166.5,
+          167.83333333333334,
+          169.16666666666666,
+          170.5,
+          171.83333333333334
+        ]
+      },
+      "uhd/left": {
+        "shipped_sha256": "6a632de45eff02afea9e074a5588ba45ede0a94607e896ccc5b9e166679d1ef5",
+        "zones": {
+          "metal": {
+            "footprints": 9952,
+            "mean_abs_rgb_error": [
+              0.24602092985779542,
+              0.2467567309564521,
+              0.23876669743163273
+            ],
+            "max_abs_error": 0.5,
+            "rounding_only": true
+          },
+          "gold": {
+            "footprints": 3360,
+            "mean_abs_rgb_error": [
+              0.24600068117193577,
+              0.25755738491164043,
+              0.2569098099557269
+            ],
+            "max_abs_error": 0.5,
+            "rounding_only": true
+          },
+          "full_visible": {
+            "footprints": 13312,
+            "mean_abs_rgb_error": [
+              0.2460158190116021,
+              0.24948285755571506,
+              0.24334608881391254
+            ],
+            "max_abs_error": 0.5,
+            "rounding_only": true
+          }
+        },
+        "displayed_original_y": [
+          145.0,
+          224.0
+        ],
+        "metal_x_centres": [
+          148.94444444444446,
+          149.83333333333334,
+          150.72222222222223,
+          151.61111111111111,
+          152.5,
+          153.38888888888889,
+          154.27777777777777,
+          155.16666666666666,
+          156.05555555555554,
+          156.94444444444446,
+          157.83333333333334,
+          158.72222222222223,
+          159.61111111111111,
+          160.5,
+          161.38888888888889,
+          162.27777777777777,
+          163.16666666666666,
+          164.05555555555554
+        ],
+        "gold_x_centres": [
+          165.07142857142858,
+          166.21428571428572,
+          167.35714285714286,
+          168.5,
+          169.64285714285714,
+          170.78571428571428,
+          171.92857142857142
+        ]
+      },
+      "uhd/right": {
+        "shipped_sha256": "d98004aa0501e3bd58d54e82e33274138f3ac28361fb67dc3b0437623b673312",
+        "zones": {
+          "metal": {
+            "footprints": 9952,
+            "mean_abs_rgb_error": [
+              0.2443633438151616,
+              0.24929111823762334,
+              0.23591725290212373
+            ],
+            "max_abs_error": 0.5,
+            "rounding_only": true
+          },
+          "gold": {
+            "footprints": 3360,
+            "mean_abs_rgb_error": [
+              0.24751372601950428,
+              0.25938883219955355,
+              0.25823322805312504
+            ],
+            "max_abs_error": 0.5,
+            "rounding_only": true
+          },
+          "full_visible": {
+            "footprints": 13312,
+            "mean_abs_rgb_error": [
+              0.24515851240038927,
+              0.25183982007897365,
+              0.24154989086090645
+            ],
+            "max_abs_error": 0.5,
+            "rounding_only": true
+          }
+        },
+        "displayed_original_y": [
+          145.0,
+          224.0
+        ],
+        "metal_x_centres": [
+          148.94444444444446,
+          149.83333333333334,
+          150.72222222222223,
+          151.61111111111111,
+          152.5,
+          153.38888888888889,
+          154.27777777777777,
+          155.16666666666666,
+          156.05555555555554,
+          156.94444444444446,
+          157.83333333333334,
+          158.72222222222223,
+          159.61111111111111,
+          160.5,
+          161.38888888888889,
+          162.27777777777777,
+          163.16666666666666,
+          164.05555555555554
+        ],
+        "gold_x_centres": [
+          165.07142857142858,
+          166.21428571428572,
+          167.35714285714286,
+          168.5,
+          169.64285714285714,
+          170.78571428571428,
+          171.92857142857142
+        ]
+      }
+    }
+  },
+  "existing_verifier": {
+    "passed": 587,
+    "total": 602,
+    "failed": [
+      "fhd-R343-native-pewter",
+      "fhd-R344-native-marble-patches",
+      "fhd-R343-neutral-shoulder-material",
+      "fhd-R343-corner-edge-material",
+      "fhd-R343-raised-step-cited-rows",
+      "qhd-R343-native-pewter",
+      "qhd-R344-native-marble-patches",
+      "qhd-R343-neutral-shoulder-material",
+      "qhd-R343-corner-edge-material",
+      "qhd-R343-raised-step-cited-rows",
+      "uhd-R343-native-pewter",
+      "uhd-R344-native-marble-patches",
+      "uhd-R343-neutral-shoulder-material",
+      "uhd-R343-corner-edge-material",
+      "uhd-R343-raised-step-cited-rows"
+    ],
+    "source_rule_groups": {
+      "R343-native-pewter": "Requires byte-identical former gold RGB and a fixed metal ceiling of 145. R347 takes gold and metal colours from the master.",
+      "R343-neutral-shoulder-material": "Requires the old shoulder RGB and a neutral saturation ceiling. R347 specifies warm original pewter.",
+      "R343-corner-edge-material": "Requires every corner to match the mean of two different sides within 4. R347 preserves the paint of each distinct original corner and checks its own source.",
+      "R343-raised-step-cited-rows": "Applies a fixed ceiling of 145. R347 uses the small master panel and evaluates visible white stripes.",
+      "R344-native-marble-patches": "Requires two-way band_fill marble gradients from a superseded source."
+    },
+    "unchanged_checks_passing": 587,
+    "raw_report_sha256": "50c354c770e8202d14381e98a75797e44cf171c20228be280f378254ecae2f6c"
+  }
+}

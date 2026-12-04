@@ -2364,7 +2364,7 @@ def theme_numbers_select_and_save_the_built_in_themes():
     s = p_session(BASE)
     t = s.core.Theme
     names = ["devil", "alliance", "horde", "human", "dwarf", "gnome", "nightelf",
-             "orc", "tauren", "troll", "undead", "skyborne", "skyborne-horde"]
+             "orc", "tauren", "undead", "skyborne", "skyborne-horde", "devil2"]
     for name in reversed(names):
         t.RegisterSet(t, name, s.table(BASE_TOKENS))
     eq(t.GetSet(t)[0], "devil", "fresh default is theme zero")
@@ -2381,6 +2381,48 @@ def theme_numbers_select_and_save_the_built_in_themes():
     eq(t.GetSet(t)[0], names[-1], "combat command does not queue a switch")
     dfp(s, "theme 0")
     eq(t.GetSet(t)[0], "devil", "zero returns to the default")
+
+
+APPEARANCE_DIR = os.path.join(REPO, "Collection", "AddOns", "DevilForever_Appearance")
+
+
+def shipped_theme_session(saved=None):
+    """Core with the release theme registrations (Themes/*.lua, Crests.lua, Composition.lua) at load."""
+    s = Session(saved=saved, registry="generated", extra_files=(),
+                globals_={"STANDARD_TEXT_FONT": "Fonts\\2002.TTF", "UNIT_NAME_FONT": "Fonts\\2002B.TTF"})
+    for rel in ("Themes/devil.lua", "Themes/horde.lua", "Themes/alliance.lua", "Crests.lua", "Composition.lua"):
+        s.run_file(os.path.join(APPEARANCE_DIR, *rel.split("/")))
+    return s.boot()
+
+
+@case
+def troll_is_no_longer_offered_and_a_saved_troll_falls_back_to_devil():
+    s = shipped_theme_session()
+    t = s.core.Theme
+    choices = [c["name"] for _i, c in sorted(to_py(t.ListChoices(t)).items())]
+    eq(choices, ["devil", "alliance", "horde", "human", "dwarf", "gnome", "nightelf", "orc", "tauren", "undead",
+                 "skyborne", "skyborne-horde", "devil2"], "shipped choices: troll gone, devil2 last")
+    eq(t.GetFromSet(t, "devil2", "texture.panel"), t.GetFromSet(t, "devil", "texture.panel"), "devil2 = devil tokens")
+    eq(has_line(dfp(s, "theme troll"), "troll", "등록된 테마가 아님"), True, "troll refused")
+    sys.path.insert(0, os.path.join(REPO, "Collection", "tools"))
+    import build
+    eq(sorted(to_py(t.RETIRED)), sorted(build.RETIRED_THEMES), "Core retired sets = build retired themes")
+    # A profile saved while troll was a theme: the base theme comes back and is saved once, logged once.
+    saved = {"DevilForever_CoreDB": {"theme": {"active": "troll"}}}
+    later = shipped_theme_session(saved)
+    lt = later.core.Theme
+    eq(lt.GetSet(lt)[0], "devil", "saved troll -> devil")
+    eq(later.errors(), [], "no Lua error")
+    eq(later.sv("DevilForever_CoreDB")["theme"]["active"], "devil", "saved choice migrated to the base set")
+    retired = [e for e in later.log() if "troll" in str(e.get("message"))]
+    eq((len(retired), retired and retired[0]["kind"]), (1, "info"), "one retirement line: %r" % retired)
+    eq(has_line(dfp(later, "theme"), "저장된 테마"), False, "no lingering saved-set notice")
+    again = shipped_theme_session(carry(later))
+    eq((again.core.Theme.GetSet(again.core.Theme)[0], [e for e in again.log() if "troll" in str(e.get("message"))]),
+       ("devil", []), "next login: devil, no troll line")
+    dfp(later, "theme devil2")
+    eq((lt.GetSet(lt)[0], later.sv("DevilForever_CoreDB")["theme"]["active"]), ("devil2", "devil2"),
+       "devil2 selectable and saved")
 
 
 def main():

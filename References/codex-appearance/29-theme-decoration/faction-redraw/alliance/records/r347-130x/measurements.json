@@ -1,0 +1,681 @@
+{
+  "inputs": {
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/fhd/raised_step.tga": "b58aae6aade646ab3ff991437cfc9389a662a919128047b50644870db35ed8cd",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/qhd/raised_step.tga": "8b19d7e40145a0bf8919801a3e8f5ca42832b48d72a2dd088fc84b4c94858d5f",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/uhd/raised_step.tga": "d0ad5c5340f45ad347f6f387c2f254c90aa7c5d827ae9d8f1abd112e626033cb"
+  },
+  "presets": {
+    "fhd": {
+      "cleared_pixels": 2796,
+      "outside_rgba_differences": 0,
+      "gold_rgba_differences": 0,
+      "transparent_HEAD_rgba_differences": 0,
+      "aux_ornament_alpha_positive": 0,
+      "retained_fringe_pixels": 89,
+      "retained_fringe_rgba_differences": 0,
+      "retained_fringe_bbox": [
+        259,
+        753,
+        660,
+        788
+      ],
+      "backing": [
+        260,
+        748,
+        658,
+        796
+      ],
+      "step": {
+        "x": 250,
+        "y": 738,
+        "width": 418,
+        "height": 50
+      },
+      "input_sha256": "b58aae6aade646ab3ff991437cfc9389a662a919128047b50644870db35ed8cd",
+      "staged_sha256": "0dad6cab3ac3f904c1da875f436c7b90cb78b87953f0dfe6ce4754ed52840839",
+      "comparison_crop": [
+        244,
+        -4,
+        674,
+        66
+      ],
+      "opening_and_leakage": {
+        "opening_pixels": 15920,
+        "composite_alpha_min": 241,
+        "composite_alpha_max": 241,
+        "transparent_holes": 0,
+        "translucent_pixels": 15920,
+        "backing_tile_alpha": 241,
+        "unchanged_game_background_pixels": 0,
+        "leakage": {
+          "outside_opening_partial_backing_pixels": 0,
+          "outside_opening_uncovered_backing_pixels": 0,
+          "partial_bbox": null,
+          "uncovered_bbox": null,
+          "row_counts": [],
+          "focus_box": [
+            260,
+            788,
+            658,
+            796
+          ],
+          "focus_partial_pixels": 0,
+          "focus_uncovered_pixels": 0,
+          "definition": "aux backing outside the fixed gold-derived step interior where foreground alpha is below 255 (partial) or zero (uncovered); diagnostic, not a zero-leak acceptance rule"
+        }
+      },
+      "actual_backing_check": {
+        "total_tiles": 8,
+        "clipped_tiles": 8,
+        "text_inset_px": 10,
+        "aux_box": [
+          260,
+          748,
+          658,
+          796
+        ],
+        "aux_tiles": [
+          [
+            260,
+            748,
+            256,
+            48
+          ],
+          [
+            516,
+            748,
+            142,
+            48
+          ]
+        ],
+        "expected_aux_tiles": [
+          [
+            260,
+            748,
+            256,
+            48
+          ],
+          [
+            516,
+            748,
+            142,
+            48
+          ]
+        ],
+        "aux_interior_rgba_differences": 0
+      },
+      "protected_aux_check": {
+        "overlap_pixels": 0,
+        "registered_rail_replacement": 0,
+        "raw_coverage_by_source": {
+          "end_left": 0,
+          "end_right": 0,
+          "divider1_top": 0,
+          "divider2_top": 0,
+          "divider3_top": 0,
+          "divider4_top": 0,
+          "band_cap_left-custom-outside-baseline-rails": 0,
+          "band_cap_right-custom-outside-baseline-rails": 0
+        }
+      },
+      "all_pages_total_protected_overlap": 0
+    },
+    "qhd": {
+      "cleared_pixels": 4256,
+      "outside_rgba_differences": 0,
+      "gold_rgba_differences": 0,
+      "transparent_HEAD_rgba_differences": 0,
+      "aux_ornament_alpha_positive": 0,
+      "retained_fringe_pixels": 131,
+      "retained_fringe_rgba_differences": 0,
+      "retained_fringe_bbox": [
+        473,
+        1061,
+        939,
+        1099
+      ],
+      "backing": [
+        474,
+        1056,
+        936,
+        1112
+      ],
+      "step": {
+        "x": 462,
+        "y": 1044,
+        "width": 486,
+        "height": 55
+      },
+      "input_sha256": "8b19d7e40145a0bf8919801a3e8f5ca42832b48d72a2dd088fc84b4c94858d5f",
+      "staged_sha256": "b3a84cb1b83274bf7194fdbd55ea6d401def3450a7cbef73c09c685dade17685",
+      "comparison_crop": [
+        454,
+        -6,
+        956,
+        78
+      ],
+      "opening_and_leakage": {
+        "opening_pixels": 19866,
+        "composite_alpha_min": 241,
+        "composite_alpha_max": 241,
+        "transparent_holes": 0,
+        "translucent_pixels": 19866,
+        "backing_tile_alpha": 241,
+        "unchanged_game_background_pixels": 0,
+        "leakage": {
+          "outside_opening_partial_backing_pixels": 0,
+          "outside_opening_uncovered_backing_pixels": 0,
+          "partial_bbox": null,
+          "uncovered_bbox": null,
+          "row_counts": [],
+          "focus_box": [
+            474,
+            1099,
+            936,
+            1112
+          ],
+          "focus_partial_pixels": 0,
+          "focus_uncovered_pixels": 0,
+          "definition": "aux backing outside the fixed gold-derived step interior where foreground alpha is below 255 (partial) or zero (uncovered); diagnostic, not a zero-leak acceptance rule"
+        }
+      },
+      "actual_backing_check": {
+        "total_tiles": 11,
+        "clipped_tiles": 11,
+        "text_inset_px": 14,
+        "aux_box": [
+          474,
+          1056,
+          936,
+          1112
+        ],
+        "aux_tiles": [
+          [
+            474,
+            1056,
+            256,
+            56
+          ],
+          [
+            730,
+            1056,
+            206,
+            56
+          ]
+        ],
+        "expected_aux_tiles": [
+          [
+            474,
+            1056,
+            256,
+            56
+          ],
+          [
+            730,
+            1056,
+            206,
+            56
+          ]
+        ],
+        "aux_interior_rgba_differences": 0
+      },
+      "protected_aux_check": {
+        "overlap_pixels": 0,
+        "registered_rail_replacement": 0,
+        "raw_coverage_by_source": {
+          "end_left": 0,
+          "end_right": 0,
+          "divider1_top": 0,
+          "divider2_top": 0,
+          "divider3_top": 0,
+          "divider4_top": 0,
+          "Themes/alliance/Ornaments/qhd/join_left.tga": 0,
+          "Themes/alliance/Ornaments/qhd/join_right.tga": 0,
+          "band_cap_left-custom-outside-baseline-rails": 0,
+          "band_cap_right-custom-outside-baseline-rails": 0
+        }
+      },
+      "all_pages_total_protected_overlap": 0
+    },
+    "uhd": {
+      "cleared_pixels": 9000,
+      "outside_rgba_differences": 0,
+      "gold_rgba_differences": 0,
+      "transparent_HEAD_rgba_differences": 0,
+      "aux_ornament_alpha_positive": 0,
+      "retained_fringe_pixels": 739,
+      "retained_fringe_rgba_differences": 0,
+      "retained_fringe_bbox": [
+        758,
+        1635,
+        1419,
+        1696
+      ],
+      "backing": [
+        760,
+        1636,
+        1414,
+        1716
+      ],
+      "step": {
+        "x": 742,
+        "y": 1618,
+        "width": 690,
+        "height": 78
+      },
+      "input_sha256": "d0ad5c5340f45ad347f6f387c2f254c90aa7c5d827ae9d8f1abd112e626033cb",
+      "staged_sha256": "aecfee6c640027f65152c4f5ca8e1a0ff8da8c2edf1cf8c776b5199f93f42144",
+      "comparison_crop": [
+        730,
+        -10,
+        1444,
+        112
+      ],
+      "opening_and_leakage": {
+        "opening_pixels": 39240,
+        "composite_alpha_min": 241,
+        "composite_alpha_max": 241,
+        "transparent_holes": 0,
+        "translucent_pixels": 39240,
+        "backing_tile_alpha": 241,
+        "unchanged_game_background_pixels": 0,
+        "leakage": {
+          "outside_opening_partial_backing_pixels": 0,
+          "outside_opening_uncovered_backing_pixels": 0,
+          "partial_bbox": null,
+          "uncovered_bbox": null,
+          "row_counts": [],
+          "focus_box": [
+            760,
+            1696,
+            1414,
+            1716
+          ],
+          "focus_partial_pixels": 0,
+          "focus_uncovered_pixels": 0,
+          "definition": "aux backing outside the fixed gold-derived step interior where foreground alpha is below 255 (partial) or zero (uncovered); diagnostic, not a zero-leak acceptance rule"
+        }
+      },
+      "actual_backing_check": {
+        "total_tiles": 27,
+        "clipped_tiles": 18,
+        "text_inset_px": 20,
+        "aux_box": [
+          760,
+          1636,
+          1414,
+          1716
+        ],
+        "aux_tiles": [
+          [
+            760,
+            1636,
+            256,
+            80
+          ],
+          [
+            1016,
+            1636,
+            256,
+            80
+          ],
+          [
+            1272,
+            1636,
+            142,
+            80
+          ]
+        ],
+        "expected_aux_tiles": [
+          [
+            760,
+            1636,
+            256,
+            80
+          ],
+          [
+            1016,
+            1636,
+            256,
+            80
+          ],
+          [
+            1272,
+            1636,
+            142,
+            80
+          ]
+        ],
+        "aux_interior_rgba_differences": 0
+      },
+      "protected_aux_check": {
+        "overlap_pixels": 0,
+        "registered_rail_replacement": 0,
+        "raw_coverage_by_source": {
+          "end_left": 0,
+          "end_right": 0,
+          "divider1_top": 0,
+          "divider2_top": 0,
+          "divider3_top": 0,
+          "divider4_top": 0,
+          "Themes/alliance/Ornaments/uhd/join_left.tga": 0,
+          "Themes/alliance/Ornaments/uhd/join_right.tga": 0,
+          "band_cap_left-custom-outside-baseline-rails": 0,
+          "band_cap_right-custom-outside-baseline-rails": 0
+        }
+      },
+      "all_pages_total_protected_overlap": 0
+    }
+  },
+  "staged_outputs": {
+    "fhd-chat-detail-1x.png": "4b178d1f090866e37ca9a850b8ce50b6ec511aab0bbee9bf3e35b8c05809a254",
+    "fhd-chat-frame-corners-1x.png": "8d4a1927a2ae0018a1e05bc8a2989752fc803f182e7297f1cd6866e554d99850",
+    "fhd-chat-frame-master.png": "36d7c2b494fd1ecc86f741b93a04ffad9e857033799d821f75ae05222f902903",
+    "fhd-corner-left-1x.png": "efd16c5805e9af8446e9be9c20bbbd66ec64b8948dbc16b59f1c300d8e5e7558",
+    "fhd-corner-right-1x.png": "b91b87137b06c5d14c3279992fea559021de3f2b16ef262b1d7ccbfc241a8037",
+    "fhd-divider-1x.png": "fdb6dc08fd62cfe82ed8c93d179af97c14ebbe45e70c08eba16be894876e3fac",
+    "fhd-gameplay-sample.png": "89d28ec38a126161f66c73f9a9fa22f0dbe0ad4f00c07836f7d63584f1f18a6a",
+    "fhd-native-paint.png": "2c78f8dcf93f39b29961f9ccb02d2d3629754db16024e618f77ea66365c8fc34",
+    "fhd-raised-step-1x.png": "a129033e02d95a6cc7bcd97383b7c69c6a09dc70a002bb69ca98e8351e9183b4",
+    "fhd-under-sword-1x.png": "37cadea736f0a42f264ee92a05c8f2bc05c82aabe8ef0a4cb6642f1116441b89",
+    "qhd-chat-detail-1x.png": "dbd72869f67160804de4f483fd49f88f8bf479317a93936085f2ec1b69e17d12",
+    "qhd-chat-frame-corners-1x.png": "0d3c0c0e247e04fdb3af9560fa2146cbbca0d64361a715852fc7c3a05e87e777",
+    "qhd-chat-frame-master.png": "b508fbb6e608b3638eb3dc848e75b5e7adc9c1a374afad6b4a47e18ea39c7da7",
+    "qhd-corner-left-1x.png": "3b8f2e49022e6bdc9cc4d6e88ec7ba52af5ae129d4ac8a2cf037720bc50ed5c5",
+    "qhd-corner-right-1x.png": "ac09e67770c74e3761bcab60ea8f8890ba5aad84ad40cf3cf059eb60aacf3635",
+    "qhd-divider-1x.png": "4066bbba91ece4c76f0610456c729ca6ee429fef23482c549f08db40c197cf07",
+    "qhd-gameplay-sample.png": "97ab040bda0449a2f423d3346f49e89ffbf579240b2d8897b0a6068211ba9697",
+    "qhd-native-paint.png": "376ff5b3b5502293a1d9658745ed0fa6d5f643c1cc625d4ce222530ac868c5c6",
+    "qhd-raised-step-1x.png": "142c7b356d10436e449709d9eaad8901f4b28f686c70e896e9f9020dcb133c41",
+    "qhd-under-sword-1x.png": "210ed46b7f53b4d009e36aebdb85e9a56127a87016767a16da887ddce99a436c",
+    "sample-sources.json": "71743ac3c42afd938f153d3e612330426275987425be7a99d0e295f35a2af388",
+    "uhd-chat-detail-1x.png": "fe25e430c970a64a62dbe18f1926685fbb882c1f26ddea3ca0029d714b213306",
+    "uhd-chat-frame-corners-1x.png": "a5b2d9273846401ee6a81ea61aa47a3c99ab78e0faa8ba08d8c20bb144741c0c",
+    "uhd-chat-frame-master.png": "8b848d80e702e3ad7a2fd22c266236d963ae46bce66967ab7ed7e09e690728cd",
+    "uhd-corner-left-1x.png": "aa37046e08ce9496c12f9c8d981fb9a67963cfaa30c515368cd7803adbe64ec3",
+    "uhd-corner-right-1x.png": "1f75d8d6f0c8e82768ad6b0369c0d5f4ae9dae49384ae2287ae0ba683c3d2722",
+    "uhd-divider-1x.png": "b3907077ce282f0b82f286fbc4751480a24b400f5d7c75a005fc858edc53ce81",
+    "uhd-gameplay-sample.png": "0928b194bd343ea74b5841a5d3116cce4e5a42de828666266f8805059bd2c5f2",
+    "uhd-native-paint.png": "db4505246a4896bde501c023fe65fd7586a4aaddbcfd5d1bd2522e5500d9e3ec",
+    "uhd-parts-dark.png": "bd973a2b4bc05fefb0a69ed03a3e567f2556c94702629d2fb3f32b351e846ae5",
+    "uhd-raised-step-1x.png": "84d992ed2aa4db1d49b4bc8546fd6e0c6c01a4a7ac3ae7b5463f3b8037c09262",
+    "uhd-under-sword-1x.png": "789caac98f44a3c085e3db8127554c90e1cc4d29979c9a622bf2501585050bac"
+  },
+  "changed_existing_owned_files": [
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/fhd/raised_step.tga",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/qhd/raised_step.tga",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/uhd/raised_step.tga",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/alliance/fhd-gameplay-sample.png",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/alliance/fhd-native-paint.png",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/alliance/fhd-raised-step-1x.png",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/alliance/qhd-gameplay-sample.png",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/alliance/qhd-native-paint.png",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/alliance/qhd-raised-step-1x.png",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/alliance/sample-sources.json",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/alliance/uhd-gameplay-sample.png",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/alliance/uhd-native-paint.png",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/alliance/uhd-parts-dark.png",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/alliance/uhd-raised-step-1x.png",
+    "References/codex-appearance/29-theme-decoration/tools/alliance_redraw_verify.py",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/alliance/theme-extensions.json",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/alliance/checks.json"
+  ],
+  "finished": "2026-12-04T12:27:19+09:00",
+  "checks": {
+    "total": 607,
+    "passed": 607,
+    "failed": 0,
+    "preserved_check_ids_in_original_order": 604,
+    "added_check_ids": [
+      "fhd-raised-opening-backed",
+      "qhd-raised-opening-backed",
+      "uhd-raised-opening-backed"
+    ],
+    "removed_check_ids": []
+  },
+  "input_sha256": {
+    "References/codex-appearance/29-theme-decoration/geometry.json": "dcb09f0e1c7c64516e3f7630f77b4ce5a9e1be08f285103a635c04f2e27e44ac",
+    "References/codex-appearance/29-theme-decoration/ornaments.json": "f871961127651e84cf6862ff59838ca664965675a9a59a083ce278c84a12a29b",
+    "Collection/AddOns/DevilForever_Appearance/Composition.lua": "2d8176f16a4002212df07ca2b3cf23a9653f3d5ebf92940d6377deb7df052fc5",
+    "Collection/AddOns/DevilForever_Appearance/OrnamentsData.lua": "096e9eb2a21b07ed15c0fcddae40170df8421fb4a2bffe5415e2c41f26f17649",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/qhd/join_left.tga": "556afba83fd392e9bf31bf2372655a2d1491178a0fb157a596ef4e2ec39ff70d",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/qhd/join_right.tga": "1e29b33bec8fd1e907ae036d2b5284fdaa6671cac045aaa0aa376bf9cd8ba250",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/uhd/join_left.tga": "8d42c6679ad958ef9531dd026ff30ec9f11e319e5d1b6de319060ded37249110",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/uhd/join_right.tga": "485aa02e15a99249e620cf0c47b200fa0386df2e4f2a7dcf36a59ab7f723bf60",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/fhd/band_cap_left.tga": "156a6cc57841824f5ccb50948319cdcb8a8527b922a0206f9597478668e01d76",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/fhd/band_cap_right.tga": "7d226e42ebe242a6864316ee9da2677c4dce3c467c52a2671356b9fa9211d96e",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/fhd/band_fill.tga": "3af5c21ea08922165a5398c80df8fb839287da128b17eb820b24d2f698806dcb",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/fhd/deck_cap_left.tga": "2dba55fef03c514a01fb5dfd91a7e30ca464fae9c4f3d4a6fe23a461186a4d40",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/fhd/deck_cap_right.tga": "84d2c6f0cc841e1a30bb5be9a693fc00f463207244da254e6665f65b825c9b10",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/fhd/deck_crest.tga": "a320841395da7c78bd0ea642e92b92573b4e4a9a84bd9671270e3230514c7dce",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/fhd/deck_fill.tga": "c176f859313223b2099f541939d1b2ca42ccc929dafa0e884893545956e06f24",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/fhd/deck_joint.tga": "8d2d0062dd30560f11564e52c37d941995d7464585731389b2adab038d78c957",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/fhd/pane_backing.tga": "4aefd5183247c0f8b448ba6ed65b2c84813d19743043452a2228b32c28e90fbf",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/fhd/pane_backing_aux.tga": "4aefd5183247c0f8b448ba6ed65b2c84813d19743043452a2228b32c28e90fbf",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/fhd/rivet.tga": "85f10ca84b5f97639b2c907d9654ceb0be83d3869f43ffc696592fe6f6a4a082",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/fhd/surround_corner_bl.tga": "599e739a584dad5899949c583b68496a445dcad9bfa441675a493a7704e71691",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/fhd/surround_corner_br.tga": "ee627876a65564f7239f0945bdcad932e1e8ec4cc440f9b92ec336ca48df3d02",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/fhd/surround_corner_tl.tga": "3ae77459289c1f8797518196134dcf20ab375f16e7816f1ce73156ec96c970c4",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/fhd/surround_corner_tr.tga": "77835c8fb227e01bdbb3fddf2eb04d2e323c9d871cb2350bb0ce2c88e1c815e8",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/fhd/surround_edge_bottom.tga": "fe3fd2e8291c419fb9f55cf59f140cf1e3a4cd74162e2678845504826738a57c",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/fhd/surround_edge_left.tga": "94d8f441f9bcecedbd96b5c3fdf28b37682035435143a0871f79bb8572f273cf",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/fhd/surround_edge_right.tga": "1a26b334ec33b6145853963f6876fadc01162fad525d4d9c7aaa827d565a8098",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/fhd/surround_edge_top.tga": "8a92730150d2b2cce6a6eb27cf02abee6bbed996fb7c6a1ddd0531c4babc73b1",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/fhd/end_left.tga": "afdb3e13626bd49ef0c5a321a09f9238de52380c6b252483c2524a5fac4b766d",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/fhd/end_right.tga": "3c91ced9925bf17757fa3de3eb69e125e416fa79fa77939f14707520311abe82",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/fhd/divider1_top.tga": "d468e01168481431834c448cf6914b0d4a841476ff4cb4d90bc9ce7cb62e43f9",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/fhd/divider2_top.tga": "d468e01168481431834c448cf6914b0d4a841476ff4cb4d90bc9ce7cb62e43f9",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/fhd/divider3_top.tga": "d468e01168481431834c448cf6914b0d4a841476ff4cb4d90bc9ce7cb62e43f9",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/fhd/divider4_top.tga": "d468e01168481431834c448cf6914b0d4a841476ff4cb4d90bc9ce7cb62e43f9",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/fhd/raised_step.tga": "0dad6cab3ac3f904c1da875f436c7b90cb78b87953f0dfe6ce4754ed52840839",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/qhd/band_cap_left.tga": "9851f468d88f17eea508625d2119482ff795df8fff85d29cc8122eac0100b341",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/qhd/band_cap_right.tga": "3ce6f4d76053616fc46d85d4d9775b1807bd2fa1dc11ffc3abac069ff52f0fb3",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/qhd/band_fill.tga": "50b82b03cec48b54614d8c68061ca6c1310ee05bc9cff826b2f8fc327f7950e5",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/qhd/deck_cap_left.tga": "31c64f41c0240dcbbf674f08829e4ac92d8dcba8e088413cb6f06182046bdc01",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/qhd/deck_cap_right.tga": "3118d004df2ddd8112f0a29dfbee840ff526d8df5155fe0c34ddb9fd72458379",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/qhd/deck_crest.tga": "27b9d79a8a94a28789296eef100fe29df9598ebb96c137f06e3d13bb1f7f171d",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/qhd/deck_fill.tga": "3fa7108ac273c294442deafecd804b2699af80e41977e522082656145570c0dc",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/qhd/deck_joint.tga": "9fabd846e73043e47f776be7f7ef00860382f7b329e64237a51f7eca665767c2",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/qhd/pane_backing.tga": "4aefd5183247c0f8b448ba6ed65b2c84813d19743043452a2228b32c28e90fbf",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/qhd/pane_backing_aux.tga": "4aefd5183247c0f8b448ba6ed65b2c84813d19743043452a2228b32c28e90fbf",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/qhd/rivet.tga": "fffb3b9a233fbd27a58c411e8eb2cb6828f21b0041cd514dd97ed2a9cdaff122",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/qhd/surround_corner_bl.tga": "11f33aff54a24db7a3f987a09456c11fa078cec27d577b6cf0986f9d6b393759",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/qhd/surround_corner_br.tga": "114fae769371260e8028b1f554b25ff225e48d48ef46653f9fcbe3ebf7444313",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/qhd/surround_corner_tl.tga": "d27b35babbd43d387f0584abfdb0037d41255ac2fc6a2bbcb067ae052ed584ce",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/qhd/surround_corner_tr.tga": "da63c9b4ccea4e1f1c9d6fd71f3d1b0c4d2cbc1dd6ec7ad706480d881579a909",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/qhd/surround_edge_bottom.tga": "c3f447e7fa74a79853e82bc3ed4d9875f111ae106622fc6c613564f577c41897",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/qhd/surround_edge_left.tga": "a453d8f1c03814ae2c5132d88e5a9cab23071b140403090d08ac49a221a91e78",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/qhd/surround_edge_right.tga": "f20daeb20cea9b1f1c4b7698d14a64f138e9cddff251a2024b98907eefd3b4be",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/qhd/surround_edge_top.tga": "4847bde9354a591602c2a8c241d782bc8f1bf36d3f92520d8788ab00fba351f2",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/qhd/end_left.tga": "615ae1705c8ff213bd50ffa1c6059d1f35b0895977dea68c815a435d50621031",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/qhd/end_right.tga": "5efba4ec98a6997992682c0a8ba2765c14abeb5e9c6943947f04f9792426cac1",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/qhd/divider1_top.tga": "32e9858ab49996f188494110a792fcf6bfbc62f482bb822959e1f048669ad1ff",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/qhd/divider2_top.tga": "32e9858ab49996f188494110a792fcf6bfbc62f482bb822959e1f048669ad1ff",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/qhd/divider3_top.tga": "32e9858ab49996f188494110a792fcf6bfbc62f482bb822959e1f048669ad1ff",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/qhd/divider4_top.tga": "32e9858ab49996f188494110a792fcf6bfbc62f482bb822959e1f048669ad1ff",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/qhd/raised_step.tga": "b3a84cb1b83274bf7194fdbd55ea6d401def3450a7cbef73c09c685dade17685",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/uhd/band_cap_left.tga": "62f060ddfcdedbf86de034c46ee0948e7c8bce60065734cc9252acdc48c0dd5b",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/uhd/band_cap_right.tga": "d4d2d038435253aa4cebc7fad39d5f29644e9f1a89db3b6029f97bb237da9daa",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/uhd/band_fill.tga": "d90d797a9ff808dbeb560ea0f673fd5a8788084fa68c000023f2dcccb0e26ca6",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/uhd/deck_cap_left.tga": "6e5cf9a6867aa298fdff36e7014d74ff0295ced4076a95225b87d85eb3a92091",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/uhd/deck_cap_right.tga": "dbd1c2e1367fc117d2677a6d7d66cf8302b3609874138b634cc3d1153cef89cc",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/uhd/deck_crest.tga": "182770738c0bfb1f7320a74fa97bd6b4ced2efeba39003a5973e21ed51989f7c",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/uhd/deck_fill.tga": "b308b10e974702bcb8884881b6956136998e8a7ec3137e9483047a6e5f043d16",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/uhd/deck_joint.tga": "56b12d20d371a154e462ce4f4a26ccc63b44a61beac8bbf2174e12e3b74f5b9c",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/uhd/pane_backing.tga": "4aefd5183247c0f8b448ba6ed65b2c84813d19743043452a2228b32c28e90fbf",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/uhd/pane_backing_aux.tga": "4aefd5183247c0f8b448ba6ed65b2c84813d19743043452a2228b32c28e90fbf",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/uhd/rivet.tga": "fffb3b9a233fbd27a58c411e8eb2cb6828f21b0041cd514dd97ed2a9cdaff122",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/uhd/surround_corner_bl.tga": "4fc7579e7c3637bde2a60a6f329131942811ac499d12bc17695417bc94fa43bb",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/uhd/surround_corner_br.tga": "dbd8e2d2fe71cefa94311677ac1dc0e8913265d136590ca7c015ec2d6ef2bd56",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/uhd/surround_corner_tl.tga": "43a2b55068b15037bfeee9cb0647674fc694e69df2dd9dc2729a39f2f7596d56",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/uhd/surround_corner_tr.tga": "1f52402db9f666284fc7958013b5195e8c7661e1109d6fa063f85fe16967cb3e",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/uhd/surround_edge_bottom.tga": "ab626ed33792b9cd1418abc7b17e21dd31b17a86abdcf7ab4d543d78285e51bc",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/uhd/surround_edge_left.tga": "d02630b2094fadebcf9e0b36a724303632d001f21317982ecf4d6237bb2b161c",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/uhd/surround_edge_right.tga": "462876135e58b76a1ef72faebff193395f5084f50e878afe70ae8db592bdb9fc",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/uhd/surround_edge_top.tga": "f9388d2e3db10d229769ba05679a43b279a5f50cb0ebb3281f4384cfe856ea9b",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/uhd/end_left.tga": "f082db9e3906d55d849ab2d303e7cddf3e570c4b27c1551dbc66bba7bfee0189",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/uhd/end_right.tga": "95d0d0d3c97e8afeea4ae687fc9f6a82c1d2c09c3bb49a104b4b8c9e1b0a153d",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/uhd/divider1_top.tga": "63ace191c4632b68f19ff8eb2456ba110f0b3287e038feafa643ec0bcc43f2b4",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/uhd/divider2_top.tga": "63ace191c4632b68f19ff8eb2456ba110f0b3287e038feafa643ec0bcc43f2b4",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/uhd/divider3_top.tga": "63ace191c4632b68f19ff8eb2456ba110f0b3287e038feafa643ec0bcc43f2b4",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/uhd/divider4_top.tga": "63ace191c4632b68f19ff8eb2456ba110f0b3287e038feafa643ec0bcc43f2b4",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/uhd/raised_step.tga": "aecfee6c640027f65152c4f5ca8e1a0ff8da8c2edf1cf8c776b5199f93f42144",
+    "References/codex-appearance/29-theme-decoration/faction-pilot/inputs/alliance/alliance-whole.png": "16caa59b2935adfa862a356a516cd1020516b6dde7bbba39d08d44808b971ee0",
+    "References/codex-appearance/22/racial-masters/alliance-whole.png": "16caa59b2935adfa862a356a516cd1020516b6dde7bbba39d08d44808b971ee0",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/alliance/records/r347/measurements.json": "180826a0f34b4839ba3195486307849a160830c63716231423c31f4b7d6385f5",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/alliance/theme-extensions.json": "629924a0b5782472f3475694c22d52c2195bb057cda3fe099d7e32a848130551"
+  },
+  "output_sha256": {
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/fhd/raised_step.tga": "0dad6cab3ac3f904c1da875f436c7b90cb78b87953f0dfe6ce4754ed52840839",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/qhd/raised_step.tga": "b3a84cb1b83274bf7194fdbd55ea6d401def3450a7cbef73c09c685dade17685",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/uhd/raised_step.tga": "aecfee6c640027f65152c4f5ca8e1a0ff8da8c2edf1cf8c776b5199f93f42144",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/alliance/fhd-gameplay-sample.png": "89d28ec38a126161f66c73f9a9fa22f0dbe0ad4f00c07836f7d63584f1f18a6a",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/alliance/fhd-native-paint.png": "2c78f8dcf93f39b29961f9ccb02d2d3629754db16024e618f77ea66365c8fc34",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/alliance/fhd-raised-step-1x.png": "a129033e02d95a6cc7bcd97383b7c69c6a09dc70a002bb69ca98e8351e9183b4",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/alliance/qhd-gameplay-sample.png": "97ab040bda0449a2f423d3346f49e89ffbf579240b2d8897b0a6068211ba9697",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/alliance/qhd-native-paint.png": "376ff5b3b5502293a1d9658745ed0fa6d5f643c1cc625d4ce222530ac868c5c6",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/alliance/qhd-raised-step-1x.png": "142c7b356d10436e449709d9eaad8901f4b28f686c70e896e9f9020dcb133c41",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/alliance/sample-sources.json": "71743ac3c42afd938f153d3e612330426275987425be7a99d0e295f35a2af388",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/alliance/uhd-gameplay-sample.png": "0928b194bd343ea74b5841a5d3116cce4e5a42de828666266f8805059bd2c5f2",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/alliance/uhd-native-paint.png": "db4505246a4896bde501c023fe65fd7586a4aaddbcfd5d1bd2522e5500d9e3ec",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/alliance/uhd-parts-dark.png": "bd973a2b4bc05fefb0a69ed03a3e567f2556c94702629d2fb3f32b351e846ae5",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/alliance/uhd-raised-step-1x.png": "84d992ed2aa4db1d49b4bc8546fd6e0c6c01a4a7ac3ae7b5463f3b8037c09262",
+    "References/codex-appearance/29-theme-decoration/tools/alliance_redraw_verify.py": "7d1b4361bae15487b8bbe5e0e846dc130b701fbcedf00e9dc9c1288706d913d9",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/alliance/theme-extensions.json": "629924a0b5782472f3475694c22d52c2195bb057cda3fe099d7e32a848130551",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/alliance/checks.json": "42beaa91be8f1cefd3e94af117c9546c2d63d18241bb29ee5c03bac935f15669"
+  },
+  "comparisons": {
+    "References/codex-appearance/29-theme-decoration/faction-redraw/alliance/records/r347-130x/fhd-ring-before-after-1x.png": {
+      "sha256": "92945baad821243475b4990184fcb4a376cb1df180635c3edeb4b1e9b31c710f",
+      "crop_relative_to_sample": [
+        244,
+        -4,
+        674,
+        66
+      ],
+      "scale": 1,
+      "interpolation": "native",
+      "before_source": "work/alliance-r347-130x/before/References/codex-appearance/29-theme-decoration/faction-redraw/alliance/fhd-gameplay-sample.png",
+      "before_sha256": "0e25a3b26b20a1bb79703f7c023431d87e72c013ac5601f8c0f610cf4c339426",
+      "after_source": "References/codex-appearance/29-theme-decoration/faction-redraw/alliance/fhd-gameplay-sample.png",
+      "after_sha256": "89d28ec38a126161f66c73f9a9fa22f0dbe0ad4f00c07836f7d63584f1f18a6a"
+    },
+    "References/codex-appearance/29-theme-decoration/faction-redraw/alliance/records/r347-130x/fhd-ring-before-after-4x.png": {
+      "sha256": "b3b1a748767e796933366880f1c293b6d07d3f7fd8430c92f7f58b3e8bb5cdc6",
+      "crop_relative_to_sample": [
+        244,
+        -4,
+        674,
+        66
+      ],
+      "scale": 4,
+      "interpolation": "nearest",
+      "before_source": "work/alliance-r347-130x/before/References/codex-appearance/29-theme-decoration/faction-redraw/alliance/fhd-gameplay-sample.png",
+      "before_sha256": "0e25a3b26b20a1bb79703f7c023431d87e72c013ac5601f8c0f610cf4c339426",
+      "after_source": "References/codex-appearance/29-theme-decoration/faction-redraw/alliance/fhd-gameplay-sample.png",
+      "after_sha256": "89d28ec38a126161f66c73f9a9fa22f0dbe0ad4f00c07836f7d63584f1f18a6a"
+    },
+    "References/codex-appearance/29-theme-decoration/faction-redraw/alliance/records/r347-130x/qhd-ring-before-after-1x.png": {
+      "sha256": "0a952ffa617887017878db5bb3c23b046ae330d22646172dd6c7722c38d2ce35",
+      "crop_relative_to_sample": [
+        454,
+        -6,
+        956,
+        78
+      ],
+      "scale": 1,
+      "interpolation": "native",
+      "before_source": "work/alliance-r347-130x/before/References/codex-appearance/29-theme-decoration/faction-redraw/alliance/qhd-gameplay-sample.png",
+      "before_sha256": "b259dadee960dae3b0802477ddc363566588bee6f42a34172107d5945cec2a8b",
+      "after_source": "References/codex-appearance/29-theme-decoration/faction-redraw/alliance/qhd-gameplay-sample.png",
+      "after_sha256": "97ab040bda0449a2f423d3346f49e89ffbf579240b2d8897b0a6068211ba9697"
+    },
+    "References/codex-appearance/29-theme-decoration/faction-redraw/alliance/records/r347-130x/qhd-ring-before-after-4x.png": {
+      "sha256": "91f55b9764b24fe915b674c0e4728c7b2fe410fe6ac39e00634bdb13875df568",
+      "crop_relative_to_sample": [
+        454,
+        -6,
+        956,
+        78
+      ],
+      "scale": 4,
+      "interpolation": "nearest",
+      "before_source": "work/alliance-r347-130x/before/References/codex-appearance/29-theme-decoration/faction-redraw/alliance/qhd-gameplay-sample.png",
+      "before_sha256": "b259dadee960dae3b0802477ddc363566588bee6f42a34172107d5945cec2a8b",
+      "after_source": "References/codex-appearance/29-theme-decoration/faction-redraw/alliance/qhd-gameplay-sample.png",
+      "after_sha256": "97ab040bda0449a2f423d3346f49e89ffbf579240b2d8897b0a6068211ba9697"
+    },
+    "References/codex-appearance/29-theme-decoration/faction-redraw/alliance/records/r347-130x/uhd-ring-before-after-1x.png": {
+      "sha256": "892c9cd33c3e118f5a08216ddf717a574e2b585ea08e784b1cb4afb7707bf765",
+      "crop_relative_to_sample": [
+        730,
+        -10,
+        1444,
+        112
+      ],
+      "scale": 1,
+      "interpolation": "native",
+      "before_source": "work/alliance-r347-130x/before/References/codex-appearance/29-theme-decoration/faction-redraw/alliance/uhd-gameplay-sample.png",
+      "before_sha256": "1132839931635755a1f4f621603e815786b858a50773b9a2a011358cd1af48eb",
+      "after_source": "References/codex-appearance/29-theme-decoration/faction-redraw/alliance/uhd-gameplay-sample.png",
+      "after_sha256": "0928b194bd343ea74b5841a5d3116cce4e5a42de828666266f8805059bd2c5f2"
+    },
+    "References/codex-appearance/29-theme-decoration/faction-redraw/alliance/records/r347-130x/uhd-ring-before-after-4x.png": {
+      "sha256": "14207d0fea47723bfa354a8521b577f73ef4582881676f85df43983f1f27211c",
+      "crop_relative_to_sample": [
+        730,
+        -10,
+        1444,
+        112
+      ],
+      "scale": 4,
+      "interpolation": "nearest",
+      "before_source": "work/alliance-r347-130x/before/References/codex-appearance/29-theme-decoration/faction-redraw/alliance/uhd-gameplay-sample.png",
+      "before_sha256": "1132839931635755a1f4f621603e815786b858a50773b9a2a011358cd1af48eb",
+      "after_source": "References/codex-appearance/29-theme-decoration/faction-redraw/alliance/uhd-gameplay-sample.png",
+      "after_sha256": "0928b194bd343ea74b5841a5d3116cce4e5a42de828666266f8805059bd2c5f2"
+    }
+  },
+  "transparency_meaning": "All original transparent gold-interior pixels have composite alpha241: zero alpha0 holes and zero exact raw-gameplay RGB pixels. The source backdrop still contributes14/255 through the unchanged translucent backing; this is not an opaque fill or actual game observation.",
+  "source_scripts_sha256": {
+    "References/codex-appearance/29-theme-decoration/tools/alliance_redraw_verify.py": "7d1b4361bae15487b8bbe5e0e846dc130b701fbcedf00e9dc9c1288706d913d9",
+    "References/codex-appearance/29-theme-decoration/tools/shipped_ornament_samples.py": "440ae7fe90e7768c29bb07f6d3730d68c3b93152e13c94234bf5ff5cd3b2d5c6",
+    "References/codex-appearance/29-theme-decoration/tools/native_redraw.py": "5fd7a853bdb7eb16f2edba7d5a8425c65a0dbbfa060ff71808467c8391221672",
+    "References/codex-appearance/29-theme-decoration/tools/native_redraw_verify.py": "995428502a1f67b4d036d3619a47042f8f7c694183768736ac4ded41d4135d49",
+    "References/codex-appearance/29-theme-decoration/tools/ornament_page_checks.py": "8dc4e747ca3b6dd9e84ab60f78b15957413488004b5ea36abcf2da95c583595f",
+    "work/alliance-r347-130x/run-c739990aee/repair.py": "385ab5440d3e41e84a152ff6b09108193a71faaa3eb8b730d5e770c2587d021e"
+  },
+  "scope_at_worker_return": {
+    "baseline_files": 6381,
+    "changed_existing": [
+      "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/fhd/raised_step.tga",
+      "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/qhd/raised_step.tga",
+      "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/uhd/raised_step.tga",
+      "References/codex-appearance/29-theme-decoration/Codex/plans/2026-11-27-capital-hud-redraw-plan.md",
+      "References/codex-appearance/29-theme-decoration/Codex/plans/2026-11-28-capital-hud-redraw-phase34.2-세부계획.md",
+      "References/codex-appearance/29-theme-decoration/Codex/results/REQUEST_LEDGER_phase34.2.md",
+      "References/codex-appearance/29-theme-decoration/faction-redraw/alliance/checks.json",
+      "References/codex-appearance/29-theme-decoration/faction-redraw/alliance/fhd-gameplay-sample.png",
+      "References/codex-appearance/29-theme-decoration/faction-redraw/alliance/fhd-native-paint.png",
+      "References/codex-appearance/29-theme-decoration/faction-redraw/alliance/fhd-raised-step-1x.png",
+      "References/codex-appearance/29-theme-decoration/faction-redraw/alliance/qhd-gameplay-sample.png",
+      "References/codex-appearance/29-theme-decoration/faction-redraw/alliance/qhd-native-paint.png",
+      "References/codex-appearance/29-theme-decoration/faction-redraw/alliance/qhd-raised-step-1x.png",
+      "References/codex-appearance/29-theme-decoration/faction-redraw/alliance/sample-sources.json",
+      "References/codex-appearance/29-theme-decoration/faction-redraw/alliance/theme-extensions.json",
+      "References/codex-appearance/29-theme-decoration/faction-redraw/alliance/uhd-gameplay-sample.png",
+      "References/codex-appearance/29-theme-decoration/faction-redraw/alliance/uhd-native-paint.png",
+      "References/codex-appearance/29-theme-decoration/faction-redraw/alliance/uhd-parts-dark.png",
+      "References/codex-appearance/29-theme-decoration/faction-redraw/alliance/uhd-raised-step-1x.png",
+      "References/codex-appearance/29-theme-decoration/tools/alliance_redraw_verify.py"
+    ],
+    "expected_master_changes": [
+      "References/codex-appearance/29-theme-decoration/Codex/plans/2026-11-27-capital-hud-redraw-plan.md",
+      "References/codex-appearance/29-theme-decoration/Codex/plans/2026-11-28-capital-hud-redraw-phase34.2-세부계획.md",
+      "References/codex-appearance/29-theme-decoration/Codex/results/REQUEST_LEDGER_phase34.2.md"
+    ],
+    "unexpected_existing_changes": [],
+    "unchanged_existing_files": 6361,
+    "master_final_scope_pending": true
+  }
+}

@@ -139,17 +139,31 @@ local function partSizes(composition)
   return type(parts) == "table" and family and parts[family] or nil
 end
 
+-- Chat text inset the active theme declares for the active screen preset (Composition parts TextInset),
+-- or nil.
+local function textInset(composition)
+  local core = DevilForever_Core
+  local parts = type(composition) == "table" and type(composition.parts) == "table" and composition.parts
+  if not parts or type(parts.TextInset) ~= "function" or not core or type(core.Theme) ~= "table"
+      or type(core.Theme.GetSet) ~= "function" then return end
+  local active = core.Presets and core.Presets.GetActive and core.Presets:GetActive()
+  local family = type(active) == "string" and active:match("^(%a+)")
+  local theme = core.Theme:GetSet()
+  if not family or type(theme) ~= "string" then return end
+  return parts.TextInset(theme, family)
+end
+
 -- Inner rectangle of a role's chat panel in UIParent units (left, top, right, bottom; top and bottom as
 -- TOPLEFT y offsets), or nil without the layout: the panel rectangle one section border (Composition
--- parts border: fhd 6 / qhd 8 / uhd 12 px) in from every side, the same for every theme (the section
--- structure, Collection/codex-briefs/appearance-28-devil-structure.md: the art, prepared surfaces or HUD
--- parts, draws its frame only inside that border).
+-- parts border: fhd 6 / qhd 8 / uhd 12 px) in from every side (the section structure,
+-- Collection/codex-briefs/appearance-28-devil-structure.md: the art, prepared surfaces or HUD parts, draws
+-- its frame only inside that border), or the chat text inset the active theme declares instead.
 local function panelInner(role)
   local left, top, right, bottom, pixel = rootRect(PANELS[role])
   if not left then return end
   local composition = DevilForever_Composition
   local sizes = partSizes(composition)
-  local border = sizes and sizes.border
+  local border = textInset(composition) or (sizes and sizes.border)
   if type(border) ~= "number" then
     local core = DevilForever_Core
     border = core.Theme and core.Theme.Get and core.Theme:Get("border.size")

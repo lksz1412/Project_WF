@@ -1,0 +1,86 @@
+{
+  "theme": "troll",
+  "commands": {
+    "hud_parts": {
+      "command": "C:\\Users\\lksz1\\AppData\\Local\\Programs\\Python\\Python312\\python.exe -B -X utf8 Collection/tools/hud_parts.py --check",
+      "exit_code": 0,
+      "output": "part files=660 problems=0 shipped table compared=True",
+      "stderr": "",
+      "pass": true
+    },
+    "parts.py": {
+      "command": "C:\\Users\\lksz1\\AppData\\Local\\Programs\\Python\\Python312\\python.exe -B -X utf8 Collection/tests/composition/parts.py",
+      "exit_code": 0,
+      "output": "PASS part_table_matches_tool_and_preset_bounds\nPASS placeholders_pass_check_and_bad_art_is_caught\nPASS parts_keep_one_texel_per_pixel\nPASS strips_tile_the_length_without_gaps_or_overlap\nPASS joints_and_rivets_sit_on_the_panel_boundaries\nPASS orc_studs_center_on_horizontal_rail_intersections\nPASS surround_is_bar_rectangle_plus_even_margin\nPASS surround_draws_above_buttons_and_onyx_without_mouse\nPASS surround_follows_dominos_layout_changes\nPASS missing_or_failing_part_draws_todays_picture_call_for_call\nPASS themes_without_parts_are_unaffected\nPASS edits_combat_and_missing_dominos\nPASS optional_crest_sits_in_the_last_panel\nPASS production_registration_uses_all_shipped_parts_and_corner_crests\nPASS onyx_visible_normal_touches_ring_at_all_scales_and_insets\nPASS unknown_cropped_or_mixed_normals_keep_compatible_frame_bounds\nPASS normal_reskin_batch_schedules_one_surround_paint\nPASS mixed_rings_merge_only_at_outer_touch_without_covering_onyx\nlupa=2.8 cases=18 passed=18 failed=0",
+      "stderr": "",
+      "pass": true
+    },
+    "run.py": {
+      "command": "C:\\Users\\lksz1\\AppData\\Local\\Programs\\Python\\Python312\\python.exe -B -X utf8 Collection/tests/composition/run.py",
+      "exit_code": 0,
+      "output": "PASS shipped_set_has_reviewed_decks_only\nPASS every_theme_paints_reviewed_deck_from_shipped_files\nPASS unknown_reviewed_deck_keeps_individual_shell\nPASS failed_texture_does_not_fall_back_to_legacy_deck\nPASS failed_texture_without_lookup_api_keeps_shell\nPASS without_lookup_api_still_only_shipped_names\nPASS calibrated_slices_remove_aux_and_keep_theme_lips\nPASS invalid_upper_geometry_retains_individual_shell\nlupa=2.8 cases=8 passed=8 failed=0",
+      "stderr": "",
+      "pass": true
+    },
+    "devil": {
+      "command": "git diff --stat d4bcae92 -- Collection/AddOns/DevilForever_Appearance/Themes/devil",
+      "exit_code": 0,
+      "output": "",
+      "stderr": "",
+      "pass": true
+    },
+    "orc": {
+      "command": "git diff --stat aca43980 -- Collection/AddOns/DevilForever_Appearance/Themes/orc",
+      "exit_code": 0,
+      "output": "",
+      "stderr": "",
+      "pass": true
+    },
+    "tauren": {
+      "command": "git diff --stat 2c1e73df -- Collection/AddOns/DevilForever_Appearance/Themes/tauren",
+      "exit_code": 0,
+      "output": "",
+      "stderr": "",
+      "pass": true
+    },
+    "code": {
+      "command": "git diff --stat 382a0d8d -- *.lua Collection/tests Collection/tools References\\codex-appearance\\29-theme-decoration\\geometry.json",
+      "exit_code": 0,
+      "output": "",
+      "stderr": "",
+      "pass": true
+    },
+    "crest": {
+      "command": "git diff --stat feaf3e94 -- Collection/AddOns/DevilForever_Appearance/Themes/*/Parts/*/deck_crest.tga",
+      "exit_code": 0,
+      "output": "",
+      "stderr": "",
+      "pass": true
+    },
+    "ornaments": {
+      "command": "C:\\Users\\lksz1\\AppData\\Local\\Programs\\Python\\Python312\\python.exe -B -X utf8 -c \"import json,subprocess; p='References/codex-appearance/29-theme-decoration/ornaments.json'; a=json.load(open(p,encoding='utf8'))['themes']; bad=[n for n,r in [('devil', 'd4bcae92'), ('orc', 'aca43980'), ('tauren', '2c1e73df')] if json.loads(subprocess.check_output(['git','show',r+':'+p]))['themes'][n]!=a[n]]; print('ornaments approved entries', 'FAIL '+str(bad) if bad else 'PASS'); raise SystemExit(bool(bad))\"",
+      "exit_code": 0,
+      "output": "ornaments approved entries PASS",
+      "stderr": "",
+      "pass": true
+    },
+    "status": {
+      "command": "C:\\Users\\lksz1\\AppData\\Local\\Programs\\Python\\Python312\\python.exe -B -X utf8 References\\codex-appearance\\29-theme-decoration\\tools\\status_strip_check.py troll",
+      "exit_code": 0,
+      "output": "troll fhd deck_fill alpha_min=255 white_text_contrast_p95=11.17 PASS\ntroll fhd deck_cap_left alpha_min=255 white_text_contrast_p95=11.57 PASS\ntroll fhd deck_cap_right alpha_min=255 white_text_contrast_p95=10.56 PASS\ntroll fhd composited_status_rect 1920x22 alpha_min=255 PASS\ntroll qhd deck_fill alpha_min=255 white_text_contrast_p95=12.38 PASS\ntroll qhd deck_cap_left alpha_min=255 white_text_contrast_p95=12.32 PASS\ntroll qhd deck_cap_right alpha_min=255 white_text_contrast_p95=12.26 PASS\ntroll qhd composited_status_rect 2560x24 alpha_min=255 PASS\ntroll uhd deck_fill alpha_min=255 white_text_contrast_p95=11.05 PASS\ntroll uhd deck_cap_left alpha_min=255 white_text_contrast_p95=11.07 PASS\ntroll uhd deck_cap_right alpha_min=255 white_text_contrast_p95=11.11 PASS\ntroll uhd composited_status_rect 3840x28 alpha_min=255 PASS\nRESULT PASS",
+      "stderr": "",
+      "pass": true
+    },
+    "native": {
+      "command": "C:\\Users\\lksz1\\AppData\\Local\\Programs\\Python\\Python312\\python.exe -B -X utf8 References\\codex-appearance\\29-theme-decoration\\tools\\troll_redraw_verify.py",
+      "exit_code": 0,
+      "output": "troll fhd deck_fill alpha_min=255 white_text_contrast_p95=11.17 PASS\ntroll fhd deck_cap_left alpha_min=255 white_text_contrast_p95=11.57 PASS\ntroll fhd deck_cap_right alpha_min=255 white_text_contrast_p95=10.56 PASS\ntroll fhd composited_status_rect 1920x22 alpha_min=255 PASS\ntroll qhd deck_fill alpha_min=255 white_text_contrast_p95=12.38 PASS\ntroll qhd deck_cap_left alpha_min=255 white_text_contrast_p95=12.32 PASS\ntroll qhd deck_cap_right alpha_min=255 white_text_contrast_p95=12.26 PASS\ntroll qhd composited_status_rect 2560x24 alpha_min=255 PASS\ntroll uhd deck_fill alpha_min=255 white_text_contrast_p95=11.05 PASS\ntroll uhd deck_cap_left alpha_min=255 white_text_contrast_p95=11.07 PASS\ntroll uhd deck_cap_right alpha_min=255 white_text_contrast_p95=11.11 PASS\ntroll uhd composited_status_rect 3840x28 alpha_min=255 PASS\nRESULT PASS\ntroll redraw checks=758 passed=758 failed=0 actual_Lua_Apply=True game_observed=False\nRESULT PASS",
+      "stderr": "",
+      "pass": true
+    }
+  },
+  "parts_test_environment": {
+    "scratch": "D:\\Projects\\Project_WF\\_local_only\\rf27\\work\\status-redraw-20261203-015734342\\troll-test-scratch",
+    "note": "Only temporary directory allocation uses the workspace's inherited Windows permissions."
+  }
+}

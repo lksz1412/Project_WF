@@ -1,0 +1,1140 @@
+[
+  {
+    "preset": "fhd",
+    "source": "References/codex-appearance/29-theme-decoration/faction-pilot/inputs/alliance/alliance-whole.png",
+    "source_sha256": "16caa59b2935adfa862a356a516cd1020516b6dde7bbba39d08d44808b971ee0",
+    "preserved_product_revision": "247b0ca8",
+    "chat_frame": {
+      "source": "References/codex-appearance/29-theme-decoration/faction-pilot/inputs/alliance/alliance-whole.png",
+      "swatches": {
+        "silver-body-swatch": [
+          1167,
+          271,
+          1466,
+          325
+        ],
+        "navy-marble-swatch": [
+          597,
+          407,
+          1031,
+          638
+        ],
+        "gold-rim-divider-corner": [
+          488,
+          325,
+          610,
+          434
+        ],
+        "body-outer-corner": [
+          0,
+          312,
+          162,
+          447
+        ]
+      },
+      "source_rgba_sha256": "5a3a433a9d3e7ed3a0b528a5a11bb06e772343368a987f4bc43345152545b4ff",
+      "pane_art_bounds": {
+        "chat1": [
+          0,
+          860,
+          437,
+          1052
+        ],
+        "chat2": [
+          439,
+          860,
+          876,
+          1052
+        ],
+        "action": [
+          878,
+          860,
+          1287,
+          1052
+        ],
+        "minimap": [
+          1289,
+          860,
+          1481,
+          1052
+        ],
+        "chat3": [
+          1483,
+          860,
+          1920,
+          1052
+        ]
+      },
+      "thickness_px": 14,
+      "chat_top_band_y": 850,
+      "native_chat_alpha": 241,
+      "requested_chat_alpha": 241,
+      "surround_outward_px": 8,
+      "navy_rgb_exposure": [
+        1,
+        1,
+        1
+      ],
+      "divider_source_x": 542,
+      "glass_parts": [
+        "pane_backing",
+        "pane_backing_aux"
+      ],
+      "navy_crop": [
+        687,
+        422,
+        815,
+        550
+      ],
+      "surround_outer": [
+        47,
+        788,
+        1873,
+        864
+      ],
+      "textInset": 10
+    },
+    "method": "Original casting and unmodified navy RGB cut into shipped Parts and Ornaments",
+    "proposals": [],
+    "native_ornament_placements": [
+      {
+        "anchor": "end_left",
+        "position": [
+          0,
+          788
+        ],
+        "drawn": [
+          47,
+          72
+        ]
+      },
+      {
+        "anchor": "end_right",
+        "position": [
+          1873,
+          788
+        ],
+        "drawn": [
+          47,
+          72
+        ]
+      }
+    ],
+    "weapon": {
+      "name": "shalamayne",
+      "registration": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\Codex\\weapons\\registration.json",
+      "captured_files": {
+        "whole": {
+          "file": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\Codex\\weapons\\shalamayne-whole.png",
+          "sha256": "572ac75f93e952786e41384b4e891311c469f51e79979db506f1d08bd12b9e0d",
+          "size": [
+            680,
+            183
+          ]
+        },
+        "upper": {
+          "file": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\Codex\\weapons\\shalamayne-upper.png",
+          "sha256": "17690a44a6accac90e4961e2f83e83eabfd6286fa567ecfe229fe10d92b779da",
+          "size": [
+            680,
+            80
+          ]
+        },
+        "lower": {
+          "file": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\Codex\\weapons\\shalamayne-lower.png",
+          "sha256": "c6d280bd588ee615777b3a9a6bd34e64db0d6ddaa25def77103387ae8c2401b1",
+          "size": [
+            680,
+            103
+          ]
+        }
+      },
+      "source_record": {
+        "whole": "shalamayne-whole.png",
+        "grip_end": "shalamayne-grip-end.png",
+        "head_end": "shalamayne-head-end.png",
+        "upper": "shalamayne-upper.png",
+        "lower": "shalamayne-lower.png",
+        "source": "References/claude-appearance/81-weapon-refs/browser/shalamayne-bfa-model.jpg",
+        "source_sha256": "18cac552e3cf5838089973634a8260bc82483d0f3ae8e06767d93b963dddd723",
+        "crop_rect": [
+          60,
+          191,
+          740,
+          374
+        ],
+        "source_grip_cut_x": 189,
+        "cut_x": 129,
+        "source_grip_center_y": 271,
+        "cut_y": 80,
+        "split_axis": "longitudinal",
+        "source_usable_grip_endpoints": [
+          138,
+          241
+        ],
+        "grip_centerline": [
+          [
+            78,
+            80
+          ],
+          [
+            181,
+            80
+          ]
+        ],
+        "head_bounds": [
+          160,
+          0,
+          680,
+          183
+        ],
+        "foreground_source_rgb_mismatches": 0,
+        "rejoined_rgba_mismatches": 0,
+        "edge_softening_sigma_px": 0.48,
+        "sha256": {
+          "whole": "572ac75f93e952786e41384b4e891311c469f51e79979db506f1d08bd12b9e0d",
+          "grip_end": "d0732459b63bd92e3389a998b6d6dc61b5efd86737927587f4b440dfa7b464d3",
+          "head_end": "dc2ebd5e041d851f8562663013c7a44a6644e841d9a11213a21f657bf16fc2dd",
+          "upper": "17690a44a6accac90e4961e2f83e83eabfd6286fa567ecfe229fe10d92b779da",
+          "lower": "c6d280bd588ee615777b3a9a6bd34e64db0d6ddaa25def77103387ae8c2401b1"
+        },
+        "source_boxes": {
+          "grip_end": [
+            0,
+            0,
+            129,
+            183
+          ],
+          "head_end": [
+            129,
+            0,
+            680,
+            183
+          ],
+          "upper": [
+            0,
+            0,
+            680,
+            80
+          ],
+          "lower": [
+            0,
+            80,
+            680,
+            183
+          ]
+        },
+        "r301": {
+          "source": "shalamayne-whole.png",
+          "source_sha256": "572ac75f93e952786e41384b4e891311c469f51e79979db506f1d08bd12b9e0d",
+          "level_angle_degrees": -0.801582316409542,
+          "sampling": "bicubic, expand",
+          "cut_y": 80,
+          "split_axis": "longitudinal",
+          "used_by": "alliance",
+          "cutouts": {
+            "whole": {
+              "file": "shalamayne-r301-whole.png",
+              "sha256": "8a54c9bd8cffd5ec45337ee7b46d806c9eed113131eb073d9f705d2f5465391f",
+              "size": [
+                684,
+                193
+              ]
+            },
+            "upper": {
+              "file": "shalamayne-r301-upper.png",
+              "sha256": "e4cd20ac30288a8a14b35ff3451964bfc37c6b3c0d10328640b60d79a98cb8a8",
+              "size": [
+                684,
+                80
+              ]
+            },
+            "lower": {
+              "file": "shalamayne-r301-lower.png",
+              "sha256": "54b9102abc2685ee929b8f9d1ff92dd5f9fedce6981c4efa5a967df617f8afda",
+              "size": [
+                684,
+                113
+              ]
+            }
+          }
+        }
+      },
+      "split_axis": "longitudinal",
+      "cut_y": 80,
+      "complementary_source_boxes": {
+        "upper": [
+          0,
+          0,
+          680,
+          80
+        ],
+        "lower": [
+          0,
+          80,
+          680,
+          183
+        ]
+      },
+      "whole_crop_equality": true,
+      "generated_weapon": false,
+      "copies_per_half": {
+        "upper": 0,
+        "lower": 2
+      },
+      "reference": "complete UHD pommel-to-blade span",
+      "uhd_scale": 0.6144010068473724,
+      "uhd_span_px": 417,
+      "level_angle_degrees": -0.801582316409542,
+      "level_size": [
+        684,
+        193
+      ],
+      "level_grip_cut_y": 80,
+      "scale_sample_offset_y": -0.25,
+      "sampling": "bicubic rotation and isotropic bicubic scaling",
+      "registered_level_cutouts": {
+        "whole": {
+          "file": "shalamayne-r301-whole.png",
+          "sha256": "8a54c9bd8cffd5ec45337ee7b46d806c9eed113131eb073d9f705d2f5465391f"
+        },
+        "upper": {
+          "file": "shalamayne-r301-upper.png",
+          "sha256": "e4cd20ac30288a8a14b35ff3451964bfc37c6b3c0d10328640b60d79a98cb8a8"
+        },
+        "lower": {
+          "file": "shalamayne-r301-lower.png",
+          "sha256": "54b9102abc2685ee929b8f9d1ff92dd5f9fedce6981c4efa5a967df617f8afda"
+        }
+      },
+      "surround_outer_height": 76,
+      "native_placements": {
+        "left": {
+          "source_half": "lower",
+          "transform": "flip-top-bottom then mirror native pixels left-right",
+          "world_xy": [
+            -162,
+            815
+          ],
+          "native_half_size": [
+            210,
+            35
+          ],
+          "uniform_scale": 0.3072005034236862,
+          "scaled_alpha_bounds": [
+            0,
+            2,
+            209,
+            35
+          ],
+          "mount_xy": [
+            0,
+            788
+          ],
+          "cut_face": "bottom",
+          "cut_face_y": 850,
+          "full_alpha30_height": 32
+        },
+        "right": {
+          "source_half": "lower",
+          "transform": "flip-top-bottom",
+          "world_xy": [
+            1872,
+            815
+          ],
+          "native_half_size": [
+            210,
+            35
+          ],
+          "uniform_scale": 0.3072005034236862,
+          "scaled_alpha_bounds": [
+            1,
+            2,
+            210,
+            35
+          ],
+          "mount_xy": [
+            1873,
+            788
+          ],
+          "cut_face": "bottom",
+          "cut_face_y": 850,
+          "full_alpha30_height": 32
+        }
+      },
+      "straight_bottom_cut_faces": true,
+      "common_scale": 0.3072005034236862
+    },
+    "registration_name": "mounted_weapons"
+  },
+  {
+    "preset": "qhd",
+    "source": "References/codex-appearance/29-theme-decoration/faction-pilot/inputs/alliance/alliance-whole.png",
+    "source_sha256": "16caa59b2935adfa862a356a516cd1020516b6dde7bbba39d08d44808b971ee0",
+    "preserved_product_revision": "247b0ca8",
+    "chat_frame": {
+      "source": "References/codex-appearance/29-theme-decoration/faction-pilot/inputs/alliance/alliance-whole.png",
+      "swatches": {
+        "silver-body-swatch": [
+          1167,
+          271,
+          1466,
+          325
+        ],
+        "navy-marble-swatch": [
+          597,
+          407,
+          1031,
+          638
+        ],
+        "gold-rim-divider-corner": [
+          488,
+          325,
+          610,
+          434
+        ],
+        "body-outer-corner": [
+          0,
+          312,
+          162,
+          447
+        ]
+      },
+      "source_rgba_sha256": "5a3a433a9d3e7ed3a0b528a5a11bb06e772343368a987f4bc43345152545b4ff",
+      "pane_art_bounds": {
+        "chat1": [
+          0,
+          1186,
+          618,
+          1410
+        ],
+        "chat2": [
+          620,
+          1186,
+          1238,
+          1410
+        ],
+        "action": [
+          1240,
+          1186,
+          1714,
+          1410
+        ],
+        "minimap": [
+          1716,
+          1186,
+          1940,
+          1410
+        ],
+        "chat3": [
+          1942,
+          1186,
+          2560,
+          1410
+        ]
+      },
+      "thickness_px": 19,
+      "chat_top_band_y": 1174,
+      "native_chat_alpha": 241,
+      "requested_chat_alpha": 241,
+      "surround_outward_px": 11,
+      "navy_rgb_exposure": [
+        1,
+        1,
+        1
+      ],
+      "divider_source_x": 542,
+      "glass_parts": [
+        "pane_backing",
+        "pane_backing_aux"
+      ],
+      "navy_crop": [
+        687,
+        422,
+        815,
+        550
+      ],
+      "surround_outer": [
+        218,
+        1099,
+        2342,
+        1193
+      ],
+      "textInset": 14
+    },
+    "method": "Original casting and unmodified navy RGB cut into shipped Parts and Ornaments",
+    "proposals": [
+      {
+        "file": "qhd-proposal-join-left.png",
+        "side": "left",
+        "x": 214,
+        "y": 1099,
+        "width": 4,
+        "height": 87
+      },
+      {
+        "file": "qhd-proposal-join-right.png",
+        "side": "right",
+        "x": 2342,
+        "y": 1099,
+        "width": 4,
+        "height": 87
+      }
+    ],
+    "native_ornament_placements": [
+      {
+        "anchor": "end_left",
+        "position": [
+          0,
+          1099
+        ],
+        "drawn": [
+          214,
+          87
+        ]
+      },
+      {
+        "anchor": "end_right",
+        "position": [
+          2346,
+          1099
+        ],
+        "drawn": [
+          214,
+          87
+        ]
+      }
+    ],
+    "weapon": {
+      "name": "shalamayne",
+      "registration": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\Codex\\weapons\\registration.json",
+      "captured_files": {
+        "whole": {
+          "file": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\Codex\\weapons\\shalamayne-whole.png",
+          "sha256": "572ac75f93e952786e41384b4e891311c469f51e79979db506f1d08bd12b9e0d",
+          "size": [
+            680,
+            183
+          ]
+        },
+        "upper": {
+          "file": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\Codex\\weapons\\shalamayne-upper.png",
+          "sha256": "17690a44a6accac90e4961e2f83e83eabfd6286fa567ecfe229fe10d92b779da",
+          "size": [
+            680,
+            80
+          ]
+        },
+        "lower": {
+          "file": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\Codex\\weapons\\shalamayne-lower.png",
+          "sha256": "c6d280bd588ee615777b3a9a6bd34e64db0d6ddaa25def77103387ae8c2401b1",
+          "size": [
+            680,
+            103
+          ]
+        }
+      },
+      "source_record": {
+        "whole": "shalamayne-whole.png",
+        "grip_end": "shalamayne-grip-end.png",
+        "head_end": "shalamayne-head-end.png",
+        "upper": "shalamayne-upper.png",
+        "lower": "shalamayne-lower.png",
+        "source": "References/claude-appearance/81-weapon-refs/browser/shalamayne-bfa-model.jpg",
+        "source_sha256": "18cac552e3cf5838089973634a8260bc82483d0f3ae8e06767d93b963dddd723",
+        "crop_rect": [
+          60,
+          191,
+          740,
+          374
+        ],
+        "source_grip_cut_x": 189,
+        "cut_x": 129,
+        "source_grip_center_y": 271,
+        "cut_y": 80,
+        "split_axis": "longitudinal",
+        "source_usable_grip_endpoints": [
+          138,
+          241
+        ],
+        "grip_centerline": [
+          [
+            78,
+            80
+          ],
+          [
+            181,
+            80
+          ]
+        ],
+        "head_bounds": [
+          160,
+          0,
+          680,
+          183
+        ],
+        "foreground_source_rgb_mismatches": 0,
+        "rejoined_rgba_mismatches": 0,
+        "edge_softening_sigma_px": 0.48,
+        "sha256": {
+          "whole": "572ac75f93e952786e41384b4e891311c469f51e79979db506f1d08bd12b9e0d",
+          "grip_end": "d0732459b63bd92e3389a998b6d6dc61b5efd86737927587f4b440dfa7b464d3",
+          "head_end": "dc2ebd5e041d851f8562663013c7a44a6644e841d9a11213a21f657bf16fc2dd",
+          "upper": "17690a44a6accac90e4961e2f83e83eabfd6286fa567ecfe229fe10d92b779da",
+          "lower": "c6d280bd588ee615777b3a9a6bd34e64db0d6ddaa25def77103387ae8c2401b1"
+        },
+        "source_boxes": {
+          "grip_end": [
+            0,
+            0,
+            129,
+            183
+          ],
+          "head_end": [
+            129,
+            0,
+            680,
+            183
+          ],
+          "upper": [
+            0,
+            0,
+            680,
+            80
+          ],
+          "lower": [
+            0,
+            80,
+            680,
+            183
+          ]
+        },
+        "r301": {
+          "source": "shalamayne-whole.png",
+          "source_sha256": "572ac75f93e952786e41384b4e891311c469f51e79979db506f1d08bd12b9e0d",
+          "level_angle_degrees": -0.801582316409542,
+          "sampling": "bicubic, expand",
+          "cut_y": 80,
+          "split_axis": "longitudinal",
+          "used_by": "alliance",
+          "cutouts": {
+            "whole": {
+              "file": "shalamayne-r301-whole.png",
+              "sha256": "8a54c9bd8cffd5ec45337ee7b46d806c9eed113131eb073d9f705d2f5465391f",
+              "size": [
+                684,
+                193
+              ]
+            },
+            "upper": {
+              "file": "shalamayne-r301-upper.png",
+              "sha256": "e4cd20ac30288a8a14b35ff3451964bfc37c6b3c0d10328640b60d79a98cb8a8",
+              "size": [
+                684,
+                80
+              ]
+            },
+            "lower": {
+              "file": "shalamayne-r301-lower.png",
+              "sha256": "54b9102abc2685ee929b8f9d1ff92dd5f9fedce6981c4efa5a967df617f8afda",
+              "size": [
+                684,
+                113
+              ]
+            }
+          }
+        }
+      },
+      "split_axis": "longitudinal",
+      "cut_y": 80,
+      "complementary_source_boxes": {
+        "upper": [
+          0,
+          0,
+          680,
+          80
+        ],
+        "lower": [
+          0,
+          80,
+          680,
+          183
+        ]
+      },
+      "whole_crop_equality": true,
+      "generated_weapon": false,
+      "copies_per_half": {
+        "upper": 0,
+        "lower": 2
+      },
+      "reference": "complete UHD pommel-to-blade span",
+      "uhd_scale": 0.6144010068473724,
+      "uhd_span_px": 417,
+      "level_angle_degrees": -0.801582316409542,
+      "level_size": [
+        684,
+        193
+      ],
+      "level_grip_cut_y": 80,
+      "scale_sample_offset_y": -0.25,
+      "sampling": "bicubic rotation and isotropic bicubic scaling",
+      "registered_level_cutouts": {
+        "whole": {
+          "file": "shalamayne-r301-whole.png",
+          "sha256": "8a54c9bd8cffd5ec45337ee7b46d806c9eed113131eb073d9f705d2f5465391f"
+        },
+        "upper": {
+          "file": "shalamayne-r301-upper.png",
+          "sha256": "e4cd20ac30288a8a14b35ff3451964bfc37c6b3c0d10328640b60d79a98cb8a8"
+        },
+        "lower": {
+          "file": "shalamayne-r301-lower.png",
+          "sha256": "54b9102abc2685ee929b8f9d1ff92dd5f9fedce6981c4efa5a967df617f8afda"
+        }
+      },
+      "surround_outer_height": 94,
+      "native_placements": {
+        "left": {
+          "source_half": "lower",
+          "transform": "flip-top-bottom then mirror native pixels left-right",
+          "world_xy": [
+            -59,
+            1128
+          ],
+          "native_half_size": [
+            280,
+            46
+          ],
+          "uniform_scale": 0.4096006712315816,
+          "scaled_alpha_bounds": [
+            1,
+            3,
+            279,
+            46
+          ],
+          "mount_xy": [
+            0,
+            1099
+          ],
+          "cut_face": "bottom",
+          "cut_face_y": 1174,
+          "full_alpha30_height": 42
+        },
+        "right": {
+          "source_half": "lower",
+          "transform": "flip-top-bottom",
+          "world_xy": [
+            2339,
+            1128
+          ],
+          "native_half_size": [
+            280,
+            46
+          ],
+          "uniform_scale": 0.4096006712315816,
+          "scaled_alpha_bounds": [
+            1,
+            3,
+            279,
+            46
+          ],
+          "mount_xy": [
+            2342,
+            1099
+          ],
+          "cut_face": "bottom",
+          "cut_face_y": 1174,
+          "full_alpha30_height": 42
+        }
+      },
+      "straight_bottom_cut_faces": true,
+      "common_scale": 0.4096006712315816
+    },
+    "registration_name": "mounted_weapons"
+  },
+  {
+    "preset": "uhd",
+    "source": "References/codex-appearance/29-theme-decoration/faction-pilot/inputs/alliance/alliance-whole.png",
+    "source_sha256": "16caa59b2935adfa862a356a516cd1020516b6dde7bbba39d08d44808b971ee0",
+    "preserved_product_revision": "247b0ca8",
+    "chat_frame": {
+      "source": "References/codex-appearance/29-theme-decoration/faction-pilot/inputs/alliance/alliance-whole.png",
+      "swatches": {
+        "silver-body-swatch": [
+          1167,
+          271,
+          1466,
+          325
+        ],
+        "navy-marble-swatch": [
+          597,
+          407,
+          1031,
+          638
+        ],
+        "gold-rim-divider-corner": [
+          488,
+          325,
+          610,
+          434
+        ],
+        "body-outer-corner": [
+          0,
+          312,
+          162,
+          447
+        ]
+      },
+      "source_rgba_sha256": "5a3a433a9d3e7ed3a0b528a5a11bb06e772343368a987f4bc43345152545b4ff",
+      "pane_art_bounds": {
+        "chat1": [
+          0,
+          1820,
+          953,
+          2124
+        ],
+        "chat2": [
+          955,
+          1820,
+          1908,
+          2124
+        ],
+        "action": [
+          1910,
+          1820,
+          2579,
+          2124
+        ],
+        "minimap": [
+          2581,
+          1820,
+          2885,
+          2124
+        ],
+        "chat3": [
+          2887,
+          1820,
+          3840,
+          2124
+        ]
+      },
+      "thickness_px": 28,
+      "chat_top_band_y": 1804,
+      "native_chat_alpha": 241,
+      "requested_chat_alpha": 241,
+      "surround_outward_px": 16,
+      "navy_rgb_exposure": [
+        1,
+        1,
+        1
+      ],
+      "divider_source_x": 542,
+      "glass_parts": [
+        "pane_backing",
+        "pane_backing_aux"
+      ],
+      "navy_crop": [
+        687,
+        422,
+        815,
+        550
+      ],
+      "surround_outer": [
+        417,
+        1696,
+        3423,
+        1832
+      ],
+      "textInset": 20
+    },
+    "method": "Original casting and unmodified navy RGB cut into shipped Parts and Ornaments",
+    "proposals": [
+      {
+        "file": "uhd-proposal-join-left.png",
+        "side": "left",
+        "x": 320,
+        "y": 1696,
+        "width": 97,
+        "height": 124
+      },
+      {
+        "file": "uhd-proposal-join-right.png",
+        "side": "right",
+        "x": 3423,
+        "y": 1696,
+        "width": 97,
+        "height": 124
+      }
+    ],
+    "native_ornament_placements": [
+      {
+        "anchor": "end_left",
+        "position": [
+          0,
+          1696
+        ],
+        "drawn": [
+          320,
+          124
+        ]
+      },
+      {
+        "anchor": "end_right",
+        "position": [
+          3520,
+          1696
+        ],
+        "drawn": [
+          320,
+          124
+        ]
+      }
+    ],
+    "weapon": {
+      "name": "shalamayne",
+      "registration": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\Codex\\weapons\\registration.json",
+      "captured_files": {
+        "whole": {
+          "file": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\Codex\\weapons\\shalamayne-whole.png",
+          "sha256": "572ac75f93e952786e41384b4e891311c469f51e79979db506f1d08bd12b9e0d",
+          "size": [
+            680,
+            183
+          ]
+        },
+        "upper": {
+          "file": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\Codex\\weapons\\shalamayne-upper.png",
+          "sha256": "17690a44a6accac90e4961e2f83e83eabfd6286fa567ecfe229fe10d92b779da",
+          "size": [
+            680,
+            80
+          ]
+        },
+        "lower": {
+          "file": "D:\\Projects\\Project_WF\\_local_only\\rf27\\References\\codex-appearance\\29-theme-decoration\\Codex\\weapons\\shalamayne-lower.png",
+          "sha256": "c6d280bd588ee615777b3a9a6bd34e64db0d6ddaa25def77103387ae8c2401b1",
+          "size": [
+            680,
+            103
+          ]
+        }
+      },
+      "source_record": {
+        "whole": "shalamayne-whole.png",
+        "grip_end": "shalamayne-grip-end.png",
+        "head_end": "shalamayne-head-end.png",
+        "upper": "shalamayne-upper.png",
+        "lower": "shalamayne-lower.png",
+        "source": "References/claude-appearance/81-weapon-refs/browser/shalamayne-bfa-model.jpg",
+        "source_sha256": "18cac552e3cf5838089973634a8260bc82483d0f3ae8e06767d93b963dddd723",
+        "crop_rect": [
+          60,
+          191,
+          740,
+          374
+        ],
+        "source_grip_cut_x": 189,
+        "cut_x": 129,
+        "source_grip_center_y": 271,
+        "cut_y": 80,
+        "split_axis": "longitudinal",
+        "source_usable_grip_endpoints": [
+          138,
+          241
+        ],
+        "grip_centerline": [
+          [
+            78,
+            80
+          ],
+          [
+            181,
+            80
+          ]
+        ],
+        "head_bounds": [
+          160,
+          0,
+          680,
+          183
+        ],
+        "foreground_source_rgb_mismatches": 0,
+        "rejoined_rgba_mismatches": 0,
+        "edge_softening_sigma_px": 0.48,
+        "sha256": {
+          "whole": "572ac75f93e952786e41384b4e891311c469f51e79979db506f1d08bd12b9e0d",
+          "grip_end": "d0732459b63bd92e3389a998b6d6dc61b5efd86737927587f4b440dfa7b464d3",
+          "head_end": "dc2ebd5e041d851f8562663013c7a44a6644e841d9a11213a21f657bf16fc2dd",
+          "upper": "17690a44a6accac90e4961e2f83e83eabfd6286fa567ecfe229fe10d92b779da",
+          "lower": "c6d280bd588ee615777b3a9a6bd34e64db0d6ddaa25def77103387ae8c2401b1"
+        },
+        "source_boxes": {
+          "grip_end": [
+            0,
+            0,
+            129,
+            183
+          ],
+          "head_end": [
+            129,
+            0,
+            680,
+            183
+          ],
+          "upper": [
+            0,
+            0,
+            680,
+            80
+          ],
+          "lower": [
+            0,
+            80,
+            680,
+            183
+          ]
+        },
+        "r301": {
+          "source": "shalamayne-whole.png",
+          "source_sha256": "572ac75f93e952786e41384b4e891311c469f51e79979db506f1d08bd12b9e0d",
+          "level_angle_degrees": -0.801582316409542,
+          "sampling": "bicubic, expand",
+          "cut_y": 80,
+          "split_axis": "longitudinal",
+          "used_by": "alliance",
+          "cutouts": {
+            "whole": {
+              "file": "shalamayne-r301-whole.png",
+              "sha256": "8a54c9bd8cffd5ec45337ee7b46d806c9eed113131eb073d9f705d2f5465391f",
+              "size": [
+                684,
+                193
+              ]
+            },
+            "upper": {
+              "file": "shalamayne-r301-upper.png",
+              "sha256": "e4cd20ac30288a8a14b35ff3451964bfc37c6b3c0d10328640b60d79a98cb8a8",
+              "size": [
+                684,
+                80
+              ]
+            },
+            "lower": {
+              "file": "shalamayne-r301-lower.png",
+              "sha256": "54b9102abc2685ee929b8f9d1ff92dd5f9fedce6981c4efa5a967df617f8afda",
+              "size": [
+                684,
+                113
+              ]
+            }
+          }
+        }
+      },
+      "split_axis": "longitudinal",
+      "cut_y": 80,
+      "complementary_source_boxes": {
+        "upper": [
+          0,
+          0,
+          680,
+          80
+        ],
+        "lower": [
+          0,
+          80,
+          680,
+          183
+        ]
+      },
+      "whole_crop_equality": true,
+      "generated_weapon": false,
+      "copies_per_half": {
+        "upper": 0,
+        "lower": 2
+      },
+      "reference": "complete UHD pommel-to-blade span",
+      "uhd_scale": 0.6144010068473724,
+      "uhd_span_px": 417,
+      "level_angle_degrees": -0.801582316409542,
+      "level_size": [
+        684,
+        193
+      ],
+      "level_grip_cut_y": 80,
+      "scale_sample_offset_y": -0.25,
+      "sampling": "bicubic rotation and isotropic bicubic scaling",
+      "registered_level_cutouts": {
+        "whole": {
+          "file": "shalamayne-r301-whole.png",
+          "sha256": "8a54c9bd8cffd5ec45337ee7b46d806c9eed113131eb073d9f705d2f5465391f"
+        },
+        "upper": {
+          "file": "shalamayne-r301-upper.png",
+          "sha256": "e4cd20ac30288a8a14b35ff3451964bfc37c6b3c0d10328640b60d79a98cb8a8"
+        },
+        "lower": {
+          "file": "shalamayne-r301-lower.png",
+          "sha256": "54b9102abc2685ee929b8f9d1ff92dd5f9fedce6981c4efa5a967df617f8afda"
+        }
+      },
+      "surround_outer_height": 136,
+      "native_placements": {
+        "left": {
+          "source_half": "lower",
+          "transform": "flip-top-bottom then mirror native pixels left-right",
+          "world_xy": [
+            -1,
+            1735
+          ],
+          "native_half_size": [
+            420,
+            69
+          ],
+          "uniform_scale": 0.6144010068473724,
+          "scaled_alpha_bounds": [
+            1,
+            5,
+            418,
+            69
+          ],
+          "mount_xy": [
+            0,
+            1696
+          ],
+          "cut_face": "bottom",
+          "cut_face_y": 1804,
+          "full_alpha30_height": 64
+        },
+        "right": {
+          "source_half": "lower",
+          "transform": "flip-top-bottom",
+          "world_xy": [
+            3421,
+            1735
+          ],
+          "native_half_size": [
+            420,
+            69
+          ],
+          "uniform_scale": 0.6144010068473724,
+          "scaled_alpha_bounds": [
+            2,
+            5,
+            419,
+            69
+          ],
+          "mount_xy": [
+            3423,
+            1696
+          ],
+          "cut_face": "bottom",
+          "cut_face_y": 1804,
+          "full_alpha30_height": 64
+        }
+      },
+      "straight_bottom_cut_faces": true,
+      "common_scale": 0.6144010068473724
+    },
+    "registration_name": "mounted_weapons"
+  }
+]

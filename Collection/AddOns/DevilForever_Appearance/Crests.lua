@@ -10,8 +10,9 @@ DevilForever_ChatCrests = {
   nightelf = {family = "alliance", texture = media .. "nightelf.tga", composition = themes .. "nightelf\\Composition\\", petEdge = themes .. "nightelf\\PetEdge.tga"},
   orc = {family = "horde", texture = media .. "orc.tga", composition = themes .. "orc\\Composition\\", petEdge = themes .. "orc\\PetEdge.tga"},
   tauren = {family = "horde", texture = media .. "tauren.tga", composition = themes .. "tauren\\Composition\\", petEdge = themes .. "tauren\\PetEdge.tga"},
-  troll = {family = "horde", texture = media .. "troll.tga", composition = themes .. "troll\\Composition\\", petEdge = themes .. "troll\\PetEdge.tga"},
   undead = {family = "horde", texture = media .. "undead.tga", composition = themes .. "undead\\Composition\\", petEdge = themes .. "undead\\PetEdge.tga"},
   skyborne = {family = "alliance", texture = media .. "skyborne.tga", composition = themes .. "skyborne\\Composition\\", petEdge = themes .. "skyborne\\PetEdge.tga"},
   ["skyborne-horde"] = {family = "horde", texture = media .. "skyborne.tga", composition = themes .. "skyborne-horde\\Composition\\", petEdge = themes .. "skyborne-horde\\PetEdge.tga"},
+  -- devil variant: no crest; the devil surfaces and pet edge.
+  devil2 = {family = "devil", composition = themes .. "devil\\Composition\\", petEdge = themes .. "devil\\PetEdge.tga"},
 }

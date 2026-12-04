@@ -1,0 +1,34 @@
+{
+  "inputs": {
+    "count": 90,
+    "mismatches": []
+  },
+  "outputs": {
+    "count": 17,
+    "mismatches": []
+  },
+  "comparisons": {
+    "count": 6,
+    "mismatches": []
+  },
+  "time": "2026-12-04T12:32:46+09:00",
+  "checks": {
+    "total": 607,
+    "failed": 0
+  },
+  "visual_review": [
+    "fhd-ring-before-after-1x.png",
+    "qhd-ring-before-after-1x.png",
+    "uhd-ring-before-after-1x.png",
+    "baseline uhd-raised-step-1x.png"
+  ],
+  "source_review": [
+    "baseline alliance_redraw_verify.py 1-325 and full current diff",
+    "Composition.lua 1-864",
+    "shipped_ornament_samples.py 1-290",
+    "ornament_page_checks.py 1-138",
+    "A work_log 1-86",
+    "repair.py 1-56",
+    "finalize.py 1-39"
+  ]
+}

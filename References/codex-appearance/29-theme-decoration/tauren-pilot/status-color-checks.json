@@ -1,0 +1,74 @@
+{
+  "status": "approved with the Tauren theme on 2026-11-27",
+  "baseline": "aca43980",
+  "method": "parent proof.py full source cell; broad material cylinder-light correction; continuous rail/body UV; one final native reduction",
+  "source_cell_size": [
+    175,
+    230
+  ],
+  "source_cell_fraction": [
+    0.207,
+    0.748,
+    0.793,
+    0.857
+  ],
+  "master_file": "uhd-status-paint-master.png",
+  "master_size": [
+    2048,
+    224
+  ],
+  "master_sha256": "d61a4e9fc789c0d5d52bef5b5112bf11788c424748707ed26b7035a3f8ec8d4f",
+  "master_reduction_to_packed_tga_rgb_diff": 0,
+  "compared_tgas": 126,
+  "changed_tauren_status_tgas": [
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/fhd/deck_cap_left.tga",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/fhd/deck_cap_right.tga",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/fhd/deck_fill.tga",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/fhd/deck_joint.tga",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/qhd/deck_cap_left.tga",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/qhd/deck_cap_right.tga",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/qhd/deck_fill.tga",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/qhd/deck_joint.tga",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/uhd/deck_cap_left.tga",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/uhd/deck_cap_right.tga",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/uhd/deck_fill.tga",
+    "Collection/AddOns/DevilForever_Appearance/Themes/tauren/Parts/uhd/deck_joint.tga"
+  ],
+  "outside_status_rgba_diff": 0,
+  "orc_byte_identical": 57,
+  "fill_cap_status_alpha": 255,
+  "joint_duplicate_status_alpha": 0,
+  "source_lua_orc_generator_git_diff": 0,
+  "runs": [
+    {
+      "preset": "fhd",
+      "screen_width": 1920,
+      "full_width_tile_rgb_diff": 0,
+      "black_white_background_rgb_diff": 0,
+      "outside_status_render_rgb_diff": 0,
+      "status_luma_min": 46.92,
+      "status_luma_max": 175.936,
+      "status_luma_spread_observation_only": 129.016
+    },
+    {
+      "preset": "qhd",
+      "screen_width": 2560,
+      "full_width_tile_rgb_diff": 0,
+      "black_white_background_rgb_diff": 0,
+      "outside_status_render_rgb_diff": 0,
+      "status_luma_min": 43.539,
+      "status_luma_max": 175.936,
+      "status_luma_spread_observation_only": 132.397
+    },
+    {
+      "preset": "uhd",
+      "screen_width": 3840,
+      "full_width_tile_rgb_diff": 0,
+      "black_white_background_rgb_diff": 0,
+      "outside_status_render_rgb_diff": 0,
+      "status_luma_min": 39.571,
+      "status_luma_max": 188.996,
+      "status_luma_spread_observation_only": 149.425
+    }
+  ]
+}

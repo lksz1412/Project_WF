@@ -1,0 +1,312 @@
+{
+  "request": "R35",
+  "historical_evidence_only": true,
+  "baseline_revision": "3805adf0476e39163fd93afe1f9ea8a4a92ef688",
+  "approved_references": {
+    "orc": "aca43980",
+    "tauren": "2c1e73df"
+  },
+  "compared_products": 54,
+  "changed_products": [
+    "Themes/devil/Parts/fhd/deck_cap_left.tga",
+    "Themes/devil/Parts/fhd/deck_cap_right.tga",
+    "Themes/devil/Parts/fhd/deck_fill.tga",
+    "Themes/devil/Parts/qhd/deck_cap_left.tga",
+    "Themes/devil/Parts/qhd/deck_cap_right.tga",
+    "Themes/devil/Parts/qhd/deck_fill.tga",
+    "Themes/devil/Parts/uhd/deck_cap_left.tga",
+    "Themes/devil/Parts/uhd/deck_cap_right.tga",
+    "Themes/devil/Parts/uhd/deck_fill.tga"
+  ],
+  "unchanged_products": 45,
+  "total_RGB_changed_pixels": 0,
+  "alpha_difference_outside_exact_status": 0,
+  "deck_joint_byte_identical": [
+    true,
+    true,
+    true
+  ],
+  "old_translucent_parts_rejected": 9,
+  "changed_parts": [
+    {
+      "file": "Themes/devil/Parts/fhd/deck_cap_left.tga",
+      "status_rows": [
+        192,
+        214
+      ],
+      "valid_width": 48,
+      "old_nonopaque": 1008,
+      "new_nonopaque": 0,
+      "alpha_changed_pixels": 1008,
+      "RGB_changed_pixels": 0,
+      "last_row_RGBA_unchanged": true,
+      "exact_9313_mask_with_status_override": true
+    },
+    {
+      "file": "Themes/devil/Parts/fhd/deck_cap_right.tga",
+      "status_rows": [
+        192,
+        214
+      ],
+      "valid_width": 48,
+      "old_nonopaque": 1008,
+      "new_nonopaque": 0,
+      "alpha_changed_pixels": 1008,
+      "RGB_changed_pixels": 0,
+      "last_row_RGBA_unchanged": true,
+      "exact_9313_mask_with_status_override": true
+    },
+    {
+      "file": "Themes/devil/Parts/fhd/deck_fill.tga",
+      "status_rows": [
+        192,
+        214
+      ],
+      "valid_width": 256,
+      "old_nonopaque": 5376,
+      "new_nonopaque": 0,
+      "alpha_changed_pixels": 5376,
+      "RGB_changed_pixels": 0,
+      "last_row_RGBA_unchanged": true,
+      "exact_9313_mask_with_status_override": true
+    },
+    {
+      "file": "Themes/devil/Parts/qhd/deck_cap_left.tga",
+      "status_rows": [
+        224,
+        248
+      ],
+      "valid_width": 64,
+      "old_nonopaque": 1472,
+      "new_nonopaque": 0,
+      "alpha_changed_pixels": 1472,
+      "RGB_changed_pixels": 0,
+      "last_row_RGBA_unchanged": true,
+      "exact_9313_mask_with_status_override": true
+    },
+    {
+      "file": "Themes/devil/Parts/qhd/deck_cap_right.tga",
+      "status_rows": [
+        224,
+        248
+      ],
+      "valid_width": 64,
+      "old_nonopaque": 1472,
+      "new_nonopaque": 0,
+      "alpha_changed_pixels": 1472,
+      "RGB_changed_pixels": 0,
+      "last_row_RGBA_unchanged": true,
+      "exact_9313_mask_with_status_override": true
+    },
+    {
+      "file": "Themes/devil/Parts/qhd/deck_fill.tga",
+      "status_rows": [
+        224,
+        248
+      ],
+      "valid_width": 256,
+      "old_nonopaque": 5888,
+      "new_nonopaque": 0,
+      "alpha_changed_pixels": 5888,
+      "RGB_changed_pixels": 0,
+      "last_row_RGBA_unchanged": true,
+      "exact_9313_mask_with_status_override": true
+    },
+    {
+      "file": "Themes/devil/Parts/uhd/deck_cap_left.tga",
+      "status_rows": [
+        304,
+        332
+      ],
+      "valid_width": 96,
+      "old_nonopaque": 2592,
+      "new_nonopaque": 0,
+      "alpha_changed_pixels": 2592,
+      "RGB_changed_pixels": 0,
+      "last_row_RGBA_unchanged": true,
+      "exact_9313_mask_with_status_override": true
+    },
+    {
+      "file": "Themes/devil/Parts/uhd/deck_cap_right.tga",
+      "status_rows": [
+        304,
+        332
+      ],
+      "valid_width": 96,
+      "old_nonopaque": 2592,
+      "new_nonopaque": 0,
+      "alpha_changed_pixels": 2592,
+      "RGB_changed_pixels": 0,
+      "last_row_RGBA_unchanged": true,
+      "exact_9313_mask_with_status_override": true
+    },
+    {
+      "file": "Themes/devil/Parts/uhd/deck_fill.tga",
+      "status_rows": [
+        304,
+        332
+      ],
+      "valid_width": 256,
+      "old_nonopaque": 6912,
+      "new_nonopaque": 0,
+      "alpha_changed_pixels": 6912,
+      "RGB_changed_pixels": 0,
+      "last_row_RGBA_unchanged": true,
+      "exact_9313_mask_with_status_override": true
+    }
+  ],
+  "actual_Lua_status": [
+    {
+      "preset": "fhd",
+      "status_box": [
+        0,
+        1052,
+        1920,
+        1074
+      ],
+      "status_pixels": 42240,
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "black_white_RGB_difference": 0,
+      "chats": [
+        {
+          "panel": "chat1",
+          "rgba": [
+            [
+              17,
+              19,
+              20,
+              92
+            ]
+          ]
+        },
+        {
+          "panel": "chat2",
+          "rgba": [
+            [
+              17,
+              19,
+              20,
+              92
+            ]
+          ]
+        },
+        {
+          "panel": "chat3",
+          "rgba": [
+            [
+              17,
+              19,
+              20,
+              92
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "preset": "qhd",
+      "status_box": [
+        0,
+        1410,
+        2560,
+        1434
+      ],
+      "status_pixels": 61440,
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "black_white_RGB_difference": 0,
+      "chats": [
+        {
+          "panel": "chat1",
+          "rgba": [
+            [
+              17,
+              19,
+              20,
+              92
+            ]
+          ]
+        },
+        {
+          "panel": "chat2",
+          "rgba": [
+            [
+              17,
+              19,
+              20,
+              92
+            ]
+          ]
+        },
+        {
+          "panel": "chat3",
+          "rgba": [
+            [
+              17,
+              19,
+              20,
+              92
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "preset": "uhd",
+      "status_box": [
+        0,
+        2124,
+        3840,
+        2152
+      ],
+      "status_pixels": 107520,
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "black_white_RGB_difference": 0,
+      "chats": [
+        {
+          "panel": "chat1",
+          "rgba": [
+            [
+              17,
+              19,
+              20,
+              92
+            ]
+          ]
+        },
+        {
+          "panel": "chat2",
+          "rgba": [
+            [
+              17,
+              19,
+              20,
+              92
+            ]
+          ]
+        },
+        {
+          "panel": "chat3",
+          "rgba": [
+            [
+              17,
+              19,
+              20,
+              92
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "preserved_R33_R34_sha256": {
+    "chat-tint-diff.json": "893597cb74d229169206e1bc1dec12721434e530979f89643756f6e188f5ad2a",
+    "fhd-chat-tint-compare.png": "8bc39fcf6dd50ff502a3eb75e17cb5c8e9ae847fbac69074264e44aec07f790d",
+    "chat-black-diff.json": "52388ad30b068a0fb54c67275308c00e8f2749f7df25bf1217dae4ab334db6f2",
+    "fhd-chat-black-reference.png": "40f57e8899c63970751c8306dfabc37f23383fc7aceb920ecaecd2d107fc5104"
+  },
+  "shared_registration_byte_identical": true,
+  "game_observed": false
+}

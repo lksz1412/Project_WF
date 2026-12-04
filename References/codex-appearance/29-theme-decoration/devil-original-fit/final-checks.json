@@ -1,0 +1,91 @@
+{
+  "boundary_files": 971,
+  "outside_directory_hash_changes": [],
+  "source_saved_checks": {
+    "devil": {
+      "saved_RGBA_outside_edit_diff": 0,
+      "pixels_below_y230_changed": 0
+    },
+    "alliance": {
+      "saved_RGBA_outside_edit_diff": 0,
+      "pixels_below_y230_changed": 0
+    }
+  },
+  "native_saved_checks": [
+    {
+      "preset": "fhd",
+      "saved_flat_window_RGBA": [
+        27,
+        27,
+        30,
+        92
+      ],
+      "saved_button_RGBA_diff": 0,
+      "saved_aux_RGBA_diff_except_existing_rim": 0,
+      "curve_end_box_excess": 0,
+      "actual_join_checks": {},
+      "lower_housing_RGBA_diff": 0,
+      "connector_present": false,
+      "no_intermediate_column": null
+    },
+    {
+      "preset": "qhd",
+      "saved_flat_window_RGBA": [
+        27,
+        27,
+        30,
+        92
+      ],
+      "saved_button_RGBA_diff": 0,
+      "saved_aux_RGBA_diff_except_existing_rim": 0,
+      "curve_end_box_excess": 0,
+      "actual_join_checks": {
+        "left": {
+          "actual_adjacent_RGB_max": 5,
+          "actual_adjacent_RGB_mean": 1.7,
+          "continuous_source_composite_RGBA_diff": 0
+        },
+        "right": {
+          "actual_adjacent_RGB_max": 12,
+          "actual_adjacent_RGB_mean": 2.1667,
+          "continuous_source_composite_RGBA_diff": 0
+        }
+      },
+      "lower_housing_RGBA_diff": 0,
+      "connector_present": true,
+      "no_intermediate_column": true
+    },
+    {
+      "preset": "uhd",
+      "saved_flat_window_RGBA": [
+        27,
+        27,
+        30,
+        92
+      ],
+      "saved_button_RGBA_diff": 0,
+      "saved_aux_RGBA_diff_except_existing_rim": 0,
+      "curve_end_box_excess": 0,
+      "actual_join_checks": {
+        "left": {
+          "actual_adjacent_RGB_max": 7,
+          "actual_adjacent_RGB_mean": 1.619,
+          "continuous_source_composite_RGBA_diff": 0
+        },
+        "right": {
+          "actual_adjacent_RGB_max": 10,
+          "actual_adjacent_RGB_mean": 1.75,
+          "continuous_source_composite_RGBA_diff": 0
+        }
+      },
+      "lower_housing_RGBA_diff": 0,
+      "connector_present": true,
+      "no_intermediate_column": true
+    }
+  ],
+  "pet_PNG_hash_changes": 0,
+  "baseline_commit": "9ae0bb62b8114c43e4e5555f0bf089691b577f56",
+  "historical_untracked_files_not_gated": 48,
+  "index_dependency": false,
+  "lower_fixed_fixtures": 3
+}

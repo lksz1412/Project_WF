@@ -1,0 +1,474 @@
+{
+  "layout": "Current Composition:Apply and shipped OrnamentsData table; visible textures cropped at native UV",
+  "gameplay_capture_sha256": "06c06919c26519ff9ccee68ee8c6635923cb2077204f6c55624a96aba9e386d0",
+  "presets": {
+    "fhd": {
+      "screen": [
+        1920,
+        1080
+      ],
+      "crop_top": 736,
+      "actual_lua_pages": [
+        {
+          "file": "Themes/undead/Ornaments/fhd/end_left.tga",
+          "x": 0,
+          "y": 736,
+          "width": 55,
+          "height": 124,
+          "sublevel": 0,
+          "below": true
+        },
+        {
+          "file": "Themes/undead/Ornaments/fhd/end_right.tga",
+          "x": 1865,
+          "y": 736,
+          "width": 55,
+          "height": 124,
+          "sublevel": 0,
+          "below": true
+        },
+        {
+          "file": "Themes/undead/Ornaments/fhd/divider1_top.tga",
+          "x": 431,
+          "y": 860,
+          "width": 14,
+          "height": 18,
+          "sublevel": 0,
+          "below": true
+        },
+        {
+          "file": "Themes/undead/Ornaments/fhd/divider1_foot.tga",
+          "x": 420,
+          "y": 1040,
+          "width": 36,
+          "height": 12,
+          "sublevel": 0,
+          "below": true
+        },
+        {
+          "file": "Themes/undead/Ornaments/fhd/divider2_top.tga",
+          "x": 870,
+          "y": 860,
+          "width": 14,
+          "height": 18,
+          "sublevel": 0,
+          "below": true
+        },
+        {
+          "file": "Themes/undead/Ornaments/fhd/divider2_foot.tga",
+          "x": 859,
+          "y": 1040,
+          "width": 36,
+          "height": 12,
+          "sublevel": 0,
+          "below": true
+        },
+        {
+          "file": "Themes/undead/Ornaments/fhd/divider3_top.tga",
+          "x": 1281,
+          "y": 860,
+          "width": 14,
+          "height": 18,
+          "sublevel": 0,
+          "below": true
+        },
+        {
+          "file": "Themes/undead/Ornaments/fhd/divider3_foot.tga",
+          "x": 1270,
+          "y": 1040,
+          "width": 36,
+          "height": 12,
+          "sublevel": 0,
+          "below": true
+        },
+        {
+          "file": "Themes/undead/Ornaments/fhd/divider4_top.tga",
+          "x": 1475,
+          "y": 860,
+          "width": 14,
+          "height": 18,
+          "sublevel": 0,
+          "below": true
+        },
+        {
+          "file": "Themes/undead/Ornaments/fhd/divider4_foot.tga",
+          "x": 1464,
+          "y": 1040,
+          "width": 36,
+          "height": 12,
+          "sublevel": 0,
+          "below": true
+        }
+      ],
+      "crops": {
+        "corner-left-1x": [
+          0,
+          48,
+          127,
+          160
+        ],
+        "corner-right-1x": [
+          1793,
+          48,
+          1920,
+          160
+        ],
+        "divider1-1x": [
+          396,
+          114,
+          480,
+          338
+        ],
+        "divider2-1x": [
+          835,
+          114,
+          919,
+          338
+        ],
+        "divider3-1x": [
+          1246,
+          114,
+          1330,
+          338
+        ],
+        "divider4-1x": [
+          1440,
+          114,
+          1524,
+          338
+        ],
+        "divider-1x": [
+          396,
+          114,
+          480,
+          338
+        ]
+      },
+      "native_sample_rgb_sha256": "f62b4ec91b7b7894abf504ec61b62202c7b0d08edac425bda065c9c085cf5f5a"
+    },
+    "qhd": {
+      "screen": [
+        2560,
+        1440
+      ],
+      "crop_top": 1042,
+      "actual_lua_pages": [
+        {
+          "file": "Themes/undead/Ornaments/qhd/end_left.tga",
+          "x": 0,
+          "y": 1042,
+          "width": 214,
+          "height": 144,
+          "sublevel": 0,
+          "below": true
+        },
+        {
+          "file": "Themes/undead/Ornaments/qhd/end_right.tga",
+          "x": 2346,
+          "y": 1042,
+          "width": 214,
+          "height": 144,
+          "sublevel": 0,
+          "below": true
+        },
+        {
+          "file": "Themes/undead/Ornaments/qhd/divider1_top.tga",
+          "x": 610,
+          "y": 1186,
+          "width": 18,
+          "height": 24,
+          "sublevel": 0,
+          "below": true
+        },
+        {
+          "file": "Themes/undead/Ornaments/qhd/divider1_foot.tga",
+          "x": 595,
+          "y": 1394,
+          "width": 48,
+          "height": 16,
+          "sublevel": 0,
+          "below": true
+        },
+        {
+          "file": "Themes/undead/Ornaments/qhd/divider2_top.tga",
+          "x": 1230,
+          "y": 1186,
+          "width": 18,
+          "height": 24,
+          "sublevel": 0,
+          "below": true
+        },
+        {
+          "file": "Themes/undead/Ornaments/qhd/divider2_foot.tga",
+          "x": 1215,
+          "y": 1394,
+          "width": 48,
+          "height": 16,
+          "sublevel": 0,
+          "below": true
+        },
+        {
+          "file": "Themes/undead/Ornaments/qhd/divider3_top.tga",
+          "x": 1706,
+          "y": 1186,
+          "width": 18,
+          "height": 24,
+          "sublevel": 0,
+          "below": true
+        },
+        {
+          "file": "Themes/undead/Ornaments/qhd/divider3_foot.tga",
+          "x": 1691,
+          "y": 1394,
+          "width": 48,
+          "height": 16,
+          "sublevel": 0,
+          "below": true
+        },
+        {
+          "file": "Themes/undead/Ornaments/qhd/divider4_top.tga",
+          "x": 1932,
+          "y": 1186,
+          "width": 18,
+          "height": 24,
+          "sublevel": 0,
+          "below": true
+        },
+        {
+          "file": "Themes/undead/Ornaments/qhd/divider4_foot.tga",
+          "x": 1917,
+          "y": 1394,
+          "width": 48,
+          "height": 16,
+          "sublevel": 0,
+          "below": true
+        },
+        {
+          "file": "Themes/undead/Ornaments/qhd/join_left.tga",
+          "x": 214,
+          "y": 1042,
+          "width": 15,
+          "height": 144,
+          "sublevel": 0,
+          "below": true
+        },
+        {
+          "file": "Themes/undead/Ornaments/qhd/join_right.tga",
+          "x": 2331,
+          "y": 1042,
+          "width": 15,
+          "height": 144,
+          "sublevel": 0,
+          "below": true
+        }
+      ],
+      "crops": {
+        "corner-left-1x": [
+          0,
+          45,
+          325,
+          192
+        ],
+        "corner-right-1x": [
+          2235,
+          49,
+          2560,
+          192
+        ],
+        "divider1-1x": [
+          563,
+          132,
+          675,
+          392
+        ],
+        "divider2-1x": [
+          1183,
+          132,
+          1295,
+          392
+        ],
+        "divider3-1x": [
+          1659,
+          132,
+          1771,
+          392
+        ],
+        "divider4-1x": [
+          1885,
+          132,
+          1997,
+          392
+        ],
+        "divider-1x": [
+          563,
+          132,
+          675,
+          392
+        ]
+      },
+      "native_sample_rgb_sha256": "2ae15d58b805a9c8547fa7b1d6eb63e75b6c96e3da1dd6b392221581999f91ac"
+    },
+    "uhd": {
+      "screen": [
+        3840,
+        2160
+      ],
+      "crop_top": 1616,
+      "actual_lua_pages": [
+        {
+          "file": "Themes/undead/Ornaments/uhd/end_left.tga",
+          "x": 0,
+          "y": 1616,
+          "width": 320,
+          "height": 204,
+          "sublevel": 0,
+          "below": true
+        },
+        {
+          "file": "Themes/undead/Ornaments/uhd/end_right.tga",
+          "x": 3520,
+          "y": 1616,
+          "width": 320,
+          "height": 204,
+          "sublevel": 0,
+          "below": true
+        },
+        {
+          "file": "Themes/undead/Ornaments/uhd/divider1_top.tga",
+          "x": 941,
+          "y": 1820,
+          "width": 26,
+          "height": 36,
+          "sublevel": 0,
+          "below": true
+        },
+        {
+          "file": "Themes/undead/Ornaments/uhd/divider1_foot.tga",
+          "x": 918,
+          "y": 2100,
+          "width": 72,
+          "height": 24,
+          "sublevel": 0,
+          "below": true
+        },
+        {
+          "file": "Themes/undead/Ornaments/uhd/divider2_top.tga",
+          "x": 1896,
+          "y": 1820,
+          "width": 26,
+          "height": 36,
+          "sublevel": 0,
+          "below": true
+        },
+        {
+          "file": "Themes/undead/Ornaments/uhd/divider2_foot.tga",
+          "x": 1873,
+          "y": 2100,
+          "width": 72,
+          "height": 24,
+          "sublevel": 0,
+          "below": true
+        },
+        {
+          "file": "Themes/undead/Ornaments/uhd/divider3_top.tga",
+          "x": 2567,
+          "y": 1820,
+          "width": 26,
+          "height": 36,
+          "sublevel": 0,
+          "below": true
+        },
+        {
+          "file": "Themes/undead/Ornaments/uhd/divider3_foot.tga",
+          "x": 2544,
+          "y": 2100,
+          "width": 72,
+          "height": 24,
+          "sublevel": 0,
+          "below": true
+        },
+        {
+          "file": "Themes/undead/Ornaments/uhd/divider4_top.tga",
+          "x": 2873,
+          "y": 1820,
+          "width": 26,
+          "height": 36,
+          "sublevel": 0,
+          "below": true
+        },
+        {
+          "file": "Themes/undead/Ornaments/uhd/divider4_foot.tga",
+          "x": 2850,
+          "y": 2100,
+          "width": 72,
+          "height": 24,
+          "sublevel": 0,
+          "below": true
+        },
+        {
+          "file": "Themes/undead/Ornaments/uhd/join_left.tga",
+          "x": 320,
+          "y": 1616,
+          "width": 113,
+          "height": 204,
+          "sublevel": 0,
+          "below": true
+        },
+        {
+          "file": "Themes/undead/Ornaments/uhd/join_right.tga",
+          "x": 3407,
+          "y": 1616,
+          "width": 113,
+          "height": 204,
+          "sublevel": 0,
+          "below": true
+        }
+      ],
+      "crops": {
+        "corner-left-1x": [
+          0,
+          63,
+          577,
+          276
+        ],
+        "corner-right-1x": [
+          3263,
+          63,
+          3840,
+          276
+        ],
+        "divider1-1x": [
+          870,
+          188,
+          1038,
+          536
+        ],
+        "divider2-1x": [
+          1825,
+          188,
+          1993,
+          536
+        ],
+        "divider3-1x": [
+          2496,
+          188,
+          2664,
+          536
+        ],
+        "divider4-1x": [
+          2802,
+          188,
+          2970,
+          536
+        ],
+        "divider-1x": [
+          870,
+          188,
+          1038,
+          536
+        ]
+      },
+      "native_sample_rgb_sha256": "1b972b72de7902388a6752d10e85e80cf80f279538aa5065228845daa5987742"
+    }
+  }
+}
