@@ -265,7 +265,7 @@ def pack_alliance(preset, chat):
         body.alpha_composite(sword)
         corners[side]=body
     pack=register_frame_pages(preset,register_mounts("alliance",preset,pack,corners,proof))
-    step,(x,y)=raised_step(preset,t,outer)
+    step,(x,y)=raised_step(preset,t,outer,parts["band_fill"])
     entry,page=native.packed_ornament("alliance",preset,"raised_step",step,[x-g["joints"][0],y-split])
     entry.update(anchor="divider1_top",layer="above_surround")
     pack["entries"].append(entry)

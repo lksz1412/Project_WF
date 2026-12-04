@@ -2,6 +2,7 @@
 
 Usage:
   python -I Collection/tools/hud_parts.py --spec                 # print every part's size per preset
+  python -I Collection/tools/hud_parts.py --spec --theme alliance   # the same with a theme's extensions
   python -I Collection/tools/hud_parts.py --placeholders OUT     # write plain placeholder parts under OUT
   python -I Collection/tools/hud_parts.py --check [ROOT]         # check the part files under ROOT
 
@@ -73,10 +74,11 @@ def load_parts(path=COMPOSITION):
     return table
 
 
-def spec(parts):
-    """{preset: {part: {width, height, canvasWidth, canvasHeight, tile}}} for every known part."""
+def spec(parts, theme=None):
+    """{preset: {part: {width, height, canvasWidth, canvasHeight, tile}}} for every known part; with a theme,
+    the surround parts take its declared thickness and edge repeat length."""
     names = parts["required"] + parts["optional"]
-    return {preset: {name: parts["size"](preset, name) for name in names} for preset in PRESETS}
+    return {preset: {name: parts["size"](preset, name, theme) for name in names} for preset in PRESETS}
 
 
 def tga_bytes(image):
@@ -258,10 +260,11 @@ def main():
     group.add_argument("--spec", action="store_true", help="print the part sizes")
     group.add_argument("--placeholders", metavar="OUT", help="write placeholder parts under OUT")
     group.add_argument("--check", nargs="?", const=APPEARANCE, metavar="ROOT", help="check part files under ROOT")
+    parser.add_argument("--theme", help="with --spec: sizes with this theme's extensions")
     args = parser.parse_args()
     parts = load_parts()
     if args.spec:
-        for preset, sizes in spec(parts).items():
+        for preset, sizes in spec(parts, args.theme).items():
             for name, size in sizes.items():
                 print("%s %-20s %4dx%-4d canvas %4dx%-4d %s" % (preset, name, size["width"], size["height"],
                                                                size["canvasWidth"], size["canvasHeight"],

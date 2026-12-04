@@ -69,10 +69,15 @@ local PANE_BACKINGS = {
 -- parts = optional part names the theme ships besides its standard set, surround = thickness of the
 -- bar surround per preset (pixels; replaces border for the surround parts and their margin only),
 -- textInset = distance of the chat text from the panel edge per preset (pixels; replaces border there),
+-- edge = repeat length of the surround edge parts per preset (pixels; replaces edge for them only; a run
+-- shorter than one repeat is cut through the texture coordinates, never stretched),
+-- backingInset = distance of a pane backing from its panel edge per panel key (pixels, every preset;
+-- replaces border for that panel's backing only),
 -- rivets = false leaves out the rivets on the panel joints (the rivet part still ships).
 local THEME_EXTENSIONS = {
   alliance = {parts = {"pane_backing", "pane_backing_aux"}, surround = {fhd = 14, qhd = 19, uhd = 28},
-    textInset = {fhd = 10, qhd = 14, uhd = 20}},
+    textInset = {fhd = 10, qhd = 14, uhd = 20}, edge = {fhd = 512, qhd = 512, uhd = 512},
+    backingInset = {aux = 0}},
   tauren = {rivets = false},
 }
 
@@ -113,6 +118,22 @@ local function surroundBorder(theme, preset)
   return PART_SIZES[preset] and PART_SIZES[preset].border
 end
 
+-- Repeat length of a theme's surround edges in a preset: its edge extension, else the preset edge.
+local function surroundEdge(theme, preset)
+  local extension = theme and THEME_EXTENSIONS[theme]
+  local value = extension and extension.edge and extension.edge[preset]
+  if type(value) == "number" and value > 0 then return value end
+  return PART_SIZES[preset] and PART_SIZES[preset].edge
+end
+
+-- Distance of a theme's pane backing from the edge of panel `key`: its backingInset extension, else `border`.
+local function backingInset(theme, key, border)
+  local extension = theme and THEME_EXTENSIONS[theme]
+  local value = extension and extension.backingInset and extension.backingInset[key]
+  if type(value) == "number" and value >= 0 then return value end
+  return border
+end
+
 -- Chat text inset of a theme in a preset (pixels from the panel edge), or nil for the section border.
 local function textInset(theme, preset)
   local extension = theme and THEME_EXTENSIONS[theme]
@@ -121,15 +142,15 @@ local function textInset(theme, preset)
 end
 
 -- Drawn size, power-of-two canvas (the drawing sits at its top-left) and repeat axis of a part; with a
--- theme, the surround parts take that theme's surround thickness.
+-- theme, the surround parts take that theme's surround thickness and edge repeat length.
 local function partSize(preset, name, theme)
   local sizes, shape = PART_SIZES[preset], PART_SHAPES[name]
   if not sizes or not shape then return end
   local width, height = sizes[shape[1]], sizes[shape[2]]
   if theme and name:sub(1, 9) == "surround_" then
-    local border = surroundBorder(theme, preset)
-    if shape[1] == "border" then width = border end
-    if shape[2] == "border" then height = border end
+    local border, edge = surroundBorder(theme, preset), surroundEdge(theme, preset)
+    if shape[1] == "border" then width = border elseif shape[1] == "edge" then width = edge end
+    if shape[2] == "border" then height = border elseif shape[2] == "edge" then height = edge end
   end
   return {width = width, height = height, canvasWidth = powerOfTwo(width), canvasHeight = powerOfTwo(height),
     tile = shape[3]}
@@ -141,7 +162,8 @@ end
 
 Composition.parts = {sizes = PART_SIZES, shapes = PART_SHAPES, required = REQUIRED_PARTS, optional = OPTIONAL_PARTS,
   shipped = PARTS_SHIPPED, bars = SURROUND_BARS, backings = PANE_BACKINGS, extensions = THEME_EXTENSIONS,
-  Size = partSize, Path = partPath, SurroundBorder = surroundBorder, TextInset = textInset}
+  Size = partSize, Path = partPath, SurroundBorder = surroundBorder, SurroundEdge = surroundEdge,
+  TextInset = textInset, BackingInset = backingInset}
 
 -- B. Layout geometry -------------------------------------------------------
 
@@ -473,7 +495,7 @@ function Composition:GetPartsPlan()
   for _, backing in ipairs(PANE_BACKINGS) do
     if shipped[backing.part] and known(partPath(active, preset, backing.part)) then
       for _, key in ipairs(backing.panels) do
-        local rect = paneInner(key, sizes.border)
+        local rect = paneInner(key, backingInset(active, key, sizes.border))
         if rect then
           tileArea(list, active, preset, backing.part, rect.x, rect.y, rect.width, rect.height, "BACKGROUND", 0)
         end

@@ -211,7 +211,53 @@ def backing():
     return tile
 
 
-def cast_ring(preset,t):
+def shoulder_marble(preset,shoulder):
+    g=native.GEOM[preset]
+    h=g["surface_bounds"]["split"]-g["ribbon"][1]
+    start=g["ribbon"][1]-g["surface_bounds"]["top"]
+    face_start={"fhd":2,"qhd":3,"uhd":4}[preset]
+    return np.asarray(shoulder)[start+face_start:start+h-3,:256,:3].astype(float)
+
+
+def marble_sample(preset,along,across,shoulder):
+    donor=shoulder_marble(preset,shoulder)
+    return donor[fold(across,2*len(donor)),(37+fold(along,512))%256]
+
+
+def paint_pewter(pixels,preset,along,across,shoulder,contact=None,previous_metal=None):
+    rgb=pixels[:,:,:3].astype(float)
+    warm=rgb[:,:,0]-rgb[:,:,2]
+    core=warm>=35
+    expanded=np.pad(core,1)
+    near=np.logical_or.reduce([expanded[y:y+core.shape[0],x:x+core.shape[1]]
+                              for y in range(3) for x in range(3)])
+    gold=core|(near&(warm>6)&(np.ptp(rgb,axis=2)/np.maximum(rgb.max(axis=2),1)>=.12))
+    if previous_metal is not None:
+        gold&=~previous_metal
+    metal=(pixels[:,:,3]>0)&~gold
+    donor=marble_sample(preset,along,across,shoulder)
+    tone=donor@[.299,.587,.114]
+    chroma=(donor-tone[:,:,None])*.15
+    # A single exposure shift preserves the donor's native spatial detail and contrast.
+    relief=tone-tone[metal].mean()
+    if contact is not None:
+        relief-=16*contact
+    lo,hi=40.,110.
+    for _ in range(20):
+        centre=(lo+hi)/2
+        grey=np.clip(centre+relief,25,143)
+        bounded=np.clip(chroma,-grey[:,:,None]*.02,grey[:,:,None]*.02)
+        painted=np.clip(np.rint(grey[:,:,None]+bounded),25,145).astype(np.uint8)
+        if (painted[metal]@[.299,.587,.114]).mean()<76.5:
+            lo=centre
+        else:
+            hi=centre
+    pixels[metal,:3]=painted[metal]
+    return pixels
+
+
+def cast_ring(preset,t,parts):
+    shoulder=parts["band_fill"]
     g=native.GEOM[preset]
     b=g["border"]
     left,roof,right,floor=map(int,g["desired_surround_inner"])
@@ -233,8 +279,9 @@ def cast_ring(preset,t):
     sill=sample(1169+fold(np.arange(64),64)[None,:],source_y[:,None])
     bottom[clearance:,:,:3]=sill
     bottom[clearance:,:,3]=255
-    pieces={"edge_top":cross, "edge_bottom":bottom, "edge_left":cross.transpose(1,0,2),
-            "edge_right":cross[::-1].transpose(1,0,2)}
+    side=cross.copy()
+    pieces={"edge_top":cross, "edge_bottom":bottom, "edge_left":side.transpose(1,0,2),
+            "edge_right":side[::-1].transpose(1,0,2)}
     yy,xx=np.indices((t,t))
     radius=t*.85
     d=np.hypot(np.maximum(radius-xx-.5,0),np.maximum(radius-yy-.5,0))
@@ -242,6 +289,7 @@ def cast_ring(preset,t):
     depth=np.minimum(depth,t-clearance-1)
     alpha=np.rint(255*np.clip(radius+.5-d,0,1)).astype(np.uint8)
     alpha[(xx>=t-clearance)&(yy>=t-clearance)]=0
+    previous_metal={}
     for tag in ("tl","tr","bl","br"):
         reverse_x=tag[1]=="r"; reverse_y=tag[0]=="b"
         patch=np.zeros((t,t,4),np.uint8)
@@ -251,6 +299,12 @@ def cast_ring(preset,t):
             across=(angle/(np.pi/2))[:,:,None]
             lower_face=sill[::-1][depth,(xx+yy)%64]
             patch[:,:,:3]=np.rint(patch[:,:,:3]*(1-across)+lower_face*across)
+            top_face=depth<round((t-clearance)*11/23)
+            sill_face=(source_y[::-1][depth]>=262)&(source_y[::-1][depth]<=308)
+            top_lip=(depth>=round((t-clearance)*16/23))&(across[:,:,0]<1)
+            previous=(top_face|sill_face)&~top_lip&(patch[:,:,:3].mean(axis=2)>=90)&(
+                     patch[:,:,0].astype(int)-patch[:,:,2]<35)
+            previous_metal["corner_"+tag]=previous[::-1,::-1 if reverse_x else 1].copy()
         patch[:,:,3]=alpha
         patch=patch[::-1 if reverse_y else 1,::-1 if reverse_x else 1].copy()
         # Both neighbours can terminate in the middle of a 64-texel repeat.
@@ -259,13 +313,121 @@ def cast_ring(preset,t):
         patch[:,0 if reverse_x else -1]=pieces["edge_bottom" if reverse_y else "edge_top"][:,xphase]
         patch[0 if reverse_y else -1]=pieces["edge_right" if reverse_x else "edge_left"][yphase]
         pieces["corner_"+tag]=patch
+    from shipped_ornament_samples import extension
+    period=extension("alliance")["edge"][preset]
+    pieces.update({name:np.tile(pixels,(1,period//64,1)) if name in ("edge_top","edge_bottom")
+                   else np.tile(pixels,(period//64,1,1))
+                   for name,pixels in pieces.items() if name.startswith("edge_")})
     result={}
     for name,pixels in pieces.items():
         h,w=pixels.shape[:2]
         page=Image.new("RGBA",(1<<(w-1).bit_length(),1<<(h-1).bit_length()))
-        visible=np.array(pixels);visible[visible[:,:,3]==0]=0
+        contact=None
+        if name.startswith("corner_b"):
+            yy,xx=np.indices((h,w))
+            distance=w-1-xx if name.endswith("r") else xx
+            ribbon_height=g["surface_bounds"]["split"]-g["ribbon"][1]
+            contact=np.zeros((h,w))
+            cap_seam=g["part_sizes"]["cap"]-(left-t)
+            if 0<cap_seam<t:
+                outer_alpha=pixels[:,-1 if name.endswith("r") else 0,3:4]/255
+                bevel=(1-outer_alpha)**2*np.maximum(0,1-np.abs(distance-cap_seam)/1.5)*(distance>0)*(yy<ribbon_height)
+                contact-=3*bevel
+        yy,xx=np.indices((h,w))
+        if name in ("edge_left","edge_right"):
+            along=yy;across=xx if name=="edge_left" else t-1-xx
+        elif name.startswith("corner_"):
+            u=t-1-xx if name.endswith("r") else xx
+            v=t-1-yy if name.startswith("corner_b") else yy
+            along=u+v;across=np.minimum(u,v)
+        else:
+            along=xx;across=yy if name=="edge_top" else t-1-yy
+        visible=paint_pewter(pixels.copy(),preset,along,across,shoulder,contact,previous_metal.get(name))
+        visible[visible[:,:,3]==0]=0
         page.paste(Image.fromarray(visible))
         result["surround_"+name]=page
+    # Continue the actual last UV slice, including partial horizontal and vertical repeats.
+    for tag in ("tl","tr","bl","br"):
+        reverse_x=tag[1]=="r";reverse_y=tag[0]=="b"
+        key="surround_corner_"+tag
+        patch=np.array(result[key])
+        xphase=(right-left-1)%period if reverse_x else 0
+        yphase=(floor-roof-1)%period if reverse_y else 0
+        horizontal=np.asarray(result["surround_edge_bottom" if reverse_y else "surround_edge_top"])
+        vertical=np.asarray(result["surround_edge_right" if reverse_x else "surround_edge_left"])
+        for distance in range(3):
+            cx=distance if reverse_x else t-1-distance
+            cy=distance if reverse_y else t-1-distance
+            for target,donor in ((patch[:t,cx],horizontal[:t,(xphase+distance*(1 if reverse_x else -1))%period]),
+                                 (patch[cy,:t],vertical[(yphase+distance*(1 if reverse_y else -1))%period,:t])):
+                neutral=np.ptp(target[:,:3].astype(float),axis=1)<=.06*np.maximum(target[:,:3].max(axis=1),1)
+                donor_neutral=np.ptp(donor[:,:3].astype(float),axis=1)<=.06*np.maximum(donor[:,:3].max(axis=1),1)
+                mask=neutral&donor_neutral&(target[:,3]>0)&(donor[:,3]>0)
+                target[mask,:3]=donor[mask,:3]
+        if reverse_y:
+            yy,xx=np.indices((t,t))
+            distance=t-1-xx if reverse_x else xx
+            height=g["surface_bounds"]["split"]-g["ribbon"][1]
+            window=(distance<10)&(yy<height)
+            rgb=patch[:t,:t,:3].astype(float)
+            neutral=np.ptp(rgb,axis=2)<=.06*np.maximum(rgb.max(axis=2),1)
+            metal=neutral&(patch[:t,:t,3]>0)
+            fixed=(yy<3)|(distance>=t-3)
+            contact=window&metal&~fixed
+            span=(g["screen"][0]-right-t) if reverse_x else left-t
+            end=np.asarray(body_end("right" if reverse_x else "left",span,
+                g["surface_bounds"]["top"],roof-t,g["ribbon"][1],g["surface_bounds"]["split"]))
+            reference=end[g["ribbon"][1]-g["surface_bounds"]["top"]:]
+            reference=reference[:,:10] if reverse_x else reference[:,-10:]
+            target=(reference[:,:,:3]@[.299,.587,.114]).mean()
+            world_x=(right if reverse_x else left-t)+xx
+            under=header(g,world_x,yy+floor).astype(float)
+            alpha=patch[:t,:t,3:4]/255
+            low,high=-100.,100.
+            for _ in range(20):
+                shift=(low+high)/2
+                trial=rgb.copy();trial[contact]=np.clip(np.rint(rgb[contact]+shift),25,145)
+                observed=((trial*alpha+under*(1-alpha))@[.299,.587,.114])[window].mean()
+                if observed<target:low=shift
+                else:high=shift
+            rgb[contact]=trial[contact]
+            remaining=metal&~contact&~fixed
+            low,high=-100.,100.
+            for _ in range(20):
+                shift=(low+high)/2
+                trial=rgb.copy();trial[remaining]=np.clip(np.rint(rgb[remaining]+shift),25,145)
+                if (trial[metal]@[.299,.587,.114]).mean()<76.5:low=shift
+                else:high=shift
+            patch[:t,:t,:3]=trial.astype(np.uint8)
+            cap=g["part_sizes"]["cap"]
+            seam=cap-(left-t)
+            if 0<seam<t:
+                start=g["ribbon"][1]-g["surface_bounds"]["top"]
+                row=np.arange(min(t,height))
+                columns=[t-1-seam,t-seam] if reverse_x else [seam-1,seam]
+                world=(right if reverse_x else left-t)+np.array(columns)
+                under=[]
+                for wx in world:
+                    name="band_cap_left" if wx<cap else "band_cap_right" if wx>=g["screen"][0]-cap else "band_fill"
+                    index=wx if name=="band_cap_left" else wx-(g["screen"][0]-cap) if name=="band_cap_right" else (wx-cap)%256
+                    under.append(np.asarray(parts[name])[start+row,index].astype(float))
+                pair=patch[row[:,None],np.array(columns)[None,:]].astype(float)
+                base=np.stack(under,axis=1)
+                alpha=pair[:,:,3:]/255; beneath=base[:,:,3:]/255
+                total=alpha+beneath*(1-alpha)
+                composed=np.divide(pair[:,:,:3]*alpha+base[:,:,:3]*beneath*(1-alpha),total,
+                                   out=np.zeros_like(pair[:,:,:3]),where=total>0)
+                reference_index=1 if reverse_x else 0
+                changed_index=1-reference_index
+                desired=np.divide(composed[:,reference_index]*total[:,changed_index]-
+                    base[:,changed_index,:3]*beneath[:,changed_index]*(1-alpha[:,changed_index]),
+                    alpha[:,changed_index],out=pair[:,changed_index,:3].copy(),where=alpha[:,changed_index]>0)
+                mask=(row>0)&(pair[:,changed_index,3]>0)&(np.ptp(pair[:,changed_index,:3],axis=1)<=
+                     .06*np.maximum(pair[:,changed_index,:3].max(axis=1),1))
+                grey=desired@[.299,.587,.114]
+                desired=grey[:,None]+np.clip(desired-grey[:,None],-grey[:,None]*.02,grey[:,None]*.02)
+                patch[row[mask],columns[changed_index],:3]=np.clip(np.rint(desired[mask]),25,145).astype(np.uint8)
+        result[key]=Image.fromarray(patch)
     return result
 
 
@@ -306,7 +468,7 @@ def body_end(side,width,top,roof,rail,split):
     return Image.fromarray(pixels)
 
 
-def raised_step(preset,t,outer):
+def raised_step(preset,t,outer,shoulder):
     g=native.GEOM[preset]
     l,y,r,_=map(int,g["aux"])
     t=min(t,y-g["surface_bounds"]["top"]-2)
@@ -318,7 +480,21 @@ def raised_step(preset,t,outer):
     v=np.interp(world_y,[y-t,y,bottom],[39,63,99])
     pixels=np.array(fitted_source(u,v))
     pixels[(x>=l)&(x<r)&(world_y>=y)]=0
-    return Image.fromarray(pixels),(l-t,start)
+    width=pixels.shape[1]
+    along=xx-t;across=yy.copy()
+    for rightward in (False,True):
+        distance=width-1-xx if rightward else xx
+        pillar=(distance<t)&(yy>=t)
+        turn=(distance<t)&(yy<t)
+        angle=np.arctan2(np.maximum(t-distance,0),np.maximum(t-yy,0))
+        offset=width-2*t if rightward else 0
+        sign=1 if rightward else -1
+        along=np.where(pillar,offset+sign*(t*np.pi/2+yy-t),along)
+        along=np.where(turn,offset+sign*t*angle,along)
+        across=np.where(pillar,distance,across)
+        across=np.where(turn,t-np.hypot(t-distance,t-yy),across)
+    return Image.fromarray(paint_pewter(pixels,preset,np.rint(along).astype(int),
+                                       np.rint(across).astype(int),shoulder)),(l-t,start)
 
 
 def ship_parts(preset,parts,t,outer):
@@ -357,6 +533,6 @@ def ship_parts(preset,parts,t,outer):
         raw[:,exterior,3]=np.rint(raw[:,exterior,3]*(1+(mask-1)*blend))
         pixels[sl,:cap]=raw
         parts[name]=Image.fromarray(pixels)
-    parts.update(cast_ring(preset,t))
+    parts.update(cast_ring(preset,t,parts))
     parts["pane_backing"]=backing()
     parts["pane_backing_aux"]=parts["pane_backing"].copy()

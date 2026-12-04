@@ -56,6 +56,12 @@
 | R48 | 2026-11-30 11:26 +09:00 | 2026-11-30 11:24:34.653 +09:00 | 직전 발화를 정정. 얼라이언스 하단 상태띠는 불투명하게 | 34.2 · Step 94 | 상태띠만 전폭 불투명 | 상태 부품의 알파와 세 해상도 게임 배치 확인 | 세 해상도 전폭 255, 상태띠 밖 변경 0픽셀 · [제품 확인](<Step 94 — 호드와 얼라이언스.md>) | 말 잘못했ㅢ도였다다. 왜 반투명해?  불투명해야하는데라고 말하려던 |
 | R49 | 2026-11-30 13:15 +09:00 | 2026-11-30 13:11:00.525 +09:00 | 얼라이언스 상태띠가 전체 테마와 다른 색과 질감인 문제 | 34.2 · Step 94 | 같은 은빛 받침의 금속색·표면결을 상태띠까지 연장 | 전폭 불투명, 상태띠 밖 보존, 원배율과 실배치 대조 | 세 해상도 원배율 제작·9개 부품 반영, 상태 밖 픽셀 차이 0. [은빛 받침과 전후 실물](../../faction-redraw/alliance/uhd-status-material-1x.png) | 와 전체ㅈ테마와 다른색과 질감으로 상태띠를 표기했지? |
 
+| R50 | 2026-12-04T10:58:51+09:00 | 미관측 | R347 마지막 검수 절의 정확한 수정 계속, 금지 파일·다른 테마·troll 보존, 커밋 금지 | 34.2 · Step 95 | ✅ 현재 추가·검증 관점·범위 | ✅ Step 95 | ✅ Step95 완료 · 604/604·독립검수0 | 현재 사용자 메시지: Read … section 검수 12:0x — R347 되돌림 … fix exactly as it says, continuing … Do not edit Composition.lua, Collection/tools or tests. Do not commit. Do not touch other themes or troll files. |
+
+| R51 | 2026-12-04T11:39:55+09:00 | 미관측 | R347 마지막 검수 12:4x의 틈과 aux 보호만 수정 계속 | 34.2 · Step96 | ✅ 현재 추가 | ✅ Step96 | ✅ Step96 완료 · 866화소·604/604·독립검수0 | Read … section 검수 12:4x — 남은 1건 … fix exactly that, continuing your alliance R347 work in this repo. Do not edit Composition.lua, Collection/tools or tests. Do not commit. Do not touch other themes or troll files. |
+
+| R52 | 2026-12-04T12:14:53+09:00 | 미관측 | 검수 13:0x 남색 고리 되돌림, 기존 Lua backingInset 보존 | 34.2 · Step97 | ✅ 현재 추가 | ✅ Step97 | ✅ Step97 완료 · 16052화소·607/607·독립검수0 | Read … 검수 13:0x — 남색 고리 되돌림 … do exactly that in this repo. The Lua backingInset change is already in the working tree. Do not edit Composition.lua, Collection/tools or tests. Do not commit. Do not touch other themes or troll files. |
+
 ## 확인 자료
 
 - 두 발주문은 Claude 원본 작업 폴더에서 확인했다. 아래 링크는 전용 작업 가지의 같은 문서다. [두 기준판의 경로](../../../../../Collection/codex-briefs/theme-redraw-reference-paths.md) · [장식 발주문](../../../../../Collection/codex-briefs/appearance-29-theme-decoration.md)
