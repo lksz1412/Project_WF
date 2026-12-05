@@ -10,7 +10,7 @@ from PIL import Image, ImageOps
 
 import native_redraw_verify as native
 from native_redraw import CAPTURE, capture, gameplay
-from split_weapon_redraw import hammer_band
+from split_weapon_redraw import BLADE_START, KEPT_SCALE_PRESETS, PRE_R356, hammer_band
 from ornament_page_checks import flat_blocks, runtime_entries
 from shipped_ornament_samples import registered_layers
 
@@ -52,13 +52,30 @@ def examine_sword(checks, preset, g, entries, record, cut, expected, fingerprint
     source = rgba(path.read_bytes())
     flipped = ImageOps.flip(source)
     bounds = flipped.getchannel("A").getbbox()
-    # The accepted UHD mount uses the complete 572-source-pixel span after the hook.
-    # Smaller viewports may crop that span, without affecting the artwork's scale.
-    approved_uhd_scale = (3840-3407) / (bounds[2]-110)
-    scale = approved_uhd_scale * height / 2160
-    native_size = tuple(round(n*scale) for n in (bounds[2]-bounds[0], bounds[3]-bounds[1]))
+    kept = preset in KEPT_SCALE_PRESETS
+    if kept:
+        # FHD keeps the scale recorded before R356; the sword's last column is the last screen column.
+        before = json.loads(native.old_bytes(FOLDER/"weapon-registration.json", PRE_R356))
+        scale = before["presets"][preset]["right"]["shalamayne"]["uniform_scale"]
+        native_size = tuple(round(n*scale) for n in (bounds[2]-bounds[0], bounds[3]-bounds[1]))
+        x = width-native_size[0]
+    else:
+        # The blade start sits on the outer surround edge and the whole 410-column blade fits
+        # between that edge and the last screen column, at one uniform scale.
+        scale = (width-outer) / (bounds[2]-BLADE_START)
+        while True:
+            native_size = tuple(round(n*scale) for n in (bounds[2]-bounds[0], bounds[3]-bounds[1]))
+            x = outer-round((BLADE_START-bounds[0])*scale)
+            if x+native_size[0] <= width:
+                break
+            scale -= 1e-4
     sword = flipped.crop(bounds).resize(native_size, Image.Resampling.LANCZOS)
-    x, y = outer-round((110-bounds[0])*scale), seat-sword.height
+    y = seat-sword.height
+    # The frame hides everything left of its outer right edge, at every height.
+    cleared = np.array(sword)
+    under_frame = int(np.count_nonzero(cleared[:, :max(0, outer-x), 3]))
+    cleared[:, :max(0, outer-x)] = 0
+    sword = Image.fromarray(cleared)
     ref = Image.new("RGBA", expected.size)
     ref.paste(sword, (x,y-top))
     expected.alpha_composite(ref)
@@ -75,14 +92,13 @@ def examine_sword(checks, preset, g, entries, record, cut, expected, fingerprint
     for item in mask_paths:
         with Image.open(item) as raw:
             mask_delta += int(np.count_nonzero(np.asarray(raw.convert("L")) != alpha))
-    # The registered edge is a cut in source x. Include the antialiased tip and
-    # the submerged hilt when looking for texels lost to the screen or TGA box.
-    hook_x = x+round((110-bounds[0])*scale)
+    blade_x = x+round((BLADE_START-bounds[0])*scale)
     entry = next(e for e in entries if e["anchor"] == "end_right")
     ex, ey = native.ornament_position(entry, g)
     with Image.open(native.APPEARANCE/entry["file"]) as texture:
         stored = np.asarray(texture.convert("RGBA"))
         hilt = stored[y-ey:seat-ey,x-ex:outer-ex]
+        above_roof_left = int(np.count_nonzero(stored[:max(0, roof-ey), :max(0, outer-ex), 3]))
     # Source-over transparent black also canonicalizes RGB where alpha is zero.
     original_hilt = np.asarray(Image.alpha_composite(Image.new("RGBA", sword.size), sword))[:, :outer-x]
     hilt_delta = int(np.any(hilt != original_hilt, axis=2).sum()) if hilt.shape == original_hilt.shape else -1
@@ -92,29 +108,34 @@ def examine_sword(checks, preset, g, entries, record, cut, expected, fingerprint
     offscreen = max(0,x+sword.width-width)
     beyond = np.asarray(sword.getchannel("A"))[:,width-x:]
     viewport_loss = int(np.count_nonzero(beyond))
-    props = dict(uniform_scale=scale, height_proportional_scale=record["height_proportional_scale"],
-                 unclipped_tip_world_x=x+sword.width-1, clipped_width_px=offscreen,
+    props = dict(uniform_scale=scale, unclipped_tip_world_x=x+sword.width-1, clipped_width_px=offscreen,
                  offscreen_nonzero_texels=viewport_loss, lost_inside_viewport=clipped-viewport_loss,
-                 scaled_size=list(native_size), source_alpha_bounds_after_flip=list(bounds), source_hook_x=110,
-                 world_tip_x=tip_box[2]-1, screen_last_x=width-1, tall_hook_x=hook_x, surround_outer_x=outer,
+                 scaled_size=list(native_size), source_alpha_bounds_after_flip=list(bounds), source_blade_start_x=BLADE_START,
+                 world_tip_x=tip_box[2]-1, screen_last_x=width-1, blade_start_world_x=blade_x, surround_outer_x=outer,
                  cut_face_y=seat, world_bounds_xyxy=tip_box, ornament_box=[ex,ey,ex+entry["width"],ey+entry["height"]],
                  grip_inside_px=outer-x, retained_nonzero_grip_texels=int(np.count_nonzero(original_hilt[:,:,3])),
+                 under_frame_cleared_texels=under_frame, shipped_texels_above_roof_left_of_edge=above_roof_left,
+                 scale_rule="kept_pre_r356" if kept else "blade_start_at_outer_edge",
                  raw_grip_rgba_differences=hilt_delta, clipped_alpha_texels=clipped, saved_mask_differences=mask_delta,
                  native_layer_matches_cut=true_colour, outermost_tip_alpha=int(alpha[:,-1].max()))
     pose = (record["source"] == cut["file"] and record["sha256"] == cut["sha256"] and
             record["source_half"] == "lower" and record["transform"] == "flip-top-bottom" and
             record["uniform_scale"] == scale and record["world_xy"] == record["mount_xy"] == [x,y] and
             record["native_half_size"] == list(native_size) and record["cut_face_y"] == seat and
-            record["source_hook_x"] == 110 and record["first_guard_x"] == hook_x and record["tip_x"] == width-1 and
-            record["tucked_width"] == outer-x and record["height_proportional_scale"] == scale and
-            record["source_tip_world_x"] == x+sword.width-1 and record["clipped_width_px"] == offscreen and
-            record["clipped_alpha_texels"] == viewport_loss and entry.get("layer") == "below_surround_and_buttons")
-    checks.add(f"{preset}-right-shalamayne-tucked-capture",
-               pose and exact_source and true_colour and hilt_delta == mask_delta == 0 and clipped == viewport_loss and
-               (offscreen == viewport_loss == 0 if preset == "uhd" else offscreen > 0 and viewport_loss > 0) and
-               tip_box == [x,y,width,seat] and hook_x == outer and ex <= x < outer and ex+entry["width"] == width and
-               props["retained_nonzero_grip_texels"] > 0, props,
-               "native-height capture, full retained hilt, hook at the outer surround, last displayed column at the screen edge and no loss inside the viewport")
+            record["source_blade_start_x"] == BLADE_START and record["blade_start_world_x"] == blade_x and
+            record["tip_world_x"] == x+sword.width-1 and record["screen_last_x"] == width-1 and
+            record["tucked_width"] == outer-x and record["clipped_width_px"] == offscreen and
+            record["clipped_alpha_texels"] == viewport_loss and record["under_frame_cleared_texels"] == under_frame and
+            record["scale_rule"] == props["scale_rule"] and record.get("scale_source_revision") == (PRE_R356 if kept else None) and
+            entry.get("layer") == "below_surround_and_buttons")
+    placed_ok = (x+sword.width == width and blade_x < outer) if kept else blade_x == outer
+    checks.add(f"{preset}-right-shalamayne-{'kept-pre-r356-scale' if kept else 'blade-start'}",
+               pose and placed_ok and exact_source and true_colour and hilt_delta == mask_delta == 0 and clipped == viewport_loss and
+               offscreen == viewport_loss == above_roof_left == 0 and tip_box[2:] == [width,seat] and
+               ex <= x < outer and ex+entry["width"] == width, props,
+               ("scale recorded at "+PRE_R356+", sword tip on the last screen column, blade start under the frame"
+                if kept else "uniform scale with the blade start on the outer surround edge, the whole blade on screen")
+               +"; nothing drawn left of the surround's outer right edge at any height")
 
     scene_path = FOLDER/f"{preset}-gameplay-sample.png"
     zoom_path = FOLDER/f"{preset}-corner-right-1x.png"
@@ -378,7 +399,7 @@ def examine_preset(checks, preset, g, entries, baseline, approved_joins, registr
     checks.add(f"{preset}-complete-staged-ornament-replay", delta == changed_coordinates == 0,
                dict(compared_screen_pixels=int(difference.size), rgba_different_pixels=delta,
                     changed_coordinate_differences=changed_coordinates, subopaque_pixels_included=True),
-               "all staged and join pixels equal the approved hammer and the independently scaled and viewport-clipped lower sword over the continuous native rail on transparent black")
+               "all staged and join pixels equal the approved hammer and the independently scaled lower sword, with its hilt cleared under the frame, over the continuous native rail on transparent black")
     return observations
 
 

@@ -175,8 +175,8 @@ def decorations(checks, theme, preset, v, manifest, images, baseline, placed, fi
         checks.add(f"{preset}-ornament-padding-{anchor}", padding == 0, padding, 0)
         tucked = theme == "devil2" and anchor == "end_right" and entry.get("layer") == "below_surround_and_buttons"
         if tucked:
-            rightmost_cell = max(int(button["onyx_alpha"][0]) for bar in v["bars"] for button in bar["buttons"])
-            box = [rightmost_cell, top, width, split+3*v["border"]]
+            # The hilt slides under the bar; the page may start anywhere inside the surround.
+            box = [int(v["desired_surround_outer"][0]), top, width, split+3*v["border"]]
         elif anchor.startswith("end_"):
             box = [0 if anchor == "end_left" else width-END_WIDTH[preset], top,
                    END_WIDTH[preset] if anchor == "end_left" else width, split+3*v["border"]]

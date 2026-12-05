@@ -2584,23 +2584,23 @@
       "passed": true,
       "observed": {
         "actual_canvas": [
-          128,
+          512,
           64
         ],
         "manifest_canvas": [
-          128,
+          512,
           64
         ],
         "drawn": [
-          95,
+          257,
           64
         ],
-        "x": 1825,
+        "x": 1663,
         "y": 796
       },
       "specification": {
         "canvas": [
-          128,
+          512,
           64
         ],
         "resampling": false
@@ -2616,13 +2616,13 @@
       "check": "fhd-ornament-box-end_right",
       "passed": true,
       "observed": [
-        1825,
+        1663,
         796,
         1920,
         860
       ],
       "specification": [
-        1811,
+        55,
         736,
         1920,
         878
@@ -2731,20 +2731,15 @@
             796,
             856
           ],
-          "opaque_pixels": 20,
+          "opaque_pixels": 24,
           "continuous_runs": [
             [
-              824,
-              833
-            ],
-            [
-              845,
+              832,
               856
             ]
           ],
           "run_lengths": [
-            9,
-            11
+            24
           ]
         },
         "product_only": {
@@ -2753,20 +2748,15 @@
             796,
             856
           ],
-          "opaque_pixels": 20,
+          "opaque_pixels": 24,
           "continuous_runs": [
             [
-              824,
-              833
-            ],
-            [
-              845,
+              832,
               856
             ]
           ],
           "run_lengths": [
-            9,
-            11
+            24
           ]
         }
       },
@@ -2783,7 +2773,7 @@
         "registered_rail_replacement": 72,
         "raw_coverage_by_source": {
           "end_left": 0,
-          "end_right": 536,
+          "end_right": 36,
           "Themes/devil2/Ornaments/fhd/join_left.tga": 36,
           "Themes/devil2/Ornaments/fhd/join_right.tga": 36,
           "band_cap_left-custom-outside-baseline-rails": 0,
@@ -3474,9 +3464,9 @@
             ],
             "right_rgba": [
               [
-                152,
-                106,
-                80,
+                76,
+                77,
+                79,
                 255
               ],
               [
@@ -3530,9 +3520,9 @@
             ],
             "absolute_row_delta": [
               [
-                39,
-                2,
-                24,
+                37,
+                31,
+                25,
                 0
               ],
               [
@@ -4047,9 +4037,9 @@
       "check": "fhd-upper-body-transparent",
       "passed": true,
       "observed": {
-        "transparent_pixels": 114974,
+        "transparent_pixels": 115459,
         "total_pixels": 121140,
-        "fraction": 0.9491002146277034
+        "fraction": 0.9531038467888393
       },
       "specification": {
         "minimum_fraction": 0.75,
@@ -8757,10 +8747,10 @@
           128
         ],
         "drawn": [
-          283,
+          379,
           76
         ],
-        "x": 2277,
+        "x": 2181,
         "y": 1110
       },
       "specification": {
@@ -8781,13 +8771,13 @@
       "check": "qhd-ornament-box-end_right",
       "passed": true,
       "observed": [
-        2277,
+        2181,
         1110,
         2560,
         1186
       ],
       "specification": [
-        2267,
+        229,
         1042,
         2560,
         1210
@@ -8889,20 +8879,15 @@
             1110,
             1182
           ],
-          "opaque_pixels": 27,
+          "opaque_pixels": 39,
           "continuous_runs": [
             [
-              1139,
-              1152
-            ],
-            [
-              1168,
+              1143,
               1182
             ]
           ],
           "run_lengths": [
-            13,
-            14
+            39
           ]
         },
         "product_only": {
@@ -8911,20 +8896,15 @@
             1110,
             1182
           ],
-          "opaque_pixels": 27,
+          "opaque_pixels": 39,
           "continuous_runs": [
             [
-              1139,
-              1152
-            ],
-            [
-              1168,
+              1143,
               1182
             ]
           ],
           "run_lengths": [
-            13,
-            14
+            39
           ]
         }
       },
@@ -8941,7 +8921,7 @@
         "registered_rail_replacement": 128,
         "raw_coverage_by_source": {
           "end_left": 0,
-          "end_right": 911,
+          "end_right": 64,
           "Themes/devil2/Ornaments/qhd/join_left.tga": 64,
           "Themes/devil2/Ornaments/qhd/join_right.tga": 64,
           "band_cap_left-custom-outside-baseline-rails": 0,
@@ -9704,9 +9684,9 @@
             ],
             "right_rgba": [
               [
-                112,
-                69,
-                48,
+                99,
+                100,
+                102,
                 255
               ],
               [
@@ -9772,9 +9752,9 @@
             ],
             "absolute_row_delta": [
               [
-                8,
-                46,
-                63,
+                21,
+                15,
+                9,
                 0
               ],
               [
@@ -10309,9 +10289,9 @@
       "check": "qhd-upper-body-transparent",
       "passed": true,
       "observed": {
-        "transparent_pixels": 182081,
+        "transparent_pixels": 182245,
         "total_pixels": 203392,
-        "fraction": 0.8952220342983008
+        "fraction": 0.896028359030837
       },
       "specification": {
         "minimum_fraction": 0.75,
@@ -15843,11 +15823,11 @@
           128
         ],
         "drawn": [
-          514,
-          108
+          717,
+          127
         ],
-        "x": 3326,
-        "y": 1712
+        "x": 3123,
+        "y": 1693
       },
       "specification": {
         "canvas": [
@@ -15867,13 +15847,13 @@
       "check": "uhd-ornament-box-end_right",
       "passed": true,
       "observed": [
-        3326,
-        1712,
+        3123,
+        1693,
         3840,
         1820
       ],
       "specification": [
-        3315,
+        433,
         1616,
         3840,
         1856
@@ -15975,20 +15955,15 @@
             1712,
             1816
           ],
-          "opaque_pixels": 42,
+          "opaque_pixels": 70,
           "continuous_runs": [
             [
-              1751,
-              1771
-            ],
-            [
-              1794,
+              1746,
               1816
             ]
           ],
           "run_lengths": [
-            20,
-            22
+            70
           ]
         },
         "product_only": {
@@ -15997,20 +15972,15 @@
             1712,
             1816
           ],
-          "opaque_pixels": 42,
+          "opaque_pixels": 70,
           "continuous_runs": [
             [
-              1751,
-              1771
-            ],
-            [
-              1794,
+              1746,
               1816
             ]
           ],
           "run_lengths": [
-            20,
-            22
+            70
           ]
         }
       },
@@ -16027,7 +15997,7 @@
         "registered_rail_replacement": 288,
         "raw_coverage_by_source": {
           "end_left": 0,
-          "end_right": 1921,
+          "end_right": 144,
           "Themes/devil2/Ornaments/uhd/join_left.tga": 144,
           "Themes/devil2/Ornaments/uhd/join_right.tga": 144,
           "band_cap_left-custom-outside-baseline-rails": 0,
@@ -16934,9 +16904,9 @@
             ],
             "right_rgba": [
               [
-                105,
-                61,
-                40,
+                96,
+                97,
+                99,
                 255
               ],
               [
@@ -17026,9 +16996,9 @@
             ],
             "absolute_row_delta": [
               [
+                2,
+                7,
                 11,
-                29,
-                48,
                 0
               ],
               [
@@ -17603,9 +17573,9 @@
       "check": "uhd-upper-body-transparent",
       "passed": true,
       "observed": {
-        "transparent_pixels": 398740,
+        "transparent_pixels": 393112,
         "total_pixels": 448312,
-        "fraction": 0.8894252217205875
+        "fraction": 0.8768714645157837
       },
       "specification": {
         "minimum_fraction": 0.75,
@@ -21197,8 +21167,8 @@
           },
           "Themes/devil2/Ornaments/fhd/end_right.tga": {
             "surround": {
-              "raw": 536,
-              "occluded_grip": 500,
+              "raw": 36,
+              "occluded_grip": 0,
               "registered_rail": 36,
               "visible_new_ink": 0
             },
@@ -21455,8 +21425,8 @@
               "visible_new_ink": 0
             },
             "bar3-button12": {
-              "raw": 406,
-              "occluded_grip": 405,
+              "raw": 1,
+              "occluded_grip": 0,
               "registered_rail": 1,
               "visible_new_ink": 0
             }
@@ -22163,14 +22133,13 @@
       "specification": "byte-identical approved hammer silhouette"
     },
     {
-      "check": "fhd-right-shalamayne-tucked-capture",
+      "check": "fhd-right-shalamayne-kept-pre-r356-scale",
       "passed": true,
       "observed": {
         "uniform_scale": 0.3784965034965035,
-        "height_proportional_scale": 0.3784965034965035,
-        "unclipped_tip_world_x": 2081,
-        "clipped_width_px": 162,
-        "offscreen_nonzero_texels": 3417,
+        "unclipped_tip_world_x": 1919,
+        "clipped_width_px": 0,
+        "offscreen_nonzero_texels": 0,
         "lost_inside_viewport": 0,
         "scaled_size": [
           257,
@@ -22182,33 +22151,36 @@
           682,
           113
         ],
-        "source_hook_x": 110,
+        "source_blade_start_x": 272,
         "world_tip_x": 1919,
         "screen_last_x": 1919,
-        "tall_hook_x": 1865,
+        "blade_start_world_x": 1765,
         "surround_outer_x": 1865,
         "cut_face_y": 850,
         "world_bounds_xyxy": [
-          1825,
-          810,
+          1865,
+          829,
           1920,
           850
         ],
         "ornament_box": [
-          1825,
+          1663,
           796,
           1920,
           860
         ],
-        "grip_inside_px": 40,
-        "retained_nonzero_grip_texels": 500,
+        "grip_inside_px": 202,
+        "retained_nonzero_grip_texels": 0,
+        "under_frame_cleared_texels": 4402,
+        "shipped_texels_above_roof_left_of_edge": 0,
+        "scale_rule": "kept_pre_r356",
         "raw_grip_rgba_differences": 0,
-        "clipped_alpha_texels": 3417,
+        "clipped_alpha_texels": 0,
         "saved_mask_differences": 0,
         "native_layer_matches_cut": true,
-        "outermost_tip_alpha": 255
+        "outermost_tip_alpha": 153
       },
-      "specification": "native-height capture, full retained hilt, hook at the outer surround, last displayed column at the screen edge and no loss inside the viewport"
+      "specification": "scale recorded at e1fcf0f5, sword tip on the last screen column, blade start under the frame; nothing drawn left of the surround's outer right edge at any height"
     },
     {
       "check": "fhd-right-sword-foreground-and-sample",
@@ -22426,7 +22398,7 @@
         "changed_coordinate_differences": 0,
         "subopaque_pixels_included": true
       },
-      "specification": "all staged and join pixels equal the approved hammer and the independently scaled and viewport-clipped lower sword over the continuous native rail on transparent black"
+      "specification": "all staged and join pixels equal the approved hammer and the independently scaled lower sword, with its hilt cleared under the frame, over the continuous native rail on transparent black"
     },
     {
       "check": "qhd-part-raw-bytes-band_cap_left",
@@ -22864,8 +22836,8 @@
           },
           "Themes/devil2/Ornaments/qhd/end_right.tga": {
             "surround": {
-              "raw": 911,
-              "occluded_grip": 847,
+              "raw": 64,
+              "occluded_grip": 0,
               "registered_rail": 64,
               "visible_new_ink": 0
             },
@@ -23122,8 +23094,8 @@
               "visible_new_ink": 0
             },
             "bar3-button12": {
-              "raw": 684,
-              "occluded_grip": 683,
+              "raw": 1,
+              "occluded_grip": 0,
               "registered_rail": 1,
               "visible_new_ink": 0
             }
@@ -23830,18 +23802,17 @@
       "specification": "byte-identical approved hammer silhouette"
     },
     {
-      "check": "qhd-right-shalamayne-tucked-capture",
+      "check": "qhd-right-shalamayne-blade-start",
       "passed": true,
       "observed": {
-        "uniform_scale": 0.5046620046620046,
-        "height_proportional_scale": 0.5046620046620046,
-        "unclipped_tip_world_x": 2619,
-        "clipped_width_px": 60,
-        "offscreen_nonzero_texels": 1292,
+        "uniform_scale": 0.5585365853658537,
+        "unclipped_tip_world_x": 2559,
+        "clipped_width_px": 0,
+        "offscreen_nonzero_texels": 0,
         "lost_inside_viewport": 0,
         "scaled_size": [
-          343,
-          53
+          379,
+          59
         ],
         "source_alpha_bounds_after_flip": [
           3,
@@ -23849,33 +23820,36 @@
           682,
           113
         ],
-        "source_hook_x": 110,
+        "source_blade_start_x": 272,
         "world_tip_x": 2559,
         "screen_last_x": 2559,
-        "tall_hook_x": 2331,
+        "blade_start_world_x": 2331,
         "surround_outer_x": 2331,
         "cut_face_y": 1174,
         "world_bounds_xyxy": [
-          2277,
-          1121,
+          2331,
+          1119,
           2560,
           1174
         ],
         "ornament_box": [
-          2277,
+          2181,
           1110,
           2560,
           1186
         ],
-        "grip_inside_px": 54,
-        "retained_nonzero_grip_texels": 847,
+        "grip_inside_px": 150,
+        "retained_nonzero_grip_texels": 0,
+        "under_frame_cleared_texels": 4299,
+        "shipped_texels_above_roof_left_of_edge": 0,
+        "scale_rule": "blade_start_at_outer_edge",
         "raw_grip_rgba_differences": 0,
-        "clipped_alpha_texels": 1292,
+        "clipped_alpha_texels": 0,
         "saved_mask_differences": 0,
         "native_layer_matches_cut": true,
-        "outermost_tip_alpha": 255
+        "outermost_tip_alpha": 146
       },
-      "specification": "native-height capture, full retained hilt, hook at the outer surround, last displayed column at the screen edge and no loss inside the viewport"
+      "specification": "uniform scale with the blade start on the outer surround edge, the whole blade on screen; nothing drawn left of the surround's outer right edge at any height"
     },
     {
       "check": "qhd-right-sword-foreground-and-sample",
@@ -24070,7 +24044,7 @@
         "exposed_blade_sample_differences": 0,
         "visible_crop": [
           2331,
-          79,
+          73,
           2560,
           132
         ],
@@ -24093,7 +24067,7 @@
         "changed_coordinate_differences": 0,
         "subopaque_pixels_included": true
       },
-      "specification": "all staged and join pixels equal the approved hammer and the independently scaled and viewport-clipped lower sword over the continuous native rail on transparent black"
+      "specification": "all staged and join pixels equal the approved hammer and the independently scaled lower sword, with its hilt cleared under the frame, over the continuous native rail on transparent black"
     },
     {
       "check": "uhd-part-raw-bytes-band_cap_left",
@@ -24531,8 +24505,8 @@
           },
           "Themes/devil2/Ornaments/uhd/end_right.tga": {
             "surround": {
-              "raw": 1921,
-              "occluded_grip": 1777,
+              "raw": 144,
+              "occluded_grip": 0,
               "registered_rail": 144,
               "visible_new_ink": 0
             },
@@ -24789,8 +24763,8 @@
               "visible_new_ink": 0
             },
             "bar3-button12": {
-              "raw": 1451,
-              "occluded_grip": 1447,
+              "raw": 4,
+              "occluded_grip": 0,
               "registered_rail": 4,
               "visible_new_ink": 0
             }
@@ -25497,18 +25471,17 @@
       "specification": "byte-identical approved hammer silhouette"
     },
     {
-      "check": "uhd-right-shalamayne-tucked-capture",
+      "check": "uhd-right-shalamayne-blade-start",
       "passed": true,
       "observed": {
-        "uniform_scale": 0.756993006993007,
-        "height_proportional_scale": 0.756993006993007,
+        "uniform_scale": 1.0560975609756098,
         "unclipped_tip_world_x": 3839,
         "clipped_width_px": 0,
         "offscreen_nonzero_texels": 0,
         "lost_inside_viewport": 0,
         "scaled_size": [
-          514,
-          79
+          717,
+          111
         ],
         "source_alpha_bounds_after_flip": [
           3,
@@ -25516,33 +25489,36 @@
           682,
           113
         ],
-        "source_hook_x": 110,
+        "source_blade_start_x": 272,
         "world_tip_x": 3839,
         "screen_last_x": 3839,
-        "tall_hook_x": 3407,
+        "blade_start_world_x": 3407,
         "surround_outer_x": 3407,
         "cut_face_y": 1804,
         "world_bounds_xyxy": [
-          3326,
-          1725,
+          3407,
+          1702,
           3840,
           1804
         ],
         "ornament_box": [
-          3326,
-          1712,
+          3123,
+          1693,
           3840,
           1820
         ],
-        "grip_inside_px": 81,
-        "retained_nonzero_grip_texels": 1777,
+        "grip_inside_px": 284,
+        "retained_nonzero_grip_texels": 0,
+        "under_frame_cleared_texels": 14271,
+        "shipped_texels_above_roof_left_of_edge": 0,
+        "scale_rule": "blade_start_at_outer_edge",
         "raw_grip_rgba_differences": 0,
         "clipped_alpha_texels": 0,
         "saved_mask_differences": 0,
         "native_layer_matches_cut": true,
-        "outermost_tip_alpha": 121
+        "outermost_tip_alpha": 78
       },
-      "specification": "native-height capture, full retained hilt, hook at the outer surround, last displayed column at the screen edge and no loss inside the viewport"
+      "specification": "uniform scale with the blade start on the outer surround edge, the whole blade on screen; nothing drawn left of the surround's outer right edge at any height"
     },
     {
       "check": "uhd-right-sword-foreground-and-sample",
@@ -25737,7 +25713,7 @@
         "exposed_blade_sample_differences": 0,
         "visible_crop": [
           3407,
-          109,
+          77,
           3840,
           188
         ],
@@ -25760,7 +25736,7 @@
         "changed_coordinate_differences": 0,
         "subopaque_pixels_included": true
       },
-      "specification": "all staged and join pixels equal the approved hammer and the independently scaled and viewport-clipped lower sword over the continuous native rail on transparent black"
+      "specification": "all staged and join pixels equal the approved hammer and the independently scaled lower sword, with its hilt cleared under the frame, over the continuous native rail on transparent black"
     },
     {
       "check": "devil2-stage-mirror",
@@ -26241,9 +26217,9 @@
   "passed": 727,
   "input_sha256": {
     "References/codex-appearance/29-theme-decoration/geometry.json": "dcb09f0e1c7c64516e3f7630f77b4ce5a9e1be08f285103a635c04f2e27e44ac",
-    "References/codex-appearance/29-theme-decoration/ornaments.json": "f871961127651e84cf6862ff59838ca664965675a9a59a083ce278c84a12a29b",
-    "Collection/AddOns/DevilForever_Appearance/Composition.lua": "358f91e863dbf73f94f0306bc30ab4207688432d7d7df90fe655b2820546f541",
-    "Collection/AddOns/DevilForever_Appearance/OrnamentsData.lua": "096e9eb2a21b07ed15c0fcddae40170df8421fb4a2bffe5415e2c41f26f17649",
+    "References/codex-appearance/29-theme-decoration/ornaments.json": "0f7aca903a4cf6d29a1675197f04073fb22f260f784ce9e585eaeae2ca291410",
+    "Collection/AddOns/DevilForever_Appearance/Composition.lua": "4f0e6df8353f01bdb6cedd7078f0cd741808335634bd074c1eacaa004f17e19d",
+    "Collection/AddOns/DevilForever_Appearance/OrnamentsData.lua": "df54fd1f200c746099c870037b928d772ecb4e716425d644ebf536f994234609",
     "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Ornaments/fhd/join_left.tga": "57f6093f885e375fc387362bd4a65d6121478d3d769ae3fbe2aae4599a75ab1e",
     "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Ornaments/fhd/join_right.tga": "96352ed5d1b2c299fcdeb4287032cd9f97c324db73cd9240eda9e2de217c0bfc",
     "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Ornaments/qhd/join_left.tga": "ae5b41c36e1218532fb33c005017e0dbe11e15fcf6f8a9ac40cba33f697234e8",
@@ -26267,7 +26243,7 @@
     "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Parts/fhd/surround_edge_right.tga": "693b2007e96380839402e103bde9812e0699f3eb342e62ff6ef0cb74830b126f",
     "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Parts/fhd/surround_edge_top.tga": "0a4c5584fd5eda9ef8447221a68f1ad8c56d25748a2e1b0181faf8faa8a4725d",
     "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Ornaments/fhd/end_left.tga": "42d01732337f2af9df5e555a9c0c2155ff95308bcaeb91d8b312ddd4c30c34c6",
-    "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Ornaments/fhd/end_right.tga": "7c2a959d57d85e48425cc36593e057e145535a82672ba48713d20dce8142937e",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Ornaments/fhd/end_right.tga": "4f779bc0d4d507579ab161292b4990b5aa655f547469c5bfd37b78920b882a32",
     "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Parts/qhd/band_cap_left.tga": "16a85c670a4b4a5dfc06832d446929af2e8b9a9f97e146f2545cf116112b6fb0",
     "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Parts/qhd/band_cap_right.tga": "1ba91fab10ad11ded4581e56833ab7b4967e06616ac2ee38f16bd2d74e2565f7",
     "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Parts/qhd/band_fill.tga": "645ddd897edffb0497aa29636a093208052fbdc58f4cb3ac2b557a5d23e5e154",
@@ -26285,7 +26261,7 @@
     "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Parts/qhd/surround_edge_right.tga": "1171ff7ca04e78048bb76d21cff12f5129c16b869a571ea845604d2d12a1b0ec",
     "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Parts/qhd/surround_edge_top.tga": "ea1af64f8fde4147dd818d74192ff2ea7afa63ebbf877c53bdc6f74ba1bf3dcc",
     "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Ornaments/qhd/end_left.tga": "9a0ee5da35081cc78784ba97553766d489053b0ba60e438170787ed312be0e05",
-    "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Ornaments/qhd/end_right.tga": "6ee695c92138bae658c526a5b780b3cdb556d36d8abc5732acb32c22bbd2f55f",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Ornaments/qhd/end_right.tga": "7ade6d81c85c235d6fa603c102142171806905b021c254b4b8ceb7fdfc5d3660",
     "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Parts/uhd/band_cap_left.tga": "2b0ddfdd19267a1fc2965da65cec076ee15d2630926dfa3be652d74bbd6176df",
     "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Parts/uhd/band_cap_right.tga": "b473337d5e12c05465eb40618a365a9529b3e5d3e9563cfcea99277e4c9dffbb",
     "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Parts/uhd/band_fill.tga": "22beb0a3bf4dcad9b83ddfd4f1ce62ddb9517cb168a70bd10cde82afa853c334",
@@ -26303,36 +26279,36 @@
     "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Parts/uhd/surround_edge_right.tga": "bcbf15de8fc211b9c9bfb5f7d2f43c7728388102b7e72fdbf85afcd0c914b935",
     "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Parts/uhd/surround_edge_top.tga": "461985a68accf2a38f34e8a1454438356b141fdefb5d0fcf372c72a703aa7ca8",
     "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Ornaments/uhd/end_left.tga": "8027a49d626daba7cd6b484350f8b20138d450580450a694fb20d1c9d60cad6d",
-    "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Ornaments/uhd/end_right.tga": "3a860d04cc081e60dca0adff0b6db0e1d6d6c00f99d9b41234c313f2486a10ac",
-    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/weapon-registration.json": "d4ec4639117093baa94d688e97e4ffb60901e5a7d23f6520af7c3e487f0ab6cb",
+    "Collection/AddOns/DevilForever_Appearance/Themes/devil2/Ornaments/uhd/end_right.tga": "bebe112bcb228ddacd842d2c90c32cd00b69ad5958364e135cb1a28dd1d59976",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/weapon-registration.json": "3a504bf30de7d2f60a3c27fe1c30015545ab27b9c4ede71048525eac32d36180",
     "References/codex-appearance/29-theme-decoration/Codex/weapons/registration.json": "7215258d43849731500946f675fd566139c0eb44c7c5cc7074a4b01e4b80ac46",
     "References/codex-appearance/29-theme-decoration/faction-redraw/horde/fhd-round2-weapon-left.png": "d0984283e3cbae614bdf8aba99676ff992514e4baeb181a1f7b67a2bc9fc3427",
     "References/codex-appearance/29-theme-decoration/Codex/weapons/doomhammer-upper.png": "eca24a9cafd4e47399da8d96ea478e0a1325261ab997cfc4721cd16adef54ff2",
     "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/fhd-doomhammer-mask-left.png": "f066346a5a64823968bd6e116bc1d4cec03483fe9735f1a807473a0036796513",
     "References/codex-appearance/29-theme-decoration/Codex/weapons/shalamayne-r301-lower.png": "54b9102abc2685ee929b8f9d1ff92dd5f9fedce6981c4efa5a967df617f8afda",
-    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/fhd-shalamayne-right.png": "2188b017bf8ec0d487e9a1b2cab1110b3fae1cef430b87de71eda4d01ac3624f",
-    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/fhd-shalamayne-mask-right.png": "3441d1229ad959c8d682d43effcfcf4f421d369af80c06be2ba74e099d89a84e",
-    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/fhd-weapon-mask-right.png": "3441d1229ad959c8d682d43effcfcf4f421d369af80c06be2ba74e099d89a84e",
-    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/fhd-gameplay-sample.png": "8d3eb64e3665e9d65f2772f76c9e2db85a6c9dab9281b29cf8f77fff939f49c5",
-    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/fhd-corner-right-1x.png": "6bdd34bb7bd9bd2be92b784b2c99a3535eea3f46ae5d14eb1445d7f378954b1c",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/fhd-shalamayne-right.png": "2b9193d9ff5cea972702405886d0af95ca0878be716b08a2e7a8c38b22aa9a51",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/fhd-shalamayne-mask-right.png": "13638ffddf60f2e9d8e37bf2307e4ed2348a9b011e8c560a3b9d4a3875f9d204",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/fhd-weapon-mask-right.png": "13638ffddf60f2e9d8e37bf2307e4ed2348a9b011e8c560a3b9d4a3875f9d204",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/fhd-gameplay-sample.png": "0da82c4ffb043e89b50c43fd1d4adecc3787d3555cb982cb36dbaa5618a789b7",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/fhd-corner-right-1x.png": "be6eab9515c79239d05e7e904a836d50991405919b5f7d6019120b75dc18a7ea",
     "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/fhd-corner-left-1x.png": "30e85b6002b273797ae3b9964a3375e185b6d7c34e0f002d999c453db00f1960",
     "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/fhd-divider-1x.png": "5909e4ca0c81b933be303d431474a9f2d202a31aa8e29924cd235e13621c5aed",
     "References/codex-appearance/29-theme-decoration/faction-redraw/horde/qhd-round2-weapon-left.png": "9c55cb9c9d275a52029854d445097647cb4d71aec513932f2510a252941aaaf4",
     "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/qhd-doomhammer-mask-left.png": "2ba05069a571e8fd2be8858bebb5523e4fd9d0f888e3a9e1818ca02777bc6ea6",
-    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/qhd-shalamayne-right.png": "b720f3c3cef1b9ed40e8394462217780a457fee0a3e6c89bd01909875b24a965",
-    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/qhd-shalamayne-mask-right.png": "cad55ba93a981ebd8d4c3090f057071819c1366d3e739f0b1894ebd4cd992441",
-    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/qhd-weapon-mask-right.png": "cad55ba93a981ebd8d4c3090f057071819c1366d3e739f0b1894ebd4cd992441",
-    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/qhd-gameplay-sample.png": "13ba82861025088fce047360e153ba3392249a657d279592043825e1e0b8d8fe",
-    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/qhd-corner-right-1x.png": "0a8dbbc2050d83a1c82cecbb403369e6ed9fa182ddb43d95063ed49d9a08a8a3",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/qhd-shalamayne-right.png": "de44eae1464a33b3b58e497fa656c7d4293ebc43623b6f722ab85566dd8eba82",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/qhd-shalamayne-mask-right.png": "2028dc67c26563c5e975bdd8e432d6a4186818a3053f1ca4e2b5a321c79d9d73",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/qhd-weapon-mask-right.png": "2028dc67c26563c5e975bdd8e432d6a4186818a3053f1ca4e2b5a321c79d9d73",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/qhd-gameplay-sample.png": "83eac9dfdd6647b9e97b4e9ad48bd682903ff5eeb530e6438a93fa4ea76d836c",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/qhd-corner-right-1x.png": "4509dfd04dc1494ba95516adbef183b51a95e69ccb002f0b9cbc4daa3a8ead78",
     "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/qhd-corner-left-1x.png": "e9dbcc6ffeea155b73c195352ae10778edc458a663e4c2bd0ca459632bc21067",
     "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/qhd-divider-1x.png": "65c92b2dbd1c077369d1175dde48de63c96256e8f3978f1840ea62025c355744",
     "References/codex-appearance/29-theme-decoration/faction-redraw/horde/uhd-round2-weapon-left.png": "b5fdeb4ecd6111117682ffdaada7a258b5ce7b27d1fe75dc1ff944a18f5fc506",
     "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/uhd-doomhammer-mask-left.png": "a905139755c92ecf93af18552b9c7c64c91d029327355e436bbc3e0b6d14d54f",
-    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/uhd-shalamayne-right.png": "37da691664b7896f3725ceeba621f48b70241e4e46f0ca88885f7d1185b9d236",
-    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/uhd-shalamayne-mask-right.png": "e5822d40d952a4ee390476c4da68eb733589f45f593a9a1683058130bdfc9319",
-    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/uhd-weapon-mask-right.png": "e5822d40d952a4ee390476c4da68eb733589f45f593a9a1683058130bdfc9319",
-    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/uhd-gameplay-sample.png": "7733ba86cc91b3387b9e3331faf07170a885697eb86efc8d62258d521fa8f72d",
-    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/uhd-corner-right-1x.png": "1de0c49899d5da605bcdbce2b11d39027649b2f4de25cd845d32d6ed3dec0187",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/uhd-shalamayne-right.png": "3e2878d2a5aa06e45a98b8c98844246df9688ea7e83d7c80a2ff702fe547f2a3",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/uhd-shalamayne-mask-right.png": "53cc2f1e3e25e04a5878b736b495706acbdeac6ab9242525a36baf5dfbe0e9bd",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/uhd-weapon-mask-right.png": "53cc2f1e3e25e04a5878b736b495706acbdeac6ab9242525a36baf5dfbe0e9bd",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/uhd-gameplay-sample.png": "814b2955bf128fcc68761b62c3e51bd73213d9e6284ed280df9117ceecd56490",
+    "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/uhd-corner-right-1x.png": "d34149ac14174f579ae414c600ab04b6414aca02b9ef45ed8818c78d0a712809",
     "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/uhd-corner-left-1x.png": "383ae2b59eda6d68ae108a5904d39f841f34388cf6ac16390bbc33c95bb30971",
     "References/codex-appearance/29-theme-decoration/faction-redraw/devil2/uhd-divider-1x.png": "0547be618073181f183d26cbb0afaa81c32f3bb85d57392bb693c0f0e5def4b4",
     "References/codex-appearance/29-theme-decoration/artwork/faction-redraw/devil2/prompt-set.json": "163e2514d4223f6190d73cb96c894760cbd7fde22b251cc48872b5df20fd0cf4"
@@ -26657,10 +26633,9 @@
         },
         "right": {
           "uniform_scale": 0.3784965034965035,
-          "height_proportional_scale": 0.3784965034965035,
-          "unclipped_tip_world_x": 2081,
-          "clipped_width_px": 162,
-          "offscreen_nonzero_texels": 3417,
+          "unclipped_tip_world_x": 1919,
+          "clipped_width_px": 0,
+          "offscreen_nonzero_texels": 0,
           "lost_inside_viewport": 0,
           "scaled_size": [
             257,
@@ -26672,31 +26647,34 @@
             682,
             113
           ],
-          "source_hook_x": 110,
+          "source_blade_start_x": 272,
           "world_tip_x": 1919,
           "screen_last_x": 1919,
-          "tall_hook_x": 1865,
+          "blade_start_world_x": 1765,
           "surround_outer_x": 1865,
           "cut_face_y": 850,
           "world_bounds_xyxy": [
-            1825,
-            810,
+            1865,
+            829,
             1920,
             850
           ],
           "ornament_box": [
-            1825,
+            1663,
             796,
             1920,
             860
           ],
-          "grip_inside_px": 40,
-          "retained_nonzero_grip_texels": 500,
+          "grip_inside_px": 202,
+          "retained_nonzero_grip_texels": 0,
+          "under_frame_cleared_texels": 4402,
+          "shipped_texels_above_roof_left_of_edge": 0,
+          "scale_rule": "kept_pre_r356",
           "raw_grip_rgba_differences": 0,
-          "clipped_alpha_texels": 3417,
+          "clipped_alpha_texels": 0,
           "saved_mask_differences": 0,
           "native_layer_matches_cut": true,
-          "outermost_tip_alpha": 255,
+          "outermost_tip_alpha": 153,
           "compared_button_cells": 36,
           "per_cell": [
             {
@@ -26947,15 +26925,14 @@
           ]
         },
         "right": {
-          "uniform_scale": 0.5046620046620046,
-          "height_proportional_scale": 0.5046620046620046,
-          "unclipped_tip_world_x": 2619,
-          "clipped_width_px": 60,
-          "offscreen_nonzero_texels": 1292,
+          "uniform_scale": 0.5585365853658537,
+          "unclipped_tip_world_x": 2559,
+          "clipped_width_px": 0,
+          "offscreen_nonzero_texels": 0,
           "lost_inside_viewport": 0,
           "scaled_size": [
-            343,
-            53
+            379,
+            59
           ],
           "source_alpha_bounds_after_flip": [
             3,
@@ -26963,31 +26940,34 @@
             682,
             113
           ],
-          "source_hook_x": 110,
+          "source_blade_start_x": 272,
           "world_tip_x": 2559,
           "screen_last_x": 2559,
-          "tall_hook_x": 2331,
+          "blade_start_world_x": 2331,
           "surround_outer_x": 2331,
           "cut_face_y": 1174,
           "world_bounds_xyxy": [
-            2277,
-            1121,
+            2331,
+            1119,
             2560,
             1174
           ],
           "ornament_box": [
-            2277,
+            2181,
             1110,
             2560,
             1186
           ],
-          "grip_inside_px": 54,
-          "retained_nonzero_grip_texels": 847,
+          "grip_inside_px": 150,
+          "retained_nonzero_grip_texels": 0,
+          "under_frame_cleared_texels": 4299,
+          "shipped_texels_above_roof_left_of_edge": 0,
+          "scale_rule": "blade_start_at_outer_edge",
           "raw_grip_rgba_differences": 0,
-          "clipped_alpha_texels": 1292,
+          "clipped_alpha_texels": 0,
           "saved_mask_differences": 0,
           "native_layer_matches_cut": true,
-          "outermost_tip_alpha": 255,
+          "outermost_tip_alpha": 146,
           "compared_button_cells": 36,
           "per_cell": [
             {
@@ -27177,7 +27157,7 @@
           "exposed_blade_sample_differences": 0,
           "visible_crop": [
             2331,
-            79,
+            73,
             2560,
             132
           ],
@@ -27238,15 +27218,14 @@
           ]
         },
         "right": {
-          "uniform_scale": 0.756993006993007,
-          "height_proportional_scale": 0.756993006993007,
+          "uniform_scale": 1.0560975609756098,
           "unclipped_tip_world_x": 3839,
           "clipped_width_px": 0,
           "offscreen_nonzero_texels": 0,
           "lost_inside_viewport": 0,
           "scaled_size": [
-            514,
-            79
+            717,
+            111
           ],
           "source_alpha_bounds_after_flip": [
             3,
@@ -27254,31 +27233,34 @@
             682,
             113
           ],
-          "source_hook_x": 110,
+          "source_blade_start_x": 272,
           "world_tip_x": 3839,
           "screen_last_x": 3839,
-          "tall_hook_x": 3407,
+          "blade_start_world_x": 3407,
           "surround_outer_x": 3407,
           "cut_face_y": 1804,
           "world_bounds_xyxy": [
-            3326,
-            1725,
+            3407,
+            1702,
             3840,
             1804
           ],
           "ornament_box": [
-            3326,
-            1712,
+            3123,
+            1693,
             3840,
             1820
           ],
-          "grip_inside_px": 81,
-          "retained_nonzero_grip_texels": 1777,
+          "grip_inside_px": 284,
+          "retained_nonzero_grip_texels": 0,
+          "under_frame_cleared_texels": 14271,
+          "shipped_texels_above_roof_left_of_edge": 0,
+          "scale_rule": "blade_start_at_outer_edge",
           "raw_grip_rgba_differences": 0,
           "clipped_alpha_texels": 0,
           "saved_mask_differences": 0,
           "native_layer_matches_cut": true,
-          "outermost_tip_alpha": 121,
+          "outermost_tip_alpha": 78,
           "compared_button_cells": 36,
           "per_cell": [
             {
@@ -27468,7 +27450,7 @@
           "exposed_blade_sample_differences": 0,
           "visible_crop": [
             3407,
-            109,
+            77,
             3840,
             188
           ],

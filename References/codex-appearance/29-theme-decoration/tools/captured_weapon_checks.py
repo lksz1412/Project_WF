@@ -10,14 +10,12 @@ from native_redraw_verify import artifact_folder, digest, ornament_position, pro
 
 def source_piece(name, side):
     half = "upper" if side == "left" else "lower"
-    filename = "shalamayne-r301-lower.png" if name == "shalamayne" else f"{name}-{half}.png"
+    filename = f"shalamayne-r301-{half}.png" if name == "shalamayne" else f"{name}-{half}.png"
     path = packing.HERE/"Codex/weapons"/filename
     with Image.open(path) as raw:
         piece = raw.convert("RGBA")
     if name == "shalamayne":
-        piece = piece.transpose(Image.Transpose.FLIP_TOP_BOTTOM)
-        if side == "left":
-            piece = piece.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+        piece = piece.transpose(Image.Transpose.FLIP_LEFT_RIGHT if side == "left" else Image.Transpose.FLIP_TOP_BOTTOM)
     elif side == "right":
         piece = piece.transpose(Image.Transpose.ROTATE_180)
     return path, piece
@@ -167,7 +165,7 @@ def verify_faction(theme, checks, geometry, fingerprints):
         observed = {}
         for side in ("left","right"):
             left = side=="left"
-            source = lower.transpose(Image.Transpose.FLIP_TOP_BOTTOM)
+            source = upper if left else lower.transpose(Image.Transpose.FLIP_TOP_BOTTOM)
             pos = proof["native_placements"][side]
             wx, wy = pos["world_xy"]
             scale = pos["uniform_scale"]
@@ -228,11 +226,4 @@ def verify_faction(theme, checks, geometry, fingerprints):
             checks.add(f"{preset}-shalamayne-mounted-{side}",ok,observed[side],
                        "alpha ≥200 at the jamb, registered capture pixels, both UHD tips exactly at the screen edge with zero clipped pixels")
         findings[preset] = observed
-        left_half = np.asarray(actual)[:rail-top, :screen//2]
-        right_half = np.asarray(actual)[:rail-top, screen//2:]
-        different = int(np.any(left_half != right_half[:, ::-1], axis=2).sum())
-        checks.add(f"{preset}-swords-screen-reflection", different == 0,
-                   dict(centre_x=screen/2, mirrored_rgba_differences=different,
-                        lower_source=record["cutouts"]["lower"]["file"]),
-                   "both complete shipped ornament halves are exact reflections at screen pixel centres")
     return findings

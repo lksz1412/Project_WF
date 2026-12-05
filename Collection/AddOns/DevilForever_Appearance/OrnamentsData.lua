@@ -31,14 +31,14 @@ DevilForever_OrnamentsData = {
         {anchor = "end_right", file = "Themes\\alliance\\Ornaments\\qhd\\join_right.tga", width = 4, height = 87, canvas = {4, 128}, offset = {-218, -87}, layer = "join"},
       },
       uhd = {
-        {anchor = "end_left", file = "Themes\\alliance\\Ornaments\\uhd\\end_left.tga", width = 320, height = 124, canvas = {512, 128}, offset = {0, -124}},
-        {anchor = "end_right", file = "Themes\\alliance\\Ornaments\\uhd\\end_right.tga", width = 320, height = 124, canvas = {512, 128}, offset = {-320, -124}},
+        {anchor = "end_left", file = "Themes\\alliance\\Ornaments\\uhd\\end_left.tga", width = 320, height = 131, canvas = {512, 256}, offset = {0, -131}},
+        {anchor = "end_right", file = "Themes\\alliance\\Ornaments\\uhd\\end_right.tga", width = 320, height = 131, canvas = {512, 256}, offset = {-320, -131}},
         {anchor = "divider1_top", file = "Themes\\alliance\\Ornaments\\uhd\\divider1_top.tga", width = 26, height = 12, canvas = {32, 16}, offset = {-13, 12}},
         {anchor = "divider2_top", file = "Themes\\alliance\\Ornaments\\uhd\\divider2_top.tga", width = 26, height = 12, canvas = {32, 16}, offset = {-13, 12}},
         {anchor = "divider3_top", file = "Themes\\alliance\\Ornaments\\uhd\\divider3_top.tga", width = 26, height = 12, canvas = {32, 16}, offset = {-13, 12}},
         {anchor = "divider4_top", file = "Themes\\alliance\\Ornaments\\uhd\\divider4_top.tga", width = 26, height = 12, canvas = {32, 16}, offset = {-13, 12}},
-        {anchor = "end_left", file = "Themes\\alliance\\Ornaments\\uhd\\join_left.tga", width = 97, height = 124, canvas = {128, 128}, offset = {320, -124}, layer = "join"},
-        {anchor = "end_right", file = "Themes\\alliance\\Ornaments\\uhd\\join_right.tga", width = 97, height = 124, canvas = {128, 128}, offset = {-417, -124}, layer = "join"},
+        {anchor = "end_left", file = "Themes\\alliance\\Ornaments\\uhd\\join_left.tga", width = 97, height = 131, canvas = {128, 256}, offset = {320, -131}, layer = "join"},
+        {anchor = "end_right", file = "Themes\\alliance\\Ornaments\\uhd\\join_right.tga", width = 97, height = 131, canvas = {128, 256}, offset = {-417, -131}, layer = "join"},
       },
     },
     ["devil"] = {
@@ -62,19 +62,19 @@ DevilForever_OrnamentsData = {
     ["devil2"] = {
       fhd = {
         {anchor = "end_left", file = "Themes\\devil2\\Ornaments\\fhd\\end_left.tga", width = 71, height = 95, canvas = {128, 128}, offset = {0, -95}},
-        {anchor = "end_right", file = "Themes\\devil2\\Ornaments\\fhd\\end_right.tga", width = 95, height = 64, canvas = {128, 64}, offset = {-95, -64}, layer = "below_surround_and_buttons"},
+        {anchor = "end_right", file = "Themes\\devil2\\Ornaments\\fhd\\end_right.tga", width = 257, height = 64, canvas = {512, 64}, offset = {-257, -64}, layer = "below_surround_and_buttons"},
         {anchor = "end_left", file = "Themes\\devil2\\Ornaments\\fhd\\join_left.tga", width = 6, height = 6, canvas = {8, 8}, offset = {55, -10}, layer = "above_surround"},
         {anchor = "end_right", file = "Themes\\devil2\\Ornaments\\fhd\\join_right.tga", width = 6, height = 6, canvas = {8, 8}, offset = {-61, -10}, layer = "above_surround"},
       },
       qhd = {
         {anchor = "end_left", file = "Themes\\devil2\\Ornaments\\qhd\\end_left.tga", width = 214, height = 112, canvas = {256, 128}, offset = {0, -112}},
-        {anchor = "end_right", file = "Themes\\devil2\\Ornaments\\qhd\\end_right.tga", width = 283, height = 76, canvas = {512, 128}, offset = {-283, -76}, layer = "below_surround_and_buttons"},
+        {anchor = "end_right", file = "Themes\\devil2\\Ornaments\\qhd\\end_right.tga", width = 379, height = 76, canvas = {512, 128}, offset = {-379, -76}, layer = "below_surround_and_buttons"},
         {anchor = "end_left", file = "Themes\\devil2\\Ornaments\\qhd\\join_left.tga", width = 34, height = 112, canvas = {64, 128}, offset = {214, -112}, layer = "above_surround"},
         {anchor = "end_right", file = "Themes\\devil2\\Ornaments\\qhd\\join_right.tga", width = 8, height = 8, canvas = {8, 8}, offset = {-237, -12}, layer = "above_surround"},
       },
       uhd = {
         {anchor = "end_left", file = "Themes\\devil2\\Ornaments\\uhd\\end_left.tga", width = 320, height = 160, canvas = {512, 256}, offset = {0, -160}},
-        {anchor = "end_right", file = "Themes\\devil2\\Ornaments\\uhd\\end_right.tga", width = 514, height = 108, canvas = {1024, 128}, offset = {-514, -108}, layer = "below_surround_and_buttons"},
+        {anchor = "end_right", file = "Themes\\devil2\\Ornaments\\uhd\\end_right.tga", width = 717, height = 127, canvas = {1024, 128}, offset = {-717, -127}, layer = "below_surround_and_buttons"},
         {anchor = "end_left", file = "Themes\\devil2\\Ornaments\\uhd\\join_left.tga", width = 140, height = 160, canvas = {256, 256}, offset = {320, -160}, layer = "above_surround"},
         {anchor = "end_right", file = "Themes\\devil2\\Ornaments\\uhd\\join_right.tga", width = 12, height = 12, canvas = {16, 16}, offset = {-445, -16}, layer = "above_surround"},
       },

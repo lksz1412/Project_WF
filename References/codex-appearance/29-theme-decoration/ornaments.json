@@ -1051,28 +1051,28 @@
           "anchor": "end_left",
           "file": "Themes/alliance/Ornaments/uhd/end_left.tga",
           "width": 320,
-          "height": 124,
+          "height": 131,
           "canvas": [
             512,
-            128
+            256
           ],
           "offset": [
             0,
-            -124
+            -131
           ]
         },
         {
           "anchor": "end_right",
           "file": "Themes/alliance/Ornaments/uhd/end_right.tga",
           "width": 320,
-          "height": 124,
+          "height": 131,
           "canvas": [
             512,
-            128
+            256
           ],
           "offset": [
             -320,
-            -124
+            -131
           ]
         },
         {
@@ -2436,14 +2436,14 @@
         {
           "anchor": "end_right",
           "file": "Themes/devil2/Ornaments/fhd/end_right.tga",
-          "width": 95,
+          "width": 257,
           "height": 64,
           "canvas": [
-            128,
+            512,
             64
           ],
           "offset": [
-            -95,
+            -257,
             -64
           ],
           "layer": "below_surround_and_buttons"
@@ -2467,14 +2467,14 @@
         {
           "anchor": "end_right",
           "file": "Themes/devil2/Ornaments/qhd/end_right.tga",
-          "width": 283,
+          "width": 379,
           "height": 76,
           "canvas": [
             512,
             128
           ],
           "offset": [
-            -283,
+            -379,
             -76
           ],
           "layer": "below_surround_and_buttons"
@@ -2498,15 +2498,15 @@
         {
           "anchor": "end_right",
           "file": "Themes/devil2/Ornaments/uhd/end_right.tga",
-          "width": 514,
-          "height": 108,
+          "width": 717,
+          "height": 127,
           "canvas": [
             1024,
             128
           ],
           "offset": [
-            -514,
-            -108
+            -717,
+            -127
           ],
           "layer": "below_surround_and_buttons"
         }

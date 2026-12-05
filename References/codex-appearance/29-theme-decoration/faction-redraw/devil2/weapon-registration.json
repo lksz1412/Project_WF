@@ -108,14 +108,14 @@
             682,
             113
           ],
-          "source_hook_x": 110,
+          "source_blade_start_x": 272,
           "uniform_scale": 0.3784965034965035,
           "world_xy": [
-            1825,
+            1663,
             810
           ],
           "mount_xy": [
-            1825,
+            1663,
             810
           ],
           "native_half_size": [
@@ -125,14 +125,16 @@
           "native_layer": "fhd-shalamayne-right.png",
           "cut_face": "bottom",
           "cut_face_y": 850,
-          "first_guard_x": 1865,
-          "tip_x": 1919,
-          "tucked_width": 40,
-          "height_proportional_scale": 0.3784965034965035,
-          "source_tip_world_x": 2081,
-          "clipped_width_px": 162,
-          "clipped_alpha_texels": 3417,
-          "scale_constraint": "approved UHD scale multiplied by physical height/2160; clip only at the screen edge",
+          "blade_start_world_x": 1765,
+          "tip_world_x": 1919,
+          "screen_last_x": 1919,
+          "tucked_width": 202,
+          "clipped_width_px": 0,
+          "clipped_alpha_texels": 0,
+          "under_frame_cleared_texels": 4402,
+          "scale_rule": "kept_pre_r356",
+          "scale_source_revision": "e1fcf0f5",
+          "scale_constraint": "scale recorded at e1fcf0f5; blade tip on the last screen column; everything left of the surround's outer edge cleared",
           "weapon_mask": "fhd-shalamayne-mask-right.png",
           "mask_origin": [
             0,
@@ -197,31 +199,32 @@
             682,
             113
           ],
-          "source_hook_x": 110,
-          "uniform_scale": 0.5046620046620046,
+          "source_blade_start_x": 272,
+          "uniform_scale": 0.5585365853658537,
           "world_xy": [
-            2277,
-            1121
+            2181,
+            1115
           ],
           "mount_xy": [
-            2277,
-            1121
+            2181,
+            1115
           ],
           "native_half_size": [
-            343,
-            53
+            379,
+            59
           ],
           "native_layer": "qhd-shalamayne-right.png",
           "cut_face": "bottom",
           "cut_face_y": 1174,
-          "first_guard_x": 2331,
-          "tip_x": 2559,
-          "tucked_width": 54,
-          "height_proportional_scale": 0.5046620046620046,
-          "source_tip_world_x": 2619,
-          "clipped_width_px": 60,
-          "clipped_alpha_texels": 1292,
-          "scale_constraint": "approved UHD scale multiplied by physical height/2160; clip only at the screen edge",
+          "blade_start_world_x": 2331,
+          "tip_world_x": 2559,
+          "screen_last_x": 2559,
+          "tucked_width": 150,
+          "clipped_width_px": 0,
+          "clipped_alpha_texels": 0,
+          "under_frame_cleared_texels": 4299,
+          "scale_rule": "blade_start_at_outer_edge",
+          "scale_constraint": "blade start (source column 272, first column past the gold guard) at the surround's outer edge; blade tip on the last screen column; uniform scale",
           "weapon_mask": "qhd-shalamayne-mask-right.png",
           "mask_origin": [
             0,
@@ -286,31 +289,32 @@
             682,
             113
           ],
-          "source_hook_x": 110,
-          "uniform_scale": 0.756993006993007,
+          "source_blade_start_x": 272,
+          "uniform_scale": 1.0560975609756098,
           "world_xy": [
-            3326,
-            1725
+            3123,
+            1693
           ],
           "mount_xy": [
-            3326,
-            1725
+            3123,
+            1693
           ],
           "native_half_size": [
-            514,
-            79
+            717,
+            111
           ],
           "native_layer": "uhd-shalamayne-right.png",
           "cut_face": "bottom",
           "cut_face_y": 1804,
-          "first_guard_x": 3407,
-          "tip_x": 3839,
-          "tucked_width": 81,
-          "height_proportional_scale": 0.756993006993007,
-          "source_tip_world_x": 3839,
+          "blade_start_world_x": 3407,
+          "tip_world_x": 3839,
+          "screen_last_x": 3839,
+          "tucked_width": 284,
           "clipped_width_px": 0,
           "clipped_alpha_texels": 0,
-          "scale_constraint": "approved UHD scale multiplied by physical height/2160; clip only at the screen edge",
+          "under_frame_cleared_texels": 14271,
+          "scale_rule": "blade_start_at_outer_edge",
+          "scale_constraint": "blade start (source column 272, first column past the gold guard) at the surround's outer edge; blade tip on the last screen column; uniform scale",
           "weapon_mask": "uhd-shalamayne-mask-right.png",
           "mask_origin": [
             0,
