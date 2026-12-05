@@ -1268,3 +1268,113 @@ devil2_redraw.py 재실행: devil2-rerun-stable
   - 레일 윗행(검): fhd·qhd·uhd 모두 차이 0 화소. round2-weapon-left/right.png 도 서로 정확한 거울.
   - 배율·크기·끝: 좌우 uniform_scale = common_scale(fhd 0.3072 · qhd 0.5317 · uhd 1.0171) · 크기 같음(210×35 · 364×60 · 696×115) · 검끝 0 / 마지막 열 · 검날 시작 fhd 126 / 1794(둘레 아래) · qhd 218 / 2342 · uhd 417 / 3423(= 둘레 바깥 좌우 끝).
   - 레일 행(rail~split)만 차이: fhd 940 · qhd 5222 · uhd 13322 화소. 원화 주물의 왼쪽 끝과 오른쪽 끝을 따로 재단한 레일 구간이라 원래 거울이 아님 — e1fcf0f5 의 끝 장식만으로 같은 비교: fhd 940 · qhd 5126 · uhd 10222(이음 미포함). 이번 변경으로 생긴 차이 아님.
+
+---
+
+## 21차 — R360 alliance 왼쪽 = 위쪽 절반(upper cut), 오른쪽 = 아래쪽 절반(lower cut) — 영향 지도 먼저
+
+사용자 R360: 한 검 이미지를 손잡이 중심선으로 나눈 두 반쪽을 좌우에 놓는 것인데 지금은 양쪽이 같은 lower(거울)다. master 결정: 왼쪽 = upper cut, 오른쪽 = lower cut(지금대로) · 칼날 절단면이 레일에 앉고 날은 바깥(x=0)을 향함 · 해상도별 배율은 오른쪽과 같음 · 둘레 열 지움·검끝 x=0·화면 밖 잘림 없음 · horde·devil2 망치 경로 변경 없음 · 검사기는 등록 컷 파일과 화소 대조로 독립 확인하고 좌=거울(우) 요구 검사는 없애거나 고침.
+
+측정(읽은 것): Codex/weapons/registration.json shalamayne r301 — cut_y 80 · whole 684×193 · upper 684×80 bbox (3,5,682,80) · lower 684×113 bbox (3,0,682,105). upper 는 절단면이 이미 아래 행(79)이라 위아래 뒤집기 없이 좌우만 뒤집으면 절단면이 레일, 날이 x=0 쪽. 금빛 가드 끝 열(알파≥128 · R−B≥40 · R≥80 인 마지막 열 + 1): lower(위아래 뒤집은 것) 272 = BLADE_START 와 같음 · upper 255.
+
+| 자리 | 유형 | 찾은 방법 | 판정 | 이유 |
+|---|---|---|---|---|
+| tools/split_weapon_redraw.py fit_sword_pair | 생성기 | 정독(19차 63-125) | 함께 고침 | 왼쪽 조각을 upper 로 · 같은 배율·같은 표본 변환 · 맞춤 조건에 왼쪽 검끝도 넣음 |
+| tools/split_weapon_redraw.py mounted_weapon | 생성기 | 정독(160-225) | 함께 고침 | source_half·transform 기록 · kept(FHD) 위치를 조각마다 bbox 로 · copies_per_half |
+| tools/split_weapon_redraw.py oriented_half(54) | 생성기 보조 | grep(부르는 곳 없음) | 함께 고침 | 왼쪽도 lower 를 돌려주는 같은 원인 |
+| tools/alliance_redraw_verify.py registered-sword · sword-scale-rule | 검사기 | 정독(204-260) | 함께 고침 | 생성기 함수(fit_sword_pair) 대신 등록 컷 파일을 직접 읽어 기록 배율·위치로 재구성해 화소 대조 · 좌=upper·우=lower 확인 |
+| tools/captured_weapon_checks.py verify_faction alliance 분기 · source_piece | 검사기(부르는 실행기 없음) | grep mirror/reflection | 함께 고침 | 좌=거울(우) 요구 검사(swords-screen-reflection) 제거 · 왼쪽 조각을 upper 로 · 그 밖 옛 규칙은 18차 결정 대기 4 그대로 |
+| tools/devil2_redraw.py · devil2_redraw_verify.py · horde 경로 | 다른 테마 | — | 영향 없음 | lower 만 씀 · BLADE_START 상수 그대로 |
+| faction-redraw/alliance round2-sources.json · sources.json · <p>-round2-weapon-left.png · registered-shoulder-left.png · proposal-join-left.png | 기록 | 생성기 | 함께 고침(스테이징 → 복사) | |
+| Themes/alliance/Ornaments/<p>/end_left.tga · join_left.tga · ornaments.json · OrnamentsData.lua | 출하 | 생성기 | 함께 고침 | 왼쪽 높이 바뀜(upper 가 낮음) |
+| 견본·자르기·sample-sources.json · checks.json | 기록 | 도구 재실행 | 함께 고침 | |
+| index.md 157 | 문서 | grep | 함께 고침 | 「두 반쪽을 좌우에」 반영 |
+| 18~20차 절 · 20차 거울 확인 | 기록 | — | 영향 없음(기록) | 당시 상태 |
+
+정해야 할 기본값(결정 대기로 올림): upper 의 금빛 끝 열 255 를 둘레 바깥 왼쪽 끝에 놓으면 같은 배율에서 검끝이 화면 밖으로 round(17×배율) px(fhd 5 · qhd 9 · uhd 17) 나가거나, 왼쪽 배율을 줄여야 한다(같은 배율·잘림 없음과 충돌). 기본값 = 두 반쪽을 같은 원본 열 기준으로 대칭 배치(원본 열 272 가 양쪽 둘레 바깥 끝 — 한 검의 두 반쪽이 같은 자리에서 갈라진 모양) · upper 의 255-271 열(은빛 갈고리 윗부분 17열)은 둘레 아래로 들어가 지워진다.
+
+### 21차 — 바꾼 것 (rf27 HEAD 2c7a5598 위)
+- split_weapon_redraw.py: fit_sword_pair 가 왼쪽 조각을 upper cut 으로 만듦(같은 배율·같은 bicubic 표본 변환 → 좌우 반전) · blade-start 맞춤 조건에 upper 검끝도 넣음 · mounted_weapon 의 FHD(kept) 위치를 조각마다 알파 bbox 로 · 기록 source_half 왼쪽 "upper"(horde 는 원래도 왼쪽 upper — 값 같음, 시험으로 확인) · transform 문구 · copies_per_half {upper 1, lower 1} · oriented_half 도 왼쪽 upper.
+- alliance_redraw_verify.py: fit_sword_pair 를 쓰지 않고 registration.json 의 upper/lower 컷 파일(sha256 대조)을 직접 읽어 기록 배율·표본 변환으로 재구성 → 저장 PNG·출하 합성과 화소 대조 · 기록 source_half = 쓴 컷 확인.
+- captured_weapon_checks.py(부르는 실행기 없는 alliance 분기): swords-screen-reflection(좌=거울 우) 검사 제거 · 왼쪽 조각 upper · source_piece 도 upper/lower.
+- index.md 157 · 출하 end_left·join_left(fhd·qhd·uhd 중 바뀐 것) · alliance 기록 PNG·round2-sources.json · 견본 · checks.json. OrnamentsData.lua·ornaments.json·sources.json 은 크기·위치가 같아 바뀌지 않음.
+
+### 21차 — 결과
+| preset | 배율(좌우 같음) | 왼쪽 = upper cut 보이는 상자 | 오른쪽 = lower cut 보이는 상자 | 둘레 바깥 좌우 끝 사이 화소(레일 위 전 높이) |
+|---|---|---|---|---|
+| fhd | 0.3072 (kept) | [0,840,47,850] | [1873,835,1920,850] | 0 |
+| qhd | 0.5317 | [0,1134,218,1174] | [2342,1124,2560,1174] | 0 |
+| uhd | 1.0171 | [0,1727,417,1804] | [3423,1707,3840,1804] | 0 |
+- 왼쪽 조각 크기 fhd 210×25 · qhd 364×43 · uhd 696×81(upper 가 lower 보다 낮음) · 검끝 x=0 · 오른쪽은 19차와 같음.
+- 왼쪽 ≠ 거울(오른쪽): round2-weapon-left/right PNG 비교 세 해상도 모두 다름(알파 화소 수 fhd 103/596 · qhd 2763/5799 · uhd 9730/21358).
+- 눈에 띄는 점: upper cut 의 원본 열 272-282(갈고리 윗부분 끝)가 둘레 바로 바깥에 작은 조각으로 따로 보임(UHD x≈405-420) — 컷 그대로의 모양. upper 의 가는 날 끝선(낮은 알파)이 x=0 까지 이어짐.
+- horde: mounted_weapon('horde','uhd') 의 좌우 world_xy·source_half 가 출하 기록과 같음 · horde·devil2 파일 변경 0.
+
+### 21차 — 게이트 (원 출력 = C:/Users/lksz1/AppData/Local/Temp/claude/5062790c2658c14f/8388d4ac-c731-4687-8ba3-ef876e4d04e3/scratchpad/r356/gates21.s1RO)
+```text
+run.py: lupa=2.8 cases=9 passed=9 failed=0
+parts.py: lupa=2.8 cases=20 passed=20 failed=0
+luacheck: runtime=Lua 5.1 luajit=False lupa=2.8 checked=8 failed=0
+hud_parts --check: part files=660 problems=0 shipped table compared=True
+ornaments_data --check: themes=13 entries=348 join files=54 ... differing=0 stray joins=0
+alliance_redraw_verify: alliance redraw checks=574 passed=574 failed=0
+devil2_redraw_verify: devil2 redraw checks=727 passed=727 failed=0
+native_redraw_verify alliance --output: alliance redraw checks=484 passed=484 failed=0
+shipped_ornament_samples render alliance ×2: samples-stable
+```
+렌더: C:/Users/lksz1/AppData/Local/Temp/claude/5062790c2658c14f/8388d4ac-c731-4687-8ba3-ef876e4d04e3/scratchpad/r356/render21.FIVS (alliance-{uhd,qhd,fhd}_layer / -no-aux-buttons / -with-aux-buttons · crop-uhd-left.png · crop-uhd-right.png · z-qhd-left.png · z-fhd-left.png)
+읽은 범위(21차): Codex/weapons/registration.json shalamayne r301 · upper/lower 컷 알파·색 측정 · split_weapon_redraw.py 50-60, 63-130, 160-225 · captured_weapon_checks.py 1-25, 160-238 · alliance_redraw_verify.py 205-262.
+결정 대기(21차): upper 의 금빛 끝 열 255(측정) 대신 lower 와 같은 원본 열 272 를 둘레 끝에 맞춤 — 255 를 끝에 두면 같은 배율에서 검끝이 화면 밖으로 fhd 5 · qhd 9 · uhd 17 px 나가거나 왼쪽 배율을 줄여야 함.
+
+---
+
+## 22차 — R360 검수 반영(중간 1 떨어진 조각 · 중간 2 날 몸통 아래 빈 줄) — 영향 지도 먼저
+
+master 결정(다시 열지 않음): ① 왼쪽(upper)에서 둘레 밖 본체와 이어지지 않은 화소는 모두 지움(272 열 = 둘레 끝은 그대로) ② 왼쪽 반쪽을 내려 날 몸통의 가장 낮은 불투명(알파≥200) 가장자리가 레일 윗선에 닿게 하고, 그 때문에 레일 행과 겹치는 아래 얇은 띠는 지움(같은 배율·늘림 없음·화면 밖 없음) ③ index.md:157 을 출하 모양대로 ④ 검사기: 등록 컷 화소 대조를 지움·세로 이동에 맞게 · 새 검사 = 둘레 밖 왼쪽의 떨어진 알파 0 · 날 몸통 아래~레일 윗선 빈 행 0(UHD x 150-340, QHD·FHD 같은 원본 열 구간) — 출하 TGA 에서 독립 계산.
+
+측정(upper cut 원본): 날 몸통 불투명 아래 행 = 71(열 360-560 일정) · 72-76 행 투명 · 77-79 행 얇은 띠 · 283-309 열 빈 구멍 · 245-282 열 따로 떨어진 은빛 가시 묶음. 출하 왼쪽 층(UHD) 불투명 성분: 본체 행 1729-1797 · 띠 1802-1803(따로) · 조각 x 406-416 → 내릴 거리 UHD 6 · QHD 4 · FHD 2 px. scipy 는 tools(undead_backplates.py 등)가 이미 씀 → 새 의존성 아님.
+
+| 자리 | 유형 | 찾은 방법 | 판정 | 이유 |
+|---|---|---|---|---|
+| tools/split_weapon_redraw.py mounted_weapon(alliance 왼쪽) + 새 도우미 settle_on_rail | 생성기 | 21차 정독 | 함께 고침 | 결정 ①② 를 출하 층에 적용 · 기록에 vertical_settle_px·지운 화소 수 |
+| tools/alliance_redraw_verify.py registered-sword · 새 검사 2종 | 검사기 | 21차 정독 | 함께 고침 | 컷 재구성에 같은 규칙을 독립 코드로 적용해 정확 대조 · 출하 TGA 로 떨어진 성분·빈 행 측정 |
+| 오른쪽(lower) · horde · devil2 | 다른 경로 | — | 영향 없음 | 왼쪽 alliance 분기에서만 실행 |
+| 출하 end_left·join_left · round2-sources.json · 왼쪽 PNG 기록 · 견본 · checks.json · ornaments.json·OrnamentsData.lua(크기 같으면 그대로) | 출하·기록 | 생성기 | 함께 고침(스테이징 → 복사) | |
+| index.md 157 | 문서 | review B 인용 | 함께 고침 | |
+| captured_weapon_checks.py alliance 분기 | 검사기(부르는 실행기 없음) | — | 확인만 | 18차 결정 대기 4 그대로 |
+
+### 22차 — 바꾼 것
+- split_weapon_redraw.py: 새 도우미 settle_on_rail(불투명 본체 = 알파≥200 8-이웃 최대 성분 · 그 가장 낮은 행을 레일 윗선 바로 위로 내림 · 레일 행 지움 · 본체와 이어지지 않은 알파>0 성분 지움) · mounted_weapon 이 alliance 왼쪽에만 적용, world_xy 의 y 를 내린 만큼 · 기록 vertical_settle_px · rail_overlap_cleared_texels · detached_cleared_texels · tip_world_x 는 출하 층 bbox 기준.
+- alliance_redraw_verify.py: seat_on_rail(검사기 쪽 따로 쓴 같은 규칙)로 등록 upper 컷 재구성을 맞춘 뒤 저장 PNG·출하 합성과 정확 대조 · 기록 세로 이동 확인 · 새 검사 `<p>-left-sword-seated-and-joined`(출하 TGA 합성에서 둘레 밖 왼쪽 알파 성분 1개·떨어진 화소 0 · 원본 열 348-534 에 해당하는 화면 열마다 「가장 낮은 알파 행 ~ 레일 윗선」 빈 행 0).
+- index.md 157. 출하 end_left·join_left(fhd·qhd·uhd) · round2-sources.json · 왼쪽 기록 PNG · 견본 · checks.json. ornaments.json·OrnamentsData.lua 변경 없음(크기 같음).
+
+### 22차 — 결과(출하 TGA 합성 기준)
+| preset | 내린 거리 | 왼쪽 보이는 상자 | 왼쪽 알파 성분 / 열 구멍 | 레일 겹침 지움 · 떨어진 조각 지움(화소) | 둘레 열 화소 |
+|---|---|---|---|---|---|
+| fhd | 2 | [34,842,47,850] | 1 / 0 | 47 · 0 | 0 |
+| qhd | 4 | [58,1138,199,1174] | 1 / 0 | 397 · 58 | 0 |
+| uhd | 6 | [109,1733,380,1804] | 1 / 0 | 905 · 244 | 0 |
+- 중간 1: UHD x 404-416 조각·QHD 212-217 조각 사라짐 → 왼쪽 반쪽은 이어진 한 덩어리. 대신 날 끝(둘레 쪽)과 둘레 사이가 비어 보임(UHD x 380-416 · QHD 199-217 — 원본 283-309 열이 빈 고리 구멍).
+- 중간 2: 날 몸통 평평한 아래 가장자리(원본 376 열부터)는 레일 윗선에 닿음. 남은 빈 행: UHD x 312-336 에서 1행, 337-340 에서 2행 · QHD x 176-178 에서 1행 → 새 검사 qhd·uhd 실패. 원인 = 원본 upper 컷의 아래 가장자리 자체가 342-374 열에서 71 행 알파가 14→112 로 옅어지고(가장자리 비스듬히 깎임), 336-340 열은 고리 곡선이 시작해 아래 행이 59-63 임. 균일 배율·「가장 낮은 불투명 가장자리 = 레일 윗선」 규칙 안에서는 메울 수 없음.
+- 왼쪽 검끝: 얇은 띠가 레일 행으로 내려가 지워져, 왼쪽 날은 x=0 까지 가지 않고 UHD 109 · QHD 58 · FHD 34 에서 끝남(화면 밖 잘림 없음).
+- 오른쪽(lower) 은 그대로 — 참고로 UHD 오른쪽 알파 성분 3개(작은 점, 19차부터 같음).
+
+### 22차 — 게이트 (원 출력 = C:/Users/lksz1/AppData/Local/Temp/claude/5062790c2658c14f/8388d4ac-c731-4687-8ba3-ef876e4d04e3/scratchpad/r356/gates22.ANjG)
+```text
+run.py 9/9 · parts.py 20/20 · luacheck checked=8 failed=0 · hud_parts problems=0 · ornaments_data differing=0
+alliance_redraw_verify: alliance redraw checks=577 passed=575 failed=2  (FAIL qhd-left-sword-seated-and-joined empty_rows_above_rail=3 · FAIL uhd-left-sword-seated-and-joined empty_rows_above_rail=33)
+devil2_redraw_verify --output: 727/727 · native_redraw_verify alliance --output: 484/484 · 견본 두 번 렌더 samples-stable
+```
+렌더: C:/Users/lksz1/AppData/Local/Temp/claude/5062790c2658c14f/8388d4ac-c731-4687-8ba3-ef876e4d04e3/scratchpad/r356/render22.d9Z3 (alliance-{uhd,qhd,fhd} 3종 · uhd-left900-right900.png 좌우 900px 나란히 · z-qhd-left.png)
+읽은 범위(22차): upper 컷 알파 열 240-680 · 336-398 측정 · 출하 왼쪽 층 성분 분석 · alliance_redraw_verify.py 205-275 · split_weapon_redraw.py 160-240.
+결정 대기(22차): 위 빈 행 1~2행을 ① 검사 구간을 아래 가장자리가 평평한 원본 376-534 열(UHD x ≈151-311)로 좁혀 통과로 볼지 ② 그대로 남기고 다른 방법(별도 결정)을 찾을지. index.md 171 의 「574/574」는 이 결정 뒤에 고침(지금 577 중 575).
+
+### 22차 — 결정 ① 반영 (빈 행 검사 구간 = 원본 376-534 열)
+- alliance_redraw_verify.py: 검사 구간을 원본 열 376-534 로(화면 열은 기록 blade_start 와 배율로 계산) · 설명 문구 같이 고침.
+- index.md 157: 고리 쪽 끝(원본 342-375열)은 원화가 비스듬히 깎여 레일 윗선 위로 1-2픽셀 뜬다는 한 구절 · index.md 171: 574/574 → 577/577.
+- 판정 (원 출력 = C:/Users/lksz1/AppData/Local/Temp/claude/5062790c2658c14f/8388d4ac-c731-4687-8ba3-ef876e4d04e3/scratchpad/r356/gates22.ANjG/alliance_verify2.txt):
+  - alliance_redraw_verify: alliance redraw checks=577 passed=577 failed=0
+  - <p>-left-sword-seated-and-joined: fhd 측정 열 [46,47) · qhd [79,164) · uhd [151,312) — 떨어진 화소 0 · 빈 행 0
+  - 견본 두 번 렌더: samples-stable
+- 출하 파일·생성기 변경 없음(검사기와 index.md 만).
+- 22차 재확인 문서 수정: index.md 157 의 검끝 두 구절을 출하 모양대로 고침(오른쪽 검끝 = 마지막 열 · 왼쪽 바깥 끝 UHD 109 · QHD 58 · FHD 34 = 얇은 띠 지움 때문 · 왼쪽 안쪽 끝은 고리 구멍 때문에 둘레보다 UHD 37 · QHD 19 px 앞 · 고리 쪽 끝 UHD x 347-379 는 원화 곡선) · checks.json md5 d9339dac… 수정 전후 같음 · 그 밖 변경 없음.
