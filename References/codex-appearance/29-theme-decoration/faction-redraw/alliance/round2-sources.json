@@ -77,8 +77,7 @@
       ],
       "divider_source_x": 542,
       "glass_parts": [
-        "pane_backing",
-        "pane_backing_aux"
+        "pane_backing"
       ],
       "navy_crop": [
         687,
@@ -282,9 +281,13 @@
         "upper": 0,
         "lower": 2
       },
-      "reference": "complete UHD pommel-to-blade span",
-      "uhd_scale": 0.6144010068473724,
-      "uhd_span_px": 417,
+      "scale_rule": "kept_pre_r356",
+      "scale_source_revision": "e1fcf0f5",
+      "reference": "scale recorded at e1fcf0f5; blade tip on the last screen column, the rest under the frame",
+      "source_blade_start_x": 272,
+      "blade_start_offset_px": 84,
+      "tip_offset_px": 210,
+      "room_px": 47,
       "level_angle_degrees": -0.801582316409542,
       "level_size": [
         684,
@@ -313,7 +316,7 @@
           "source_half": "lower",
           "transform": "flip-top-bottom then mirror native pixels left-right",
           "world_xy": [
-            -162,
+            0,
             815
           ],
           "native_half_size": [
@@ -333,13 +336,17 @@
           ],
           "cut_face": "bottom",
           "cut_face_y": 850,
-          "full_alpha30_height": 32
+          "full_alpha30_height": 32,
+          "blade_start_world_x": 126,
+          "surround_outer_x": 47,
+          "tip_world_x": 0,
+          "under_frame_cleared_texels": 2537
         },
         "right": {
           "source_half": "lower",
           "transform": "flip-top-bottom",
           "world_xy": [
-            1872,
+            1710,
             815
           ],
           "native_half_size": [
@@ -359,7 +366,11 @@
           ],
           "cut_face": "bottom",
           "cut_face_y": 850,
-          "full_alpha30_height": 32
+          "full_alpha30_height": 32,
+          "blade_start_world_x": 1794,
+          "surround_outer_x": 1873,
+          "tip_world_x": 1919,
+          "under_frame_cleared_texels": 2537
         }
       },
       "straight_bottom_cut_faces": true,
@@ -445,8 +456,7 @@
       ],
       "divider_source_x": 542,
       "glass_parts": [
-        "pane_backing",
-        "pane_backing_aux"
+        "pane_backing"
       ],
       "navy_crop": [
         687,
@@ -667,9 +677,12 @@
         "upper": 0,
         "lower": 2
       },
-      "reference": "complete UHD pommel-to-blade span",
-      "uhd_scale": 0.6144010068473724,
-      "uhd_span_px": 417,
+      "scale_rule": "blade_start_at_outer_edge",
+      "reference": "blade start on the widened surround's outer edge, blade tip on the last screen column",
+      "source_blade_start_x": 272,
+      "blade_start_offset_px": 145,
+      "tip_offset_px": 363,
+      "room_px": 218,
       "level_angle_degrees": -0.801582316409542,
       "level_size": [
         684,
@@ -698,19 +711,19 @@
           "source_half": "lower",
           "transform": "flip-top-bottom then mirror native pixels left-right",
           "world_xy": [
-            -59,
-            1128
+            -1,
+            1114
           ],
           "native_half_size": [
-            280,
-            46
+            364,
+            60
           ],
-          "uniform_scale": 0.4096006712315816,
+          "uniform_scale": 0.5317073170731708,
           "scaled_alpha_bounds": [
             1,
-            3,
-            279,
-            46
+            4,
+            363,
+            60
           ],
           "mount_xy": [
             0,
@@ -718,25 +731,29 @@
           ],
           "cut_face": "bottom",
           "cut_face_y": 1174,
-          "full_alpha30_height": 42
+          "full_alpha30_height": 56,
+          "blade_start_world_x": 218,
+          "surround_outer_x": 218,
+          "tip_world_x": 0,
+          "under_frame_cleared_texels": 3414
         },
         "right": {
           "source_half": "lower",
           "transform": "flip-top-bottom",
           "world_xy": [
-            2339,
-            1128
+            2197,
+            1114
           ],
           "native_half_size": [
-            280,
-            46
+            364,
+            60
           ],
-          "uniform_scale": 0.4096006712315816,
+          "uniform_scale": 0.5317073170731708,
           "scaled_alpha_bounds": [
             1,
-            3,
-            279,
-            46
+            4,
+            363,
+            60
           ],
           "mount_xy": [
             2342,
@@ -744,11 +761,15 @@
           ],
           "cut_face": "bottom",
           "cut_face_y": 1174,
-          "full_alpha30_height": 42
+          "full_alpha30_height": 56,
+          "blade_start_world_x": 2342,
+          "surround_outer_x": 2342,
+          "tip_world_x": 2559,
+          "under_frame_cleared_texels": 3414
         }
       },
       "straight_bottom_cut_faces": true,
-      "common_scale": 0.4096006712315816
+      "common_scale": 0.5317073170731708
     },
     "registration_name": "mounted_weapons"
   },
@@ -830,8 +851,7 @@
       ],
       "divider_source_x": 542,
       "glass_parts": [
-        "pane_backing",
-        "pane_backing_aux"
+        "pane_backing"
       ],
       "navy_crop": [
         687,
@@ -853,17 +873,17 @@
         "file": "uhd-proposal-join-left.png",
         "side": "left",
         "x": 320,
-        "y": 1696,
+        "y": 1689,
         "width": 97,
-        "height": 124
+        "height": 131
       },
       {
         "file": "uhd-proposal-join-right.png",
         "side": "right",
         "x": 3423,
-        "y": 1696,
+        "y": 1689,
         "width": 97,
-        "height": 124
+        "height": 131
       }
     ],
     "native_ornament_placements": [
@@ -871,22 +891,22 @@
         "anchor": "end_left",
         "position": [
           0,
-          1696
+          1689
         ],
         "drawn": [
           320,
-          124
+          131
         ]
       },
       {
         "anchor": "end_right",
         "position": [
           3520,
-          1696
+          1689
         ],
         "drawn": [
           320,
-          124
+          131
         ]
       }
     ],
@@ -1052,9 +1072,12 @@
         "upper": 0,
         "lower": 2
       },
-      "reference": "complete UHD pommel-to-blade span",
-      "uhd_scale": 0.6144010068473724,
-      "uhd_span_px": 417,
+      "scale_rule": "blade_start_at_outer_edge",
+      "reference": "blade start on the widened surround's outer edge, blade tip on the last screen column",
+      "source_blade_start_x": 272,
+      "blade_start_offset_px": 277,
+      "tip_offset_px": 694,
+      "room_px": 417,
       "level_angle_degrees": -0.801582316409542,
       "level_size": [
         684,
@@ -1083,57 +1106,65 @@
           "source_half": "lower",
           "transform": "flip-top-bottom then mirror native pixels left-right",
           "world_xy": [
-            -1,
-            1735
+            -2,
+            1689
           ],
           "native_half_size": [
-            420,
-            69
+            696,
+            115
           ],
-          "uniform_scale": 0.6144010068473724,
+          "uniform_scale": 1.0170731707317073,
           "scaled_alpha_bounds": [
-            1,
-            5,
-            418,
-            69
+            2,
+            8,
+            693,
+            115
           ],
           "mount_xy": [
             0,
-            1696
+            1689
           ],
           "cut_face": "bottom",
           "cut_face_y": 1804,
-          "full_alpha30_height": 64
+          "full_alpha30_height": 107,
+          "blade_start_world_x": 417,
+          "surround_outer_x": 417,
+          "tip_world_x": 0,
+          "under_frame_cleared_texels": 12781
         },
         "right": {
           "source_half": "lower",
           "transform": "flip-top-bottom",
           "world_xy": [
-            3421,
-            1735
+            3146,
+            1689
           ],
           "native_half_size": [
-            420,
-            69
+            696,
+            115
           ],
-          "uniform_scale": 0.6144010068473724,
+          "uniform_scale": 1.0170731707317073,
           "scaled_alpha_bounds": [
-            2,
-            5,
-            419,
-            69
+            3,
+            8,
+            694,
+            115
           ],
           "mount_xy": [
             3423,
-            1696
+            1689
           ],
           "cut_face": "bottom",
           "cut_face_y": 1804,
-          "full_alpha30_height": 64
+          "full_alpha30_height": 107,
+          "blade_start_world_x": 3423,
+          "surround_outer_x": 3423,
+          "tip_world_x": 3839,
+          "under_frame_cleared_texels": 12781
         }
       },
       "straight_bottom_cut_faces": true,
-      "common_scale": 0.6144010068473724
+      "common_scale": 1.0170731707317073
     },
     "registration_name": "mounted_weapons"
   }

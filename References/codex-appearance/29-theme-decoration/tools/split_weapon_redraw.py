@@ -11,6 +11,12 @@ from alliance_band import APPROVED as ALLIANCE_REVISION, FRAME_PARTS, SOURCE as 
 
 WEAPONS = native.HERE / "Codex/weapons"
 WEAPON_NAMES = {"horde":"doomhammer", "alliance":"shalamayne"}
+# First column of the flipped lower Shalamayne cut past the gold guard: the blade starts here.
+BLADE_START = 272
+# Presets that keep the sword scale recorded at this revision (the blade-start rule would
+# shrink them); their tip sits on the last screen column and the rest slides under the frame.
+PRE_R356 = "e1fcf0f5"
+KEPT_SCALE_PRESETS = ("fhd",)
 
 
 def read_rgba(path):
@@ -60,6 +66,14 @@ def alpha_measure(image):
                 height=int(ys.max()-ys.min()+1) if ys.size else 0)
 
 
+def alliance_outer(preset):
+    from shipped_ornament_samples import extension
+    g = native.GEOM[preset]
+    t = extension("alliance")["surround"][preset]
+    l, y, r, b = map(int, g["desired_surround_inner"])
+    return [l-t, y-t, r+t, b+t]
+
+
 def fit_sword_pair(whole, preset):
     registry = json.loads((WEAPONS/"registration.json").read_text(encoding="utf8"))["weapons"]["shalamayne"]["r301"]
     cutouts = registry["cutouts"]
@@ -80,19 +94,35 @@ def fit_sword_pair(whole, preset):
     approved = json.loads(subprocess.check_output(["git", "-C", str(native.ROOT), "show",
                                                   ALLIANCE_REVISION+":"+record_path]))
     reference = next(r["weapon"] for r in approved if r["preset"] == preset)
-    from shipped_ornament_samples import extension
-    uhd=native.GEOM["uhd"]
-    thickness=extension("alliance").get("surround",{}).get("uhd",uhd["border"])
-    width=int(uhd["desired_surround_inner"][0]-thickness)
-    original_width=int(uhd["desired_surround_outer"][0])
-    uhd_scale = reference["uhd_scale"]*width/original_width
-    scale=uhd_scale*native.GEOM[preset]["screen"][1]/uhd["screen"][1]
     sample_y=reference["scale_sample_offset_y"]
+    outer = alliance_outer(preset)
+    room = min(outer[0], native.GEOM[preset]["screen"][0]-outer[2])
     source = lower.transpose(Image.Transpose.FLIP_TOP_BOTTOM)
-    size = tuple(round(n*scale) for n in source.size)
-    right = source.transform(size, Image.Transform.AFFINE, (1/scale, 0, 0, 0, 1/scale, sample_y/scale),
-                             Image.Resampling.BICUBIC)
-    proof = dict(reference="complete UHD pommel-to-blade span", uhd_scale=uhd_scale,uhd_span_px=width,
+    bounds = source.getchannel("A").getbbox()
+    def scaled(scale):
+        size = tuple(round(n*scale) for n in source.size)
+        return source.transform(size, Image.Transform.AFFINE, (1/scale, 0, 0, 0, 1/scale, sample_y/scale),
+                                Image.Resampling.BICUBIC)
+    if preset in KEPT_SCALE_PRESETS:
+        kept = json.loads(subprocess.check_output(["git", "-C", str(native.ROOT), "show", PRE_R356+":"+record_path]))
+        scale = next(r["weapon"]["common_scale"] for r in kept if r["preset"] == preset)
+        right = scaled(scale)
+        blade = round(BLADE_START*scale)
+        rule = dict(scale_rule="kept_pre_r356", scale_source_revision=PRE_R356,
+                    reference="scale recorded at "+PRE_R356+"; blade tip on the last screen column, the rest under the frame")
+    else:
+        # Largest uniform scale with the blade start on the outer surround edge and the tip on screen.
+        scale = room/(bounds[2]-BLADE_START)
+        while True:
+            right = scaled(scale)
+            blade = round(BLADE_START*scale)
+            if right.getchannel("A").getbbox()[2]-blade <= room:
+                break
+            scale -= 1e-4
+        rule = dict(scale_rule="blade_start_at_outer_edge",
+                    reference="blade start on the widened surround's outer edge, blade tip on the last screen column")
+    proof = dict(**rule, source_blade_start_x=BLADE_START, blade_start_offset_px=blade,
+                 tip_offset_px=right.getchannel("A").getbbox()[2], room_px=room,
                  level_angle_degrees=angle, level_size=list(level.size), level_grip_cut_y=cut,
                  scale_sample_offset_y=sample_y, sampling="bicubic rotation and isotropic bicubic scaling")
     proof["registered_level_cutouts"] = {key:dict(file=r["file"], sha256=r["sha256"]) for key,r in cutouts.items()}
@@ -158,8 +188,12 @@ def mounted_weapon(theme, preset, outer=None):
         pieces, scale, sword_record = fit_sword_pair(whole, preset)
         proof.update(sword_record)
         proof["copies_per_half"] = {"upper": 0, "lower": 2}
-        solid = [np.nonzero(np.asarray(piece)[:, :, 3] >= 200)[1] for piece in pieces]
-        inner_edges = [int(solid[0].max())+1, int(solid[1].min())]
+        blade, tip = sword_record["blade_start_offset_px"], sword_record["tip_offset_px"]
+        if sword_record["scale_rule"] == "kept_pre_r356":
+            # Tips on the first and last screen columns.
+            inner_edges = [x1+pieces[0].width-tip, x2-(width-tip)]
+        else:
+            inner_edges = [pieces[0].width-blade, blade]
     world_top = min(y1, rail-max(piece.height for piece in pieces))
     images, positions = {}, {}
     for i, (side, piece, inner) in enumerate(zip(sides, pieces, inner_edges)):
@@ -169,9 +203,13 @@ def mounted_weapon(theme, preset, outer=None):
         wx, wy = edge-inner, rail-piece.height
         start = 0 if left else min(x2, wx+bounds[0])
         stop = max(x1, wx+bounds[2]) if left else width
+        cleared = 0
         if theme == "alliance":
-            # At the jamb the opaque frame occludes only the soft fringe of the pommel.
+            # Everything between the surround's outer edges, at every height, goes under the frame:
+            # the layer stops at the outer edge, so no hilt shows between buttons or above the roof.
             start, stop = (0, x1) if left else (x2, width)
+            columns = np.arange(wx, wx+piece.width)
+            cleared = int(np.count_nonzero(np.asarray(piece)[:, (columns >= x1) & (columns < x2), 3]))
         layer = Image.new("RGBA", (stop-start, split-world_top))
         layer.alpha_composite(piece, (wx-start, wy-world_top))
         if theme == "horde":
@@ -184,6 +222,10 @@ def mounted_weapon(theme, preset, outer=None):
                                world_xy=[wx, wy], native_half_size=list(piece.size), uniform_scale=scale,
                                scaled_alpha_bounds=list(bounds), mount_xy=[start,world_top],
                                cut_face="bottom", cut_face_y=rail, full_alpha30_height=alpha_measure(piece)["height"])
+        if theme == "alliance":
+            positions[side].update(blade_start_world_x=wx+(piece.width-blade if left else blade), surround_outer_x=edge,
+                                   tip_world_x=wx+(bounds[0] if left else bounds[2]-1),
+                                   under_frame_cleared_texels=cleared)
         if theme == "horde":
             upper, lower, end = bands[i]
             positions[side].update(band_top_y=wy+upper, band_bottom_y_exclusive=wy+lower,
@@ -261,7 +303,13 @@ def pack_alliance(preset, chat):
     for side,sword in swords.items():
         x,y=proof["native_placements"][side]["mount_xy"]
         pack["proposals"][f"{preset}-round2-weapon-{side}.png"]=sword
-        body=body_end(side,sword.width,y,outer[1],rail,split)
+        # Keep only the rail segment of the original casting outside the frame;
+        # the slope above the rail is gone.
+        span=outer[0] if side=="left" else g["screen"][0]-outer[2]
+        casting=np.array(body_end(side,span,y,outer[1],rail,split))
+        casting[:rail-y]=0
+        body=Image.new("RGBA",sword.size)
+        body.paste(Image.fromarray(casting),(0 if side=="left" else outer[2]-x,0))
         body.alpha_composite(sword)
         corners[side]=body
     return register_frame_pages(preset,register_mounts("alliance",preset,pack,corners,proof))

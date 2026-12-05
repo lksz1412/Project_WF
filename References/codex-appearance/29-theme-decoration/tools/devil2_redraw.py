@@ -9,6 +9,7 @@ from PIL import Image
 
 import native_redraw as native
 from chat_top_rail import extend
+from split_weapon_redraw import BLADE_START, KEPT_SCALE_PRESETS, PRE_R356
 
 HERE, ROOT = native.HERE, native.ROOT
 REVISION = "d4bcae92"
@@ -45,6 +46,37 @@ def hammer_mount(preset):
     return name, read_image(image_path), facts
 
 
+def blade_fit(bounds, outer, width):
+    """Largest uniform scale that puts source column BLADE_START at the surround's outer edge
+    and keeps the whole sword on screen."""
+    scale = (width-outer)/(bounds[2]-BLADE_START)
+    while True:
+        size = tuple(round(n*scale) for n in (bounds[2]-bounds[0], bounds[3]-bounds[1]))
+        x = outer-round((BLADE_START-bounds[0])*scale)
+        if x+size[0] <= width:
+            return scale, x, size
+        scale -= 1e-4
+
+
+def kept_fit(preset, bounds, width):
+    """Scale recorded at PRE_R356, with the sword's last column on the last screen column."""
+    record = json.loads(committed(OUT/"weapon-registration.json", PRE_R356))
+    scale = record["presets"][preset]["right"]["shalamayne"]["uniform_scale"]
+    size = tuple(round(n*scale) for n in (bounds[2]-bounds[0], bounds[3]-bounds[1]))
+    return scale, width-size[0], size
+
+
+def under_frame_cleared(weapon, x, g):
+    """Clear every texel left of the surround's outer right edge, at every height, so neither the
+    gaps between buttons nor the space above the roof show the hilt. Returns the layer and count."""
+    right = int(g["desired_surround_outer"][2])
+    pixels = np.array(weapon)
+    cols = slice(0, max(0, right-x))
+    cleared = int(np.count_nonzero(pixels[:, cols, 3]))
+    pixels[:, cols] = 0
+    return Image.fromarray(pixels), cleared
+
+
 def sword_mount(preset):
     g = native.GEOM[preset]
     width, height = g["screen"]
@@ -56,29 +88,31 @@ def sword_mount(preset):
     if hashlib.sha256(path.read_bytes()).hexdigest() != cut["sha256"]:
         raise ValueError("Lower Shalamayne cut differs from the registered capture")
     bounds = raw.getchannel("A").getbbox()
-    grip_end = 110
-    uhd = native.GEOM["uhd"]
-    uhd_scale = (uhd["screen"][0]-uhd["desired_surround_outer"][2])/(bounds[2]-grip_end)
-    scale = uhd_scale * height / uhd["screen"][1]
+    kept = preset in KEPT_SCALE_PRESETS
+    scale, x, size = kept_fit(preset, bounds, width) if kept else blade_fit(bounds, outer, width)
     subject = raw.crop(bounds)
-    size = tuple(round(n*scale) for n in subject.size)
     weapon = subject.resize(size, Image.Resampling.LANCZOS)
     if weapon.getchannel("A").getbbox() != (0, 0, *size):
         raise ValueError("Native sword has an empty margin at a registered landmark")
-    x, y = outer-round((grip_end-bounds[0])*scale), seat-weapon.height
-    hook_x = x+round((grip_end-bounds[0])*scale)
-    if hook_x != outer or x >= outer:
-        raise ValueError(f"{preset}: incomplete grip registration")
+    y = seat-weapon.height
+    blade_x = x+round((BLADE_START-bounds[0])*scale)
+    if x >= outer or x+size[0] != width or (blade_x > outer if kept else blade_x != outer):
+        raise ValueError(f"{preset}: sword does not follow its scale rule")
+    weapon, cleared = under_frame_cleared(weapon, x, g)
     filename = f"{preset}-shalamayne-right.png"
     native.save_image(OUT/filename, weapon)
     facts = dict(source=path.name, sha256=cut["sha256"], source_half="lower", transform="flip-top-bottom",
-                 flipped_alpha_bounds=list(bounds), source_hook_x=grip_end, uniform_scale=scale,
+                 flipped_alpha_bounds=list(bounds), source_blade_start_x=BLADE_START, uniform_scale=scale,
                  world_xy=[x,y], mount_xy=[x,y], native_half_size=list(size), native_layer=filename,
-                 cut_face="bottom", cut_face_y=seat, first_guard_x=hook_x, tip_x=width-1, tucked_width=outer-x,
-                 height_proportional_scale=scale, source_tip_world_x=x+size[0]-1,
-                 clipped_width_px=max(0,x+size[0]-width),
-                 clipped_alpha_texels=int(np.count_nonzero(np.asarray(weapon)[:,width-x:,3])),
-                 scale_constraint="approved UHD scale multiplied by physical height/2160; clip only at the screen edge")
+                 cut_face="bottom", cut_face_y=seat, blade_start_world_x=blade_x, tip_world_x=x+size[0]-1,
+                 screen_last_x=width-1, tucked_width=outer-x, clipped_width_px=0, clipped_alpha_texels=0,
+                 under_frame_cleared_texels=cleared,
+                 **(dict(scale_rule="kept_pre_r356", scale_source_revision=PRE_R356,
+                         scale_constraint="scale recorded at "+PRE_R356+"; blade tip on the last screen column; "
+                                          "everything left of the surround's outer edge cleared") if kept else
+                    dict(scale_rule="blade_start_at_outer_edge",
+                         scale_constraint="blade start (source column 272, first column past the gold guard) at the "
+                                          "surround's outer edge; blade tip on the last screen column; uniform scale")))
     return "shalamayne", weapon, facts
 
 

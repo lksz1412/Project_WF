@@ -203,9 +203,23 @@ def verify_alliance(checks,geometry,fingerprints):
             checks.add(prefix+"navy-"+name,np.abs(avg-[11,20,33]).max()<=8 and dev>=2 and contrast>=4.5,
                        metrics[name],"48px centre window: each RGB mean within 8 of (11,20,33), luma SD >=2 and white contrast >=4.5")
         row=next(r for r in proof if r["preset"]==preset)
-        from split_weapon_redraw import load_weapon,fit_sword_pair
+        from split_weapon_redraw import BLADE_START,KEPT_SCALE_PRESETS,PRE_R356,load_weapon,fit_sword_pair
         whole,_=load_weapon("alliance")
         pair,scale,_=fit_sword_pair(whole,preset)
+        rail,split=g["ribbon"][1],g["surface_bounds"]["split"]
+        blade=round(BLADE_START*scale)
+        kept=preset in KEPT_SCALE_PRESETS
+        before=json.loads(native.old_bytes(folder/"round2-sources.json",PRE_R356))
+        kept_scale=next(r["weapon"]["common_scale"] for r in before if r["preset"]==preset)
+        rule_ok=(row["weapon"]["scale_rule"]==("kept_pre_r356" if kept else "blade_start_at_outer_edge")
+                 and (scale==kept_scale if kept else True))
+        composite=np.asarray(Image.alpha_composite(lower,upper))
+        above_roof_inside=int(np.count_nonzero(composite[:outer[1]-top,outer[0]:outer[2],3]))
+        checks.add(prefix+"sword-scale-rule",rule_ok and above_roof_inside==0,
+                   dict(scale_rule=row["weapon"]["scale_rule"],scale=scale,pre_r356_scale=kept_scale,
+                        shipped_texels_above_roof_between_outer_edges=above_roof_inside),
+                   ("FHD keeps the scale recorded at "+PRE_R356 if kept else "blade-start rule")
+                   +"; no ornament texel above the roof between the surround's outer edges")
         ends={}
         for side,wanted in zip(("left","right"),pair):
             mount=row["weapon"]["native_placements"][side]
@@ -214,26 +228,37 @@ def verify_alliance(checks,geometry,fingerprints):
                 ref=ref.convert("RGBA")
             cut=Image.new("RGBA",ref.size)
             cut.alpha_composite(wanted,(wx-mx,wy-my))
+            # The hilt goes under the frame: nothing is drawn between the outer edges, at any height.
+            hidden=np.array(cut)
+            hidden[:,max(0,outer[0]-mx):max(0,outer[2]-mx)]=0
+            cut=Image.fromarray(hidden)
             expected=np.asarray(cut); mask=expected[:,:,3]==255
             area=np.asarray(Image.alpha_composite(lower,upper).crop((mx,my-top,mx+ref.width,my-top+ref.height)))
             actual_delta=int(np.any(area[mask]!=expected[mask],axis=1).sum())
             visible_tip=wx+(wanted.getbbox()[0] if side=="left" else wanted.getbbox()[2]-1)
             edge=0 if side=="left" else g["screen"][0]-1
             outside=max(0,-visible_tip if side=="left" else visible_tip-edge)
+            blade_x=wx+(wanted.width-blade if side=="left" else blade)
+            jamb=outer[0] if side=="left" else outer[2]
             ends[side]=dict(captured_rgb_differences=actual_delta,source_cut_identical=ref.tobytes()==cut.tobytes(),
-                            mounted_xy=[wx,wy],scale=scale,unclipped_tip=visible_tip,viewport_trim_px=outside)
+                            mounted_xy=[wx,wy],scale=scale,unclipped_tip=visible_tip,viewport_trim_px=outside,
+                            blade_start_world_x=blade_x,surround_outer_x=jamb)
+            under=(blade_x>=jamb if side=="left" else blade_x<=jamb)
             checks.add(prefix+"registered-sword-"+side,actual_delta==0 and ref.tobytes()==cut.tobytes()
-                       and wy+wanted.height==g["ribbon"][1] and (preset!="uhd" or visible_tip==edge),ends[side],
-                       "the levelled lower capture half at the widened jamb, same scale on both sides; the entire UHD blade reaches the last display pixel")
-            body=body_end(side,ref.width,my,outer[1],g["ribbon"][1],g["surface_bounds"]["split"])
-            slope=np.asarray(body.getchannel("A"))>=120
+                       and wy+wanted.height==rail and visible_tip==edge and (under if kept else blade_x==jamb),ends[side],
+                       ("the levelled lower capture half, same scale on both sides; the tip reaches the last display pixel and "
+                        +("the blade start lies under the frame" if kept else "the blade starts on the widened jamb")))
+            span=outer[0] if side=="left" else g["screen"][0]-outer[2]
+            casting=np.array(body_end(side,span,my,outer[1],rail,split))
+            casting[:rail-my]=0
+            body=Image.new("RGBA",ref.size)
+            body.paste(Image.fromarray(casting),(0 if side=="left" else outer[2]-mx,0))
             shell=Image.alpha_composite(body,cut)
-            exposed=(np.asarray(body)[:,:,3]>128)&(expected[:,:,3]<100)
             delta=int(np.any(np.asarray(shell.convert("RGBa"))!=np.asarray(Image.fromarray(area).convert("RGBa")),axis=2).sum())
-            tops=np.argmax(slope,axis=0)[slope.any(axis=0)]
-            checks.add(prefix+"original-body-end-"+side,delta==0 and exposed.sum()>thickness and np.ptp(tops)>=thickness,
-                       dict(different_native_pixels=delta,exposed_body_pixels=int(exposed.sum()),
-                            silhouette_rise=int(np.ptp(tops))),"actual end and join form the continuous curved original casting under the sword")
+            above=int(np.count_nonzero((area[:rail-my,:,3]>0)&(expected[:rail-my,:,3]==0)))
+            checks.add(prefix+"shoulder-slope-removed-"+side,delta==0 and above==0 and not np.asarray(body)[:rail-my,:,3].any(),
+                       dict(different_native_pixels=delta,ink_above_rail_outside_sword=above,
+                            rail_rows=[rail,split]),"R356: only the sword above the rail; below it the original casting's rail segment, continuous with the frame")
         step=[p for p in plan["ornaments"] if Path(p["file"]).stem in RETIRED_ORNAMENTS]
         shipped=sorted(p.relative_to(native.APPEARANCE).as_posix() for kind,names in (("Ornaments",RETIRED_ORNAMENTS),("Parts",RETIRED_PARTS))
                        for name in names for p in native.APPEARANCE.glob(f"Themes/alliance/{kind}/{preset}/{name}.tga"))
