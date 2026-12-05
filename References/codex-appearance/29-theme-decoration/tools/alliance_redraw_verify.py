@@ -45,6 +45,22 @@ RETIRED_ORNAMENTS = ("raised_step",)
 RETIRED_PARTS = ("pane_backing_aux",)
 
 
+def seat_on_rail(pixels,rail_row):
+    """Expected left half: its opaque body's lowest row on the rail top, nothing in the rail rows,
+    nothing that is not joined to the body. Returns the pixels and the drop in px."""
+    from scipy import ndimage
+    eight=np.ones((3,3),bool)
+    lab,_=ndimage.label(pixels[:rail_row,:,3]>=200,structure=eight)
+    sizes=np.bincount(lab.ravel());sizes[0]=0
+    body=lab==int(np.argmax(sizes))
+    drop=rail_row-1-int(np.nonzero(body.any(axis=1))[0].max())
+    out=np.zeros_like(pixels);out[drop:]=pixels[:len(pixels)-drop];out[rail_row:]=0
+    seed=np.zeros(out.shape[:2],bool);seed[drop:drop+rail_row]=body[:len(pixels)-drop]
+    lab,_=ndimage.label(out[:,:,3]>0,structure=eight)
+    out[(lab>0)&~np.isin(lab,np.unique(lab[seed]))]=0
+    return out,drop
+
+
 def verify_pewter(checks,preset,g,root,original,sample,outer,top):
     _,_,plan=native_layout("alliance",preset)
     proof_path=native.artifact_folder("alliance")/"records/r347/measurements.json"
@@ -203,9 +219,25 @@ def verify_alliance(checks,geometry,fingerprints):
             checks.add(prefix+"navy-"+name,np.abs(avg-[11,20,33]).max()<=8 and dev>=2 and contrast>=4.5,
                        metrics[name],"48px centre window: each RGB mean within 8 of (11,20,33), luma SD >=2 and white contrast >=4.5")
         row=next(r for r in proof if r["preset"]==preset)
-        from split_weapon_redraw import BLADE_START,KEPT_SCALE_PRESETS,PRE_R356,load_weapon,fit_sword_pair
-        whole,_=load_weapon("alliance")
-        pair,scale,_=fit_sword_pair(whole,preset)
+        from split_weapon_redraw import BLADE_START,KEPT_SCALE_PRESETS,PRE_R356
+        # Rebuild each side from its own registered cut-out file: the upper cut (mirrored) on the
+        # left and the lower cut (flipped top-bottom) on the right, at the recorded scale.
+        weapon=row["weapon"]
+        scale=weapon["common_scale"]
+        registered=json.loads((native.HERE/"Codex/weapons/registration.json").read_bytes())["weapons"]["shalamayne"]["r301"]["cutouts"]
+        halves={}
+        for side,key,flip in (("left","upper",Image.Transpose.FLIP_LEFT_RIGHT),("right","lower",Image.Transpose.FLIP_TOP_BOTTOM)):
+            path=native.HERE/"Codex/weapons"/registered[key]["file"]
+            with Image.open(path) as raw:
+                half=raw.convert("RGBA")
+            oriented=half if key=="upper" else half.transpose(flip)
+            size=tuple(round(n*scale) for n in oriented.size)
+            piece=oriented.transform(size,Image.Transform.AFFINE,(1/scale,0,0,0,1/scale,weapon["scale_sample_offset_y"]/scale),
+                                     Image.Resampling.BICUBIC)
+            halves[side]=dict(piece=piece.transpose(flip) if key=="upper" else piece,key=key,
+                              file_ok=native.digest(path.read_bytes())==registered[key]["sha256"])
+            fingerprints[path.relative_to(native.ROOT).as_posix()]=native.digest(path.read_bytes())
+        pair=(halves["left"]["piece"],halves["right"]["piece"])
         rail,split=g["ribbon"][1],g["surface_bounds"]["split"]
         blade=round(BLADE_START*scale)
         kept=preset in KEPT_SCALE_PRESETS
@@ -227,27 +259,57 @@ def verify_alliance(checks,geometry,fingerprints):
             with Image.open(folder/f"{preset}-round2-weapon-{side}.png") as ref:
                 ref=ref.convert("RGBA")
             cut=Image.new("RGBA",ref.size)
-            cut.alpha_composite(wanted,(wx-mx,wy-my))
+            seated=rail-wanted.height
+            cut.alpha_composite(wanted,(wx-mx,seated-my))
             # The hilt goes under the frame: nothing is drawn between the outer edges, at any height.
             hidden=np.array(cut)
             hidden[:,max(0,outer[0]-mx):max(0,outer[2]-mx)]=0
+            drop=0
+            if side=="left":
+                hidden,drop=seat_on_rail(hidden,rail-my)
+            placed=wy==seated+drop and mount.get("vertical_settle_px",0)==drop
             cut=Image.fromarray(hidden)
             expected=np.asarray(cut); mask=expected[:,:,3]==255
             area=np.asarray(Image.alpha_composite(lower,upper).crop((mx,my-top,mx+ref.width,my-top+ref.height)))
             actual_delta=int(np.any(area[mask]!=expected[mask],axis=1).sum())
-            visible_tip=wx+(wanted.getbbox()[0] if side=="left" else wanted.getbbox()[2]-1)
+            visible_tip=mx+(cut.getbbox()[0] if side=="left" else cut.getbbox()[2]-1)
             edge=0 if side=="left" else g["screen"][0]-1
             outside=max(0,-visible_tip if side=="left" else visible_tip-edge)
             blade_x=wx+(wanted.width-blade if side=="left" else blade)
             jamb=outer[0] if side=="left" else outer[2]
-            ends[side]=dict(captured_rgb_differences=actual_delta,source_cut_identical=ref.tobytes()==cut.tobytes(),
+            half=halves[side]
+            ends[side]=dict(registered_cut=registered[half["key"]]["file"],recorded_source_half=mount["source_half"],
+                            captured_rgb_differences=actual_delta,source_cut_identical=ref.tobytes()==cut.tobytes(),
                             mounted_xy=[wx,wy],scale=scale,unclipped_tip=visible_tip,viewport_trim_px=outside,
-                            blade_start_world_x=blade_x,surround_outer_x=jamb)
+                            blade_start_world_x=blade_x,surround_outer_x=jamb,vertical_settle_px=drop)
             under=(blade_x>=jamb if side=="left" else blade_x<=jamb)
-            checks.add(prefix+"registered-sword-"+side,actual_delta==0 and ref.tobytes()==cut.tobytes()
-                       and wy+wanted.height==rail and visible_tip==edge and (under if kept else blade_x==jamb),ends[side],
-                       ("the levelled lower capture half, same scale on both sides; the tip reaches the last display pixel and "
+            tip_ok=visible_tip>=0 and mount["tip_world_x"]==visible_tip if side=="left" else visible_tip==edge
+            checks.add(prefix+"registered-sword-"+side,half["file_ok"] and mount["source_half"]==half["key"]
+                       and mount["uniform_scale"]==scale and actual_delta==0 and ref.tobytes()==cut.tobytes()
+                       and placed and tip_ok and (under if kept else blade_x==jamb),ends[side],
+                       ("the "+half["key"]+" registered cut at the shared scale"
+                        +("; body seated on the rail, rail rows and detached texels cleared, tip on screen" if side=="left"
+                          else "; cut face on the rail, tip on the last screen column")+"; "
                         +("the blade start lies under the frame" if kept else "the blade starts on the widened jamb")))
+            if side=="left":
+                from scipy import ndimage
+                shipped=composite[:rail-top,:outer[0],3]>0
+                lab,count=ndimage.label(shipped,structure=np.ones((3,3),bool))
+                sizes=np.bincount(lab.ravel())[1:]
+                detached=int(sizes.sum()-sizes.max()) if count else 0
+                # Source columns 376-534: the upper cut's bottom edge is flat there (342-375 taper into the hook).
+                lo=max(0,blade_x-round((534-BLADE_START)*scale));hi=min(outer[0],blade_x-round((376-BLADE_START)*scale)+1)
+                gaps={}
+                for x in range(lo,hi):
+                    rows=np.nonzero(shipped[:,x])[0]
+                    gaps[x]=(rail-top-1-int(rows.max())) if rows.size else None
+                hover=sum(v for v in gaps.values() if v)
+                checks.add(prefix+"left-sword-seated-and-joined",count>0 and detached==0 and hi>lo
+                           and all(v is not None for v in gaps.values()) and hover==0,
+                           dict(alpha_components_outside_frame=int(count),detached_texels=detached,
+                                measured_columns=[lo,hi],empty_rows_above_rail=hover,
+                                empty_rows_by_column={str(k):v for k,v in gaps.items() if v}),
+                           "shipped pages: one connected left half outside the frame, and its lowest row meets the rail top over source columns 376-534")
             span=outer[0] if side=="left" else g["screen"][0]-outer[2]
             casting=np.array(body_end(side,span,my,outer[1],rail,split))
             casting[:rail-my]=0

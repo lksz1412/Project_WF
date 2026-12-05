@@ -278,8 +278,8 @@
       "whole_crop_equality": true,
       "generated_weapon": false,
       "copies_per_half": {
-        "upper": 0,
-        "lower": 2
+        "upper": 1,
+        "lower": 1
       },
       "scale_rule": "kept_pre_r356",
       "scale_source_revision": "e1fcf0f5",
@@ -313,22 +313,22 @@
       "surround_outer_height": 76,
       "native_placements": {
         "left": {
-          "source_half": "lower",
-          "transform": "flip-top-bottom then mirror native pixels left-right",
+          "source_half": "upper",
+          "transform": "upper cut mirrored left-right",
           "world_xy": [
             0,
-            815
+            827
           ],
           "native_half_size": [
             210,
-            35
+            25
           ],
           "uniform_scale": 0.3072005034236862,
           "scaled_alpha_bounds": [
             0,
             2,
             209,
-            35
+            25
           ],
           "mount_xy": [
             0,
@@ -336,15 +336,18 @@
           ],
           "cut_face": "bottom",
           "cut_face_y": 850,
-          "full_alpha30_height": 32,
+          "full_alpha30_height": 23,
           "blade_start_world_x": 126,
           "surround_outer_x": 47,
-          "tip_world_x": 0,
-          "under_frame_cleared_texels": 2537
+          "tip_world_x": 34,
+          "under_frame_cleared_texels": 1490,
+          "vertical_settle_px": 2,
+          "rail_overlap_cleared_texels": 47,
+          "detached_cleared_texels": 0
         },
         "right": {
           "source_half": "lower",
-          "transform": "flip-top-bottom",
+          "transform": "lower cut flipped top-bottom",
           "world_xy": [
             1710,
             815
@@ -674,8 +677,8 @@
       "whole_crop_equality": true,
       "generated_weapon": false,
       "copies_per_half": {
-        "upper": 0,
-        "lower": 2
+        "upper": 1,
+        "lower": 1
       },
       "scale_rule": "blade_start_at_outer_edge",
       "reference": "blade start on the widened surround's outer edge, blade tip on the last screen column",
@@ -708,22 +711,22 @@
       "surround_outer_height": 94,
       "native_placements": {
         "left": {
-          "source_half": "lower",
-          "transform": "flip-top-bottom then mirror native pixels left-right",
+          "source_half": "upper",
+          "transform": "upper cut mirrored left-right",
           "world_xy": [
             -1,
-            1114
+            1135
           ],
           "native_half_size": [
             364,
-            60
+            43
           ],
           "uniform_scale": 0.5317073170731708,
           "scaled_alpha_bounds": [
             1,
-            4,
+            3,
             363,
-            60
+            43
           ],
           "mount_xy": [
             0,
@@ -731,15 +734,18 @@
           ],
           "cut_face": "bottom",
           "cut_face_y": 1174,
-          "full_alpha30_height": 56,
+          "full_alpha30_height": 40,
           "blade_start_world_x": 218,
           "surround_outer_x": 218,
-          "tip_world_x": 0,
-          "under_frame_cleared_texels": 3414
+          "tip_world_x": 58,
+          "under_frame_cleared_texels": 1959,
+          "vertical_settle_px": 4,
+          "rail_overlap_cleared_texels": 397,
+          "detached_cleared_texels": 58
         },
         "right": {
           "source_half": "lower",
-          "transform": "flip-top-bottom",
+          "transform": "lower cut flipped top-bottom",
           "world_xy": [
             2197,
             1114
@@ -1069,8 +1075,8 @@
       "whole_crop_equality": true,
       "generated_weapon": false,
       "copies_per_half": {
-        "upper": 0,
-        "lower": 2
+        "upper": 1,
+        "lower": 1
       },
       "scale_rule": "blade_start_at_outer_edge",
       "reference": "blade start on the widened surround's outer edge, blade tip on the last screen column",
@@ -1103,22 +1109,22 @@
       "surround_outer_height": 136,
       "native_placements": {
         "left": {
-          "source_half": "lower",
-          "transform": "flip-top-bottom then mirror native pixels left-right",
+          "source_half": "upper",
+          "transform": "upper cut mirrored left-right",
           "world_xy": [
             -2,
-            1689
+            1729
           ],
           "native_half_size": [
             696,
-            115
+            81
           ],
           "uniform_scale": 1.0170731707317073,
           "scaled_alpha_bounds": [
             2,
-            8,
+            4,
             693,
-            115
+            81
           ],
           "mount_xy": [
             0,
@@ -1126,15 +1132,18 @@
           ],
           "cut_face": "bottom",
           "cut_face_y": 1804,
-          "full_alpha30_height": 107,
+          "full_alpha30_height": 76,
           "blade_start_world_x": 417,
           "surround_outer_x": 417,
-          "tip_world_x": 0,
-          "under_frame_cleared_texels": 12781
+          "tip_world_x": 109,
+          "under_frame_cleared_texels": 6864,
+          "vertical_settle_px": 6,
+          "rail_overlap_cleared_texels": 905,
+          "detached_cleared_texels": 244
         },
         "right": {
           "source_half": "lower",
-          "transform": "flip-top-bottom",
+          "transform": "lower cut flipped top-bottom",
           "world_xy": [
             3146,
             1689

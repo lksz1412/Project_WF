@@ -53,8 +53,11 @@ def load_weapon(theme, split_axis="longitudinal"):
 
 def oriented_half(name, side):
     if name == "shalamayne":
-        right = read_rgba(WEAPONS/"shalamayne-r301-lower.png").transpose(Image.Transpose.FLIP_TOP_BOTTOM)
-        return right.transpose(Image.Transpose.FLIP_LEFT_RIGHT) if side=="left" else right
+        # The two halves of one capture: the upper cut on the left, the lower cut on the right,
+        # each with its cut face at the bottom and the blade pointing to its screen edge.
+        if side == "left":
+            return read_rgba(WEAPONS/"shalamayne-r301-upper.png").transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+        return read_rgba(WEAPONS/"shalamayne-r301-lower.png").transpose(Image.Transpose.FLIP_TOP_BOTTOM)
     key = "upper" if side=="left" else "lower"
     source = read_rgba(WEAPONS/f"{name}-{key}.png")
     return source if side=="left" else source.transpose(Image.Transpose.ROTATE_180)
@@ -97,12 +100,14 @@ def fit_sword_pair(whole, preset):
     sample_y=reference["scale_sample_offset_y"]
     outer = alliance_outer(preset)
     room = min(outer[0], native.GEOM[preset]["screen"][0]-outer[2])
+    # One capture cut lengthwise: the lower cut (flipped so its cut face is at the bottom) goes right,
+    # the upper cut (cut face already at the bottom) goes left. Both share source columns.
     source = lower.transpose(Image.Transpose.FLIP_TOP_BOTTOM)
     bounds = source.getchannel("A").getbbox()
-    def scaled(scale):
-        size = tuple(round(n*scale) for n in source.size)
-        return source.transform(size, Image.Transform.AFFINE, (1/scale, 0, 0, 0, 1/scale, sample_y/scale),
-                                Image.Resampling.BICUBIC)
+    def scaled(scale, half=source):
+        size = tuple(round(n*scale) for n in half.size)
+        return half.transform(size, Image.Transform.AFFINE, (1/scale, 0, 0, 0, 1/scale, sample_y/scale),
+                              Image.Resampling.BICUBIC)
     if preset in KEPT_SCALE_PRESETS:
         kept = json.loads(subprocess.check_output(["git", "-C", str(native.ROOT), "show", PRE_R356+":"+record_path]))
         scale = next(r["weapon"]["common_scale"] for r in kept if r["preset"] == preset)
@@ -116,7 +121,7 @@ def fit_sword_pair(whole, preset):
         while True:
             right = scaled(scale)
             blade = round(BLADE_START*scale)
-            if right.getchannel("A").getbbox()[2]-blade <= room:
+            if max(right.getchannel("A").getbbox()[2], scaled(scale, upper).getchannel("A").getbbox()[2])-blade <= room:
                 break
             scale -= 1e-4
         rule = dict(scale_rule="blade_start_at_outer_edge",
@@ -126,7 +131,8 @@ def fit_sword_pair(whole, preset):
                  level_angle_degrees=angle, level_size=list(level.size), level_grip_cut_y=cut,
                  scale_sample_offset_y=sample_y, sampling="bicubic rotation and isotropic bicubic scaling")
     proof["registered_level_cutouts"] = {key:dict(file=r["file"], sha256=r["sha256"]) for key,r in cutouts.items()}
-    return (right.transpose(Image.Transpose.FLIP_LEFT_RIGHT), right), scale, proof
+    left = scaled(scale, upper).transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+    return (left, right), scale, proof
 
 
 def hammer_band(image, side):
@@ -173,6 +179,28 @@ def fit_band_pair(whole, target):
     raise ValueError(f"No shared isotropic hammer scale places both band edges {target} px above the rail")
 
 
+def settle_on_rail(layer, rail_row):
+    """Move a cut half down so the lowest row of its opaque body meets the rail top, then clear
+    what overlaps the rail rows and every texel not connected to that body.
+    Returns the layer, the drop in px and the two cleared texel counts."""
+    from scipy import ndimage
+    pixels = np.array(layer)
+    eight = np.ones((3, 3), bool)
+    opaque, _ = ndimage.label(pixels[:rail_row, :, 3] >= 200, structure=eight)
+    body = opaque == 1+int(np.argmax(np.bincount(opaque.ravel())[1:]))
+    drop = rail_row-1-int(np.nonzero(body.any(axis=1))[0].max())
+    moved = np.zeros_like(pixels)
+    moved[drop:] = pixels[:pixels.shape[0]-drop]
+    rail_cleared = int(np.count_nonzero(moved[rail_row:, :, 3]))
+    moved[rail_row:] = 0
+    anchor = np.zeros(pixels.shape[:2], bool)
+    anchor[drop:drop+rail_row] = body[:pixels.shape[0]-drop]
+    inked, _ = ndimage.label(moved[:, :, 3] > 0, structure=eight)
+    detached = (inked > 0) & ~np.isin(inked, np.unique(inked[anchor]))
+    moved[detached] = 0
+    return Image.fromarray(moved), drop, rail_cleared, int(detached.sum())
+
+
 def mounted_weapon(theme, preset, outer=None):
     g = native.GEOM[preset]
     x1, y1, x2, y2 = map(int, g["desired_surround_outer"] if outer is None else outer)
@@ -187,11 +215,11 @@ def mounted_weapon(theme, preset, outer=None):
     else:
         pieces, scale, sword_record = fit_sword_pair(whole, preset)
         proof.update(sword_record)
-        proof["copies_per_half"] = {"upper": 0, "lower": 2}
-        blade, tip = sword_record["blade_start_offset_px"], sword_record["tip_offset_px"]
+        proof["copies_per_half"] = {"upper": 1, "lower": 1}
+        blade = sword_record["blade_start_offset_px"]
         if sword_record["scale_rule"] == "kept_pre_r356":
             # Tips on the first and last screen columns.
-            inner_edges = [x1+pieces[0].width-tip, x2-(width-tip)]
+            inner_edges = [x1+pieces[0].getchannel("A").getbbox()[0], x2-(width-pieces[1].getchannel("A").getbbox()[2])]
         else:
             inner_edges = [pieces[0].width-blade, blade]
     world_top = min(y1, rail-max(piece.height for piece in pieces))
@@ -212,20 +240,29 @@ def mounted_weapon(theme, preset, outer=None):
             cleared = int(np.count_nonzero(np.asarray(piece)[:, (columns >= x1) & (columns < x2), 3]))
         layer = Image.new("RGBA", (stop-start, split-world_top))
         layer.alpha_composite(piece, (wx-start, wy-world_top))
+        settle = None
+        if theme == "alliance" and left:
+            # The upper cut's blade body ends above a transparent band and a thin strip:
+            # seat the body on the rail and keep only what is joined to it.
+            layer, drop, rail_cleared, detached = settle_on_rail(layer, rail-world_top)
+            wy += drop
+            settle = dict(vertical_settle_px=drop, rail_overlap_cleared_texels=rail_cleared,
+                          detached_cleared_texels=detached)
         if theme == "horde":
             # The side jamb occludes the central boss. Only the cap wraps above the border.
             occlusion = (x1-start, y1-world_top, stop-start, split-world_top) if left else (0, y1-world_top, x2-start, split-world_top)
             layer.paste((0, 0, 0, 0), occlusion)
-        positions[side] = dict(source_half="upper" if theme=="horde" and left else "lower",
+        positions[side] = dict(source_half="upper" if left else "lower",
                                transform=(("identity" if left else "rotate-180") if theme=="horde" else
-                                          ("flip-top-bottom then mirror native pixels left-right" if left else "flip-top-bottom")),
+                                          ("upper cut mirrored left-right" if left else "lower cut flipped top-bottom")),
                                world_xy=[wx, wy], native_half_size=list(piece.size), uniform_scale=scale,
                                scaled_alpha_bounds=list(bounds), mount_xy=[start,world_top],
                                cut_face="bottom", cut_face_y=rail, full_alpha30_height=alpha_measure(piece)["height"])
         if theme == "alliance":
+            shipped = layer.getchannel("A").getbbox()
             positions[side].update(blade_start_world_x=wx+(piece.width-blade if left else blade), surround_outer_x=edge,
-                                   tip_world_x=wx+(bounds[0] if left else bounds[2]-1),
-                                   under_frame_cleared_texels=cleared)
+                                   tip_world_x=start+(shipped[0] if left else shipped[2]-1),
+                                   under_frame_cleared_texels=cleared, **(settle or {}))
         if theme == "horde":
             upper, lower, end = bands[i]
             positions[side].update(band_top_y=wy+upper, band_bottom_y_exclusive=wy+lower,

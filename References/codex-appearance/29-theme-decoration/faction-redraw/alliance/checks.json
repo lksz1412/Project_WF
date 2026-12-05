@@ -2260,24 +2260,17 @@
             788,
             864
           ],
-          "opaque_pixels": 25,
+          "opaque_pixels": 17,
           "continuous_runs": [
             [
-              835,
+              843,
               860
             ]
           ],
           "run_lengths": [
-            25
+            17
           ],
           "nonzero_tip_rows": [
-            835,
-            836,
-            837,
-            838,
-            839,
-            840,
-            841,
             842,
             843,
             844,
@@ -2304,15 +2297,15 @@
             788,
             864
           ],
-          "opaque_pixels": 25,
+          "opaque_pixels": 17,
           "continuous_runs": [
             [
-              835,
+              843,
               860
             ]
           ],
           "run_lengths": [
-            25
+            17
           ]
         }
       },
@@ -2723,9 +2716,9 @@
       "check": "fhd-upper-body-transparent",
       "passed": true,
       "observed": {
-        "transparent_pixels": 104476,
+        "transparent_pixels": 105016,
         "total_pixels": 105668,
-        "fraction": 0.9887193852443502
+        "fraction": 0.9938297308551312
       },
       "specification": {
         "minimum_fraction": 0.75,
@@ -6197,47 +6190,17 @@
             1099,
             1193
           ],
-          "opaque_pixels": 41,
+          "opaque_pixels": 12,
           "continuous_runs": [
             [
-              1145,
+              1174,
               1186
             ]
           ],
           "run_lengths": [
-            41
+            12
           ],
           "nonzero_tip_rows": [
-            1144,
-            1145,
-            1146,
-            1147,
-            1148,
-            1149,
-            1150,
-            1151,
-            1152,
-            1153,
-            1154,
-            1155,
-            1156,
-            1157,
-            1158,
-            1159,
-            1160,
-            1161,
-            1162,
-            1163,
-            1164,
-            1165,
-            1166,
-            1167,
-            1168,
-            1169,
-            1170,
-            1171,
-            1172,
-            1173,
             1174,
             1175,
             1176,
@@ -6696,9 +6659,9 @@
       "check": "qhd-upper-body-transparent",
       "passed": true,
       "observed": {
-        "transparent_pixels": 167022,
+        "transparent_pixels": 170513,
         "total_pixels": 178620,
-        "fraction": 0.9350688612697347
+        "fraction": 0.9546131452244989
       },
       "specification": {
         "minimum_fraction": 0.75,
@@ -10704,74 +10667,17 @@
             1696,
             1832
           ],
-          "opaque_pixels": 72,
+          "opaque_pixels": 16,
           "continuous_runs": [
             [
-              1748,
+              1804,
               1820
             ]
           ],
           "run_lengths": [
-            72
+            16
           ],
           "nonzero_tip_rows": [
-            1747,
-            1748,
-            1749,
-            1750,
-            1751,
-            1752,
-            1753,
-            1754,
-            1755,
-            1756,
-            1757,
-            1758,
-            1759,
-            1760,
-            1761,
-            1762,
-            1763,
-            1764,
-            1765,
-            1766,
-            1767,
-            1768,
-            1769,
-            1770,
-            1771,
-            1772,
-            1773,
-            1774,
-            1775,
-            1776,
-            1777,
-            1778,
-            1779,
-            1780,
-            1781,
-            1782,
-            1783,
-            1784,
-            1785,
-            1786,
-            1787,
-            1788,
-            1789,
-            1790,
-            1791,
-            1792,
-            1793,
-            1794,
-            1795,
-            1796,
-            1797,
-            1798,
-            1799,
-            1800,
-            1801,
-            1802,
-            1803,
             1804,
             1805,
             1806,
@@ -11265,9 +11171,9 @@
       "check": "uhd-upper-body-transparent",
       "passed": true,
       "observed": {
-        "transparent_pixels": 354556,
+        "transparent_pixels": 367333,
         "total_pixels": 397272,
-        "fraction": 0.892476691032844
+        "fraction": 0.9246385348073863
       },
       "specification": {
         "minimum_fraction": 0.75,
@@ -14143,7 +14049,7 @@
     {
       "check": "fhd-saved-runtime-sample",
       "passed": true,
-      "observed": "67a06a3d901c0cf2b24792c0468ec9fe1eb71e5d2501cfed43711fcb87a5aa71",
+      "observed": "72e5bc9740cb5ef3323311ae0ee91a27b52c67493768d34e9d0cc7c6d20bfc2b",
       "specification": "every displayed RGB pixel matches recomposition from registered shipped TGA files"
     },
     {
@@ -14331,19 +14237,37 @@
       "check": "fhd-registered-sword-left",
       "passed": true,
       "observed": {
+        "registered_cut": "shalamayne-r301-upper.png",
+        "recorded_source_half": "upper",
         "captured_rgb_differences": 0,
         "source_cut_identical": true,
         "mounted_xy": [
           0,
-          815
+          827
         ],
         "scale": 0.3072005034236862,
-        "unclipped_tip": 0,
+        "unclipped_tip": 34,
         "viewport_trim_px": 0,
         "blade_start_world_x": 126,
-        "surround_outer_x": 47
+        "surround_outer_x": 47,
+        "vertical_settle_px": 2
       },
-      "specification": "the levelled lower capture half, same scale on both sides; the tip reaches the last display pixel and the blade start lies under the frame"
+      "specification": "the upper registered cut at the shared scale; body seated on the rail, rail rows and detached texels cleared, tip on screen; the blade start lies under the frame"
+    },
+    {
+      "check": "fhd-left-sword-seated-and-joined",
+      "passed": true,
+      "observed": {
+        "alpha_components_outside_frame": 1,
+        "detached_texels": 0,
+        "measured_columns": [
+          46,
+          47
+        ],
+        "empty_rows_above_rail": 0,
+        "empty_rows_by_column": {}
+      },
+      "specification": "shipped pages: one connected left half outside the frame, and its lowest row meets the rail top over source columns 376-534"
     },
     {
       "check": "fhd-shoulder-slope-removed-left",
@@ -14362,6 +14286,8 @@
       "check": "fhd-registered-sword-right",
       "passed": true,
       "observed": {
+        "registered_cut": "shalamayne-r301-lower.png",
+        "recorded_source_half": "lower",
         "captured_rgb_differences": 0,
         "source_cut_identical": true,
         "mounted_xy": [
@@ -14372,9 +14298,10 @@
         "unclipped_tip": 1919,
         "viewport_trim_px": 0,
         "blade_start_world_x": 1794,
-        "surround_outer_x": 1873
+        "surround_outer_x": 1873,
+        "vertical_settle_px": 0
       },
-      "specification": "the levelled lower capture half, same scale on both sides; the tip reaches the last display pixel and the blade start lies under the frame"
+      "specification": "the lower registered cut at the shared scale; cut face on the rail, tip on the last screen column; the blade start lies under the frame"
     },
     {
       "check": "fhd-shoulder-slope-removed-right",
@@ -15808,7 +15735,7 @@
     {
       "check": "qhd-saved-runtime-sample",
       "passed": true,
-      "observed": "f559eac1880fe766bd4e156164a5c4ecfb6af2f0f075938f2316d246673bec7e",
+      "observed": "48cf39cf74044682ec10bb847eb175598e5d36217fed0a3f4343da6a2d653c09",
       "specification": "every displayed RGB pixel matches recomposition from registered shipped TGA files"
     },
     {
@@ -15996,19 +15923,37 @@
       "check": "qhd-registered-sword-left",
       "passed": true,
       "observed": {
+        "registered_cut": "shalamayne-r301-upper.png",
+        "recorded_source_half": "upper",
         "captured_rgb_differences": 0,
         "source_cut_identical": true,
         "mounted_xy": [
           -1,
-          1114
+          1135
         ],
         "scale": 0.5317073170731708,
-        "unclipped_tip": 0,
+        "unclipped_tip": 58,
         "viewport_trim_px": 0,
         "blade_start_world_x": 218,
-        "surround_outer_x": 218
+        "surround_outer_x": 218,
+        "vertical_settle_px": 4
       },
-      "specification": "the levelled lower capture half, same scale on both sides; the tip reaches the last display pixel and the blade starts on the widened jamb"
+      "specification": "the upper registered cut at the shared scale; body seated on the rail, rail rows and detached texels cleared, tip on screen; the blade starts on the widened jamb"
+    },
+    {
+      "check": "qhd-left-sword-seated-and-joined",
+      "passed": true,
+      "observed": {
+        "alpha_components_outside_frame": 1,
+        "detached_texels": 0,
+        "measured_columns": [
+          79,
+          164
+        ],
+        "empty_rows_above_rail": 0,
+        "empty_rows_by_column": {}
+      },
+      "specification": "shipped pages: one connected left half outside the frame, and its lowest row meets the rail top over source columns 376-534"
     },
     {
       "check": "qhd-shoulder-slope-removed-left",
@@ -16027,6 +15972,8 @@
       "check": "qhd-registered-sword-right",
       "passed": true,
       "observed": {
+        "registered_cut": "shalamayne-r301-lower.png",
+        "recorded_source_half": "lower",
         "captured_rgb_differences": 0,
         "source_cut_identical": true,
         "mounted_xy": [
@@ -16037,9 +15984,10 @@
         "unclipped_tip": 2559,
         "viewport_trim_px": 0,
         "blade_start_world_x": 2342,
-        "surround_outer_x": 2342
+        "surround_outer_x": 2342,
+        "vertical_settle_px": 0
       },
-      "specification": "the levelled lower capture half, same scale on both sides; the tip reaches the last display pixel and the blade starts on the widened jamb"
+      "specification": "the lower registered cut at the shared scale; cut face on the rail, tip on the last screen column; the blade starts on the widened jamb"
     },
     {
       "check": "qhd-shoulder-slope-removed-right",
@@ -17497,7 +17445,7 @@
     {
       "check": "uhd-saved-runtime-sample",
       "passed": true,
-      "observed": "faf8b8e074630c13788838cec8ae94189e8627fa7ce5d7055ec65c386e277ea8",
+      "observed": "75f8a6612ba69acb4cb35058f648b7de24f7bb6db9f969507e7e1a0813fdc25a",
       "specification": "every displayed RGB pixel matches recomposition from registered shipped TGA files"
     },
     {
@@ -17685,19 +17633,37 @@
       "check": "uhd-registered-sword-left",
       "passed": true,
       "observed": {
+        "registered_cut": "shalamayne-r301-upper.png",
+        "recorded_source_half": "upper",
         "captured_rgb_differences": 0,
         "source_cut_identical": true,
         "mounted_xy": [
           -2,
-          1689
+          1729
         ],
         "scale": 1.0170731707317073,
-        "unclipped_tip": 0,
+        "unclipped_tip": 109,
         "viewport_trim_px": 0,
         "blade_start_world_x": 417,
-        "surround_outer_x": 417
+        "surround_outer_x": 417,
+        "vertical_settle_px": 6
       },
-      "specification": "the levelled lower capture half, same scale on both sides; the tip reaches the last display pixel and the blade starts on the widened jamb"
+      "specification": "the upper registered cut at the shared scale; body seated on the rail, rail rows and detached texels cleared, tip on screen; the blade starts on the widened jamb"
+    },
+    {
+      "check": "uhd-left-sword-seated-and-joined",
+      "passed": true,
+      "observed": {
+        "alpha_components_outside_frame": 1,
+        "detached_texels": 0,
+        "measured_columns": [
+          151,
+          312
+        ],
+        "empty_rows_above_rail": 0,
+        "empty_rows_by_column": {}
+      },
+      "specification": "shipped pages: one connected left half outside the frame, and its lowest row meets the rail top over source columns 376-534"
     },
     {
       "check": "uhd-shoulder-slope-removed-left",
@@ -17716,6 +17682,8 @@
       "check": "uhd-registered-sword-right",
       "passed": true,
       "observed": {
+        "registered_cut": "shalamayne-r301-lower.png",
+        "recorded_source_half": "lower",
         "captured_rgb_differences": 0,
         "source_cut_identical": true,
         "mounted_xy": [
@@ -17726,9 +17694,10 @@
         "unclipped_tip": 3839,
         "viewport_trim_px": 0,
         "blade_start_world_x": 3423,
-        "surround_outer_x": 3423
+        "surround_outer_x": 3423,
+        "vertical_settle_px": 0
       },
-      "specification": "the levelled lower capture half, same scale on both sides; the tip reaches the last display pixel and the blade starts on the widened jamb"
+      "specification": "the lower registered cut at the shared scale; cut face on the rail, tip on the last screen column; the blade starts on the widened jamb"
     },
     {
       "check": "uhd-shoulder-slope-removed-right",
@@ -18263,16 +18232,16 @@
     }
   ],
   "failed": [],
-  "total": 574,
-  "passed": 574,
+  "total": 577,
+  "passed": 577,
   "input_sha256": {
     "References/codex-appearance/29-theme-decoration/geometry.json": "dcb09f0e1c7c64516e3f7630f77b4ce5a9e1be08f285103a635c04f2e27e44ac",
     "References/codex-appearance/29-theme-decoration/ornaments.json": "0f7aca903a4cf6d29a1675197f04073fb22f260f784ce9e585eaeae2ca291410",
     "Collection/AddOns/DevilForever_Appearance/Composition.lua": "4f0e6df8353f01bdb6cedd7078f0cd741808335634bd074c1eacaa004f17e19d",
     "Collection/AddOns/DevilForever_Appearance/OrnamentsData.lua": "df54fd1f200c746099c870037b928d772ecb4e716425d644ebf536f994234609",
-    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/qhd/join_left.tga": "e36beef0d6e047359805be3b4294c15631693a74fc6620b7dc8c192761207810",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/qhd/join_left.tga": "7c6bd3e1af125e8658718d7899a5bedec2fb8ee0f704cb04ecc92e29f69ca76a",
     "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/qhd/join_right.tga": "c9b87cd7fd3daf17750ca45afcb745e792529c4b3c3d8d6cc5d95e9dc984cfb8",
-    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/uhd/join_left.tga": "067e4ff418b008506bbbfdc7f177949c12876b7e3a0f978d7d5bc06bd39317a8",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/uhd/join_left.tga": "3247da26cb8d6628bfc420e2cba63f8729b40c8b5fe16d55964a52dd0947ea21",
     "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/uhd/join_right.tga": "67ab3be215e603581e30e3f9b9a3f9cee277030b92af8de69c824d4039f26484",
     "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/fhd/band_cap_left.tga": "156a6cc57841824f5ccb50948319cdcb8a8527b922a0206f9597478668e01d76",
     "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/fhd/band_cap_right.tga": "7d226e42ebe242a6864316ee9da2677c4dce3c467c52a2671356b9fa9211d96e",
@@ -18292,7 +18261,7 @@
     "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/fhd/surround_edge_left.tga": "94d8f441f9bcecedbd96b5c3fdf28b37682035435143a0871f79bb8572f273cf",
     "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/fhd/surround_edge_right.tga": "1a26b334ec33b6145853963f6876fadc01162fad525d4d9c7aaa827d565a8098",
     "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/fhd/surround_edge_top.tga": "8a92730150d2b2cce6a6eb27cf02abee6bbed996fb7c6a1ddd0531c4babc73b1",
-    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/fhd/end_left.tga": "8d122ff6101c7dcdc87ac4017ae7ce3adbd104e797c4a96681ad88d3a2cc8e25",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/fhd/end_left.tga": "daa7ff970ad274b4b236f82d20b15a05a262c9bb8278d2782000b4064f44ac83",
     "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/fhd/end_right.tga": "2f2ad5fa9a7c0dd6f335c1f421904830a9de1b979a430fb5efaeed57dfd4c6d4",
     "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/fhd/divider1_top.tga": "d468e01168481431834c448cf6914b0d4a841476ff4cb4d90bc9ce7cb62e43f9",
     "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/fhd/divider2_top.tga": "d468e01168481431834c448cf6914b0d4a841476ff4cb4d90bc9ce7cb62e43f9",
@@ -18316,7 +18285,7 @@
     "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/qhd/surround_edge_left.tga": "a453d8f1c03814ae2c5132d88e5a9cab23071b140403090d08ac49a221a91e78",
     "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/qhd/surround_edge_right.tga": "f20daeb20cea9b1f1c4b7698d14a64f138e9cddff251a2024b98907eefd3b4be",
     "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/qhd/surround_edge_top.tga": "4847bde9354a591602c2a8c241d782bc8f1bf36d3f92520d8788ab00fba351f2",
-    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/qhd/end_left.tga": "3d48b9c5328e6b2bd5c41cb3d568546b67417a48c39b9577681e358c11d7799f",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/qhd/end_left.tga": "995c243f2be5a23305fe8ac85a7c81dc8a0b7d868d0090d8ee7f4670766899af",
     "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/qhd/end_right.tga": "4db24e5eb2e58765de879ebbb4e65693492c321bf93001d3ed87aa1ec6c62abc",
     "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/qhd/divider1_top.tga": "32e9858ab49996f188494110a792fcf6bfbc62f482bb822959e1f048669ad1ff",
     "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/qhd/divider2_top.tga": "32e9858ab49996f188494110a792fcf6bfbc62f482bb822959e1f048669ad1ff",
@@ -18340,7 +18309,7 @@
     "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/uhd/surround_edge_left.tga": "d02630b2094fadebcf9e0b36a724303632d001f21317982ecf4d6237bb2b161c",
     "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/uhd/surround_edge_right.tga": "462876135e58b76a1ef72faebff193395f5084f50e878afe70ae8db592bdb9fc",
     "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/uhd/surround_edge_top.tga": "f9388d2e3db10d229769ba05679a43b279a5f50cb0ebb3281f4384cfe856ea9b",
-    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/uhd/end_left.tga": "fcb9b1fae05cb0ae733de179b1bbeb2a24706824f0c90def12328f6ec24fe631",
+    "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/uhd/end_left.tga": "aeef6b83c29722d3c7b4c84aaf7a7d4dc7c10667ff7fddf15b35910950647c0f",
     "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/uhd/end_right.tga": "f3ab287a24fec53b08b17461defef3905337d0a9142b9dcbf2537e43cebae127",
     "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/uhd/divider1_top.tga": "63ace191c4632b68f19ff8eb2456ba110f0b3287e038feafa643ec0bcc43f2b4",
     "Collection/AddOns/DevilForever_Appearance/Themes/alliance/Ornaments/uhd/divider2_top.tga": "63ace191c4632b68f19ff8eb2456ba110f0b3287e038feafa643ec0bcc43f2b4",
@@ -18349,7 +18318,9 @@
     "References/codex-appearance/29-theme-decoration/faction-pilot/inputs/alliance/alliance-whole.png": "16caa59b2935adfa862a356a516cd1020516b6dde7bbba39d08d44808b971ee0",
     "References/codex-appearance/22/racial-masters/alliance-whole.png": "16caa59b2935adfa862a356a516cd1020516b6dde7bbba39d08d44808b971ee0",
     "References/codex-appearance/29-theme-decoration/faction-redraw/alliance/records/r347/measurements.json": "180826a0f34b4839ba3195486307849a160830c63716231423c31f4b7d6385f5",
-    "References/codex-appearance/29-theme-decoration/faction-redraw/alliance/theme-extensions.json": "21bcf69e498051c604d0630907788d82ebb209ca9894559c4404084df266425b"
+    "References/codex-appearance/29-theme-decoration/faction-redraw/alliance/theme-extensions.json": "21bcf69e498051c604d0630907788d82ebb209ca9894559c4404084df266425b",
+    "References/codex-appearance/29-theme-decoration/Codex/weapons/shalamayne-r301-upper.png": "e4cd20ac30288a8a14b35ff3451964bfc37c6b3c0d10328640b60d79a98cb8a8",
+    "References/codex-appearance/29-theme-decoration/Codex/weapons/shalamayne-r301-lower.png": "54b9102abc2685ee929b8f9d1ff92dd5f9fedce6981c4efa5a967df617f8afda"
   },
   "baseline_alpha_revision": "9313a13a",
   "status_strip_check": {
@@ -18722,19 +18693,24 @@
         },
         "weapons": {
           "left": {
+            "registered_cut": "shalamayne-r301-upper.png",
+            "recorded_source_half": "upper",
             "captured_rgb_differences": 0,
             "source_cut_identical": true,
             "mounted_xy": [
               0,
-              815
+              827
             ],
             "scale": 0.3072005034236862,
-            "unclipped_tip": 0,
+            "unclipped_tip": 34,
             "viewport_trim_px": 0,
             "blade_start_world_x": 126,
-            "surround_outer_x": 47
+            "surround_outer_x": 47,
+            "vertical_settle_px": 2
           },
           "right": {
+            "registered_cut": "shalamayne-r301-lower.png",
+            "recorded_source_half": "lower",
             "captured_rgb_differences": 0,
             "source_cut_identical": true,
             "mounted_xy": [
@@ -18745,7 +18721,8 @@
             "unclipped_tip": 1919,
             "viewport_trim_px": 0,
             "blade_start_world_x": 1794,
-            "surround_outer_x": 1873
+            "surround_outer_x": 1873,
+            "vertical_settle_px": 0
           }
         },
         "gold_dividers": {
@@ -18848,19 +18825,24 @@
         },
         "weapons": {
           "left": {
+            "registered_cut": "shalamayne-r301-upper.png",
+            "recorded_source_half": "upper",
             "captured_rgb_differences": 0,
             "source_cut_identical": true,
             "mounted_xy": [
               -1,
-              1114
+              1135
             ],
             "scale": 0.5317073170731708,
-            "unclipped_tip": 0,
+            "unclipped_tip": 58,
             "viewport_trim_px": 0,
             "blade_start_world_x": 218,
-            "surround_outer_x": 218
+            "surround_outer_x": 218,
+            "vertical_settle_px": 4
           },
           "right": {
+            "registered_cut": "shalamayne-r301-lower.png",
+            "recorded_source_half": "lower",
             "captured_rgb_differences": 0,
             "source_cut_identical": true,
             "mounted_xy": [
@@ -18871,7 +18853,8 @@
             "unclipped_tip": 2559,
             "viewport_trim_px": 0,
             "blade_start_world_x": 2342,
-            "surround_outer_x": 2342
+            "surround_outer_x": 2342,
+            "vertical_settle_px": 0
           }
         },
         "gold_dividers": {
@@ -18974,19 +18957,24 @@
         },
         "weapons": {
           "left": {
+            "registered_cut": "shalamayne-r301-upper.png",
+            "recorded_source_half": "upper",
             "captured_rgb_differences": 0,
             "source_cut_identical": true,
             "mounted_xy": [
               -2,
-              1689
+              1729
             ],
             "scale": 1.0170731707317073,
-            "unclipped_tip": 0,
+            "unclipped_tip": 109,
             "viewport_trim_px": 0,
             "blade_start_world_x": 417,
-            "surround_outer_x": 417
+            "surround_outer_x": 417,
+            "vertical_settle_px": 6
           },
           "right": {
+            "registered_cut": "shalamayne-r301-lower.png",
+            "recorded_source_half": "lower",
             "captured_rgb_differences": 0,
             "source_cut_identical": true,
             "mounted_xy": [
@@ -18997,7 +18985,8 @@
             "unclipped_tip": 3839,
             "viewport_trim_px": 0,
             "blade_start_world_x": 3423,
-            "surround_outer_x": 3423
+            "surround_outer_x": 3423,
+            "vertical_settle_px": 0
           }
         },
         "gold_dividers": {
