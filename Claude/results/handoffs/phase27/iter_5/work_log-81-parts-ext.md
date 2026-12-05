@@ -1100,3 +1100,171 @@ round2-sources.json: 쓰는 쪽은 split_weapon_redraw.build_split_faction → n
 → 모든 테마가 qhd 2·uhd 4 px 겹침(Onyx 아닌 프레임 대체 측정이면 +3).
 
 판단: 버튼을 옮기려면 (1) DominosDB 저장값을 고치거나 (2) Dominos 가 관리하는 프레임 위치를 실행 중에 덮어써야 한다. (1)은 사용자 저장 배치를 건드림. (2)는 저장값은 안 쓰지만 Dominos 의 RestorePosition·드래그 저장과 맞물리는 새 동작이고 「기본 위치」 판정 기준(프리셋 값과 같은지)을 새로 정해야 함 → 지시대로 정지·선택지 보고. 파일 변경 없음.
+
+---
+
+## 18차 — R356 devil2 검 키움 · alliance 검을 같은 규칙으로 · alliance 어깨 내리막 경사 제거
+
+작업 위치: rf27(codex/theme-redraw-20261127, HEAD e1fcf0f5) · 커밋 없음 · 트롤 미커밋 파일 손대지 않음 · 게임 설치·실행 없음 · 삭제 없음(아래 「되돌림」 한 건은 내가 덮어쓴 band_cap 6장을 HEAD 로 되돌린 것).
+컴팩션 뒤 재독: 헌법(시스템 적재본) · 소통·흐름 memory 2종 전문 · 방법론 스킬 2종 다시 부름 · 발주문(요약에 원문 그대로) · 아래 읽은 범위.
+
+### 정한 규칙 (사용자 R356 → 구현)
+- 검날 시작 열 = 뒤집은 lower 컷의 소스 열 272(금빛 가드가 끝난 다음 열 · 소스 bbox (3,8,682,113) · 확대 그림으로 확인). 상수 `BLADE_START`(split_weapon_redraw.py)에 한 번 두고 devil2 쪽은 가져다 씀.
+- 배율 = (화면 폭 − 둘레 바깥 x) / (682 − 272), 검이 화면 밖으로 나가면 1e-4 씩 줄임 → 검날 시작이 둘레 바깥 끝, 검끝이 화면 마지막 열. 균일 배율(가로세로 같음) · 기존 원화 그대로(LANCZOS/bicubic 리샘플 — QHD·FHD 는 축소, UHD 1.0561·1.0171 은 소폭 확대).
+- 둘레 아래로 들어간 손잡이·가드: 둘레 바깥 상자 안의 화소를 지움(지우지 않으면 버튼 사이 2px 틈으로 금빛 손잡이가 보였음 — 첫 렌더 render-devil2.9nzT 에서 확인). 둘레 윗선 위로 솟는 부분은 남김(devil2 UHD 가드 가시 3개가 윗선 위 19px 까지 보임).
+- alliance 어깨 내리막 경사: body_end 주물에서 레일 위 행을 지우고 레일 구간(rail~split 행, 둘레 바깥 폭)만 남김 → 레일은 예전과 같은 주물 무늬로 둘레와 이어짐.
+  - 처음엔 body_end 를 통째로 빼고 band_cap 바깥 알파 혼합도 뺐으나, 레일 바깥이 band 질감으로 바뀌어 둘레와의 밝기 차가 FHD 26 · QHD 22 · UHD 7 로 커짐(alliance 검사 R347-shoulder-joins 기준 6 초과 · 확대 그림에서 이음이 보임). → 되돌림: alliance_band.py 는 HEAD 그대로(diff 0줄), band_cap 6장은 `git checkout -- Collection/AddOns/DevilForever_Appearance/Themes/alliance/Parts/` 로 HEAD 복원(내가 복사해 넣은 것만 있던 자리), 레일 구간은 위 방식으로 유지.
+
+### 결과 (배율 · 화면 px)
+| 테마 | preset | 배율 | 검 크기 | 검 왼쪽 x | 검날 시작 x | 검끝 x | 화면 마지막 열 |
+|---|---|---|---|---|---|---|---|
+| devil2 오른쪽 | fhd | 0.1341 | 91×14 | 1829 | 1865 | 1919 | 1919 |
+| devil2 오른쪽 | qhd | 0.5585 | 379×59 | 2181 | 2331 | 2559 | 2559 |
+| devil2 오른쪽 | uhd | 1.0561 | 717×111 | 3123 | 3407 | 3839 | 3839 |
+| alliance 좌·우 | fhd | 0.1146 | 78×13 | 왼 0 / 오 1842 | 47 / 1873 | 0 / 1919 | 1919 |
+| alliance 좌·우 | qhd | 0.5317 | 364×60 | 왼 −1 / 오 2197 | 218 / 2342 | 0 / 2559 | 2559 |
+| alliance 좌·우 | uhd | 1.0171 | 696×115 | 왼 −2 / 오 3146 | 417 / 3423 | 0 / 3839 | 3839 |
+(이전: devil2 uhd 0.757·qhd 0.505·fhd 0.378 — 「승인 UHD 배율 × 높이/2160」 · alliance 는 손잡이 끝이 둘레에 닿는 배치. 검끝은 세 preset 모두 화면 안 · 잘린 화소 0.)
+장식 표(OrnamentsData): devil2 end_right fhd 91×64 [128,64] · qhd 379×76 [512,128] · uhd 717×127 [1024,128] · alliance end_left/right fhd 77×72 [128,128] · qhd 214×87 [256,128] + 이음 148 폭 · uhd 320×131 [512,256] + 이음 371 폭. 좌우 alliance 층은 서로 정확한 거울(검사 통과).
+
+### 영향 지도
+| 자리 | 유형 | 찾은 방법 | 판정 | 이유 |
+|---|---|---|---|---|
+| tools/devil2_redraw.py sword_mount(48-82 → 48-107) · blade_fit · under_frame_cleared | 원천(생성기) | 정독 1-202 | 함께 고침 | devil2 검 배율·배치의 원천 |
+| tools/split_weapon_redraw.py BLADE_START · alliance_outer · fit_sword_pair · mounted_weapon · pack_alliance | 원천(생성기) | 정독 1-281 | 함께 고침 | alliance 검 배율·배치·어깨 몸체의 원천 |
+| tools/alliance_band.py body_end · ship_parts · cast_ring(378-382 body_end 참조) | 원천 | 정독 1-509 | 확인만(결국 변경 없음) | body_end 는 레일 구간 재료로 계속 씀 · ship_parts 의 cap 혼합과 cast_ring 의 밝기 기준은 레일 행만 봄 → 그대로가 맞음 |
+| Themes/devil2/Ornaments/<p>/end_right.tga · devil2-staging 사본 · faction-redraw/devil2/<p>-shalamayne-right.png·-mask-right.png·-weapon-mask-right.png·weapon-registration.json·견본·자르기 | 출하·기록 | devil2_redraw.build 출력 | 함께 고침(생성기 재실행) | |
+| Themes/alliance/Ornaments/<p>/end_left·end_right.tga · qhd·uhd join_left·join_right.tga | 출하 | 스테이징 비교 | 함께 고침(스테이징→복사, 이음은 ornaments_data 생성 — 스테이징 사본과 바이트 같음) | |
+| Themes/alliance/Parts/*/surround_*.tga 24장 | 출하 | 스테이징 비교 | 영향 없음(복사 안 함) | 생성기가 R347 둘레를 다시 만들지 못함(바뀌기 전에도 24장 다름 — r356-base 스테이징) |
+| Themes/alliance/Parts/*/band_cap_*.tga | 출하 | 스테이징 비교 | 확인만 | 최종 생성 결과가 HEAD 와 바이트 같음 |
+| ornaments.json devil2·alliance end 항목 | 원천(OrnamentsData) | grep | 함께 고침 | |
+| OrnamentsData.lua | 생성물 | ornaments_data.py --themes | 함께 고침 | devil2 3줄 · alliance end 6줄 |
+| faction-redraw/alliance round2-sources.json · sources.json · <p>-round2-weapon-*.png · registered-shoulder-*.png · proposal-join-*.png · 견본·자르기·sample-sources.json · checks.json | 기록·출하 견본 | 스테이징 비교 | 함께 고침 | round2-sources 의 glass_parts 도 R350 생성기와 같아짐(pane_backing_aux 빠짐) |
+| faction-redraw/alliance/ornaments.json | 옛 스테이징 산출 | grep(도구 참조 없음) | 영향 없음 | 어느 도구도 읽지 않음 |
+| tools/devil2_redraw_verify.py examine_sword | 검사기 | 정독 1-465 | 함께 고침 | 새 배율·검날 시작·둘레 안 지움 규칙으로 독립 재계산 |
+| tools/alliance_redraw_verify.py registered-sword · original-body-end | 검사기 | 정독 1-268 | 함께 고침 | 검날 시작·검끝 규칙 · body-end 검사 → shoulder-slope-removed 검사 |
+| tools/native_redraw_verify.py 178-179 tucked 상자 | 검사기 | 정독 160-222 | 함께 고침 | 손잡이가 마지막 버튼보다 왼쪽까지 들어가므로 상자 왼쪽 = 둘레 바깥 왼쪽 |
+| tools/native_redraw_verify.py 230-250 devil2 접촉 | 검사기 | 정독 | 확인만 | 저장 층 알파를 그대로 읽음 → 통과 |
+| tools/captured_weapon_checks.py verify_faction alliance 분기 | 검사기 | 정독 1-238 · grep(호출) | 확인만 — 결정 대기 | horde_redraw_verify 만 부름(horde 분기) · alliance 분기는 부르는 실행기 없음 · HEAD 에서도 둘레 확장(R343) 전 기준(외곽 3407)이라 이미 맞지 않음 · 시험 실행 6건 실패(아래) |
+| tools/shipped_ornament_samples.py | 견본 생성 | 정독(이전 회차) · 실행 | 확인만 | 바뀐 파일로 다시 그림 · 두 번 돌려 견본 바이트 같음 |
+| index.md 106·108·157 | 문서 | grep | 함께 고침 | 검 배율 규칙·어깨 경사 제거 반영 · 검사 수 571·727 그대로 |
+| parts-extension-contract.md 89 | 계약 문서 | grep | 영향 없음 | 층 의미 변경 없음 |
+| Collection(*.lua·*.py) | 코드 | grep | 영향 없음 | 해당 낱말 없음(Hekili·WeakAuras 라이브러리 주석 제외) |
+| retired/ 이동 | — | 변경 파일 목록 | 해당 없음 | 없어진 파일 없음(모든 산출 파일 이름 그대로 다시 만듦) |
+| CHANGELOG·Result·이전 work_log 절·records/** | 기록 | — | 영향 없음(기록) | |
+
+### 바뀐 파일 (rf27)
+- 도구: tools/devil2_redraw.py · tools/split_weapon_redraw.py · tools/devil2_redraw_verify.py · tools/alliance_redraw_verify.py · tools/native_redraw_verify.py
+- 출하: Themes/devil2/Ornaments/{fhd,qhd,uhd}/end_right.tga · Themes/alliance/Ornaments/{fhd,qhd,uhd}/end_left·end_right.tga · {qhd,uhd}/join_left·join_right.tga · OrnamentsData.lua
+- 원천·기록: ornaments.json · faction-redraw/devil2(weapon-registration.json · <p>-shalamayne-right/-mask-right/-weapon-mask-right.png · 견본·자르기 · sample-sources.json · checks.json) · devil2-staging 3장 · faction-redraw/alliance(round2-sources.json · sources.json · round2-weapon·registered-shoulder·proposal-join PNG · 견본·자르기 · checks.json) · index.md
+
+### 읽은 범위(판단 근거)
+devil2_redraw.py 1-202 · devil2_redraw_verify.py 1-465 · split_weapon_redraw.py 1-281 · alliance_band.py 1-509 · alliance_redraw_verify.py 1-268 · captured_weapon_checks.py 1-238 · native_redraw_verify.py 120-140, 160-260 · native_redraw.py 398-462 · horde_redraw_verify.py 1-9 · shipped_ornament_samples.py 255-290 · alliance_redraw.py 1-17 · index.md 103-118, 154-171 · scratchpad r14/render_theme.py 1-54 · 이 work_log 796-1101 · Codex/weapons/shalamayne-r301-lower.png(열 250-288 색·알파 측정, 확대 그림).
+
+### 게이트 (명령 → 판정 줄 · 원 출력 = C:/Users/lksz1/AppData/Local/Temp/claude/5062790c2658c14f/8388d4ac-c731-4687-8ba3-ef876e4d04e3/scratchpad/r356/gates.vUBB)
+```text
+$ python -B -X utf8 Collection/tests/composition/run.py
+lupa=2.8 cases=9 passed=9 failed=0
+$ python -B -X utf8 Collection/tests/composition/parts.py
+lupa=2.8 cases=20 passed=20 failed=0
+$ python -B -X utf8 Collection/tools/luacheck.py Collection/AddOns/DevilForever_Appearance
+runtime=Lua 5.1 luajit=False lupa=2.8 checked=8 failed=0
+$ python -B -X utf8 Collection/tools/hud_parts.py --check
+part files=660 problems=0 shipped table compared=True
+$ python -B -X utf8 Collection/tools/ornaments_data.py --check
+themes=13 entries=348 join files=54 join themes=alliance,devil,devil2,dwarf,gnome,horde,human,nightelf,orc,skyborne,skyborne-horde,tauren,undead differing=0 stray joins=0
+$ (tools) python -B -X utf8 alliance_redraw_verify.py
+alliance redraw checks=571 passed=571 failed=0 actual_Lua_Apply=True game_observed=False
+$ (tools) python -B -X utf8 devil2_redraw_verify.py
+devil2 redraw checks=727 passed=727 failed=0 actual_Lua_Apply=True game_observed=False
+$ (tools) python -B -X utf8 native_redraw_verify.py alliance --output <scratch>
+alliance redraw checks=484 passed=484 failed=0 actual_Lua_Apply=True game_observed=False
+$ (tools) shipped_ornament_samples.render('alliance'); render('devil2')  (두 번째 실행 뒤 견본 md5 대조)
+samples-stable
+$ (tools) devil2_redraw.py 두 번째 실행(BLADE_START 이동 뒤) — end_right 3장·weapon-registration.json md5 같음
+```
+- native_redraw_verify.py devil2 단독: 21건 중 6 실패 — 기준 테마 인자가 없어 9313a13a 의 devil2 파일을 git show 하다 멈춤(구조상 이 실행기는 devil2_redraw_verify 가 baseline_theme="devil" 로 부름) → devil2 의 native 검사는 위 727/727 에 포함.
+- 참고(부르는 실행기 없음): captured_weapon_checks.verify_faction('alliance') 시험 실행 496 중 6 실패(<p>-shalamayne-mounted-left/right · 옛 「손잡이 끝이 기본 외곽에 닿음」 규칙).
+
+### 렌더 (scratch renderer r14/render_theme.py, cwd rf27)
+- devil2: C:/Users/lksz1/AppData/Local/Temp/claude/5062790c2658c14f/8388d4ac-c731-4687-8ba3-ef876e4d04e3/scratchpad/r356/render-devil2.V6f3 (devil2-{uhd,qhd,fhd}_layer.png · -no-aux-buttons.png · -with-aux-buttons.png · crop-*.png)
+- alliance: C:/Users/lksz1/AppData/Local/Temp/claude/5062790c2658c14f/8388d4ac-c731-4687-8ba3-ef876e4d04e3/scratchpad/r356/render-alliance.tYRB (같은 이름 꼴 · z-qhd-right.png · crop-uhd-left.png)
+- 중간 시도(참고): render-devil2.9nzT(지우기 전 — 버튼 틈에 손잡이 보임) · render-alliance.9nOa(레일 구간까지 뺀 판 — 이음 보임)
+
+### 결정 대기
+1. FHD 검이 아주 작아짐: 둘레 바깥에서 화면 끝까지가 devil2 55px · alliance 47px 라 규칙대로면 검 높이 14px · 13px(이전 devil2 FHD 배율 0.378 → 0.134). FHD 만 예외 배율(검끝이 화면 밖으로 잘림 허용 등)을 둘지 사용자 결정.
+2. 둘레 위로 솟는 가드: devil2 UHD 에서 가드 가시 3개가 둘레 윗선 위로 보임(검이 프레임 뒤에 있는 모양). 둘레 상자 열 전체(위쪽 포함)를 지워 검날만 보이게 할지 사용자 결정. alliance 는 bicubic 표본 위치 때문에 윗선 위로 솟는 부분이 사실상 없음.
+3. 브리프는 「오른쪽 어깨」를 말했으나 alliance 는 좌우 대칭 장식이라 양쪽 모두 같은 규칙·경사 제거를 적용함.
+4. captured_weapon_checks.py 의 alliance 분기(부르는 실행기 없음 · HEAD 에서도 옛 규칙)를 새 규칙으로 맞출지, 은퇴시킬지.
+5. alliance 생성기가 R347 둘레(surround_* 24장)를 다시 만들지 못함 — 이번엔 스테이징 후 바뀐 파일만 복사로 우회. 생성기와 출하가 어긋난 상태는 이전부터.
+6. 루트의 .tmp-theme-checks-aq7hy4ss/(12-02 생성, 이번 작업 아님)는 그대로 둠.
+
+---
+
+## 19차 — R356 검수 반영 (중간 1 · 중간 2 · 경미 4) — 영향 지도 먼저
+
+master 결정(다시 열지 않음): A = 둘레 바깥 오른쪽 끝(alliance 는 둘레 바깥 좌우 끝 사이 열) 안쪽의 검 화소는 둘레 윗선 위까지 전부 지움 · 검사기의 `inside[:roof-top] = False` 예외 제거(그 화소도 0 이어야 함) · index.md:108 맞춤. B = FHD 만 이전(HEAD e1fcf0f5) 배율(devil2 0.3784965 · alliance 0.3072005), 검끝은 화면 마지막 열, 남는 길이는 둘레 아래로(A 처럼 지움), 화면 밖으로 자르지 않음 · QHD·UHD 는 검날 시작 규칙 유지 · index.md:106 해상도별로 참이 되게 · 생성기·검사기·등록 JSON 에 FHD 규칙을 같은 뜻으로 기록하고 검사기는 생성기 공식을 다시 돌리지 않고 독립 확인. 경미 4 = 18차 절 「축소만」 문구 고침. C = 경미 1·2·3·5 는 그대로.
+
+| 자리 | 유형 | 찾은 방법 | 판정 | 이유 |
+|---|---|---|---|---|
+| tools/devil2_redraw.py blade_fit · under_frame_cleared · sword_mount | 생성기 | 18차 정독 + diff | 함께 고침 | 지우는 범위를 둘레 바깥 오른쪽 끝 왼쪽 전 행으로 · FHD 는 e1fcf0f5 등록 배율, 검끝 = 화면 마지막 열 · facts 에 규칙 이름(scale_rule) 기록 |
+| tools/split_weapon_redraw.py fit_sword_pair · mounted_weapon | 생성기 | 18차 정독 + diff | 함께 고침 | alliance 도 같은 두 규칙 · 지우는 범위 = 둘레 바깥 좌우 끝 사이 전 행 · FHD 배율은 e1fcf0f5 round2-sources 기록값 |
+| tools/devil2_redraw_verify.py examine_sword(155 roof 예외 포함) | 검사기 | review B 인용 + 정독 | 함께 고침 | 예외 제거 · FHD 는 e1fcf0f5 기록 배율·검끝 열을 독립 확인 · 검사 이름을 규칙 이름이 드러나게 |
+| tools/alliance_redraw_verify.py registered-sword | 검사기 | 정독 | 함께 고침 | 지움 상자 → 열 전체 · FHD 규칙 독립 확인 |
+| tools/native_redraw_verify.py 178-179 tucked 상자 | 검사기 | 정독 | 확인만 | FHD 페이지 시작 x 1663 ≥ 둘레 바깥 왼쪽 55 |
+| faction-redraw/devil2/weapon-registration.json · alliance/round2-sources.json · sources.json | 등록 기록 | 생성기 출력 | 함께 고침(재생성) | 새 배율·위치·규칙 이름 |
+| Themes/devil2/Ornaments/<p>/end_right.tga · devil2-staging 사본 | 출하 | 생성기 | 함께 고침(재생성) | FHD 크기 변경 · UHD 가시 지움 |
+| Themes/alliance/Ornaments/<p>/end_*·join_*.tga | 출하 | 스테이징 → 복사 | 함께 고침 | FHD 크기 변경 · 윗선 위 화소 있으면 지움 |
+| ornaments.json · OrnamentsData.lua | 원천·생성물 | ornaments_data --themes | 함께 고침 | FHD end 크기 |
+| 견본·자르기·sample-sources.json · checks.json(두 테마) | 기록 | 도구 재실행 | 함께 고침 | |
+| index.md 106 · 108 · 157 | 문서 | review B 인용 · grep | 함께 고침 | 해상도별 배율·가시 문구 |
+| work_log 18차 절 「기존 원화 그대로(LANCZOS/bicubic 축소만)」(1113) | 내 작업 기록 | review B 경미 4 | 함께 고침 | UHD 배율 1.056·1.017 은 소폭 확대 |
+| 18차 결과 표·결정 대기 1·2 | 기록 | — | 영향 없음(기록) | 당시 결과 · 이 절이 대체 |
+
+### 19차 — 바꾼 것
+- split_weapon_redraw.py: 상수 `PRE_R356 = "e1fcf0f5"` · `KEPT_SCALE_PRESETS = ("fhd",)` 추가 · fit_sword_pair 가 FHD 는 e1fcf0f5 round2-sources 의 common_scale 을 쓰고 기록에 `scale_rule`(kept_pre_r356 / blade_start_at_outer_edge)·`scale_source_revision`·`tip_offset_px` 를 남김 · mounted_weapon 은 FHD 에서 검끝을 화면 양끝 열에 맞추고, alliance 층을 둘레 바깥 좌우 끝에서 자름(그 사이 열은 높이와 상관없이 그리지 않음 — 18차의 상자 지움을 대신함) · blade_start_world_x 는 실제 위치를 기록.
+- devil2_redraw.py: kept_fit(FHD = e1fcf0f5 weapon-registration 의 uniform_scale, 검끝 = 화면 마지막 열) · under_frame_cleared 가 둘레 바깥 오른쪽 끝 왼쪽의 모든 행을 지움 · facts 에 scale_rule·scale_source_revision.
+- devil2_redraw_verify.py: FHD 배율을 e1fcf0f5 기록에서 직접 읽어 독립 확인 · 지움을 오른쪽 끝 왼쪽 전 행으로 · `inside[:roof-top] = False` 제거 · 출하 TGA 에서 「윗선 위·오른쪽 끝 왼쪽」 화소 수를 따로 재서 0 요구 · 검사 이름 fhd = `-right-shalamayne-kept-pre-r356-scale`, qhd·uhd = `-right-shalamayne-blade-start`.
+- alliance_redraw_verify.py: 새 검사 `<p>-sword-scale-rule`(규칙 이름 · FHD 배율 = e1fcf0f5 기록 · 출하 장식의 윗선 위·둘레 바깥 좌우 끝 사이 화소 0) · registered-sword 지움 = 열 전체 · FHD 는 검날 시작이 둘레 아래에 있는지 확인.
+- index.md 106 · 108 · 157 · 171(571 → 574).
+- 재생성: devil2(devil2_redraw.py) · alliance(스테이징 alliance-stage19.* → end_*.tga·PNG·JSON 복사, 이음 TGA 는 ornaments_data, 스테이징 사본과 바이트 같음) · 견본 render 두 테마 · checks.json 두 테마.
+
+### 19차 — 결과
+| 테마 | preset | 규칙 | 배율 | 검 위치·크기 | 검날 시작 x | 검끝 x | 보이는 검 상자(레일 위) | 윗선 위·둘레 안 화소 |
+|---|---|---|---|---|---|---|---|---|
+| devil2 오른쪽 | fhd | kept_pre_r356 | 0.3785 | (1663,810) 257×40 | 1765(둘레 아래) | 1919 | [1865,829,1920,850] | 0 |
+| devil2 오른쪽 | qhd | blade_start | 0.5585 | (2181,1115) 379×59 | 2331 | 2559 | [2331,1119,2560,1174] | 0 |
+| devil2 오른쪽 | uhd | blade_start | 1.0561 | (3123,1693) 717×111 | 3407 | 3839 | [3407,1702,3840,1804] | 0 |
+| alliance 좌/우 | fhd | kept_pre_r356 | 0.3072 | (0,815)/(1710,815) 210×35 | 126/1794(둘레 아래) | 0/1919 | [0,835,47,850] / [1873,835,1920,850] | 0 |
+| alliance 좌/우 | qhd | blade_start | 0.5317 | (−1,1114)/(2197,1114) 364×60 | 218/2342 | 0/2559 | [0,1124,218,1174] / [2342,1124,2560,1174] | 0 |
+| alliance 좌/우 | uhd | blade_start | 1.0171 | (−2,1689)/(3146,1689) 696×115 | 417/3423 | 0/3839 | [0,1707,417,1804] / [3423,1707,3840,1804] | 0 |
+「윗선 위·둘레 안」 = devil2 는 출하 end_right·join_right TGA 에서 윗선 위이면서 둘레 바깥 오른쪽 끝 왼쪽 · alliance 는 출하 장식 합성에서 윗선 위이면서 둘레 바깥 좌우 끝 사이. 렌더 층 전체로 재면 devil2 는 왼쪽 둠해머(승인본, 둘레 윗선 위로 감김)가 잡혀 0 이 아님 — 오른쪽 칼과 무관.
+장식 표: devil2 end_right fhd 257×64(canvas 512×64) · alliance end fhd 47×72 · qhd 이음 4폭 · uhd 이음 97폭.
+
+### 19차 — 게이트 (원 출력 = C:/Users/lksz1/AppData/Local/Temp/claude/5062790c2658c14f/8388d4ac-c731-4687-8ba3-ef876e4d04e3/scratchpad/r356/gates19.44Gr)
+```text
+run.py: lupa=2.8 cases=9 passed=9 failed=0
+parts.py: lupa=2.8 cases=20 passed=20 failed=0
+luacheck: runtime=Lua 5.1 luajit=False lupa=2.8 checked=8 failed=0
+hud_parts --check: part files=660 problems=0 shipped table compared=True
+ornaments_data --check: themes=13 entries=348 join files=54 ... differing=0 stray joins=0
+alliance_redraw_verify: alliance redraw checks=574 passed=574 failed=0
+devil2_redraw_verify: devil2 redraw checks=727 passed=727 failed=0
+native_redraw_verify alliance --output: alliance redraw checks=484 passed=484 failed=0
+shipped_ornament_samples render ×2: samples-stable
+devil2_redraw.py 재실행: devil2-rerun-stable
+```
+렌더: C:/Users/lksz1/AppData/Local/Temp/claude/5062790c2658c14f/8388d4ac-c731-4687-8ba3-ef876e4d04e3/scratchpad/r356/render19.GpFl (devil2·alliance × uhd·qhd·fhd 의 _layer / -no-aux-buttons / -with-aux-buttons · crop-devil2-uhd.png · z-devil2-fhd.png · z-alliance-fhd.png)
+읽은 범위(19차): devil2_redraw.py 45-110 · split_weapon_redraw.py 10-20, 63-125, 160-225 · devil2_redraw_verify.py 46-160 · alliance_redraw_verify.py 204-250 · native_redraw_verify.py 36-40 · 이 work_log 1105-1221.
+남은 결정 대기(18차에서 이어짐): 18차 1·2 는 master 결정 A·B 로 닫힘 · 3·4·5·6 그대로.
+
+---
+
+## 20차 — 취소 (R357 은 alliance 검 이야기 — devil2 둠해머 작업 중지)
+
+- 되돌린 것: 없음. 중지 지시 전까지 둠해머 작업은 읽기와 스크래치 그림(r356/d2-left-uhd-now.png · r356/hammer-upper.png)만 했고, rf27 파일은 하나도 고치지 않았다. 20차 영향 지도도 아직 쓰지 않은 상태였다.
+- 확인 방법: `git diff -U0` 로 devil2_redraw.py · devil2_redraw_verify.py 의 바뀐 줄에서 hammer 낱말 = 18·19차 import 줄·검사 설명 문구뿐(hammer_mount 본문 변경 0) · git status 의 바뀐 파일 목록이 19차 끝과 같음 → 게이트 다시 돌리지 않음.
+- alliance 왼쪽 = 오른쪽 거울 확인(출하 TGA 기준): 세 해상도마다 runtime_entries 의 end_left·end_right·join_left·join_right TGA 를 OrnamentsData 위치에 합성하고, 그 층을 좌우로 뒤집은 것과 RGBA 를 비교.
+  - 레일 윗행(검): fhd·qhd·uhd 모두 차이 0 화소. round2-weapon-left/right.png 도 서로 정확한 거울.
+  - 배율·크기·끝: 좌우 uniform_scale = common_scale(fhd 0.3072 · qhd 0.5317 · uhd 1.0171) · 크기 같음(210×35 · 364×60 · 696×115) · 검끝 0 / 마지막 열 · 검날 시작 fhd 126 / 1794(둘레 아래) · qhd 218 / 2342 · uhd 417 / 3423(= 둘레 바깥 좌우 끝).
+  - 레일 행(rail~split)만 차이: fhd 940 · qhd 5222 · uhd 13322 화소. 원화 주물의 왼쪽 끝과 오른쪽 끝을 따로 재단한 레일 구간이라 원래 거울이 아님 — e1fcf0f5 의 끝 장식만으로 같은 비교: fhd 940 · qhd 5126 · uhd 10222(이음 미포함). 이번 변경으로 생긴 차이 아님.
