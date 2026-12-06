@@ -1378,3 +1378,10 @@ devil2_redraw_verify --output: 727/727 · native_redraw_verify alliance --output
   - 견본 두 번 렌더: samples-stable
 - 출하 파일·생성기 변경 없음(검사기와 index.md 만).
 - 22차 재확인 문서 수정: index.md 157 의 검끝 두 구절을 출하 모양대로 고침(오른쪽 검끝 = 마지막 열 · 왼쪽 바깥 끝 UHD 109 · QHD 58 · FHD 34 = 얇은 띠 지움 때문 · 왼쪽 안쪽 끝은 고리 구멍 때문에 둘레보다 UHD 37 · QHD 19 px 앞 · 고리 쪽 끝 UHD x 347-379 는 원화 곡선) · checks.json md5 d9339dac… 수정 전후 같음 · 그 밖 변경 없음.
+
+---
+
+## 23차 — 중지 (R366 아래 틀 금속 재주조 — 사용자가 방법 거절, Codex 재작화로 넘어감)
+
+- 되돌린 것: 없음. 중지 지시 전까지 읽기만 했다(work/alliance-r347/worker/build_candidate.py 1-110 · 22차 비교 그림 보기). rf27 파일 편집 0 · 23차 영향 지도도 아직 쓰지 않았음.
+- 확인: git status 에서 트롤 파일과 예전부터 있던 .tmp-theme-checks-aq7hy4ss/ 말고는 바뀐 파일 0(22차까지는 이미 커밋됨).
