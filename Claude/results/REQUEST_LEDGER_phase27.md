@@ -252,3 +252,4 @@ Numbering note: R150 and R151 were used by Codex (`Codex/results/REQUEST_LEDGER_
 - 2026-12-08 18:48 R385 사용자: "일 그만두고 이미 있는것만 처리해라" — 새 작업 시작 안 함 · 실행 중 작업 없음 확인 · 기록 정리만.
 
 - 2026-12-09 08:22 R386 사용자: "적당하다. ㅇㅋ 저렇게 가자" — Step 82 통짜 13종(현재 그림 그대로) 채택 · 작업 브랜치에 rf27 가지(d5c685cb) 병합 → 새 stage → 게임 꺼진 상태 확인 뒤 install_local.ps1(백업 먼저).
+- 2026-12-09 08:23 R386 처리: 병합 d3bce81f · stage claude-p27-stage-af339845(30 폴더 / 4241 파일, verified) · 게임 꺼짐 확인 뒤 install_local.ps1 rc=0, 백업 claude-p27-backup-6684ee1c · 설치본 undead uhd frame_9.tga 해시 = stage · 게임 확인은 사용자 몫. ✅
