@@ -246,3 +246,5 @@ Numbering note: R150 and R151 were used by Codex (`Codex/results/REQUEST_LEDGER_
 - 2026-12-08 15:49 Step 83 alliance: Codex 접기 방식 재작화 완료 · 수납 검사 3/3 PASS(테스트 루트) · master 확인 — 링↔윗바 한 덩어리·T 주물 모서리 OK, 링 아래 금선 밝기 차 경미 · devil 착수(task-mxec96ug-moknli).
 
 - 2026-12-08 18:01 R383 사용자: "얼라 이전 버전이 더 낫다" — 얼라이언스 Codex 재작화본 채택 안 함 · 지금 통짜(Step 82, 현재 화면과 동일) 유지 · 나머지 테마 진행 계속.
+
+- 2026-12-08 18:48 R384 사용자: "전부다 원본이 더 낫다" — Codex 재작화 전부 채택 안 함 · 호드 작업 중지(PID 42448) · 13종 모두 Step 82 통짜(지금 그림 그대로) 유지 · Step 83 중지.
