@@ -26,6 +26,18 @@ bar surround as a separate ring image (``ring_<n>.tga``, the same power-of-two c
 outer rectangle; manifest ``ring = {rect = {x1, y1, x2, y2}, pieces = {...}}``) and writes the pieces and
 WholeFrames.lua under OUT. ``--check --root OUT`` checks such a set: the ring pieces must be drawn in place
 of the surround parts and the render must still equal today's.
+
+Repaint hand-off (outside Collection/AddOns unless ``--ship``):
+``--export THEME OUT`` writes OUT/input/concept-<preset>.png (today's frame image with today's ring, no
+ornaments, no rivets/crest; RGBA, exactly the frame rectangle), ornaments-<preset>.png (the ornament layer
+alone on the same canvas) and spec.json (rectangles and rules per preset).
+``--ingest THEME SRC [--root OUT | --ship]`` reads SRC/whole-<preset>.png (frame + ring, no ornaments), puts
+the pixels of the ring band (ring outer rectangle minus its inner opening) into a ring image and everything
+else into the frame image (the frame keeps today's pixels in the ring band, shown only when the ring is not
+drawn), cuts both into power-of-two pieces, writes them and the theme's WholeFrames.lua entries under OUT
+(default work/whole-r383/test-root; ``--ship`` = Collection/AddOns/DevilForever_Appearance) and runs the
+ingest gates.
+``--selftest-ingest THEME`` exports, tints the concept, ingests into a temporary folder and runs the gates.
 """
 
 import argparse
@@ -77,7 +89,7 @@ def session(theme, preset, whole=True):
     preset's Dominos bars with Onyx Normals; ``whole`` loads WholeFrames.lua of the whole root."""
     lua = harness.session(registered=True)
     g = lua.globals()
-    if whole and _whole_root[0] != APPEARANCE:  # a test set: the client knows its piece files
+    if whole:  # the client knows the piece files of the whole root (test set or files written in this run)
         themes = os.path.join(_whole_root[0], "Themes")
         for dirpath, _dirs, files in os.walk(themes):
             for name in files:
@@ -366,20 +378,276 @@ def preview(out):
         print("preview %s themes=%s" % (path, ",".join(THEMES)))
 
 
+# Repaint hand-off: export, ingest ---------------------------------------------------------------
+
+TEST_ROOT = os.path.join(REPO, "work", "whole-r383", "test-root")
+ALPHA_RULE = ("RGBA at exactly canvas size (frame rectangle, 1 pixel = 1 screen pixel). Paint the frame and the "
+              "bar surround ring as one picture; alpha 255 where the frame is solid, 0 outside it. Keep the ring "
+              "inner opening fully transparent ONLY for the ring: the frame behind the bars stays painted there. "
+              "Do not paint ornaments (ornaments-<preset>.png shows where they go) nor the rivets/crest (kept_parts). "
+              "Pixels inside ring.outer minus ring.inner become the ring image; every other pixel the frame image.")
+
+
+def ring_inner(theme, preset, outer):
+    border = harness.runtime().globals().DevilForever_Composition.parts.SurroundBorder(theme, preset)
+    return [outer[0] + border, outer[1] + border, outer[2] - border, outer[3] - border]
+
+
+def ornament_layer(lua, bounds):
+    """(RGBA ornament layer on the frame canvas, ornament boxes) of today's plan, in draw order."""
+    top = int(bounds["top"])
+    canvas = Image.new("RGBA", (int(bounds["width"]), int(bounds["bottom"] - top)), (0, 0, 0, 0))
+    plan = lua.globals().DevilForever_Composition.partsPlan
+    rows = [plain(plan.ornaments[i]) for i in range(1, len(plan.ornaments) + 1)]
+    rows = sorted(rows, key=lambda r: (bool(r["above"]), r["sublevel"]))
+    boxes = []
+    for r in rows:
+        art = drawing(file_of(r["path"]), r["coords"], int(r["width"]), int(r["height"]))
+        x, y = int(r["x"]), int(r["y"]) - top
+        layer = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
+        layer.paste(art, (x, y))  # paste clips at the canvas edge
+        canvas.alpha_composite(layer)
+        boxes.append({"file": r["path"][len(PREFIX):].replace("\\", "/"), "x": x, "y": y + top,
+                      "width": int(r["width"]), "height": int(r["height"]), "above_surround": bool(r["above"])})
+    return canvas, boxes
+
+
+def concept(theme, preset):
+    """(concept RGBA = frame + ring, frame image, ring image, ring outer, bounds, rows, lua) of today."""
+    image, bounds, rows, ring = assemble(theme, preset, True)
+    ring_image, outer = ring
+    top = int(bounds["top"])
+    full = image.copy()
+    full.alpha_composite(ring_image, (outer[0], outer[1] - top))
+    return full, image, ring_image, outer, bounds, rows
+
+
+def export(theme, out):
+    if hud_parts.inside(out, hud_parts.ADDONS):
+        raise SystemExit("--export OUT must be outside Collection/AddOns")
+    folder = os.path.join(out, "input")
+    os.makedirs(folder, exist_ok=True)
+    spec = {"theme": theme, "alpha_rule": ALPHA_RULE, "presets": {}}
+    for preset in PRESETS:
+        full, _frame, _ring, outer, bounds, _rows = concept(theme, preset)
+        lua = session(theme, preset, whole=False)
+        ornaments, boxes = ornament_layer(lua, bounds)
+        plan = lua.globals().DevilForever_Composition.partsPlan
+        kept = [plain(plan.placements[i]) for i in range(1, len(plan.placements) + 1)]
+        kept = [{k: r[k] for k in ("part", "x", "y", "width", "height")} for r in kept if r["part"] in KEPT_PARTS]
+        full.save(os.path.join(folder, "concept-%s.png" % preset))
+        ornaments.save(os.path.join(folder, "ornaments-%s.png" % preset))
+        items = harness.GEOMETRY[preset]["items"]
+        panels = {k: {"x": v["x"], "y": -v["y"], "width": v["width"], "height": v["height"]} for k, v in items.items()}
+        top = int(bounds["top"])
+        spec["presets"][preset] = {
+            "screen": list(harness.GEOMETRY[preset]["screen"]),
+            "frame_rect": {"x": 0, "y": top, "width": full.size[0], "height": full.size[1]},
+            "canvas": {"width": full.size[0], "height": full.size[1], "origin_on_screen": [0, top]},
+            "ring": {"outer": outer, "inner": ring_inner(theme, preset, outer)},
+            "bars_visible": harness.GEOMETRY[preset]["visible"],
+            "panels": panels, "kept_parts": kept, "ornaments": boxes,
+            "return_file": "whole-%s.png" % preset,
+            "coordinates": "screen pixels; canvas pixel = screen pixel minus origin_on_screen"}
+        print("export %s %s concept=%dx%d ring=%s ornaments=%d" % (theme, preset, full.size[0], full.size[1], outer, len(boxes)))
+    import json
+    with open(os.path.join(folder, "spec.json"), "w", encoding="utf-8", newline="\n") as fh:
+        json.dump(spec, fh, indent=1)
+        fh.write("\n")
+    print("export %s -> %s" % (theme, folder))
+
+
+def load_manifest(root):
+    path = os.path.join(root, "WholeFrames.lua")
+    if not os.path.isfile(path):
+        return {}
+    from lupa import lua51
+    lua = lua51.LuaRuntime(unpack_returned_tuples=True)
+    with open(path, "rb") as fh:
+        fn = lua.globals().loadstring(fh.read(), b"@WholeFrames.lua")
+    (fn[0] if isinstance(fn, tuple) else fn)()
+    return plain(lua.globals().DevilForever_WholeFrames)
+
+
+def piece_lines(pieces, indent):
+    return ['%s{file = "%s", x = %d, y = %d, width = %d, height = %d, canvas = {%d, %d}},'
+            % (indent, p["file"].replace("\\", "\\\\"), p["x"], p["y"], p["width"], p["height"], p["canvas"][0],
+               p["canvas"][1]) for p in pieces]
+
+
+def write_manifest(root, data):
+    lines = ["-- Whole HUD frame images per theme and preset, generated by Collection/tools/hud_whole_art.py; do not edit.",
+             "-- pieces = power-of-two pieces of the frame image (rivets, crest, ornaments and surround not included);",
+             "-- top, bottom, width = plan bounds; count, signature = the replaced part placements; ring (optional) =",
+             "-- a separate bar surround image for outer rectangle rect, drawn only on a single ring with that rect.",
+             "DevilForever_WholeFrames = {"]
+    for theme in THEMES:
+        if theme not in data:
+            continue
+        lines.append('  ["%s"] = {' % theme)
+        for preset in PRESETS:
+            e = data[theme].get(preset)
+            if not e:
+                continue
+            lines.append("    %s = {top = %d, bottom = %d, width = %d, count = %d, signature = %d, pieces = {"
+                         % (preset, e["top"], e["bottom"], e["width"], e["count"], e["signature"]))
+            lines += piece_lines(e["pieces"], "      ")
+            if e.get("ring"):
+                lines.append("    }, ring = {rect = {%d, %d, %d, %d}, pieces = {" % tuple(e["ring"]["rect"]))
+                lines += piece_lines(e["ring"]["pieces"], "      ")
+                lines.append("    }}},")
+            else:
+                lines.append("    }},")
+        lines.append("  },")
+    lines.append("}")
+    with open(os.path.join(root, "WholeFrames.lua"), "w", encoding="utf-8", newline="\n") as fh:
+        fh.write("\n".join(lines) + "\n")
+
+
+def cut_write(root, theme, preset, name, image, left, top):
+    pieces = []
+    for number, (x, y, w, h) in enumerate(pieces_of(*image.size), 1):
+        rel = piece_file(theme, preset, name, number)
+        with open(os.path.join(root, *rel.split("\\")), "wb") as fh:
+            fh.write(hud_parts.tga_bytes(image.crop((x, y, x + w, y + h))))
+        pieces.append({"file": rel, "x": left + x, "y": top + y, "width": w, "height": h, "canvas": [w, h]})
+    return pieces
+
+
+def rejoin(root, pieces, size, left, top):
+    joined = Image.new("RGBA", size, (0, 0, 0, 0))
+    for p in pieces:
+        problems, art = hud_parts.read_tga(os.path.join(root, *p["file"].split("\\")))
+        if problems:
+            raise SystemExit("%s: %s" % (p["file"], problems))
+        joined.paste(art.crop((0, 0, p["width"], p["height"])), (p["x"] - left, p["y"] - top))
+    return joined
+
+
+def ingest(theme, src, root):
+    """Ingest SRC/whole-<preset>.png for a theme into root; returns the number of failed gates."""
+    import numpy
+    os.makedirs(root, exist_ok=True)
+    data = load_manifest(root)
+    failures, ingested = 0, []
+    for preset in PRESETS:
+        today_full, today_frame, _ring, outer, bounds, rows = concept(theme, preset)
+        inner = ring_inner(theme, preset, outer)
+        top = int(bounds["top"])
+        painted = Image.open(os.path.join(src, "whole-%s.png" % preset)).convert("RGBA")
+        size_ok = painted.size == today_full.size
+        if not size_ok:
+            print("FAIL %s %s size %r, spec %r" % (theme, preset, painted.size, today_full.size))
+            failures += 1
+            continue
+        band = Image.new("L", painted.size, 0)
+        band.paste(255, (outer[0], outer[1] - top, outer[2], outer[3] - top))
+        band.paste(0, (inner[0], inner[1] - top, inner[2], inner[3] - top))
+        ring_full = Image.composite(painted, Image.new("RGBA", painted.size, (0, 0, 0, 0)), band)
+        frame = Image.composite(today_frame, painted, band)
+        ring_image = ring_full.crop((outer[0], outer[1] - top, outer[2], outer[3] - top))
+        folder = os.path.join(root, "Themes", theme, "Whole", preset)
+        os.makedirs(folder, exist_ok=True)
+        count, value = signature(rows)
+        frame_pieces = cut_write(root, theme, preset, "frame", frame, 0, top)
+        ring_pieces = cut_write(root, theme, preset, "ring", ring_image, outer[0], outer[1])
+        data.setdefault(theme, {})[preset] = {"top": top, "bottom": int(bounds["bottom"]), "width": int(bounds["width"]),
+                                              "count": count, "signature": value, "pieces": frame_pieces,
+                                              "ring": {"rect": outer, "pieces": ring_pieces}}
+        opening = numpy.asarray(ring_image)[inner[1] - outer[1]:inner[3] - outer[1], inner[0] - outer[0]:inner[2] - outer[0], 3]
+        _fp, fcount = difference(frame, rejoin(root, frame_pieces, frame.size, 0, top))
+        _rp, rcount = difference(ring_image, rejoin(root, ring_pieces, ring_image.size, outer[0], outer[1]))
+        was = numpy.asarray(today_full)[:, :, 3] > 0
+        now = numpy.asarray(painted)[:, :, 3] > 0
+        coverage = float((was & now).sum()) / max(1, int(was.sum()))
+        extra = float((now & ~was).sum()) / max(1, int(was.sum()))
+        preset_gates = {"size": size_ok, "opening_transparent": int(opening.max()) == 0,
+                        "frame_rejoin": fcount == 0, "ring_rejoin": rcount == 0, "coverage>=0.99": coverage >= 0.99}
+        print("%s %s %s gates %s coverage=%.4f outside_concept=%.4f"
+              % ("PASS" if all(preset_gates.values()) else "FAIL", theme, preset,
+                 " ".join("%s=%s" % kv for kv in preset_gates.items()), coverage, extra))
+        failures += not all(preset_gates.values())
+        if all(preset_gates.values()):
+            ingested.append(preset)
+        else:  # a preset that fails its gates gets no entry: the game keeps today's parts for it
+            data[theme].pop(preset, None)
+    write_manifest(root, data)
+    _whole_root[0] = root
+    for preset in ingested:
+        today, _n = render(session(theme, preset, whole=False), preset)
+        lua = session(theme, preset, whole=True)
+        after, names = render(lua, preset)
+        ring_now = "ring" in names
+        parts_now = bool(names & {"surround_edge_top", "surround_corner_tl"})
+        whole_now = "whole" in names
+        _peak, changed = difference(today, after)
+        g = lua.globals()
+        g.DominosFrame1.x1, g.DominosFrame1.x2 = g.DominosFrame1.x1 - 40, g.DominosFrame1.x2 - 40
+        lua.execute("DominosFrame1:Layout()")
+        _moved, moved_names = render(lua, preset)
+        moved_ring = "ring" in moved_names
+        moved_parts = bool(moved_names & {"surround_edge_top", "surround_corner_tl"})
+        ok = whole_now and ring_now and not parts_now and not moved_ring and moved_parts
+        failures += not ok
+        print("%s %s %s render whole=%s ring=%s surround_parts=%s differs_from_today=%d | bar moved: ring=%s "
+              "surround_parts=%s" % ("PASS" if ok else "FAIL", theme, preset, whole_now, ring_now, parts_now, changed,
+                                     moved_ring, moved_parts))
+    print("ingest %s root=%s failed=%d" % (theme, root, failures))
+    return failures
+
+
+def selftest_ingest(theme):
+    """Export, tint the concept (a non-identical repaint), ingest into a temporary folder, run the gates."""
+    import tempfile
+    work = tempfile.mkdtemp(prefix="whole-selftest-")
+    export(theme, work)
+    src = os.path.join(work, "src")
+    os.makedirs(src)
+    for preset in PRESETS:
+        image = Image.open(os.path.join(work, "input", "concept-%s.png" % preset)).convert("RGBA")
+        r, g, b, a = image.split()
+        tinted = Image.merge("RGBA", (r.point(lambda v: v * 3 // 4), g, b.point(lambda v: min(255, v + 30)), a))
+        tinted.save(os.path.join(src, "whole-%s.png" % preset))
+    failures = ingest(theme, src, os.path.join(work, "root"))
+    print("selftest-ingest %s folder=%s failed=%d" % (theme, work, failures))
+    return 1 if failures else 0
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--build", action="store_true", help="write the whole images and WholeFrames.lua")
     group.add_argument("--check", action="store_true", help="pixel gates")
     group.add_argument("--preview", metavar="OUT", help="write stacked preview PNGs")
+    group.add_argument("--export", nargs=2, metavar=("THEME", "OUT"), help="write repaint inputs under OUT/input")
+    group.add_argument("--ingest", nargs=2, metavar=("THEME", "SRC"), help="ingest SRC/whole-<preset>.png")
+    group.add_argument("--selftest-ingest", metavar="THEME", help="export, tint, ingest into a temporary folder")
+    parser.add_argument("--ship", action="store_true", help="with --ingest: write into Collection/AddOns")
     parser.add_argument("--with-surround", metavar="OUT",
                         help="with --build: also build today's surround as a ring image, written under OUT (test only)")
     parser.add_argument("--root", help="with --check: folder of WholeFrames.lua and the pieces")
     args = parser.parse_args()
     if args.with_surround and not args.build:
         parser.error("--with-surround goes with --build only")
-    if args.root and not args.check:
-        parser.error("--root goes with --check only")
+    if args.root and not (args.check or args.ingest):
+        parser.error("--root goes with --check or --ingest only")
+    if args.ship and not args.ingest:
+        parser.error("--ship goes with --ingest only")
+    if args.ship and args.root:
+        parser.error("--ship and --root exclude each other")
+    for theme in [t for t in ((args.export or [None])[0], (args.ingest or [None])[0], args.selftest_ingest) if t]:
+        if theme not in THEMES:
+            parser.error("unknown theme %s" % theme)
+    if args.export:
+        export(*args.export)
+        return 0
+    if args.ingest:
+        root = APPEARANCE if args.ship else (args.root or TEST_ROOT)
+        if not args.ship and hud_parts.inside(root, hud_parts.ADDONS):
+            parser.error("writing into Collection/AddOns needs --ship")
+        return 1 if ingest(args.ingest[0], args.ingest[1], root) else 0
+    if args.selftest_ingest:
+        return selftest_ingest(args.selftest_ingest)
     if args.build:
         if args.with_surround:
             if hud_parts.inside(args.with_surround, hud_parts.ADDONS):
