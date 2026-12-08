@@ -897,6 +897,139 @@ def backing_inset_extension_moves_only_the_declared_panel():
         eq(comp.parts.BackingInset(theme, "aux", 12), 12, "%s shipped aux inset" % theme)
 
 
+def load_whole(lua):
+    """Run WholeFrames.lua (the whole frame piece list) in a session."""
+    with open(os.path.join(FOLDER, "WholeFrames.lua"), "rb") as fh:
+        fn = lua.globals().loadstring(fh.read(), b"@WholeFrames.lua")
+    (fn[0] if isinstance(fn, tuple) else fn)()
+
+
+def whole_textures(lua):
+    g = lua.globals()
+    found = []
+    for index in range(1, len(g.TEST_objects) + 1):
+        o = g.TEST_objects[index]
+        if o.kind == "texture" and o.shown and o.path and "\\Whole\\" in o.path and o.parent.shown:
+            found.append({"x": o.x, "y": -o.y, "width": o.width, "height": o.height, "coords": [o.coords[i] for i in range(1, 5)],
+                          "layer": o.layer, "sublevel": o.sublevel, "frame": o.parent.name, "path": o.path})
+    return found
+
+
+@case
+def whole_frame_pieces_replace_the_parts_edge_to_edge():
+    for theme in THEMES:
+        for preset in PRESETS:
+            base = session(registered=True)
+            apply(base, theme, preset)
+            lua = session(registered=True)
+            load_whole(lua)
+            apply(lua, theme, preset)
+            comp = lua.globals().DevilForever_Composition
+            bounds = comp.partsPlan.bounds
+            pieces = whole_textures(lua)
+            eq(len(pieces) > 0, True, "%s %s whole pieces drawn" % (theme, preset))
+            for p in pieces:
+                eq((p["layer"], p["sublevel"], p["frame"]), ("BACKGROUND", 0, "DevilForever_CompositionFrame"),
+                   "%s %s whole on the frame's BACKGROUND layer" % (theme, preset))
+                eq(all(0 < v <= 2048 and int(v) & (int(v) - 1) == 0 for v in (p["width"], p["height"])), True,
+                   "%s %s piece sides powers of two, at most 2048" % (theme, preset))
+                eq(p["coords"], [0, 1, 0, 1], "%s %s piece fills its canvas" % (theme, preset))
+                eq(0 <= p["x"] and p["x"] + p["width"] <= bounds.width and bounds.top <= p["y"]
+                   and p["y"] + p["height"] <= bounds.bottom, True, "%s %s piece inside the frame rectangle" % (theme, preset))
+            eq(sum(p["width"] * p["height"] for p in pieces), bounds.width * (bounds.bottom - bounds.top),
+               "%s %s pieces cover the frame rectangle" % (theme, preset))
+            eq(any(a["x"] < b["x"] + b["width"] and b["x"] < a["x"] + a["width"] and a["y"] < b["y"] + b["height"]
+                   and b["y"] < a["y"] + a["height"] for i, a in enumerate(pieces) for b in pieces[i + 1:]), False,
+               "%s %s pieces edge to edge without overlap" % (theme, preset))
+            kept = [p for p in visible_parts(base) if p["part"] in ("rivet", "deck_crest")
+                    or p["frame"] == "DevilForever_CompositionSurround"]
+            eq(visible_parts(lua), kept, "%s %s only rivets, crest and surround stay parts, unchanged" % (theme, preset))
+            eq(len(comp.partsPlan.ornaments), len(base.globals().DevilForever_Composition.partsPlan.ornaments),
+               "%s %s ornaments unchanged" % (theme, preset))
+
+
+@case
+def missing_or_mismatched_whole_draws_todays_parts_call_for_call():
+    for theme, preset in (("alliance", "uhd"), ("devil", "fhd"), ("tauren", "qhd")):
+        today = apply(session(registered=True), theme, preset)
+        entry = "DevilForever_WholeFrames['%s'].%s" % (theme, preset)
+        changes = ("DevilForever_WholeFrames = nil", "DevilForever_WholeFrames['%s'] = nil" % theme,
+                   entry + ".count = 1", entry + ".signature = 1", entry + ".top = 0", entry + ".pieces = {}",
+                   entry + ".pieces[1].canvas = nil",
+                   "TEST_known['Interface\\\\AddOns\\\\DevilForever_Appearance\\\\' .. " + entry + ".pieces[1].file] = nil")
+        for change in changes:
+            lua = session(registered=True)
+            load_whole(lua)
+            lua.execute(change)
+            eq(apply(lua, theme, preset), today, "%s %s after %s: today's parts" % (theme, preset, change))
+
+
+@case
+def ring_image_replaces_the_surround_only_on_its_rectangle():
+    """A ring entry (the pieces reuse a whole frame file the client knows; the code never reads it)."""
+    for theme, preset in (("alliance", "uhd"), ("orc", "fhd"), ("devil2", "qhd")):
+        base = session(registered=True)
+        apply(base, theme, preset)
+        outer = base.globals().DevilForever_Composition.surroundPlan.groups[1].outer
+        rect = [outer.x1, outer.y1, outer.x2, outer.y2]
+        today = visible_parts(base, "DevilForever_CompositionSurround")
+        eq(len(today) > 0, True, "%s %s surround parts today" % (theme, preset))
+        entry = "DevilForever_WholeFrames['%s'].%s" % (theme, preset)
+
+        def run(ring, after=None):
+            lua = session(registered=True)
+            load_whole(lua)
+            lua.execute("local e = %s; local f = e.pieces[1].file; e.ring = %s" % (entry, ring))
+            apply(lua, theme, preset)
+            if after:
+                lua.execute(after)
+            return lua
+
+        def ring_shown(lua):
+            g = lua.globals()
+            return [o for o in (g.TEST_objects[i] for i in range(1, len(g.TEST_objects) + 1))
+                    if o.kind == "texture" and o.shown and o.path and "\\Whole\\" in o.path
+                    and o.parent.name == "DevilForever_CompositionSurround" and o.parent.shown]
+
+        def ring(x1):
+            return ("{rect = {%d, %d, %d, %d}, pieces = {{file = f, x = %d, y = %d, width = %d, height = %d, canvas = {%d, %d}}}}"
+                    % (x1, rect[1], rect[2], rect[3], x1, rect[1], rect[2] - x1, rect[3] - rect[1],
+                       rect[2] - x1, rect[3] - rect[1]))
+        surround = lambda lua: visible_parts(lua, "DevilForever_CompositionSurround")
+        frame = lambda lua: len(whole_textures(lua)) > 0
+        lua = run(ring(rect[0]))
+        eq((len(ring_shown(lua)), surround(lua), frame(lua)), (1, [], True), "%s %s rect match: ring image only" % (theme, preset))
+        eq((ring_shown(lua)[0].layer, lua.globals().DevilForever_Composition.surround.level),
+           ("ARTWORK", base.globals().DevilForever_Composition.surround.level), "%s %s ring on the surround layer" % (theme, preset))
+        lua = run(ring(rect[0] + 1))
+        eq((len(ring_shown(lua)), surround(lua), frame(lua)), (0, today, True), "%s %s shift 1: today's surround" % (theme, preset))
+        lua = run(ring(rect[0]), "for i = 1, 3 do _G['DominosFrame' .. i].visible = false end; "
+                                 "DevilForever_Composition:PaintSurround()")
+        eq((len(ring_shown(lua)), surround(lua), frame(lua)), (0, [], True), "%s %s bars hidden: neither" % (theme, preset))
+        for bad in ("{rect = {%d, %d, %d}, pieces = {}}" % tuple(rect[:3]), ring(rect[0]).replace("canvas = ", "size = "),
+                    ring(rect[0]).replace("file = f", "file = 'Themes\\\\x.tga'"), "true"):
+            lua = run(bad)
+            eq((len(ring_shown(lua)), surround(lua), frame(lua)), (0, today, True),
+               "%s %s malformed ring %s: today's surround" % (theme, preset, bad[:30]))
+        lua = run(ring(rect[0]))
+        g = lua.globals()
+        states = []
+        for move in (-40, 40, -40, 40):
+            g.DominosFrame1.x1, g.DominosFrame1.x2 = g.DominosFrame1.x1 + move, g.DominosFrame1.x2 + move
+            lua.execute("DominosFrame1:Layout()")
+            states.append((len(ring_shown(lua)), len(surround(lua)) > 0, frame(lua)))
+        eq(states, [(0, True, True), (1, False, True), (0, True, True), (1, False, True)],
+           "%s %s bar moved away / back: switches each time" % (theme, preset))
+        eq(surround(run(ring(rect[0]), "DominosFrame1.x1 = DominosFrame1.x1 - 40; DominosFrame1.x2 = DominosFrame1.x2 - 40; "
+                        "DominosFrame1:Layout()")), surround(apply_moved(theme, preset)), "%s %s moved: today's ring" % (theme, preset))
+
+
+def apply_moved(theme, preset):
+    lua = session(registered=True)
+    apply(lua, theme, preset)
+    lua.execute("DominosFrame1.x1 = DominosFrame1.x1 - 40; DominosFrame1.x2 = DominosFrame1.x2 - 40; DominosFrame1:Layout()")
+    return lua
+
 def preview(out):
     """One PNG per preset: placeholder parts pasted at the planned places (horde)."""
     from PIL import Image
