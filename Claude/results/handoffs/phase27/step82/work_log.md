@@ -180,3 +180,47 @@ Note: the test set folder `work/whole-r382/with-surround/` was rebuilt in place;
 ### Minor, recorded for the final report (no change)
 - MINOR-1 stale art: same positions + changed part art keeps the signature; rerun `--build` + `--check` after part art changes.
 - MINOR-3 size: shipped Whole TGAs 192,976,888 bytes (442 files), the uncompressed 32-bit floor for these rectangles.
+
+---
+
+## Round 4 (master message after commit d4f0219d): repaint hand-off for Step 83 — export / ingest
+
+Files read this round: `Collection/tools/hud_whole_art.py` (session, build, main sections, re-read before patching). Only `Collection/tools/hud_whole_art.py` changed (`git status --short Collection/` shows only that file besides the pre-existing troll ornament changes).
+
+### Decisions (mine)
+- Split rule of a returned picture (frame + ring): ring image = pixels inside the ring outer rect minus the inner opening (outer inset by the theme's surround thickness — today's ring band, the same area the surround parts cover); frame image = every other pixel. In the ring band the frame image keeps **today's frame pixels** (not the repaint), because that area shows only when the ring is NOT drawn (bar moved → today's surround parts at another place) and the returned picture has no frame pixels under its ring. Recorded in spec.json `alpha_rule`. Open: Codex could also return a ring-free frame for that band.
+- The ring inner opening is transparent in the ring image by construction (the frame behind the bars stays painted in the frame image); the gate checks it on the written ring image.
+- A preset that fails its ingest gates gets no manifest entry (the game keeps today's parts for it); a test root without WholeFrames.lua starts from an empty manifest (entries only for what was ingested); with `--ship` the shipped manifest is loaded and only that theme's presets are replaced.
+- Concept = today's frame image + today's ring, no ornaments, no rivets/crest (rivets/crest listed as `kept_parts`: drawn over the frame by the game, not to be painted).
+
+### Impact map
+
+| Place | Decision | Reason |
+|---|---|---|
+| `hud_whole_art.py` new `ring_inner`, `ornament_layer`, `concept`, `export` | create | `--export THEME OUT` → OUT/input/concept-<preset>.png, ornaments-<preset>.png, spec.json; refuses Collection/AddOns |
+| `hud_whole_art.py` new `load_manifest`, `write_manifest`, `piece_lines`, `cut_write`, `rejoin`, `ingest` | create | `--ingest THEME SRC [--root OUT | --ship]`; default root work/whole-r383/test-root; Collection/AddOns only with `--ship` |
+| `hud_whole_art.py` new `selftest_ingest` | create | `--selftest-ingest THEME`: export → tint (R×3/4, B+30) → ingest into a temp folder → gates |
+| `hud_whole_art.py` `session` | change | marks the whole root's piece files known always (also for files written in this run, e.g. `--ship`) |
+| `hud_whole_art.py` `main` | change | new options; `--root` only with `--check`/`--ingest`; `--ship` only with `--ingest`, not with `--root`; unknown theme rejected |
+| `Composition.lua`, `WholeFrames.lua`, shipped TGAs, parts.py, run.py | no effect | not touched; standing gates rerun below |
+
+### Gates (raw output `/tmp/tmp.uQSo3JWGFP`, volatile)
+
+| Command (cwd rf27) | Result line |
+|---|---|
+| `--export <theme> work/whole-r383/<theme>` × 13 | all exit 0; 78 PNG + 13 spec.json under `work/whole-r383/<theme>/input/` (e.g. `export alliance uhd concept=3840x536 ring=[417, 1696, 3423, 1832] ornaments=8`) |
+| `--selftest-ingest alliance` (tinted copy) | per preset `PASS ... size=True opening_transparent=True frame_rejoin=True ring_rejoin=True coverage>=0.99=True coverage=1.0000`; render `whole=True ring=True surround_parts=False differs_from_today=350031 / 562124 / 1146241` (fhd/qhd/uhd, expected: tinted); bar moved `ring=False surround_parts=True` (no double); `selftest-ingest alliance ... failed=0` |
+| `--selftest-ingest devil` | `failed=0` |
+| `--ingest orc <bad SRC> --root <scratch>` (fhd cropped to 1900 wide, qhd = today's concept, uhd alpha zeroed) | exit 1: `FAIL orc fhd size (1900, 338), spec (1920, 338)`; `PASS orc qhd ...` + render `differs_from_today=0` (today's concept ingested reproduces today's render); `FAIL orc uhd ... coverage=0.0000`; manifest holds only qhd; `failed=2` |
+| `--ingest orc SRC --root Collection/AddOns/x` | exit 2 `writing into Collection/AddOns needs --ship` |
+| `--export orc Collection/AddOns/x` | exit 1 `--export OUT must be outside Collection/AddOns` |
+| `--ingest ... --ship --root x` / `--build --ship` | exit 2 (exclude each other / `--ship goes with --ingest only`) |
+| `--check` | `whole checks=39 failed=0`, 39 rows `render max=0 differing=0 \| pieces max=0 differing=0` |
+| `parts.py` / `run.py` / `luacheck.py` | `cases=23 passed=23 failed=0` / `cases=9 passed=9 failed=0` / `checked=9 failed=0` |
+
+Temp folders left for master's final cleanup (not deleted): `%TEMP%/whole-selftest-*` (4 runs), `/tmp/tmp.uQSo3JWGFP/{bad,badroot,badroot2}`.
+
+### Open (for the final report)
+- Ring band of the frame image = today's pixels (see decision); visible only while the ring is not drawn.
+- Ring pieces cover the whole outer rect including the transparent opening (e.g. qhd 10 pieces, 2102×72), small byte cost.
+- The coverage gate compares alpha>0 masks of the return and today's concept (≥ 0.99 of today's opaque pixels kept); pixels painted outside today's shape are reported (`outside_concept`) but not gated.
