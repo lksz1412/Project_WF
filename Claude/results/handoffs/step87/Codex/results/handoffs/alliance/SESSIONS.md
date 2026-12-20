@@ -34,3 +34,6 @@ A1 returned. Linnaeus, 01a2934f-e2c9-7d30-b0fd-6dd3c69bc896, observed gpt-6.3-as
 - R5 · Resuming /root/swords, same 87.2-rev production role for the correction.
 - R5 · /root/swords updated three PNGs then NOTES. /root/swordcheck resumed for independent review. Read ranges in iter_5.
 - R5 · /root/swordcheck returned. Reused roles observed gpt-6.3-astra high. Coverage in iter_5/audit_log.md.
+- R401 · /root/swords resumed on the left profile and Sword section. Earlier files preserved in iter_6/before.zip.
+- R401 · /root/swords returned with corrected files. /root/swordcheck resumed for crop and output review.
+- R401 · /root/swordcheck returned with no outstanding findings. Read ranges in iter_6/audit_log.md.

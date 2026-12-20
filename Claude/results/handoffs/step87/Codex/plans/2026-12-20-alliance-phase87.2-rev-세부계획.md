@@ -25,3 +25,15 @@ No game access, commits, deletion, or out-of-folder writes. All roles gpt-6.3-as
 | iter_5/halves.py | New producer, explicit Python command only | Create | Draw complementary shapes. No other callers. |
 | verify_output.py, spec, verification.txt | Existing consumer and saved gate | Run and compare | Enforce all openings and opaque rectangular bands |
 | Logs and previous versions | Prior history, no duplicate active target | Preserve and add revision records | Keep old evidence. No effect on other parts. |
+
+## R401
+- [x] 87.2.7 (5–8 min) Save previous delivery and side-by-side comparisons. Measure the earlier bridge and compare two reference gaps. If absent, restore the free upper blade root in all three left shoulders only, keeping the hilt guard and rail distinct.
+- [x] 87.2.8 (2–4 min) Compare saved pixels, rerun existing verifier on changed images, update Sword section and report.
+
+| Area | Finding and method | Impact | Reason |
+|---|---|---|---|
+| Reference images, SOURCE, brief, spec | Read and view, filename search | Check only | Evidence crops may show originals. HUD art may not import pixels |
+| iter_5/halves.py | mount, upper and plate paths read | Preserve, use as geometry source | Prior filled connector and arch must be separated |
+| Whole strips and notes | Inventory, archived prefix and role | Change only left and corresponding description | Correct unsupported connector |
+| iter_6 and R401 crops | New art script, backup, review and visual comparisons | Create | Preserve prior state and show proof |
+| verify_output.py and transcript | Existing consumer of all strips and spec | Check only | Recheck actual outputs. No other active caller |

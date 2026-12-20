@@ -11,3 +11,5 @@ One sword across the frame, one half per side. Replace superseded claims. Rechec
 | Round | Evidence | Decision |
 |---|---|---|
 | R5 P4/P5 | iter_5/audit_log.md lines 1–7, reduced FHD engraving | Confirmed at 35 px. Keep the different lengths, notches and gold hook legible. No major or medium defects. |
+R401 · The actual upper guard is separate from the short blade. Preserve that distinction and all established features on the right.
+R401 · Confirmed previous bridge from halves.py lines 203–207. Two evidence sheets and all revised strips reviewed. No remaining findings. See iter_6/audit_log.md.
