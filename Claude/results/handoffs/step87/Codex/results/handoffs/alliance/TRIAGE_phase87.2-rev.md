@@ -13,3 +13,10 @@ One sword across the frame, one half per side. Replace superseded claims. Rechec
 | R5 P4/P5 | iter_5/audit_log.md lines 1–7, reduced FHD engraving | Confirmed at 35 px. Keep the different lengths, notches and gold hook legible. No major or medium defects. |
 R401 · The actual upper guard is separate from the short blade. Preserve that distinction and all established features on the right.
 R401 · Confirmed previous bridge from halves.py lines 203–207. Two evidence sheets and all revised strips reviewed. No remaining findings. See iter_6/audit_log.md.
+R402 · User explicitly replaces shape-only guidance. Direct upper and lower cut from shalamayne-whole-upper-lower.png. Do not invent a connector or hook. Preserve the common scale and frame.
+
+## R402 · Frame restoration
+| Source | Check | Disposition |
+|---|---|---|
+| iter_7/audit_log.md line 7 | x423 red 62 to 110 at y102–103, source 119 to 110. At 10× the earlier drawing visibly interrupts the restored bevel | Confirmed new frame seam, violates brief item 6. Reinstate the same opaque original post surface above the boundary, leave source cuts untouched. |
+R402 recheck · Native post pixels restored. Six complete sword sections identical to pre-fix R402. No remaining findings.

@@ -37,3 +37,8 @@ A1 returned. Linnaeus, 01a2934f-e2c9-7d30-b0fd-6dd3c69bc896, observed gpt-6.3-as
 - R401 · /root/swords resumed on the left profile and Sword section. Earlier files preserved in iter_6/before.zip.
 - R401 · /root/swords returned with corrected files. /root/swordcheck resumed for crop and output review.
 - R401 · /root/swordcheck returned with no outstanding findings. Read ranges in iter_6/audit_log.md.
+- R402 · Resuming /root/swords, same production role for both direct cuts.
+- R402 · /root/swords returned. /root/swordcheck resumed for review of direct cuts and comparison sheet.
+- /root/swordcheck returned. /root/swords resumed to correct only the old post interference in the repair footprint.
+- /root/swords returned after post restoration. Same /root/swordcheck resumed for the changed upright areas.
+- R402 · Final review returned. All roles finished. See iter_7/audit_log.md for coverage.

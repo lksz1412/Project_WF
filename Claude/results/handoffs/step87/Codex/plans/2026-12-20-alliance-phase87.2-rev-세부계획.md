@@ -37,3 +37,16 @@ No game access, commits, deletion, or out-of-folder writes. All roles gpt-6.3-as
 | Whole strips and notes | Inventory, archived prefix and role | Change only left and corresponding description | Correct unsupported connector |
 | iter_6 and R401 crops | New art script, backup, review and visual comparisons | Create | Preserve prior state and show proof |
 | verify_output.py and transcript | Existing consumer of all strips and spec | Check only | Recheck actual outputs. No other active caller |
+
+## R402 · Direct capture, supersedes reference-only rules for this PNG
+- [x] 87.2.9 (5–8 min) Use the original upper and lower strips without repainting. Horizontal reflection on the upper and vertical reflection on the lower. Tuck the handle behind the frame. Common uniform factor = available span divided by 417 for both parts. Remove only background and edge contamination via alpha and keep the free upper heel.
+- [x] 87.2.10 (2–4 min) Save a before/after crop in Codex/results, document actual boxes, transforms, and factors. Rerun verifier and independently review.
+
+| Unit | Discovery | Action | Reason |
+|---|---|---|---|
+| Capture, input frame and brief | Visual inspection and native row/column analysis | Read only | Only shalamayne-whole-upper-lower.png supplies sword pixels |
+| Current PNGs and notes | Full inspection and output name search | Change both shoulders and Sword section | Both prior swords drawn, restore direct pixels |
+| Prior sources iter_5 and iter_6 | Inspect existing paths and mounting overlap | Check only | Remove stale pixels from the post using native undecorated frame where needed |
+| iter_7/cut.py | New, executed locally with Python | Create | Common scale per preset and alpha masking only |
+| Spec, verifier and transcript | Existing consumer checks all three files | Run unchanged, compare stdout | No change to protected areas or lower rail |
+| R402-left.png and workflow records | Before archive and delivered files | Create/update | Evidence and reproducible handoff |
