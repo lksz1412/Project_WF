@@ -1030,6 +1030,104 @@ def apply_moved(theme, preset):
     lua.execute("DominosFrame1.x1 = DominosFrame1.x1 - 40; DominosFrame1.x2 = DominosFrame1.x2 - 40; DominosFrame1:Layout()")
     return lua
 
+
+def ornament_session(theme, preset, onyx, path=COMPOSITION):
+    """Production registration with the shipped OrnamentsData.lua. onyx=True: Onyx Normals on the preset's
+    visible button rectangles (the surround hugs them). onyx=False: no Masque, so the surround falls back to
+    the bar frames + gap; the frames are the visible rectangles grown by 1 pixel, so that surround is 3 pixels
+    larger on every side (as measured in the game)."""
+    lua = session(path=path, registered=True)
+    g = lua.globals()
+    with open(os.path.join(FOLDER, "OrnamentsData.lua"), "rb") as fh:
+        fn = g.loadstring(fh.read(), b"@OrnamentsData.lua")
+    (fn[0] if isinstance(fn, tuple) else fn)()
+    g.TEST_theme, g.TEST_preset, g.TEST_masque = theme, preset, onyx
+    visible = GEOMETRY[preset]["visible"]
+    if onyx:
+        place_bars(lua, preset, bars=GEOMETRY[preset]["bars"])
+        for index, rect in enumerate(visible, 1):
+            g.TEST_attachOnyx(g["DominosFrame%d" % index], rect["x1"], rect["y1"], rect["x2"], rect["y2"],
+                              GEOMETRY[preset]["pixels"], ONYX_PATH, None, False)
+    else:
+        place_bars(lua, preset, bars=[{"x1": r["x1"] - 1, "y1": r["y1"] - 1, "x2": r["x2"] + 1, "y2": r["y2"] + 1}
+                                      for r in visible])
+    lua.execute("TEST_log={}; DevilForever_Composition:Apply(TEST_root, TEST_frames)")
+    return lua
+
+
+def drawn_ornaments(lua):
+    """{file name: (frame name, strata, level)} of the ornament textures drawn now (texture and every frame
+    above it shown; a frame never shown or hidden counts as shown)."""
+    g = lua.globals()
+    drawn = {}
+    for index in range(1, len(g.TEST_objects) + 1):
+        o = g.TEST_objects[index]
+        if o.kind != "texture" or not o.shown or not o.path or "\\Ornaments\\" not in o.path:
+            continue
+        node, ok = o.parent, True
+        while node is not None and node.kind == "frame":
+            ok = ok and node.shown is not False
+            node = node.parent
+        if ok:
+            drawn[o.path.rsplit("\\", 1)[1]] = (o.parent.name, o.parent.strata, o.parent.level)
+    return drawn
+
+
+SIDE_PIECE_CASES = (("devil2", "uhd", "DevilForever_CompositionOrnaments"),  # above_surround joins
+                    ("alliance", "uhd", "DevilForever_CompositionOrnaments"),  # joins of a thicker surround
+                    ("horde", "uhd", "DevilForever_CompositionFrame"),  # joins on the composition frame
+                    ("devil2", "qhd", "DevilForever_CompositionOrnaments"))
+
+
+def side_pieces_problems(path=COMPOSITION):
+    """[problem] of the side-piece cases with the Composition.lua at path (empty = all drawn)."""
+    problems = []
+    for theme, preset, frame in SIDE_PIECE_CASES:
+        ideal = ornament_session(theme, preset, True, path)
+        outer = ideal.globals().DevilForever_Composition.surroundPlan.groups[1].outer
+        want = drawn_ornaments(ideal)
+        for name in ("join_left.tga", "join_right.tga", "end_left.tga", "end_right.tga"):
+            if name not in want:
+                problems.append("%s %s Onyx: %s not drawn" % (theme, preset, name))
+        lua = ornament_session(theme, preset, False, path)
+        comp = lua.globals().DevilForever_Composition
+        got = comp.surroundPlan.groups[1].outer
+        if (got.x1, got.y1, got.x2, got.y2) != (outer.x1 - 3, outer.y1 - 3, outer.x2 + 3, outer.y2 + 3):
+            problems.append("%s %s fallback surround %r is not the Onyx one + 3" % (theme, preset, (got.x1, got.y1, got.x2, got.y2)))
+        for state, after in (("Onyx detection fails", None),
+                             ("bar 1 moved", "DominosFrame1.x1 = DominosFrame1.x1 - 300; DominosFrame1.x2 = DominosFrame1.x2 - 300; "
+                                             "DominosFrame1:Layout()"),
+                             ("bars hidden", "for i = 1, 3 do _G['DominosFrame' .. i].visible = false end; "
+                                             "DevilForever_Composition:PaintSurround()")):
+            if after:
+                lua.execute(after)
+            drawn = drawn_ornaments(lua)
+            for name in ("join_left.tga", "join_right.tga"):
+                if name not in drawn:
+                    problems.append("%s %s %s: %s not drawn" % (theme, preset, state, name))
+                elif drawn[name][0] != frame:
+                    problems.append("%s %s %s: %s on %s" % (theme, preset, state, name, drawn[name][0]))
+            if sorted(drawn) != sorted(want):
+                problems.append("%s %s %s: drawn %s, Onyx case %s" % (theme, preset, state, sorted(drawn), sorted(want)))
+            if state != "bars hidden" and frame == "DevilForever_CompositionOrnaments" and "join_left.tga" in drawn:
+                surround = comp.surround
+                if drawn["join_left.tga"][1:] != (surround.strata, surround.level + 1):
+                    problems.append("%s %s %s: above frame %r, surround %r" % (theme, preset, state, drawn["join_left.tga"][1:],
+                                                                              (surround.strata, surround.level)))
+    return problems
+
+
+@case
+def side_pieces_drawn_without_onyx_moved_or_hidden_bars():
+    eq(side_pieces_problems(), [], "side pieces (joins) drawn with the ornaments in every surround state")
+    for theme in THEMES:
+        for preset in PRESETS:
+            lua = ornament_session(theme, preset, False)
+            data = lua.globals().DevilForever_OrnamentsData.themes[theme]
+            entries = data and data[preset]
+            listed = sorted(entries[i].file.rsplit("\\", 1)[1] for i in range(1, len(entries) + 1)) if entries else []
+            eq(sorted(drawn_ornaments(lua)), listed, "%s %s fallback surround: every listed ornament drawn" % (theme, preset))
+
 def preview(out):
     """One PNG per preset: placeholder parts pasted at the planned places (horde)."""
     from PIL import Image

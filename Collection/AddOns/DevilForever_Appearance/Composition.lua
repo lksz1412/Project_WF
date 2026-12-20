@@ -365,9 +365,9 @@ end
 
 -- Ornament list entries (DevilForever_OrnamentsData) lie on the composition frame just over its parts
 -- (BACKGROUND strata, under the surround, the bars and the chat windows). Entries with layer ORNAMENT_JOIN
--- (shoulder joins) or ORNAMENT_ABOVE are shown only while the surround is the preset's default box
--- (DevilForever_OrnamentsData.surround, grown by the theme's extra surround thickness); ORNAMENT_ABOVE
--- entries, and joins of a theme with a thicker surround, lie one level over the surround instead.
+-- (shoulder joins) lie there too, over the other ornaments; ORNAMENT_ABOVE entries, and joins of a theme
+-- with a thicker surround, lie one level over the surround instead. Every entry is drawn wherever the
+-- bars and their surround are, and with no surround at all.
 local ORNAMENT_ABOVE, ORNAMENT_JOIN = "above_surround", "join"
 local ORNAMENT_ROOT = "Interface\\AddOns\\DevilForever_Appearance\\"
 
@@ -422,26 +422,11 @@ local function ornamentPlacements(theme, preset, bounds, joints)
         width = entry.width, height = entry.height,
         coords = {0, entry.width / entry.canvas[1], 0, entry.height / entry.canvas[2]},
         layer = "OVERLAY", sublevel = entry.sublevel or 0,
-        gated = entry.layer == ORNAMENT_ABOVE or entry.layer == ORNAMENT_JOIN,
+        join = entry.layer == ORNAMENT_JOIN,
         above = entry.layer == ORNAMENT_ABOVE or (entry.layer == ORNAMENT_JOIN and thicker)}
     end
   end
   return list
-end
-
--- Whether the surround plan is one ring on the preset's default box (within one pixel), grown outwards
--- by the theme's surround thickness beyond the section border.
-local function defaultSurround(plan, theme, preset)
-  local data = DevilForever_OrnamentsData
-  local box = type(data) == "table" and type(data.surround) == "table" and data.surround[preset]
-  if not plan or #plan.groups ~= 1 or type(box) ~= "table" or not PART_SIZES[preset] then return false end
-  local grow = surroundBorder(theme, preset) - PART_SIZES[preset].border
-  local outer = plan.groups[1].outer
-  local want = {box[1] - grow, box[2] - grow, box[3] + grow, box[4] + grow}
-  for index, value in ipairs({outer.x1, outer.y1, outer.x2, outer.y2}) do
-    if type(want[index]) ~= "number" or math.abs(value - want[index]) > 1 then return false end
-  end
-  return true
 end
 
 -- Whole frame images (DevilForever_WholeFrames, WholeFrames.lua): per theme and preset one image of every part the
@@ -733,15 +718,15 @@ local function hideTextures(pool)
   for _, texture in ipairs(pool or {}) do texture:Hide() end
 end
 
--- Ornaments on the composition frame over its parts (gated ones in their own pool there); above-surround
--- ones on their own frame. layerOrnaments shows or hides the gated pool and the frame.
+-- Ornaments on the composition frame over its parts (joins in their own pool there, painted after the
+-- others); above-surround ones on their own frame, which layerOrnaments shows.
 local function paintOrnaments(self, root, ornaments)
-  local flat, gated, above = {}, {}, {}
+  local flat, joins, above = {}, {}, {}
   for _, ornament in ipairs(ornaments or {}) do
     if ornament.above then
       above[#above + 1] = ornament
-    elseif ornament.gated then
-      gated[#gated + 1] = ornament
+    elseif ornament.join then
+      joins[#joins + 1] = ornament
     else
       flat[#flat + 1] = ornament
     end
@@ -750,10 +735,9 @@ local function paintOrnaments(self, root, ornaments)
     self.ornamentBelowPool = self.ornamentBelowPool or {}
     if not paintPlacements(self.ornamentBelowPool, self.frame, root, flat) then hideTextures(self.ornamentBelowPool) end
   end
-  if #gated > 0 or self.ornamentJoinPool then
+  if #joins > 0 or self.ornamentJoinPool then
     self.ornamentJoinPool = self.ornamentJoinPool or {}
-    self.ornamentJoins = #gated > 0 and paintPlacements(self.ornamentJoinPool, self.frame, root, gated) and #gated or 0
-    hideTextures(self.ornamentJoinPool)
+    if not paintPlacements(self.ornamentJoinPool, self.frame, root, joins) then hideTextures(self.ornamentJoinPool) end
   end
   if #above > 0 and not self.ornamentFrame then
     local frame = CreateFrame("Frame", "DevilForever_CompositionOrnaments", self.frame)
@@ -768,19 +752,16 @@ local function paintOrnaments(self, root, ornaments)
   self.ornamentFrame:Hide()
 end
 
--- Gated ornaments: shown while the surround is the default box, else hidden; above-surround ones one level
--- over the surround.
-local function layerOrnaments(self, plan, theme, preset)
-  local frame, joins = self.ornamentFrame, self.ornamentJoins or 0
-  if not frame and joins == 0 then return end
-  local shown = defaultSurround(plan, theme, preset)
-  for index = 1, joins do
-    if shown then self.ornamentJoinPool[index]:Show() else self.ornamentJoinPool[index]:Hide() end
-  end
+-- Above-surround ornaments: one level over the surround of `plan`; without a surround plan they keep the
+-- frame's last strata and level.
+local function layerOrnaments(self, plan)
+  local frame = self.ornamentFrame
   if not frame then return end
-  if not (self.ornamentsAbove and shown) then frame:Hide(); return end
-  frame:SetFrameStrata(plan.strata)
-  frame:SetFrameLevel(math.min(plan.level + 1, MAX_LEVEL))
+  if not self.ornamentsAbove then frame:Hide(); return end
+  if plan then
+    frame:SetFrameStrata(plan.strata)
+    frame:SetFrameLevel(math.min(plan.level + 1, MAX_LEVEL))
+  end
   frame:Show()
 end
 
@@ -788,7 +769,6 @@ local function hideParts(self)
   for _, texture in ipairs(self.partPool or {}) do texture:Hide() end
   hideTextures(self.ornamentBelowPool)
   hideTextures(self.ornamentJoinPool)
-  self.ornamentJoins = 0
   if self.ornamentFrame then self.ornamentFrame:Hide() end
   if self.surround then self.surround:Hide() end
   self.partsPlan = nil
@@ -807,7 +787,7 @@ function Composition:PaintSurround()
     self.surround, self.surroundPool = surround, {}
   end
   self.surroundPlan = plan
-  layerOrnaments(self, plan, parts.theme, parts.preset)
+  layerOrnaments(self, plan)
   if not plan then self.surround:Hide(); return end
   self.surround:SetFrameStrata(plan.strata)
   self.surround:SetFrameLevel(plan.level)
@@ -888,7 +868,7 @@ local function paintParts(self, root, frames, plan)
     hideTextures(self.ornamentBelowPool)
     hideTextures(self.ornamentJoinPool)
     if self.ornamentFrame then self.ornamentFrame:Hide() end
-    self.ornamentsAbove, self.ornamentJoins = false, 0
+    self.ornamentsAbove = false
   end
   self.frame:Show()
   self.active, self.reviewed, self.partsPlan, self.root = true, false, plan, root
