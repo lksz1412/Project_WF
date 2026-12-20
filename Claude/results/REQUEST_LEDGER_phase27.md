@@ -259,3 +259,4 @@ Numbering note: R150 and R151 were used by Codex (`Codex/results/REQUEST_LEDGER_
 - 2026-12-20 19:54 R389 사용자: 게임 스크린샷 1장 + "아 ㅅㅂ" — 실제 화면엔 UI 가 있음 · 앞 보고(UI 거의 안 보임)는 PrintWindow 캡처가 UI 층을 놓친 오판 · 사용자 스크린샷을 판독 서브에 넘김.
 - 2026-12-20 19:55 R390 사용자: "도미노스 테두리 좌우로 넣은 이미지들이 전부 깨져서 저따위로 나오는데" — devil2 qhd 액션바 둘레 좌우 그림 깨짐 · A1 진단 발주(읽기 전용: 통짜 경로 vs 부품 경로, 설치 TGA 헤더, Dominos 저장 배치).
 - 2026-12-20 19:56 R391 사용자: "무스카? 위크 오라 그새끼는 왜 내가 세팅하지도 않은게 저렇게 가운데 떠있냐" — 원인 확인: Musca Auras 자체 기능(첫 접속 환영 창 → 직업 HUD 팩 제공, WeakAuras/WeakAuras.lua:663–693) 으로 주술사 팩(오라 89개, uid mcShamV2…) 이 오늘 접속 때 설치됨(WeakAuras.lua 저장값 classPackOffered.SHAMAN · lastLoadedDate 1797759215) · 우리 Defaults/WeakAuras.lua 는 소리 끔만 · 지우기·재발 막기 결정 사용자에게 요청. ⏸
+- 2026-12-20 19:57 R392 사용자: "그냥 지워도 다시 깔라고 시킬수 있냐? 일단 무스카는 비활성만 시켜" — 답: 지워도 /wa welcome·옵션 Packs 쪽에서 다시 설치 가능(WeakAuras.lua:432·700–717) · 조치: Musca Auras(WeakAuras 계열 폴더) 캐릭터 애드온 목록에서 비활성 — 게임 켜진 중이라 종료 기다린 뒤 AddOns.txt 백업 후 수정. 팩 삭제·재발 방지는 보류.
