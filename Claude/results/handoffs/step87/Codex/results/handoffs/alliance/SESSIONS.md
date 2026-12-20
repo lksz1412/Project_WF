@@ -25,3 +25,12 @@ A1 returned. Linnaeus, 01a2934f-e2c9-7d30-b0fd-6dd3c69bc896, observed gpt-6.3-as
 - /root/verify returned including notes follow-up. Full scope and checks in iter_3/work_log.md.
 - 2026-12-20T21:18:17.4323333+09:00 /root/deliverycheck 01a29363-4418-7312-b8b4-c434f11f17a1 Newton gpt-6.3-astra high · 87.2 independent review of notes, verifier and transcript. Active. Context and compactions unobserved.
 - /root/deliverycheck returned, read ranges in iter_3/audit_log.md. All work and review sessions finished.
+
+## 87.2-rev · R399
+- 2026-12-20T21:34:32.3706448+09:00 /root/swords 01a29372-41b5-7280-8e45-76282d562efa Noether gpt-6.3-astra high · 87.2-rev R399 sword art and attachments. Active. Context and compactions unobserved.
+- 2026-12-20T21:41:55.4020398+09:00 /root/swordcheck 01a29378-f135-74f1-be62-4ca9552fdd4a James gpt-6.3-astra high · 87.2-rev R399 independent review. Active. Context and compactions unobserved.
+- /root/swords returned after both steps. Renderer and read coverage in iter_4/work_log.md.
+- /root/swordcheck returned, coverage in iter_4/audit_log.md. R399 complete.
+- R5 · Resuming /root/swords, same 87.2-rev production role for the correction.
+- R5 · /root/swords updated three PNGs then NOTES. /root/swordcheck resumed for independent review. Read ranges in iter_5.
+- R5 · /root/swordcheck returned. Reused roles observed gpt-6.3-astra high. Coverage in iter_5/audit_log.md.
