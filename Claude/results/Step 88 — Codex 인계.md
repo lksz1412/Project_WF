@@ -1,0 +1,7 @@
+# Step 88 — Handover of the whole work to Codex (R403/R404/R405)
+
+- Done: A2 writer wrote `Claude/docs/HANDOVER_v0.1.5.md` (continues HANDOVER_v0.1.0.md): five handover items, per-work sections (instruction verbatim + ledger row / method / problems / fix attempts / unverified / where Codex should check), current state, operations, constraints, recurring problem types, pending user decisions, audit checklist. First open task ③-1 = alliance bottom HUD continuous except the swords (R405), with a sword-mask method confirmed by the user before repainting and a pixel-identity gate. `stage_build.py` moved into the repo at `Claude/results/handoffs/step88/stage_build.py`.
+- Basis: user R403, R404, R405 (ledger). Sources read by the writer: `Claude/results/handoffs/step88/work_log.md`.
+- Review (A3, P5 doc ②): first pass critical 0 · major 2 (M1 --build/--check after ingest would fail/overwrite; M2 sword pixels undefined) · minor 5 → same writer fixed all → same reviewer re-check: all fixed, 1 new labelling minor (① header) fixed by master as a wording change. Master verified M1 in `Collection/tools/hud_whole_art.py` :427-439, :455-473.
+- Findings recorded in the handover for Codex to audit: R399 sword reference files 1..4 are HTML pages; d4f0219d message vs R372/R373 on alliance fix2 parts; R390 "qhd" vs uhd; plan Step 86 "pinned" vs not re-pinned; missing step files 77, 78, 80–84, 87.
+- Next: commit, push the work branch, final report.
