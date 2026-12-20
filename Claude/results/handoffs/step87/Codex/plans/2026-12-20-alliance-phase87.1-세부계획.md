@@ -1,0 +1,5 @@
+# 87.1 · Repair from native art
+R3 GO. Python compositing approved. Work only under step87. Never touch game paths, commit or delete.
+- [x] 87.1.1 (12–18 min) Inspect all six inputs. Repair UHD upper rail, complete opaque metal ring and inner lip, continue the engraved blades into both shoulders and uprights. Unify continuous lower rail and transitions. Preserve material and trim. Check masks, visual scale and light. Notify master upon saving UHD.
+- [x] 87.1.2 (8–12 min) Derive QHD and FHD from corrected UHD by fitting pieces to native masks and preserving unmodified areas. Review whole strips and close-ups on light/dark backgrounds. Independent visual review before handoff.
+Gate for each preset: exact RGBA canvas, all seven native openings unchanged, full rectangular band alpha 255, visually joined shoulders with aligned bevels. No substitute art or synthetic solid fill. Record methods in Codex/results/handoffs/alliance/iter_2/work_log.md. Next phase writes notes, verifier and transcript.

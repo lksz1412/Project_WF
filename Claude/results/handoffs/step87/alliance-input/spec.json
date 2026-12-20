@@ -1,0 +1,821 @@
+{
+ "theme": "alliance",
+ "rules": "The image is the whole bottom HUD at 1 image pixel = 1 screen pixel, RGBA, exactly canvas.width x canvas.height; canvas pixel (x, y) = screen pixel (x, y + canvas.origin_on_screen[1]). Every pixel inside each rectangle of 'openings' (chat panes and minimap inset by the section border, Dominos bar 1-3 button rectangles) must stay exactly as in the given whole image: no decoration, ring, shoulder or ornament may reach into them. The ring's inner edge must stay at ring.inner (= the Dominos bars): inside the ring band (ring.outer minus ring.inner) every pixel that is opaque (alpha 255) in the given image must stay opaque, so the painted ring meets the bar openings on all four sides. Alpha 0 where nothing is drawn; keep the canvas size.",
+ "presets": {
+  "fhd": {
+   "screen": [
+    1920,
+    1080
+   ],
+   "canvas": {
+    "width": 1920,
+    "height": 338,
+    "origin_on_screen": [
+     0,
+     736
+    ]
+   },
+   "plan_bounds": {
+    "top": 736,
+    "split": 860,
+    "bottom": 1074,
+    "width": 1920
+   },
+   "openings": {
+    "chat1": [
+     6,
+     866,
+     431,
+     1046
+    ],
+    "chat2": [
+     445,
+     866,
+     870,
+     1046
+    ],
+    "chat3": [
+     1489,
+     866,
+     1914,
+     1046
+    ],
+    "minimap": [
+     1295,
+     866,
+     1475,
+     1046
+    ],
+    "bar1": [
+     61,
+     802,
+     659,
+     850
+    ],
+    "bar2": [
+     661,
+     802,
+     1259,
+     850
+    ],
+    "bar3": [
+     1261,
+     802,
+     1859,
+     850
+    ]
+   },
+   "ring": {
+    "outer": [
+     47,
+     788,
+     1873,
+     864
+    ],
+    "inner": [
+     61,
+     802,
+     1859,
+     850
+    ]
+   },
+   "bars_visible": [
+    {
+     "x1": 61,
+     "y1": 802,
+     "x2": 659,
+     "y2": 850
+    },
+    {
+     "x1": 661,
+     "y1": 802,
+     "x2": 1259,
+     "y2": 850
+    },
+    {
+     "x1": 1261,
+     "y1": 802,
+     "x2": 1859,
+     "y2": 850
+    }
+   ],
+   "panels": {
+    "chat1": {
+     "x": 0.0,
+     "y": 860.0,
+     "width": 437.0,
+     "height": 192.0
+    },
+    "chat2": {
+     "x": 439.0,
+     "y": 860.0,
+     "width": 437.0,
+     "height": 192.0
+    },
+    "action": {
+     "x": 878.0,
+     "y": 860.0,
+     "width": 409.0,
+     "height": 192.0
+    },
+    "minimap": {
+     "x": 1289.0,
+     "y": 860.0,
+     "width": 192.0,
+     "height": 192.0
+    },
+    "chat3": {
+     "x": 1483.0,
+     "y": 860.0,
+     "width": 437.0,
+     "height": 192.0
+    },
+    "ribbon": {
+     "x": 0.0,
+     "y": 850.0,
+     "width": 1920.0,
+     "height": 10.0
+    },
+    "upper": {
+     "x": 61.0,
+     "y": 802.0,
+     "width": 1798.0,
+     "height": 48.0
+    },
+    "aux": {
+     "x": 260.0,
+     "y": 748.0,
+     "width": 398.0,
+     "height": 48.0
+    },
+    "unitUpper": {
+     "x": 438.0,
+     "y": 620.0,
+     "width": 240.0,
+     "height": 48.0
+    },
+    "unitLower": {
+     "x": 338.0,
+     "y": 680.0,
+     "width": 340.0,
+     "height": 56.0
+    },
+    "ornamentLeft": {
+     "x": 12.0,
+     "y": 706.0,
+     "width": 96.0,
+     "height": 96.0
+    },
+    "ornamentRight": {
+     "x": 1812.0,
+     "y": 706.0,
+     "width": 96.0,
+     "height": 96.0
+    },
+    "status": {
+     "x": 0.0,
+     "y": 1052.0,
+     "width": 1920.0,
+     "height": 22.0
+    },
+    "seam1": {
+     "x": 437.0,
+     "y": 860.0,
+     "width": 2.0,
+     "height": 192.0
+    },
+    "seam2": {
+     "x": 876.0,
+     "y": 860.0,
+     "width": 2.0,
+     "height": 192.0
+    },
+    "seam3": {
+     "x": 1287.0,
+     "y": 860.0,
+     "width": 2.0,
+     "height": 192.0
+    },
+    "seam4": {
+     "x": 1481.0,
+     "y": 860.0,
+     "width": 2.0,
+     "height": 192.0
+    }
+   },
+   "ornaments": [
+    {
+     "file": "Themes/alliance/Ornaments/fhd/end_left.tga",
+     "x": 0,
+     "y": 788,
+     "width": 47,
+     "height": 72,
+     "above_surround": false
+    },
+    {
+     "file": "Themes/alliance/Ornaments/fhd/end_right.tga",
+     "x": 1873,
+     "y": 788,
+     "width": 47,
+     "height": 72,
+     "above_surround": false
+    },
+    {
+     "file": "Themes/alliance/Ornaments/fhd/divider1_top.tga",
+     "x": 431,
+     "y": 864,
+     "width": 14,
+     "height": 6,
+     "above_surround": false
+    },
+    {
+     "file": "Themes/alliance/Ornaments/fhd/divider2_top.tga",
+     "x": 870,
+     "y": 864,
+     "width": 14,
+     "height": 6,
+     "above_surround": false
+    },
+    {
+     "file": "Themes/alliance/Ornaments/fhd/divider3_top.tga",
+     "x": 1281,
+     "y": 864,
+     "width": 14,
+     "height": 6,
+     "above_surround": false
+    },
+    {
+     "file": "Themes/alliance/Ornaments/fhd/divider4_top.tga",
+     "x": 1475,
+     "y": 864,
+     "width": 14,
+     "height": 6,
+     "above_surround": false
+    }
+   ],
+   "spec_gate_today": {
+    "pass": true,
+    "problems": [],
+    "notes": [
+     "chat3: crest [1786, 918, 1914, 1046] covers 5848 px inside the pane (designed crest)"
+    ]
+   },
+   "return_file": "whole-fhd.png",
+   "coordinates": "screen pixels [x1, y1, x2, y2] half-open; canvas pixel = screen pixel minus origin_on_screen"
+  },
+  "qhd": {
+   "screen": [
+    2560,
+    1440
+   ],
+   "canvas": {
+    "width": 2560,
+    "height": 392,
+    "origin_on_screen": [
+     0,
+     1042
+    ]
+   },
+   "plan_bounds": {
+    "top": 1042,
+    "split": 1186,
+    "bottom": 1434,
+    "width": 2560
+   },
+   "openings": {
+    "chat1": [
+     8,
+     1194,
+     610,
+     1402
+    ],
+    "chat2": [
+     628,
+     1194,
+     1230,
+     1402
+    ],
+    "chat3": [
+     1950,
+     1194,
+     2552,
+     1402
+    ],
+    "minimap": [
+     1724,
+     1194,
+     1932,
+     1402
+    ],
+    "bar1": [
+     237,
+     1118,
+     931,
+     1174
+    ],
+    "bar2": [
+     933,
+     1118,
+     1627,
+     1174
+    ],
+    "bar3": [
+     1629,
+     1118,
+     2323,
+     1174
+    ]
+   },
+   "ring": {
+    "outer": [
+     218,
+     1099,
+     2342,
+     1193
+    ],
+    "inner": [
+     237,
+     1118,
+     2323,
+     1174
+    ]
+   },
+   "bars_visible": [
+    {
+     "x1": 237,
+     "y1": 1118,
+     "x2": 931,
+     "y2": 1174
+    },
+    {
+     "x1": 933,
+     "y1": 1118,
+     "x2": 1627,
+     "y2": 1174
+    },
+    {
+     "x1": 1629,
+     "y1": 1118,
+     "x2": 2323,
+     "y2": 1174
+    }
+   ],
+   "panels": {
+    "chat1": {
+     "x": 0.0,
+     "y": 1186.0,
+     "width": 618.0,
+     "height": 224.0
+    },
+    "chat2": {
+     "x": 620.0,
+     "y": 1186.0,
+     "width": 618.0,
+     "height": 224.0
+    },
+    "action": {
+     "x": 1240.0,
+     "y": 1186.0,
+     "width": 474.0,
+     "height": 224.0
+    },
+    "minimap": {
+     "x": 1716.0,
+     "y": 1186.0,
+     "width": 224.0,
+     "height": 224.0
+    },
+    "chat3": {
+     "x": 1942.0,
+     "y": 1186.0,
+     "width": 618.0,
+     "height": 224.0
+    },
+    "ribbon": {
+     "x": 0.0,
+     "y": 1174.0,
+     "width": 2560.0,
+     "height": 12.0
+    },
+    "upper": {
+     "x": 237.0,
+     "y": 1118.0,
+     "width": 2086.0,
+     "height": 56.0
+    },
+    "aux": {
+     "x": 474.0,
+     "y": 1056.0,
+     "width": 462.0,
+     "height": 56.0
+    },
+    "unitUpper": {
+     "x": 690.0,
+     "y": 908.0,
+     "width": 280.0,
+     "height": 56.0
+    },
+    "unitLower": {
+     "x": 570.0,
+     "y": 980.0,
+     "width": 400.0,
+     "height": 64.0
+    },
+    "ornamentLeft": {
+     "x": 80.0,
+     "y": 998.0,
+     "width": 176.0,
+     "height": 176.0
+    },
+    "ornamentRight": {
+     "x": 2304.0,
+     "y": 998.0,
+     "width": 176.0,
+     "height": 176.0
+    },
+    "status": {
+     "x": 0.0,
+     "y": 1410.0,
+     "width": 2560.0,
+     "height": 24.0
+    },
+    "seam1": {
+     "x": 618.0,
+     "y": 1186.0,
+     "width": 2.0,
+     "height": 224.0
+    },
+    "seam2": {
+     "x": 1238.0,
+     "y": 1186.0,
+     "width": 2.0,
+     "height": 224.0
+    },
+    "seam3": {
+     "x": 1714.0,
+     "y": 1186.0,
+     "width": 2.0,
+     "height": 224.0
+    },
+    "seam4": {
+     "x": 1940.0,
+     "y": 1186.0,
+     "width": 2.0,
+     "height": 224.0
+    }
+   },
+   "ornaments": [
+    {
+     "file": "Themes/alliance/Ornaments/qhd/end_left.tga",
+     "x": 0,
+     "y": 1099,
+     "width": 214,
+     "height": 87,
+     "above_surround": false
+    },
+    {
+     "file": "Themes/alliance/Ornaments/qhd/end_right.tga",
+     "x": 2346,
+     "y": 1099,
+     "width": 214,
+     "height": 87,
+     "above_surround": false
+    },
+    {
+     "file": "Themes/alliance/Ornaments/qhd/divider1_top.tga",
+     "x": 610,
+     "y": 1193,
+     "width": 18,
+     "height": 8,
+     "above_surround": false
+    },
+    {
+     "file": "Themes/alliance/Ornaments/qhd/divider2_top.tga",
+     "x": 1230,
+     "y": 1193,
+     "width": 18,
+     "height": 8,
+     "above_surround": false
+    },
+    {
+     "file": "Themes/alliance/Ornaments/qhd/divider3_top.tga",
+     "x": 1706,
+     "y": 1193,
+     "width": 18,
+     "height": 8,
+     "above_surround": false
+    },
+    {
+     "file": "Themes/alliance/Ornaments/qhd/divider4_top.tga",
+     "x": 1932,
+     "y": 1193,
+     "width": 18,
+     "height": 8,
+     "above_surround": false
+    },
+    {
+     "file": "Themes/alliance/Ornaments/qhd/join_left.tga",
+     "x": 214,
+     "y": 1099,
+     "width": 4,
+     "height": 87,
+     "above_surround": true
+    },
+    {
+     "file": "Themes/alliance/Ornaments/qhd/join_right.tga",
+     "x": 2342,
+     "y": 1099,
+     "width": 4,
+     "height": 87,
+     "above_surround": true
+    }
+   ],
+   "spec_gate_today": {
+    "pass": true,
+    "problems": [],
+    "notes": [
+     "chat3: crest [2392, 1242, 2552, 1402] covers 8991 px inside the pane (designed crest)"
+    ]
+   },
+   "return_file": "whole-qhd.png",
+   "coordinates": "screen pixels [x1, y1, x2, y2] half-open; canvas pixel = screen pixel minus origin_on_screen"
+  },
+  "uhd": {
+   "screen": [
+    3840,
+    2160
+   ],
+   "canvas": {
+    "width": 3840,
+    "height": 536,
+    "origin_on_screen": [
+     0,
+     1616
+    ]
+   },
+   "plan_bounds": {
+    "top": 1616,
+    "split": 1820,
+    "bottom": 2152,
+    "width": 3840
+   },
+   "openings": {
+    "chat1": [
+     12,
+     1832,
+     941,
+     2112
+    ],
+    "chat2": [
+     967,
+     1832,
+     1896,
+     2112
+    ],
+    "chat3": [
+     2899,
+     1832,
+     3828,
+     2112
+    ],
+    "minimap": [
+     2593,
+     1832,
+     2873,
+     2112
+    ],
+    "bar1": [
+     445,
+     1724,
+     1427,
+     1804
+    ],
+    "bar2": [
+     1429,
+     1724,
+     2411,
+     1804
+    ],
+    "bar3": [
+     2413,
+     1724,
+     3395,
+     1804
+    ]
+   },
+   "ring": {
+    "outer": [
+     417,
+     1696,
+     3423,
+     1832
+    ],
+    "inner": [
+     445,
+     1724,
+     3395,
+     1804
+    ]
+   },
+   "bars_visible": [
+    {
+     "x1": 445,
+     "y1": 1724,
+     "x2": 1427,
+     "y2": 1804
+    },
+    {
+     "x1": 1429,
+     "y1": 1724,
+     "x2": 2411,
+     "y2": 1804
+    },
+    {
+     "x1": 2413,
+     "y1": 1724,
+     "x2": 3395,
+     "y2": 1804
+    }
+   ],
+   "panels": {
+    "chat1": {
+     "x": 0.0,
+     "y": 1820.0,
+     "width": 953.0,
+     "height": 304.0
+    },
+    "chat2": {
+     "x": 955.0,
+     "y": 1820.0,
+     "width": 953.0,
+     "height": 304.0
+    },
+    "action": {
+     "x": 1910.0,
+     "y": 1820.0,
+     "width": 669.0,
+     "height": 304.0
+    },
+    "minimap": {
+     "x": 2581.0,
+     "y": 1820.0,
+     "width": 304.0,
+     "height": 304.0
+    },
+    "chat3": {
+     "x": 2887.0,
+     "y": 1820.0,
+     "width": 953.0,
+     "height": 304.0
+    },
+    "ribbon": {
+     "x": 0.0,
+     "y": 1804.0,
+     "width": 3840.0,
+     "height": 16.0
+    },
+    "upper": {
+     "x": 445.0,
+     "y": 1724.0,
+     "width": 2950.0,
+     "height": 80.0
+    },
+    "aux": {
+     "x": 760.0,
+     "y": 1636.0,
+     "width": 654.0,
+     "height": 80.0
+    },
+    "unitUpper": {
+     "x": 1080.0,
+     "y": 1440.0,
+     "width": 390.0,
+     "height": 72.0
+    },
+    "unitLower": {
+     "x": 916.0,
+     "y": 1536.0,
+     "width": 554.0,
+     "height": 84.0
+    },
+    "ornamentLeft": {
+     "x": 229.0,
+     "y": 1548.0,
+     "width": 256.0,
+     "height": 256.0
+    },
+    "ornamentRight": {
+     "x": 3348.0,
+     "y": 1548.0,
+     "width": 256.0,
+     "height": 256.0
+    },
+    "status": {
+     "x": 0.0,
+     "y": 2124.0,
+     "width": 3840.0,
+     "height": 28.0
+    },
+    "seam1": {
+     "x": 953.0,
+     "y": 1820.0,
+     "width": 2.0,
+     "height": 304.0
+    },
+    "seam2": {
+     "x": 1908.0,
+     "y": 1820.0,
+     "width": 2.0,
+     "height": 304.0
+    },
+    "seam3": {
+     "x": 2579.0,
+     "y": 1820.0,
+     "width": 2.0,
+     "height": 304.0
+    },
+    "seam4": {
+     "x": 2885.0,
+     "y": 1820.0,
+     "width": 2.0,
+     "height": 304.0
+    }
+   },
+   "ornaments": [
+    {
+     "file": "Themes/alliance/Ornaments/uhd/end_left.tga",
+     "x": 0,
+     "y": 1689,
+     "width": 320,
+     "height": 131,
+     "above_surround": false
+    },
+    {
+     "file": "Themes/alliance/Ornaments/uhd/end_right.tga",
+     "x": 3520,
+     "y": 1689,
+     "width": 320,
+     "height": 131,
+     "above_surround": false
+    },
+    {
+     "file": "Themes/alliance/Ornaments/uhd/divider1_top.tga",
+     "x": 941,
+     "y": 1832,
+     "width": 26,
+     "height": 12,
+     "above_surround": false
+    },
+    {
+     "file": "Themes/alliance/Ornaments/uhd/divider2_top.tga",
+     "x": 1896,
+     "y": 1832,
+     "width": 26,
+     "height": 12,
+     "above_surround": false
+    },
+    {
+     "file": "Themes/alliance/Ornaments/uhd/divider3_top.tga",
+     "x": 2567,
+     "y": 1832,
+     "width": 26,
+     "height": 12,
+     "above_surround": false
+    },
+    {
+     "file": "Themes/alliance/Ornaments/uhd/divider4_top.tga",
+     "x": 2873,
+     "y": 1832,
+     "width": 26,
+     "height": 12,
+     "above_surround": false
+    },
+    {
+     "file": "Themes/alliance/Ornaments/uhd/join_left.tga",
+     "x": 320,
+     "y": 1689,
+     "width": 97,
+     "height": 131,
+     "above_surround": true
+    },
+    {
+     "file": "Themes/alliance/Ornaments/uhd/join_right.tga",
+     "x": 3423,
+     "y": 1689,
+     "width": 97,
+     "height": 131,
+     "above_surround": true
+    }
+   ],
+   "spec_gate_today": {
+    "pass": true,
+    "problems": [],
+    "notes": [
+     "chat3: crest [3604, 1888, 3828, 2112] covers 17618 px inside the pane (designed crest)"
+    ]
+   },
+   "return_file": "whole-uhd.png",
+   "coordinates": "screen pixels [x1, y1, x2, y2] half-open; canvas pixel = screen pixel minus origin_on_screen"
+  }
+ }
+}
