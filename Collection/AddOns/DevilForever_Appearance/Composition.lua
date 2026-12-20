@@ -429,20 +429,18 @@ local function ornamentPlacements(theme, preset, bounds, joints)
   return list
 end
 
--- Whole frame images (DevilForever_WholeFrames, WholeFrames.lua): per theme and preset one image of every part the
--- frame draws except the rivets and the crest, cut into pieces that are each the top-left width x height of a
--- power-of-two canvas. The pieces replace those parts only while today's plan has the bounds and the replaced
--- placements (count, signature) the image was assembled from and the client knows every piece; else the parts stay.
--- An entry may also have ring = {rect = {x1, y1, x2, y2}, pieces = {...}}: a separate image of the bar surround for
--- that outer rectangle, drawn on the surround frame in place of the surround parts on every PaintSurround whose
--- surround is one ring with exactly that rectangle; otherwise (or with malformed ring data) the surround parts stay.
+-- Whole HUD images (DevilForever_WholeFrames, WholeFrames.lua): per theme and preset one image of everything the
+-- composition draws at the design layout (every part, rivet and crest, every ornament, and the bar surround ring
+-- around the preset's Dominos bars 1-3), cut into pieces that are each the top-left width x height of a
+-- power-of-two canvas. The pieces replace all of that only while today's plan has the bounds and the part and
+-- ornament placements (count, signature) the image was assembled from and the client knows every piece; then no
+-- part, ornament or surround is drawn separately. Otherwise today's parts, ornaments and measured surround stay.
 local WHOLE_ROOT = "Interface\\AddOns\\DevilForever_Appearance\\"
-local WHOLE_KEPT = {rivet = true, deck_crest = true}
 
-local function wholeSignature(list)
+local function wholeSignature(lists)
   local count, signature = 0, 0
-  for _, placement in ipairs(list) do
-    if not WHOLE_KEPT[placement.part] then
+  for _, list in ipairs(lists) do
+    for _, placement in ipairs(list) do
       count = count + 1
       for _, value in ipairs({placement.x, placement.y, placement.width, placement.height}) do
         signature = (signature * 31 + value) % 1000000007
@@ -452,51 +450,26 @@ local function wholeSignature(list)
   return count, signature
 end
 
--- Placements of a manifest piece list on one draw layer, or nil when a piece is malformed or unknown to the client.
-local function wholePieces(pieces, part, layer)
-  if type(pieces) ~= "table" or #pieces == 0 then return end
-  local list = {}
-  for _, piece in ipairs(pieces) do
-    local canvas = type(piece) == "table" and piece.canvas
-    if type(canvas) ~= "table" or type(piece.file) ~= "string" or not positive(piece.width) or not positive(piece.height)
-        or not positive(canvas[1]) or not positive(canvas[2]) or type(piece.x) ~= "number" or type(piece.y) ~= "number"
-        or piece.width > canvas[1] or piece.height > canvas[2] or not known(WHOLE_ROOT .. piece.file) then return end
-    list[#list + 1] = {part = part, path = WHOLE_ROOT .. piece.file, x = piece.x, y = piece.y, width = piece.width,
-      height = piece.height, coords = {0, piece.width / canvas[1], 0, piece.height / canvas[2]}, layer = layer, sublevel = 0}
-  end
-  return list
-end
-
--- The plan's placement list with the whole frame pieces in place of the parts they hold, and the entry's ring
--- ({rect, placements} or nil when absent or malformed); nil when the whole does not apply.
-local function wholePlacements(theme, preset, bounds, list)
+-- The whole image placements of a theme and preset, or nil when the entry is absent, does not match the plan's
+-- bounds and part and ornament placements, or has a piece that is malformed or unknown to the client.
+local function wholePlacements(theme, preset, bounds, list, ornaments)
   local data = DevilForever_WholeFrames
   local entry = type(data) == "table" and type(data[theme]) == "table" and data[theme][preset]
   if type(entry) ~= "table" or type(entry.pieces) ~= "table" or #entry.pieces == 0 then return end
   if entry.top ~= bounds.top or entry.bottom ~= bounds.bottom or entry.width ~= bounds.width then return end
-  local count, signature = wholeSignature(list)
+  local count, signature = wholeSignature({list, ornaments})
   if entry.count ~= count or entry.signature ~= signature then return end
-  local whole = wholePieces(entry.pieces, "whole", "BACKGROUND")
-  if not whole then return end
-  for _, placement in ipairs(list) do
-    if WHOLE_KEPT[placement.part] then whole[#whole + 1] = placement end
+  local whole = {}
+  for _, piece in ipairs(entry.pieces) do
+    local canvas = type(piece) == "table" and piece.canvas
+    if type(canvas) ~= "table" or type(piece.file) ~= "string" or not positive(piece.width) or not positive(piece.height)
+        or not positive(canvas[1]) or not positive(canvas[2]) or type(piece.x) ~= "number" or type(piece.y) ~= "number"
+        or piece.width > canvas[1] or piece.height > canvas[2] or not known(WHOLE_ROOT .. piece.file) then return end
+    whole[#whole + 1] = {part = "whole", path = WHOLE_ROOT .. piece.file, x = piece.x, y = piece.y, width = piece.width,
+      height = piece.height, coords = {0, piece.width / canvas[1], 0, piece.height / canvas[2]}, layer = "BACKGROUND",
+      sublevel = 0}
   end
-  local ring = entry.ring
-  local rect = type(ring) == "table" and ring.rect
-  if type(rect) ~= "table" then return whole end
-  for index = 1, 4 do if type(rect[index]) ~= "number" then return whole end end
-  local pieces = wholePieces(ring.pieces, "ring", "ARTWORK")
-  if not pieces then return whole end
-  return whole, {rect = {rect[1], rect[2], rect[3], rect[4]}, placements = pieces}
-end
-
--- The ring image placements when the surround plan is one ring with exactly the ring's rectangle, else nil.
-local function ringPlacements(plan, ring)
-  if not plan or not ring or #plan.groups ~= 1 then return end
-  local outer, rect = plan.groups[1].outer, ring.rect
-  if outer.x1 == rect[1] and outer.y1 == rect[2] and outer.x2 == rect[3] and outer.y2 == rect[4] then
-    return ring.placements
-  end
+  return whole
 end
 
 function Composition:GetPartsPlan()
@@ -556,12 +529,12 @@ function Composition:GetPartsPlan()
       end
     end
   end
-  local wholeOk, whole, ring = pcall(wholePlacements, active, preset, bounds, list)
-  if wholeOk and whole then list = whole else ring = nil end
   local ok, ornaments = pcall(ornamentPlacements, active, preset, bounds, joints)
-  if not ok then logOrnamentError(ornaments) end
+  if not ok then logOrnamentError(ornaments); ornaments = {} end
+  local wholeOk, whole = pcall(wholePlacements, active, preset, bounds, list, ornaments)
+  if wholeOk and whole then list, ornaments = whole, {} end
   return {theme = active, preset = preset, placements = list, joints = joints, bounds = bounds,
-    ornaments = ok and ornaments or {}, ring = ring}
+    ornaments = ornaments, whole = wholeOk and whole ~= nil}
 end
 
 -- Rectangle of a frame in root pixels: {x1, y1, x2, y2}, rounded to whole pixels.
@@ -778,6 +751,13 @@ end
 function Composition:PaintSurround()
   local parts, root = self.partsPlan, self.root
   if not parts or not self.partsShown then return end
+  -- The whole image already holds the ring at the design box of the preset's Dominos bars: nothing is measured.
+  if parts.whole then
+    self.surroundPlan = nil
+    if self.surround then self.surround:Hide() end
+    layerOrnaments(self, nil)
+    return
+  end
   local plan = self:GetSurroundPlan(root, parts.theme, parts.preset)
   if not self.surround then
     local surround = CreateFrame("Frame", "DevilForever_CompositionSurround", self.frame)
@@ -791,9 +771,7 @@ function Composition:PaintSurround()
   if not plan then self.surround:Hide(); return end
   self.surround:SetFrameStrata(plan.strata)
   self.surround:SetFrameLevel(plan.level)
-  local ring = ringPlacements(plan, parts.ring)
-  if not (ring and paintPlacements(self.surroundPool, self.surround, root, ring))
-      and not paintPlacements(self.surroundPool, self.surround, root, plan.placements) then self.surround:Hide(); return end
+  if not paintPlacements(self.surroundPool, self.surround, root, plan.placements) then self.surround:Hide(); return end
   self.surround:Show()
 end
 
