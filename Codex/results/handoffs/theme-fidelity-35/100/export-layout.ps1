@@ -1,4 +1,4 @@
-﻿param([string]$RunDirectory,[switch]$TrollLowOnly)
+﻿param([string]$RunDirectory,[switch]$TrollLowOnly,[switch]$AllianceOnly)
 $ErrorActionPreference='Stop'
 Add-Type -AssemblyName System.Drawing
 Add-Type -ReferencedAssemblies (@('System.Drawing.Common','System.Drawing.Primitives','System.Console','System.Collections') + @(Get-ChildItem -LiteralPath $PSHOME -Filter 'System.Private.Windows*.dll' | ForEach-Object FullName)) -TypeDefinition @"
@@ -103,11 +103,13 @@ public static class Layout100 {
   }
  }
  static double Lin(int n){double v=n/255.0;return v<=.04045?v/12.92:Math.Pow((v+.055)/1.055,2.4);}
- public static void Export(string hand,string dest,string beforeDir,string theme,string preset,int w,int h,int ys,int edge,int border,int[] bar,int[][] cols,int top,int bottom,int stat){
+ public static void Export(string hand,string dest,string beforeDir,string theme,string preset,int w,int h,int ys,int edge,int border,int[] bar,int[][] cols,int top,int bottom,int stat,bool preserveBefore){
   using(Bitmap b=Base(theme,preset,hand,w,h,ys,edge,border,bar,cols,top,bottom,stat)){
-   if(preset=="uhd"){UhdArt(b,theme);if(theme!="undead")Save(b,Path.Combine(beforeDir,theme+".png"));}else NativeArt(b,theme,preset,hand,edge,border,bar[3]);
+   byte[] approvedAlliance=null;
+   if(preset=="uhd"){UhdArt(b,theme);if(theme=="alliance")approvedAlliance=Read(b);if(theme!="undead"&&!preserveBefore)Save(b,Path.Combine(beforeDir,theme+".png"));}else NativeArt(b,theme,preset,hand,edge,border,bar[3]);
    if(theme=="alliance")FixAlliance(b,bar,preset=="uhd"?2:1);
    byte[] a=Read(b);RestoreProtected(a,theme,preset,hand,w,h,ys,edge,border,bar,cols,top,bottom);
+   if(approvedAlliance!=null)for(int y=0;y<h;y++)for(int x=0;x<w;x++){bool rim=x>=443&&x<3397&&y>=106&&y<190&&!(x>=445&&x<3395&&y>=108&&y<188);if(!rim)Buffer.BlockCopy(approvedAlliance,(y*w+x)*4,a,(y*w+x)*4,4);}
    if(theme=="undead"&&preset=="uhd")using(Bitmap original=new Bitmap(Path.Combine(hand,"../98/base/undead-uhd.png"))){byte[] raw=Read(original);Buffer.BlockCopy(raw,0,a,0,w*216*4);}
    int buttonPixels=0;for(int y=bar[1];y<bar[3];y++)for(int x=bar[0];x<bar[2];x++)if(a[(y*w+x)*4+3]!=0)buttonPixels++;if(buttonPixels!=0)throw new Exception(theme+" "+preset+" button pixels "+buttonPixels);
    List<double> lum=new List<double>();int amin=255;for(int y=bottom+border;y<h;y++)for(int x=0;x<w;x++){int i=(y*w+x)*4;amin=Math.Min(amin,a[i+3]);lum.Add(.2126*Lin(a[i+2])+.7152*Lin(a[i+1])+.0722*Lin(a[i]));}lum.Sort();double contrast=1.05/(lum[(int)Math.Ceiling(lum.Count*.95)-1]+.05);
@@ -125,11 +127,12 @@ $before=Join-Path $PSScriptRoot 'before'
 $proof=Join-Path $PSScriptRoot 'proof100.png'
 if($RunDirectory){$dest=Join-Path $RunDirectory 'theme-fidelity-35';$before=Join-Path $RunDirectory 'before';$proof=Join-Path $RunDirectory 'proof100.png'}
 foreach($theme in @('alliance','undead','dwarf','troll')){foreach($preset in @('fhd','qhd','uhd')){
+ if($AllianceOnly -and ($theme -ne 'alliance' -or $preset -ne 'uhd')){continue}
  if($TrollLowOnly -and ($theme -ne 'troll' -or $preset -eq 'uhd')){continue}
  $g=$geometry.$preset
  $cols=[int[][]]@($g.cols | ForEach-Object {,[int[]]$_})
- [Layout100]::Export($PSScriptRoot,$dest,$before,$theme,$preset,$g.width,$g.height,$g.yStart,$g.edge,$g.border,[int[]]$g.bar,$cols,$g.top,$g.bottom,$g.stat)
+ [Layout100]::Export($PSScriptRoot,$dest,$before,$theme,$preset,$g.width,$g.height,$g.yStart,$g.edge,$g.border,[int[]]$g.bar,$cols,$g.top,$g.bottom,$g.stat,[bool]$AllianceOnly)
 }}
 [Layout100]::Proof($dest,$before,$proof)
-if($TrollLowOnly){'PASS troll FHD/QHD isolated materials and proof100.'}else{'PASS 12 native PNGs, 4 original UHD masters, proof100.'}
+if($AllianceOnly){'PASS alliance UHD rim rounding correction and proof100; before preserved.'}elseif($TrollLowOnly){'PASS troll FHD/QHD isolated materials and proof100.'}else{'PASS 12 native PNGs, 4 original UHD masters, proof100.'}
 

@@ -10,3 +10,8 @@ Phase 35.1 계획 | /root/fidelity_review | 검토 종료 | iter_1/audit_log.md 
 35.2 /root/atlas 같은 제작 담당 100 재개. 100/brief.md
 35.2 /root/atlas 100 종료. /root/art_review 100 검수 재개.
 100 독립 검토 종료. 실제 모델·사용량 미관측. 100/audit_log.md
+35.3 /root/deliver35 bada-a2-coder high 설정 | 101 검사 | 모델·context·compaction·usage 미관측
+35.3 /root/deliver35 측정 예외 1건. 35.2 같은 /root/atlas 재개, 100/rounding-brief.md. 
+100 얼라 보정 완료, 같은 /root/art_review 재확인.
+100 재확인 완료. 101 /root/deliver35 갱신 재개.
+35.3 /root/deliver35 101 갱신 종료, 101/work_log.md

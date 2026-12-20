@@ -1,0 +1,1 @@
+Step 100 기존 검수 중 추가 확인. 같은 규칙·지시 유지, 읽기 전용. 수정한 파일은 hand/100/export-layout.ps1의 4K alliance 출력 경로, 그 hud.png와 proof100. hand/100/rounding-brief.md, 해당 exporter 및 work_log 실행 기록과 before/alliance.png, 결과 alliance/uhd/hud.png, proof100.png 재독. 원래 4K의 테두리 2px 사각 밖 반올림 색상 차이 23122픽셀을 제거했고 기존 작업자 실행 기록 및 비교 근거만으로 청크 변경 범위 1회 재확인. 기존 통과한 검사는 다시 실행하지 말고 짧게 검토 후 반환.

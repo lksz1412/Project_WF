@@ -46,3 +46,18 @@ master가 최종 픽셀 검사로 기둥 양끝 알파238~244와 chat1 경계84~
 정독·단위 루프: export-layout.ps1 1–135 최종 전문 재독, Draw/DrawIsolated→TrollNative→Base→Export→Proof 호출을 확인했다. 공통 픽셀 함수, 테마별 틀, native 장식, 보존·검증을 자연 단위로 작성·재독했고 실제12경로와 변경된2경로를 각각 실행했다. 판단 입력의 텍스트 행범위는 첫 정독 절, PNG는 전체 시각 확인. 최종 source·기존 설치본·99 파일에 쓰기 없음. 정리 삭제 없음.
 
 남은 결정 대기 없음. 독립 시각 검수 및 게임 실행은 master 단계로 남긴다. 재호출 시 이 log, brief, 원본·geometry·script를 다시 읽고 같은 파일에서 수정한다. 최종 파일: Codex/results/theme-fidelity-35/{alliance,undead,dwarf,troll}/{fhd,qhd,uhd}/hud.png 12장; hand/100/before/{theme}.png 4장; hand/100/proof100.png; hand/100/export-layout.ps1. 낮은 해상도의 승인 원본은 없으므로 proof에 NEW NATIVE로 구분했다.
+
+## 4K alliance 반올림 1건 보정 · 추가 발주
+rounding-brief.md 1행 전문, brief 1–20(전체), 기존 work_log 전문, exporter1–135 전문, geometry1–134, flow1–66, unit_loop1–73, code_comment1–41, runtime1–46 재독. 지정 before와 결과 alliance/uhd PNG 전체 표시. 수정 전 exporter/출력1장/proof/log는 D:/Projects/Project_WF/_local_only/hud100-rounding-s0wo62w6에 백업했다.
+| 연결 | 판정 | 처리 |
+|---|---|---|
+| Export → alliance/uhd/hud.png → Proof | 함께 수정 | UhdArt 직후 before와 같은 픽셀 보관, rim2px 밖 RGBA 복원 |
+| before/alliance.png 및 source native base·texture | 확인만 | SHA256 보존, before 재저장 금지 |
+| 나머지11장 및 기타 테마 before | 확인만 | AllianceOnly로 실행 제외, SHA256 비교 |
+| 101 metrics·보고 | 범위 밖 | 읽기·수정 안 함 |
+| 치환 한 줄 | 해당 없음 | 새 선택 실행 옵션과 해당 분기의 바이트 복원만 |
+보정 단위는 Export의 UHD alliance 분기와 옵션 필터, 소비자 proof다. 사전에 읽은 호출체인과 계약을 유지하고 실제 해당 한 경로만 구동한다.
+실행: pwsh -NoProfile -File _local_only/hud35/Codex/results/handoffs/theme-fidelity-35/100/export-layout.ps1 -AllianceOnly . 판정: PASS alliance/uhd 3840x536 openingAlphaPixels=0 statusAlpha=255 contrast=7.353 PNG roundtrip=0. 판정: PASS alliance UHD rim rounding correction and proof100; before preserved.
+직접 검증: python - (Pillow/numpy 전체 픽셀 비교 및 hashlib SHA256 대조, 이미지 편집 없음). 판정: before 대비 정확한2px rim 밖 RGBA 차이0; 바 내부 alpha>0 픽셀0; rim alpha최소/최대255/255; 이번 수정에서 rim RGBA 차이0. 반올림23122픽셀 RGB최대4만 복원했고 alpha변경0. source native base의 보호영역 RGBA 차이0(기존 before도0), 새 차이 추가0.
+수정 전후 해시: 해당 alliance/uhd/hud.png만 변경; 나머지20개 HUD(Step99 포함)·before4장·base/texture2개 SHA256 동일. 나머지11장 재생성 없음. before 저장 호출은 AllianceOnly에서 건너뛴다. Proof 소비자만 갱신했고101 파일은 손대지 않았다.
+원 출력·해시·중간판: D:/Projects/Project_WF/_local_only/hud100-rounding-s0wo62w6/{run.txt,checks.txt,hashes.json,hud-before-correction.png}. 최종 exporter1–138 전문 재독으로 UhdArt 캡처→FixAlliance→RestoreProtected→rim밖 바이트복원→Save 및 AllianceOnly 필터→Proof 연결을 확인. 이번 재독 brief 행수는1–19(앞의1–20 표기는 이 실제 행수로 보완). 남은 결정 대기 없음. commit·삭제·원본 변경 없음.
