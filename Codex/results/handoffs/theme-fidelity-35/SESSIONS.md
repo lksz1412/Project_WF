@@ -1,0 +1,6 @@
+Phase 35.1 계획 | /root/fidelity_plan | bada-a1-analyst | 대장·시각 비교·명세 | 진행 중 | 설정 gpt-6.1-sol high | 실행 모델·강도·compaction·context 미관측
+Phase 35.1 계획 | /root/fidelity_plan | 분석 종료 | iter_1/work_log.md 1–19 
+Phase 35.1 계획 | /root/fidelity_review | bada-b-auditor | 신규 계획 본문 | 진행 중 | 설정 gpt-6.1-sol high | 실행 모델·강도·compaction·context 미관측
+Phase 35.1 계획 | /root/fidelity_review | 검토 종료 | iter_1/audit_log.md 1–15
+35.1 /root/base98 bada-a3-worker medium 설정 | 기존 조각의 무손실 변환 | 실행 강도·context·compaction 미관측
+35.1 /root/base98 | 33개 검증 완료 | 98/work_log.md
