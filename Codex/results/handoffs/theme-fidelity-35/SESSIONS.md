@@ -7,3 +7,6 @@ Phase 35.1 계획 | /root/fidelity_review | 검토 종료 | iter_1/audit_log.md 
 35.2 /root/atlas bada-a2-coder high 설정 | 99 보정 그림 배치 | 실행 강도·context·compaction 미관측
 35.2 /root/atlas 99 완료. /root/art_review bada-b-auditor high 설정, 99 검수 중. 실제 강도·context·compaction 미관측.
 99 독립 검토 종료. 실제 모델·사용량 미관측. 99/audit_log.md
+35.2 /root/atlas 같은 제작 담당 100 재개. 100/brief.md
+35.2 /root/atlas 100 종료. /root/art_review 100 검수 재개.
+100 독립 검토 종료. 실제 모델·사용량 미관측. 100/audit_log.md
