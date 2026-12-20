@@ -253,3 +253,4 @@ Numbering note: R150 and R151 were used by Codex (`Codex/results/REQUEST_LEDGER_
 
 - 2026-12-09 08:22 R386 사용자: "적당하다. ㅇㅋ 저렇게 가자" — Step 82 통짜 13종(현재 그림 그대로) 채택 · 작업 브랜치에 rf27 가지(d5c685cb) 병합 → 새 stage → 게임 꺼진 상태 확인 뒤 install_local.ps1(백업 먼저).
 - 2026-12-09 08:23 R386 처리: 병합 d3bce81f · stage claude-p27-stage-af339845(30 폴더 / 4241 파일, verified) · 게임 꺼짐 확인 뒤 install_local.ps1 rc=0, 백업 claude-p27-backup-6684ee1c · 설치본 undead uhd frame_9.tga 해시 = stage · 게임 확인은 사용자 몫. ✅
+- 2026-12-20 19:41 R387 사용자: "설치했냐? 접속했는데 지금 뭔가 조금 엉망인데 특히 마르쿠스? 그거 왜 저런거야" — 설치 확인(12-09 설치본 그대로 · WholeFrames.lua 게임 폴더에 있음) · 게임 19:11 종료 · 최근 스크린샷 없음(마지막 11-25) · 코드·대장에 '마르쿠스' 없음 → 화면 캡처·설명 요청. ⏸
