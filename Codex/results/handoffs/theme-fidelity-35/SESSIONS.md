@@ -4,3 +4,6 @@ Phase 35.1 계획 | /root/fidelity_review | bada-b-auditor | 신규 계획 본�
 Phase 35.1 계획 | /root/fidelity_review | 검토 종료 | iter_1/audit_log.md 1–15
 35.1 /root/base98 bada-a3-worker medium 설정 | 기존 조각의 무손실 변환 | 실행 강도·context·compaction 미관측
 35.1 /root/base98 | 33개 검증 완료 | 98/work_log.md
+35.2 /root/atlas bada-a2-coder high 설정 | 99 보정 그림 배치 | 실행 강도·context·compaction 미관측
+35.2 /root/atlas 99 완료. /root/art_review bada-b-auditor high 설정, 99 검수 중. 실제 강도·context·compaction 미관측.
+99 독립 검토 종료. 실제 모델·사용량 미관측. 99/audit_log.md
