@@ -270,3 +270,4 @@ Numbering note: R150 and R151 were used by Codex (`Codex/results/REQUEST_LEDGER_
 - 2026-12-20 20:52 Step 86 처리: 커밋 9e0859a0 · 검수 중대 0 중간 1(범위: 얼라 외 12종 그림 자체 불연속은 남음 — GO 전 고지함) 경미 6 · stage claude-p27-stage-4633c2a0 설치 rc=0, 백업 claude-p27-backup-16d4c177 · Step 87 Codex(gpt-6.3-astra) 발주(brief = Claude/results/handoffs/step87/brief.md). 🔄
 - 2026-12-20 21:01 R398 사용자: "문장은 대화창의 배경에 깔리도록 하라는건데 왜 뭐가 문제인건데" — 결정: 문장은 대화창 배경으로 두는 설계 그대로(가) · 문제 없음 · 규격 검사에서 문장은 예외로 유지.
 - 2026-12-20 21:21 Step 87 중간: Codex gpt-6.3-astra 수정본 3장(alliance-output) · Codex 자체 검사 PASS · Claude 수납 게이트(테스트 루트 rf27/work/step87/test-root) fhd/qhd/uhd 전부 PASS(크기·구멍 그대로·둘레 불투명·재결합·렌더) · 전후 비교 5장 사용자에게 보냄 · 채택 여부 대기(채택 전 설치 안 함). ⏸
+- 2026-12-20 21:32 R399 사용자: "저 칼이 어느 샘플링 이미지에서 온건지, 어떤의미의 검인지 설명추가해서 수정해오라고해" — Step 87 재요청: Codex 에 칼의 출처 참고 이미지·의미 설명을 NOTES 에 추가하고 그에 맞게 수정하라고 전달(참고 폴더 References/claude-appearance/81-weapon-refs/ shalamayne-1..4).
