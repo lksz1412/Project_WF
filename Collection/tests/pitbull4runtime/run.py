@@ -781,6 +781,59 @@ def aura_shown_counts_use_the_native_own_rule():
     eq(L.eval("FRAME.aura_counts.key"), "0,0,1,1", "a pet's debuff counts as others' (native |PLAYER group)")
 
 
+@case
+def aura_preview_stacks_after_the_controls_it_fills():
+    if not NEW:
+        return
+    for friendly, exists in ((True, True), (False, True), (False, False)):
+        L = weapon_runtime()
+        load(L, "Modules/Aura/Layout.lua")
+        L.execute(r"""
+          PitBull4.db = {profile = {dfGeometry = {}, dfAuraGeometry = {
+            ['플레이어'] = {above = true, width = 512, order = 'by_reaction'}}}}
+          FRAME.classification, FRAME.force_show = '플레이어', true
+          FRAME.on_GetWidth = function() return 512 end
+          DB.highlight = false
+          DB.max_buffs, DB.max_debuffs = 14, 16
+          for _, kind in ipairs({'buff', 'debuff'}) do
+            local cfg = DB.layout[kind]
+            cfg.my_size, cfg.size, cfg.row_spacing, cfg.col_spacing, cfg.offset_y = 64, 40, 2, 2, 8
+            cfg.new_row_size = true
+          end
+          local make = PitBull4.Controls.MakeAura
+          PitBull4.Controls.MakeAura = function(frame)
+            local c = make(frame)
+            c.on_SetWidth = function(self, v) rawset(self, 'width', v) end
+            c.on_SetHeight = function(self, v) rawset(self, 'height', v) end
+            c.on_SetPoint = function(self, point, parent, anchor, x, y) rawset(self, 'position_y', y) end
+            c.on_Show = function(self) rawset(self, 'visible', true) end
+            c.on_Hide = function(self) rawset(self, 'visible', false) end
+            return c
+          end
+          function bounds(list)
+            local low, high = math.huge, -math.huge
+            for _, c in ipairs(list) do if rawget(c, 'visible') then
+              low = math.min(low, c.position_y); high = math.max(high, c.position_y + c.height)
+            end end
+            return low, high
+          end
+        """)
+        L.globals().TEST_friend = friendly
+        L.globals().TEST_exists = exists
+        L.execute("function UnitExists() return TEST_exists end; Aura:UpdateWeaponEnchants(); Aura:UpdateAuras(FRAME); Aura:LayoutAuras(FRAME)")
+        eq((L.eval("#FRAME.aura_buffs"), L.eval("#FRAME.aura_debuffs")), (14, 16), "sample fill respects both maxima")
+        eq(L.eval("FRAME.aura_buffs[1].slot"), 16, "real main-hand enchant is retained")
+        first_buff = friendly or not exists
+        inner = "buffs" if first_buff else "debuffs"
+        outer = "debuffs" if first_buff else "buffs"
+        top = L.eval("select(2, bounds(FRAME.aura_%s))" % inner)
+        bottom = L.eval("bounds(FRAME.aura_%s)" % outer)[0]
+        eq(bottom - top, 2, "outer sample group follows actual visible first-group height")
+        L.execute("FRAME.force_show = false; Aura:UpdateAuras(FRAME); Aura:LayoutAuras(FRAME)")
+        eq((L.eval("#FRAME.aura_buffs"), L.eval("#FRAME.aura_debuffs")), (1, 0), "sample controls removed after preview; real weapon remains")
+    probe("Aura preview actual control bounds", scenarios=3, overlap_pixels=0, sample_residue=0)
+
+
 # Item 2 — LuaTexts ---------------------------------------------------------------
 
 LT_STUBS = r"""

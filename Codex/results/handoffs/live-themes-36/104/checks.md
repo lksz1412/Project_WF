@@ -1,0 +1,8 @@
+# 총괄 판정
+$ErrorActionPreference='Stop';Set-Location -LiteralPath 'D:/Projects/Project_WF/_local_only/hud35';$env:Path="C:\Program Files\Git\usr\bin;"+$env:Path; python -I -B -X utf8 -c "import runpy,os,tempfile,contextlib; os.devnull='/dev/null'; m=runpy.run_path('Collection/tools/patches.py'); cfg=m['load_manifest'](); tempfile.TemporaryDirectory=lambda **kw:contextlib.nullcontext(tempfile.mkdtemp(**kw)); m['regenerate'](cfg,['PitBull4']); raise SystemExit(m['verify'](cfg,['PitBull4']))"
+wrote Collection/patches/PitBull4.patch (358525 bytes)
+OK patched PitBull4 (73 files, Collection/patches/PitBull4.patch)
+verify patches=1 unmodified=0 failures=0
+sandbox에서 Git diff.exe --version이 -1073741502로 실패해 정식 권한 검토 후 작업 사본에서만 위와 같이 실행했다. diff에는 Aura/Layout.lua만 실질 변경. 설치본의 현재 계정 위치 512/64/40/2/8, reverse=true인 디버프를 포함한 전체 첫 묶음 크기 조합에 시험 효과 채움 개수와 실제 개수가 다르게 설정된 경우의 모의 검증에서도 119+152=271조합에서 겹침 0, 무기 사례 첫 묶음 상단 114 다음 하단 116. 전투 미검증.
+2026-12-21T20:18:15.1658627+09:00  R71~74. 3규격 실파일 조립값은 수정본과 일치. 1080·1440·2160의 바 밑변 금선 시작 행은 117·135·193, 채팅 상단 금선은 128·150·212. 각각 중앙 단절 0, 채팅 위 금선 가로 1920·2560·3840. 버튼 공간 침범 0, 채팅 본문 변경 0, 바 직하 2행 최고 채널값 62·65·68. 4K 기둥 연장부 x437~438, y187~194. 좌우 원배율과 확대 대조. 고유 기준 그림은 Codex/results/live-themes-36/alliance/*/hud.png.
+R75. 직각 1차판 빨강 표준편차 0과 기둥 밖의 밝은 줄 단절 확인. material-check.md 추가 대조에서 재질 1차판에 보인 투명 틈·검은 띠와 모서리 문제를 수정했다. 파이썬 읽기 검사에서 3규격 모두 조립값 동일·개구부 침범 0·본문 변경 0. 두 금선의 가장 강한 가로 금색 행은 fhd 118·127, qhd 136·149, uhd 194·212(밝은 두 행 193~194 및 212~213). 첫 금선의 두 모서리와 버튼 폭 전부 및 둘째 금선 전체 폭에서 빨강과 파랑의 차이가 45 이하인 중단 픽셀 0. 4K 그림 x421~422와 대칭 자리 y187~188 밝기 차이 최대 4. 4K 편차는 금테 중앙 빨강 약 4.94~4.97, 두 금테 사이 은색 y197~206은 약 3.5, y205→206은 평균 70→72. 4배·2배와 원배율 중앙·좌우 확인. 1080 별도 첫 행도 불투명한 금속 홈 적용. 실게임은 107에서만 확인한다.

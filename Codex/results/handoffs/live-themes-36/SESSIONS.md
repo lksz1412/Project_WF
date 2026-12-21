@@ -3,3 +3,12 @@ R64 포맷 변환 /root/convert36 bada-a3-helper low 설정. 그림 원천 불�
 36.1 초안 /root/live_plan 1차 반환, 같은 담당 R64 반영 재개 · 발주와 역할 동일.
 36.1 /root/live_plan 갱신 종료, /root/convert36 변환 검증 종료. /root/verify36 계획 검수 시작, bada-b-auditor high 설정 · 실행 강도·모델·context·compaction·사용량 미관측.
 36.1 /root/verify36 검수 종료. 범위와 결과는 iter_1/audit_log.md 참조.
+36.1 Step104 /root/build36 실행, bada-a2-coder high 설정, 104/brief.md 범위. 실제 모델·강도·사용량·context·compaction 미관측.
+36.1 보조 /root/convert36 재개, 기존 A3 helper low. 105/convert-brief.md의 형식 변환만. 관측 범위 동일.
+36.1 104 A 반환. /root/verify36 같은 B 재개. 담당 104/review-brief.md. 실제 모델·강도·사용량·context·compaction 미관측.
+104 1차 검수 R71~74로 평가 기준 변경, 미완료. 같은 A /root/build36 재개, 104/square-brief.md 범위. 105 변환용 보조 담당은 종료했다.
+104 R71~74 작업 A 종료. 동일 B /root/verify36 재개. 104/review-brief와 square-brief 우선, 금선 2개·직각. 사용량, 강도, context 및 compaction 미관측.
+104 직각 1차 B 반환(중간 2·전체 미완). 같은 A /root/build36 재개. 104/material-brief 범위. 실행 모델·강도·사용량·context·compaction 미관측.
+R75 /root/build36 동일 작업 중간 결과에 대한 추가 대조 104/material-check.md를 같은 담당에게 전달했다.
+104 R75 A 종료. B /root/verify36 재개, material-review.md. 실제 사용량·강도·모델·마지막 context·compaction 미관측.
+104 검수 B 종료. 대조 범위와 결과는 104/audit_log.md. 같은 A와 B는 다음 단계 대기.

@@ -168,7 +168,7 @@ local function layout_auras(frame, db, is_buff)
 		list = frame.aura_debuffs
 		cfg = db.layout.debuff
 	end
-	if not list then return end
+	if not list then return 0 end
 	local class_db = frame.classification_db
 
 	-- Grab our config vars to avoid repeated table lookups
@@ -204,6 +204,7 @@ local function layout_auras(frame, db, is_buff)
 
 	-- Our current position to place the control
 	local x, y = 0, 0
+	local extent = 0
 
 	-- Current height of the row
 	local row = 0
@@ -370,6 +371,7 @@ local function layout_auras(frame, db, is_buff)
 		end
 
 		if display then
+			extent = math.max(extent, y + size)
 			control:SetWidth(size)
 			control:SetHeight(size)
 
@@ -393,6 +395,7 @@ local function layout_auras(frame, db, is_buff)
 			control:Hide()
 		end
 	end
+	return extent
 end
 
 local managed_layouts = setmetatable({}, {__mode = "k"})
@@ -451,6 +454,7 @@ function PitBull4_Aura:GetManagedLayoutDB(frame, db)
     -- the unit the native containers and their icon borders use (Forever.lua)
     local unit = frame.best_unit or frame.unit
     local value = unit and PitBull4.Utils.SafeBoolean(UnitIsFriend("player", unit), nil)
+    if frame.force_show and (not unit or not UnitExists(unit)) then value = true end
     if value == nil then value = frame.aura_friendly == true end
     frame.aura_friendly = value
     friendly = value
@@ -545,8 +549,20 @@ end
 function PitBull4_Aura:LayoutAuras(frame)
 	local db = self:GetManagedLayoutDB(frame, self:GetLayoutDB(frame))
 
-	layout_auras(frame, db, true)
-	layout_auras(frame, db, false)
+	if frame.force_show and self:StacksByShownAuras(frame) then
+		local first_buff = db.layout.buff.inner
+		local first = first_buff and "buff" or "debuff"
+		local second = first_buff and "debuff" or "buff"
+		local height = layout_auras(frame, db, first_buff)
+		local preview = setmetatable({layout = {buff = db.layout.buff, debuff = db.layout.debuff}}, {__index = db})
+		-- The readable sample controls include weapon icons and the configured fill entries.
+		preview.layout[second] = setmetatable({offset_y = db.layout[first].offset_y + height
+			+ math.max(2, db.layout[first].row_spacing)}, {__index = db.layout[second]})
+		layout_auras(frame, preview, not first_buff)
+	else
+		layout_auras(frame, db, true)
+		layout_auras(frame, db, false)
+	end
 
 	local group = frame.masque_group
 	if group then
