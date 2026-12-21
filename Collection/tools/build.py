@@ -67,7 +67,7 @@ SKIP_NAMES = {".gitkeep", ".DS_Store", "Thumbs.db"}
 # Development files inside shipped folders that the game never reads: (folder, path).
 DEV_FILES = {(CORE_FOLDER, "registry_extra.json")}
 # Themes kept in Collection/AddOns but no longer shipped or offered (Theme.lua CHOICES, Crests.lua).
-RETIRED_THEMES = ("troll",)
+RETIRED_THEMES = ("devil2",)
 CODE_EXT = (".lua", ".xml")
 DECK_SUFFIX = "_deck.tga"
 REVIEWED_SUFFIX = "_deck_reviewed.tga"
@@ -282,6 +282,8 @@ def runtime_files(folder_name, folder):
             excluded.append((rel, "development file"))
         elif retired_theme(folder_name, rel):
             excluded.append((rel, "retired theme " + retired_theme(folder_name, rel)))
+        elif folder_name == "DevilForever_Appearance" and rel.startswith("Themes/troll/") and not rel.startswith("Themes/troll/Whole/"):
+            excluded.append((rel, "whole-only troll source art"))
         elif low.endswith(CODE_EXT) and low not in loaded and low != "bindings.xml":
             excluded.append((rel, "not loaded by any TOC"))
         elif low.endswith(DECK_SUFFIX) and rel[:-len(DECK_SUFFIX)] + REVIEWED_SUFFIX in files:

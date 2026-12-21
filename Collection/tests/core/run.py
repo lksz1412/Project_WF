@@ -2364,7 +2364,7 @@ def theme_numbers_select_and_save_the_built_in_themes():
     s = p_session(BASE)
     t = s.core.Theme
     names = ["devil", "alliance", "horde", "human", "dwarf", "gnome", "nightelf",
-             "orc", "tauren", "undead", "skyborne", "skyborne-horde", "devil2"]
+             "orc", "tauren", "undead", "skyborne", "skyborne-horde", "troll", "clear"]
     for name in reversed(names):
         t.RegisterSet(t, name, s.table(BASE_TOKENS))
     eq(t.GetSet(t)[0], "devil", "fresh default is theme zero")
@@ -2373,7 +2373,7 @@ def theme_numbers_select_and_save_the_built_in_themes():
     for number, name in enumerate(names):
         dfp(s, f"theme {number}")
         eq((t.GetSet(t)[0], s.sv("DevilForever_CoreDB")["theme"]["active"]), (name, name), "number selects and saves")
-    eq(has_line(dfp(s, "theme 13"), "13", "등록된 테마가 아님"), True, "unknown number refused")
+    eq(has_line(dfp(s, "theme 14"), "14", "등록된 테마가 아님"), True, "unknown number refused")
     eq(t.GetSet(t)[0], names[-1], "unknown number does not switch")
     s.combat(True)
     dfp(s, "theme 0")
@@ -2396,33 +2396,38 @@ def shipped_theme_session(saved=None):
 
 
 @case
-def troll_is_no_longer_offered_and_a_saved_troll_falls_back_to_devil():
+def fourteen_shipped_themes_cycle_restore_and_retire_devil2():
+    names = ["devil", "alliance", "horde", "human", "dwarf", "gnome", "nightelf", "orc", "tauren", "undead",
+             "skyborne", "skyborne-horde", "troll", "clear"]
     s = shipped_theme_session()
     t = s.core.Theme
-    choices = [c["name"] for _i, c in sorted(to_py(t.ListChoices(t)).items())]
-    eq(choices, ["devil", "alliance", "horde", "human", "dwarf", "gnome", "nightelf", "orc", "tauren", "undead",
-                 "skyborne", "skyborne-horde", "devil2"], "shipped choices: troll gone, devil2 last")
-    eq(t.GetFromSet(t, "devil2", "texture.panel"), t.GetFromSet(t, "devil", "texture.panel"), "devil2 = devil tokens")
-    eq(has_line(dfp(s, "theme troll"), "troll", "등록된 테마가 아님"), True, "troll refused")
+    eq([c["name"] for _i, c in sorted(to_py(t.ListChoices(t)).items())], names, "fourteen fixed choices")
+    eq(t.GetFromSet(t, "troll", "texture.panel"), t.GetFromSet(t, "horde", "texture.panel"), "troll inherits horde tokens")
+    for direction in (1, -1):
+        for i in range(1, len(names) + 1):
+            eq(t.Cycle(t, direction)[0], True, "cycle applies")
+            name = names[(i * direction) % len(names)]
+            eq((t.GetSet(t)[0], s.sv("DevilForever_CoreDB")["theme"]["active"]), (name, name), "cycle selects and saves")
+    for name in ("troll", "clear"):
+        dfp(s, "theme " + name)
+        later = shipped_theme_session(carry(s))
+        eq(later.core.Theme.GetSet(later.core.Theme)[0], name, "selected theme restored after login")
+    eq(t.GetFromSet(t, "devil2", "texture.panel"), None, "devil2 is not registered")
+    eq(has_line(dfp(s, "theme devil2"), "등록된 테마가 아님"), True, "devil2 refused")
+    later = shipped_theme_session({"DevilForever_CoreDB": {"theme": {"active": "devil2"}}})
+    eq((later.core.Theme.GetSet(later.core.Theme)[0], later.sv("DevilForever_CoreDB")["theme"]["active"]),
+       ("devil", "devil"), "retired saved choice migrated")
+    eq(later.errors(), [], "retirement has no Lua error")
+    eq(has_line(dfp(later, "theme"), "저장된 테마"), False, "no lingering saved-set notice")
+    retired = [e for e in later.log() if "devil2" in str(e.get("message"))]
+    eq((len(retired), retired[0]["kind"]), (1, "info"), "migration logged once as info")
+    again = shipped_theme_session(carry(later))
+    eq(again.core.Theme.GetSet(again.core.Theme)[0], "devil", "next login keeps the base set")
+    eq(again.errors(), [], "next login has no Lua error")
+    eq([e for e in again.log() if "devil2" in str(e.get("message"))], [], "migration does not repeat")
     sys.path.insert(0, os.path.join(REPO, "Collection", "tools"))
     import build
-    eq(sorted(to_py(t.RETIRED)), sorted(build.RETIRED_THEMES), "Core retired sets = build retired themes")
-    # A profile saved while troll was a theme: the base theme comes back and is saved once, logged once.
-    saved = {"DevilForever_CoreDB": {"theme": {"active": "troll"}}}
-    later = shipped_theme_session(saved)
-    lt = later.core.Theme
-    eq(lt.GetSet(lt)[0], "devil", "saved troll -> devil")
-    eq(later.errors(), [], "no Lua error")
-    eq(later.sv("DevilForever_CoreDB")["theme"]["active"], "devil", "saved choice migrated to the base set")
-    retired = [e for e in later.log() if "troll" in str(e.get("message"))]
-    eq((len(retired), retired and retired[0]["kind"]), (1, "info"), "one retirement line: %r" % retired)
-    eq(has_line(dfp(later, "theme"), "저장된 테마"), False, "no lingering saved-set notice")
-    again = shipped_theme_session(carry(later))
-    eq((again.core.Theme.GetSet(again.core.Theme)[0], [e for e in again.log() if "troll" in str(e.get("message"))]),
-       ("devil", []), "next login: devil, no troll line")
-    dfp(later, "theme devil2")
-    eq((lt.GetSet(lt)[0], later.sv("DevilForever_CoreDB")["theme"]["active"]), ("devil2", "devil2"),
-       "devil2 selectable and saved")
+    eq(sorted(to_py(t.RETIRED)), sorted(build.RETIRED_THEMES), "Core/build retirement agrees")
 
 
 def main():

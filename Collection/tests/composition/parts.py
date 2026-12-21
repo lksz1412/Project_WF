@@ -705,7 +705,7 @@ def production_registration_uses_all_shipped_parts_and_corner_crests():
             placed = visible_parts(lua)
             eq(all(p["part"] in part_names(lua) for p in placed), True, "known part names")
             crests = [p for p in placed if p["part"] == "deck_crest"]
-            eq(len(crests), int(theme not in ("devil", "devil2")), "%s crest count" % theme)
+            eq(len(crests), int(theme not in ("devil",)), "%s crest count" % theme)
             if crests:
                 c, chat = crests[0], GEOMETRY[preset]["items"]["chat3"]
                 border = comp.parts.sizes[preset].border
@@ -961,7 +961,7 @@ def whole_image_replaces_every_part_ornament_and_the_surround():
 
 @case
 def missing_or_mismatched_whole_draws_todays_parts_call_for_call():
-    for theme, preset in (("alliance", "uhd"), ("devil", "fhd"), ("tauren", "qhd"), ("devil2", "uhd")):
+    for theme, preset in (("alliance", "uhd"), ("devil", "fhd"), ("tauren", "qhd"), ("horde", "uhd")):
         entry = "DevilForever_WholeFrames['%s'].%s" % (theme, preset)
         ornament = "DevilForever_OrnamentsData.themes['%s'].%s[1].offset" % (theme, preset)
         changes = (("DevilForever_WholeFrames = nil", None), ("DevilForever_WholeFrames['%s'] = nil" % theme, None),
@@ -982,7 +982,7 @@ def missing_or_mismatched_whole_draws_todays_parts_call_for_call():
             eq(lua.globals().DevilForever_Composition.partsPlan.whole, False, "%s %s whole not used" % (theme, preset))
 
 
-def ornament_session(theme, preset, onyx, path=COMPOSITION):
+def ornament_session(theme, preset, onyx, path=COMPOSITION, above=False):
     """Production registration with the shipped OrnamentsData.lua. onyx=True: Onyx Normals on the preset's
     visible button rectangles (the surround hugs them). onyx=False: no Masque, so the surround falls back to
     the bar frames + gap; the frames are the visible rectangles grown by 1 pixel, so that surround is 3 pixels
@@ -992,6 +992,10 @@ def ornament_session(theme, preset, onyx, path=COMPOSITION):
     with open(os.path.join(FOLDER, "OrnamentsData.lua"), "rb") as fh:
         fn = g.loadstring(fh.read(), b"@OrnamentsData.lua")
     (fn[0] if isinstance(fn, tuple) else fn)()
+    if above:
+        for item in g.DevilForever_OrnamentsData.themes[theme][preset].values():
+            if item.layer == "join":
+                item.layer = "above_surround"
     g.TEST_theme, g.TEST_preset, g.TEST_masque = theme, preset, onyx
     visible = GEOMETRY[preset]["visible"]
     if onyx:
@@ -1024,23 +1028,23 @@ def drawn_ornaments(lua):
     return drawn
 
 
-SIDE_PIECE_CASES = (("devil2", "uhd", "DevilForever_CompositionOrnaments"),  # above_surround joins
-                    ("alliance", "uhd", "DevilForever_CompositionOrnaments"),  # joins of a thicker surround
-                    ("horde", "uhd", "DevilForever_CompositionFrame"),  # joins on the composition frame
-                    ("devil2", "qhd", "DevilForever_CompositionOrnaments"))
+SIDE_PIECE_CASES = (("devil", "uhd", "DevilForever_CompositionOrnaments", True),
+                    ("alliance", "uhd", "DevilForever_CompositionOrnaments", False),
+                    ("horde", "uhd", "DevilForever_CompositionFrame", False),
+                    ("alliance", "qhd", "DevilForever_CompositionOrnaments", False))
 
 
 def side_pieces_problems(path=COMPOSITION):
     """[problem] of the side-piece cases with the Composition.lua at path (empty = all drawn)."""
     problems = []
-    for theme, preset, frame in SIDE_PIECE_CASES:
-        ideal = ornament_session(theme, preset, True, path)
+    for theme, preset, frame, above in SIDE_PIECE_CASES:
+        ideal = ornament_session(theme, preset, True, path, above=above)
         outer = ideal.globals().DevilForever_Composition.surroundPlan.groups[1].outer
         want = drawn_ornaments(ideal)
         for name in ("join_left.tga", "join_right.tga", "end_left.tga", "end_right.tga"):
             if name not in want:
                 problems.append("%s %s Onyx: %s not drawn" % (theme, preset, name))
-        lua = ornament_session(theme, preset, False, path)
+        lua = ornament_session(theme, preset, False, path, above=above)
         comp = lua.globals().DevilForever_Composition
         got = comp.surroundPlan.groups[1].outer
         if (got.x1, got.y1, got.x2, got.y2) != (outer.x1 - 3, outer.y1 - 3, outer.x2 + 3, outer.y2 + 3):
@@ -1078,6 +1082,102 @@ def side_pieces_drawn_without_onyx_moved_or_hidden_bars():
             entries = data and data[preset]
             listed = sorted(entries[i].file.rsplit("\\", 1)[1] for i in range(1, len(entries) + 1)) if entries else []
             eq(sorted(drawn_ornaments(lua)), listed, "%s %s fallback surround: every listed ornament drawn" % (theme, preset))
+
+@case
+def troll_whole_only_uses_all_three_real_piece_sets():
+    from pathlib import Path
+    from PIL import Image
+    import hashlib
+    for preset in PRESETS:
+        lua = session(registered=True)
+        load_data(lua)
+        apply(lua, "troll", preset)
+        whole_only(lua, "troll " + preset)
+        g = lua.globals()
+        eq(g.DevilForever_Composition.parts.shipped.troll, None, "troll has no old part registration")
+        eq(len(whole_textures(lua)), {"fhd": 16, "qhd": 6, "uhd": 12}[preset], "all troll pieces drawn")
+        entry = g.DevilForever_WholeFrames.troll[preset]
+        image = Image.new("RGBA", (int(entry.width), int(entry.bottom - entry.top)))
+        for piece in entry.pieces.values():
+            path = Path(FOLDER) / piece.file.replace("\\", "/")
+            image.paste(Image.open(path).convert("RGBA"), (int(piece.x), int(piece.y - entry.top)))
+        original = Path(REPO) / "Codex/results/theme-fidelity-35/troll" / preset / "hud.png"
+        eq(hashlib.sha256(image.tobytes()).digest(), hashlib.sha256(Image.open(original).convert("RGBA").tobytes()).digest(),
+           "drawn troll pieces reassemble to the accepted original")
+        first = entry.pieces[1]
+        g.TEST_known["Interface\\AddOns\\DevilForever_Appearance\\" + first.file] = None
+        apply(lua, "troll", preset)
+        eq(whole_textures(lua), [], "missing Whole piece leaves no partial old or new troll")
+        eq(visible_parts(lua), [], "missing Whole never falls back to old troll parts")
+
+
+@case
+def actual_core_cycle_clear_and_pet_edges_restore_without_residue():
+    import runpy
+    core = runpy.run_path(os.path.join(REPO, "Collection/tests/core/run.py"), run_name="theme_core_harness")
+    order = ["devil", "alliance", "horde", "human", "dwarf", "gnome", "nightelf", "orc", "tauren", "undead",
+             "skyborne", "skyborne-horde", "troll", "clear"]
+    for preset in PRESETS:
+        s = core["Session"](registry="generated", extra_files=(), globals_={"STANDARD_TEXT_FONT": "font", "UNIT_NAME_FONT": "font"}).boot(login=False)
+        lua, g = s.lua, s.g
+        g.REAL_CORE = s.core
+        lua.execute(STUBS.replace("%ROOT%", repr(ROOT_SCALE)).replace("%BAR%", repr(BAR_SCALE)))
+        lua.execute("REAL_CORE.Presets.GetActive=DevilForever_Core.Presets.GetActive; "
+                    "REAL_CORE.Edit.Get=DevilForever_Core.Edit.Get; REAL_CORE.Edit.GetEdits=DevilForever_Core.Edit.GetEdits; DevilForever_Core=REAL_CORE")
+        for name in PRESETS:
+            g.TEST_items[name] = lua.table_from({key: lua.table_from(item) for key, item in GEOMETRY[name]["items"].items()})
+        for path in SHIPPED:
+            g.TEST_known[path] = True
+        for name in ("Themes/devil.lua", "Themes/horde.lua", "Themes/alliance.lua", "Crests.lua", "OrnamentsData.lua", "WholeFrames.lua", "Composition.lua"):
+            lua.execute(open(os.path.join(FOLDER, name), "rb").read())
+        g.TEST_preset = preset
+        lua.execute("TEST_makeRoot(0); UIParent=TEST_root; DevilForever_Composition:Create(TEST_root); "
+                    "DevilForever_Appearance={GetPixelUnit=function() return 1 end}; "
+                    "DevilForever_Core.Theme:RegisterCallback('paint',function() DevilForever_Composition:Apply(TEST_root,TEST_frames) end); "
+                    "local create=CreateFrame; TEST_widgetEvents={}; function CreateFrame(...) local f=create(...); "
+                    "f.RegisterEvent=function(self,e) self.events=self.events or {}; self.events[e]=true end; "
+                    "f.SetScript=function(self,k,fn) self.scripts=self.scripts or {}; self.scripts[k]=fn end; "
+                    "TEST_widgetEvents[#TEST_widgetEvents+1]=f; return f end; "
+                    "TEST_petButton=CreateFrame('Button'); DominosFramepet={buttons={TEST_petButton}}")
+        skin = os.path.join(REPO, "Collection/AddOns/DevilForever_Skin_Dominos/Skin.lua")
+        lua.execute(open(skin, "rb").read())
+        s.fire("PLAYER_LOGIN")
+        lua.execute("for _,f in ipairs(TEST_widgetEvents) do if f.events and f.events.PLAYER_LOGIN then f.scripts.OnEvent(f,'PLAYER_LOGIN') end end")
+        same = lua.eval("function(a,b) return rawequal(a,b) end")
+        def assert_clear():
+            eq(whole_textures(lua), [], "clear has no Whole residue")
+            eq(visible_parts(lua), [], "clear has no parts or ring residue")
+            eq(drawn_ornaments(lua), {}, "clear has no ornament residue")
+            pet_checked = 0
+            for obj in g.TEST_objects.values():
+                if obj.kind == "texture" and same(obj.parent, g.TEST_petButton):
+                    pet_checked += 1
+                    eq(obj.shown, False, "clear hides the pet decoration")
+            eq(pet_checked > 0, True, "at least one actual pet-edge texture checked")
+            for key in g.DevilForever_Composition.covered.values():
+                frame = g.TEST_frames["appearance." + key]
+                eq(frame.fill.shown, False, "clear hides base panel fill " + key)
+                eq(frame.shown is not False, True, "functional anchor frame remains " + key)
+        for direction in (1, -1):
+            for i in range(1, len(order) + 1):
+                ok, _ = s.core.Theme.Cycle(s.core.Theme, direction)
+                eq(ok, True, "actual Core cycle succeeds")
+                active = order[(i * direction) % len(order)]
+                eq(s.core.Theme.GetSet(s.core.Theme)[0], active, "actual registered order")
+                eq(s.sv("DevilForever_CoreDB")["theme"]["active"], active, "selection persisted")
+                if active == "clear":
+                    assert_clear()
+                else:
+                    whole_only(lua, active + " after clear cycle")
+        s.core.Theme.SetActiveSet(s.core.Theme, "clear")
+        assert_clear()
+        s.combat(True)
+        s.core.Theme.SetActiveSet(s.core.Theme, "troll")
+        assert_clear()
+        s.combat(False)
+        whole_only(lua, "troll after deferred combat switch")
+        eq(s.errors(), [], "actual Core and skin callbacks have no Lua error")
+
 
 def preview(out):
     """One PNG per preset: placeholder parts pasted at the planned places (horde)."""

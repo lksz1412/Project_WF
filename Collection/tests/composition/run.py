@@ -229,18 +229,13 @@ def invalid_upper_geometry_retains_individual_shell():
 
 
 @case
-def devil_variant_paints_devil_surfaces_and_troll_is_retired():
-    eq(any("\\Themes\\troll\\" in p or p.endswith("\\Crests\\troll.tga") for p in SHIPPED), False,
-       "no troll file ships")
+def retired_devil2_has_no_family_or_shipped_art():
+    eq(any("\\Themes\\devil2\\" in p or p.endswith("\\Crests\\devil2.tga") for p in SHIPPED), False,
+       "retired art excluded from release")
     lua = session()
     for preset in PRESETS:
-        requested, active, shown = apply(lua, "devil2", preset)
-        eq(requested, [surface("devil", preset, "top")] * 9 + [surface("devil", preset, "deck")],
-           "devil2 %s: the devil surfaces" % preset)
-        eq((active, shown), (True, True), "devil2 %s composition shown" % preset)
-        center = lua.globals().DevilForever_Composition.topPieces[5].coords
-        eq(center[1], 0.5, "devil2 %s: aux-free devil slicing" % preset)
-    eq(apply(lua, "troll", "fhd"), ([], False, False), "troll has no family: individual shell, nothing loaded")
+        eq(apply(lua, "devil2", preset), ([], False, False), "retired theme draws no prepared surfaces")
+        eq(apply(lua, "troll", preset), ([], False, False), "whole-only troll never uses old prepared surfaces")
 
 
 def main():

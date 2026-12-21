@@ -82,14 +82,14 @@ local THEME_EXTENSIONS = {
 
 local PARTS_SHIPPED = {}
 local PART_THEMES = {"devil", "alliance", "horde", "human", "dwarf", "gnome", "nightelf", "orc",
-  "tauren", "undead", "skyborne", "skyborne-horde", "devil2"}
+  "tauren", "undead", "skyborne", "skyborne-horde"}
 for _, theme in ipairs(PART_THEMES) do
   PARTS_SHIPPED[theme] = {}
   local extension = THEME_EXTENSIONS[theme]
   for preset in pairs(PART_SIZES) do
     local names = {}
     for _, name in ipairs(REQUIRED_PARTS) do names[#names + 1] = name end
-    if theme ~= "devil" and theme ~= "devil2" then names[#names + 1] = "deck_crest" end
+    if theme ~= "devil" then names[#names + 1] = "deck_crest" end
     for _, name in ipairs(extension and extension.parts or {}) do names[#names + 1] = name end
     PARTS_SHIPPED[theme][preset] = names
   end
@@ -474,6 +474,15 @@ end
 
 function Composition:GetPartsPlan()
   local preset, active = Core.Presets:GetActive(), Core.Theme:GetSet()
+  local crest = DevilForever_ChatCrests and DevilForever_ChatCrests[active]
+  if crest and crest.wholeOnly then
+    local bounds = readBounds()
+    if not bounds or bounds.preset ~= preset then return end
+    local whole = wholePlacements(active, preset, bounds, {}, {})
+    if not whole then return end
+    return {theme = active, preset = preset, placements = whole, joints = {}, bounds = bounds,
+      ornaments = {}, whole = true}
+  end
   local listed = PARTS_SHIPPED[active] and PARTS_SHIPPED[active][preset]
   if type(listed) ~= "table" then return end
   local shipped = {}
@@ -860,6 +869,18 @@ end
 
 function Composition:Apply(root, frames)
   if InCombatLockdown() then return end
+  local active = Core.Theme:GetSet()
+  local crest = DevilForever_ChatCrests and DevilForever_ChatCrests[active]
+  if crest and crest.hidden then
+    hideParts(self)
+    hideTextures(self.topPieces)
+    self.deck:Hide()
+    if self.crest then self.crest:Hide() end
+    self.frame:Hide()
+    self.active, self.reviewed = false, false
+    hideCovered(frames)
+    return
+  end
   local parts = self:GetPartsPlan()
   if parts and paintParts(self, root, frames, parts) then return end
   if self.partsShown then hideParts(self) end

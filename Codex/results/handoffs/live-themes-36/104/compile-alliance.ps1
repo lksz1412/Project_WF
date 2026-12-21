@@ -16,18 +16,18 @@ public static class AllianceFrame {
   int start=bar[3],stripe=preset=="uhd"?10:preset=="qhd"?7:6,sourceTop=bar[1]-stripe;
   int barStripe=start+(preset=="uhd"?3:1),barGold=barStripe+2,gold=top-3-(preset=="uhd"?1:0);
   int postOuter=preset=="uhd"?417:preset=="qhd"?218:47,goldOuter=bar[0]-stripe,postGold=goldOuter+2;
-  int span=bar[2]-bar[0],grainRows=Math.Max(3,stripe-3),grainTop=sourceTop-grainRows;
-  double[,] average=new double[grainRows,3],spread=new double[grainRows,3];
-  for(int row=0;row<grainRows;row++)for(int c=0;c<3;c++){
-   double sum=0,square=0;for(int x=bar[0]+20;x<bar[2]-20;x++){double v=s[((grainTop+row)*w+x)*4+c];sum+=v;square+=v*v;}
-   int n=span-40;average[row,c]=sum/n;spread[row,c]=Math.Sqrt(Math.Max(.01,square/n-average[row,c]*average[row,c]));
-  }
+  int span=bar[2]-bar[0],footFirst=preset=="uhd"?508:preset=="qhd"?368:316,footLast=preset=="uhd"?533:preset=="qhd"?389:335;
+  int offset=(int)Math.Floor((footLast-footFirst+1-(top-start))/2.0);
   var metal=(byte[])s.Clone();int fadeStart=start-2*border;
-  // The rail and both full-width post ends share the same original silver grain and light field.
+  // The accepted silver surface keeps its original x/y grain, with one broad reflection across the rail.
   for(int y=fadeStart;y<top;y++)for(int x=0;x<w;x++){
-   int row=((y-start)%grainRows+grainRows)%grainRows,sx=bar[0]+(x%span),i=(y*w+x)*4;
-   double t=Math.Max(0,Math.Min(1,(y-start)/(double)(top-start-1)));t=t*t*(3-2*t);
-   for(int c=0;c<3;c++){double grain=(s[((grainTop+row)*w+sx)*4+c]-average[row,c])/spread[row,c];metal[i+c]=(byte)Math.Round(Math.Max(0,Math.Min(255,53+25*t+3.5*grain)));}metal[i+3]=255;
+   int sy=footFirst+offset+y-start;
+   if(sy<footFirst)sy=footFirst+(footFirst-sy);
+   if(sy>footLast)sy=footLast-(sy-footLast);
+   sy=Math.Max(footFirst,Math.Min(footLast,sy));
+   int i=(y*w+x)*4,source=(sy*w+x)*4;
+   double t=Math.Max(0,Math.Min(1,(y-start)/(double)(top-start-1))),light=.9+.65*Math.Pow(Math.Sin(Math.PI*t),2);
+   for(int c=0;c<3;c++)metal[i+c]=(byte)Math.Round(Math.Max(0,Math.Min(255,s[source+c]*light)));metal[i+3]=255;
   }
   for(int y=start;y<top;y++)for(int x=0;x<w;x++){int i=(y*w+x)*4;if(mask[i+3]==0)Copy(a,i,metal,i);}
   for(int side=0;side<2;side++)for(int y=fadeStart;y<start;y++)for(int x=postOuter;x<goldOuter;x++){
@@ -45,6 +45,7 @@ public static class AllianceFrame {
    int xx=Math.Min(x,w-1-x),sx=bar[0]+((x-bar[0])%span+span)%span,sy=sourceTop+3+barGold-y;
    bool vertical=xx<bar[0]&&xx-goldOuter<=barEnd-y;
    if(preset=="fhd")sy=Math.Min(bar[1]-1,sy);
+   if(preset=="fhd"&&vertical&&xx<postGold){Copy(a,i,metal,i);continue;}
    int source=vertical?((postMid+y-start)*w+(x<w/2?xx:w-1-xx))*4:(sy*w+sx)*4;
    Copy(a,i,s,source);a[i+3]=255;
    if(!vertical&&y>=barGold+2){double mix=y==barGold+2?.25:.7;for(int c=0;c<3;c++)a[i+c]=(byte)Math.Round(a[i+c]*(1-mix)+metal[i+c]*mix);}
@@ -65,7 +66,7 @@ public static class AllianceFrame {
   using(var result=new Bitmap(output))using(var crop=result.Clone(new Rectangle(0,Math.Max(0,start-12),Math.Min(w,edge+100),top-start+border*3+12),PixelFormat.Format32bppArgb)){
    using(var enlarged=new Bitmap(crop.Width*3,crop.Height*3))using(var g=Graphics.FromImage(enlarged)){g.InterpolationMode=System.Drawing.Drawing2D.InterpolationMode.NearestNeighbor;g.PixelOffsetMode=System.Drawing.Drawing2D.PixelOffsetMode.Half;g.DrawImage(crop,new Rectangle(0,0,enlarged.Width,enlarged.Height));enlarged.Save(Path.Combine(Path.GetDirectoryName(output),"edge.png"));}}
   Console.WriteLine("PASS "+preset+" changed="+changed+" protectedDiff="+protectedDiff+" openingAlphaPixels="+holes+" artDiff="+artDiff+" railAlphaHoles="+railHoles+" cornerAlphaErrors="+cornerAlpha+" barGoldY="+barGold+" chatGoldY="+gold+" postGoldX="+postGold+" PNGroundtrip=0");
-  foreach(int yy in new[]{barGold,barGold+1,gold,gold+1,barEnd+1,barEnd+2})Statistics(a,w,bar[0]+20,bar[2]-20,yy,preset);
+  foreach(int yy in new[]{barGold,barGold+1,gold,gold+1,barEnd+1,barEnd+2,start+(top-start)/2})Statistics(a,w,bar[0]+20,bar[2]-20,yy,preset);
   foreach(int xx in new[]{postOuter+4,postOuter+5}){int j=((start-1)*w+xx)*4,k=(start*w+xx)*4;Console.WriteLine("POST "+preset+" x="+xx+" Rprevious="+a[j+2]+" Rrail="+a[k+2]);}
  }}
  public static void Statistics(byte[] a,int w,int left,int right,int y,string preset){string text="MATERIAL "+preset+" y="+y;for(int c=2;c>=0;c--){double sum=0,square=0;for(int x=left;x<right;x++){double v=a[(y*w+x)*4+c];sum+=v;square+=v*v;}int n=right-left;double mean=sum/n; text+=" "+(c==2?"R":c==1?"G":"B")+"mean="+mean.ToString("F2")+" sd="+Math.Sqrt(Math.Max(0,square/n-mean*mean)).ToString("F2");}Console.WriteLine(text);}

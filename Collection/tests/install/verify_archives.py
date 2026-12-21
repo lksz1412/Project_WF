@@ -63,8 +63,8 @@ def verify_theme_assets(archive):
 
 RACE_SURFACES = ("human", "dwarf", "gnome", "nightelf", "orc", "tauren", "undead", "skyborne", "skyborne-horde")
 # devil variants: no crest texture, the devil surfaces and pet edge
-DEVIL_VARIANTS = ("devil2",)
-RETIRED_THEMES = ("troll",)
+DEVIL_VARIANTS = ()
+RETIRED_THEMES = ("devil2",)
 
 
 SOURCE_ADDONS = Path(__file__).resolve().parents[2] / "AddOns"
@@ -79,12 +79,15 @@ def verify_composition_assets(archive, races, reviewed_chat=False, reviewed_only
     crests = runtime.globals().DevilForever_ChatCrests
     expected = {"horde": "horde", "alliance": "alliance", "human": "alliance", "dwarf": "alliance",
                 "gnome": "alliance", "nightelf": "alliance", "orc": "horde", "tauren": "horde",
-                "undead": "horde", "skyborne": "alliance", "skyborne-horde": "horde", "devil2": "devil"}
+                "undead": "horde", "skyborne": "alliance", "skyborne-horde": "horde", "troll": "horde", "clear": "devil"}
     assert set(crests.keys()) == set(expected) and crests["devil"] is None
     assert crests["skyborne"].texture == crests["skyborne-horde"].texture
     unique_paths = set()
     for id, crest in crests.items():
         assert crest.family == expected[id]
+        if id == "clear":
+            assert crest.hidden and crest.texture is None and crest.petEdge is None
+            continue
         if id in DEVIL_VARIANTS:
             assert crest.texture is None
             assert crest.composition.replace("\\", "/") == root + "Themes/devil/Composition/"
@@ -99,7 +102,7 @@ def verify_composition_assets(archive, races, reviewed_chat=False, reviewed_only
         unique_paths.add(path)
         with Image.open(BytesIO(archive.read(path))) as image:
             assert image.format == "TGA" and image.width > 0 and image.height > 0
-    assert len(unique_paths) == 10
+    assert len(unique_paths) == 11
     variants = ("devil", "horde", "alliance", *races)
     paths = set(archive.namelist())
     actual = {name.removeprefix(root + "Themes/").split("/")[0] for name in paths
@@ -161,7 +164,21 @@ def verify_composition_assets(archive, races, reviewed_chat=False, reviewed_only
     assert count == 6 * len(variants)
     if reviewed_chat:
         assert {path for path in paths if path.endswith("_deck_reviewed.tga")} == reviewed_paths
-        assert len(reviewed_paths) == 3 * (len(expected) - len(DEVIL_VARIANTS))
+        assert len(reviewed_paths) == 3 * (len(variants) - 1)
+    runtime.execute(archive.read(root + "WholeFrames.lua").decode("utf-8-sig"))
+    whole = runtime.globals().DevilForever_WholeFrames
+    assert whole.devil2 is None and whole.clear is None and crests.troll.wholeOnly
+    pieces = 0
+    for preset in ("fhd", "qhd", "uhd"):
+        entry = whole.troll[preset]
+        assert entry.count == entry.signature == 0
+        for piece in entry.pieces.values():
+            path = root + piece.file.replace("\\", "/")
+            with Image.open(BytesIO(archive.read(path))) as image:
+                assert image.format == "TGA" and image.size == (piece.canvas[1], piece.canvas[2])
+            pieces += 1
+    assert pieces == 34
+    assert all("/Whole/" in path for path in paths if path.startswith(root + "Themes/troll/"))
     return count, len(list(crests.keys()))
 
 
@@ -204,7 +221,7 @@ def verify(path, variant, races, version, reviewed_chat):
                 assert "Interface/AddOns/DevilForever_Appearance/Themes/%s/Parts/%s/deck_fill.tga" % (theme, preset) in names
                 assert "Interface/AddOns/DevilForever_Skin_StatusStrip/Media/ThemeSwitcher/%s/name_%s.tga" % (preset, theme) in names
         assert verify_composition_assets(archive, races, reviewed_chat,
-                                         version_at_least(version, (0, 1, 5))) == (6 * (3 + len(races)), 12)
+                                         version_at_least(version, (0, 1, 5))) == (6 * (3 + len(races)), 13)
         dev_only = {"Interface/AddOns/DevilForever_Skin_Nameplates/SessionProbe.lua",
                     "Interface/AddOns/DevilForever_Skin_Nameplates/Probe.lua",
                     "Interface/AddOns/!DevilForever_Core/registry_extra.json"}

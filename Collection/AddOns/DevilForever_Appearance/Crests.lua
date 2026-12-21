@@ -13,6 +13,6 @@ DevilForever_ChatCrests = {
   undead = {family = "horde", texture = media .. "undead.tga", composition = themes .. "undead\\Composition\\", petEdge = themes .. "undead\\PetEdge.tga"},
   skyborne = {family = "alliance", texture = media .. "skyborne.tga", composition = themes .. "skyborne\\Composition\\", petEdge = themes .. "skyborne\\PetEdge.tga"},
   ["skyborne-horde"] = {family = "horde", texture = media .. "skyborne.tga", composition = themes .. "skyborne-horde\\Composition\\", petEdge = themes .. "skyborne-horde\\PetEdge.tga"},
-  -- devil variant: no crest; the devil surfaces and pet edge.
-  devil2 = {family = "devil", composition = themes .. "devil\\Composition\\", petEdge = themes .. "devil\\PetEdge.tga"},
+  troll = {family = "horde", texture = media .. "troll.tga", wholeOnly = true},
+  clear = {family = "devil", hidden = true},
 }

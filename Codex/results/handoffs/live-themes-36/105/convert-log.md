@@ -1,0 +1,12 @@
+# 트롤 포맷 변환
+- 발주와 제공 AGENTS 재독. 다음 입력 전문 재독 범위:
+- D:\Projects\Project_WF\_local_only\hud35\Codex\results\handoffs\live-themes-36\105\convert-brief.md:1-2
+- D:\Projects\Project_WF\_local_only\hud35\Codex\results\REQUEST_LEDGER_phase36.1.md:1-14
+- D:\Projects\Project_WF\_local_only\hud35\Codex\plans\2026-12-21-live-themes-plan.md:1-137
+- D:\Projects\Project_WF\_local_only\hud35\Codex\plans\2026-12-21-live-themes-phase36.1-세부계획.md:1-6
+- D:\Projects\Project_WF\_local_only\hud35\Codex\results\handoffs\live-themes-36\TRIAGE_phase36.1.md:1-4
+- C:\Users\lksz1\.agents\skills\skill_LKS_original_communication-decisions\references\policies\feedback_flow_interruption.md:1-66
+- C:\Users\lksz1\.agents\skills\skill_LKS_original_file-reading\references\policies\feedback_full_file_read_required.md:1-57
+- WholeFrames.lua devil 배치 데이터 추출. PowerShell System.Drawing Format32bppArgb LockBits/Marshal.Copy로 기존 TGA 유효영역에 BGRA 행 복사 1회. 헤더·방향·나머지 바이트 유지.
+- 출력 troll-data/Whole 34개. Python Pillow 읽기·재조립 자체검증 1회, 세 규격 RGBA 차이 0. 헤더·길이·푸터 동일.
+- 게임 접근·제품 코드 변경·삭제·commit 없음.

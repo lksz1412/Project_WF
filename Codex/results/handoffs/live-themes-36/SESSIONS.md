@@ -12,3 +12,7 @@ R64 포맷 변환 /root/convert36 bada-a3-helper low 설정. 그림 원천 불�
 R75 /root/build36 동일 작업 중간 결과에 대한 추가 대조 104/material-check.md를 같은 담당에게 전달했다.
 104 R75 A 종료. B /root/verify36 재개, material-review.md. 실제 사용량·강도·모델·마지막 context·compaction 미관측.
 104 검수 B 종료. 대조 범위와 결과는 104/audit_log.md. 같은 A와 B는 다음 단계 대기.
+105 같은 A /root/build36 재개. 105/brief.md. 실제 모델·강도·사용량·context·compaction 미관측. 2026-12-21T20:40:18.2168450+09:00
+105 같은 A /root/build36의 범위에 R76 은색 질감 복원 포함. 금테·직각·보호영역 유지. 105/silver-brief.md.
+105 A 종료. 동일 B /root/verify36 재개, 105/review-brief.md. 실제 모델·강도·사용량·context·compaction 미관측. 2026-12-21T20:56:43.8334095+09:00
+105 A와 B 종료. 105/work_log 및 audit_log 범위. 2026-12-21T21:03:48.7396370+09:00

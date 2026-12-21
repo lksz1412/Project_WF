@@ -54,26 +54,6 @@ DevilForever_OrnamentsData = {
         {anchor = "end_right", file = "Themes\\devil\\Ornaments\\uhd\\join_right.tga", width = 113, height = 108, canvas = {128, 128}, offset = {-433, -108}, layer = "join"},
       },
     },
-    ["devil2"] = {
-      fhd = {
-        {anchor = "end_left", file = "Themes\\devil2\\Ornaments\\fhd\\end_left.tga", width = 71, height = 95, canvas = {128, 128}, offset = {0, -95}},
-        {anchor = "end_right", file = "Themes\\devil2\\Ornaments\\fhd\\end_right.tga", width = 257, height = 64, canvas = {512, 64}, offset = {-257, -64}, layer = "below_surround_and_buttons"},
-        {anchor = "end_left", file = "Themes\\devil2\\Ornaments\\fhd\\join_left.tga", width = 6, height = 6, canvas = {8, 8}, offset = {55, -10}, layer = "above_surround"},
-        {anchor = "end_right", file = "Themes\\devil2\\Ornaments\\fhd\\join_right.tga", width = 6, height = 6, canvas = {8, 8}, offset = {-61, -10}, layer = "above_surround"},
-      },
-      qhd = {
-        {anchor = "end_left", file = "Themes\\devil2\\Ornaments\\qhd\\end_left.tga", width = 214, height = 112, canvas = {256, 128}, offset = {0, -112}},
-        {anchor = "end_right", file = "Themes\\devil2\\Ornaments\\qhd\\end_right.tga", width = 379, height = 76, canvas = {512, 128}, offset = {-379, -76}, layer = "below_surround_and_buttons"},
-        {anchor = "end_left", file = "Themes\\devil2\\Ornaments\\qhd\\join_left.tga", width = 34, height = 112, canvas = {64, 128}, offset = {214, -112}, layer = "above_surround"},
-        {anchor = "end_right", file = "Themes\\devil2\\Ornaments\\qhd\\join_right.tga", width = 8, height = 8, canvas = {8, 8}, offset = {-237, -12}, layer = "above_surround"},
-      },
-      uhd = {
-        {anchor = "end_left", file = "Themes\\devil2\\Ornaments\\uhd\\end_left.tga", width = 320, height = 160, canvas = {512, 256}, offset = {0, -160}},
-        {anchor = "end_right", file = "Themes\\devil2\\Ornaments\\uhd\\end_right.tga", width = 717, height = 127, canvas = {1024, 128}, offset = {-717, -127}, layer = "below_surround_and_buttons"},
-        {anchor = "end_left", file = "Themes\\devil2\\Ornaments\\uhd\\join_left.tga", width = 140, height = 160, canvas = {256, 256}, offset = {320, -160}, layer = "above_surround"},
-        {anchor = "end_right", file = "Themes\\devil2\\Ornaments\\uhd\\join_right.tga", width = 12, height = 12, canvas = {16, 16}, offset = {-445, -16}, layer = "above_surround"},
-      },
-    },
     ["dwarf"] = {
       fhd = {
         {anchor = "end_left", file = "Themes\\dwarf\\Ornaments\\fhd\\end_left.tga", width = 73, height = 124, canvas = {128, 128}, offset = {0, -124}},

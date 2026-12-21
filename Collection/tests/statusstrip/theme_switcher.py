@@ -9,7 +9,7 @@ ROOT=Path(__file__).resolve().parents[3]
 A=ROOT/'Collection/AddOns'
 C=runpy.run_path(str(ROOT/'Collection/tests/core/run.py'),run_name='core_harness')
 S=runpy.run_path(str(ROOT/'Collection/tests/statusstrip/run.py'),run_name='strip_harness')
-ORDER=['devil','alliance','horde','human','dwarf','gnome','nightelf','orc','tauren','undead','skyborne','skyborne-horde','devil2']
+ORDER=['devil','alliance','horde','human','dwarf','gnome','nightelf','orc','tauren','undead','skyborne','skyborne-horde','troll','clear']
 import sys
 sys.path.insert(0,str(ROOT/'Collection/tools'))
 import build
@@ -170,7 +170,7 @@ for w,h,font in [(1920,1080,16),(2560,1440,18),(3840,2160,22),(3862,2160,22)]:
     assert not s.errors(),s.errors()
     saved={'DevilForever_CoreDB':s.sv('DevilForever_CoreDB')}
     again=session(w,h,font,saved=saved);assert items(again.g.DevilForever_StatusStripThemes)[1].text=='얼라'
-    print('PASS',w,h,'13 choices bidirectional wrap/fixed bounds/AnimationGroup rapid last name/slash/combat/saved restore/stats and ticker unchanged')
+    print('PASS',w,h,'14 choices bidirectional wrap/fixed bounds/AnimationGroup rapid last name/slash/combat/saved restore/stats and ticker unchanged')
 
 s=session(1920,1080,16,locale='enUS',registered=['devil','horde'])
 _,text,left,right=items(s.g.DevilForever_StatusStripThemes)
@@ -206,7 +206,7 @@ SOURCE=(SKIN/'ThemeSwitcher.lua').read_bytes()
 LUA_TEXT=SOURCE.decode('utf-8')
 ART={'fhd':((256,32),(192,22),(32,32),22,16,(1920,1080)),'qhd':((256,32),(216,24),(32,32),24,18,(2560,1440)),
      'uhd':((512,32),(264,28),(32,32),28,22,(3840,2160))}
-FILES=['name_'+t for t in ORDER]+['arrow_%s_%s'%(side,state) for side in ('prev','next')
+FILES=['name_'+t for t in ORDER if t!='clear']+['arrow_%s_%s'%(side,state) for side in ('prev','next')
                                    for state in ('normal','hover','pushed','disabled')]
 
 def tga(path):
@@ -277,7 +277,10 @@ for preset,(name_canvas,name_area,arrow_canvas,bar,font,screen) in ART.items():
     assert left.alpha==right.alpha==1
     for theme in ORDER[1:]+ORDER[:1]:
         click(right)
-        assert image.texture==path(preset,'name_'+theme) and image.shown and not text.shown
+        if theme=='clear':
+            assert text.text=='Clear' and text.shown and not image.shown
+        else:
+            assert image.texture==path(preset,'name_'+theme) and image.shown and not text.shown
         assert text.animation.playing and image.animation.playing
         assert text.animation.translation.x==image.animation.translation.x==-8
         assert text.points[1][4]==image.points[1][4]==8
@@ -294,7 +297,7 @@ for preset,(name_canvas,name_area,arrow_canvas,bar,font,screen) in ART.items():
     ok,_=edit.Set(edit,'statusstrip.bar','font',s.table({'path':'font','size':font+1}));assert ok
     assert text.shown and not image.shown and arrows_are_text(left) and arrows_are_text(right)
     ok,_=edit.Set(edit,'statusstrip.bar','font',s.table({'path':'font','size':font}));assert ok
-    assert image.shown and arrows_are_images(left,preset,'prev')
+    assert text.shown and not image.shown and text.text=='Clear' and arrows_are_images(left,preset,'prev')
     ok,_=edit.Set(edit,'statusstrip.bar','size',s.table({'width':screen[0],'height':bar+2}));assert ok
     assert text.shown and not image.shown and arrows_are_text(right)
     assert not s.errors(),s.errors()

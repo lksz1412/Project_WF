@@ -24,7 +24,7 @@ Theme.BASE_SET = "devil"
 Theme.version = 0
 -- Built-in sets no longer offered (the release leaves their files out): a saved one is replaced by
 -- the base set at login, saved once and logged once.
-Theme.RETIRED = {troll = true}
+Theme.RETIRED = {devil2 = true}
 
 local LABEL_INDEX = GetLocale and GetLocale() == "koKR" and 2 or 3
 local CHOICES = {
@@ -33,7 +33,7 @@ local CHOICES = {
   {"nightelf", "나이트 엘프", "Night Elf"}, {"orc", "오크", "Orc"}, {"tauren", "타우렌", "Tauren"},
   {"undead", "언데드", "Undead"},
   {"skyborne", "스카이본(얼라)", "Skyborne (Alliance)"}, {"skyborne-horde", "스카이본(호드)", "Skyborne (Horde)"},
-  {"devil2", "데빌2", "Devil 2"},
+  {"troll", "트롤", "Troll"}, {"clear", "투명", "Clear"},
 }
 
 -- Token names of the base set. Kinds: color = {r, g, b, a} (0..1),
