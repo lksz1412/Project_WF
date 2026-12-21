@@ -18,3 +18,6 @@ Phase 35.1 계획 | /root/fidelity_review | 검토 종료 | iter_1/audit_log.md 
 35.3 /root/deliver35 Step102 렌더 재개.
 35.3 /root/deliver35 102 종료. /root/final_check bada-b-auditor high 설정 검수 시작. 실제 모델·context·compaction·usage 미관측.
 102 독립 검토 종료. 실제 모델·사용량 미관측. 102/audit_log.md
+35.3-rev | /root/mobile103 | bada-a2-coder high 설정 | 모바일 보기 | 실행 중 | 실제 모델·강도·usage·compaction 미관측
+35.3-rev | /root/mobile103 완료. /root/check103 bada-b-auditor high 설정 | 시각·코드 확인 중. 실제 모델·강도·usage·compaction 미관측
+103 독립 검토 종료. 실제 모델·사용량 미관측. 103/audit_log.md

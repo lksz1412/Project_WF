@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>테마 보정 비교 · DEVIL FOREVER</title>
+<style>
+__WEBTOKENS__
+*{box-sizing:border-box}
+body{letter-spacing:var(--ls)}
+main,header,footer{max-width:var(--page-max);margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:var(--s-3);padding:var(--s-4) 0}
+.brand{font-size:var(--fs-body-xs);font-weight:700;color:var(--n-8)}
+h1{font-size:var(--fs-h-s);margin:0;font-weight:700}
+h2{font-size:var(--fs-h-s);margin:0}
+p,figure{margin:0}
+button,select,input{font:inherit;letter-spacing:inherit}
+button,select{min-height:44px;border:1px solid var(--n-7);border-radius:var(--r-m);background:var(--n-0);color:var(--n-10);padding:var(--s-2) var(--s-3)}
+button{cursor:pointer;min-width:44px}
+button:hover,select:hover{background:var(--n-2)}
+button[aria-pressed="true"],button[aria-selected="true"]{border:2px solid var(--accent);font-weight:700;background:var(--n-0)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+select{max-width:100%;width:100%}
+label,.small{font-size:var(--fs-body-s);color:var(--n-8)}
+.row{display:flex;gap:var(--s-2);align-items:center;flex-wrap:wrap}
+.topline{display:flex;justify-content:space-between;gap:var(--s-3);align-items:start;margin-bottom:var(--s-3)}
+.edition{font-size:var(--fs-body-xs);color:var(--n-8)}
+.selectors{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s-3);margin-bottom:var(--s-2)}
+.selectors label{display:grid;gap:var(--s-1)}
+.stepper{position:sticky;top:0;z-index:2;background:var(--n-0);display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:var(--s-2);padding:var(--s-2) 0;border-bottom:1px solid var(--n-5)}
+.stepper button{font-weight:700}
+#step-count{text-align:center;font-size:var(--fs-body-s);font-variant-numeric:tabular-nums}
+.status{display:flex;gap:var(--s-2);align-items:center;flex-wrap:wrap;padding:var(--s-3) 0 var(--s-2)}
+#badge{font-size:var(--fs-body-xs);border:1px solid var(--n-7);border-radius:var(--r-s);padding:var(--s-1) var(--s-2)}
+#selection-name{font-weight:700}
+#change-note{font-size:var(--fs-body-s);color:var(--n-8);max-width:40em;margin-bottom:var(--s-3)}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s-1)}
+.tabs button{padding:var(--s-2) var(--s-1);font-size:var(--fs-body-s)}
+.tools{display:flex;gap:var(--s-2);flex-wrap:wrap;justify-content:space-between;align-items:center;margin:var(--s-2) 0}
+.tools button,.tools select{font-size:var(--fs-body-s)}
+.tools select{width:auto}
+.compare{display:grid;gap:var(--s-3)}
+.compare figure{min-width:0}
+figcaption{display:flex;align-items:center;gap:var(--s-2);font-size:var(--fs-body-xs);padding:var(--s-1) 0;color:var(--n-8)}
+figcaption strong{color:var(--n-10);font-size:var(--fs-body-s)}
+.pan{overflow:auto;max-width:100%;border:1px solid var(--n-7);border-radius:var(--r-m);background:var(--n-2);overscroll-behavior-x:contain;scrollbar-width:thin}
+.pan canvas{display:block;margin:auto;max-width:none}
+#toggle-frame{display:block;width:100%;padding:0;text-align:left;background:var(--n-0);border:0}
+#toggle-frame .pan{pointer-events:none}
+#toggle-frame:focus-visible{outline-offset:4px}
+#single-pan{pointer-events:auto!important}
+.hint{font-size:var(--fs-body-xs);color:var(--n-8);margin-top:var(--s-2);max-width:40em}
+.context{margin-top:var(--s-5)}
+.context img{display:block;width:100%;height:auto;border-radius:var(--r-m);margin-top:var(--s-2)}
+details{margin-top:var(--s-4)}
+summary{cursor:pointer;min-height:44px;padding:var(--s-2) 0;font-size:var(--fs-body-s);font-weight:700}
+.context .pan img{max-width:none;margin:0;border-radius:0}
+#chat-image{width:auto;height:auto}
+footer{padding:var(--s-5) 0 var(--s-6);font-size:var(--fs-body-xs);color:var(--n-8)}
+.skip{position:absolute;left:16px;top:-200px;background:var(--n-0);color:var(--accent);padding:var(--s-3);z-index:3}
+.skip:focus{top:8px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+header select{width:100px;font-size:var(--fs-body-s)}
+.selectors select{font-size:var(--fs-body-s);padding:var(--s-2)}
+.tabs{margin-bottom:var(--s-2)}
+[hidden]{display:none!important}
+@media(min-width:768px){.compare{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s-4)}.selectors{max-width:640px}.topline{align-items:center}.tabs{max-width:640px}}
+@media(max-width:359px){.stepper button{padding:var(--s-2)}header{align-items:start}.brand{max-width:100px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#comparison">비교 그림으로 이동</a>
+<header><h1>테마 보정 비교</h1><label><span class="sr-only">화면 테마</span><select id="appearance" aria-label="화면 테마"><option value="system">시스템</option><option value="dark">다크</option><option value="light">라이트</option></select></label></header>
+<main>
+
+<noscript>__FALLBACK__</noscript>
+<div id="viewer" hidden>
+<div class="selectors">
+<label for="theme"><span class="sr-only">테마</span><select id="theme"></select></label>
+<label for="resolution"><span class="sr-only">해상도</span><select id="resolution"><option value="fhd">1920×1080</option><option value="qhd">2560×1440</option><option value="uhd" selected>3840×2160</option></select></label>
+</div>
+<nav class="stepper" aria-label="실제 변경 8쌍 순서대로 보기"><button id="previous" type="button" aria-label="이전 변경">← 이전</button><span id="step-count" aria-live="polite"></span><button id="next" type="button" aria-label="다음 변경">다음 →</button></nav>
+<div class="tabs" role="tablist" aria-label="비교 부위">
+<button type="button" role="tab" id="tab-left" data-region="left" aria-selected="true" aria-controls="comparison">왼쪽</button>
+<button type="button" role="tab" id="tab-right" data-region="right" aria-selected="false" aria-controls="comparison" tabindex="-1">오른쪽</button>
+<button type="button" role="tab" id="tab-strip" data-region="strip" aria-selected="false" aria-controls="comparison" tabindex="-1">상태띠</button>
+<button type="button" role="tab" id="tab-full" data-region="full" aria-selected="false" aria-controls="comparison" tabindex="-1">전체</button>
+</div>
+<section id="comparison" role="tabpanel" aria-labelledby="tab-left" tabindex="0">
+<div class="compare" id="pair-view">
+<figure id="before-figure"><figcaption><strong>보정 전</strong></figcaption><div class="pan" id="before-pan" tabindex="0" role="region" aria-label="보정 전 그림 좌우 이동"><canvas id="before-canvas" role="img" aria-label="보정 전"></canvas></div></figure>
+<figure><figcaption><strong id="after-label">보정 후</strong><span id="after-caption"></span></figcaption><div class="pan" id="after-pan" tabindex="0" role="region" aria-label="현재 그림 좌우 이동"><canvas id="after-canvas" role="img" aria-label="보정 후"></canvas></div></figure>
+</div>
+<div id="single-view" hidden><button id="toggle-frame" type="button" aria-label="보정 전후 같은 위치에서 전환"><span id="single-label" class="small">보정 후</span></button><div class="pan" id="single-pan" tabindex="0" role="region" aria-label="전후 전환 그림 좌우 이동"><canvas id="single-canvas" role="img" aria-label="현재 그림"></canvas></div><button id="toggle-version" type="button">보정 전 보기</button></div>
+</section>
+<div class="status" aria-live="polite"><span id="selection-name" class="sr-only"></span><span id="badge"></span></div>
+<p id="change-note"></p>
+<div class="tools">
+<div class="row" role="group" aria-label="비교 방식"><button id="paired" type="button" aria-pressed="true">나란히 비교</button><button id="swap" type="button" aria-pressed="false">터치 전환</button></div>
+<label>확대 <select id="zoom" aria-label="그림 확대 배율"><option value="fit">화면 맞춤</option><option value="1" selected>원배율</option><option value="1.5">1.5배</option><option value="2">2배</option><option value="3">3배</option></select></label>
+</div>
+<div class="row" id="alliance-focus" hidden><button type="button" id="focus-edge" aria-pressed="false">안쪽 접점 확대</button><span class="small">작은 틈 확인</span></div>
+<p class="hint" id="crop-hint">같은 위치 · 같은 배율. 그림을 옆으로 밀어 살펴보세요.</p>
+<section class="context" aria-labelledby="context-heading"><h2 id="context-heading">하단 전체 배치</h2><img id="context-image" alt="선택한 테마의 하단 전체 배치" decoding="async"><p class="hint">전체 탭에서 원배율로 확대할 수 있습니다.</p>
+<details id="meter-details"><summary>미터기를 올린 배치</summary><img id="meter-image" alt="선택한 테마에 미터기를 올린 배치 예시" decoding="async"><p class="hint">4K에서는 오른쪽 장식을 덮습니다. 1080·1440에서는 버튼 위로 배치했습니다.</p></details>
+<details id="chat-details"><summary>밝은 배경의 채팅 글자</summary><div class="pan" tabindex="0" role="region" aria-label="채팅 윤곽선 예시 좌우 이동"><img id="chat-image" alt="밝은 배경에서 채팅 글자 윤곽선 적용 전후 비교" decoding="async"></div><p class="hint">글자 윤곽선 효과를 비교한 합성 예시입니다.</p></details>
+</section>
+</div>
+<p id="load-error" hidden role="alert">그림을 불러오지 못했습니다. 파일을 다시 열어 주세요.</p>
+</main>
+<footer><span class="brand">DEVIL FOREVER</span> · <span class="edition">__EDITION__</span><br>게임 배경에 합성한 비교 시안입니다. 대화·상태 수치·미터기는 배치 예시이며 게임에 설치하거나 설정을 변경하지 않았습니다.</footer>
+<script type="application/json" id="assets">__ASSETS__</script>
+<script>
+'use strict';
+(() => {
+  const $ = id => document.getElementById(id);
+  const assets = JSON.parse($('assets').textContent);
+  const themes = [['devil','데빌'],['alliance','얼라이언스'],['horde','호드'],['human','인간'],['dwarf','드워프'],['gnome','노움'],['nightelf','나이트 엘프'],['orc','오크'],['tauren','타우렌'],['undead','언데드'],['troll','트롤'],['skyborne','스카이본'],['skyborne-horde','스카이본 호드'],['clear','장식 없음']];
+  const changes = [['horde','uhd'],['horde','qhd'],['horde','fhd'],['orc','fhd'],['tauren','fhd'],['tauren','qhd'],['tauren','uhd'],['alliance','uhd']];
+  const sizes = {fhd:[1920,338,170,104,26],qhd:[2560,392,290,130,24],uhd:[3840,536,510,176,40]};
+  const names = Object.fromEntries(themes);
+  const resolutionNames = {fhd:'1080',qhd:'1440',uhd:'4K'};
+  const state = {theme:'horde',resolution:'uhd',region:'left',mode:'paired',zoom:'fit',original:false,edge:false};
+  let drawToken = 0;
+  let loadedBefore = null;
+  let loadedAfter = null;
+  let activeCrop = null;
+  const beforeSet = new Set(['orc/fhd','orc/qhd','orc/uhd','horde/fhd','horde/qhd','horde/uhd','tauren/fhd','tauren/qhd','tauren/uhd','alliance/uhd','dwarf/uhd','undead/uhd','troll/uhd']);
+  const key = () => state.theme + '/' + state.resolution;
+  const changeIndex = () => changes.findIndex(([t,r]) => t === state.theme && r === state.resolution);
+  const imageCache = new Map();
+  function loadImage(src) {
+    if(imageCache.has(src)) {
+      const cached=imageCache.get(src);
+      imageCache.delete(src);imageCache.set(src,cached);return cached;
+    }
+    const promise = new Promise((resolve,reject) => {
+      const img = new Image();
+      img.onload = () => resolve(img);
+      img.onerror = reject;
+      img.src = src;
+    });
+    imageCache.set(src,promise);
+    while(imageCache.size>4)imageCache.delete(imageCache.keys().next().value);
+    return promise;
+  }
+  function crop() {
+    const [w,h,cw,ch,y] = sizes[state.resolution];
+    if(state.edge) return {x:state.region==='right'?w-406-114:406,y:80,w:114,h:82};
+    if(state.region === 'full') return {x:0,y:0,w,h};
+    if(state.region === 'strip') return {x:0,y:h-(state.resolution==='uhd'?32:24),w:state.resolution==='uhd'?440:344,h:state.resolution==='uhd'?32:24};
+    return {x:state.region==='right'?w-cw:0,y,w:cw,h:ch};
+  }
+  function paint(canvas,img,pan,version) {
+    const c = activeCrop;
+    canvas.width = c.w;
+    canvas.height = c.h;
+    canvas.getContext('2d').drawImage(img,c.x,c.y,c.w,c.h,0,0,c.w,c.h);
+    let scale = state.zoom==='fit' ? Math.min(Math.max(1,pan.clientWidth-2)/c.w,176/c.h) : Number(state.zoom);
+    canvas.style.width = c.w*scale+'px';
+    canvas.style.height = c.h*scale+'px';
+    canvas.setAttribute('aria-label',names[state.theme]+' '+resolutionNames[state.resolution]+' '+({left:'왼쪽 장식',right:'오른쪽 장식',strip:'왼쪽 상태 글자',full:'하단 전체'})[state.region]+' '+version);
+  }
+  function paintAll(resetScroll=false) {
+    if(!loadedAfter) return;
+    activeCrop=crop();
+    const single=state.mode==='swap'&&beforeSet.has(key());
+    const release=canvas=>{if(canvas.width>1||canvas.height>1){canvas.width=1;canvas.height=1;}};
+    if(single) {
+      paint($('single-canvas'),state.original&&loadedBefore?loadedBefore:loadedAfter,$('single-pan'),state.original?'보정 전':'현재 배치');
+      release($('after-canvas'));release($('before-canvas'));
+    } else {
+      paint($('after-canvas'),loadedAfter,$('after-pan'),'현재 배치');
+      if(loadedBefore)paint($('before-canvas'),loadedBefore,$('before-pan'),'보정 전');
+      else release($('before-canvas'));
+      release($('single-canvas'));
+    }
+    if(resetScroll) {
+      for(const id of ['before-pan','after-pan','single-pan']) {
+        const pan=$(id);
+        pan.scrollLeft=0;
+      }
+    }
+  }
+  function updateMode() {
+    const comparable=beforeSet.has(key());
+    const single=state.mode==='swap'&&comparable;
+    $('pair-view').hidden=single;
+    $('single-view').hidden=!single;
+    $('before-figure').hidden=!comparable;
+    $('pair-view').style.gridTemplateColumns=comparable?'':'minmax(0,1fr)';
+    $('paired').setAttribute('aria-pressed',String(!single));
+    $('swap').setAttribute('aria-pressed',String(single));
+    $('swap').disabled=!comparable;
+    $('single-label').textContent=state.original?'보정 전':'보정 후';
+    $('toggle-version').textContent=state.original?'보정 후 보기':'보정 전 보기';
+    $('toggle-frame').setAttribute('aria-label',state.original?'보정 후 보기':'보정 전 보기');
+  }
+  async function render() {
+    const token=++drawToken;
+    $('comparison').setAttribute('aria-busy','true');
+    $('load-error').hidden=true;
+    const k=key(), index=changeIndex(), comparable=beforeSet.has(k);
+    const fresh=['alliance','undead','dwarf','troll'].includes(state.theme)&&state.resolution!=='uhd';
+    const changed=index>=0;
+    let after,before;
+    try {
+      [after,before]=await Promise.all([loadImage(assets[k+'/preview']),comparable?loadImage(assets[k+'/before']):Promise.resolve(null)]);
+    } catch(error) {
+      if(token===drawToken){$('load-error').hidden=false;$('comparison').setAttribute('aria-busy','false');}
+      return;
+    }
+    if(token!==drawToken)return;
+    $('theme').value=state.theme;
+    $('resolution').value=state.resolution;
+    $('selection-name').textContent=names[state.theme]+' · '+resolutionNames[state.resolution];
+    $('badge').textContent=state.theme==='clear'?'장식 없음':changed?'보정 비교':fresh?'신규 배치':'원본 유지';
+    $('step-count').textContent=changed?`변경 ${index+1} / 8`:'8쌍 변경 둘러보기';
+    const notes={horde:'망치의 금속판·징·가죽끈을 확인하세요.',orc:'1080 철판의 윤곽과 징을 확인하세요.',tauren:state.resolution==='fhd'?'토템의 눈·부리와 어두워진 상태띠를 확인하세요.':'상태띠 탭에서 어두워진 바탕과 글자를 확인하세요.',alliance:'안쪽 접점 확대에서 단축바 옆 작은 틈을 확인하세요.'};
+    $('change-note').textContent=changed?notes[state.theme]:fresh?'이 해상도는 이번에 처음 배치했습니다. 이전 그림은 없습니다.':state.theme==='clear'?'장식 없이 바·채팅·미니맵만 표시합니다.':comparable?'이 규격의 그림은 원본과 같습니다. 전후를 같은 위치에서 볼 수 있습니다.':'기존 그림을 유지한 배치입니다. 별도 이전 그림은 없습니다.';
+    $('after-label').textContent=comparable?'보정 후':'현재 배치';
+    $('after-caption').textContent='';
+    const edgeAvailable=state.theme==='alliance'&&state.resolution==='uhd'&&['left','right'].includes(state.region);
+    $('alliance-focus').hidden=!edgeAvailable;
+    if(!edgeAvailable) state.edge=false;
+    $('focus-edge').setAttribute('aria-pressed',String(state.edge));
+    $('zoom').value=state.zoom;
+    for(const tab of document.querySelectorAll('[role="tab"]')) {
+      const selected=tab.dataset.region===state.region;
+      tab.setAttribute('aria-selected',String(selected));tab.tabIndex=selected?0:-1;
+      if(selected)$('comparison').setAttribute('aria-labelledby',tab.id);
+    }
+    updateMode();
+    $('context-image').src=assets[k+'/preview'];
+    $('context-image').alt=names[state.theme]+' '+resolutionNames[state.resolution]+' 하단 전체 배치';
+    if($('meter-details').open) $('meter-image').src=assets[k+'/meter'];
+    $('load-error').hidden=true;
+    try {
+      loadedAfter=after; loadedBefore=before;
+      paintAll(true);
+      $('crop-hint').textContent=state.edge?'안쪽 접점 확대 · 같은 위치 비교':'같은 위치 · 같은 배율. 그림을 옆으로 밀어 살펴보세요.';
+    } catch(error) { if(token===drawToken) $('load-error').hidden=false; }
+    finally {if(token===drawToken) $('comparison').setAttribute('aria-busy','false');}
+  }
+  function chooseChange(delta) {
+    let index=changeIndex();
+    index=index<0?(delta>0?0:changes.length-1):(index+delta+changes.length)%changes.length;
+    [state.theme,state.resolution]=changes[index];
+    state.region=state.theme==='tauren'&&state.resolution!=='fhd'?'strip':'left';
+    state.edge=state.theme==='alliance';state.zoom=state.edge?'3':'fit';state.original=false;render();
+  }
+  for(const [value,label] of themes) $('theme').add(new Option(label,value));
+  $('appearance').addEventListener('change',event => {
+    const choice=event.target.value;
+    if(choice==='system') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.dataset.theme=choice;
+  });
+  for(const id of ['theme','resolution']) $(id).addEventListener('change',event => {state[id]=event.target.value;state.original=false;state.edge=false;state.zoom='fit';render();});
+  $('previous').addEventListener('click',()=>chooseChange(-1));
+  $('next').addEventListener('click',()=>chooseChange(1));
+  const tabs=[...document.querySelectorAll('[role="tab"]')];
+  function selectTab(tab) {
+    state.region=tab.dataset.region;state.edge=false;
+    state.zoom='fit';
+    for(const t of tabs){t.setAttribute('aria-selected',String(t===tab));t.tabIndex=t===tab?0:-1;}
+    $('comparison').setAttribute('aria-labelledby',tab.id); render();
+  }
+  for(const tab of tabs) {
+    tab.addEventListener('click',()=>selectTab(tab));
+    tab.addEventListener('keydown',event=>{
+      const i=tabs.indexOf(tab);
+      const next=event.key==='ArrowRight'?(i+1)%tabs.length:event.key==='ArrowLeft'?(i+tabs.length-1)%tabs.length:event.key==='Home'?0:event.key==='End'?tabs.length-1:-1;
+      if(next>=0){event.preventDefault();selectTab(tabs[next]);tabs[next].focus();}
+    });
+  }
+  for(const [id,mode] of [['paired','paired'],['swap','swap']]) $(id).addEventListener('click',()=>{state.mode=mode;state.original=false;updateMode();paintAll(true);});
+  function toggleOriginal(){state.original=!state.original;updateMode();paintAll();}
+  $('toggle-frame').addEventListener('click',toggleOriginal);
+  $('toggle-version').addEventListener('click',toggleOriginal);
+  $('single-canvas').addEventListener('click',toggleOriginal);
+  $('zoom').addEventListener('change',event=>{state.zoom=event.target.value;render();});
+  $('focus-edge').addEventListener('click',()=>{state.edge=!state.edge;state.zoom=state.edge?'3':'fit';render();});
+  let syncing=false;
+  for(const [source,target] of [['before-pan','after-pan'],['after-pan','before-pan']]) $(source).addEventListener('scroll',()=>{
+    if(syncing)return;syncing=true;$(target).scrollLeft=$(source).scrollLeft;$(target).scrollTop=$(source).scrollTop;requestAnimationFrame(()=>{syncing=false;});
+  });
+  $('meter-details').addEventListener('toggle',()=>{if($('meter-details').open)$('meter-image').src=assets[key()+'/meter'];});
+  $('chat-details').addEventListener('toggle',()=>{if($('chat-details').open)$('chat-image').src=assets.chat;});
+  let resizeFrame=0;
+  window.addEventListener('resize',()=>{cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(()=>paintAll());});
+  $('viewer').hidden=false;
+  render();
+})();
+</script>
+</body>
+</html>
