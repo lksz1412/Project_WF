@@ -66,9 +66,13 @@ textCalls=0
 function Details:SetBarSettings(height) self.row_info.height=height;textCalls=textCalls+1 end
 function Details:SetBarTextSettings(size) self.row_info.font_size=size;textCalls=textCalls+1 end
 function Details:AttributeMenu(enabled,x,y,font,size) self.attribute_text=self.attribute_text or {};self.attribute_text.text_size=size;textCalls=textCalls+1 end
-Details222={WindowSnap={RefreshGeometry=function(instance) assert(not next(instance.snap)) end}}
+Details222={WindowSnap={RefreshGeometry=function(instance) snapCalls=(snapCalls or 0)+1 end}}
+function Details:IsHostedInsideFrame() return false end
+function Details:GetEffectiveStrata() return self.strata end
+function Details:StretchButtonAlwaysOnTop() end
 local function frame()
  local f={parent=UIParent,scale=1,width=333,height=144,shown=true}
+ function f:SetFrameStrata(strata) self.strata=strata end
  function f:GetParent() return self.parent end
  function f:IsProtected() return self.protected end
  function f:SetScale(s) assert(type(s)=="number" and s>0 and s<math.huge);writes=writes+1;self.scale=s end
@@ -88,12 +92,13 @@ local function frame()
  return f
 end
 function makeInstance(id)
- local i=setmetatable({meu_id=id,iniciada=true,mostrando="normal",window_scale=.9,
+ local i=setmetatable({strata="LOW",toolbar_side=1,show_statusbar=false,meu_id=id,iniciada=true,mostrando="normal",window_scale=.9,
  libwindow={x=33+id,y=-77,point="TOPLEFT",scale=.9,user="keep"},
  posicao={normal={x=5,y=-8,w=333,h=144,user="keep"}},snap={},modo=id==2 and 4 or 2,
  current_raid_plugin=id==2 and "DETAILS_PLUGIN_TINY_THREAT" or nil,
  atributo=1,sub_atributo=1,row_info={height=29,font_size=19,user="keep"},skin="UserSkin",
  baseframe=frame(),rowframe=frame(),windowSwitchButton=frame(),windowBackgroundDisplay=frame()}, {__index=Details})
+ i.break_snap_button=frame();i.baseframe.resize_esquerda=frame();i.baseframe.resize_direita=frame();i.baseframe.lock_button=frame()
  Details.tabela_instancias[id]=i
  return i
 end
@@ -141,6 +146,8 @@ def session(factor=.35, windows=3, core_db=None, preset=None):
                                     (476, 495, "CreatePositionTable"), (497, 516, "RestorePositionFromPositionTable")):
         runtime.execute("local end_window_spacement=0\n" + source(NATIVE / "core/windows.lua", first, last, signature))
     runtime.execute(source(NATIVE / "frames/window_main.lua", 8089, 8112, "SetWindowScale"))
+    runtime.execute(source(NATIVE / "frames/window_main.lua", 7374, 7431, "SetFrameStrata"))
+    runtime.execute(source(NATIVE / "classes/class_instance.lua", 1924, 1926, "BaseFrameSnap"))
     runtime.execute("for id=1,%d do makeInstance(id) end" % windows)
     runtime.execute((ADDON / "Layout.lua").read_text(encoding="utf-8-sig"))
     return runtime
@@ -340,8 +347,62 @@ def check_first_setup():
     return cases + 3
 
 
+def check_current_alignment():
+    db={"detailsLayout":{"profiles":{"mine":{"created":2,"stack":1,"preset":"uhd"}}}}
+    def current(snapped=True):
+        runtime=session(factor=768/2160,windows=2,core_db=db,preset="uhd")
+        runtime.execute('''
+          for id,r in ipairs({{3437,1510,403,203},{3437,1285,403,205}}) do
+            local i=Details:GetInstance(id);local pixel=pixelFactor/uiScale
+            i:SetWindowScale(pixel,false)
+            i:RestorePositionFromPositionTable({pos_table=true,point="TOPLEFT",x=r[1]*pixel,y=-r[2]*pixel,
+              scale=pixel,x_legacy=0,y_legacy=0,w=r[3],h=r[4]})
+          end
+          writes=0
+        ''')
+        if snapped:runtime.execute("Details:GetInstance(1).snap[4]=2;Details:GetInstance(2).snap[2]=1")
+        return runtime
+    for snapped in (False,True):
+        runtime=current(snapped);g=runtime.globals()
+        done=g.DevilForever_DetailsLayout.FirstSetup(g.DevilForever_DetailsLayout)
+        assert done[0] is True
+        check_placed(runtime,"uhd")
+        assert setup_mark(g).aligned is True
+        assert all(g.Details.GetInstance(g.Details,i).strata=="HIGH" for i in (1,2))
+        assert g.Details.GetInstance(g.Details,1).snap[4] == (2 if snapped else None)
+        assert g.Details.GetInstance(g.Details,2).snap[2] == (1 if snapped else None)
+        written=g.writes
+        runtime.execute("Details:GetInstance(1).libwindow.x=999")
+        assert g.DevilForever_DetailsLayout.FirstSetup(g.DevilForever_DetailsLayout) is True
+        assert g.writes==written and g.Details.GetInstance(g.Details,1).libwindow.x==999
+    runtime=current();g=runtime.globals()
+    runtime.execute("Details:GetInstance(1).libwindow.x=999")
+    assert g.DevilForever_DetailsLayout.FirstSetup(g.DevilForever_DetailsLayout) is True
+    assert g.writes==0
+    runtime=current();g=runtime.globals()
+    runtime.execute("Details:GetInstance(2).iniciada=false")
+    assert g.DevilForever_DetailsLayout.FirstSetup(g.DevilForever_DetailsLayout)[0] is False
+    assert setup_mark(g).aligned is None
+    runtime.execute("Details:GetInstance(2).iniciada=true")
+    assert g.DevilForever_DetailsLayout.FirstSetup(g.DevilForever_DetailsLayout)[0] is True
+    runtime=current();g=runtime.globals()
+    runtime.execute("Details:GetInstance(2).baseframe.throwOnce=true")
+    assert g.DevilForever_DetailsLayout.Apply(g.DevilForever_DetailsLayout,"uhd")[0] is False
+    for i,h in ((1,203),(2,205)):
+        instance=g.Details.GetInstance(g.Details,i)
+        assert instance.posicao.normal.h==h and instance.strata=="LOW"
+    for unavailable in ("DevilForever_Appearance.GetPixelUnit=function() return nil end", "physicalScreen={3840,0}"):
+        runtime=current();g=runtime.globals()
+        runtime.execute(unavailable)
+        assert g.DevilForever_DetailsLayout.FirstSetup(g.DevilForever_DetailsLayout)[0] is False
+        assert setup_mark(g).aligned is None and g.writes==0
+    print("PASS pixel/height readiness keeps alignment retryable (2 cases)")
+    print("PASS current .64 managed alignment: standalone/snap preserved, no fonts changed, HIGH layer, later manual move, readiness retry, native failure rollback (5 cases)")
+
+
 def run():
     check_stack()
+    check_current_alignment()
     setup_cases = check_first_setup() + check_stack_move()
     calls = 0
     for factor in (.35, .64):

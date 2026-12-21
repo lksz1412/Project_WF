@@ -27,7 +27,7 @@ def session(mode,height,width,saved=None,ui=1,before_boot=None,after=('PitBull4'
        'NUM_PET_ACTION_SLOTS':10}
     # a native pet slot (Lua functions: fitPet checks their type), so the presets register their pet bar
     pet='PetActionButton1={GetSize=function() return 30,30 end,GetHitRectInsets=function() return 0,0,0,0 end}'
-    s=Session(registry='generated',extra_files=(),saved=saved,globals_=g,collection_presets=True,prelude=pet)
+    s=Session(registry='generated',extra_files=(),saved=saved,globals_=g,collection_presets=True,prelude=pet+';function GetPhysicalScreenSize() return %d,%d end'%(width,height))
     s.lua.execute('function GetPhysicalScreenSize() return %d,%d end'% (width,height))
     s.lua.execute('TEST_meta.PitBull4={Version="v4.2.50-forever.1"};TEST_meta.Quartz={Version="3.8.0"}')
     for folder,version in ADDON_VERSIONS.items():
@@ -401,8 +401,8 @@ def _point(W,H,rel,anchor,x,y,w,h):
 
 def _grid2_rects(values,frame,W,H,factor,units):
     cols,rows=(8,5) if units==40 else (1,5)
-    pad=values['Padding']
-    w=cols*frame['frameWidth']+(cols-1)*pad; h=rows*frame['frameHeight']+(rows-1)*pad
+    pad=values['Padding']; scale=values['ScaleSize']/factor
+    w=(cols*frame['frameWidth']+(cols-1)*pad)*scale; h=(rows*frame['frameHeight']+(rows-1)*pad)*scale
     return _point(W,H,values['anchor'],values['anchor'],values['PosX']/factor,values['PosY']/factor,w,h)
 
 def aura_bands(profile,cfg,label,row,frame,shown,friend=None):
@@ -531,20 +531,8 @@ def default_screen_map(mode,width,height,v2=False):
 # Grid2 left of the quest tracker (Blizzard's objective tracker, right side; top at about 24 % and its
 # left edge about 23 % of the screen height from the right): window top on the tracker's top, right edge
 # on the tracker's left edge, square cells; the window grows down and left, clear of every preset rectangle.
-TRACKER={'fhd':(259,247,66),'qhd':(346,330,87),'uhd':(518,495,132)}
-KNOWN_OVERLAP={  # 66/87/132 px cells at the tracker spot; target auras with debuffs nearest the frame (Step 72); waiting for the user's in-game feedback
-    'fhd 1920 raid':['auras 대상 buffs alone', 'auras 대상 buffs avoided shown', 'auras 대상 debuffs alone', 'auras 대상 debuffs avoided shown', 'auras 대상의 소환수 buffs alone', 'auras 대상의 소환수 buffs avoided shown', 'auras 대상의 소환수 debuffs alone', 'auras 대상의 소환수 debuffs avoided shown', 'unit 대상'],
-    'fhd 1920 party':[],
-    'qhd 2560 raid':['auras 대상 buffs alone', 'auras 대상 buffs avoided shown', 'auras 대상 debuffs alone', 'auras 대상 debuffs avoided shown'],
-    'qhd 2560 party':[],
-    'uhd 3840 raid':['auras 대상 buffs alone', 'auras 대상 buffs avoided shown', 'auras 대상 debuffs alone', 'auras 대상 debuffs avoided shown'],
-    'uhd 3840 party':[],
-    'uhd 3862 raid':['auras 대상 buffs alone', 'auras 대상 buffs avoided shown', 'auras 대상 debuffs alone', 'auras 대상 debuffs avoided shown'],
-    'uhd 3862 party':[],
-}
-# R259: the friendly-target bands lie over the same target column (their names end in ' friendly')
-for key,names in KNOWN_OVERLAP.items():
-    names+=[n+' friendly' for n in names if n.startswith('auras 대상 ')]
+TRACKER={'fhd':(566,210,66),'qhd':(813,277,87),'uhd':(1266,411,132)}
+KNOWN_OVERLAP={'fhd 1920 raid': ['auras 대상의 소환수 buffs alone', 'auras 대상의 소환수 buffs avoided shown', 'auras 대상의 소환수 debuffs alone', 'auras 대상의 소환수 debuffs avoided shown', 'unit 대상의 소환수', 'unit 대상의 소환수의 대상', 'unit 대상의 소환수의 대상의 대상'], 'fhd 1920 party': [], 'qhd 2560 raid': ['auras 대상의 소환수 buffs alone', 'auras 대상의 소환수 buffs avoided shown', 'auras 대상의 소환수 debuffs alone', 'auras 대상의 소환수 debuffs avoided shown', 'unit 대상의 소환수', 'unit 대상의 소환수의 대상', 'unit 대상의 소환수의 대상의 대상'], 'qhd 2560 party': [], 'uhd 3840 raid': ['auras 대상의 소환수 buffs alone', 'auras 대상의 소환수 buffs avoided shown', 'auras 대상의 소환수 debuffs alone', 'auras 대상의 소환수 debuffs avoided shown', 'edit appearance.ornamentRight', 'unit 대상의 소환수', 'unit 대상의 소환수의 대상', 'unit 대상의 소환수의 대상의 대상'], 'uhd 3840 party': ['edit appearance.ornamentRight'], 'uhd 3862 raid': ['auras 대상의 소환수 buffs alone', 'auras 대상의 소환수 buffs avoided shown', 'auras 대상의 소환수 debuffs alone', 'auras 대상의 소환수 debuffs avoided shown', 'edit appearance.ornamentRight', 'unit 대상의 소환수', 'unit 대상의 소환수의 대상', 'unit 대상의 소환수의 대상의 대상'], 'uhd 3862 party': ['edit appearance.ornamentRight']}
 for v2 in (False,True):
     for mode,width,height in [('fhd',1920,1080),('qhd',2560,1440),('uhd',3840,2160),('uhd',3862,2160)]:
         rects,raid,party=default_screen_map(mode,width,height,v2)
@@ -557,9 +545,9 @@ for v2 in (False,True):
             # the user's in-game feedback, so the test pins exactly what the window covers today.
             known=set(KNOWN_OVERLAP['%s %d %s'%(mode,width,kind)])
             assert hits==known,(mode,width,v2,kind,box,sorted(hits))
-            assert abs(box[1]-top)<1e-6 and abs(box[0]+box[2]-(width-margin))<1e-6,(mode,v2,box)
-        print('PASS',mode,width,'-v2' if v2 else 'base','Grid2 40-player window %s and party window %s left of the quest tracker, tops aligned (cells %d px), pinned overlaps raid %d / party %d'%(tuple(round(v) for v in raid),tuple(round(v) for v in party),cell,len(KNOWN_OVERLAP['%s %d raid'%(mode,width)]),len(KNOWN_OVERLAP['%s %d party'%(mode,width)])))
-print('PASS preset Grid2 placement left of the quest tracker (base preset and -v2)')
+            assert abs(box[1]-top)<1e-6 and abs(box[0]+box[2]-(min(width,{"fhd":1920,"qhd":2560,"uhd":3840}[mode])-margin))<1e-6,(mode,v2,box)
+        print('PASS',mode,width,'-v2' if v2 else 'base','Grid2 40-player window %s and party window %s left of the meters, tops aligned (cells %d px), pinned overlaps raid %d / party %d'%(tuple(round(v) for v in raid),tuple(round(v) for v in party),cell,len(KNOWN_OVERLAP['%s %d raid'%(mode,width)]),len(KNOWN_OVERLAP['%s %d party'%(mode,width)])))
+print('PASS preset Grid2 placement left of the meters (base preset and -v2)')
 
 # Details windows stacked above chat 3 (R235): window 2 (Tiny Threat) on top, window 1 (damage) below,
 # the same x and width, titles included; clear of every preset rectangle, both Grid2 windows and the quest
@@ -576,17 +564,16 @@ for mode,width,height in [('fhd',1920,1080),('qhd',2560,1440),('uhd',3840,2160),
     assert threat[1]+threat[3]<damage[1]-title,(mode,'threat above damage',threat,damage)
     top,margin,cell=TRACKER[mode]
     others=dict((k,r) for k,r in rects.items() if not k.startswith('details '))
-    others.update({'grid2 raid':raid,'grid2 party':party,
-                   'quest tracker':(width-margin,top,margin,round(height*TRACKER_BOTTOM)-top)})
+    others.update({'grid2 raid':raid,'grid2 party':party})
     upper,ribbon=rects['edit appearance.upper'],rects['edit appearance.ribbon']
     for label,box in (('threat',threat),('damage',damage)):
         boxed=(box[0],box[1]-title,box[2],box[3]+title)
         assert 0<=boxed[0] and boxed[0]+boxed[2]<=width and 0<=boxed[1] and boxed[1]+boxed[3]<=ribbon[1],(mode,label,boxed)
         hits=sorted(k for k,r in others.items() if overlaps(boxed,r))
-        assert hits==['edit appearance.ornamentRight'],(mode,width,label,boxed,hits)
+        assert hits==(['edit appearance.ornamentRight'] if label=='damage' else []),(mode,width,label,boxed,hits)
     if mode!='fhd':  # qhd/uhd: from the action bar row's end to the screen's right edge, down to the strip
-        assert damage[0]>upper[0]+upper[2] and damage[0]+damage[2]==min(width,{'qhd':2560,'uhd':3840}[mode]),(mode,damage,upper)
-        assert damage[1]+damage[3]>upper[1],(mode,'damage window in the action bar row',damage,upper)
+        assert not overlaps(damage,upper) and damage[0]+damage[2]==min(width,{'qhd':2560,'uhd':3840}[mode]),(mode,damage,upper)
+        assert damage[1]+damage[3]<upper[1],(mode,'damage window in the action bar row',damage,upper)
     print('PASS',mode,width,'Details stack threat %s over damage %s (title %d px), clear of %d rects but the right ornament'%(threat,damage,title,len(others)-1))
 
 core_default=_re.search(r'dfStandStill = ([0-9.]+)',(A/'!DevilForever_Core/Defaults/Quartz.lua').read_text(encoding='utf-8')).group(1)

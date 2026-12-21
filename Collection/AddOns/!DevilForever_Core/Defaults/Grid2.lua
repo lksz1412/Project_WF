@@ -208,3 +208,50 @@ Core:On("ADDON_LOADED", function(_, folder)
     end
   end
 end)
+
+-- Only the collection's previous spot and the confirmed current spot are adjusted once per profile.
+local function alignManagedGrid()
+  if Core.InCombat() then return end
+  local keys = Core.PlayerKeys()
+  local sv = Grid2DB
+  local profile = keys and type(sv) == "table" and type(sv.profileKeys) == "table" and sv.profileKeys[keys.char]
+  if type(profile) ~= "string" then return end
+  local done = Core:DBTable("preset", "grid2Alignment")
+  if done[profile] then return end
+  local active = Core.Presets and Core.Presets:GetActive()
+  local family = type(active) == "string" and active:match("^(%a+)")
+  local old = ({fhd={-247,-259},qhd={-330,-346},uhd={-495,-518}})[family]
+  local def = active and Core.Presets:Get(active)
+  local factor = PixelUtil and PixelUtil.GetPixelToUIUnitFactor and PixelUtil.GetPixelToUIUnitFactor()
+  local p = sv.namespaces and sv.namespaces.Grid2Layout and sv.namespaces.Grid2Layout.profiles
+  p = p and p[profile]
+  if not old or type(p) ~= "table" or type(factor) ~= "number" or factor <= 0 then return end
+  local written = Core:DBTable("preset", "fragments")
+  local ours = false
+  for _, name in ipairs({active,family}) do
+    local marks = name and rawget(written,name)
+    if type(marks) == "table" and type(marks["Grid2DB/Grid2Layout@profile:"..profile]) == "number" then ours=true end
+  end
+  if not ours then return end
+  local want
+  for _, f in ipairs(def and def.fragments or {}) do
+    if f.folder == "Grid2" and f.namespace == "Grid2Layout" then want=f.values end
+  end
+  if not want or type(want.ScaleSize) ~= "number" then return end
+  local function at(x,y)
+    return p.anchor == "TOPRIGHT" and type(p.PosX) == "number" and type(p.PosY) == "number"
+      and math.abs(p.PosX/factor-x)<=1 and math.abs(p.PosY/factor-y)<=1
+  end
+  local earlier = at(old[1],old[2])
+  if earlier or family == "uhd" and at(-412,-1265) then
+    p.anchor,p.PosX,p.PosY=want.anchor,want.PosX,want.PosY
+    if earlier then p.ScaleSize=want.ScaleSize end
+    local live = _G.Grid2Layout
+    if type(live) == "table" and live.frame and live.db and live.db.profile
+        and type(live.RestorePosition) == "function" then live:RestorePosition() end
+  end
+  done[profile]=true
+end
+Core:On("ADDON_LOADED",function(_,folder) if folder=="Grid2" then alignManagedGrid() end end)
+Core:On("PLAYER_ENTERING_WORLD",alignManagedGrid)
+Core:On("PLAYER_REGEN_ENABLED",alignManagedGrid)

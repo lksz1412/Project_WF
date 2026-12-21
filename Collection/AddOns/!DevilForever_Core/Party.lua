@@ -32,8 +32,7 @@
 --               "Raid"/"Never" becomes "Grouped"; other values are kept. With `on`,
 --               a window still at the package's earlier default spot (anchor
 --               TOPLEFT, PosX/PosY of OLD_GRID2_SPOT for the active preset, within
---               a physical pixel) moves to the active preset's spot (left of the quest
---               tracker, tops aligned; the compare layouts use the same spot); a window the
+--               a physical pixel) moves to the active preset's spot (left of the meters, tops aligned; the compare layouts use the same spot); a window the
 --               user moved stays where it is (one line says so).
 -- The saved-variable tables are written; the frames follow at the next /reload.
 
@@ -414,7 +413,7 @@ function Party:Set(on, say)
       local moved, preset = nil, nil
       if on then moved, preset = moveGrid2(keys) end
       if moved == "moved" then
-        lines[#lines + 1] = "Grid2 창: 예전 기본 자리 → " .. preset .. " preset 의 자리(퀘스트 목록 왼쪽, 위 끝 맞춤)"
+        lines[#lines + 1] = "Grid2 창: 예전 기본 자리 → " .. preset .. " preset 의 자리(미터기 왼쪽, 위 끝 맞춤)"
       elseif moved == "user" then
         lines[#lines + 1] = "Grid2 창은 예전 기본 자리가 아니라서 그대로 — PitBull4 파티와 겹치면 Grid2 에서 옮기세요"
       end

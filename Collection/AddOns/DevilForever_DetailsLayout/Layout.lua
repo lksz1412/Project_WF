@@ -2,18 +2,13 @@ local Core = DevilForever_Core
 local Layout = {}
 DevilForever_DetailsLayout = Layout
 
--- Physical-pixel window bodies {x, y, w, h} from the screen's top left: window 1 (damage) below,
--- window 2 (Tiny Threat) above it, the same width, the title strip of each (titleSpace) above its body.
--- qhd/uhd: from the action bar row's right end (bar end cap included) to the screen's right edge,
--- the damage window ending just above the theme strip in the action bar row, the threat window's
--- title under the quest tracker; the free height split in two with a gap. fhd: the action bar row
--- reaches 61 px from the right edge, so the stack sits above the bar, right of the target-pet frame.
+-- Physical-pixel bodies: damage below threat, with the visible title above each body.
 local layouts = {
-  fhd = {{1559, 760, 361, 38}, {1559, 695, 361, 37}},
-  qhd = {{2351, 1060, 209, 109}, {2351, 921, 209, 108}},
-  uhd = {{3437, 1603, 403, 193}, {3437, 1372, 403, 193}},
+  fhd = {{1718, 696, 202, 92}, {1718, 583, 202, 93}},
+  qhd = {{2291, 976, 269, 126}, {2291, 830, 269, 126}},
+  uhd = {{3437, 1504, 403, 200}, {3437, 1283, 403, 201}},
 }
-local titleSpace = {fhd = 24, qhd = 26, uhd = 30}
+local titleSpace = {fhd = 17, qhd = 17, uhd = 17}
 -- Text per preset in physical pixels (the windows are placed at one unit per physical pixel): bar
 -- text and title text about the chat text size, bar height a little above the text.
 local textSizes = {
@@ -61,15 +56,20 @@ local function placeable(id)
   if not instance or type(instance.IsStarted) ~= "function" or not instance:IsStarted() then
     return nil, "기존 Details 창 " .. id .. " 이 준비되지 않음"
   end
-  if instance.mostrando ~= "normal" or type(instance.snap) ~= "table" or next(instance.snap) then
+  if instance.mostrando ~= "normal" or type(instance.snap) ~= "table" then
     return nil, "창 " .. id .. " 의 solo/묶음 배치는 보존함"
+  end
+  for side, neighbor in pairs(instance.snap) do
+    if not (id == 1 and side == 4 and neighbor == 2 or id == 2 and side == 2 and neighbor == 1) then
+      return nil, "다른 방향/창과의 묶음 배치는 보존함"
+    end
   end
   for _, key in ipairs({"baseframe", "rowframe", "windowSwitchButton", "windowBackgroundDisplay"}) do
     local frame = instance[key]
     if not frame or (frame.IsProtected and frame:IsProtected()) then return nil, "창 " .. id .. " 의 프레임이 준비되지 않음" end
   end
   if instance.baseframe:GetParent() ~= UIParent then return nil, "다른 화면에 포함된 창 " .. id .. " 은 보존함" end
-  for _, key in ipairs({"RestorePositionFromPositionTable", "RestoreMainWindowPosition", "SetWindowScale"}) do
+  for _, key in ipairs({"RestorePositionFromPositionTable", "RestoreMainWindowPosition", "SetWindowScale", "SetFrameStrata", "BaseFrameSnap"}) do
     if type(instance[key]) ~= "function" then return nil, "Details 위치 API 없음: " .. key end
   end
   if type(instance.libwindow) ~= "table" or type(instance.posicao) ~= "table"
@@ -100,6 +100,7 @@ local function ready()
     if not instance then return nil, reason end
     instances[id] = instance
   end
+  if (instances[1].snap[4] == 2) ~= (instances[2].snap[2] == 1) then return nil, "일치하지 않는 묶음은 보존함" end
   return instances
 end
 
@@ -113,7 +114,7 @@ local function snapshot(instances)
   local result = {name = name, profile = profile, instances = {}}
   for id, instance in ipairs(instances) do
     result.instances[id] = {instance = instance,
-      libwindow = Core.CopyTable(instance.libwindow), normal = Core.CopyTable(instance.posicao.normal), scale = instance.window_scale}
+      libwindow = Core.CopyTable(instance.libwindow), normal = Core.CopyTable(instance.posicao.normal), scale = instance.window_scale, strata = instance.strata}
   end
   return result
 end
@@ -137,7 +138,9 @@ local function restore(saved, instances)
     replace(instance.libwindow, value.libwindow)
     replace(instance.posicao.normal, value.normal)
     instance:RestoreMainWindowPosition()
+    instance:SetFrameStrata(value.strata)
   end
+  instances[1]:BaseFrameSnap()
 end
 
 function Layout:Apply(name)
@@ -167,7 +170,9 @@ function Layout:Apply(name)
         y_legacy = (height / 2 - rect[2] - rect[4] / 2) * pixel, w = rect[3], h = rect[4]}
       instance:SetWindowScale(pixel, false)
       instance:RestorePositionFromPositionTable(position)
+      instance:SetFrameStrata("HIGH")
     end
+    instances[1]:BaseFrameSnap()
   end)
   if not ok then
     local restored, restoreError = pcall(restore, before, instances)
@@ -226,6 +231,34 @@ local function threatFree()
   return not (type(raid.PluginsInUse) == "table" and raid.PluginsInUse[THREAT_PLUGIN])
 end
 
+local earlierLayouts = {
+  fhd={{1559,760,361,38},{1559,695,361,37}},
+  qhd={{2351,1060,209,109},{2351,921,209,108}},
+  uhd={{3437,1603,403,193},{3437,1372,403,193}},
+}
+local function atKnownLayout(instances,preset)
+  local pixel=DevilForever_Appearance:GetPixelUnit(UIParent)
+  local width,height=GetPhysicalScreenSize()
+  if not positive(pixel) or not positive(height) then return nil end
+  local function matches(rects)
+    for id,instance in ipairs(instances) do
+      local f,r=instance.baseframe,rects[id]
+      local x,y
+      if f.GetLeft and f.GetTop and f:GetLeft() and f:GetTop() then
+        local ratio=f:GetEffectiveScale()/(pixel*UIParent:GetEffectiveScale())
+        x,y=f:GetLeft()*ratio,height-f:GetTop()*ratio
+      elseif instance.libwindow.point == "TOPLEFT" then
+        x,y=instance.libwindow.x/pixel,-instance.libwindow.y/pixel
+      end
+      if not x or math.abs(x-r[1])>1 or math.abs(y-r[2])>1
+          or math.abs(instance.posicao.normal.w*instance.window_scale/pixel-r[3])>1
+          or math.abs(instance.posicao.normal.h*instance.window_scale/pixel-r[4])>1 then return false end
+    end
+    return true
+  end
+  return matches(earlierLayouts[preset]) or preset=="uhd" and matches({{3437,1510,403,203},{3437,1285,403,205}})
+end
+
 -- First setup of a Details profile this collection has not marked: a profile with only window 1 gets
 -- window 2 showing Tiny Threat (skin of window 1) and both windows on the active preset's row; a
 -- profile with other windows is marked and left as it is. Returns done (nothing left to try this
@@ -239,7 +272,21 @@ function Layout:FirstSetup()
   local mark = marks[name]
   if mark ~= nil then
     -- windows made here before this stack revision: moved once (R235 replaces the earlier spot)
-    if type(mark) ~= "table" or not mark.created or (tonumber(mark.stack) or 0) >= STACK_VERSION then return true end
+    if type(mark) ~= "table" or not mark.created then return true end
+    if (tonumber(mark.stack) or 0) >= STACK_VERSION then
+      if mark.aligned then return true end
+      local preset=Core.Presets:GetActive()
+      if not layouts[preset] then return true end
+      local instances,reason=ready()
+      if not instances then return false,reason end
+      local known=atKnownLayout(instances,preset)
+      if known==nil then return false,"물리 픽셀/화면 크기가 아직 준비되지 않음" end
+      if not known then mark.aligned=true;return true end
+      local moved,detail=self:Apply(preset)
+      if not moved then return false,detail end
+      mark.aligned,mark.preset=true,preset
+      return true,"Details 기존 두 창 정렬 완료"
+    end
     local preset = Core.Presets:GetActive()
     if not layouts[preset] then return true end
     if Details:GetNumInstances() < 2 then
@@ -248,7 +295,7 @@ function Layout:FirstSetup()
     end
     local moved, detail = placeStack(self, preset)
     if not moved then return false, detail end
-    mark.stack, mark.preset = STACK_VERSION, preset
+    mark.stack, mark.preset, mark.aligned = STACK_VERSION, preset, true
     return true, "Details 위협 창(위)과 데미지 창(아래)을 3번 대화창 위 오른쪽으로 옮김" .. (detail and (" — " .. detail) or "")
   end
   if Details:GetNumInstances() ~= 1 then
@@ -270,7 +317,7 @@ function Layout:FirstSetup()
   Details.RaidTables:EnableRaidMode(created, THREAT_PLUGIN)
   local placed, detail = placeStack(self, preset)
   if placed then
-    marks[name].stack = STACK_VERSION
+    marks[name].stack, marks[name].aligned = STACK_VERSION, true
     return true, "Details 창 2(Tiny Threat)를 만들고 3번 대화창 위 오른쪽에 위협 창(위)·데미지 창(아래)으로 놓음"
       .. (detail and (" — " .. detail) or "")
   end

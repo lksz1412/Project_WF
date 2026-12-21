@@ -19,6 +19,7 @@ local modes = {
   qhd={width=2560,height=1440,totemY=1056,totemButton=52,petBar={x=256,y=806,side=26,span=278},castHeight=34,smallWidth=166,smallHeight=39},
   uhd={width=3840,height=2160,totemY=1636,totemButton=72,petBar={x=212,y=1564,side=34,span=358},castHeight=40,smallWidth=251,smallHeight=58},
 }
+local gridSpots = {fhd={right=1710,top=566},qhd={right=2283,top=813},uhd={right=3429,top=1266}}
 -- The Dominos totem bar: summon, four totems and recall (Dominos bars/totemBar/bar.lua), 2 units apart.
 local TOTEM_BUTTONS, TOTEM_SPACING = 6, 2
 -- Revision of the layout (the V2 layout, the only one) written into the PitBull4 profile
@@ -81,9 +82,13 @@ for name, m in pairs(modes) do
             profile=f.profile,values={frames=frames}}
           def.fragments[#def.fragments+1]=totemBar
         elseif f.folder == "Grid2" and f.namespace == "Grid2Layout" then
-          -- the window spot (left of the quest tracker)
+          local spot, factor = gridSpots[name], 768/m.height
+          local physicalWidth,physicalHeight
+          if type(GetPhysicalScreenSize)=="function" then physicalWidth,physicalHeight=GetPhysicalScreenSize() end
+          local screenWidth=physicalHeight==m.height and physicalWidth or m.width
           grid={folder=f.folder,savedVariable=f.savedVariable,addonVersion=f.addonVersion,version=1,section=f.section,
-            profile=f.profile,namespace=f.namespace,values={anchor=f.values.anchor,PosX=f.values.PosX,PosY=f.values.PosY}}
+            profile=f.profile,namespace=f.namespace,values={anchor="TOPRIGHT",PosX=(spot.right-screenWidth)*factor,
+              PosY=-spot.top*factor,ScaleSize=f.values.ScaleSize*.64}}
           def.fragments[#def.fragments+1]=grid
         elseif f.folder == "Grid2" and f.namespace == "Grid2Frame" then
           -- cell size: the preset's square cells

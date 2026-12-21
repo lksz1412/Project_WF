@@ -49,3 +49,7 @@ B 반환, 동일 /root/chat110 간격 조정 재개 110/input.md. 실제 모델�
 110 A 반환. 동일 B /root/check110 최종 입력 간격 대조. 실제 모델·강도·usage·context·compaction 미관측. 2026-12-21T23:41:46.8540370+09:00
 110 동일 B /root/check110 4K 실제 표시 확인. 실제 모델·강도·토큰·context·compaction 미관측. 2026-12-21T23:45:17.6500156+09:00
 110 B 반환, 같은 A·B 대기. 110/audit-live.md 참고. 2026-12-21T23:46:55.5487854+09:00
+111 시작 15~25분 예상. 동일 A /root/chat110 111/brief.md 재개. 실제 모델·강도·토큰·context·compaction 미관측. 2026-12-21T23:47:21.5038799+09:00
+111 A 반환. 동일 B /root/check110 111/review-brief.md 재개. 실제 모델·강도·토큰·context·compaction 미관측. 2026-12-22T00:04:33.1617942+09:00
+111 B 코드 반환, 동일 /root/check110 시각 확인. 111/checks.md와 표시 영역. 실제 모델·강도·사용량·context·compaction 미관측. 2026-12-22T00:13:06.6906539+09:00
+111 동일 B 시각 반환. 111/audit-live.md, A와 B 종료. 역할별 실제 모델·사용량·context·compaction 미관측. 2026-12-22T00:14:10.8875147+09:00

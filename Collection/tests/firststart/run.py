@@ -870,7 +870,7 @@ def grid2_spot(s):
 @case
 def party_command_moves_grid2_only_from_the_earlier_default_spot():
     fresh = pb4_grid2_session()
-    eq(grid2_spot(fresh), ("TOPRIGHT", -247, -259), "new install: fhd preset spot, left of the quest tracker")
+    eq(grid2_spot(fresh), ("TOPRIGHT", -210, -566), "new install: fhd preset spot, left of the quest tracker")
     eq(any("Grid2 창" in l for l in core["dfp"](fresh, "party on")), False, "already at the preset spot: no position line")
     for spot, moved in (((None, 24, -164), True), (("TOPLEFT", 24.4, -163.6), True), (("TOPLEFT", 300, -164), False)):
         saved = carry(fresh)
@@ -885,7 +885,7 @@ def party_command_moves_grid2_only_from_the_earlier_default_spot():
         eq(core["dfp"](s, "party off") and grid2_spot(s), before, "off never moves the window")
         lines = core["dfp"](s, "party on")
         if moved:
-            eq(grid2_spot(s), ("TOPRIGHT", -247, -259), "earlier default %r: moved to the preset spot" % (spot,))
+            eq(grid2_spot(s), ("TOPRIGHT", -210, -566), "earlier default %r: moved to the preset spot" % (spot,))
             eq(core["has_line"](lines, "Grid2 창: 예전 기본 자리 → fhd preset"), True, "%r" % lines)
         else:
             eq(grid2_spot(s), before, "a window the user moved stays")
@@ -898,10 +898,10 @@ def party_command_moves_grid2_only_from_the_earlier_default_spot():
 @case
 def grid2_spot_follows_the_layout_request():
     s = pb4_grid2_session()
-    eq(grid2_spot(s), ("TOPRIGHT", -247, -259), "fhd: left of the quest tracker")
+    eq(grid2_spot(s), ("TOPRIGHT", -210, -566), "fhd: left of the meters")
     core["dfp"](s, "preset fhd-v2"); core["dfp"](s, "go")
     v2 = pb4_grid2_session(saved=carry(s))
-    eq(grid2_spot(v2), ("TOPRIGHT", -247, -259), "fhd-v2: the same spot")
+    eq(grid2_spot(v2), ("TOPRIGHT", -210, -566), "fhd-v2: the same spot")
     saved = carry(v2)
     eq(core["dfp"](v2, "preset fhd-v1")[0].endswith("등록된 preset 이 아님"), True, "the earlier second layout is gone")
     back = v2
@@ -909,8 +909,8 @@ def grid2_spot_follows_the_layout_request():
     lay.pop("anchor", None); lay["PosX"], lay["PosY"] = 24 * PIXEL_FACTOR, -164 * PIXEL_FACTOR
     old = pb4_grid2_session(saved=saved)
     lines = core["dfp"](old, "party on")
-    eq(grid2_spot(old), ("TOPRIGHT", -247, -259), "V2 in use: the earlier default spot moves to the preset spot")
-    eq(core["has_line"](lines, "fhd preset 의 자리(퀘스트 목록 왼쪽, 위 끝 맞춤)"), True, "%r" % lines)
+    eq(grid2_spot(old), ("TOPRIGHT", -210, -566), "V2 in use: the earlier default spot moves to the preset spot")
+    eq(core["has_line"](lines, "fhd preset 의 자리(미터기 왼쪽, 위 끝 맞춤)"), True, "%r" % lines)
     eq(s.errors() + v2.errors() + back.errors() + old.errors(), [], "no errors")
 
 
@@ -928,7 +928,7 @@ def grid2_cells_follow_the_layout():
         core["dfp"](state, "preset " + request); core["dfp"](state, "go")
         state = pb4_grid2_session(saved=carry(state))
         eq(grid2_cells(state), cells, request + ": Grid2 cells")
-        eq(grid2_spot(state), ("TOPRIGHT", -247, -259), request + ": the window spot stays")
+        eq(grid2_spot(state), ("TOPRIGHT", -210, -566), request + ": the window spot stays")
     again = pb4_grid2_session(saved=carry(state))
     eq(grid2_cells(again), (66, 66), "plain login writes nothing")
     eq(s.errors() + state.errors() + again.errors(), [], "no errors")
