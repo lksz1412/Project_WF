@@ -48,8 +48,8 @@ R67 승인. 얼라이언스 단축바와 채팅창의 공통 경계를 먼저 �
 | `Codex/results/theme-fidelity-35/README.md:1~40` | 14종 비교 목록. 실게임 결과와 구분 |
 | `Codex/plans/2026-12-21-live-themes-plan.md` | 승인 계획 |
 | `Codex/plans/2026-12-21-live-themes-phase36.1-세부계획.md`, `…phase36.2-세부계획.md` | GO 후 Phase 착수 때 생성 |
-| `Codex/results/live-themes-36/` | GO 후 변환본·명세·오프라인 증거·복구 사본·전환 결과 예정 |
-| `Codex/results/handoffs/live-themes-36/` | 발주와 작업·검수 기록. 생성·이동 때 구조 맵 갱신 |
+| `Codex/results/live-themes-36/` | 얼라이언스 3규격 재질 복원본. 복구 사본과 선별 목록은 D:/Projects/Project_WF/_local_only/wf36-r67에 별도 보존 |
+| `Codex/results/handoffs/live-themes-36/` | 104~107 발주와 작업·검수 기록. Step 이력과 PHASE_36.1 및 PHASE_36.2 결과는 Codex/results 아래에 둔다 |
 | `Codex/results/handoffs/live-themes-36/field.md:1~13` | 총괄의 현장·모의 검사 근거. 전문 직접 정독 후 위 값과 한계를 대조. 검수 입력에 포함 |
 | 게임 `Interface/AddOns/!DevilForever_Core`, `DevilForever_Appearance`, `DevilForever_Skin_StatusStrip` | 읽은 Theme.lua:1~263, Appearance.lua:1~195, ThemeSwitcher.lua:1~270 및 WholeFrames 배치 데이터. GO 후 필요한 테마 경로만 변경 |
 | 게임 `Interface/AddOns/PitBull4/Modules/Aura/` | 승인한 범위에서 표시 개수·줄 높이의 필요 부분만. 관련 소스는 실행 전 전문 정독 |
@@ -77,8 +77,8 @@ R67 승인. 얼라이언스 단축바와 채팅창의 공통 경계를 먼저 �
 
 | Phase | 세부 계획서 예정 파일 | Step | 상태 |
 |---|---|---|---|
-| 36.1 표시 점검·적용본 준비 | `2026-12-21-live-themes-phase36.1-세부계획.md` | 104~105 | 승인 |
-| 36.2 검증·선별 설치 | `2026-12-21-live-themes-phase36.2-세부계획.md` | 106~107 | 36.1 결과·검증 후 |
+| 36.1 표시 점검·적용본 준비 | `2026-12-21-live-themes-phase36.1-세부계획.md` | 104~105 | 완료 |
+| 36.2 검증·선별 설치 | `2026-12-21-live-themes-phase36.2-세부계획.md` | 106~107 | 설치 준비 |
 
 ## Implementation Interfaces
 
@@ -113,7 +113,7 @@ R67 승인. 얼라이언스 단축바와 채팅창의 공통 경계를 먼저 �
 
 ## Correction History
 
-2026-12-21 초안. R59~62를 신규 36장 Step104~107로 구성했다. R64로 총괄이 별도로 마친 기존 슬롯 16장 전달은 본장 중복 설치에서 제외하고 20장 유지·트롤 3장 및 제품 연동·14종 최종 확인으로 정정했다. 기존 등록 12종의 파일 반영과 얼라이언스 화면을 확인했다. R63은 담당 변경이 아니다. 35장 설치 제외를 소급 변경하지 않는다. R67로 오라 수정과 전체 연동·설치·리로드 승인. 얼라이언스 공통 테두리만 추가 변경. R71~74로 외곽 직각과 전폭 단차 제거 확정. R75가 단색 금선과 남은 단차를 지적해 접합부와 재질을 다시 조정한다. R76으로 설치 전 원래 금속 질감 복원 및 검증을 105에 추가했다. Phase 종료 시 이력은 `2026-12-21-live-themes-plan_이력.md`로 옮긴다.
+[36.1 변경 기록](2026-12-21-live-themes-plan_이력.md)
 
 ## Decisions Required
 
