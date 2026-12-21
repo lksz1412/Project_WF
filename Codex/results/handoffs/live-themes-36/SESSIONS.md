@@ -26,3 +26,10 @@ R75 /root/build36 동일 작업 중간 결과에 대한 추가 대조 104/materi
 108 동일 B 설치 전 검수 반환. 후속 화면 확인 대기. 2026-12-21T21:31:22.941+09:00
 108 /root/visual36 같은 B 재개. 현장 관심 영역과 checks.md 한정. 실행 모델·강도·사용량·context·compaction 미관측. 2026-12-21T21:33:43.5337766+09:00
 108 같은 B 현장 검수 종료. 108/audit-live.md의 3개 영역 및 checks.md, 실제 모델·강도·사용량·context·compaction 미관측. 2026-12-21T21:35:08.2050199+09:00
+## 36.2-rev 2026-12-21T21:41:16.4425749+09:00
+109 /root/mana109 bada-a2-coder gpt-6.1-sol high 설정. 109/brief.md 범위. 실행 모델·강도·사용량·context·compaction 미관측.
+109 /root/mana109 반환. --before가 커밋 후에도 원래 판을 검사하도록 같은 A 재개. 2026-12-21T21:46:18.3535873+09:00
+109 A 종료, 검수 B /root/manacheck109 bada-b-auditor gpt-6.1-sol high 설정, 109/review-brief.md 범위. 실제 모델·강도·사용량·context·compaction 미관측. 2026-12-21T21:48:02.0990039+09:00
+109 B 사전 검수 반환. 109/audit_log.md. 실제 모델·강도·사용량·context·compaction 미관측. 2026-12-21T21:51:27.2809180+09:00
+109 같은 B 현장 검수 재개. checks.md와 마나 부분 두 장만, 실제 모델·강도·사용량·context·compaction 미관측. 2026-12-21T21:53:13.5114292+09:00
+109 검수 B 현장 대조 종료. 109/audit-live.md. 실제 사용량·실행 모델·강도·context·compaction 미관측. 2026-12-21T21:54:24.0133434+09:00

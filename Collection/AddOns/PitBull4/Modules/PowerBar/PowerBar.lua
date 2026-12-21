@@ -247,6 +247,20 @@ function PitBull4_PowerBar:GetExampleColor(frame)
 	return unpack(PitBull4.PowerColors.MANA)
 end
 
+function PitBull4_PowerBar:GetBackgroundColor(frame)
+	if self:GetLayoutDB(frame).custom_background then
+		return nil
+	end
+	if PitBull4:IsInConfigMode() or (frame.force_show and not PitBull4.Utils.FrameHasUnit(frame)) then
+		return nil, nil, nil, 0
+	end
+	local _, power_token = resolve_power(frame.best_unit or frame.unit)
+	if power_token == "MANA" then
+		return nil, nil, nil, 0
+	end
+end
+PitBull4_PowerBar.GetExampleBackgroundColor = PitBull4_PowerBar.GetBackgroundColor
+
 function PitBull4_PowerBar:UNIT_POWER_FREQUENT(event, unit, power_type)
 	if not unit then return end
 	queue_unit(unit)
