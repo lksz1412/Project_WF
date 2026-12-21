@@ -85,7 +85,7 @@ R78·79의 작업 경로는 Collection/AddOns/PitBull4/Modules/PowerBar/PowerBar
 |---|---|---|---|
 | 36.1 표시 점검·적용본 준비 | `2026-12-21-live-themes-phase36.1-세부계획.md` | 104~105 | 완료 |
 | 36.2 검증·선별 설치 | `2026-12-21-live-themes-phase36.2-세부계획.md` | 106~108 | 완료 |
-| 36.2-rev 마나 | 2026-12-21-live-themes-phase36.2-rev-세부계획.md | 109 | 진행 중 |
+| 36.2-rev 마나 | 2026-12-21-live-themes-phase36.2-rev-세부계획.md | 109 | 완료 |
 
 ## Implementation Interfaces
 
@@ -123,8 +123,6 @@ R78·79의 작업 경로는 Collection/AddOns/PitBull4/Modules/PowerBar/PowerBar
 표의 시간은 추정이다. 추가 작업 시작 시 현재 파일을 적용 기록과 대조해 다른 변경을 보존한다. 게임 적용은 요청된 테마와 오라 파일 및 R77의 하단 단축바 스킨과 R78·79의 마나 표시로 한정한다. 트롤·투명판을 포함한 선택 목록 변경 후에는 재시작 없이 리로드만으로 표시되는지 실측한다. 재시작이 필요해도 게임을 임의로 종료하지 않는다.
 
 ## Correction History
-
-R78·79가 마나 배경의 원인 확인에서 실제 수정으로 범위를 넓혔다. 마지막 요청에 따라 투명으로 적용한다. R80·81에 따라 시험 모드에서만 본 보조 막대는 그대로 보존한다.
 
 [36장 변경 기록](2026-12-21-live-themes-plan_이력.md)
 
