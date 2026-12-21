@@ -19,3 +19,5 @@ R75 /root/build36 동일 작업 중간 결과에 대한 추가 대조 104/materi
 ## 36.2 2026-12-21T21:04:37.1027747+09:00
 36.2 /root/stage36 bada-a3-worker medium. 106/brief.md의 형식 검증과 복구 모의만, 실행 모델·강도·사용량·compaction·context 미관측. 2026-12-21T21:04:45.0903139+09:00
 106 /root/stage36 종료. 실제 사용량 미관측. 2026-12-21T21:06:51.7565080+09:00
+36.2 현장 시각 검수 B /root/visual36 bada-b-auditor high. 107 게임 화면 발주. 실행 모델·강도·사용량·context·compaction 미관측. 2026-12-21T21:12:58.8240761+09:00
+107 /root/visual36 종료. 107/audit_log.md에 근거와 한계를 기록했다. 실제 모델·강도·사용량·context·compaction 미관측. 2026-12-21T21:15:56.4134822+09:00
