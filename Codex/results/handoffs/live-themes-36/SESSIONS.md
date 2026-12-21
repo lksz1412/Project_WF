@@ -16,3 +16,6 @@ R75 /root/build36 동일 작업 중간 결과에 대한 추가 대조 104/materi
 105 같은 A /root/build36의 범위에 R76 은색 질감 복원 포함. 금테·직각·보호영역 유지. 105/silver-brief.md.
 105 A 종료. 동일 B /root/verify36 재개, 105/review-brief.md. 실제 모델·강도·사용량·context·compaction 미관측. 2026-12-21T20:56:43.8334095+09:00
 105 A와 B 종료. 105/work_log 및 audit_log 범위. 2026-12-21T21:03:48.7396370+09:00
+## 36.2 2026-12-21T21:04:37.1027747+09:00
+36.2 /root/stage36 bada-a3-worker medium. 106/brief.md의 형식 검증과 복구 모의만, 실행 모델·강도·사용량·compaction·context 미관측. 2026-12-21T21:04:45.0903139+09:00
+106 /root/stage36 종료. 실제 사용량 미관측. 2026-12-21T21:06:51.7565080+09:00
