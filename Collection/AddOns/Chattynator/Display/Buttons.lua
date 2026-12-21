@@ -302,7 +302,7 @@ function addonTable.Display.ButtonsBarMixin:Update()
       offsetY = -2
     end
     if position:match("inside") then
-      offsetX, offsetY = 26 + 2, -2
+      offsetX, offsetY = self:GetParent().devilForeverManaged and -2 or 28, -2
     end
     self.ScrollToBottomButton:SetPoint("BOTTOMRIGHT", self:GetParent().ScrollingMessages, "BOTTOMRIGHT", -2, 5)
     local startingOffsetY = offsetY
@@ -334,7 +334,7 @@ function addonTable.Display.ButtonsBarMixin:Update()
         offsetY = -2
       end
       if position:match("inside") then
-        offsetX, offsetY = -28, -2
+        offsetX, offsetY = self:GetParent().devilForeverManaged and 2 or -28, -2
       end
       self.ScrollToBottomButton:SetPoint("BOTTOMRIGHT", self:GetParent().ScrollingMessages, "BOTTOMRIGHT", -2, 5)
       local startingOffsetY = offsetY

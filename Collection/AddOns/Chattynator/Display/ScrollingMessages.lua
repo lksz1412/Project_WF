@@ -10,6 +10,7 @@ function addonTable.Display.ScrollingMessagesMixin:MyOnLoad()
   self:SetFlattensRenderLayers(true)
 
   self.scrollIndex = 1
+  self.lineOffset = 0
 
   self.visibleLines = {}
 
@@ -46,11 +47,31 @@ end
 
 function addonTable.Display.ScrollingMessagesMixin:Reset()
   self.scrollIndex = 1
+  self.lineOffset = 0
   self.currentFadeOffsetTime = 0
 end
 
 function addonTable.Display.ScrollingMessagesMixin:ScrollByAmount(amount)
-  self.scrollIndex = math.max(1, self.scrollIndex + amount)
+  if self.devilForeverManaged then
+    local newest = self.visibleLines[1]
+    local rows = newest and math.max(1, newest:GetNumLines()) or 1
+    local offset = (self.lineOffset or 0) + amount
+    if offset >= rows then
+      self.scrollIndex = self.scrollIndex + 1 + math.floor((offset - rows) / rows)
+      self.lineOffset = 0
+    elseif offset < 0 then
+      if self.scrollIndex > 1 then
+        self.scrollIndex = math.max(1, self.scrollIndex + amount)
+        self.lineOffset = offset
+      else
+        self.lineOffset = 0
+      end
+    else
+      self.lineOffset = offset
+    end
+  else
+    self.scrollIndex = math.max(1, self.scrollIndex + amount)
+  end
   self.scrollCallback()
 
   self:Render()
@@ -66,12 +87,13 @@ end
 
 function addonTable.Display.ScrollingMessagesMixin:ScrollToBottom()
   self.scrollIndex = 1
+  self.lineOffset = 0
   self.scrollCallback()
   self:Render()
 end
 
 function addonTable.Display.ScrollingMessagesMixin:AtBottom()
-  return self.scrollIndex == 1
+  return self.scrollIndex == 1 and (not self.devilForeverManaged or (self.lineOffset or 0) == 0)
 end
 
 function addonTable.Display.ScrollingMessagesMixin:SetOnScrollChangedCallback(callback)
@@ -139,7 +161,7 @@ function addonTable.Display.ScrollingMessagesMixin:UpdateAlphas(elapsed)
         fs.bar:SetShown(alpha > 0)
       end
 
-      if fadeEnabled and self.scrollIndex == 1 and math.max(fs.timestampValue + self.timestampOffset, self.currentFadeOffsetTime) + fadeTime - currentTime < 0 then
+      if fadeEnabled and self:AtBottom() and math.max(fs.timestampValue + self.timestampOffset, self.currentFadeOffsetTime) + fadeTime - currentTime < 0 then
         if not faded and self.accumulatedTime == 0 and alpha ~= 0 and (fs.animationFinalAlpha ~= 0 or fs.animationFinalTime == 0) then
           faded = true
           any = true
@@ -185,6 +207,18 @@ function addonTable.Display.ScrollingMessagesMixin:Render(newMessages)
     self.currentFadeOffsetTime = GetTime()
   end
 
+  if self.devilForeverManaged then
+    if newMessages and not self:AtBottom() then
+      for i = 1, newMessages do
+        local m = addonTable.Messages:GetMessageRaw(i)
+        if m and m.recordedBy == addonTable.Data.CharacterName and (not self.filterFunc or self.filterFunc(m)) then
+          self.scrollIndex = self.scrollIndex + 1
+        end
+      end
+    end
+    newMessages = nil
+    self:SetPoint("TOPLEFT", 0, 0)
+  end
   if newMessages == nil then
     self:Clear()
   end
@@ -283,6 +317,28 @@ function addonTable.Display.ScrollingMessagesMixin:Render(newMessages)
       end
     end
 
+    if self.devilForeverManaged then
+      local newest = self.visibleLines[1]
+      local rows = math.max(1, newest:GetNumLines())
+      if self.scrollIndex > #messages then
+        self.scrollIndex, self.lineOffset = #messages, rows - 1
+      elseif (self.lineOffset or 0) < 0 then
+        self.lineOffset = math.max(0, rows + self.lineOffset)
+      end
+      self.lineOffset = math.min(self.lineOffset or 0, rows - 1)
+      local lineHeight = newest:GetHeight() / math.max(1, newest:GetNumLines())
+      newest:SetPoint("BOTTOM", self, 0, -self.lineOffset * lineHeight)
+      -- Clip at the next complete wrapped row, retaining the rest of a long message for line scrolling.
+      local top = self:GetTop()
+      for _, fs in ipairs(self.visibleLines) do
+        if fs:GetTop() > top and fs:GetBottom() < top then
+          local rowHeight = fs:GetHeight() / math.max(1, fs:GetNumLines())
+          local hidden = math.ceil((fs:GetTop() - top) / rowHeight - 0.00001)
+          self:SetPoint("TOPLEFT", 0, -(top - (fs:GetTop() - hidden * rowHeight)))
+          break
+        end
+      end
+    end
     self:UpdateAlphas()
   end
 end

@@ -17,6 +17,7 @@ function addonTable.Display.ChatFrameMixin:OnLoad()
     self.ButtonsBar:Update()
     self:SavePosition()
     self:SaveSize()
+    if self.devilForeverManaged then self.ScrollingMessages:Render() end
   end)
 
   self.ScrollingMessagesWrapper = CreateFrame("Frame", nil, self)
@@ -76,6 +77,7 @@ function addonTable.Display.ChatFrameMixin:OnLoad()
     end
     if refreshState[addonTable.Constants.RefreshReason.Locked] then
       self.resizeWidget:SetShown(not addonTable.Config.Get(addonTable.Config.Options.LOCKED))
+      self:ApplyPreparedInterior()
     end
     if refreshState[addonTable.Constants.RefreshReason.MessageFont] then
       self:UpdateEditBox()
@@ -91,9 +93,11 @@ function addonTable.Display.ChatFrameMixin:OnLoad()
       if not ownWindowData then
         addonTable.Core.ReleaseClosedChatFrame(self:GetID())
       else
+        self:UpdatePreparedBounds()
         self:ClearAllPoints()
         self:SetPoint(unpack(addonTable.Config.Get(addonTable.Config.Options.WINDOWS)[self:GetID()].position))
         self:SetSize(unpack(addonTable.Config.Get(addonTable.Config.Options.WINDOWS)[self:GetID()].size))
+        self:ApplyPreparedInterior()
         self.ButtonsBar:Update()
       end
     elseif settingName == addonTable.Config.Options.BUTTON_POSITION then
@@ -152,10 +156,12 @@ function addonTable.Display.ChatFrameMixin:OnLoad()
     if self:GetID() == 1 then
       ChatFrame1EditBox:SetAlpha(self:GetAlpha())
     end
+    self:UpdatePreparedHover()
   end)
 end
 
 function addonTable.Display.ChatFrameMixin:Reset()
+  self:UpdatePreparedBounds()
   local function SetPosition()
     self:SetPoint(unpack(addonTable.Config.Get(addonTable.Config.Options.WINDOWS)[self:GetID()].position))
   end
@@ -181,6 +187,7 @@ function addonTable.Display.ChatFrameMixin:Reset()
   self:ApplyButtonPositionAnchors()
   self:ApplyTabsShowing()
 
+  self:ApplyPreparedInterior()
   self.TabsBar:RefreshTabs()
 end
 
@@ -221,6 +228,83 @@ function addonTable.Display.ChatFrameMixin:ApplyButtonPositionAnchors()
   end
 end
 
+function addonTable.Display.ChatFrameMixin:UpdatePreparedBounds()
+  local setup = DevilForever_ChatSetup
+  self.devilForeverManaged = setup and setup.IsManagedChattynatorWindow and setup.IsManagedChattynatorWindow(self:GetID()) or false
+  self.ScrollingMessages.devilForeverManaged = self.devilForeverManaged
+  if not setup or not setup.IsManagedChattynatorWindow then
+    local size = addonTable.Config.Get(addonTable.Config.Options.WINDOWS)[self:GetID()].size
+    self:SetResizeBounds(math.min(240, size[1]), math.min(140, size[2]))
+  else
+    self:SetResizeBounds(self.devilForeverManaged and 80 or 240, self.devilForeverManaged and 80 or 140)
+  end
+end
+
+function addonTable.Display.ChatFrameMixin:ApplyPreparedInterior()
+  if not self.devilForeverManaged or addonTable.Config.Get(addonTable.Config.Options.CURRENT_SKIN) ~= "devilforever" then return end
+  local position = addonTable.Config.Get(addonTable.Config.Options.BUTTON_POSITION)
+  local buttons = addonTable.Config.Get(addonTable.Config.Options.SHOW_BUTTONS)
+  local buttonsVisible = buttons == "always" or buttons == "hover" and self.preparedButtons
+  self.ScrollingMessagesWrapper:SetPoint("TOPLEFT", buttonsVisible and position == "inside_left" and 32 or 4,
+    -4)
+  self.ScrollingMessagesWrapper:SetPoint("BOTTOMRIGHT", buttonsVisible and position == "inside_right" and -32 or -1, 7)
+  local setup = DevilForever_ChatSetup
+  local centre = setup and setup.GetChattynatorTabCentre and setup.GetChattynatorTabCentre()
+  if centre then
+    local windowTop = addonTable.Config.Get(addonTable.Config.Options.WINDOWS)[self:GetID()].position[5]
+    local offset = centre - windowTop + 6
+    self.TabsBar:ClearAllPoints()
+    self.TabsBar:SetPoint("TOPLEFT", self, "TOPLEFT", 4, offset)
+    self.TabsBar:SetPoint("TOPRIGHT", self, "TOPRIGHT", -26, offset)
+    self.TabsBar:SetHeight(12)
+  end
+  self.resizeWidget:ClearAllPoints()
+  self.resizeWidget:SetSize(12, 12)
+  self.resizeWidget:SetPoint("TOPRIGHT", self.TabsBar, "TOPRIGHT", 24, 0)
+  self.resizeWidget:SetShown(self.preparedTools and not addonTable.Config.Get(addonTable.Config.Options.LOCKED) or false)
+  self.ScrollingMessages.devilForeverManaged = true
+  if self:GetID() == 1 and addonTable.Config.Get(addonTable.Config.Options.EDIT_BOX_POSITION) == "bottom" then
+    local bottom = setup and setup.GetChattynatorInputBottom and setup.GetChattynatorInputBottom()
+    if bottom then
+      local windowTop = addonTable.Config.Get(addonTable.Config.Options.WINDOWS)[1].position[5]
+      ChatFrame1EditBox:ClearAllPoints()
+      ChatFrame1EditBox:SetPoint("BOTTOMLEFT", self, "TOPLEFT", 8, bottom - windowTop)
+      ChatFrame1EditBox:SetPoint("BOTTOMRIGHT", self, "TOPRIGHT", -24, bottom - windowTop)
+    end
+  end
+end
+
+function addonTable.Display.ChatFrameMixin:UpdatePreparedHover()
+  if not self.devilForeverManaged or addonTable.Config.Get(addonTable.Config.Options.CURRENT_SKIN) ~= "devilforever" then return end
+  local tabs = addonTable.Config.Get(addonTable.Config.Options.SHOW_TABS) == "hover"
+  local buttons = addonTable.Config.Get(addonTable.Config.Options.SHOW_BUTTONS) == "hover"
+  local tabHover = self.TabsBar:IsMouseOver() or self.resizeWidget:IsMouseOver() or false
+  local buttonHover = self.ButtonsBar.active and self.ButtonsBar:IsMouseOver() or false
+  if self:IsMouseOver() then
+    local x = GetCursorPosition() / self:GetEffectiveScale() - self:GetLeft()
+    buttonHover = buttonHover or x >= 0 and x <= 8
+  end
+  local buttonOpen = buttonHover or buttons and self.ButtonsBar.active or false
+  local tabOpen = tabHover or tabs and self.TabsBar.active or false
+  local widthChanged = buttonOpen ~= (self.preparedButtons or false)
+  if widthChanged or tabOpen ~= (self.preparedTools or false) then
+    self.preparedButtons, self.preparedTools = buttonOpen, tabOpen
+    self:ApplyPreparedInterior()
+    if widthChanged then
+      self.ButtonsBar:Update()
+      self.ScrollingMessages:Render()
+    end
+  end
+  if tabs and tabHover ~= self.preparedTabHover then
+    self.preparedTabHover = tabHover
+    if tabHover then self.TabsBar:OnEnter() else self.TabsBar:OnLeave() end
+  end
+  if buttons and buttonHover ~= self.preparedButtonHover then
+    self.preparedButtonHover = buttonHover
+    if buttonHover then self.ButtonsBar:OnEnter() else self.ButtonsBar:OnLeave() end
+  end
+end
+
 function addonTable.Display.ChatFrameMixin:ApplyTabsShowing()
   local position = addonTable.Config.Get(addonTable.Config.Options.BUTTON_POSITION)
   self.ScrollingMessages:SetPoint("TOPRIGHT",position == "outside_right" and -34 or 0, 0)
@@ -229,6 +313,7 @@ function addonTable.Display.ChatFrameMixin:ApplyTabsShowing()
   else
     self.ScrollingMessagesWrapper:SetPoint("TOPLEFT", position == "outside_left" and 34 or 2, -5)
   end
+  self:ApplyPreparedInterior()
 end
 
 function addonTable.Display.ChatFrameMixin:UpdateEditBox()
@@ -277,6 +362,7 @@ function addonTable.Display.ChatFrameMixin:UpdateEditBox()
       r:SetFontObject(font)
     end
   end
+  self:ApplyPreparedInterior()
 end
 
 function addonTable.Display.ChatFrameMixin:SetFilter(func)

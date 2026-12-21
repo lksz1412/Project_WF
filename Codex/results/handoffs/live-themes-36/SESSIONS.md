@@ -33,3 +33,19 @@ R75 /root/build36 동일 작업 중간 결과에 대한 추가 대조 104/materi
 109 B 사전 검수 반환. 109/audit_log.md. 실제 모델·강도·사용량·context·compaction 미관측. 2026-12-21T21:51:27.2809180+09:00
 109 같은 B 현장 검수 재개. checks.md와 마나 부분 두 장만, 실제 모델·강도·사용량·context·compaction 미관측. 2026-12-21T21:53:13.5114292+09:00
 109 검수 B 현장 대조 종료. 109/audit-live.md. 실제 사용량·실행 모델·강도·context·compaction 미관측. 2026-12-21T21:54:24.0133434+09:00
+## 36.2-rev2 2026-12-21T22:45:19.6621733+09:00
+110 /root/chat110 bada-a2-coder gpt-6.1-sol high 설정. 110/brief.md의 채팅 창과 시험. 실제 모델·강도·사용량·context·compaction 미관측.
+110 A 반환. /root/check110 검수 B bada-b-auditor gpt-6.1-sol high 설정. 110/review-brief.md 영역. 실행 모델·강도·사용량·context·compaction 미관측. 2026-12-21T22:58:29.9910352+09:00
+110 B 반환. 같은 /root/chat110 재개, 스크롤 경계 및 시험. 실제 모델·강도·context·compaction·사용량 미관측. 2026-12-21T23:04:00.3353015+09:00
+110 A 수정 반환. 동일 B /root/check110 재개, 역방향 경계와 연동부 검증. 모델·강도·사용량·compaction·context 실제 미관측. 2026-12-21T23:06:04.8224557+09:00
+110 같은 B 수정 검증 반환. 화면 검수 대기. 2026-12-21T23:07:08.4202542+09:00
+110 A /root/chat110 재개. 1번 실제 기존 창 복귀와 입력 오른쪽 여백. 실제 사용량·강도·모델·context·compaction 미관측. 2026-12-21T23:09:00.1673227+09:00
+110 A 반환. 동일 B /root/check110 field-fix 사전 대조 재개. 사용량·강도·context·compaction·모델 미관측. 2026-12-21T23:11:04.4831022+09:00
+110 같은 B 사전 확인 반환. R100으로 /root/chat110 재개, 110/edge.md. 실제 모델·강도·사용량·compaction·context 미관측. 2026-12-21T23:13:58.7359868+09:00
+110 R100~104 A 반환, 같은 B /root/check110 재개. 110/edge.md와 잠금 검토, 실제 강도·모델·사용량·context·compaction 미관측. 2026-12-21T23:21:36.8864372+09:00
+110 B 반환. 동일 A /root/chat110 R105 재개. 110/input.md. 모델·강도·사용량·context·compaction 미관측. 2026-12-21T23:28:40.5567088+09:00
+110 A 반환. 동일 B /root/check110 110/input.md 재개, 실제 모델·강도·사용량·context·compaction 미관측. 2026-12-21T23:36:34.4522672+09:00
+B 반환, 동일 /root/chat110 간격 조정 재개 110/input.md. 실제 모델·강도·사용량·context·compaction 미관측. 2026-12-21T23:40:13.8488234+09:00
+110 A 반환. 동일 B /root/check110 최종 입력 간격 대조. 실제 모델·강도·usage·context·compaction 미관측. 2026-12-21T23:41:46.8540370+09:00
+110 동일 B /root/check110 4K 실제 표시 확인. 실제 모델·강도·토큰·context·compaction 미관측. 2026-12-21T23:45:17.6500156+09:00
+110 B 반환, 같은 A·B 대기. 110/audit-live.md 참고. 2026-12-21T23:46:55.5487854+09:00

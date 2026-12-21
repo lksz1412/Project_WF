@@ -100,17 +100,7 @@ local function joinedChannels(b)
   return others, lfg
 end
 
--- Chattynator window layout (Display/Main.lua, with tabs shown and buttons inside): the message
--- area (ScrollingMessagesWrapper) starts MESSAGE_TOP units below the window top with the tab row
--- above it, MESSAGE_LEFT units from the window's left edge, flush with its right edge, and
--- MESSAGE_BOTTOM units above the bottom of windows 2 and 3. Window 1 keeps the input box in its
--- bottom part, below the message area.
-local MESSAGE_TOP, MESSAGE_LEFT, MESSAGE_BOTTOM = 27, 2, 5
--- The tab row is the top TAB_ROW units of the window (Display/Main.lua TabsBar height).
-local TAB_ROW = 22
--- Chattynator's resize bounds (Display/Main.lua SetResizeBounds): the client raises a smaller window
--- to these and Chattynator saves the raised size.
-local MIN_WIDTH, MIN_HEIGHT = 240, 140
+local MIN_WIDTH = 80
 -- Placement rule revision: a seeded profile below it has its three windows placed once again
 -- (the receipts of earlier rules can no longer match).
 local FIT_VERSION = 2
@@ -174,28 +164,28 @@ local function panelInner(role)
   return left * pixel, -top * pixel, right * pixel, -bottom * pixel
 end
 
--- Centre of the theme strip above the chat panels as a TOPLEFT y offset in UIParent units, or nil.
-local function stripCentre()
-  local _, top, _, bottom, pixel = rootRect("appearance.ribbon")
-  if not top then return end
-  return -(top + bottom) / 2 * pixel
+-- The shared title strip ends at the chat panel edge; keep its title just inside that edge.
+function addon.GetChattynatorTabCentre()
+  local _, _, _, bottom, pixel = rootRect("appearance.ribbon")
+  return bottom and -(bottom - 2) * pixel
 end
 
--- Window of a role: its tab row centred on the theme strip, its message area's left, right and
--- bottom on the panel's inner rectangle (window 1: the area above its input box) and its top
--- MESSAGE_TOP below the window top, never above the panel's inner top. A window smaller than
--- Chattynator's resize bounds grows upwards. Nil without the appearance layout.
+-- The input floats above the upper action bar, leaving its existing activation behaviour intact.
+function addon.GetChattynatorInputBottom()
+  local _, top, _, _, pixel = rootRect("appearance.upper")
+  local core = DevilForever_Core
+  local active = core and core.Presets and core.Presets.GetActive and core.Presets:GetActive()
+  local family = type(active) == "string" and active:match("^(%a+)")
+  local gap = ({fhd = 24, qhd = 48, uhd = 64})[family]
+  return top and gap and -(top - gap) * pixel
+end
+
+-- The window body occupies the panel interior; titles and input have separate anchors.
 local function prepared(role)
   local left, top, right, bottom = panelInner(role)
   if not left then return end
-  local x = math.max(0, left - MESSAGE_LEFT)
-  local strip = stripCentre()
-  local windowTop = strip and strip + TAB_ROW / 2 or top + MESSAGE_TOP
-  windowTop = math.min(windowTop, top + MESSAGE_TOP)
-  local windowBottom = role == "public" and bottom or bottom - MESSAGE_BOTTOM
-  local width = math.max(MIN_WIDTH, right - x)
-  local height = math.max(MIN_HEIGHT, windowTop - windowBottom)
-  return {"TOPLEFT", "UIParent", "TOPLEFT", x, windowBottom + height}, {width, height}
+  return {"TOPLEFT", "UIParent", "TOPLEFT", left, top},
+    {math.max(MIN_WIDTH, right - left), math.max(80, top - bottom)}
 end
 
 local function placements(first)
@@ -249,6 +239,11 @@ local function seed(b, state, profile)
     for _, tab in ipairs(tabs) do window.tabs[#window.tabs + 1] = tab end
     seeded[index] = window
   end
+  state.profiles[profile] = "seeded"
+  state.lfgTab = lookingForGroup.name
+  state.lfg = lfg[1]
+  state.layout = {preset = DevilForever_Core and DevilForever_Core.Presets and DevilForever_Core.Presets:GetActive(),
+    version = FIT_VERSION, windows = {copyPlace(seeded[1]), copyPlace(seeded[2]), copyPlace(seeded[3])}}
   b.Set(b.Options.WINDOWS, seeded)
   b.Set(b.Options.STORE_MESSAGES, false)
   b.Set(b.Options.SHOW_TABS, "hover")
@@ -256,11 +251,7 @@ local function seed(b, state, profile)
   b.Set(b.Options.BUTTON_POSITION, "inside_left")
   b.Set(b.Options.TIMESTAMP_FORMAT, " ")  -- Chattynator's "None": no time column
   state.timestamps = "set"
-  state.profiles[profile] = "seeded"
-  state.lfgTab = lookingForGroup.name
-  state.lfg = lfg[1]
-  state.layout = {preset = DevilForever_Core and DevilForever_Core.Presets and DevilForever_Core.Presets:GetActive(),
-    version = FIT_VERSION, windows = {copyPlace(seeded[1]), copyPlace(seeded[2]), copyPlace(seeded[3])}}
+  b.Set(b.Options.LOCKED, true)
 end
 
 local frame = CreateFrame("Frame")
@@ -334,12 +325,16 @@ end
 -- A seeded profile from an earlier placement rule (layout version below FIT_VERSION) has its three
 -- windows placed once more whatever their receipts say: earlier rules gave sizes Chattynator raised
 -- to its resize bounds, so their receipts no longer matched windows nobody moved.
+local layoutRefreshed = false
 function addon.FollowChattynatorLayout()
   local b = bridge()
   if not b or inCombat("layout") then return false end
   local state = seededProfile(b)
   local receipt = state and type(state.layout) == "table" and state.layout.windows
-  if type(receipt) ~= "table" then return false end
+  if type(receipt) ~= "table" then
+    if not layoutRefreshed then layoutRefreshed = true; b.WindowsChanged() end
+    return false
+  end
   local windows = b.Get(b.Options.WINDOWS)
   -- a profile seeded before the time column was turned off loses it once, only while it still shows
   -- Chattynator's default format (a format the player chose stays)
@@ -373,8 +368,33 @@ function addon.FollowChattynatorLayout()
   end
   if refit and placedAll then state.layout.version = FIT_VERSION end
   state.layout.preset = DevilForever_Core and DevilForever_Core.Presets and DevilForever_Core.Presets:GetActive()
-  if changed then b.WindowsChanged() end
+  if changed or not layoutRefreshed then layoutRefreshed = true; b.WindowsChanged() end
   return changed
+end
+
+-- Only windows that still match their placement receipt receive the prepared interior.
+function addon.IsManagedChattynatorWindow(index)
+  local b = bridge()
+  local state = b and seededProfile(b)
+  local placed = state and state.layout and state.layout.windows and state.layout.windows[index]
+  local window = b and b.Get(b.Options.WINDOWS)[index]
+  return placed ~= nil and window ~= nil and same(window.position, placed.position) and same(window.size, placed.size)
+end
+
+-- An explicit request restores only the public window to the current prepared panel.
+function addon.RefitChattynatorPublic()
+  local b = bridge()
+  if not b or InCombatLockdown() then return false end
+  local state = seededProfile(b)
+  local receipt = state and type(state.layout) == "table" and state.layout.windows
+  local window = b.Get(b.Options.WINDOWS)[1]
+  if type(receipt) ~= "table" or type(window) ~= "table" then return false end
+  local position, size = prepared("public")
+  if not position then return false end
+  window.position, window.size = position, size
+  receipt[1] = copyPlace(window)
+  b.WindowsChanged()
+  return true
 end
 
 -- Hangul/English (IME) switching in ChatFrame1EditBox comes back after a scale change on the box
@@ -427,4 +447,15 @@ if Core and Core.Theme and type(Core.Theme.RegisterCallback) == "function" then
   Core.Theme:RegisterCallback(frame, function()
     if addon.ChattynatorActive() then later("layout", addon.FollowChattynatorLayout) end
   end)
+end
+
+local fitCommandAvailable = true
+for key, value in pairs(_G) do
+  if type(key) == "string" and key:match("^SLASH_") and type(value) == "string" and value:lower() == "/dfchatfit" then
+    fitCommandAvailable = false
+  end
+end
+if fitCommandAvailable and type(SlashCmdList) == "table" and SlashCmdList.DEVILFOREVERCHATFIT == nil then
+  SLASH_DEVILFOREVERCHATFIT1 = "/dfchatfit"
+  SlashCmdList.DEVILFOREVERCHATFIT = addon.RefitChattynatorPublic
 end

@@ -1,0 +1,11 @@
+# 110 대화창 정렬
+기준 D:/Projects/Project_WF/_local_only/hud35 작업 사본 ffb6ada1. 36장 계획의 늘 지킬 제약과 36.2-rev2 세부계획·요청 대장·TRIAGE_phase36.2-rev2.md·이 발주문 전문. R94 “그리고 대화창 사이즈 조절해서 좀 제대로 테마 칸에좀 맞춰라 지금 완전 개판이다.” 현재 4K 트롤 테마. 다른 테마에도 적용되는 공통 채팅 칸을 쓴다. 원본 39장·프리셋·폰트 크기·기존 채널·입력·사용자 설정·다른 수동 배치·Grid2·미터기 등 보존. 게임과 설정 파일은 접근하지 않는다.
+실제 관리되는 상태는 seeded, 버전 2, 3개 receipt 모두 유효. 3840×2160 물리 pixel=0.555555568, 창들의 TOPLEFT x=9.11111/539.66669/1613.00012 y=-995.66675, size 509.2222×173.22226/178.22224/178.22224. 메시지 font16, spacing5, 버튼 inside_left 및 hover, 아래 입력창, 잠금 false. 실제 플레이 화면에서 상단의 resizeWidget 사선이 글자 위에 있고 최상단 행은 일부만 잘려 노출된다. 1번 입력창 테두리와 한영 표시도 기둥과 겹치지 않아야 한다. 모서리 핸들은 본문을 차지하지 않게 하고, 글자·버튼·탭·입력 전체를 본문 칸 안에 넣는다. 3개 창의 표시 여백은 통일하고 너비·높이 낭비 최소화. 4K 물리 안쪽 x=[12,941), [967,1896), [2899,3828) y=[1832,2112); 1440 x=[8,610),[628,1230),[1950,2552) y=[1194,1402); 1080 x=[6,431),[445,870),[1489,1914) y=[866,1046). 테마가 별도 textInset을 요구하면 해당 값도 확인. 실제 탭이 윗줄 단축바를 덮지 않도록 한다. 기존 채팅창 임의 이동은 덮지 않고 관리된 영수증을 따라 수정. 폰트 축소로 해결 금지. partial first line은 맨 위 메시지 전체를 숨겨 읽을 수 없게 하지 말고, 완전한 줄로 보이게 처리(긴 메시지를 통째로 놓치지 말 것). 입력 활성화 때 겹치지 않게 한다.
+| 곳 | 유형 | 찾은 방법 | 영향도 | 이유 |
+|---|---|---|---|---|
+| Collection/AddOns/DevilForever_ChatSetup/Chattynator.lua | 생성·복원·호출 | panelInner, prepared, FollowChattynatorLayout, placements, seeded profile·이벤트 | 함께 고침 | 기존·신규 3개 창의 실제 칸을 기준으로 |
+| Collection/AddOns/Chattynator/Display/{Main,ScrollingMessages,Buttons,Tabs}.lua, Skins/DevilForever.lua | 읽는 쪽·소비·저장 | SetResizeBounds, 탭·조절·입력·본문 실제 anchors, 메시지 표시와 clip | 필요한 연동만 고침 | 240×140과 실제 배율 대조. 다른 스킨·임의 이동 창 유지 |
+| Core/Presets/{fhd,qhd,uhd}.lua, DevilForever_Appearance/Composition.lua 및 ChatLayout.lua | 입력·이웃·대체 흐름 | appearance.chat1~3, TextInset, 원래 창 처리 | 확인만 | 배치와 기본값 보존 |
+| Collection/tests/chatsetup/run.py | 잠근 시험 및 사용처 | 채팅 창 시험·전체 호출 | 필요한 항목만 갱신 및 110 추가 시험 | 기준이 바뀌는 구체적 근거와 검사 유지. 기존 시험 약화 금지 |
+| Collection/patches/Chattynator.patch | 생성된 사본 | patches.py 재생성 | 총괄 처리 | A는 수정 금지 |
+적용 제품 파일은 위 지정 중 필요한 것만. A는 경계 확인·영향 지도 보완·구현·실제 연동 시험 및 정독행과 명령·판정을 110/work_log.md에 기록. 실서버 및 설치는 총괄이 한다. 기존 성공 시험 반복 금지. 정리 삭제 금지. 신속히 진행.

@@ -919,6 +919,7 @@ PRESETS = ("fhd", "qhd", "uhd")
 GEOMETRY_ITEMS = {preset: _preset_items(preset) for preset in PRESETS}
 
 CHATTY_STUBS = r"""
+SlashCmdList = {}
 function strsplit(sep, text)
   local out = {}
   for part in (text .. sep):gmatch("(.-)%" .. sep) do out[#out + 1] = part end
@@ -1092,11 +1093,11 @@ def chattynator_seed_writes_three_windows_once():
     w = windows(s)
     eq(len(w), 3, "three windows")
     eq([w[i]["position"] for i in (1, 2, 3)],
-       [{1: "TOPLEFT", 2: "UIParent", 3: "TOPLEFT", 4: 0, 5: -1801},
-        {1: "TOPLEFT", 2: "UIParent", 3: "TOPLEFT", 4: 954, 5: -1801},
-        {1: "TOPLEFT", 2: "UIParent", 3: "TOPLEFT", 4: 2886, 5: -1801}],
-       "uhd places: tab rows centred on the theme strip (1804-1820), sides from the chat panels")
-    eq([w[i]["size"] for i in (1, 2, 3)], [{1: 952, 2: 322}, {1: 953, 2: 327}, {1: 953, 2: 327}],
+       [{1: "TOPLEFT", 2: "UIParent", 3: "TOPLEFT", 4: 1, 5: -1821},
+        {1: "TOPLEFT", 2: "UIParent", 3: "TOPLEFT", 4: 956, 5: -1821},
+        {1: "TOPLEFT", 2: "UIParent", 3: "TOPLEFT", 4: 2888, 5: -1821}],
+       "uhd places: whole windows inside the chat panels")
+    eq([w[i]["size"] for i in (1, 2, 3)], [{1: 951, 2: 302}, {1: 951, 2: 302}, {1: 951, 2: 302}],
        "uhd sizes from the chat panels")
     public = w[1]["tabs"][1]
     eq((public["name"], public["invert"]), ("GENERAL", True), "window 1 public tab")
@@ -1200,14 +1201,14 @@ def chattynator_unmoved_windows_follow_preset_moved_ones_stay():
     s.g.TEST_edit("appearance.chat1")
     s.g.TEST_runTimers()
     w = windows(s)
-    eq((w[1]["position"][4], w[1]["size"][1]), (0, 617), "window 1 follows qhd")
+    eq((w[1]["position"][4], w[1]["size"][1]), (1, 616), "window 1 follows qhd")
     eq(w[2]["position"][4], 1234, "moved window 2 kept")
-    eq((w[3]["position"][4], w[3]["size"][1]), (1941, 618), "window 3 follows qhd")
+    eq((w[3]["position"][4], w[3]["size"][1]), (1943, 616), "window 3 follows qhd")
     eq(sorted(s.db()["chattynator"]["layout"]["windows"]), [1, 3], "moved window released")
     s.g.TEST_pixel = 0.5
     s.g.TEST_fire("UI_SCALE_CHANGED")
     s.g.TEST_runTimers()
-    eq(windows(s)[3]["position"][4], 969.5, "screen scale reflow")
+    eq(windows(s)[3]["position"][4], 971.5, "screen scale reflow")
 
 
 @case
@@ -1410,23 +1411,17 @@ def strip_centre(preset, pixel):
 
 
 def check_fit(w, preset, pixel, what, border=1, side=0, screen=None):
-    """Tab rows centred on the strip, message area sides and bottom on the panel inner rectangle,
-    message top inside it, sizes within Chattynator's resize bounds, nothing past the screen."""
+    """Whole windows, including tabs and input, fit the panel interior."""
     for index, key in enumerate(("chat1", "chat2", "chat3"), start=1):
         window = w[index]
-        left, top, right, bottom = message_area(window, index == 1)
+        x, top = window["position"][4], window["position"][5]
+        rect = (x, top, x + window["size"][1], top - window["size"][2])
         want = panel_inner(preset, key, pixel, border, side)
         name = "%s window %d" % (what, index)
-        eq(round(left, 6), round(max(want[0], 2), 6), name + " left")
-        eq([round(right, 6), round(bottom, 6)], [round(want[2], 6), round(want[3], 6)], name + " right/bottom")
-        centre, strip = window["position"][5] - 11, strip_centre(preset, pixel)
-        if abs(centre - strip) > 1e-6:  # only when the panel's inner top holds the message area down
-            eq((abs(top - want[1]) < 1e-6, centre < strip), (True, True),
-               name + " tab row below the strip centre only with the message top on the inner top (%s, %s)" % (centre, strip))
-        eq(top <= want[1] + 1e-9, True, name + " message top inside the panel (%s <= %s)" % (top, want[1]))
-        eq(window["size"][1] >= 240 and window["size"][2] >= 140, True, name + " within the resize bounds")
+        eq([round(v, 6) for v in rect], [round(v, 6) for v in want], name + " whole interior")
+        eq(window["size"][1] >= 80 and window["size"][2] >= 80, True, name + " within prepared resize bounds")
         if screen is not None:
-            eq(window["position"][4] + window["size"][1] <= screen + 1e-6, True, name + " inside the screen")
+            eq(rect[2] <= screen + 1e-6, True, name + " inside the screen")
 
 
 @case
@@ -1449,7 +1444,7 @@ def section_structure_three_equal_chat_panels_two_pixel_seams():
 @case
 def chattynator_message_area_is_the_panel_inner_rect():
     for preset in PRESETS:
-        for pixel in (1, 0.75):
+        for pixel in (1, 0.75, 0.555555568):
             s = chatty_session(preset=preset, channels=("General",))
             s.g.TEST_pixel = pixel
             s.login()
@@ -1476,7 +1471,7 @@ def chattynator_message_area_is_the_panel_inner_rect():
     p.login()
     w = windows(p)
     # HUD parts draw their frame inside the section border too (appearance-28): the same inner rectangle
-    eq([message_area(w[i], i == 1)[0] for i in (1, 2, 3)], [12, 967, 2899], "parts: left edges one border in")
+    eq([w[i]["position"][4] for i in (1, 2, 3)], [12, 967, 2899], "parts: left edges one border in")
     eq([message_area(w[i], i == 1)[2] for i in (1, 2, 3)], [941, 1896, 3828], "parts: right edges one border in")
 
 
@@ -1499,8 +1494,8 @@ def chattynator_windows_seeded_earlier_follow_the_panels_moved_ones_stay():
     s.g.TEST_fire("UI_SCALE_CHANGED")
     s.g.TEST_runTimers()
     w = windows(s)
-    eq((w[1]["position"][5], w[1]["size"][2]), (-1801, 322), "unmoved window 1 now has its tab row on the strip")
-    eq((w[2]["position"][4], w[2]["position"][5]), (954, -1801), "unmoved window 2 follows")
+    eq((w[1]["position"][5], w[1]["size"][2]), (-1821, 302), "unmoved window 1 includes its tab row inside the panel")
+    eq((w[2]["position"][4], w[2]["position"][5]), (956, -1821), "unmoved window 2 follows")
     eq((w[3]["position"][4], w[3]["position"][5]), (2800, -1828), "window 3 moved by the user stays")
     eq(sorted(s.db()["chattynator"]["layout"]["windows"]), [1, 2], "moved window released")
 
@@ -1603,6 +1598,510 @@ def chattynator_numbered_and_second_lfg_channels_go_to_window_three():
     both.login()
     eq(true_keys(windows(both)[3]["tabs"][1]["channels"]), sorted(["LookingForGroup", "파티찾기 2"]),
        "seed: every looking-for-group channel in window 3")
+
+
+
+@case
+def chattynator_current_receipts_refit_without_reclaiming_manual_windows():
+    s = chatty_session(channels=("General",))
+    s.login()
+    s.g.TEST_chattyTable = s.chatty
+    s.lua.execute("""
+      local state = DevilForever_ChatSetupDB.chattynator.layout
+      local windows = CHATTYNATOR_CONFIG.Profiles.DEFAULT.windows
+      local old = {{9.11111,-995.66675,509.2222,173.22226},
+        {539.66669,-995.66675,509.2222,178.22224}, {1613.00012,-995.66675,509.2222,178.22224}}
+      for i,r in ipairs(old) do
+        windows[i].position = {"TOPLEFT","UIParent","TOPLEFT",r[1],r[2]}
+        windows[i].size = {r[3],r[4]}
+        state.windows[i] = CopyTable(windows[i])
+      end
+      windows[2].position[4] = 700
+      TEST_chattyTable.Config.Set("message_font_size",16)
+      TEST_chattyTable.Config.Set("message_spacing",5)
+    """)
+    s.g.TEST_pixel = 0.555555568
+    s.lua.execute("DevilForever_Composition={parts={sizes={uhd={border=12}}}}")
+    s.g.TEST_fire("UI_SCALE_CHANGED")
+    s.g.TEST_runTimers()
+    w = windows(s)
+    eq(round(w[1]["position"][4], 6), round(12 * s.g.TEST_pixel, 6), "current public receipt follows")
+    eq(w[2]["position"][4], 700, "manual group not reclaimed")
+    eq(sorted(s.db()["chattynator"]["layout"]["windows"]), [1, 3], "only matching receipts")
+    eq(option(s, "message_font_size"),16,"font retained")
+    eq(option(s, "message_spacing"),5,"spacing retained")
+    eq(s.namespace.IsManagedChattynatorWindow(1), True, "managed predicate")
+    eq(s.namespace.IsManagedChattynatorWindow(2), False, "manual predicate")
+    saved, config = s.db(), to_py(s.g.CHATTYNATOR_CONFIG)
+    again = chatty_session(saved=saved, config=config, profile="DEFAULT", channels=("General",))
+    again.g.TEST_pixel = s.g.TEST_pixel
+    again.lua.execute("DevilForever_Composition={parts={sizes={uhd={border=12}}}}")
+    again.login()
+    eq(windows(again), w, "reload stable including released window")
+
+
+@case
+def chattynator_managed_long_message_scrolls_by_complete_rows():
+    s = chatty_session(channels=("General",))
+    s.g.TEST_chattyTable = s.chatty
+    for filename in ("Display/ScrollingMessages.lua",):
+        with open(os.path.join(CHATTY_DIR, filename), "rb") as fh:
+            s.g.loadstring(fh.read())("Chattynator", s.chatty)
+    s.lua.execute(r"""
+      GetTime = function() return 100 end
+      date = function() return " " end
+      local a = TEST_chattyTable
+      a.Data.CharacterName = "test"
+      a.Messages.font, a.Messages.scalingFactor, a.Messages.spacing, a.Messages.inset = "font", 1, 5, 0
+      a.Messages.timestampFormat = " "
+      local message = {text = "long hyperlink message", recordedBy = "test", timestamp = 100, color={r=1,g=1,b=1}}
+      local data = {message}
+      a.Messages.GetMessageRaw = function(_, i) return data[i] end
+      a.Messages.GetMessageProcessed = a.Messages.GetMessageRaw
+      local view = setmetatable({scrollIndex=1,lineOffset=0,devilForeverManaged=true,visibleLines={},
+        currentFadeOffsetTime=0, timestampOffset=0, accumulatedTime=0,pad=0}, {__index=a.Display.ScrollingMessagesMixin})
+      function view:GetHeight() return 89-self.pad end
+      function view:GetTop() return 89-self.pad end
+      function view:GetBottom() return 0 end
+      function view:SetPoint(_, _, y) self.pad = -y end
+      function view:SetScript() end
+      function view:scrollCallback() end
+      local function font()
+        local f = TEST_widget()
+        function f:GetLineHeight() return 16 end
+        function f:GetHeight() return self.text == message.text and 192 or self.text == "two rows" and 32 or self.text == "three rows" and 48 or 16 end
+        function f:GetNumLines() return self:GetHeight()/16 end
+        function f:SetPoint(point, relative, arg3, arg4, arg5)
+          if point == "BOTTOM" then
+            if type(arg3) == "number" then self.bottom = function() return relative:GetBottom()+arg4 end
+            else self.bottom = function() return relative:GetTop()+arg5 end end
+          end
+        end
+        function f:GetBottom() return self.bottom and self.bottom() or 0 end
+        function f:GetTop() return self:GetBottom()+self:GetHeight() end
+        function f:GetAlpha() return 1 end
+        return f
+      end
+      view.pool = {Acquire=function() return font() end, Release=function() end, ReleaseAll=function() end}
+      view.barPool = {Acquire=function() return TEST_widget() end, Release=function() end, ReleaseAll=function() end}
+      a.Config.Set("enable_message_fade",false)
+      a.Config.Set("show_timestamp_separator",false)
+      TEST_view = view
+      view:Render()
+      local fs = view.visibleLines[1]
+      assert(fs:GetTop()>view:GetTop(), "long message kept rather than discarded")
+      assert(math.abs((fs:GetTop()-view:GetTop())/16-math.floor((fs:GetTop()-view:GetTop())/16+0.5))<0.001,
+        "first visible row is complete")
+      view:ScrollByAmount(7)
+      assert(view.lineOffset==7 and not view:AtBottom(), "scroll within a single long message")
+      assert(view.visibleLines[1]:GetTop()<=89, "prefix of long message becomes visible")
+      view:ScrollToBottom()
+      assert(view.lineOffset==0 and view:AtBottom(), "return to latest rows")
+      data = {{text="two rows",recordedBy="test",timestamp=100,color=message.color},
+        {text="three rows",recordedBy="test",timestamp=100,color=message.color}}
+      view:Render()
+      assert(#view.visibleLines==2, "both messages rendered")
+      assert(view.visibleLines[1]:GetTop() < view.visibleLines[2]:GetBottom(), "two and three wrapped rows do not overlap")
+      local function at(index, offset, label)
+        assert(view.scrollIndex==index and view.lineOffset==offset, label)
+      end
+      view:ScrollByAmount(2)
+      at(2,0,"two rows reach previous message")
+      view:ScrollByAmount(-1)
+      at(1,1,"reverse message boundary resumes previous row")
+      view:ScrollByAmount(1)
+      at(2,0,"forward one row restores exact state")
+      view:ScrollByAmount(1)
+      at(2,1,"older wrapped row")
+      view:ScrollByAmount(-1)
+      at(2,0,"one row round trip")
+      view:ScrollByAmount(2)
+      at(2,2,"oldest message first row")
+      view:ScrollByAmount(1)
+      at(2,2,"oldest boundary stays fixed")
+      view:ScrollByAmount(-1)
+      at(2,1,"oldest boundary can reverse one row")
+      view:ScrollToBottom()
+      view:ScrollByAmount(-1)
+      at(1,0,"latest boundary stays fixed")
+      view.devilForeverManaged=false
+      view:ScrollByAmount(1)
+      at(2,0,"default window keeps message scrolling")
+      view:ScrollByAmount(-1)
+      at(1,0,"default window round trip")
+      view.devilForeverManaged=true
+      view:ScrollByAmount(1)
+      local reading = view.visibleLines[1].text
+      table.insert(data,1,{text="new",recordedBy="test",timestamp=100,color=message.color})
+      view:Render(1)
+      assert(view.visibleLines[1].text==reading and view.lineOffset==1, "new message retains reading position")
+    """)
+
+
+
+@case
+def chattynator_prepared_bounds_input_handle_and_button_methods():
+    s = chatty_session(channels=("General",))
+    s.g.TEST_chattyTable = s.chatty
+    s.lua.execute("""
+      TEST_seedCallback = false
+      TEST_chattyTable.CallbackRegistry:RegisterCallback("SettingChanged",function(_, key)
+        if key=="windows" then
+          assert(DevilForever_ChatSetup.IsManagedChattynatorWindow(1), "receipt exists before windows notification")
+          TEST_seedCallback = true
+        end
+      end)
+    """)
+    s.login()
+    s.chatty.Config.Set("locked", False)
+    eq(s.g.TEST_seedCallback, True, "seed notification checked")
+    for filename in ("Display/Main.lua", "Display/Buttons.lua"):
+        with open(os.path.join(CHATTY_DIR, filename), "rb") as fh:
+            s.g.loadstring(fh.read())("Chattynator", s.chatty)
+    s.lua.execute(r"""
+      local a=TEST_chattyTable
+      local function widget()
+        local w=TEST_widget()
+        w.points={}
+        function w:ClearAllPoints() self.points={} end
+        function w:SetPoint(point,...) self.points[point]={...} end
+        function w:GetHeight() return 28 end
+        function w:GetWidth() return 26 end
+        return w
+      end
+      local frame=setmetatable({ScrollingMessagesWrapper=widget(),ScrollingMessages=widget(),
+        TabsBar=widget(),resizeWidget=widget()}, {__index=a.Display.ChatFrameMixin})
+      function frame:GetID() return 1 end
+      function frame:SetResizeBounds(w,h) self.minimum={w,h} end
+      ChatFrame1EditBox=widget()
+      frame:UpdatePreparedBounds()
+      frame:ApplyPreparedInterior()
+      assert(frame.minimum[1]==80 and frame.minimum[2]==80, "prepared bounds before size")
+      assert(frame.ScrollingMessagesWrapper.points.TOPLEFT[1]==4 and frame.ScrollingMessagesWrapper.points.TOPLEFT[2]==-4,
+        "hidden tools do not reserve rows or columns")
+      assert(frame.ScrollingMessagesWrapper.points.BOTTOMRIGHT[2]==7, "input no longer reserves message space")
+      assert(ChatFrame1EditBox.points.BOTTOMLEFT[3]==8 and ChatFrame1EditBox.points.BOTTOMRIGHT[3]==-24, "input and language indicator horizontal inset")
+      assert(ChatFrame1EditBox.points.BOTTOMLEFT[4]==161, "input floats above the upper bar")
+      assert(frame.resizeWidget.points.TOPRIGHT[1]==frame.TabsBar and frame.resizeWidget.points.TOPRIGHT[4]==0, "handle in top row")
+      assert(frame.TabsBar.points.TOPRIGHT[3]==-26, "tab row reserves handle")
+      frame.preparedTools=true
+      frame.preparedButtons=true
+      frame:ApplyPreparedInterior()
+      assert(frame.ScrollingMessagesWrapper.points.TOPLEFT[1]==32, "visible buttons reserve a rail")
+      local buttons=widget()
+      Mixin(buttons,a.Display.ButtonsBarMixin)
+      buttons.ScrollToBottomButton=widget()
+      buttons.buttons={widget(),widget()}
+      function buttons:GetParent() return frame end
+      frame.ScrollingMessages.GetHeight=function() return 100 end
+      buttons:Update()
+      assert(buttons.buttons[1].points.TOPRIGHT[3]==-2, "buttons anchored back into reserved rail")
+      CHATTYNATOR_CONFIG.Profiles.DEFAULT.windows[1].position[4]=500
+      frame:UpdatePreparedBounds()
+      assert(frame.minimum[1]==240 and frame.minimum[2]==140 and not frame.ScrollingMessages.devilForeverManaged,
+        "manual window retains original bounds and renderer")
+    """)
+
+
+
+@case
+def chattynator_reload_before_setup_keeps_small_saved_size_and_refreshes_once():
+    first = chatty_session(preset="fhd", channels=("General",))
+    first.g.TEST_pixel = 0.555555568
+    first.lua.execute("DevilForever_Composition={parts={sizes={fhd={border=6}}}}")
+    first.login()
+    s = chatty_session(preset="fhd", saved=first.db(), config=to_py(first.g.CHATTYNATOR_CONFIG), profile="DEFAULT")
+    s.g.TEST_pixel = first.g.TEST_pixel
+    s.lua.execute("DevilForever_Composition={parts={sizes={fhd={border=6}}}}")
+    s.g.TEST_chattyTable = s.chatty
+    with open(os.path.join(CHATTY_DIR, "Display/Main.lua"), "rb") as fh:
+        s.g.loadstring(fh.read())("Chattynator", s.chatty)
+    s.lua.execute(r"""
+      local a=TEST_chattyTable
+      local setup=DevilForever_ChatSetup
+      DevilForever_ChatSetup=nil
+      local frame=setmetatable({ScrollingMessages=TEST_widget(),ScrollingMessagesWrapper=TEST_widget(),
+        TabsBar=TEST_widget(),ButtonsBar=TEST_widget(),resizeWidget=TEST_widget()}, {__index=a.Display.ChatFrameMixin})
+      function frame:GetID() return 1 end
+      function frame:SetResizeBounds(w,h) self.minimum={w,h} end
+      function frame:SetPoint() end
+      function frame:ClearAllPoints() end
+      function frame:RepositionBlizzardWidgets() end
+      function frame:SetSize(w,h)
+        a.Config.Get("windows")[1].size={math.max(self.minimum[1],w),math.max(self.minimum[2],h)}
+      end
+      local old=CopyTable(a.Config.Get("windows")[1].size)
+      frame:Reset()
+      assert(a.Config.Get("windows")[1].size[1]==old[1] and a.Config.Get("windows")[1].size[2]==old[2],
+        "Chattynator Reset before Setup must not clamp saved receipt")
+      DevilForever_ChatSetup=setup
+      ChatFrame1EditBox=TEST_widget()
+      ChatFrame1EditBox.GetHeight=function() return 32 end
+      TEST_reconciles=0
+      a.CallbackRegistry:RegisterCallback("SettingChanged",function(_,key)
+        if key=="windows" then
+          frame:UpdatePreparedBounds()
+          frame:ApplyPreparedInterior()
+          TEST_reconciles=TEST_reconciles+1
+          assert(frame.devilForeverManaged, "reloaded window obtains interior after Setup")
+        end
+      end)
+    """)
+    s.login()
+    eq(s.g.TEST_reconciles, 1, "unchanged geometry still refreshes initial frame")
+    s.namespace.FollowChattynatorLayout()
+    eq(s.g.TEST_reconciles, 1, "second unchanged follow writes zero")
+
+
+
+@case
+def chattynator_theme_text_insets_still_drive_the_whole_window():
+    for preset, inset in (("fhd", 10), ("qhd", 14), ("uhd", 20)):
+        s = chatty_session(preset=preset)
+        s.g.TEST_pixel = 0.555555568
+        s.g.TEST_inset = inset
+        s.lua.execute("""
+          DevilForever_Core.Theme.GetSet=function() return "alliance" end
+          DevilForever_Composition={parts={TextInset=function(theme,preset)
+            assert(theme=="alliance" and preset==TEST_preset)
+            return TEST_inset
+          end}}
+        """)
+        s.login()
+        check_fit(windows(s), preset, s.g.TEST_pixel, "theme inset " + preset, border=inset, side=inset)
+
+
+
+@case
+def chattynator_explicit_public_refit_restores_only_requested_window():
+    s = chatty_session(channels=("General", "Trade", "LookingForGroup"))
+    s.g.TEST_pixel = 0.555555568
+    s.lua.execute("DevilForever_Composition={parts={sizes={uhd={border=12}}}}")
+    s.login()
+    target = windows(s)[1]
+    s.lua.execute("""
+      local w=CHATTYNATOR_CONFIG.Profiles.DEFAULT.windows
+      w[1].position={"TOPLEFT","UIParent","TOPLEFT",4.666666984558106,-991.7781982421875}
+      w[1].size={520.888916015625,181.5556640625}
+      DevilForever_ChatSetupDB.chattynator.layout.windows[1]=nil
+    """)
+    before = windows(s)
+    eq(s.g.SLASH_DEVILFOREVERCHATFIT1, "/dfchatfit", "explicit command registered")
+    eq(s.g.SlashCmdList.DEVILFOREVERCHATFIT(), True, "explicit refit succeeds")
+    after = windows(s)
+    eq(after[1], target, "public geometry and channels restored to prepared panel")
+    eq([after[i] for i in (2, 3)], [before[i] for i in (2, 3)], "other windows untouched")
+    eq(s.namespace.IsManagedChattynatorWindow(1), True, "public receipt recreated")
+    s.lua.execute("CHATTYNATOR_CONFIG.Profiles.DEFAULT.windows[1].position[4]=400")
+    s.g.TEST_fire("UI_SCALE_CHANGED")
+    s.g.TEST_runTimers()
+    eq(windows(s)[1]["position"][4], 400, "later manual move preserved")
+    eq(s.namespace.IsManagedChattynatorWindow(1), False, "later manual move releases receipt again")
+    s.g.TEST_combat = True
+    eq(s.g.SlashCmdList.DEVILFOREVERCHATFIT(), False, "combat does not refit")
+    eq(windows(s)[1]["position"][4], 400, "combat geometry kept")
+    s.g.TEST_combat = False
+    s.g.DevilForever_ChatSetupDB.chattynator.profiles.DEFAULT = "kept"
+    eq(s.g.SlashCmdList.DEVILFOREVERCHATFIT(), False, "nonseeded profile not claimed")
+    s.g.SlashCmdList.DEVILFOREVERCHATFIT = None
+    s.g.SLASH_DEVILFOREVERCHATFIT1 = None
+    s.g.SLASH_EXISTINGOTHER1 = "/dfchatfit"
+    with open(os.path.join(ADDON_DIR, "Chattynator.lua"), "rb") as fh:
+        s.g.loadstring(fh.read())(ADDON, s.namespace)
+    eq(s.g.SlashCmdList.DEVILFOREVERCHATFIT, None, "existing alias is not replaced")
+    eq(s.g.SLASH_EXISTINGOTHER1, "/dfchatfit", "other addon command kept")
+
+
+
+@case
+def chattynator_managed_hover_uses_idle_margins_and_waits_for_hidden_tools():
+    s = chatty_session(channels=("General",))
+    s.g.TEST_pixel=0.555555568
+    s.lua.execute("DevilForever_Composition={parts={sizes={uhd={border=12}}}}")
+    s.login()
+    eq(option(s,"locked"),True,"fresh seed ends locked")
+    for preset,pixel,centre in (("fhd",1200/1080,858),("qhd",1200/1440,1184),("uhd",0.555555568,1818)):
+        s.g.TEST_preset,s.g.TEST_pixel=preset,pixel
+        eq(round(s.namespace.GetChattynatorTabCentre()/pixel,6),-centre,preset+" title strip centre")
+    s.g.TEST_preset,s.g.TEST_pixel="uhd",0.555555568
+    s.chatty.Config.Set("locked",False)
+    s.namespace.SeedChattynator()
+    eq(option(s,"locked"),False,"later user unlock respected")
+    s.g.TEST_chattyTable = s.chatty
+    for name in ("Main","Buttons","Tabs"):
+        with open(os.path.join(CHATTY_DIR,"Display",name+".lua"),"rb") as fh:
+            s.g.loadstring(fh.read())("Chattynator",s.chatty)
+    s.lua.execute(r"""
+      local a=TEST_chattyTable
+      local timers={}
+      C_Timer.NewTimer=function(_,fn)
+        local timer={fn=fn,Cancel=function(self) self.cancelled=true end}
+        table.insert(timers,timer)
+        return timer
+      end
+      local function hideTimers()
+        local due=timers;timers={}
+        for _,timer in ipairs(due) do if not timer.cancelled then timer.fn() end end
+      end
+      Menu={GetManager=function() return {IsAnyMenuOpen=function() return false end} end}
+      local function widget()
+        local w=TEST_widget()
+        w.points={};w.mouse=false;w.width=26;w.height=28
+        function w:SetPoint(point,...) self.points[point]={...} end
+        function w:ClearAllPoints() self.points={} end
+        function w:SetHeight(h) self.height=h end
+        function w:GetHeight() return self.height end
+        function w:GetWidth() return self.width end
+        function w:GetAlpha() return 1 end
+        function w:IsMouseOver() return self.mouse end
+        function w:GetFontString() self.font=self.font or widget();return self.font end
+        function w:SetHitRectInsets(...) self.hit={...} end
+        return w
+      end
+      local frame=setmetatable({ScrollingMessagesWrapper=widget(),ScrollingMessages=widget(),
+        resizeWidget=widget(),TabsBar=widget(),ButtonsBar=widget(),devilForeverManaged=true,mouse=false,id=3},
+        {__index=a.Display.ChatFrameMixin})
+      function frame:GetID() return self.id end
+      function frame:IsMouseOver() return self.mouse end
+      function frame:GetEffectiveScale() return 1 end
+      function frame:GetLeft() return 100 end
+      local cursor=200
+      GetCursorPosition=function() return cursor,0 end
+      frame.ScrollingMessages.height=100
+      frame.ScrollingMessages.scrollIndex=3
+      frame.ScrollingMessages.lineOffset=1
+      TEST_hoverRenders=0
+      frame.ScrollingMessages.Render=function() TEST_hoverRenders=TEST_hoverRenders+1 end
+      Mixin(frame.TabsBar,a.Display.TabsBarMixin)
+      Mixin(frame.ButtonsBar,a.Display.ButtonsBarMixin)
+      frame.TabsBar.chatFrame=frame
+      frame.ButtonsBar.ScrollToBottomButton=widget()
+      frame.ButtonsBar.buttons={widget(),widget()}
+      function frame.ButtonsBar:GetParent() return frame end
+      for _,bar in ipairs({frame.TabsBar,frame.ButtonsBar}) do
+        bar.active=false
+        bar.fadeInterpolator={Interpolate=function(_,_,to,_,step,finish) step(to);if finish then finish() end end}
+      end
+      frame:ApplyPreparedInterior()
+      assert(frame.ScrollingMessagesWrapper.points.TOPLEFT[1]==4 and frame.ScrollingMessagesWrapper.points.TOPLEFT[2]==-4)
+      assert(frame.ScrollingMessagesWrapper.points.BOTTOMRIGHT[1]==-1,"symmetric idle text margins")
+      assert(frame.resizeWidget.shown==false,"handle hidden at rest")
+      assert(7/TEST_pixel>10 and 7/TEST_pixel<15,"4K physical horizontal margin")
+      ChatFrame1EditBox=widget()
+      for id=1,3 do
+        frame.id=id
+        frame:ApplyPreparedInterior()
+        local y=a.Config.Get("windows")[id].position[5]+frame.TabsBar.points.TOPLEFT[4]-6
+        assert(math.abs(y/TEST_pixel+1818)<0.001,"all three title centres at physical y1818")
+      end
+      frame.id=3
+      local first,second,drop=widget(),widget(),widget()
+      first.width,second.width,drop.width=100,100,30
+      frame.TabsBar.width=480
+      frame.TabsBar.Tabs={first,second,drop};frame.TabsBar.dropdownTabButton=drop
+      frame.TabsBar:PositionTabs()
+      assert(first.height==12 and first.points.BOTTOMLEFT[4]==-12,"title hit area inside strip")
+      assert(first.font.points.CENTER[1]==0 and first.font.points.CENTER[2]==0,"title glyph centred")
+      assert(first.hit[1]==0 and first.hit[3]==0,"highlight and click hit bounds not extended")
+      frame.mouse=true
+      frame:UpdatePreparedHover()
+      assert(TEST_hoverRenders==0 and not frame.preparedButtons,"body reading does not change width")
+      frame.TabsBar.mouse=true
+      frame:UpdatePreparedHover()
+      assert(frame.TabsBar.active and TEST_hoverRenders==0,"title strip hover does not move body")
+      assert(frame.ScrollingMessagesWrapper.points.TOPLEFT[2]==-4,"title never reserves body row")
+      a.Config.Set("locked",true)
+      frame:ApplyPreparedInterior()
+      assert(frame.resizeWidget.shown==false and frame.TabsBar.active,"locked hides handle and keeps title hover")
+      a.API.RejectionFilters={}
+      frame.ScrollingMessages.Reset=function(self) self.scrollIndex=1;self.lineOffset=0 end
+      frame.ScrollingMessages.SetFilter=function(self,fn) self.filterFunc=fn end
+      local filter=function() return true end
+      frame:SetTabSelectedAndFilter(2,filter)
+      assert(frame.tabIndex==2 and frame.ScrollingMessages.filterFunc==filter,"locked tab selection remains usable")
+      frame.ScrollingMessages.scrollIndex,frame.ScrollingMessages.lineOffset=3,1
+      frame.TabsBar.mouse=false
+      cursor=103
+      frame:UpdatePreparedHover()
+      assert(frame.preparedButtons and frame.ButtonsBar.active,"left edge alone opens buttons")
+      assert(frame.ScrollingMessagesWrapper.points.TOPLEFT[1]==32,"visible buttons have separate rail")
+      frame:UpdatePreparedHover()
+      assert(TEST_hoverRenders==1,"steady edge does not restart layout")
+      cursor=200
+      frame:UpdatePreparedHover()
+      assert(frame.preparedButtons,"rail remains through delayed hide")
+      hideTimers()
+      frame:UpdatePreparedHover()
+      assert(frame.ScrollingMessagesWrapper.points.TOPLEFT[1]==4 and TEST_hoverRenders==2,"idle width returns after hidden")
+      assert(frame.ScrollingMessagesWrapper.points.TOPLEFT[2]==-4,"body top unchanged throughout hover")
+      assert(frame.ScrollingMessages.scrollIndex==3 and frame.ScrollingMessages.lineOffset==1,"reading position retained")
+      frame.devilForeverManaged=false
+      cursor=103
+      frame:UpdatePreparedHover()
+      assert(TEST_hoverRenders==2,"manual windows unchanged")
+      frame.devilForeverManaged=true
+      a.Config.Set("current_skin","dark")
+      frame:UpdatePreparedHover()
+      frame:ApplyPreparedInterior()
+      assert(TEST_hoverRenders==2,"other skins unchanged")
+    """)
+    again=chatty_session(saved=s.db(),config=to_py(s.g.CHATTYNATOR_CONFIG),profile="DEFAULT")
+    again.login()
+    eq(option(again,"locked"),True,"existing profile lock survives reload")
+    again.chatty.Config.Set("locked",False)
+    again.namespace.FollowChattynatorLayout()
+    eq(option(again,"locked"),False,"existing profile manual unlock remains")
+
+
+
+@case
+def chattynator_input_floats_above_upper_without_shortening_public_body():
+    for preset,pixel,bottom in (("fhd",1200/1080,778),("qhd",1200/1440,1070),("uhd",0.555555568,1660)):
+        s=chatty_session(preset=preset)
+        s.g.TEST_pixel=pixel
+        s.login()
+        s.g.TEST_chattyTable=s.chatty
+        s.g.TEST_inputBottom=-bottom*pixel
+        with open(os.path.join(CHATTY_DIR,"Display/Main.lua"),"rb") as fh:
+            s.g.loadstring(fh.read())("Chattynator",s.chatty)
+        s.lua.execute(r"""
+          local a=TEST_chattyTable
+          a.Core.GetFontScalingFactor=function() return 16/14 end
+          a.Core.GetFontByID=function() return "original" end
+          a.Core.GetScaledFont=function() return "original-scaled" end
+          local function widget()
+            local w=TEST_widget();w.points={}
+            function w:SetPoint(point,...) self.points[point]={...} end
+            function w:ClearAllPoints() self.points={} end
+            function w:SetHeight(h) self.height=h end
+            function w:GetHeight() return self.height end
+            function w:SetScale(scale) self.scale=scale end
+            function w:SetFontObject(font) self.font=font end
+            return w
+          end
+          local frame=setmetatable({id=1,devilForeverManaged=true,ScrollingMessagesWrapper=widget(),
+            ScrollingMessages=widget(),TabsBar=widget(),resizeWidget=widget()}, {__index=a.Display.ChatFrameMixin})
+          function frame:GetID() return self.id end
+          function frame:GetClampRectInsets() return 0,0,0,3 end
+          ChatFrame1EditBox=widget()
+          ChatFrame1EditBox.draft="unsent draft"
+          for _,shown in ipairs({false,true,false}) do
+            ChatFrame1EditBox:SetShown(shown)
+            frame:UpdateEditBox()
+            assert(ChatFrame1EditBox.shown==shown and ChatFrame1EditBox.draft=="unsent draft","activation and draft retained")
+            assert(ChatFrame1EditBox.scale==1,"IME scale remains one")
+            local left,right=ChatFrame1EditBox.points.BOTTOMLEFT,ChatFrame1EditBox.points.BOTTOMRIGHT
+            assert(left[3]==8 and right[3]==-24,"input width and language indicator margins")
+            assert(math.abs(a.Config.Get("windows")[1].position[5]+left[4]-TEST_inputBottom)<0.0001,"input bottom above upper bar")
+            assert(frame.ScrollingMessagesWrapper.points.BOTTOMRIGHT[2]==7,"public message area reaches same bottom")
+          end
+          for id=2,3 do
+            frame.id=id
+            frame:ApplyPreparedInterior()
+            assert(frame.ScrollingMessagesWrapper.points.BOTTOMRIGHT[2]==7,"three body bottoms agree")
+          end
+          assert(a.Config.Get("locked"),"lock preserved")
+        """)
 
 
 def main():

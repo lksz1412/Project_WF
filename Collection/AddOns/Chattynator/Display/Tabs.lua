@@ -46,16 +46,24 @@ end
 
 function addonTable.Display.TabsBarMixin:PositionTabs()
   self.dropdownTabs = {}
+  local availableWidth = self.chatFrame.devilForeverManaged and self:GetWidth() or self.chatFrame:GetWidth()
+  local titleHeight = self.chatFrame.devilForeverManaged and addonTable.Config.Get(addonTable.Config.Options.CURRENT_SKIN) == "devilforever" and 12 or 22
   local xOffset = 0
   for _, tab in ipairs(self.Tabs or {}) do
+    if titleHeight == 12 then
+      tab:SetHeight(titleHeight)
+      tab:SetHitRectInsets(0, 0, 0, 0)
+      tab:GetFontString():ClearAllPoints()
+      tab:GetFontString():SetPoint("CENTER", 0, 0)
+    end
     if tab ~= self.dropdownTabButton then
-      tab:SetPoint("BOTTOMLEFT", self, "TOPLEFT", xOffset, -22)
+      tab:SetPoint("BOTTOMLEFT", self, "TOPLEFT", xOffset, -titleHeight)
       xOffset = xOffset + tab:GetWidth() + addonTable.Constants.TabSpacing
     end
   end
-  if not addonTable.Config.Get(addonTable.Config.Options.FORCE_TAB_OVERFLOW) and xOffset - addonTable.Constants.TabSpacing > self.chatFrame:GetWidth() then
+  if not addonTable.Config.Get(addonTable.Config.Options.FORCE_TAB_OVERFLOW) and xOffset - addonTable.Constants.TabSpacing > availableWidth then
     local index = #self.Tabs - 1
-    while xOffset + self.dropdownTabButton:GetWidth() > self.chatFrame:GetWidth() do
+    while xOffset + self.dropdownTabButton:GetWidth() > availableWidth do
       local tab = self.Tabs[index]
       xOffset = xOffset - tab:GetWidth() - addonTable.Constants.TabSpacing
       tab:Hide()
@@ -63,7 +71,7 @@ function addonTable.Display.TabsBarMixin:PositionTabs()
       index = index - 1
     end
     self.tabsEnd = #self.Tabs
-    self.dropdownTabButton:SetPoint("BOTTOMLEFT", self, "TOPLEFT", xOffset, -22)
+    self.dropdownTabButton:SetPoint("BOTTOMLEFT", self, "TOPLEFT", xOffset, -titleHeight)
     self.dropdownTabButton:Show()
   else
     self.dropdownTabButton:Hide()
