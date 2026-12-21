@@ -33,7 +33,7 @@ local function applyTail(bar)
   if InCombatLockdown() then pending = true; tailPending[bar] = true; return end
   tailPending[bar] = nil
   local sets = managedGeometry(bar)
-  if not sets or not sets.dfTail then return end
+  if not sets or not sets.dfTail or sets.columns ~= 8 or bar:NumButtons() ~= 12 or #bar.buttons ~= 12 then return end
   local left, _, top = bar:GetButtonInsets()
   local width, height = bar:GetButtonSize()
   local padW, padH = bar:GetPadding()
@@ -47,12 +47,41 @@ local function applyTail(bar)
   end
 end
 
+-- Fit only the managed lower twelve-slot bars; coordinates describe visible Onyx pixels.
+local function applyLowerGeometry(bar, id, pixel, sets, saved)
+  if (id ~= 4 and id ~= 5) or sets.columns ~= 8 or bar:NumButtons() ~= 12 or #bar.buttons ~= 12
+      or sets.point ~= "TOPLEFT" or sets.relPoint ~= "TOPLEFT" or sets.anchor
+      or (not not sets.dfTail) ~= (id == 5) then return end
+  local width, height = bar.buttons[1]:GetSize()
+  local visual = math.max(width, height) * (40 / 36) * (112 / 128)
+  local side = visual * sets.scale / sets.dfPixel
+  local layout
+  for _, candidate in ipairs({{48, 47, 887, 870}, {56, 54, 1254, 1198}, {80, 77, 1929, 1838}}) do
+    if math.abs(side - candidate[1]) < 0.01 or math.abs(side - candidate[2]) < 0.01 then layout = candidate; break end
+  end
+  if not layout then return end
+  local size, x, y = layout[2], layout[3], layout[4]
+  local effective = size / visual
+  local left, _, top = bar:GetButtonInsets()
+  local hitWidth, hitHeight = bar:GetButtonSize()
+  if id == 5 then y = y + size + 2 end
+  sets.x = x / effective + left + (size / effective - width) / 2
+  sets.y = -y / effective - top - (size / effective - height) / 2
+  sets.scale, sets.dfPixel = effective * pixel, pixel
+  sets.spacing, sets.rowSpacing = (size + 2) / effective - hitWidth, hitWidth - hitHeight
+  for _, key in ipairs(geometryKeys) do saved[key] = sets[key] end
+  bar:RestorePosition()
+  bar:RestoreAnchor()
+  bar:Layout()
+end
+
 local function applyGeometry(pixel)
   for _, id in ipairs({1, 2, 3, 4, 5, "class", "pet", "possess", "totem", "menu", "bags", "queue"}) do
     local bar = _G["DominosFrame" .. id]
     if bar then
       local sets, saved = managedGeometry(bar)
       if sets and type(sets.dfPixel) == "number" and sets.dfPixel > 0 then
+        applyLowerGeometry(bar, id, pixel, sets, saved)
         if sets.dfTail and not geometryHooks[bar] then
           hooksecurefunc(bar, "Layout", applyTail)
           geometryHooks[bar] = true

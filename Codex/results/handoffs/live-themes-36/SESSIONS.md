@@ -21,3 +21,8 @@ R75 /root/build36 동일 작업 중간 결과에 대한 추가 대조 104/materi
 106 /root/stage36 종료. 실제 사용량 미관측. 2026-12-21T21:06:51.7565080+09:00
 36.2 현장 시각 검수 B /root/visual36 bada-b-auditor high. 107 게임 화면 발주. 실행 모델·강도·사용량·context·compaction 미관측. 2026-12-21T21:12:58.8240761+09:00
 107 /root/visual36 종료. 107/audit_log.md에 근거와 한계를 기록했다. 실제 모델·강도·사용량·context·compaction 미관측. 2026-12-21T21:15:56.4134822+09:00
+36.2 /root/lower36 bada-a2-coder high. 108/brief 범위. 실제 모델·강도·사용량·context·compaction 미관측. 2026-12-21T21:18:37.7933549+09:00
+108 /root/lower36 반환. /root/visual36 같은 검수 B 재개. 108/review-brief.md, 실제 모델·강도·사용량·context·compaction 미관측. 2026-12-21T21:27:54.0759013+09:00
+108 동일 B 설치 전 검수 반환. 후속 화면 확인 대기. 2026-12-21T21:31:22.941+09:00
+108 /root/visual36 같은 B 재개. 현장 관심 영역과 checks.md 한정. 실행 모델·강도·사용량·context·compaction 미관측. 2026-12-21T21:33:43.5337766+09:00
+108 같은 B 현장 검수 종료. 108/audit-live.md의 3개 영역 및 checks.md, 실제 모델·강도·사용량·context·compaction 미관측. 2026-12-21T21:35:08.2050199+09:00
