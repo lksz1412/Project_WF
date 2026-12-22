@@ -23,7 +23,7 @@ TM.frame = frame
 local elapsed = 0
 
 -- Clears every layer, every remembered value and the hysteresis.
--- reason: target, targetdeath, combat, group, role, option, death, world.
+-- reason: target, targetdeath, combat, group, role, option, death, world, test.
 function TM:Reset(reason)
   Judge:Reset(reason)
   Reader:ClearValues()
@@ -32,6 +32,87 @@ function TM:Reset(reason)
     if module and module.Reset then module:Reset(reason) end
   end
   self.result = Judge.out
+end
+
+-- Test mode: safe, DANGER rising from the threshold to 99, RED, TEST_PHASE seconds each,
+-- repeating. TM.Test has the shape the meter reads from Reader (rows, count, player,
+-- holderIndex) with sample rows; all values readable.
+local TEST_PHASE, TEST_TOP = 2, 99
+local testStart = 0
+local testOut = {
+  stage = "safe", red = "none", danger = "none", dangerValue = 0,
+  redFlag = nil, redInvert = false, dangerSecret = nil,
+  redStarted = false, dangerStarted = false, role = "damage",
+}
+local testLast = "safe"
+
+local function sampleRow(name, class, assigned, scaled, raw, holder, isPlayer, isPet)
+  return {
+    unit = nil, name = name, class = class, assigned = assigned, isPlayer = isPlayer, isPet = isPet,
+    role = assigned == "TANK" and "tank" or (isPet and "unknown" or "nontank"), active = true,
+    tankingKind = "r", tanking = holder, statusKind = "r", status = holder and 3 or 1,
+    scaledKind = "r", scaled = scaled, rawKind = "r", raw = raw, ttKind = "a", readPass = 1,
+  }
+end
+
+local L = TM.L
+local Test = {
+  rows = {
+    sampleRow(L.TEST_TANK, "WARRIOR", "TANK", 100, 1840000, true, false, false),
+    sampleRow(L.TEST_YOU, "MAGE", "DAMAGER", 60, 1104000, false, true, false),
+    sampleRow(L.TEST_DAMAGE, "ROGUE", "DAMAGER", 66, 1210000, false, false, false),
+    sampleRow(L.TEST_HEALER, "PRIEST", "HEALER", 33, 600000, false, false, false),
+    sampleRow(L.TEST_PET, "HUNTER", nil, 12, 220000, false, false, true),
+  },
+  count = 5, holderIndex = 1,
+}
+Test.player = Test.rows[2]
+TM.Test = Test
+
+local function testPass(self)
+  local threshold = Settings:Get("threshold")
+  local t = (GetTime() - testStart) % (3 * TEST_PHASE)
+  local tank, player = Test.rows[1], Test.rows[2]
+  local stage, value = "safe", 0
+  if t >= 2 * TEST_PHASE then
+    stage, value = "red", 100
+  elseif t >= TEST_PHASE then
+    stage = "danger"
+    value = threshold + (TEST_TOP - threshold) * (t - TEST_PHASE) / TEST_PHASE
+    if value > TEST_TOP then value = TEST_TOP end
+  else
+    value = threshold - 20
+  end
+  testOut.stage, testOut.role = stage, self.role or "damage"
+  testOut.red = stage == "red" and "plain" or "none"
+  testOut.danger = stage == "danger" and "plain" or "none"
+  testOut.dangerValue = stage == "danger" and value or 0
+  testOut.redStarted = stage == "red" and testLast ~= "red"
+  testOut.dangerStarted = stage == "danger" and testLast ~= "danger"
+  testLast = stage
+  local holder = stage == "red"
+  player.tanking, player.status, player.scaled = holder, holder and 3 or 1, value
+  tank.tanking, tank.status, tank.scaled = not holder, holder and 1 or 3, holder and 95 or 100
+  Test.holderIndex = holder and 2 or 1
+  self.result = testOut
+  if TM.Alert and TM.Alert.Draw then TM.Alert:Draw(testOut) end
+  if TM.Meter and TM.Meter.Draw then TM.Meter:Draw(Test, testOut) end
+  self.dirty = true
+end
+
+-- Test mode works solo and out of combat only; combat start ends it. Returns true when the
+-- requested state is in place.
+function TM:SetTestMode(on)
+  on = on == true
+  if on and self.inCombat then return false end
+  if on == self.testMode then return true end
+  self.testMode = on
+  self:Reset("test")
+  testStart, testLast = GetTime(), "safe"
+  if TM.Alert and TM.Alert.SetTestCaption then TM.Alert:SetTestCaption(on) end
+  self.dirty = true
+  self:UpdateDriver()
+  return true
 end
 
 local function meterShown()
@@ -43,6 +124,7 @@ end
 function TM:Pass()
   self.dirty, elapsed = false, 0
   if not Settings.values then return end
+  if self.testMode then return testPass(self) end
   local role = Reader:PlayerRole(Settings:Get("role"))
   if self.role ~= nil and role ~= self.role then self:Reset("role") end
   self.role = role
@@ -113,6 +195,7 @@ function handlers.PLAYER_ENTERING_WORLD()
 end
 
 function handlers.PLAYER_REGEN_DISABLED()
+  if TM.testMode then TM:SetTestMode(false) end
   TM.inCombat = true
   TM.dirty = true
   TM:UpdateDriver()

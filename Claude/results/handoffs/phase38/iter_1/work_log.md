@@ -80,3 +80,48 @@ Lua 5.1 lets a userdata pass a truthiness test, `==`/`~=` against a value of ano
 
 - Real client behaviour of secret values, `GetShapeshiftFormID`, `GetPartyAssignment`, `C_UnitAuras.GetPlayerAuraBySpellID` on 1.60.1.
 - `core/run.py` `genregistry_output_matches_file` fails because the new folder is not in the manifest; registering it is Phase 38.2 (not mine).
+
+## Step 114 — Alert, test mode, their tests
+
+### Files read (judgement basis)
+
+| File | Lines |
+|---|---|
+| Brief "Drawing" section (already read whole in Step 113, same session) and the master's Step 114 message | — |
+| `$TEMP/claude_wfdoc/SimpleStatusBarAPIDocumentation.lua` | 206-380 (setters list), 219-227 SetFillStyle, 242-250 SetOrientation, 262-270 SetReverseFill, 282-294 SetStatusBarColor |
+| `$TEMP/claude_wfdoc/SimpleFrameAPIDocumentation.lua` | 1134-1156 SetAlpha / SetAlphaFromBoolean; name search for CreateTexture, CreateFontString, EnableKeyboard, SetFrameStrata, SetFrameLevel, SetIgnoreParentAlpha, SetShown |
+| `$TEMP/claude_wfdoc/SimpleTextureBaseAPIDocumentation.lua`, `SimpleRegionAPIDocumentation.lua` | name search SetColorTexture (403), SetVertexColor (191), SetAlpha (123) |
+| Own Step 113 files `Main.lua` 1-70 before editing | |
+
+### Files written
+
+- `Collection/AddOns/DevilForever_ThreatMeter/Alert.lua` (new): root on UIParent (HIGH, mouse and keyboard off). DANGER and RED layers, each a wrapper (plain alpha or SetAlphaFromBoolean) with an inner frame holding the parts and the pulse. DANGER: StatusBar tint plus base bands over [threshold-.1, threshold], growing bands over [threshold, 100] filling inward. RED: textures (tint plus 7% bands), strong pulse 2 s then faint, faint only for a secret flag. Strength and tint settings, sound (off by default, readable transitions, 3 s gap), test caption. `Draw(result)`, `Reset()`, `SetTestCaption(on)`.
+- `DevilForever_ThreatMeter.toc`: `Alert.lua` before `Main.lua`.
+- `Locale.lua`: TEST_CAPTION and sample row names (enUS and koKR).
+- `Main.lua`: `TM.Test` (sample rows in Reader shape: rows, count, player, holderIndex), the test pass branch, `TM:SetTestMode(on)` (refused in combat, ends at PLAYER_REGEN_DISABLED), reset reason "test".
+- `Collection/tests/threatmeter/run.py`: widget stub (secret accepted only by SetValue and SetAlphaFromBoolean; `SV(x)` = secret with a hidden value the stub client can draw) and nine Alert/test-mode checks.
+
+### Commands (deciding line only; raw output in scratch `C:\Users\lksz1\AppData\Local\Temp\claude\s\959111521408\scratchpad\run114.H5av`)
+
+| Command | Deciding line |
+|---|---|
+| `python -I Collection/tests/threatmeter/run.py` | exit=0, 21 PASS lines (Step 113's 12 plus 9 new) |
+| same, edges | `PASS edges: ... (24 cases)` |
+| same, frames | `PASS no frames, textures or animation groups created per pass (24 made once)` |
+| `python -I Collection/tests/detailslayout/run.py` | exit=0 |
+| mutations (scratch `mut114.*`): pulse on the wrapper / bars not emptied on hide / orange not inverted under a secret RED | caught by `check_alert_pulse`+flag+leftovers / flag+leftovers / flag |
+
+### Decision queue (my own choices)
+
+1. Test mode DANGER rises from the threshold setting to 99 (80 to 99 at the default threshold), so the bars always fill from empty.
+2. Alphas at strength 1: DANGER bands .45, RED bands .6 (tints .10 and .13 from the brief). Pulse: strong alpha 1 to .3 over .25 s, faint 1 to .7 over 1.2 s, both bouncing.
+3. Sounds: kit 8959 for RED, 12889 for DANGER, channel Master. Test mode follows the sound setting too.
+4. Bands of the same layer overlap at the screen corners (corners slightly brighter).
+5. Band thickness = share × `UIParent:GetHeight()`, rechecked on every draw, so a UI scale change takes effect at the next pass.
+6. Caption sits 120 UI units below the screen top.
+7. Going from a secret flag back to a readable state uses a plain `SetAlpha`. I assume this replaces the alpha the client drove (the documents tag both with `SecretArgumentsAddAspect`).
+
+### Not verifiable here
+
+- `EnableMouse`, `CreateAnimationGroup` / Alpha animations, `SetPoint` / `SetAllPoints` / `SetWidth` / `SetHeight` are not in the local document set; the stub follows their usual behaviour.
+- Whether the client's StatusBar draws a secret value inside the narrow [threshold-.1, threshold] range as the stub does, and the real look at 3840x2160 (Step 119 test mode on screen).

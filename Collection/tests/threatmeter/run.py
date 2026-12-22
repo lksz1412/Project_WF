@@ -36,18 +36,108 @@ function GetLocale() return locale end
 combatLock = false
 function InCombatLockdown() return combatLock end
 
-frames = {}
-function CreateFrame(kind)
-  local f = {scripts = {}, events = {}, shown = true, kind = kind}
-  function f:SetScript(name, fn) self.scripts[name] = fn end
-  function f:GetScript(name) return self.scripts[name] end
-  function f:RegisterEvent(event) self.events[event] = true end
-  function f:UnregisterEvent(event) self.events[event] = nil end
-  function f:Show() self.shown = true end
-  function f:Hide() self.shown = false end
-  function f:IsShown() return self.shown end
+-- Widgets: only what the addon calls. A secret is accepted only by StatusBar:SetValue and
+-- SetAlphaFromBoolean; every other setter refuses it.
+frames, created, groups, sounds = {}, 0, {}, {}
+local function plain(...)
+  for i = 1, select("#", ...) do
+    assert(not issecretvalue((select(i, ...))), "secret passed to a setter that refuses it")
+  end
+end
+local Object = {}
+local ObjectMeta = {__index = Object}
+local function object(kind, parent)
+  created = created + 1
+  return setmetatable({kind = kind, parent = parent, shown = true, alpha = 1, alphaMode = "plain", points = {},
+    scripts = {}, events = {}, mouse = false, keyboard = false, value = 0, min = 0, max = 1}, ObjectMeta)
+end
+function Object:SetScript(name, fn) self.scripts[name] = fn end
+function Object:GetScript(name) return self.scripts[name] end
+function Object:RegisterEvent(event) self.events[event] = true end
+function Object:UnregisterEvent(event) self.events[event] = nil end
+function Object:Show() self.shown = true end
+function Object:Hide() self.shown = false end
+function Object:IsShown() return self.shown end
+function Object:SetAllPoints(rel) plain(rel); self.points = {{"ALL", rel}} end
+function Object:SetPoint(point, rel, relPoint, x, y) plain(point, rel, relPoint, x, y); self.points[#self.points + 1] = {point, rel, relPoint or point, x or 0, y or 0} end
+function Object:ClearAllPoints() self.points = {} end
+function Object:SetWidth(w) plain(w); self.width = w end
+function Object:SetHeight(h) plain(h); self.height = h end
+function Object:SetFrameStrata(strata) plain(strata); self.strata = strata end
+function Object:EnableMouse(on) plain(on); self.mouse = on; if on then mouseEnabled = true end end
+function Object:EnableKeyboard(on) plain(on); self.keyboard = on end
+function Object:SetAlpha(a) plain(a); assert(type(a) == "number" and a >= 0 and a <= 1); self.alpha, self.alphaMode, self.alphaFlag = a, "plain", nil end
+function Object:SetAlphaFromBoolean(flag, yes, no)
+  plain(yes, no)
+  assert(issecretvalue(flag) or type(flag) == "boolean")
+  assert(type(yes) == "number" and yes >= 0 and yes <= 1 and type(no) == "number" and no >= 0 and no <= 1)
+  self.alphaMode, self.alphaFlag, self.alphaTrue, self.alphaFalse, self.clientDriven = "flag", flag, yes, no, true
+end
+function Object:SetStatusBarTexture(t) plain(t) end
+function Object:SetStatusBarColor(r, g, b, a) plain(r, g, b, a); self.color = {r, g, b, a} end
+function Object:SetColorTexture(r, g, b, a) plain(r, g, b, a); self.color = {r, g, b, a} end
+function Object:SetMinMaxValues(lo, hi) plain(lo, hi); self.min, self.max = lo, hi end
+function Object:SetValue(v) assert(issecretvalue(v) or type(v) == "number"); self.value = v end
+function Object:SetOrientation(o) plain(o); self.orientation = o end
+function Object:SetReverseFill(r) plain(r); self.reverse = r end
+function Object:SetText(t) self.text = t end
+function Object:CreateTexture() local t = object("Texture", self); return t end
+function Object:CreateFontString() local t = object("FontString", self); return t end
+function Object:CreateAnimationGroup()
+  local group = {owner = self, playing = false, plays = 0}
+  function group:SetLooping(mode) self.looping = mode end
+  function group:CreateAnimation(kind)
+    local anim = {kind = kind}
+    function anim:SetFromAlpha(a) self.from = a end
+    function anim:SetToAlpha(a) self.to = a end
+    function anim:SetDuration(d) self.duration = d end
+    self.anim = anim
+    return anim
+  end
+  function group:Play() self.playing = true; self.plays = self.plays + 1 end
+  function group:Stop() self.playing = false end
+  function group:IsPlaying() return self.playing end
+  groups[#groups + 1] = group
+  created = created + 1
+  return group
+end
+function CreateFrame(kind, name, parent)
+  local f = object(kind, parent)
   frames[#frames + 1] = f
   return f
+end
+-- UI units: the UI is 768 / scale units high; one unit is physical height / 768 * scale pixels.
+screen = {w = 3840, h = 2160, scale = .64}
+UIParent = object("Frame")
+function UIParent:GetHeight() return 768 / screen.scale end
+function UIParent:GetWidth() return 768 / screen.scale * screen.w / screen.h end
+function pixelsPerUnit() return screen.h / 768 * screen.scale end
+function PlaySound(kit, channel) sounds[#sounds + 1] = {kit = kit, channel = channel, at = now} end
+-- What a frame shows: 0 when it or a parent is hidden, else its alpha (a flag resolved).
+secretReal = setmetatable({}, {__mode = "k"})
+function shownAlpha(f)
+  local alpha = 1
+  while f and f ~= UIParent do
+    if not f.shown then return 0 end
+    local a = f.alpha
+    if f.alphaMode == "flag" then
+      local real = secretReal[f.alphaFlag]
+      if real == nil then real = f.alphaFlag end
+      a = real and f.alphaTrue or f.alphaFalse
+    end
+    alpha = alpha * a
+    f = f.parent
+  end
+  return alpha
+end
+-- Fill share of a status bar as the client would draw it.
+function fill(bar)
+  local v = bar.value
+  if issecretvalue(v) then v = secretReal[v] end
+  if type(v) ~= "number" then return 0 end
+  local share = (v - bar.min) / (bar.max - bar.min)
+  if share < 0 then return 0 elseif share > 1 then return 1 end
+  return share
 end
 function fire(event, ...)
   for _, f in ipairs(frames) do
@@ -73,9 +163,10 @@ meta.__metatable = "secret"
 secretLabel = setmetatable({}, {__mode = "k"})
 secretChecks = setmetatable({}, {__mode = "k"})
 issued = {}
-function makeSecret(label)
+function makeSecret(label, real)
   local p = newproxy(template)
   secretLabel[p] = label
+  if real ~= nil then secretReal[p] = real end
   issued[#issued + 1] = p
   return p
 end
@@ -98,8 +189,11 @@ function allChecked()
 end
 
 S, A, E = {"secret"}, {"absent"}, {"error"}
+-- SV(x): a secret whose hidden value is x (the stub client can draw it).
+function SV(x) return {secretValue = x} end
 local function give(v, label)
   if v == S then return makeSecret(label) end
+  if type(v) == "table" and v.secretValue ~= nil then return makeSecret(label, v.secretValue) end
   if v == A then return nil end
   return v
 end
@@ -201,7 +295,7 @@ end}
 -- Every table reachable from the addon global and the saved variables: no secret key, and no
 -- secret value outside the draw fields (none at all when strict).
 local drawFields = {tankingSecret = true, scaledSecret = true, rawSecret = true, nameSecret = true,
-                    redFlag = true, dangerSecret = true}
+                    redFlag = true, dangerSecret = true, value = true, alphaFlag = true}
 function leak(strict)
   local seen = {}
   local function walk(t, path)
@@ -280,7 +374,7 @@ def clean(runtime):
 
 def check_load():
     files = toc_files()
-    assert files == ["Locale.lua", "Settings.lua", "Reader.lua", "Judge.lua", "Main.lua"], files
+    assert files == ["Locale.lua", "Settings.lua", "Reader.lua", "Judge.lua", "Alert.lua", "Main.lua"], files
     for name in files:
         assert (ADDON / name).is_file(), name
     toc = (ADDON / "DevilForever_ThreatMeter.toc").read_text(encoding="utf-8-sig")
@@ -312,7 +406,7 @@ def check_load():
     nan = session(saved="DevilForever_ThreatMeterDB = {settings = {threshold = 0/0, strength = 1/0}}")
     s = nan.globals().DevilForever_ThreatMeterDB.settings
     assert s.threshold == 80 and s.strength == 1
-    print("PASS load: toc lists the five present files in order; two globals only; defaults; enUS/koKR; "
+    print("PASS load: toc lists the six present files in order; two globals only; defaults; enUS/koKR; "
           "saved data repaired (wrong types, NaN, inf, out of range), unknown keys kept")
 
 
@@ -883,6 +977,333 @@ def check_static():
     print("PASS static: %d client calls and pcall results checked (calls only in pcall, secret test first)" % checked)
 
 
+
+# ---------------------------------------------------------------------------------------------
+# Alert and test mode
+
+ALERT_LUA = r"""
+function alertParts()
+  local A = DevilForever_ThreatMeter.Alert
+  return A, A.danger, A.red
+end
+-- Shown alphas of the two layers, and fills of the DANGER tint, a base band and a growing band.
+function alertView()
+  local A, d, r = alertParts()
+  return {danger = shownAlpha(d.wrap), red = shownAlpha(r.wrap), tint = fill(d.tint), base = fill(d.bands[1]),
+          grow = fill(d.grow[1]), strong = r.strong:IsPlaying(), faint = r.faint:IsPlaying()}
+end
+-- Nothing left: layers hidden at alpha 0, plain alpha, empty readable bars, no pulse.
+function alertClear()
+  local A, d, r = alertParts()
+  for _, wrap in ipairs({d.wrap, r.wrap}) do
+    if wrap.shown or wrap.alpha ~= 0 or wrap.alphaMode ~= "plain" then return false, "wrap" end
+  end
+  for _, bar in ipairs(d.all) do
+    if issecretvalue(bar.value) or bar.value ~= 0 then return false, "bar value" end
+  end
+  if r.strong:IsPlaying() or r.faint:IsPlaying() then return false, "pulse" end
+  return true
+end
+-- No AnimationGroup on a frame whose alpha the client ever drove; mouse never enabled.
+function alertHygiene()
+  for _, g in ipairs(groups) do
+    if g.owner.clientDriven then return false, "pulse on a client-driven frame" end
+  end
+  if mouseEnabled then return false, "mouse enabled" end
+  for _, f in ipairs(frames) do
+    if f.mouse or f.keyboard then return false, "mouse or keyboard" end
+  end
+  return true
+end
+"""
+
+
+def alert_session(setup=PARTY):
+    runtime = session(setup)
+    lua(runtime, ALERT_LUA)
+    return runtime
+
+
+def view(runtime):
+    v = runtime.eval("alertView()")
+    return {k: v[k] for k in ("danger", "red", "tint", "base", "grow", "strong", "faint")}
+
+
+def assert_alert_clear(runtime, label):
+    ok = runtime.eval("{alertClear()}")
+    assert ok[1], (label, ok[2])
+
+
+def assert_hygiene(runtime):
+    ok = runtime.eval("{alertHygiene()}")
+    assert ok[1], ok[2]
+
+
+def near(a, b):
+    return abs(a - b) < 1e-6
+
+
+def new_target(runtime, n, threat):
+    lua(runtime, 'units.player.threat = %s; target.guid = "Creature-A%d"; fire("PLAYER_TARGET_CHANGED")' % (threat, n))
+
+
+ALERT_VALUES = (0, 78, 79.9, 79.95, 80, 90, 100)
+
+
+def check_alert_values():
+    runtime = alert_session()
+    fight(runtime)
+    for n, value in enumerate(ALERT_VALUES):
+        # Readable: compared directly, DANGER from 80.
+        new_target(runtime, n, "{false, 1, %s, %s, 1000}" % (value, value))
+        v = view(runtime)
+        if value < 80:
+            assert v["danger"] == 0 and v["tint"] == 0 and v["base"] == 0 and v["grow"] == 0, (value, v)
+        else:
+            assert v["danger"] == 1 and v["tint"] == 1 and v["base"] == 1, (value, v)
+            assert near(v["grow"], (value - 80) / 20), (value, v)
+        assert v["red"] == 0
+        # Secret: the client fills the same bars from the hidden value.
+        new_target(runtime, n + 100, "{false, 1, SV(%s), SV(%s), SV(1000)}" % (value, value))
+        v = view(runtime)
+        assert result(runtime).danger == "secret" and v["danger"] == 1 and v["red"] == 0, (value, v)
+        expected_base = 0 if value <= 79.9 else min(1, (value - 79.9) / .1)
+        assert near(v["tint"], expected_base) and near(v["base"], expected_base), (value, v)
+        assert near(v["grow"], max(0, (value - 80) / 20)), (value, v)
+        clean(runtime)
+    assert_hygiene(runtime)
+    print("PASS alert values: readable and secret scaled at 0/78/79.9/79.95/80/90/100; readable from 80, secret "
+          "drawn by the client over 79.9-80 (79.95 half) and 80-100")
+
+
+def check_alert_flag():
+    runtime = alert_session()
+    fight(runtime)
+    for n, (flag, red, danger) in enumerate(((True, 1, 0), (False, 0, 1))):
+        new_target(runtime, n, "{SV(%s), A, SV(85), SV(85), SV(900)}" % ("true" if flag else "false"))
+        v = view(runtime)
+        assert (v["red"], v["danger"]) == (red, danger), (flag, v)
+        assert v["faint"] and not v["strong"], "secret RED: faint pulse only"
+    # Orange hidden under a readable RED.
+    new_target(runtime, 5, "{true, 3, 100, 100, 9000}")
+    v = view(runtime)
+    assert v["red"] == 1 and v["danger"] == 0 and v["grow"] == 0 and v["strong"]
+    # Tank: RED shows while the secret flag is false.
+    tank = alert_session(PARTY + 'units.player.role = "TANK"; units.player.class = "WARRIOR"')
+    fight(tank)
+    for n, (flag, red) in enumerate(((True, 0), (False, 1))):
+        new_target(tank, n, "{SV(%s), A, A, A, A}" % ("true" if flag else "false"))
+        v = view(tank)
+        assert v["red"] == red and v["danger"] == 0, (flag, v)
+    assert_hygiene(runtime)
+    assert_hygiene(tank)
+    print("PASS alert flag: secret holder flag both ways for damage (orange is the inverse) and tank (inverted); "
+          "readable RED hides orange")
+
+
+def check_alert_leftovers():
+    runtime = alert_session()
+    fight(runtime)
+    secret_state = "{SV(true), A, SV(90), SV(90), SV(900)}"
+    steps = [
+        ("secret to readable", secret_state, "{false, 1, 85, 85, 900}"),
+        ("readable to absent", "{false, 1, 85, 85, 900}", "'NONE'"),
+        ("secret to absent", secret_state, "'NONE'"),
+        ("red to absent", "{true, 3, 100, 100, 900}", "'NONE'"),
+    ]
+    for label, first, second in steps:
+        new_target(runtime, len(label), first)
+        lua(runtime, "units.player.threat = %s; tick(.5)" % second)
+        assert runtime.eval("DevilForever_ThreatMeter.Alert.red.wrap.alphaMode") == "plain", label
+        for i in range(1, 10):
+            assert not runtime.eval("issecretvalue(DevilForever_ThreatMeter.Alert.danger.all[%d].value)" % i), label
+        if second == "'NONE'":
+            assert_alert_clear(runtime, label)
+        else:
+            assert runtime.eval("DevilForever_ThreatMeter.Alert.danger.wrap.alphaMode") == "plain", label
+            v = view(runtime)
+            assert v["danger"] == 1 and v["red"] == 0 and not v["faint"] and not v["strong"], (label, v)
+    # Every reset, from both a secret and a readable RED.
+    resets = (
+        'target.guid = "Creature-R"; units.player.threat = "NONE"; fire("PLAYER_TARGET_CHANGED")',
+        "target.dead = true; tick(.5)",
+        'fire("PLAYER_REGEN_ENABLED")',
+        'group.inGroup = false; group.size = 1; fire("GROUP_ROSTER_UPDATE"); tick(.5)',
+        "DevilForever_ThreatMeter.Settings:Set('enabled', false)",
+        'units.player.dead = true; fire("PLAYER_DEAD"); tick(.5)',
+        'units.player.role = "TANK"; units.party1.role = "TANK"; units.player.threat = "NONE"; '
+        'fire("PLAYER_ROLES_ASSIGNED"); tick(.5)',
+    )
+    for code in resets:
+        for state in (secret_state, "{true, 3, 100, 100, 900}"):
+            runtime = alert_session()
+            lua(runtime, "units.player.threat = %s" % state)
+            fight(runtime)
+            assert view(runtime)["red"] == 1
+            lua(runtime, code)
+            assert_alert_clear(runtime, code)
+            assert scan_secrets(runtime) is None, code
+            assert_hygiene(runtime)
+    print("PASS alert leftovers: secret to readable, readable to absent, secret to absent, RED to absent and all "
+          "seven resets leave no old alpha, value or pulse")
+
+
+def check_alert_pulse():
+    runtime = alert_session()
+    fight(runtime)
+    new_target(runtime, 1, "{true, 3, 100, 100, 900}")
+    assert view(runtime)["strong"]
+    lua(runtime, "tick(.5); tick(.5); tick(.5)")
+    assert view(runtime)["strong"] and not view(runtime)["faint"]
+    lua(runtime, "tick(.6)")
+    v = view(runtime)
+    assert v["faint"] and not v["strong"], "faint after 2 s"
+    # RED again later: strong again.
+    lua(runtime, "units.player.threat = {false, 1, 50, 50, 900}; tick(.5)")
+    assert not view(runtime)["faint"]
+    lua(runtime, "units.player.threat = {true, 3, 100, 100, 900}; tick(.5)")
+    assert view(runtime)["strong"]
+    owner = runtime.eval("DevilForever_ThreatMeter.Alert.red.strong.owner == DevilForever_ThreatMeter.Alert.red.inner")
+    assert owner
+    assert_hygiene(runtime)
+    print("PASS pulse: strong for 2 s after RED starts, then faint; on the inner frame, never on a client-driven one")
+
+
+def check_alert_edges():
+    cases = 0
+    for w, h in ((1920, 1080), (2560, 1440), (3840, 2160)):
+        for scale in (.53, .64, 1.0, 1.15):
+            runtime = alert_session()
+            lua(runtime, "screen.w, screen.h, screen.scale = %d, %d, %s" % (w, h, scale))
+            lua(runtime, "units.player.threat = {false, 1, 90, 90, 900}")
+            fight(runtime)
+            for later in (None, .8):
+                if later:
+                    lua(runtime, "screen.scale = %s; tick(.5)" % later)
+                ppu = runtime.eval("pixelsPerUnit()")
+                alert = runtime.eval("DevilForever_ThreatMeter.Alert")
+                root = alert.root
+                assert root.points[1][1] == "ALL" and runtime.eval("DevilForever_ThreatMeter.Alert.root.points[1][2] == UIParent")
+                assert root.strata == "HIGH"
+                sides = (("TOPLEFT", "TOPRIGHT", "height"), ("BOTTOMLEFT", "BOTTOMRIGHT", "height"),
+                         ("TOPLEFT", "BOTTOMLEFT", "width"), ("TOPRIGHT", "BOTTOMRIGHT", "width"))
+                for parts, share in ((alert.danger.bands, .012), (alert.danger.grow, .06), (alert.red.bands, .07)):
+                    for i, (p1, p2, size) in enumerate(sides, start=1):
+                        part = parts[i]
+                        points = part.points
+                        assert points[1][1] == p1 and points[2][1] == p2, (w, i, p1)
+                        assert runtime.eval("(function(p) return p.points[1][2] == DevilForever_ThreatMeter.Alert.root "
+                                            "and p.points[2][2] == DevilForever_ThreatMeter.Alert.root end)")(part)
+                        assert all(points[k][4] == 0 and points[k][5] == 0 for k in (1, 2))
+                        assert abs(part[size] * ppu - share * h) < .01, (w, h, scale, later, share, part[size] * ppu)
+                cases += 1
+    print("PASS edges: four bands per part anchored to the full-screen root at 1920x1080, 2560x1440, 3840x2160 "
+          "with UI scales .53/.64/1/1.15 and a later scale change; thickness 1.2%%/6%%/7%% of screen height (%d cases)"
+          % cases)
+
+
+def check_alert_settings():
+    runtime = alert_session()
+    lua(runtime, "units.player.threat = {false, 1, 90, 90, 900}")
+    fight(runtime)
+    for strength, tint, band in ((1, .10, .45), (2, .20, .90), (.5, .05, .225)):
+        lua(runtime, "DevilForever_ThreatMeter.Settings:Set('strength', %s)" % strength)
+        d = runtime.eval("DevilForever_ThreatMeter.Alert.danger")
+        r = runtime.eval("DevilForever_ThreatMeter.Alert.red")
+        assert near(d.tint.color[4], tint) and near(d.bands[1].color[4], band), strength
+        assert near(r.tint.color[4], min(1, .13 * strength)) and near(r.bands[1].color[4], min(1, .6 * strength))
+    lua(runtime, "DevilForever_ThreatMeter.Settings:Set('tint', false)")
+    assert runtime.eval("DevilForever_ThreatMeter.Alert.danger.tint.shown") is False
+    assert runtime.eval("DevilForever_ThreatMeter.Alert.red.tint.shown") is False
+    assert view(runtime)["danger"] == 1
+    lua(runtime, "DevilForever_ThreatMeter.Settings:Set('tint', true)")
+    assert runtime.eval("DevilForever_ThreatMeter.Alert.danger.tint.shown") is True
+    lua(runtime, "DevilForever_ThreatMeter.Settings:Set('threshold', 70)")
+    d = runtime.eval("DevilForever_ThreatMeter.Alert.danger")
+    assert near(d.tint.min, 69.9) and d.tint.max == 70 and d.grow[1].min == 70 and d.grow[1].max == 100
+    print("PASS settings: strength scales tint and band alphas, tint off hides both tints, threshold moves the bar ranges")
+
+
+def check_alert_sound():
+    runtime = alert_session()
+    fight(runtime)
+    lua(runtime, "units.player.threat = {false, 1, 90, 90, 900}; tick(.5); units.player.threat = {true, 3, 100, 100, 900}; tick(.5)")
+    assert runtime.eval("#sounds") == 0, "sound off by default"
+    runtime = alert_session()
+    lua(runtime, "DevilForever_ThreatMeter.Settings:Set('sound', true)")
+    fight(runtime)
+    lua(runtime, "units.player.threat = {false, 1, 90, 90, 900}; tick(.5); tick(.5); tick(.5)")
+    assert runtime.eval("#sounds") == 1, "once per transition"
+    lua(runtime, "units.player.threat = {false, 1, 50, 50, 900}; tick(.5); units.player.threat = {false, 1, 90, 90, 900}; tick(.5)")
+    assert runtime.eval("#sounds") == 1, "3 s minimum"
+    lua(runtime, "units.player.threat = {false, 1, 50, 50, 900}; tick(1); tick(1); units.player.threat = {true, 3, 100, 100, 900}; tick(.5)")
+    assert runtime.eval("#sounds") == 2 and runtime.eval("sounds[2].kit") == 8959
+    lua(runtime, "units.player.threat = {SV(true), A, SV(90), SV(90), SV(9)}; tick(1); tick(1); tick(1); tick(1)")
+    assert runtime.eval("#sounds") == 2, "no sound for secret transitions"
+    print("PASS sound: off by default; once per readable transition; 3 s minimum; none for secret states")
+
+
+def check_alert_no_new_frames():
+    runtime = alert_session()
+    lua(runtime, "units.player.threat = {false, 1, 90, 90, 900}")
+    fight(runtime)
+    before = runtime.eval("created")
+    for threat in ("{false, 1, 90, 90, 900}", "{true, 3, 100, 100, 900}", "{SV(true), A, SV(90), SV(90), SV(9)}",
+                   "'NONE'", "{false, 1, 85, 85, 900}"):
+        lua(runtime, "units.player.threat = %s" % threat)
+        for _ in range(10):
+            step(runtime)
+    lua(runtime, 'fire("PLAYER_REGEN_ENABLED"); DevilForever_ThreatMeter:SetTestMode(true)')
+    for _ in range(40):
+        lua(runtime, "tick(.2)")
+    assert runtime.eval("created") == before, (before, runtime.eval("created"))
+    print("PASS no frames, textures or animation groups created per pass (%d made once)" % before)
+
+
+def check_test_mode():
+    runtime = session()
+    lua(runtime, ALERT_LUA)
+    tm = runtime.globals().DevilForever_ThreatMeter
+    assert runtime.eval("DevilForever_ThreatMeter:SetTestMode(true)") is True
+    assert runtime.eval("DevilForever_ThreatMeter.Alert.caption.shown") is True
+    lua(runtime, "tick(.01)")
+    assert result(runtime).stage == "safe"
+    lua(runtime, "tick(2)")
+    out = result(runtime)
+    assert out.stage == "danger" and 80 <= out.dangerValue < 81, out.dangerValue
+    assert view(runtime)["danger"] == 1
+    lua(runtime, "tick(.95)")
+    assert 89 < result(runtime).dangerValue < 91
+    lua(runtime, "tick(.95)")
+    assert 98 < result(runtime).dangerValue <= 99
+    assert tm.Test.player.scaled == result(runtime).dangerValue
+    lua(runtime, "tick(.2)")
+    out = result(runtime)
+    assert out.stage == "red" and view(runtime)["strong"] and view(runtime)["danger"] == 0
+    assert tm.Test.holderIndex == 2 and tm.Test.player.tanking is True
+    lua(runtime, "tick(2)")
+    assert result(runtime).stage == "safe", "repeats"
+    assert tm.Test.count == 5 and tm.Test.rows[5].isPet is True and tm.Test.rows[1].assigned == "TANK"
+    # Combat start ends it and clears everything; it cannot start in combat.
+    lua(runtime, "tick(2.1)")
+    assert result(runtime).stage == "danger"
+    lua(runtime, 'fire("PLAYER_REGEN_DISABLED")')
+    assert tm.testMode is False and runtime.eval("DevilForever_ThreatMeter.Alert.caption.shown") is False
+    assert_alert_clear(runtime, "test end")
+    assert runtime.eval("DevilForever_ThreatMeter:SetTestMode(true)") is False
+    lua(runtime, "tick(.5)")
+    assert result(runtime).stage == "off", "solo in combat after the test: nothing"
+    # Switching it off out of combat stops the driver.
+    runtime = session()
+    lua(runtime, ALERT_LUA)
+    lua(runtime, "DevilForever_ThreatMeter:SetTestMode(true); tick(4.1)")
+    lua(runtime, "DevilForever_ThreatMeter:SetTestMode(false)")
+    assert_alert_clear(runtime, "test off")
+    assert runtime.eval("DevilForever_ThreatMeter.frame.shown") is False
+    assert_hygiene(runtime)
+    print("PASS test mode: solo, safe -> DANGER 80..99 -> RED 2 s each, repeating, sample rows for the meter, "
+          "caption, ends at combat start, refused in combat, off clears everything")
+
 def run():
     check_load()
     check_threshold()
@@ -895,6 +1316,15 @@ def run():
     check_driver()
     check_raid_reads()
     check_garbage()
+    check_alert_values()
+    check_alert_flag()
+    check_alert_leftovers()
+    check_alert_pulse()
+    check_alert_edges()
+    check_alert_settings()
+    check_alert_sound()
+    check_alert_no_new_frames()
+    check_test_mode()
     check_static()
 
 
