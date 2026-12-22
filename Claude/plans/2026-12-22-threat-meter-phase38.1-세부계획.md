@@ -9,7 +9,7 @@ Master plan: `2026-12-22-threat-meter-plan.md`. Internal tier language: English.
 | 114 | `Alert.lua`, test mode | 8-12 min | secret-value tests pass, no leftover warning | done |
 | 115 | `Meter.lua` (Details RAID plugin) | 10-15 min | 1/5/40 members and pets, row counts, own row pinned | done |
 | 116 | `Options.lua`, `Diag.lua`, locales | 5-10 min | settings survive reload; no name or threat number saved | done |
-| 117 | Review by an independent reviewer, fixes, re-check | 10-20 min | critical 0, medium 0 | in progress |
+| 117 | Review by an independent reviewer, fixes, re-check | 10-20 min | critical 0, medium 0 | done |
 
 One implementation subagent does 113-116 and the fixes; one reviewer does 117. Serial. Master commits after each step.
 The contract is in `Claude/results/handoffs/phase38/brief.md`.

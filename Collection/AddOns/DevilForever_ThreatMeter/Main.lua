@@ -34,10 +34,10 @@ function TM:Reset(reason)
   self.result = Judge.out
 end
 
--- Test mode: safe, DANGER rising from the threshold to 99, RED, TEST_PHASE seconds each,
--- repeating. TM.Test has the shape the meter reads from Reader (rows, count, player,
--- holderIndex) with sample rows; all values readable.
-local TEST_PHASE, TEST_TOP = 2, 99
+-- Test mode: safe TEST_SAFE s, DANGER rising from the threshold to 99 over TEST_DANGER s, RED
+-- TEST_RED s (the strong pulse, then the faint one), repeating. TM.Test has the shape the meter
+-- reads from Reader (rows, count, player, holderIndex) with sample rows; all values readable.
+local TEST_SAFE, TEST_DANGER, TEST_RED, TEST_TOP = 2, 2, 5, 99
 local testStart = 0
 local testOut = {
   stage = "safe", red = "none", danger = "none", dangerValue = 0,
@@ -48,7 +48,7 @@ local testLast = "safe"
 
 local function sampleRow(name, class, assigned, scaled, raw, holder, isPlayer, isPet)
   return {
-    unit = nil, name = name, class = class, assigned = assigned, isPlayer = isPlayer, isPet = isPet,
+    unit = nil, name = name, nameKind = "r", class = class, assigned = assigned, isPlayer = isPlayer, isPet = isPet,
     role = assigned == "TANK" and "tank" or (isPet and "unknown" or "nontank"), active = true,
     tankingKind = "r", tanking = holder, statusKind = "r", status = holder and 3 or 1,
     scaledKind = "r", scaled = scaled, rawKind = "r", raw = raw, ttKind = "a", readPass = 1,
@@ -71,14 +71,14 @@ TM.Test = Test
 
 local function testPass(self)
   local threshold = Settings:Get("threshold")
-  local t = (GetTime() - testStart) % (3 * TEST_PHASE)
+  local t = (GetTime() - testStart) % (TEST_SAFE + TEST_DANGER + TEST_RED)
   local tank, player = Test.rows[1], Test.rows[2]
   local stage, value = "safe", 0
-  if t >= 2 * TEST_PHASE then
+  if t >= TEST_SAFE + TEST_DANGER then
     stage, value = "red", 100
-  elseif t >= TEST_PHASE then
+  elseif t >= TEST_SAFE then
     stage = "danger"
-    value = threshold + (TEST_TOP - threshold) * (t - TEST_PHASE) / TEST_PHASE
+    value = threshold + (TEST_TOP - threshold) * (t - TEST_SAFE) / TEST_DANGER
     if value > TEST_TOP then value = TEST_TOP end
   else
     value = threshold - 20
@@ -126,11 +126,10 @@ function TM:Pass()
   self.dirty, elapsed = false, 0
   if not Settings.values then return end
   if self.testMode then return testPass(self) end
-  local role = Reader:PlayerRole(Settings:Get("role"))
+  local role = Reader:PlayerRole(Settings:Get("role"), GetTime(), self.inCombat)
   if self.role ~= nil and role ~= self.role then self:Reset("role") end
   self.role = role
   if Reader.stale then Reader:BuildRoster() end
-  if self.inCombat and TM.Diag then TM.Diag:Tick(GetTime()) end
   ctx.active = Settings:Get("enabled") == true and Reader.inGroup and self.inCombat and not Reader:PlayerDead()
   ctx.role, ctx.threshold = role, Settings:Get("threshold")
   -- Nothing is read while warnings are closed and the meter is hidden. A damage dealer with the
@@ -145,6 +144,8 @@ function TM:Pass()
   self.result = result
   if TM.Alert and TM.Alert.Draw then TM.Alert:Draw(result) end
   if TM.Meter and TM.Meter.Draw then TM.Meter:Draw(Reader, result) end
+  -- Diagnostics run after the draw and protected: an error there cannot stop or delay a warning.
+  if self.inCombat and TM.Diag then pcall(TM.Diag.Tick, TM.Diag, GetTime()) end
 end
 
 local function onUpdate(_, delta)
@@ -192,6 +193,7 @@ end
 
 function handlers.PLAYER_ENTERING_WORLD()
   TM.inCombat = InCombatLockdown and InCombatLockdown() == true or false
+  Reader:ForgetStance()
   Reader:Invalidate()
   groupCheck()
   TM:Reset("world")
@@ -208,6 +210,7 @@ end
 
 function handlers.PLAYER_REGEN_ENABLED()
   TM.inCombat = false
+  Reader:ForgetStance()
   TM:Reset("combat")
   TM:UpdateDriver()
 end

@@ -441,8 +441,10 @@ local function paint(widget, row, holder)
   widget.bar:Show()
   local color = classColor(row)
   widget.bar:SetStatusBarColor(color.r, color.g, color.b, 1)
-  if row.nameSecret ~= nil then widget.name:SetText(row.nameSecret)
-  else widget.name:SetText(row.name or "") end
+  local nameKind = row.nameKind
+  if nameKind == SECRET then widget.name:SetText(row.nameSecret)
+  elseif nameKind == READABLE then widget.name:SetText(row.name)
+  else widget.name:SetText("") end
   if row.scaledKind == READABLE then
     widget.bar:SetValue(row.scaled)
     widget.pct:SetFormattedText("%.0f%%", row.scaled)
@@ -535,6 +537,13 @@ end
 -- source: Reader or TM.Test (rows, count, player).
 function Meter:Draw(source, result)
   if not self:IsShown() or not layoutDone then return end
+  -- Nothing to show for a dead target.
+  local target = source.target
+  if target and target.exists ~= false and target.dead == true then
+    if self.drawn ~= 0 then clearRows() end
+    self.drawn = 0
+    return
+  end
   local now = GetTime()
   local list = source.rows
   for i = 1, source.count or 0 do

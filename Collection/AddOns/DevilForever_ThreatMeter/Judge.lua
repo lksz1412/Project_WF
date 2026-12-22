@@ -29,6 +29,7 @@ local state = {
   wasHolder = false,    -- the player held the current target since the last target change
   held = {},            -- readable target GUIDs the player held during this combat
   lastPlainRed = false, lastPlainDanger = false,
+  corpse = false,       -- the current target was seen dead and the reset for it is done
 }
 Judge.state = state
 
@@ -46,6 +47,7 @@ function Judge:Reset(reason)
   if reason ~= "target" and reason ~= "targetdeath" then
     for guid in pairs(state.held) do state.held[guid] = nil end
   end
+  if reason ~= "targetdeath" then state.corpse = false end
   clearOut()
 end
 
@@ -162,13 +164,21 @@ function Judge:Evaluate(reader, ctx)
     return out
   end
   local target = reader.target
-  if target.exists ~= false and target.dead == true then
+  -- A dead target closes only the target-based rules (aggro from another mob still counts) and
+  -- resets once per corpse.
+  local dead = target.exists ~= false and target.dead == true
+  if dead and not state.corpse then
+    -- The reset empties the read values; the player's mob-free threat state of this pass stays.
+    local situationKind, situation = reader.situationKind, reader.situation
     if target.guid then state.held[target.guid] = nil end
     if TM.Reset then TM:Reset("targetdeath") else self:Reset("targetdeath") end
-    out.role, out.stage = role, "safe"
-    return out
+    reader.situationKind, reader.situation = situationKind, situation
+    state.corpse = true
+    out.role = role
+  elseif not dead then
+    state.corpse = false
   end
-  local attackable = target.exists ~= false and target.attackable ~= false
+  local attackable = not dead and target.exists ~= false and target.attackable ~= false
   local player = reader.player
   if role == "tank" then
     judgeTank(reader, player, ctx.threshold, attackable)

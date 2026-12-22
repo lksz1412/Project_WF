@@ -276,3 +276,177 @@ Impact map:
 - The templates and textures on 1.60.1, the panel's look, and Escape handling by the real client.
 - `GetInstanceInfo`, `UnitClassification`, `UnitLevel` and `GetBuildInfo` return shapes on this client (the stub follows the usual order).
 - Whether the real client accepts a secret in `SetValue` and `SetAlphaFromBoolean` from a hidden widget. This is exactly what Diag records in play (Step 120).
+
+## Step 117 fixes — review defects C1, M1, M2, M3, M4
+
+### Files read
+
+| File | Lines |
+|---|---|
+| `Claude/results/handoffs/phase38/TRIAGE_phase38.1.md` | 1-38 (whole) |
+| `Diag.lua` | 155-215 (countUnit, firstOther, Sample, Tick) |
+| `Judge.lua` | 20-60 (out, state, Reset), 155-185 (Evaluate) |
+| `Reader.lua` | 196-225 (readIdentity), 230-260 (readRow, HolderOf, OnList), 370-420 (tankForm, PlayerRole) |
+| `Main.lua` | 120-150 (Pass) |
+| `Meter.lua` | 436-450 (paint) and Draw head |
+| all `*.lua` of the addon | search for every use of tankingSecret, scaledSecret, rawSecret, nameSecret, redFlag, dangerSecret |
+
+### Impact map rows confirmed
+
+| Triage row | Confirmed | Result |
+|---|---|---|
+| Diag countUnit, Sample; Main Pass (Diag call) | read | changed (C1) |
+| Reader readIdentity, clearIdentity (nameSecret); Meter paint | read | changed: `nameKind` added (r/s/a), paint decides by it; test sample rows carry `nameKind = "r"` |
+| Alert (dangerSecret, redFlag) | read lines 204-240 | no change: both go only to SetAlphaFromBoolean / SetValue, selected by the readable mode strings |
+| Judge Evaluate, Main Reset | read | changed (M1) |
+| HolderOf users (Judge otherHolder, judgeDamage, judgeTank, Meter collect, holderIndex) | read | no change needed; they now get false where a readable isTanking/status says not holding |
+| Reader.PlayerRole, Main Pass, Judge Reset("role") | read | changed (M3) |
+| tests/threatmeter/run.py | read | changed: whole-function secret scan, behaviour tests |
+| same-cause search over the addon | search | one more `and x or nil` on a pcall result: `Reader:Read` situation (`kind == READABLE and situation or nil`) rewritten as if/else (safe before, as the kind was readable, but the same pattern) |
+
+### What changed and why
+
+- **C1 Diag:**
+  - countUnit returns `tankingKind, tanking, scaledKind, scaled`; `checkUnit` runs the display checks when the kind is `"s"`. No value is truth-tested or compared with nil.
+  - Main calls Diag after the draw through `pcall(TM.Diag.Tick, TM.Diag, now)`, so a Diag error cannot stop or delay a warning. Tick records the time before sampling, so a failing sample runs at most every 2 s.
+- **M1 Judge:**
+  - A dead target sets `attackable = false` (closes the target rules only). The damage rule for aggro from any mob still runs.
+  - `TM:Reset("targetdeath")` runs once per corpse (`state.corpse`, cleared by every reset except targetdeath and when the target is alive). The mob-free threat state read in that pass is kept across the reset.
+  - Meter:Draw shows nothing while the target is dead.
+- **M2 Reader.HolderOf:** target-of-target is used only when neither isTanking nor status is readable.
+- **M3 Reader.PlayerRole(setting, now, inCombat):**
+  - The option and an assigned role win at once.
+  - A tank role from stance, form or Righteous Fury lasts 10 s (inclusive) after it is left in combat; a return inside that time causes no role change, so no reset.
+  - Out of combat the form counts at once. Main passes `GetTime()` and the combat state.
+- **M4 Meter:** the name is drawn by `row.nameKind` (secret → SetText(nameSecret), readable → SetText(name), absent → "").
+
+### Tests
+
+- `secret_uses()`: per top-level function it follows the secret fields and every local assigned from UnitDetailedThreatSituation, UnitThreatSituation, UnitName, UnitClass, UnitGroupRolesAssigned, UnitIsUnit, GetPartyAssignment, UnitClassification, UnitLevel (pcall) or countUnit. Every later use is checked until a `secret(name)` guard; flagged are if / not / and / or / comparison / arithmetic / concatenation / index next to the value. The old C1 text gives 8 findings and the old M4 line 1; the nine addon files give 0.
+- Behaviour:
+  - a throwing Diag (the warning stays on every pass; sampled 3 times in 4.5 s);
+  - a corpse targeted with situation 2 (RED, one reset, empty meter, next corpse resets again, a tank gets no target warning);
+  - dps at 40 % with target-of-target = me and readable false or status 1 (safe), with neither readable (RED);
+  - stance dance: back after 3 s with no reset and the held target kept (loss → RED); still tank at 10 s, damage with a role reset at 11 s; assigned role and option at once; out of combat at once;
+  - name readable, secret, absent and back.
+- Reverse check (scratch `mutrev.*`, each fix undone in a copy):
+  - C1 undone → caught by check_diag_cannot_stop_warning
+  - M1 → check_corpse
+  - M2 → check_target_of_target
+  - M3 → check_stance_grace
+  - M4 → check_secret_flow (its behaviour is the same in the stub, so the static scan is what catches it)
+
+### Commands (deciding line only; raw output in scratch `C:\Users\lksz1\AppData\Local\Temp\claude\s\959111521408\scratchpad\run117fix.FNsx`)
+
+| Command | Deciding line |
+|---|---|
+| `python -I Collection/tests/threatmeter/run.py` | exit=0, 44 PASS lines |
+| same, secret flow | `PASS secret flow: ... the old C1 lines (8) and M4 line are caught; 9 addon files clean` |
+| `python -I Collection/tests/detailslayout/run.py` | exit=0 |
+
+The minor items of the triage are unchanged.
+
+### Not verifiable here
+
+- The real client's answer for a corpse (whether UnitDetailedThreatSituation still returns values for a dead target; the meter hides it either way).
+- The static scan is text-based (function chunks at top-level `function`, guards by position). It does not follow a secret through table fields other than the six listed, or through function returns other than countUnit.
+
+## Step 117 re-check fix — N1 stance grace across fights
+
+### Files read
+
+| File | Lines |
+|---|---|
+| `Claude/results/handoffs/phase38/TRIAGE_phase38.1.md` | 38-63 (re-check section and N1 impact map) |
+| `Reader.lua` | 386-420 (derivedRole, PlayerRole) |
+| `Main.lua` | 194-218 (PLAYER_ENTERING_WORLD, PLAYER_REGEN_DISABLED/ENABLED) and the Pass role reset (125-135) |
+| `Judge.lua` | Reset (held list cleared for every reason but target/targetdeath) |
+| `Meter.lua` | Draw head (dead target) |
+
+### Impact map rows confirmed
+
+| Row | Result |
+|---|---|
+| Reader derivedRole / derivedTankAt | changed: `Reader:ForgetStance()` clears the remembered time |
+| Main PLAYER_REGEN_ENABLED, PLAYER_ENTERING_WORLD | changed: both call `Reader:ForgetStance()` |
+| Main PLAYER_REGEN_DISABLED, Pass role reset | checked: no change. The first pass of the new fight reads the current form; a different role than the last fight's makes one role reset at that first pass, none later |
+| Judge held list | checked: already cleared by the combat reset |
+| Meter Draw, dead target | checked: unchanged, empty for a corpse as decided |
+| tests check_stance_grace | kept. New check_stance_between_fights runs real second fights |
+
+### What changed and why
+
+The grace now belongs to one fight. Before, the remembered time survived the end of combat (no pass runs between fights), so a stance left out of combat still counted as tank for up to 10 s of the next fight. Inside one fight the behaviour is unchanged.
+
+### Tests
+
+- check_stance_between_fights (real events):
+  - fight 1 in Defensive Stance, PLAYER_REGEN_ENABLED, Battle Stance, PLAYER_REGEN_DISABLED 3 s later while holding aggro: damage and RED on the first pass, and the same for the next 12 s with no role reset;
+  - stance kept: tank and safe throughout, no role reset;
+  - PLAYER_ENTERING_WORLD in combat inside the grace: damage and RED at the next pass.
+- Reverse check (scratch `n1rev.*`, the two ForgetStance calls removed): caught, `('tank', 'safe')` on the first pass of the second fight.
+
+### Commands (deciding line only; raw output in scratch `C:\Users\lksz1\AppData\Local\Temp\claude\s\959111521408\scratchpad\runN1.HTXV`)
+
+| Command | Deciding line |
+|---|---|
+| `python -I Collection/tests/threatmeter/run.py` | exit=0, 45 PASS lines |
+| reverse check on the old code | `old code caught: ('tank', 'safe')` |
+
+The three re-check minor items are unchanged.
+
+## Step 117 visual fixes — V1 (shape cue), V2 (strata), test-mode RED length
+
+### Files read
+
+| File | Lines |
+|---|---|
+| `Claude/results/handoffs/phase38/TRIAGE_phase38.1.md` | "Visual review" section to the end (V1, V2, minor 1-5, impact map) |
+| `Claude/results/handoffs/phase38/brief.md` | "Drawing" section (new values: DANGER 4 %, pale line .5 %, BACKGROUND, caption HIGH, test RED 5 s) |
+| `Alert.lua` | 1-260 (whole) |
+| `Main.lua` | 36-100 (test mode) |
+| `Collection/tests/threatmeter/run.py` | the locked values at check_alert_edges (strata, share), check_test_mode (whole) |
+
+### Impact map rows confirmed
+
+| Row | Result |
+|---|---|
+| Alert constants, build, layout, settings, hideRed | changed: share .04; `red.lines` on `red.inner` (pulse, wrapper and hideRed follow automatically, since hideRed hides the wrapper); layout places the rectangle; settings colours it; root BACKGROUND; caption in its own HIGH frame |
+| Main testPass | changed: phases safe 2 / DANGER 2 / RED 5 s; sample rows use the same phase |
+| tests (strata HIGH, share .06, 2 s phases) | changed to BACKGROUND, .04, the new cycle |
+| brief Drawing | read (changed by master), the code matches it |
+| master plan warning table | checked: no thickness or strata named |
+| Appearance / Composition / StatusStrip strata | not opened; the map marks them for the screen check (Step 119), not for code |
+| Meter, Options strata | none (own frames) |
+
+### What changed and why
+
+- **V1:**
+  - DANGER grows to 4 % only, so DANGER and RED differ in thickness.
+  - RED carries a pale line (1, .9, .85), .5 % of the screen height, inside its bands along their inner border. Top and bottom lines span the full inner width, left and right run between them, so the rectangle closes with no overlap or overshoot.
+  - The line alpha is .85 × strength, capped at 1 (the base .85 is my choice).
+  - The line is on the RED inner frame, so it pulses, follows the secret flag, and is hidden by every reset.
+- **V2:** the warning root is in BACKGROUND, so bars, chat, unit frames and Details stay on top. The test caption has its own 800×40 frame in HIGH, mouse off, shown only during test mode.
+- **Test mode:** RED now lasts 5 s (2 s strong, then 3 s faint), so the faint phase can be judged on screen.
+
+### Tests
+
+- **check_alert_line:**
+  - The rectangle's anchors and thickness in pixels at 1920×1080, 2560×1440 and 3840×2160, and again after a UI scale change.
+  - The line is shown with a plain and with a secret RED (and hidden by a false flag), not shown with DANGER only, and hidden after six resets.
+  - Colour, and the strength scaling with the cap at 1.
+- **check_test_mode rewritten:** two whole cycles in .25 s passes. Each phase is checked, with the DANGER value along the ramp and the strong-then-faint pulse inside one RED phase. The sample rows follow the phases. The caption is in its own HIGH frame without mouse, and the root is BACKGROUND.
+- **check_alert_edges:** BACKGROUND, 4 %.
+- **Reverse check** (scratch `visrev.*` with the committed Alert.lua and 2 s RED; `visrev2.*` with only the 2 s RED):
+  - edges, line and test-mode checks fail on the old code;
+  - the 2 s RED alone fails with `(6.0, 'safe')`.
+- While inserting the new test I sliced away the METER_LUA / OPTIONS_CHANGE block by mistake. I restored it from my scratch copy and confirmed against `git diff HEAD` that only the intended old test lines were removed.
+
+### Commands (deciding line only; raw output in scratch `C:\Users\lksz1\AppData\Local\Temp\claude\s\959111521408\scratchpad\runV.RR3s`)
+
+| Command | Deciding line |
+|---|---|
+| `python -I Collection/tests/threatmeter/run.py` | exit=0, 46 PASS lines |
+| reverse check, 2 s RED | `2 s RED caught: (6.0, 'safe')` |
+
+The minor items 2-5 of the visual review are unchanged.

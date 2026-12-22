@@ -11,7 +11,9 @@ local RED_COLOR = {1, .08, .05}
 local DANGER_TINT, RED_TINT = .10, .13
 local DANGER_BAND, RED_BAND = .45, .6
 -- Edge thickness as a share of the screen height: DANGER base band, DANGER full growth, RED band.
-local DANGER_BASE_SHARE, DANGER_FULL_SHARE, RED_SHARE = .012, .06, .07
+local DANGER_BASE_SHARE, DANGER_FULL_SHARE, RED_SHARE = .012, .04, .07
+-- RED's pale line on the inner border of its bands: a shape cue that does not depend on colour.
+local LINE_COLOR, LINE_ALPHA, LINE_SHARE = {1, .9, .85}, .85, .005
 -- The tint and base bands fill over [threshold - TINT_SPAN, threshold].
 local TINT_SPAN = .1
 local TOP_VALUE = 100
@@ -24,7 +26,7 @@ local RED_SOUND, DANGER_SOUND = 8959, 12889
 local TEXTURE = "Interface\\Buttons\\WHITE8X8"
 local SIDES = {"top", "bottom", "left", "right"}
 
-local root, danger, red, caption
+local root, danger, red, caption, captionFrame
 local built = false
 local layoutHeight
 local applied = {strength = nil, tint = nil, threshold = nil}
@@ -93,7 +95,8 @@ local function build()
   built = true
   root = quiet(CreateFrame("Frame", nil, UIParent))
   root:SetAllPoints(UIParent)
-  root:SetFrameStrata("HIGH")
+  -- Below action bars, chat, unit frames and Details: the warning colours the game view only.
+  root:SetFrameStrata("BACKGROUND")
   Alert.root = root
 
   danger = newLayer()
@@ -119,16 +122,46 @@ local function build()
   red = newLayer()
   red.tint = red.inner:CreateTexture(nil, "BACKGROUND")
   red.tint:SetAllPoints(red.inner)
-  for i = 1, #SIDES do red.bands[i] = red.inner:CreateTexture(nil, "ARTWORK") end
+  red.lines = {}
+  for i = 1, #SIDES do
+    red.bands[i] = red.inner:CreateTexture(nil, "ARTWORK")
+    red.lines[i] = red.inner:CreateTexture(nil, "OVERLAY")
+  end
   red.strong = newPulse(red.inner, STRONG_LOW, STRONG_DURATION)
   red.faint = newPulse(red.inner, FAINT_LOW, FAINT_DURATION)
   Alert.red = red
 
-  caption = root:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
-  caption:SetPoint("TOP", root, "TOP", 0, -120)
+  -- The test caption alone sits above the interface, in its own small frame.
+  captionFrame = quiet(CreateFrame("Frame", nil, UIParent))
+  captionFrame:SetFrameStrata("HIGH")
+  captionFrame:SetSize(800, 40)
+  captionFrame:SetPoint("TOP", UIParent, "TOP", 0, -120)
+  captionFrame:Hide()
+  caption = captionFrame:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
+  caption:SetPoint("CENTER", captionFrame, "CENTER", 0, 0)
   caption:SetText(TM.L.TEST_CAPTION)
-  caption:Hide()
-  Alert.caption = caption
+  Alert.caption, Alert.captionFrame = caption, captionFrame
+end
+
+-- The pale line lies inside the RED bands along their inner border (thickness line, band width
+-- band): top and bottom lines span the full inner width including the corners, left and right
+-- lines run between them, so the rectangle closes without overlap or overshoot.
+local function lines(band, line)
+  local o = band - line
+  local top, bottom, left, right = red.lines[1], red.lines[2], red.lines[3], red.lines[4]
+  for i = 1, 4 do red.lines[i]:ClearAllPoints() end
+  top:SetPoint("TOPLEFT", root, "TOPLEFT", o, -o)
+  top:SetPoint("TOPRIGHT", root, "TOPRIGHT", -o, -o)
+  top:SetHeight(line)
+  bottom:SetPoint("BOTTOMLEFT", root, "BOTTOMLEFT", o, o)
+  bottom:SetPoint("BOTTOMRIGHT", root, "BOTTOMRIGHT", -o, o)
+  bottom:SetHeight(line)
+  left:SetPoint("TOPLEFT", root, "TOPLEFT", o, -band)
+  left:SetPoint("BOTTOMLEFT", root, "BOTTOMLEFT", o, band)
+  left:SetWidth(line)
+  right:SetPoint("TOPRIGHT", root, "TOPRIGHT", -o, -band)
+  right:SetPoint("BOTTOMRIGHT", root, "BOTTOMRIGHT", -o, band)
+  right:SetWidth(line)
 end
 
 -- Thickness follows the UI height, so it is the same share of the screen at every UI scale.
@@ -141,6 +174,7 @@ local function layout()
     edge(danger.grow[i], side, height * DANGER_FULL_SHARE)
     edge(red.bands[i], side, height * RED_SHARE)
   end
+  lines(height * RED_SHARE, height * LINE_SHARE)
 end
 
 local function settings()
@@ -164,6 +198,8 @@ local function settings()
   if tint then red.tint:Show() else red.tint:Hide() end
   bandAlpha = min(1, RED_BAND * strength)
   for i = 1, #SIDES do red.bands[i]:SetColorTexture(r, g, b, bandAlpha) end
+  local lineAlpha = min(1, LINE_ALPHA * strength)
+  for i = 1, #SIDES do red.lines[i]:SetColorTexture(LINE_COLOR[1], LINE_COLOR[2], LINE_COLOR[3], lineAlpha) end
 end
 
 local function stopPulse()
@@ -253,5 +289,5 @@ end
 
 function Alert:SetTestCaption(on)
   if not built then build() end
-  if on then caption:Show() else caption:Hide() end
+  if on then captionFrame:Show() else captionFrame:Hide() end
 end

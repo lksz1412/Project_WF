@@ -74,7 +74,7 @@ local function clearValues(row)
 end
 
 local function clearIdentity(row)
-  row.name, row.nameSecret, row.class = nil, nil, nil
+  row.name, row.nameSecret, row.nameKind, row.class = nil, nil, ABSENT, nil
   row.role, row.assigned = "unknown", nil
 end
 
@@ -205,8 +205,8 @@ local function readIdentity(row)
   clearIdentity(row)
   local ok, name = pcall(UnitName, unit)
   if ok then
-    if secret(name) then row.nameSecret = name
-    elseif type(name) == "string" then row.name = name end
+    if secret(name) then row.nameKind, row.nameSecret = SECRET, name
+    elseif type(name) == "string" then row.nameKind, row.name = READABLE, name end
   end
   local okClass, _, classFile = pcall(UnitClass, unit)
   if okClass and not secret(classFile) and type(classFile) == "string" then row.class = classFile end
@@ -242,12 +242,13 @@ local function readRow(row, pass)
 end
 
 -- true / false when a readable source says so, "secret" when only the secret isTanking flag is
--- there, nil when nothing is known. Holder = isTanking true, status 2-3 or the target's target.
+-- there, nil when nothing is known. Holder = isTanking true or status 2-3; the target's target
+-- counts only when neither isTanking nor status is readable.
 function Reader.HolderOf(row)
   if row.tankingKind == READABLE and row.tanking then return true end
   if row.statusKind == READABLE and row.status >= 2 then return true end
-  if row.ttKind == READABLE and row.tt then return true end
   if row.tankingKind == READABLE or row.statusKind == READABLE then return false end
+  if row.ttKind == READABLE and row.tt then return true end
   if row.tankingKind == SECRET then return "secret" end
   return nil
 end
@@ -302,7 +303,7 @@ function Reader:Read(needOthers)
   else
     local kind = numberKind(situation)
     self.situationKind = kind
-    self.situation = kind == READABLE and situation or nil
+    if kind == READABLE then self.situation = situation else self.situation = nil end
   end
   local rows, count, player = self.rows, self.count, self.player
   readRow(player, pass)
@@ -385,7 +386,30 @@ local function tankForm(class)
   return false
 end
 
-function Reader:PlayerRole(setting)
+-- In combat a tank role that came from a stance, form or Righteous Fury lasts STANCE_GRACE seconds
+-- after it is left, so stance dancing is no role change; out of combat the form counts at once.
+-- The grace belongs to one fight: ForgetStance at combat end and world entry.
+local STANCE_GRACE = 10
+local derivedTankAt = nil
+
+function Reader:ForgetStance()
+  derivedTankAt = nil
+end
+
+local function derivedRole(class, now, inCombat)
+  local tank = ((class == "WARRIOR" or class == "DRUID") and tankForm(class))
+    or (class == "PALADIN" and readRighteousFury())
+  if tank then
+    derivedTankAt = now
+    return "tank"
+  end
+  if inCombat and derivedTankAt and now and now - derivedTankAt <= STANCE_GRACE then return "tank" end
+  derivedTankAt = nil
+  return "damage"
+end
+
+-- now and inCombat are optional; without them the form counts at once.
+function Reader:PlayerRole(setting, now, inCombat)
   if setting == "tank" then return "tank" end
   if setting == "damage" then return "damage" end
   local ok, assigned = pcall(UnitGroupRolesAssigned, "player")
@@ -394,10 +418,7 @@ function Reader:PlayerRole(setting)
     if assigned == "HEALER" then return "healer" end
     if assigned == "DAMAGER" then return "damage" end
   end
-  local class = playerClass()
-  if (class == "WARRIOR" or class == "DRUID") and tankForm(class) then return "tank" end
-  if class == "PALADIN" and readRighteousFury() then return "tank" end
-  return "damage"
+  return derivedRole(playerClass(), now, inCombat == true)
 end
 
 -- Player dead: true only when readable; a secret answer keeps the warnings running.

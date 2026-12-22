@@ -46,13 +46,13 @@ Reset at: target change, target death, combat end, group left, role change, opti
 
 ## Drawing
 
-Frame on UIParent, full screen, strata FULLSCREEN_DIALOG is too high; use HIGH, no mouse, no keyboard, never protected. Two layers, DANGER (orange 1, .55, 0) and RED (1, .08, .05). Each: a faint full-screen tint (default alpha .10 and .13) and four edge bands. Edge thickness is a share of screen height: DANGER base 1.2 %, growing to 6 % at 100; RED 7 %. DANGER parts:
+Frame on UIParent, full screen, strata BACKGROUND so bars, chat, Details and unit frames stay on top and readable; the test caption alone sits in its own HIGH frame; no mouse, no keyboard, never protected. Two layers, DANGER (orange 1, .55, 0) and RED (1, .08, .05). Each: a faint full-screen tint (default alpha .10 and .13) and four edge bands. Edge thickness is a share of screen height: DANGER base 1.2 %, growing to 4 % at 100; RED 7 %, with a pale static-coloured line (1, .9, .85) .5 % thick along the inner border of the four RED bands, so RED differs from DANGER without colour. DANGER parts:
 - tint and base bands: `StatusBar` with min threshold - .1, max threshold;
 - growing bands: `StatusBar` with min threshold, max 100, filling inward from each edge (orientation / reverse fill set once).
 The same path serves readable and secret values; readable values additionally obey the release rule by feeding max(value, threshold) while latched and 0 when off. Partial fill inside the .1 is accepted.
 RED for a secret holder flag: wrapper frame `SetAlphaFromBoolean`; DANGER wrapper gets the inverse so orange is not under red. Pulse is an AnimationGroup on an inner frame, never on the frame whose alpha is client-driven; strong for 2 s after RED starts, then faint and slow. For a secret flag the start is unknown: use the faint pulse only. A readable RED uses plain SetAlpha / Show.
 Strength option scales alphas; tint can be turned off. Sound: optional, default off, readable transitions only, once per transition, 3 s minimum.
-Test mode: safe, DANGER 80 -> 99, RED, 2 s each, repeating until switched off; ends at combat start; works solo; also fills the meter with sample rows. A small caption says it is a test.
+Test mode: safe, DANGER 80 -> 99, 2 s each, then RED 5 s (2 s strong, 3 s faint), repeating until switched off; ends at combat start; works solo; also fills the meter with sample rows. A small caption says it is a test.
 
 ## Meter
 

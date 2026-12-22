@@ -155,8 +155,8 @@ local function checkAlpha(flag)
   hiddenFrame:SetAlpha(1)
 end
 
--- Counts the kinds of one unit's threat values on the target; returns the secret isTanking and
--- scaled values (or nil) for the display checks.
+-- Counts the kinds of one unit's threat values on the target; returns isTanking's kind and value
+-- and scaled's kind and value. Callers decide by the kinds only.
 local function countUnit(ctx, prefix, unit)
   local ok, tanking, status, scaled, _, raw = pcall(UnitDetailedThreatSituation, unit, "target")
   if not ok then
@@ -164,14 +164,20 @@ local function countUnit(ctx, prefix, unit)
     count(ctx, prefix .. "Status", "e")
     count(ctx, prefix .. "Scaled", "e")
     count(ctx, prefix .. "Raw", "e")
-    return nil, nil
+    return "e", nil, "e", nil
   end
   local tankingKind, scaledKind = BooleanKind(tanking), NumberKind(scaled)
   count(ctx, prefix .. "Tanking", tankingKind)
   count(ctx, prefix .. "Status", NumberKind(status))
   count(ctx, prefix .. "Scaled", scaledKind)
   count(ctx, prefix .. "Raw", NumberKind(raw))
-  return tankingKind == "s" and tanking or nil, scaledKind == "s" and scaled or nil
+  return tankingKind, tanking, scaledKind, scaled
+end
+
+-- Display checks for whichever value of this unit came back secret.
+local function checkUnit(tankingKind, tanking, scaledKind, scaled)
+  if scaledKind == "s" then checkSetValue(scaled) end
+  if tankingKind == "s" then checkAlpha(tanking) end
 end
 
 local function firstOther()
@@ -195,19 +201,15 @@ function Diag:Sample()
     contexts[key] = ctx
   end
   ctx.samples = ctx.samples + 1
-  local tanking, scaled = countUnit(ctx, "player", "player")
+  checkUnit(countUnit(ctx, "player", "player"))
   local other = firstOther()
-  if other then
-    local otherTanking, otherScaled = countUnit(ctx, "other", other)
-    tanking, scaled = tanking or otherTanking, scaled or otherScaled
-  end
+  if other then checkUnit(countUnit(ctx, "other", other)) end
   local okSituation, state = pcall(UnitThreatSituation, "player")
   count(ctx, "situation", okSituation and NumberKind(state) or "e")
-  if scaled ~= nil then checkSetValue(scaled) end
-  if tanking ~= nil then checkAlpha(tanking) end
 end
 
--- Called by every pass in combat; samples every INTERVAL seconds.
+-- Called by every pass in combat; samples every INTERVAL seconds. The time is taken first, so a
+-- failing sample is not retried on every pass.
 function Diag:Tick(now)
   if now - last < INTERVAL then return end
   last = now

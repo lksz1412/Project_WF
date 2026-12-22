@@ -1383,10 +1383,10 @@ def check_alert_edges():
                 alert = runtime.eval("DevilForever_ThreatMeter.Alert")
                 root = alert.root
                 assert root.points[1][1] == "ALL" and runtime.eval("DevilForever_ThreatMeter.Alert.root.points[1][2] == UIParent")
-                assert root.strata == "HIGH"
+                assert root.strata == "BACKGROUND"
                 sides = (("TOPLEFT", "TOPRIGHT", "height"), ("BOTTOMLEFT", "BOTTOMRIGHT", "height"),
                          ("TOPLEFT", "BOTTOMLEFT", "width"), ("TOPRIGHT", "BOTTOMRIGHT", "width"))
-                for parts, share in ((alert.danger.bands, .012), (alert.danger.grow, .06), (alert.red.bands, .07)):
+                for parts, share in ((alert.danger.bands, .012), (alert.danger.grow, .04), (alert.red.bands, .07)):
                     for i, (p1, p2, size) in enumerate(sides, start=1):
                         part = parts[i]
                         points = part.points
@@ -1397,7 +1397,7 @@ def check_alert_edges():
                         assert abs(part[size] * ppu - share * h) < .01, (w, h, scale, later, share, part[size] * ppu)
                 cases += 1
     print("PASS edges: four bands per part anchored to the full-screen root at 1920x1080, 2560x1440, 3840x2160 "
-          "with UI scales .53/.64/1/1.15 and a later scale change; thickness 1.2%%/6%%/7%% of screen height (%d cases)"
+          "with UI scales .53/.64/1/1.15 and a later scale change; thickness 1.2%%/4%%/7%% of screen height (%d cases)"
           % cases)
 
 
@@ -1464,30 +1464,43 @@ def check_test_mode():
     lua(runtime, ALERT_LUA)
     tm = runtime.globals().DevilForever_ThreatMeter
     assert runtime.eval("DevilForever_ThreatMeter:SetTestMode(true)") is True
-    assert runtime.eval("DevilForever_ThreatMeter.Alert.caption.shown") is True
+    caption = runtime.eval("DevilForever_ThreatMeter.Alert.captionFrame")
+    assert caption.shown is True and caption.strata == "HIGH" and caption.mouse is False
+    assert runtime.eval("DevilForever_ThreatMeter.Alert.root.strata") == "BACKGROUND"
+    # Two whole cycles in .25 s passes: safe 2 s, DANGER 2 s (threshold -> 99), RED 5 s (strong 2 s,
+    # then faint); the sample rows follow.
     lua(runtime, "tick(.01)")
-    assert result(runtime).stage == "safe"
-    lua(runtime, "tick(2)")
-    out = result(runtime)
-    assert out.stage == "danger" and 80 <= out.dangerValue < 81, out.dangerValue
-    assert view(runtime)["danger"] == 1
-    lua(runtime, "tick(.95)")
-    assert 89 < result(runtime).dangerValue < 91
-    lua(runtime, "tick(.95)")
-    assert 98 < result(runtime).dangerValue <= 99
-    assert tm.Test.player.scaled == result(runtime).dangerValue
-    lua(runtime, "tick(.2)")
-    out = result(runtime)
-    assert out.stage == "red" and view(runtime)["strong"] and view(runtime)["danger"] == 0
-    assert tm.Test.holderIndex == 2 and tm.Test.player.tanking is True
-    lua(runtime, "tick(2)")
-    assert result(runtime).stage == "safe", "repeats"
+    start = runtime.eval("now")
+    seen = []
+    for k in range(int(18 / .25)):
+        lua(runtime, "tick(.25)")
+        t = (runtime.eval("now") - start) % 9
+        out = result(runtime)
+        v = view(runtime)
+        stage = out.stage
+        if t < 1.99:
+            assert stage == "safe" and v["danger"] == 0 and v["red"] == 0, (t, stage)
+            assert tm.Test.holderIndex == 1 and tm.Test.player.tanking is False
+        elif 2.01 < t < 3.99:
+            assert stage == "danger" and v["danger"] == 1 and v["red"] == 0, (t, stage)
+            assert abs(out.dangerValue - (80 + 19 * (t - 2) / 2)) < .2, (t, out.dangerValue)
+            assert tm.Test.player.scaled == out.dangerValue
+        elif 4.01 < t < 8.99:
+            assert stage == "red" and v["red"] == 1 and v["danger"] == 0, (t, stage)
+            assert tm.Test.holderIndex == 2 and tm.Test.player.tanking is True
+            if t < 5.99:
+                assert v["strong"] and not v["faint"], (t, "strong for 2 s")
+            elif t > 6.01:
+                assert v["faint"] and not v["strong"], (t, "then faint")
+        seen.append(stage)
+    changes = [s for i, s in enumerate(seen) if i == 0 or s != seen[i - 1]]
+    assert changes[:6] == ["safe", "danger", "red", "safe", "danger", "red"], changes
     assert tm.Test.count == 5 and tm.Test.rows[5].isPet is True and tm.Test.rows[1].assigned == "TANK"
     # Combat start ends it and clears everything; it cannot start in combat.
     lua(runtime, "tick(2.1)")
-    assert result(runtime).stage == "danger"
+    assert result(runtime).stage == "danger" and view(runtime)["danger"] == 1
     lua(runtime, 'fire("PLAYER_REGEN_DISABLED")')
-    assert tm.testMode is False and runtime.eval("DevilForever_ThreatMeter.Alert.caption.shown") is False
+    assert tm.testMode is False and runtime.eval("DevilForever_ThreatMeter.Alert.captionFrame.shown") is False
     assert_alert_clear(runtime, "test end")
     assert runtime.eval("DevilForever_ThreatMeter:SetTestMode(true)") is False
     lua(runtime, "tick(.5)")
@@ -1499,9 +1512,87 @@ def check_test_mode():
     lua(runtime, "DevilForever_ThreatMeter:SetTestMode(false)")
     assert_alert_clear(runtime, "test off")
     assert runtime.eval("DevilForever_ThreatMeter.frame.shown") is False
+    assert runtime.eval("DevilForever_ThreatMeter.Alert.captionFrame.shown") is False
     assert_hygiene(runtime)
-    print("PASS test mode: solo, safe -> DANGER 80..99 -> RED 2 s each, repeating, sample rows for the meter, "
-          "caption, ends at combat start, refused in combat, off clears everything")
+    print("PASS test mode: solo; two whole cycles of safe 2 s, DANGER 80..99 2 s, RED 5 s (strong 2 s then faint); "
+          "sample rows follow; caption in its own HIGH frame without mouse; ends at combat start, refused in "
+          "combat, off clears everything")
+
+
+def line_rect_ok(runtime, h):
+    """The pale line rectangle in pixels: thickness .5 % of the screen height, outer edge of each
+    line at the band's inner border minus the line, top/bottom over the full inner width, left/right
+    between them."""
+    ppu = runtime.eval("pixelsPerUnit()")
+    alert = runtime.eval("DevilForever_ThreatMeter.Alert")
+    lines = alert.red.lines
+    band = .07 * h
+    line = .005 * h
+    o = band - line
+    expect = (
+        (("TOPLEFT", o, -o), ("TOPRIGHT", -o, -o), "height"),
+        (("BOTTOMLEFT", o, o), ("BOTTOMRIGHT", -o, o), "height"),
+        (("TOPLEFT", o, -band), ("BOTTOMLEFT", o, band), "width"),
+        (("TOPRIGHT", -o, -band), ("BOTTOMRIGHT", -o, band), "width"),
+    )
+    for i, (p1, p2, size) in enumerate(expect, start=1):
+        part = lines[i]
+        pts = part.points
+        assert runtime.eval("(function(p) return p.points[1][2] == DevilForever_ThreatMeter.Alert.root and "
+                            "p.points[2][2] == DevilForever_ThreatMeter.Alert.root end)")(part)
+        for k, (point, x, y) in enumerate((p1, p2), start=1):
+            assert pts[k][1] == point, (i, k, pts[k][1])
+            assert abs(pts[k][4] * ppu - x) < .01 and abs(pts[k][5] * ppu - y) < .01, (i, k, pts[k][4] * ppu, x)
+        assert abs(part[size] * ppu - line) < .01, (i, part[size] * ppu, line)
+    return True
+
+
+def check_alert_line():
+    cases = 0
+    for w, h in ((1920, 1080), (2560, 1440), (3840, 2160)):
+        runtime = alert_session()
+        lua(runtime, "screen.w, screen.h, screen.scale = %d, %d, .64" % (w, h))
+        lua(runtime, "units.player.threat = {true, 3, 100, 100, 900}")
+        fight(runtime)
+        assert line_rect_ok(runtime, h)
+        lua(runtime, "screen.scale = 1.0; tick(.5)")
+        assert line_rect_ok(runtime, h), "after a UI scale change"
+        cases += 1
+    # Shown with a plain and a secret RED (it lives on the RED inner frame), hidden with DANGER only
+    # and after every reset.
+    line_alpha = "shownAlpha(DevilForever_ThreatMeter.Alert.red.lines[1])"
+    runtime = alert_session()
+    lua(runtime, "units.player.threat = {true, 3, 100, 100, 900}")
+    fight(runtime)
+    assert runtime.eval(line_alpha) == 1
+    assert runtime.eval("DevilForever_ThreatMeter.Alert.red.lines[1].parent == DevilForever_ThreatMeter.Alert.red.inner")
+    color = runtime.eval("DevilForever_ThreatMeter.Alert.red.lines[1].color")
+    assert (color[1], color[2], color[3]) == (1, .9, .85) and abs(color[4] - .85) < 1e-9
+    lua(runtime, "DevilForever_ThreatMeter.Settings:Set('strength', 2); tick(.5)")
+    assert runtime.eval("DevilForever_ThreatMeter.Alert.red.lines[1].color[4]") == 1, "capped at 1"
+    lua(runtime, "DevilForever_ThreatMeter.Settings:Set('strength', .5); tick(.5)")
+    assert abs(runtime.eval("DevilForever_ThreatMeter.Alert.red.lines[1].color[4]") - .425) < 1e-9
+    new_target(runtime, 1, "{SV(true), A, A, A, A}")
+    assert runtime.eval(line_alpha) == 1, "secret RED shows the line"
+    new_target(runtime, 2, "{SV(false), A, A, A, A}")
+    assert runtime.eval(line_alpha) == 0, "and hides it with the flag"
+    new_target(runtime, 3, "{false, 1, 90, 90, 900}")
+    assert runtime.eval(line_alpha) == 0 and view(runtime)["danger"] == 1, "DANGER only: no line"
+    for code in ('target.guid = "Creature-R"; units.player.threat = "NONE"; fire("PLAYER_TARGET_CHANGED")',
+                 "target.dead = true; tick(.5)", 'fire("PLAYER_REGEN_ENABLED")',
+                 'group.inGroup = false; group.size = 1; fire("GROUP_ROSTER_UPDATE"); tick(.5)',
+                 "DevilForever_ThreatMeter.Settings:Set('enabled', false)",
+                 'units.player.dead = true; fire("PLAYER_DEAD"); tick(.5)'):
+        runtime = alert_session()
+        lua(runtime, "units.player.threat = {true, 3, 100, 100, 900}")
+        fight(runtime)
+        assert runtime.eval(line_alpha) == 1
+        lua(runtime, code)
+        assert runtime.eval(line_alpha) == 0, code
+    print("PASS RED line: pale (1, .9, .85) rectangle .5 %% thick on the inner border of the RED bands at "
+          "1920x1080, 2560x1440, 3840x2160 and after a UI scale change (%d), closed without overlap; follows "
+          "plain and secret RED, hidden with DANGER only and after every reset; alpha scales with strength, "
+          "capped at 1; warning in BACKGROUND" % cases)
 
 
 # ---------------------------------------------------------------------------------------------
@@ -2349,6 +2440,284 @@ def check_no_copy():
     print("PASS no copy: %d own files against %d source Lua files, no 6 consecutive identical non-trivial lines"
           % (len(ours), files))
 
+
+# ---------------------------------------------------------------------------------------------
+# Review fixes: secret flow (C1, M4), corpse (M1), target's target (M2), stance grace (M3)
+
+# Fields that hold secrets, client calls whose results may be secret, and helpers that pass such
+# results on. Every later use of them in the same function is checked, not only the first.
+SECRET_FIELDS = ("tankingSecret", "scaledSecret", "rawSecret", "nameSecret", "redFlag", "dangerSecret")
+SECRET_CALLS = ("UnitDetailedThreatSituation", "UnitThreatSituation", "UnitName", "UnitClass", "UnitGroupRolesAssigned",
+                "UnitIsUnit", "GetPartyAssignment", "UnitClassification", "UnitLevel")
+SECRET_HELPERS = ("countUnit",)
+LEFT_BAD = re.compile(r"(?:\bif|\bnot|\band|\bor|\belseif|\bwhile|\buntil|==|~=|<=|>=|<|>|\.\.|\[|#|[+*/%^]|[^-]-)\s*$")
+RIGHT_BAD = re.compile(r"^\s*(?:and\b|or\b|then\b|do\b|==|~=|<=|>=|<|>|\.\.|\[|[+*/%^]|-(?!-))")
+TOP_FUNCTION = re.compile(r"^(?:local\s+)?function\b|^[\w.:]+\s*=\s*function\b", re.M)
+SECRET_ASSIGN = re.compile(r"local\s+([\w\s,]+?)\s*=\s*(?:pcall\(\s*(?:\w+\.)?(%s)\b|(%s)\()"
+                           % ("|".join(SECRET_CALLS), "|".join(SECRET_HELPERS)))
+
+
+def bad_context(text, start, end):
+    line_start = text.rfind("\n", 0, start) + 1
+    line_end = text.find("\n", end)
+    left = text[line_start:start]
+    right = text[end:line_end if line_end >= 0 else len(text)]
+    return LEFT_BAD.search(left) or RIGHT_BAD.match(right)
+
+
+def secret_uses(text):
+    """Places where a secret-capable value meets a truth test, comparison, arithmetic, concatenation
+    or table index, function by function."""
+    text = strip_comments(text)
+    starts = [m.start() for m in TOP_FUNCTION.finditer(text)] + [len(text)]
+    found = []
+    for a, b in zip([0] + starts[:-1], starts):
+        chunk = text[a:b]
+        for field in SECRET_FIELDS:
+            for m in re.finditer(r"[\w.]*\.%s\b" % field, chunk):
+                if bad_context(chunk, m.start(), m.end()):
+                    found.append(chunk[chunk.rfind("\n", 0, m.start()) + 1:chunk.find("\n", m.end())].strip())
+        for m in SECRET_ASSIGN.finditer(chunk):
+            names = [n.strip() for n in m.group(1).split(",")]
+            if m.group(2):
+                names = names[1:]
+            for name in names:
+                if name == "_" or name.endswith("Kind"):
+                    continue
+                guarded = None
+                guard = re.search(r"secret\(\s*%s\s*\)" % name, chunk[m.end():])
+                if guard:
+                    guarded = m.end() + guard.start()
+                for use in re.finditer(r"(?<![\w.])%s\b" % name, chunk[m.end():]):
+                    at = m.end() + use.start()
+                    if guarded is not None and at >= guarded:
+                        break
+                    if bad_context(chunk, at, at + len(name)):
+                        found.append(chunk[chunk.rfind("\n", 0, at) + 1:chunk.find("\n", at)].strip())
+    return found
+
+
+OLD_C1 = '''
+local function countUnit(ctx, prefix, unit)
+  local ok, tanking, status, scaled, _, raw = pcall(UnitDetailedThreatSituation, unit, "target")
+  local tankingKind, scaledKind = BooleanKind(tanking), NumberKind(scaled)
+  return tankingKind == "s" and tanking or nil, scaledKind == "s" and scaled or nil
+end
+
+function Diag:Sample()
+  local tanking, scaled = countUnit(ctx, "player", "player")
+  local other = firstOther()
+  if other then
+    local otherTanking, otherScaled = countUnit(ctx, "other", other)
+    tanking, scaled = tanking or otherTanking, scaled or otherScaled
+  end
+  if scaled ~= nil then checkSetValue(scaled) end
+  if tanking ~= nil then checkAlpha(tanking) end
+end
+'''
+OLD_M4 = '''
+local function paint(widget, row, holder)
+  if row.nameSecret ~= nil then widget.name:SetText(row.nameSecret)
+  else widget.name:SetText(row.name or "") end
+end
+'''
+
+
+def check_secret_flow():
+    old_c1 = secret_uses(OLD_C1)
+    assert any("tankingKind == \"s\" and tanking" in line for line in old_c1), old_c1
+    assert any("tanking or otherTanking" in line for line in old_c1), old_c1
+    assert any("if scaled ~= nil" in line for line in old_c1) and any("if tanking ~= nil" in line for line in old_c1)
+    old_m4 = secret_uses(OLD_M4)
+    assert old_m4 == ["if row.nameSecret ~= nil then widget.name:SetText(row.nameSecret)"], old_m4
+    checked = 0
+    for name in toc_files():
+        found = secret_uses((ADDON / name).read_text(encoding="utf-8-sig"))
+        assert not found, (name, found)
+        checked += 1
+    print("PASS secret flow: secret fields and values from threat, name, class, role, classification and unit "
+          "comparison calls (and countUnit) followed through each function; the old C1 lines (%d) and M4 line "
+          "are caught; %d addon files clean" % (len(old_c1), checked))
+
+
+def check_diag_cannot_stop_warning():
+    runtime = session(PARTY + "units.player.threat = {false, 1, 90, 90, 900}")
+    lua(runtime, ALERT_LUA)
+    lua(runtime, "sampleCalls = 0; DevilForever_ThreatMeter.Diag.Sample = function() sampleCalls = sampleCalls + 1; "
+                 "error('diag failure') end")
+    fight(runtime)
+    assert result(runtime).stage == "danger" and view(runtime)["danger"] == 1
+    for _ in range(8):
+        step(runtime)
+    assert result(runtime).stage == "danger"
+    # The failing sample is tried once per 2 s, not on every pass: passes at .5 .. 4.5 s.
+    assert runtime.eval("sampleCalls") == 3, runtime.eval("sampleCalls")
+    # The secret values of the other member alone are enough for the display checks.
+    runtime = diag_session(PARTY + "units.player.threat = {false, 1, 40, 40, 400}; "
+                           "units.party1.threat = {SV(true), 1, SV(60), SV(60), SV(600)}")
+    fight(runtime)
+    display = runtime.eval("DevilForever_ThreatMeterDB.diag.current.display")
+    assert display.setValue == "ok" and display.alpha == "ok"
+    clean(runtime)
+    print("PASS diagnostics after the draw and protected: a throwing Diag leaves the warning on every pass and "
+          "is retried every 2 s only; display checks decide by kind (other member's secrets)")
+
+
+def check_corpse():
+    runtime = meter_session(PARTY + "units.player.threat = {true, 3, 100, 100, 900}")
+    lua(runtime, "resetReasons = {}; local reset = DevilForever_ThreatMeter.Reset; "
+                 "DevilForever_ThreatMeter.Reset = function(self, r) resetReasons[#resetReasons + 1] = r; return reset(self, r) end")
+    fight(runtime)
+    assert result(runtime).stage == "red"
+    lua(runtime, "target.dead = true; situation = 2; tick(.5)")
+    assert result(runtime).stage == "red", "aggro from another mob while the target is a corpse"
+    for _ in range(4):
+        step(runtime)
+    assert result(runtime).stage == "red"
+    reasons = list(runtime.eval("resetReasons").values())
+    assert reasons.count("targetdeath") == 1, reasons
+    assert meter_view(runtime) == [], "nothing shown for a corpse"
+    lua(runtime, "situation = 0; tick(.5)")
+    assert result(runtime).stage == "safe" and view(runtime)["red"] == 0
+    # A new target, alive, then dead: one more reset.
+    lua(runtime, 'target.dead = false; target.guid = "Creature-77"; fire("PLAYER_TARGET_CHANGED"); tick(.5)')
+    assert result(runtime).stage == "red" and len(meter_view(runtime)) >= 1
+    lua(runtime, "target.dead = true; tick(.5); tick(.5)")
+    assert list(runtime.eval("resetReasons").values()).count("targetdeath") == 2
+    # Tank with a corpse targeted: no loss warning from the target rules.
+    tank = meter_session(TANK)
+    fight(tank)
+    lua(tank, "target.dead = true; " + LOSE + "; units.party1.threat = {true, 3, 100, 100, 9500}; tick(.5)")
+    assert result(tank).stage == "safe"
+    clean(runtime)
+    print("PASS corpse: aggro from another mob stays red with a dead target, one reset per corpse, empty meter, "
+          "new target counted again; a tank gets no target-based warning from a corpse")
+
+
+def check_target_of_target():
+    runtime = session(PARTY + "units.player.threat = {false, 1, 40, 40, 400}; target.of = 'me'")
+    lua(runtime, ALERT_LUA)
+    fight(runtime)
+    assert result(runtime).stage == "safe", "a readable isTanking=false beats the target's target"
+    lua(runtime, "units.player.threat = {A, 1, 40, 40, 400}; tick(.5)")
+    assert result(runtime).stage == "safe", "a readable status 1 beats it too"
+    lua(runtime, "units.player.threat = {A, A, 40, 40, 400}; tick(.5)")
+    assert result(runtime).stage == "red", "only target's target known: it counts"
+    lua(runtime, "units.player.threat = {S, S, 40, 40, 400}; tick(.5)")
+    assert result(runtime).red == "plain", "secret isTanking and status: the readable target's target decides"
+    clean(runtime)
+    print("PASS target's target: ignored when isTanking or status is readable; used when neither is")
+
+
+STANCE = PARTY + '''
+units.player.class = "WARRIOR"; units.player.role = "NONE"; form = 18
+units.player.threat = {true, 3, 100, 100, 9000}
+units.party1.threat = {false, 1, 50, 50, 500}; units.party1.role = "DAMAGER"
+'''
+
+
+def check_stance_grace():
+    def start():
+        runtime = session(STANCE)
+        lua(runtime, ALERT_LUA)
+        lua(runtime, "resetReasons = {}; local reset = DevilForever_ThreatMeter.Reset; "
+                     "DevilForever_ThreatMeter.Reset = function(self, r) resetReasons[#resetReasons + 1] = r; return reset(self, r) end")
+        fight(runtime)
+        assert runtime.globals().DevilForever_ThreatMeter.role == "tank"
+        return runtime
+    reasons = lambda runtime: list(runtime.eval("resetReasons").values())
+    # Leave the stance and come back after 3 s: still tank, no reset, the held target kept.
+    runtime = start()
+    lua(runtime, "form = 17")
+    for _ in range(6):
+        step(runtime)
+    assert runtime.globals().DevilForever_ThreatMeter.role == "tank"
+    lua(runtime, "form = 18; tick(.5)")
+    assert "role" not in reasons(runtime) and runtime.globals().DevilForever_ThreatMeter.role == "tank"
+    lua(runtime, LOSE + "; units.party1.threat = {true, 3, 100, 100, 9500}; tick(.5)")
+    assert result(runtime).stage == "red", "loss after a stance dance is still a tank's loss"
+    # Out of the stance: tank at 10 s, damage at 11 s with a role reset.
+    runtime = start()
+    lua(runtime, "form = 17")
+    left = runtime.eval("now")
+    while runtime.eval("now") - left < 10:
+        step(runtime)
+    assert runtime.globals().DevilForever_ThreatMeter.role == "tank" and "role" not in reasons(runtime)
+    lua(runtime, "tick(.5); tick(.5)")
+    assert runtime.globals().DevilForever_ThreatMeter.role == "damage" and "role" in reasons(runtime)
+    # After the grace the old loss rule is gone: the player is a damage dealer now.
+    lua(runtime, LOSE + "; units.party1.threat = {true, 3, 100, 100, 9500}; tick(.5)")
+    assert result(runtime).stage == "danger", result(runtime).stage
+    # An assigned role or the option wins at once, also inside the grace.
+    runtime = start()
+    lua(runtime, 'form = 17; tick(.5); units.player.role = "DAMAGER"; tick(.5)')
+    assert runtime.globals().DevilForever_ThreatMeter.role == "damage"
+    runtime = start()
+    lua(runtime, "form = 17; tick(.5); DevilForever_ThreatMeter.Settings:Set('role', 'damage')")
+    assert runtime.globals().DevilForever_ThreatMeter.role == "damage"
+    # Out of combat the form counts at once.
+    runtime = start()
+    lua(runtime, 'fire("PLAYER_REGEN_ENABLED"); form = 17')
+    assert runtime.eval('DevilForever_ThreatMeter.Reader:PlayerRole("auto", now, false)') == "damage"
+    print("PASS stance grace: back in the stance after 3 s without a reset and with the held target; still tank "
+          "at 10 s, damage with a role reset at 11 s; assigned role and option win at once; out of combat the "
+          "form counts at once")
+
+
+def check_name_kind():
+    runtime = meter_session(PARTY + "units.party1.threat = {false, 1, 30, 30, 300}; units.party1.name = nil; "
+                            "units.player.threat = {false, 1, 50, 50, 500}")
+    fight(runtime)
+    names = {r["unit"]: (r["name"], r["secretName"]) for r in meter_view(runtime)}
+    assert names["party1"] == ("", False) and names["player"] == ("player", False), names
+    lua(runtime, "identityFault = 'secret'; tick(.5)")
+    names = {r["unit"]: r["secretName"] for r in meter_view(runtime) if r["unit"]}
+    assert names["party1"] and names["player"]
+    lua(runtime, "identityFault = nil; tick(.5)")
+    names = {r["unit"]: (r["name"], r["secretName"]) for r in meter_view(runtime)}
+    assert names["player"] == ("player", False) and names["party1"] == ("", False)
+    clean(runtime)
+    print("PASS name kind: readable, secret and absent names drawn by kind; no stale secret name after it turns readable")
+
+
+def check_stance_between_fights():
+    def start():
+        runtime = session(STANCE)
+        lua(runtime, ALERT_LUA)
+        lua(runtime, "resetReasons = {}; local reset = DevilForever_ThreatMeter.Reset; "
+                     "DevilForever_ThreatMeter.Reset = function(self, r) resetReasons[#resetReasons + 1] = r; return reset(self, r) end")
+        fight(runtime)
+        for _ in range(3):
+            step(runtime)
+        assert runtime.globals().DevilForever_ThreatMeter.role == "tank"
+        return runtime
+    tm = lambda runtime: runtime.globals().DevilForever_ThreatMeter
+    # Battle Stance taken out of combat, next fight within 10 s while holding aggro: damage and RED at once.
+    runtime = start()
+    lua(runtime, 'fire("PLAYER_REGEN_ENABLED"); form = 17; tick(3); fire("PLAYER_REGEN_DISABLED"); tick(.5)')
+    assert tm(runtime).role == "damage" and result(runtime).stage == "red", (tm(runtime).role, result(runtime).stage)
+    lua(runtime, "resetReasons = {}")
+    for _ in range(24):
+        step(runtime)
+        assert tm(runtime).role == "damage" and result(runtime).stage == "red"
+    assert "role" not in runtime.eval("resetReasons").values()
+    # Stance kept: tank through the second fight, no role change.
+    runtime = start()
+    lua(runtime, 'fire("PLAYER_REGEN_ENABLED"); tick(3); fire("PLAYER_REGEN_DISABLED"); tick(.5)')
+    lua(runtime, "resetReasons = {}")
+    for _ in range(24):
+        step(runtime)
+        assert tm(runtime).role == "tank" and result(runtime).stage == "safe"
+    assert "role" not in runtime.eval("resetReasons").values()
+    # Entering the world in combat (zoning during a fight) also ends the grace.
+    runtime = start()
+    lua(runtime, "form = 17; tick(.5)")
+    assert tm(runtime).role == "tank", "grace inside the fight"
+    lua(runtime, 'combatLock = true; fire("PLAYER_ENTERING_WORLD"); tick(.5)')
+    assert tm(runtime).inCombat is True and tm(runtime).role == "damage" and result(runtime).stage == "red"
+    print("PASS stance between fights: a stance left out of combat counts at the first pass of the next fight "
+          "(damage, RED, no later role change); kept stance stays tank; entering the world in combat ends the grace")
+
 def run():
     check_load()
     check_threshold()
@@ -2370,6 +2739,7 @@ def run():
     check_alert_sound()
     check_alert_no_new_frames()
     check_test_mode()
+    check_alert_line()
     check_meter_install()
     check_meter_window()
     check_meter_sizes()
@@ -2387,6 +2757,13 @@ def run():
     check_diag()
     check_saved_privacy()
     check_no_copy()
+    check_secret_flow()
+    check_diag_cannot_stop_warning()
+    check_corpse()
+    check_target_of_target()
+    check_stance_grace()
+    check_stance_between_fights()
+    check_name_kind()
     check_static()
 
 
