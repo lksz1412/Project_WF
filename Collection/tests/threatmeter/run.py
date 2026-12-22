@@ -55,9 +55,55 @@ function Object:SetScript(name, fn) self.scripts[name] = fn end
 function Object:GetScript(name) return self.scripts[name] end
 function Object:RegisterEvent(event) self.events[event] = true end
 function Object:UnregisterEvent(event) self.events[event] = nil end
-function Object:Show() self.shown = true end
-function Object:Hide() self.shown = false end
+function Object:Show()
+  if self.shown then return end
+  self.shown = true
+  if self.scripts.OnShow then self.scripts.OnShow(self) end
+end
+function Object:Hide()
+  if not self.shown then return end
+  self.shown = false
+  if self.scripts.OnHide then self.scripts.OnHide(self) end
+end
 function Object:IsShown() return self.shown end
+function Object:HookScript(name, fn) self.scripts[name] = fn end
+function Object:IsVisible()
+  local f = self
+  while f do
+    if not f.shown then return false end
+    f = f.parent
+  end
+  return true
+end
+function Object:SetParent(parent) self.parent = parent end
+function Object:GetParent() return self.parent end
+function Object:GetName() return self.name end
+function Object:SetSize(w, h) plain(w, h); self.width, self.height = w, h end
+function Object:GetWidth() return self.width or 0 end
+function Object:GetHeight() return self.height or 0 end
+function Object:SetFrameLevel(level) self.level = level end
+function Object:GetFrameLevel() return self.level or 1 end
+function Object:GetEffectiveScale() return 1 end
+function Object:SetFont(face, size, flags) plain(face, size, flags); self.face, self.size, self.flags = face, size, flags end
+function Object:SetJustifyH(j) self.justify = j end
+function Object:SetWordWrap(w) self.wrap = w end
+function Object:SetMaxLines(n) self.maxLines = n end
+function Object:SetTexture(t) plain(t); self.texture = t end
+function Object:SetTexCoord(...) plain(...); self.coords = {...} end
+-- Text: a secret argument is accepted; the shown text is then marked secret.
+function Object:SetFormattedText(fmt, ...)
+  for i = 1, select("#", ...) do
+    if issecretvalue((select(i, ...))) then
+      self.text, self.secretText = "<secret " .. fmt .. ">", true
+      return
+    end
+  end
+  self.text, self.secretText = string.format(fmt, ...), false
+end
+function Object:GetStringWidth()
+  if self.secretText then return (self.size or 10) * 4 end
+  return #(self.text or "") * (self.size or 10) * .55
+end
 function Object:SetAllPoints(rel) plain(rel); self.points = {{"ALL", rel}} end
 function Object:SetPoint(point, rel, relPoint, x, y) plain(point, rel, relPoint, x, y); self.points[#self.points + 1] = {point, rel, relPoint or point, x or 0, y or 0} end
 function Object:ClearAllPoints() self.points = {} end
@@ -73,14 +119,17 @@ function Object:SetAlphaFromBoolean(flag, yes, no)
   assert(type(yes) == "number" and yes >= 0 and yes <= 1 and type(no) == "number" and no >= 0 and no <= 1)
   self.alphaMode, self.alphaFlag, self.alphaTrue, self.alphaFalse, self.clientDriven = "flag", flag, yes, no, true
 end
-function Object:SetStatusBarTexture(t) plain(t) end
+function Object:SetStatusBarTexture(t) plain(t); self.barTexture = t end
 function Object:SetStatusBarColor(r, g, b, a) plain(r, g, b, a); self.color = {r, g, b, a} end
 function Object:SetColorTexture(r, g, b, a) plain(r, g, b, a); self.color = {r, g, b, a} end
 function Object:SetMinMaxValues(lo, hi) plain(lo, hi); self.min, self.max = lo, hi end
 function Object:SetValue(v) assert(issecretvalue(v) or type(v) == "number"); self.value = v end
 function Object:SetOrientation(o) plain(o); self.orientation = o end
 function Object:SetReverseFill(r) plain(r); self.reverse = r end
-function Object:SetText(t) self.text = t end
+function Object:SetText(t)
+  if issecretvalue(t) then self.text, self.secretText = "<secret>", true return end
+  self.text, self.secretText = t, false
+end
 function Object:CreateTexture() local t = object("Texture", self); return t end
 function Object:CreateFontString() local t = object("FontString", self); return t end
 function Object:CreateAnimationGroup()
@@ -103,9 +152,13 @@ function Object:CreateAnimationGroup()
 end
 function CreateFrame(kind, name, parent)
   local f = object(kind, parent)
+  f.name = name
+  if name then _G[name] = f end
   frames[#frames + 1] = f
   return f
 end
+RAID_CLASS_COLORS = {WARRIOR = {r = .78, g = .61, b = .43}, MAGE = {r = .41, g = .8, b = .94},
+  PRIEST = {r = 1, g = 1, b = 1}, ROGUE = {r = 1, g = .96, b = .41}, HUNTER = {r = .67, g = .83, b = .45}}
 -- UI units: the UI is 768 / scale units high; one unit is physical height / 768 * scale pixels.
 screen = {w = 3840, h = 2160, scale = .64}
 UIParent = object("Frame")
@@ -317,26 +370,110 @@ end
 '''
 
 
+DETAILS = COLLECTION / "AddOns/Details"
+
+DETAILS_STUB = r'''
+bit = {band = function(a, b)
+  local r, p = 0, 1
+  while a > 0 and b > 0 do
+    if a % 2 == 1 and b % 2 == 1 then r = r + p end
+    a, b, p = math.floor(a / 2), math.floor(b / 2), p * 2
+  end
+  return r
+end}
+C_Spell = {}
+-- The client's xpcall passes extra arguments to the function (Lua 5.1's does not).
+local rawxpcall = xpcall
+function xpcall(f, handler, ...)
+  local n, args = select("#", ...), {...}
+  return rawxpcall(function() return f(unpack(args, 1, n)) end, handler)
+end
+detailsErrors, printed = {}, {}
+function geterrorhandler() return function(msg) detailsErrors[#detailsErrors + 1] = tostring(msg); return msg end end
+function debugstack() return "" end
+function print(...) local t = {} for i = 1, select("#", ...) do t[#t + 1] = tostring((select(i, ...))) end printed[#printed + 1] = table.concat(t, " ") end
+media = {font = {["Arial Narrow"] = "Fonts\\ARIALN.TTF", ["Friz"] = "Fonts\\FRIZQT__.TTF"},
+         statusbar = {["Details D'ictum"] = "Interface\\AddOns\\Details\\images\\bar4", ["Flat"] = "Interface\\Flat"}}
+local libs = {
+  ["AceLocale-3.0"] = {GetLocale = function() return setmetatable({}, {__index = function(_, k) return k end}) end},
+  ["LibSharedMedia-3.0"] = {Fetch = function(self, kind, name) return media[kind] and media[kind][name] end},
+}
+LibStub = setmetatable({}, {__call = function(_, name) return libs[name] end})
+Details = {}
+Details.__index = Details
+_detalhes = Details
+Details.RaidTables = {Plugins = {}, Menu = {}, NameTable = {}, PluginsInUse = {}}
+Details.SoloTables = {Plugins = {}, Menu = {}, NameTable = {}}
+Details.ToolBar = {Plugins = {}, Menu = {}, NameTable = {}}
+Details.StatusBar = {Plugins = {}, Menu = {}, NameTable = {}}
+Details.PluginsGlobalNames, Details.PluginsLocalizedNames, Details.plugin_database = {}, {}, {}
+Details.realversion, Details.tabela_instancias = 172, {}
+Details._detalhes_props = {MODO_RAID = 4, MODO_ALONE = 1}
+detailsMessages = {}
+function Details:Msg(...) detailsMessages[#detailsMessages + 1] = table.concat({tostringall and tostringall(...) or tostring((...))}, " ") end
+Details.DelayMsg = Details.Msg
+function Details:ChangeIcon(icon) self.icon = icon end
+function makeInstance(id, w, h, rowHeight, fontSize)
+  local base = CreateFrame("Frame", nil, UIParent)
+  base:SetSize(w, h)
+  base:SetFrameLevel(5)
+  local inst = setmetatable({meu_id = id, ativa = true, baseframe = base, bgframe = CreateFrame("Frame", nil, base),
+    row_info = {height = rowHeight, font_size = fontSize, font_face = "Arial Narrow", font_face_file = "Fonts\\ARIALN.TTF",
+      texture = "Details D'ictum", texture_file = "Interface\\AddOns\\Details\\images\\bar4", textL_outline = true,
+      space = {left = 3, right = -5, between = 1}}}, Details)
+  Details.tabela_instancias[id] = inst
+  return inst
+end
+'''
+
+
+def details_source(path, first=None, last=None, signature=None):
+    lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
+    text = "\n".join(lines[(first or 1) - 1:last])
+    if signature:
+        assert signature in text, (path, signature)
+    return text
+
+
+def load_details(runtime):
+    """Details stub plus the real plugin, event, error and instance functions the plugin goes through."""
+    runtime.execute(DETAILS_STUB)
+    run_chunk = runtime.eval("function(text, name, ...) return assert(loadstring(text, '@' .. name))(...) end")
+    details222 = runtime.eval("{}")
+    run_chunk(details_source(DETAILS / "classes/class_error.lua"), "class_error.lua", "Details", details222)
+    run_chunk(details_source(DETAILS / "functions/events.lua"), "events.lua", "Details", details222)
+    run_chunk(details_source(DETAILS / "core/plugins.lua"), "plugins.lua", "Details", details222)
+    run_chunk(details_source(DETAILS / "core/plugins_raid.lua"), "plugins_raid.lua", "Details", details222)
+    for first, last, signature in ((92, 103, "function Details:InstanceCall"), (1163, 1165, "function Details:GetInstance"),
+                                   (1196, 1198, "function Details:GetId"), (1435, 1437, "function Details:IsAtiva"),
+                                   (2687, 2689, "function Details:GetSize")):
+        run_chunk(details_source(DETAILS / "classes/class_instance.lua", first, last, signature), "class_instance.lua",
+                  "Details", details222)
+
+
 def toc_files():
     lines = (ADDON / "DevilForever_ThreatMeter.toc").read_text(encoding="utf-8-sig").splitlines()
     return [line.strip() for line in lines if line.strip() and not line.startswith("#")]
 
 
-def session(setup=None, saved=None):
-    """Fresh client with the addon loaded and the world entered; setup runs before the files."""
+def session(setup=None, saved=None, addon=True):
+    """Fresh client with Details and the addon loaded and the world entered; setup runs before the files."""
     runtime = LuaRuntime(unpack_returned_tuples=True)
     runtime.execute(STUB)
+    load_details(runtime)
     runtime.execute('unit("player", {id = "me", class = "MAGE"})')
     if saved:
         runtime.execute(saved)
     if setup:
         runtime.execute(setup)
+    if not addon:
+        return runtime
     namespace = runtime.eval("{}")
     for name in toc_files():
         chunk = runtime.eval("function(text, name) return assert(loadstring(text, '@' .. name)) end")(
             (ADDON / name).read_text(encoding="utf-8-sig"), name)
         chunk(ADDON_NAME, namespace)
-    runtime.execute('fire("ADDON_LOADED", "%s"); fire("PLAYER_ENTERING_WORLD")' % ADDON_NAME)
+    runtime.execute('fire("ADDON_LOADED", "%s"); fire("PLAYER_LOGIN"); fire("PLAYER_ENTERING_WORLD")' % ADDON_NAME)
     return runtime
 
 
@@ -374,7 +511,7 @@ def clean(runtime):
 
 def check_load():
     files = toc_files()
-    assert files == ["Locale.lua", "Settings.lua", "Reader.lua", "Judge.lua", "Alert.lua", "Main.lua"], files
+    assert files == ["Locale.lua", "Settings.lua", "Reader.lua", "Judge.lua", "Alert.lua", "Meter.lua", "Main.lua"], files
     for name in files:
         assert (ADDON / name).is_file(), name
     toc = (ADDON / "DevilForever_ThreatMeter.toc").read_text(encoding="utf-8-sig")
@@ -387,12 +524,11 @@ def check_load():
     assert db.settings.sound is False and db.settings.role == "auto" and db.settings.tint is True
     assert g.DevilForever_ThreatMeter.L.ROLE_TANK == "탱커"
     names = runtime.eval("(function() local n = {} for k in pairs(_G) do n[#n + 1] = k end return n end)()")
-    stub = LuaRuntime(unpack_returned_tuples=True)
-    stub.execute(STUB)
-    stub.execute('unit("player", {id = "me", class = "MAGE"})')
+    stub = session(addon=False)
     before = set(stub.eval("(function() local n = {} for k in pairs(_G) do n[k] = true end return n end)()").keys())
     added = {name for name in names.values() if name not in before}
-    assert added == {"DevilForever_ThreatMeter", "DevilForever_ThreatMeterDB"}, added
+    assert added == {"DevilForever_ThreatMeter", "DevilForever_ThreatMeterDB", "DevilForever_ThreatMeterPlugin",
+                     "DETAILS_PLUGIN_DEVIL_THREAT"}, added
     english = session(setup='locale = "enUS"')
     assert english.globals().DevilForever_ThreatMeter.L.ROLE_TANK == "Tank"
     # Saved data: wrong types replaced, out-of-range clamped, unknown keys kept.
@@ -406,7 +542,7 @@ def check_load():
     nan = session(saved="DevilForever_ThreatMeterDB = {settings = {threshold = 0/0, strength = 1/0}}")
     s = nan.globals().DevilForever_ThreatMeterDB.settings
     assert s.threshold == 80 and s.strength == 1
-    print("PASS load: toc lists the six present files in order; two globals only; defaults; enUS/koKR; "
+    print("PASS load: toc lists the seven present files in order; own globals only (addon, saved data, plugin frame, plugin); defaults; enUS/koKR; "
           "saved data repaired (wrong types, NaN, inf, out of range), unknown keys kept")
 
 
@@ -932,6 +1068,7 @@ def check_garbage():
         step(runtime)
     growth = runtime.eval('''(function()
       collectgarbage("collect"); collectgarbage("stop")
+      for i = 1, 20 do DevilForever_ThreatMeter:Pass() end
       local before = collectgarbage("count")
       for i = 1, 200 do DevilForever_ThreatMeter:Pass() end
       local after = collectgarbage("count")
@@ -945,7 +1082,9 @@ UNIT_APIS = ("UnitDetailedThreatSituation", "UnitThreatSituation", "UnitName", "
              "UnitIsUnit", "UnitExists", "UnitCanAttack", "UnitIsDeadOrGhost", "UnitAffectingCombat", "UnitGUID",
              "GetPartyAssignment", "GetShapeshiftFormID", "GetShapeshiftForm", "GetPlayerAuraBySpellID",
              "ShouldSpellAuraBeSecret", "IsInGroup", "IsInRaid", "GetNumGroupMembers")
-SECRET_FIRST = re.compile(r"^\s*local\s+ok\w*\s*,\s*([\w\s,]+?)\s*=\s*pcall\(", re.M)
+# A pcall of a client API (by name or through a table field such as C_UnitAuras.X / secrets.X).
+SECRET_FIRST = re.compile(r"^\s*local\s+ok\w*\s*,\s*([\w\s,]+?)\s*=\s*pcall\(\s*(?:\w+\.)?(?:%s)\b"
+                          % "|".join(UNIT_APIS + ("fn",)), re.M)
 
 
 def strip_comments(text):
@@ -1304,6 +1443,444 @@ def check_test_mode():
     print("PASS test mode: solo, safe -> DANGER 80..99 -> RED 2 s each, repeating, sample rows for the meter, "
           "caption, ends at combat start, refused in combat, off clears everything")
 
+
+# ---------------------------------------------------------------------------------------------
+# Meter (Details RAID plugin)
+
+METER_LUA = r"""
+function showMeter(w, h, rowHeight, fontSize)
+  meterInstance = makeInstance(2, w, h, rowHeight, fontSize)
+  Details.RaidTables:switch(nil, "DETAILS_PLUGIN_DEVIL_THREAT", meterInstance)
+  return meterInstance
+end
+function hideMeter() Details.RaidTables:switch(nil, nil, meterInstance) end
+function meterView()
+  local M = DevilForever_ThreatMeter.Meter
+  local out = {}
+  for _, r in ipairs(M.rows) do
+    if r.bar.shown then
+      local src = r.source
+      out[#out + 1] = {name = r.name.text, pct = r.pct.text, value = r.value.text, ps = r.perSecond.text,
+        diff = r.difference.text, mark = r.markState or "none", border = r.border[1].shown, line = r.isLine,
+        unit = src and src.unit or (src and src.name) or "", secretBar = issecretvalue(r.bar.value),
+        secretName = r.name.secretText == true, secretPct = r.pct.secretText == true,
+        gap = r.lineGap, seconds = r.lineSeconds}
+    end
+  end
+  return out
+end
+-- Every hidden row: no text left.
+function hiddenRowsBlank()
+  for _, r in ipairs(DevilForever_ThreatMeter.Meter.rows) do
+    if not r.bar.shown then
+      for _, key in ipairs({"name", "pct", "value", "perSecond", "difference"}) do
+        if r[key].text ~= "" and r[key].text ~= nil then return false, key end
+      end
+      if r.isLine or r.lineGap or r.markState then return false, "line or mark" end
+    end
+  end
+  return true
+end
+"""
+
+OPTIONS_CHANGE = """local info = meterInstance.row_info
+info.height, info.font_size, info.font_face, info.texture, info.textL_outline = 21, 15, "Friz", "Flat", false
+Details:SendEvent("DETAILS_OPTIONS_MODIFIED", nil, meterInstance)"""
+
+
+def meter_session(setup=PARTY, size=(403, 200, 30, 22)):
+    runtime = session(setup)
+    lua(runtime, ALERT_LUA)
+    lua(runtime, METER_LUA)
+    lua(runtime, "showMeter(%d, %d, %d, %d)" % size)
+    return runtime
+
+
+def meter_view(runtime):
+    rows = runtime.eval("meterView()")
+    return [dict(rows[i]) for i in range(1, len(dict(rows)) + 1)]
+
+
+def units_of(view):
+    return [r["unit"] for r in view]
+
+
+def check_meter_install():
+    runtime = session()
+    tm = runtime.globals().DevilForever_ThreatMeter
+    assert tm.Meter.installed is True and tm.Meter.installError is None
+    assert runtime.eval("DETAILS_PLUGIN_DEVIL_THREAT == DevilForever_ThreatMeter.Meter.plugin")
+    assert runtime.eval("Details.RaidTables.NameTable.DETAILS_PLUGIN_DEVIL_THREAT == DETAILS_PLUGIN_DEVIL_THREAT")
+    assert runtime.eval("Details.RaidTables.Menu[1][1]") == "위협 (DevilForever)"
+    assert runtime.eval("DETAILS_PLUGIN_DEVIL_THREAT.__enabled") is True
+    for event in ("DETAILS_INSTANCE_SIZECHANGED", "DETAILS_INSTANCE_ENDRESIZE", "DETAILS_INSTANCE_STARTSTRETCH",
+                  "DETAILS_INSTANCE_ENDSTRETCH", "DETAILS_OPTIONS_MODIFIED"):
+        assert runtime.eval("Details.RegistredEvents.%s[1] == DETAILS_PLUGIN_DEVIL_THREAT" % event), event
+    keys = set(runtime.eval("(function() local k = {} for key in pairs(DETAILS_PLUGIN_DEVIL_THREAT) do "
+                            "k[#k + 1] = key end return k end)()").values())
+    details_keys = {"__options", "__enabled", "RegisterEvent", "UnregisterEvent", "Enabled", "Frame", "OnDetailsEvent",
+                    "real_name", "__name", "__author", "__version", "__icon", "db", "__description"}
+    assert keys - details_keys == {"OnEvent", "OpenOptionsPanel"}, keys - details_keys
+    assert not runtime.eval("#detailsErrors") and not runtime.eval("#detailsMessages")
+    # OpenOptionsPanel opens TM.Options when it exists, whatever the button passes.
+    lua(runtime, "DETAILS_PLUGIN_DEVIL_THREAT.OpenOptionsPanel()")
+    lua(runtime, "opened = 0; DevilForever_ThreatMeter.Options = {Open = function() opened = opened + 1 end}")
+    lua(runtime, "DETAILS_PLUGIN_DEVIL_THREAT.OpenOptionsPanel({}, 'LeftButton')")
+    assert runtime.eval("opened") == 1
+    # Refusals: an error table and a name already taken, both without a Lua error.
+    old = session(setup="Details.realversion = 0")
+    meter = old.globals().DevilForever_ThreatMeter.Meter
+    assert meter.installed is None and "out of date" in meter.installError
+    assert any("Details!" in line for line in old.eval("printed").values())
+    taken = session(setup="DETAILS_PLUGIN_DEVIL_THREAT = {}")
+    assert taken.globals().DevilForever_ThreatMeter.Meter.installError == "name taken"
+    print("PASS plugin install through the real InstallPlugin at PLAYER_LOGIN: global, RAID tables, menu name, "
+          "Details events, only OnEvent and OpenOptionsPanel added over Details' own fields, options hook; "
+          "version error table and taken name refused without a Lua error")
+
+
+def check_meter_window():
+    runtime = session(PARTY + "units.player.threat = {false, 1, 50, 50, 5000}; "
+                      "units.party1.threat = {true, 3, 100, 100, 9000}")
+    lua(runtime, ALERT_LUA)
+    lua(runtime, METER_LUA)
+    meter = runtime.globals().DevilForever_ThreatMeter.Meter
+    assert meter.IsShown(meter) is False
+    lua(runtime, "showMeter(403, 200, 30, 22)")
+    assert meter.IsShown(meter) is True and meter.count == 6 and len(dict(meter.rows)) == 6
+    assert meter_view(runtime) == [], "empty out of combat"
+    fight(runtime)
+    assert units_of(meter_view(runtime))[:2] == ["party1", "player"]
+    lua(runtime, "hideMeter()")
+    assert meter.IsShown(meter) is False and meter_view(runtime) == []
+    passes = runtime.eval("DevilForever_ThreatMeter.Reader.pass")
+    lua(runtime, "Details.RaidTables:switch(nil, 'DETAILS_PLUGIN_DEVIL_THREAT', meterInstance)")
+    assert runtime.eval("DevilForever_ThreatMeter.Reader.pass") == passes + 1, "SHOW in combat draws at once"
+    assert len(meter_view(runtime)) >= 2
+    # The instance's base frame hidden: not visible.
+    lua(runtime, "meterInstance.baseframe:Hide()")
+    assert meter.IsShown(meter) is False
+    lua(runtime, "meterInstance.baseframe:Show()")
+    # Resize and end of resize: only for our window.
+    lua(runtime, "meterInstance.baseframe:SetSize(403, 126); "
+                 "Details:SendEvent('DETAILS_INSTANCE_SIZECHANGED', nil, meterInstance)")
+    assert meter.count == 4
+    lua(runtime, "other = makeInstance(3, 300, 300, 10, 8); Details:SendEvent('DETAILS_INSTANCE_ENDRESIZE', nil, other)")
+    assert meter.count == 4
+    lua(runtime, "meterInstance.baseframe:SetSize(403, 200); "
+                 "Details:SendEvent('DETAILS_INSTANCE_ENDRESIZE', nil, meterInstance)")
+    assert meter.count == 6 and runtime.eval("DevilForever_ThreatMeter.Meter.frame.height") == 200
+    # Stretch.
+    lua(runtime, "Details:SendEvent('DETAILS_INSTANCE_STARTSTRETCH', nil, meterInstance)")
+    assert runtime.eval("DevilForever_ThreatMeter.Meter.frame.strata") == "TOOLTIP"
+    assert runtime.eval("DevilForever_ThreatMeter.Meter.frame.level") == 6
+    lua(runtime, "Details:SendEvent('DETAILS_INSTANCE_ENDSTRETCH', nil, meterInstance.baseframe)")
+    assert runtime.eval("DevilForever_ThreatMeter.Meter.frame.strata") == "HIGH"
+    # Options: row height, font, size, outline and texture follow the instance.
+    lua(runtime, OPTIONS_CHANGE)
+    assert meter.count == 9
+    row = runtime.eval("DevilForever_ThreatMeter.Meter.rows[1]")
+    assert row.name.size == 15 and row.name.face == "Fonts\\FRIZQT__.TTF" and row.name.flags == ""
+    assert row.bar.barTexture == "Interface\\Flat" and row.bar.height == 21
+    assert not runtime.eval("#detailsErrors")
+    # Combat end: empty.
+    lua(runtime, 'fire("PLAYER_REGEN_ENABLED")')
+    assert meter_view(runtime) == []
+    clean(runtime)
+    print("PASS window: real switch shows and hides the plugin, empty out of combat, SHOW in combat draws at once, "
+          "hidden base frame not visible, resize/end resize for our window only, stretch strata, options change "
+          "(height, font through LibSharedMedia, size, outline, texture), empty after combat")
+
+
+def text_spans(runtime, width):
+    """Horizontal spans of the shown texts of row 1, from their anchors and widths."""
+    row = runtime.eval("DevilForever_ThreatMeter.Meter.rows[1]")
+    cols = runtime.eval("DevilForever_ThreatMeter.Meter.columns")
+    spans = {}
+    for key in ("pct", "value", "perSecond", "difference"):
+        text = row[key]
+        if text.shown:
+            right = -text.points[1][4]
+            spans[key] = (width - right - text.width, width - right)
+    left = row.name.points[1][4]
+    spans["name"] = (left, left + row.name.width)
+    spans["mark"] = (0, cols.mark)
+    return spans
+
+
+def check_meter_sizes():
+    cases = 0
+    for w, h, row_height, size, expected in ((403, 200, 30, 22, 6), (269, 126, 21, 15, 5), (202, 92, 16, 11, 5),
+                                             (120, 92, 16, 22, None)):
+        for per_second, difference in ((False, False), (True, False), (False, True), (True, True)):
+            runtime = session(PARTY)
+            lua(runtime, METER_LUA)
+            lua(runtime, "DevilForever_ThreatMeter.Settings:Set('perSecond', %s)" % to_lua(per_second))
+            lua(runtime, "DevilForever_ThreatMeter.Settings:Set('difference', %s)" % to_lua(difference))
+            lua(runtime, "showMeter(%d, %d, %d, %d)" % (w, h, row_height, size))
+            meter = runtime.globals().DevilForever_ThreatMeter.Meter
+            if expected:
+                assert meter.count == expected, (w, meter.count)
+            spans = text_spans(runtime, w)
+            assert "pct" in spans, (w, "percentage always shown")
+            ordered = sorted(spans.values())
+            for (a0, a1), (b0, b1) in zip(ordered, ordered[1:]):
+                assert a1 <= b0 + 1e-9, (w, per_second, difference, spans)
+            assert ordered[0][0] >= 0 and ordered[-1][1] <= w + 1e-9, (w, spans)
+            name_width = spans["name"][1] - spans["name"][0]
+            if expected:
+                assert "value" in spans and name_width >= size * 4, (w, spans)
+            else:
+                assert "value" not in spans, "value column hides before the percentage"
+            if per_second and expected:
+                assert "perSecond" in spans
+            cases += 1
+    print("PASS sizes: 403x200 30/22 -> 6 rows, 269x126 21/15 -> 5, 202x92 16/11 -> 5; with per second and "
+          "difference on or off the columns never overlap, the name keeps 4 em and truncates, extra columns then "
+          "the value column give way, the percentage stays (%d cases)" % cases)
+
+
+PARTY5 = """
+group.inGroup, group.inRaid, group.size = true, false, 5
+unit("party1", {id = "p1", class = "WARRIOR", role = "TANK", threat = {true, 3, 100, 100, 10000}})
+unit("party2", {id = "p2", class = "ROGUE", role = "DAMAGER", threat = {false, 1, 70, 70, 7000}})
+unit("party3", {id = "p3", class = "MAGE", role = "DAMAGER", threat = {false, 1, 70, 70, 8000}})
+unit("party4", {id = "p4", class = "PRIEST", role = "HEALER"})
+unit("partypet1", {id = "pp1", class = "HUNTER", threat = {false, 1, 20, 20, 2000}})
+unit("pet", {id = "mypet", class = "HUNTER", threat = {false, 1, 10, 10, 1000}})
+units.player.threat = {false, 1, 50, 50, 5000}
+"""
+
+
+def check_meter_members():
+    # One member: the player alone.
+    runtime = meter_session("units.player.threat = {false, 1, 40, 40, 4000}")
+    fight(runtime)
+    view = meter_view(runtime)
+    assert units_of(view) == ["player", ""] and view[0]["border"] and view[0]["pct"] == "40%" and view[0]["value"] == "40", view
+    # gap 4000 * (100 / 40 - 1) / 100 = 60
+    assert view[1]["line"] and view[1]["gap"] == 60 and view[1]["name"] == "어그로까지 60", view[1]
+    # Five with pets: holder first, scaled then raw, no-data member left out, line under the player.
+    runtime = meter_session(PARTY5)
+    fight(runtime)
+    view = meter_view(runtime)
+    assert units_of(view) == ["party1", "party3", "party2", "player", "", "partypet1"], units_of(view)
+    assert [r["mark"] for r in view] == ["holder", "none", "none", "none", "none", "pet"], [r["mark"] for r in view]
+    assert [r["border"] for r in view] == [False, False, False, True, False, False]
+    assert view[4]["line"] and view[0]["value"] == "100" and view[1]["value"] == "80" and view[0]["pct"] == "100%"
+    # Another tank that does not hold gets the tank mark.
+    lua(runtime, 'units.party2.role = "TANK"; DevilForever_ThreatMeter.Reader:Invalidate(); tick(.5)')
+    assert [r["mark"] for r in meter_view(runtime)][2] == "tank"
+    # Forty with the player's pet: player pinned to the last member row, line after it.
+    raid = raid_setup(40) + "\nunits.raid3.threat = {true, 3, 100, 100, 99999}"
+    runtime = meter_session(raid)
+    fight(runtime)
+    for _ in range(6):
+        step(runtime)
+    view = meter_view(runtime)
+    assert units_of(view) == ["raid3", "raid40", "raid39", "raid38", "player", ""], units_of(view)
+    assert view[4]["border"] and view[5]["line"]
+    # Members at or above the threshold are not pushed out for the line.
+    runtime = meter_session(raid + "\n" + "\n".join(
+        "units.raid%d.threat = {false, 1, %d, %d, %d}" % (i, 45 + i, 45 + i, 1000 * i) for i in range(36, 41)))
+    fight(runtime)
+    for _ in range(6):
+        step(runtime)
+    view = meter_view(runtime)
+    assert units_of(view) == ["raid3", "raid40", "raid39", "raid38", "raid37", "player"], units_of(view)
+    assert not any(r["line"] for r in view)
+    # No line: fewer than four rows, player holder, secret scaled or raw.
+    for setup, size in ((PARTY5, (403, 93, 30, 22)),
+                        (PARTY5 + "units.player.threat = {true, 3, 100, 100, 12000}; "
+                                  "units.party1.threat = {false, 1, 90, 90, 9000}", None),
+                        (PARTY5 + "units.player.threat = {false, 1, SV(50), SV(50), 5000}", None),
+                        (PARTY5 + "units.player.threat = {false, 1, 50, 50, SV(5000)}", None)):
+        runtime = meter_session(setup, size) if size else meter_session(setup)
+        fight(runtime)
+        view = meter_view(runtime)
+        assert not any(r["line"] for r in view), setup[-60:]
+        assert "player" in units_of(view)
+        clean(runtime)
+    print("PASS members: 1 (player alone), 5 with pets (holder first, scaled then raw then roster, no-data member "
+          "left out, holder/tank/pet marks, own border), 40 with the player's pet (player pinned last, line after "
+          "it, line dropped before a member at or above the threshold); no line under 4 rows, as holder, or with "
+          "secret scaled or raw")
+
+
+def line_of(runtime):
+    for row in meter_view(runtime):
+        if row["line"]:
+            return row
+    return None
+
+
+def feed(runtime, scaled, raw, holder_raw=10000):
+    lua(runtime, "units.player.threat = {false, 1, %s, %s, %s}; units.party1.threat = {true, 3, 100, 100, %s}; tick(.5)"
+        % (scaled, scaled, raw, holder_raw))
+
+
+def check_meter_time():
+    runtime = meter_session(PARTY5)
+    lua(runtime, 'fire("PLAYER_REGEN_DISABLED")')
+    for k, scaled in enumerate((50, 52.5, 55, 57.5)):
+        feed(runtime, scaled, 6000 + 300 * k)
+        assert line_of(runtime).get("seconds") is None, "under 2 s of samples"
+    feed(runtime, 60, 7200)
+    line = line_of(runtime)
+    # slope (60 - 50) / 2 s = 5 per s; (100 - 60) / 5 = 8 s; gap 7200 * (100 / 60 - 1) / 100 = 48.
+    assert line.get("seconds") == 8 and abs(line["gap"] - 48) < 1e-9, line
+    assert line["name"] == "어그로까지 48 · 약 8초", line["name"]
+    # Clearing: target change, secret sample, absent sample, a fall of more than 5.
+    for label, code in (("target change", 'fire("PLAYER_TARGET_CHANGED")'),
+                        ("secret sample", "units.player.threat = {false, 1, SV(62), SV(62), 7400}; tick(.5)"),
+                        ("absent sample", "units.player.threat = 'NONE'; tick(.5)"),
+                        ("fall", "units.player.threat = {false, 1, 54, 54, 7300}; tick(.5)")):
+        runtime = meter_session(PARTY5)
+        lua(runtime, 'fire("PLAYER_REGEN_DISABLED")')
+        for k, scaled in enumerate((50, 52.5, 55, 57.5, 60)):
+            feed(runtime, scaled, 6000 + 300 * k)
+        assert line_of(runtime).get("seconds") == 8
+        lua(runtime, code)
+        feed(runtime, 61, 7500)
+        line = line_of(runtime)
+        assert line is not None and line.get("seconds") is None, (label, line)
+        assert line["name"].startswith("어그로까지") and "초" not in line["name"], line["name"]
+    # Slope under .5 per second, and an estimate over 99 s: no time.
+    for values in ((60, 60.2, 60.4, 60.6, 60.8), (40, 40.25, 40.5, 40.75, 41)):
+        runtime = meter_session(PARTY5)
+        lua(runtime, 'fire("PLAYER_REGEN_DISABLED")')
+        for k, scaled in enumerate(values):
+            feed(runtime, scaled, 6000 + 10 * k)
+        assert line_of(runtime).get("seconds") is None, values
+    # Only the last 5 s count: .5 per pass for 10 passes, then 2 per pass -> slope 4 per s at the end.
+    runtime = meter_session(PARTY5)
+    lua(runtime, 'fire("PLAYER_REGEN_DISABLED")')
+    scaled = 50.0
+    for k in range(21):
+        feed(runtime, scaled, 6000 + 100 * k)
+        last = scaled
+        scaled += .5 if k < 10 else 2
+    # Samples kept: the 11 of the last 5 s (k = 10..20), scaled 55 -> 75 over 5 s = 4 per s; (100 - 75) / 4 -> 6.
+    assert last == 75 and line_of(runtime).get("seconds") == 6, (last, line_of(runtime))
+    print("PASS time to aggro: 8 s and gap 48 from hand-computed samples, cleared by target change, secret sample, "
+          "absent sample and a fall over 5; none under .5/s or over 99 s; only the last 5 s count")
+
+
+def check_meter_columns():
+    runtime = meter_session(PARTY5, (800, 200, 30, 22))
+    fight(runtime)
+    view = meter_view(runtime)
+    assert all(r["ps"] == "" and r["diff"] == "" for r in view), "per second and difference off by default"
+    lua(runtime, "DevilForever_ThreatMeter.Settings:Set('perSecond', true); "
+                 "DevilForever_ThreatMeter.Settings:Set('difference', true)")
+    lua(runtime, "Details:SendEvent('DETAILS_OPTIONS_MODIFIED', nil, meterInstance)")
+    for k in range(5):
+        feed(runtime, 50, 1000 + 250 * k, holder_raw=9000)
+    player = next(r for r in meter_view(runtime) if r["unit"] == "player")
+    # (2000 - 1000) raw over 2 s = 500 per s, shown / 100 = 5; holder 9000 - 2000 = 7000, shown -70.
+    assert player["ps"] == "5/s" and player["diff"] == "-70", player
+    holder = meter_view(runtime)[0]
+    assert holder["diff"] == ""
+    print("PASS per second and difference: off by default; 5/s from raw 1000 -> 2000 over 2 s; -70 to the holder")
+
+
+def check_meter_secret():
+    runtime = meter_session(PARTY + "units.player.threat = {S, S, S, S, S}; units.party1.threat = {S, S, S, S, S}; "
+                            "units.party2.threat = {S, S, S, S, S}; identityFault = 'secret'")
+    fight(runtime)
+    view = meter_view(runtime)
+    assert units_of(view) == ["player", "party1", "party2"], units_of(view)
+    for r in view:
+        assert r["secretBar"] and r["secretPct"] and r["secretName"] and r["value"] == "", r
+    clean(runtime)
+    # One readable holder among secret values: holder first, the rest in roster order.
+    runtime = meter_session(PARTY + "units.player.threat = {false, 1, SV(60), SV(60), 600}; "
+                            "units.party1.threat = {false, 1, 95, 95, 9500}; "
+                            "units.party2.threat = {true, 3, 100, 100, 9900}")
+    fight(runtime)
+    view = meter_view(runtime)
+    assert units_of(view) == ["party2", "player", "party1"], units_of(view)
+    assert not any(r["line"] for r in view)
+    clean(runtime)
+    print("PASS secret values: secret scaled, name and raw drawn by the client with an empty value column, no "
+          "sorting, holder still first, no Lua error")
+
+
+def check_meter_hidden_warns():
+    runtime = session(PARTY + "units.player.threat = {false, 1, 90, 90, 900}")
+    lua(runtime, ALERT_LUA)
+    lua(runtime, METER_LUA)
+    fight(runtime)
+    lua(runtime, "calls = {}; tick(.5)")
+    assert dict(runtime.eval("calls")) == {"player": 1}
+    assert view(runtime)["danger"] == 1, "warning without the window"
+    lua(runtime, "showMeter(403, 200, 30, 22); calls = {}; tick(.5)")
+    assert set(dict(runtime.eval("calls"))) >= {"player", "party1", "party2"}
+    lua(runtime, "hideMeter(); tick(.5)")
+    assert view(runtime)["danger"] == 1
+    print("PASS hidden window: the warning works and only the player is read; shown window reads the group")
+
+
+def check_meter_objects_and_stale():
+    runtime = meter_session(raid_setup(40) + "\nunits.raid3.threat = {true, 3, 100, 100, 99999}")
+    fight(runtime)
+    for _ in range(6):
+        step(runtime)
+    before = runtime.eval("created")
+    for _ in range(30):
+        step(runtime)
+    lua(runtime, 'fire("PLAYER_TARGET_CHANGED"); tick(.5)')
+    assert runtime.eval("created") == before, (before, runtime.eval("created"))
+    assert len(meter_view(runtime)) == 6
+    # The group shrinks: the reused rows keep no old text.
+    lua(runtime, 'group.inRaid, group.size = false, 2; unit("party1", {threat = {false, 1, 30, 30, 300}}); '
+                 'fire("GROUP_ROSTER_UPDATE"); tick(.5)')
+    view = meter_view(runtime)
+    assert units_of(view) == ["player", "", "party1", "pet"], units_of(view)
+    ok = runtime.eval("{hiddenRowsBlank()}")
+    assert ok[1], ok[2]
+    # Secret to readable on the same rows: plain text again.
+    lua(runtime, "units.party1.threat = {S, S, S, S, S}; tick(.5)")
+    lua(runtime, "units.party1.threat = {false, 1, 30, 30, 300}; tick(.5)")
+    party1 = next(r for r in meter_view(runtime) if r["unit"] == "party1")
+    assert not party1["secretBar"] and not party1["secretPct"] and party1["pct"] == "30%"
+    assert runtime.eval("created") == before
+    # Test mode fills the window with the sample rows; out of combat and test mode it is empty.
+    lua(runtime, 'fire("PLAYER_REGEN_ENABLED")')
+    assert meter_view(runtime) == []
+    lua(runtime, "DevilForever_ThreatMeter:SetTestMode(true); tick(.3)")
+    names = [r["name"] for r in meter_view(runtime)]
+    assert names[0] == "탱커" and "나" in names and "소환수" in names, names
+    lua(runtime, "DevilForever_ThreatMeter:SetTestMode(false)")
+    assert meter_view(runtime) == []
+    clean(runtime)
+    print("PASS objects and reuse: no frame, texture or font string made per pass once the rows exist; shrinking "
+          "group and secret-to-readable leave no old text; test mode draws the sample rows, empty after it")
+
+
+def check_meter_garbage():
+    """Shown meter in a raid of 41 rows: no growth once the sample rings are full. The stub's own
+    allocating setters are replaced so only the addon is measured."""
+    runtime = meter_session(raid_setup(40) + "\nunits.raid3.threat = {true, 3, 100, 100, 99999}")
+    fight(runtime)
+    for _ in range(10):
+        step(runtime)
+    lua(runtime, """local O = getmetatable(DevilForever_ThreatMeter.Meter.rows[1].name).__index
+O.SetFormattedText = function(self, fmt) self.text = fmt end
+O.SetStatusBarColor = function() end
+O.SetColorTexture = function() end
+O.SetTexCoord = function() end""")
+    growth = runtime.eval("""(function()
+      collectgarbage("collect"); collectgarbage("stop")
+      for i = 1, 400 do DevilForever_ThreatMeter:Pass() end
+      local before = collectgarbage("count")
+      for i = 1, 400 do DevilForever_ThreatMeter:Pass() end
+      local after = collectgarbage("count")
+      collectgarbage("restart")
+      return after - before end)()""")
+    assert growth < 1, "%.2f KB" % growth
+    print("PASS meter garbage: %.3f KB over 400 shown-window raid passes after the sample rings filled" % growth)
+
 def run():
     check_load()
     check_threshold()
@@ -1325,6 +1902,16 @@ def run():
     check_alert_sound()
     check_alert_no_new_frames()
     check_test_mode()
+    check_meter_install()
+    check_meter_window()
+    check_meter_sizes()
+    check_meter_members()
+    check_meter_time()
+    check_meter_columns()
+    check_meter_secret()
+    check_meter_hidden_warns()
+    check_meter_objects_and_stale()
+    check_meter_garbage()
     check_static()
 
 

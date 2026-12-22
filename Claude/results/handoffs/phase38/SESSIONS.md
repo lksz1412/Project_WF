@@ -4,5 +4,5 @@
 
 | Role | Definition | Id | Target | Compactions | State |
 |---|---|---|---|---|---|
-| Implementation A | bada-a2-coder | af26e01783d2b9d07 | DevilForever_ThreatMeter, tests/threatmeter (Steps 113-116, fixes) | not checked | running Step 115 |
+| Implementation A | bada-a2-coder | af26e01783d2b9d07 | DevilForever_ThreatMeter, tests/threatmeter (Steps 113-116, fixes) | not checked | running Step 116 |
 | Review B | — | — | Step 117 | — | not started |

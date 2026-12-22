@@ -109,6 +109,8 @@ end
 -- player is left out and marks the roster unsure.
 function Reader:BuildRoster()
   self.stale = false
+  -- Changes whenever the tokens may name other players; samples kept per row restart.
+  self.rosterVersion = (self.rosterVersion or 0) + 1
   local inGroup = ask(IsInGroup) == true
   local inRaid = inGroup and ask(IsInRaid) == true
   local size = inGroup and askNumber(GetNumGroupMembers) or 0

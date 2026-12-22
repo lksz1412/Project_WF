@@ -125,3 +125,74 @@ Lua 5.1 lets a userdata pass a truthiness test, `==`/`~=` against a value of ano
 
 - `EnableMouse`, `CreateAnimationGroup` / Alpha animations, `SetPoint` / `SetAllPoints` / `SetWidth` / `SetHeight` are not in the local document set; the stub follows their usual behaviour.
 - Whether the client's StatusBar draws a secret value inside the narrow [threshold-.1, threshold] range as the stub does, and the real look at 3840x2160 (Step 119 test mode on screen).
+
+## Step 115 — Meter (Details RAID plugin), tests
+
+### Files read (judgement basis)
+
+| File | Lines |
+|---|---|
+| `Collection/AddOns/Details/core/plugins_raid.lua` | 1-646 (whole) |
+| `Collection/AddOns/Details/core/plugins.lua` | 1-896 (whole) |
+| `Collection/AddOns/Details_TinyThreat/Details_TinyThreat.lua` | 1-1023 (whole) |
+| `Collection/AddOns/Details/functions/events.lua` | 1-140, 140-260, 255-409 (whole across reads) |
+| `Collection/AddOns/Details/classes/class_error.lua` | 1-28 (whole) |
+| `Collection/AddOns/Details/classes/class_instance.lua` | 88-105 InstanceCall, 1160-1170 GetInstance, 1196-1199 GetId, 1430-1440 IsAtiva, 2680-2700 GetSize, 3541-3546 ChangeIcon |
+| `Collection/AddOns/Details/classes/include_instance.lua` | 272-360 (row_info defaults) |
+| `Collection/AddOns/Details/boot.lua` | 25 (realversion), 860-872 (`__index`) |
+| `Collection/AddOns/Details/frames/window_options2_sections.lua` | 2318-2335 (how the gear calls OpenOptionsPanel) |
+| `Collection/AddOns/Details/core/parser.lua` | 7640-7650 (IsInCombat) |
+| search: senders of DETAILS_INSTANCE_* and DETAILS_OPTIONS_MODIFIED in `frames/window_main.lua`, `functions/events.lua` | |
+
+### Files written
+
+- `Collection/AddOns/DevilForever_ThreatMeter/Meter.lua` (new). It creates the plugin with `Details:NewPluginObject("DevilForever_ThreatMeterPlugin")` at load and installs it at PLAYER_LOGIN (the ADDON_LOADED call that NewPluginObject makes) through `Details:InstallPlugin("RAID", ...)`. An error table, a taken name or a raised error is reported once and nothing more is registered. Then it registers SIZECHANGED, ENDRESIZE, STARTSTRETCH, ENDSTRETCH and OPTIONS_MODIFIED. Only `OnEvent`, `OnDetailsEvent` and `OpenOptionsPanel` are set on the plugin object.
+  - Layout uses the instance size and `row_info` (height, font through LibSharedMedia with the `*_file` fallback, size, outline, texture, `space.between`). Rows = floor(height / (row height + spacing)).
+  - Rows are our own StatusBars with mark, name, value, percent, per-second and difference texts and a 1-pixel border. Columns are measured with a probe font string.
+  - Order: holder first, then readable scaled, then raw, then roster order. With any secret scaled there is no sort. The player is pinned to the last member row.
+  - The "to aggro" line follows the brief's rules. Time and per-second samples per row are kept in fixed rings of 40.
+  - `IsShown()` = plugin frame visible. `Draw(source, result)`, `Reset()`, `Layout()`.
+- `.toc`: `Meter.lua` before `Main.lua`.
+- `Locale.lua`: TO_AGGRO, TO_AGGRO_TIME, PLUGIN_DESCRIPTION, INSTALL_ERROR (enUS, koKR).
+- `Reader.lua`: one line, `rosterVersion` incremented in BuildRoster.
+- `Main.lua`: test pass sets the sample player's raw and bumps its `readPass`.
+- `Collection/tests/threatmeter/run.py`:
+  - Details stack: stub tables plus the real `class_error.lua`, `functions/events.lua`, `core/plugins.lua`, `core/plugins_raid.lua` (whole files) and five `class_instance.lua` functions.
+  - Widget stub extended: OnShow/OnHide, parent visibility, fonts, formatted text with secret arguments, string width 0.55 em per byte.
+  - Client-style `xpcall` with arguments; ten meter checks.
+
+### Impact map of the two small edits outside Meter.lua
+
+| Place | Change | Effect |
+|---|---|---|
+| `Reader:BuildRoster` | new field `rosterVersion` | read only by `Meter` addSample (samples restart when tokens may name other players); no other reader of Reader fields changes |
+| `Main.lua` testPass | player sample `raw` follows the test value, `readPass` + 1 per pass | Meter samples in test mode; Alert and the test-mode checks unchanged (check_test_mode passes) |
+
+### Commands (deciding line only; raw output in scratch `C:\Users\lksz1\AppData\Local\Temp\claude\s\959111521408\scratchpad\run115.fTxy`)
+
+| Command | Deciding line |
+|---|---|
+| `python -I Collection/tests/threatmeter/run.py` | exit=0, 31 PASS lines |
+| same, sizes | `PASS sizes: 403x200 30/22 -> 6 rows, 269x126 21/15 -> 5, 202x92 16/11 -> 5 ... (16 cases)` |
+| same, meter garbage | `PASS meter garbage: 0.000 KB over 400 shown-window raid passes after the sample rings filled` |
+| `python -I Collection/tests/detailslayout/run.py` | exit=0 |
+| garbage bisection (scratch `gc115.*`) | 99 KB came only from addSample filling the 40-slot rings for 41 rows (one time); 0 KB at steady state |
+| mutations (scratch `mut115.*`): no pinning / sort inverted / pct not cleared on reuse | caught by members+stale / members+secret+stale / stale |
+
+### Decision queue (my own choices)
+
+1. Row count and placement use `row_info.space.between` (default 1, which equals the brief's "+ 1").
+2. Marks, not colour only: holder = `Interface\GroupFrame\UI-Group-MainTankIcon`, other tank = LFG role icon (tank coords), pet = `Interface\Icons\Ability_Hunter_Pet_Wolf`. Plugin icon `Ability_Warrior_DefensiveStance`, min Details version 1, author "DevilForever", default saved table `{}`.
+3. The player row is always listed (even without data). The line also shows when nobody holds the target (e.g. alone with the window shown).
+4. Time estimate: slope = (newest - oldest scaled) / span over the samples of the last 5 s (endpoint slope, not a regression), rounded to the nearest second. A sample needs both scaled and raw readable; a raw decrease also clears.
+5. Per-second and difference are per row. Column fit: when the name would drop below 4 × font size, the difference column goes first, then per second, then the value column. With both extras on at the three standard sizes the difference column is hidden.
+6. Numbers: raw / 100 with `%.3g` and k / M.
+7. End of stretch restores strata HIGH (the strata NewPluginObject gives), not MEDIUM as Tiny Threat does.
+8. The "to aggro" line takes one of the window's rows.
+9. A failed install prints one chat line (`print`).
+
+### Not verifiable here
+
+- Real glyph widths: the no-overlap check uses the stub's 0.55 em per byte model, so truncation on the real client must be checked on screen.
+- The three mark texture paths on 1.60.1.
+- Details functions not loaded (EnableRaidMode, the fader, window snapping): the test uses `RaidTables:switch` directly.

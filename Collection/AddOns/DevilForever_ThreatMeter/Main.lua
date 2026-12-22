@@ -92,6 +92,7 @@ local function testPass(self)
   testLast = stage
   local holder = stage == "red"
   player.tanking, player.status, player.scaled = holder, holder and 3 or 1, value
+  player.raw, player.readPass = value * 18400, player.readPass + 1
   tank.tanking, tank.status, tank.scaled = not holder, holder and 1 or 3, holder and 95 or 100
   Test.holderIndex = holder and 2 or 1
   self.result = testOut
