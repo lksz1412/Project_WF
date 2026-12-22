@@ -40,12 +40,17 @@ local history = {}       -- [source row] = samples, reused
 local probe
 Meter.rows, Meter.columns = rows, columns
 
--- Shortened number: value and suffix for "%.3g%s".
+-- Shortened number: value and suffix for "%.3g%s". The unit changes where three significant
+-- digits would round up to 1000 (from 999.5), so "%.3g" never prints an exponent; below .005 is 0.
 local function short(n)
-  if n >= 1e6 or n <= -1e6 then return n / 1e6, "M" end
-  if n >= 1e3 or n <= -1e3 then return n / 1e3, "k" end
+  local size = n < 0 and -n or n
+  if size >= 999.5e6 then return n / 1e9, "G" end
+  if size >= 999.5e3 then return n / 1e6, "M" end
+  if size >= 999.5 then return n / 1e3, "k" end
+  if size < .005 then return 0, "" end
   return n, ""
 end
+Meter.Short = short
 
 local function fetchMedia(kind, name, fallback)
   local stub = _G.LibStub
@@ -68,8 +73,12 @@ local function onePixel(region)
   return 1
 end
 
+-- Texts carry a dark shadow so they stay readable on every class colour (light ones included);
+-- the outline still follows the instance's setting through SetFont.
 local function newText(parent, justify)
   local text = parent:CreateFontString(nil, "OVERLAY")
+  text:SetShadowColor(0, 0, 0, 1)
+  text:SetShadowOffset(1, -1)
   text:SetJustifyH(justify)
   text:SetWordWrap(false)
   if text.SetMaxLines then text:SetMaxLines(1) end
@@ -145,6 +154,22 @@ local function placeText(row, key, right, width)
   return right
 end
 
+-- Name text: the name column, or (wide) the whole row for the "to aggro" line.
+local rowWidth = 0
+local function placeName(row, wide)
+  if row.wide == wide then return end
+  row.wide = wide
+  local name = row.name
+  name:ClearAllPoints()
+  if wide then
+    name:SetPoint("LEFT", row.bar, "LEFT", columns.pad, 0)
+    name:SetWidth(rowWidth - 2 * columns.pad)
+  else
+    name:SetPoint("LEFT", row.bar, "LEFT", columns.mark + columns.pad, 0)
+    name:SetWidth(columns.name)
+  end
+end
+
 local function configureRow(row, index, width, rowHeight, spacing, face, size, flags, texture)
   local bar = row.bar
   bar:ClearAllPoints()
@@ -164,9 +189,8 @@ local function configureRow(row, index, width, rowHeight, spacing, face, size, f
   right = placeText(row, "value", right, columns.value)
   right = placeText(row, "perSecond", right, columns.perSecond)
   placeText(row, "difference", right, columns.difference)
-  row.name:ClearAllPoints()
-  row.name:SetPoint("LEFT", bar, "LEFT", columns.mark + columns.pad, 0)
-  row.name:SetWidth(columns.name)
+  row.wide = nil
+  placeName(row, false)
   local px = onePixel(bar)
   local b = row.border
   b[1]:ClearAllPoints(); b[1]:SetPoint("TOPLEFT", bar, "TOPLEFT"); b[1]:SetPoint("TOPRIGHT", bar, "TOPRIGHT"); b[1]:SetHeight(px)
@@ -225,6 +249,7 @@ function Meter:Layout()
   end
   probe:SetFont(face, size, flags)
   fitColumns(width, rowHeight, size)
+  rowWidth = width
   shownCount = floor(height / (rowHeight + spacing))
   if shownCount < 0 then shownCount = 0 end
   for i = #rows + 1, shownCount do rows[i] = newRow() end
@@ -412,6 +437,7 @@ end
 
 local function paint(widget, row, holder)
   widget.source, widget.isLine = row, false
+  placeName(widget, false)
   widget.bar:Show()
   local color = classColor(row)
   widget.bar:SetStatusBarColor(color.r, color.g, color.b, 1)
@@ -467,6 +493,7 @@ end
 local function paintLine(widget, player)
   blank(widget)
   widget.isLine = true
+  placeName(widget, true)
   widget.bar:Show()
   local scaled, raw = player.scaled, player.raw
   local gap = raw * (100 / scaled - 1) / 100

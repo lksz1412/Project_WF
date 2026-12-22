@@ -196,3 +196,83 @@ Lua 5.1 lets a userdata pass a truthiness test, `==`/`~=` against a value of ano
 - Real glyph widths: the no-overlap check uses the stub's 0.55 em per byte model, so truncation on the real client must be checked on screen.
 - The three mark texture paths on 1.60.1.
 - Details functions not loaded (EnableRaidMode, the fader, window snapping): the test uses `RaidTables:switch` directly.
+
+## Step 116 — Meter fixes, Options, Diag, locales, slash, no-copy check
+
+### Files read (judgement basis)
+
+| File | Lines |
+|---|---|
+| Master's Step 116 message (three Meter defects, Options/Diag contract) | — |
+| Own `Meter.lua` 40-180 (short, newText, newRow, fitColumns, configureRow) before editing | |
+| `$TEMP/claude_wfdoc/SimpleFrameAPIDocumentation.lua` | 245-258 EnableKeyboard (`IsProtectedFunction = true`), 1420-1440 SetPropagateKeyboardInput (`HasRestrictions`); name search for RegisterForDrag 1054, SetClampedToScreen 1207, SetMovable 1405, StartMoving 1548 |
+| `$TEMP/claude_wfdoc/SimpleFontStringAPIDocumentation.lua` | name search SetShadowColor 620, SetShadowOffset 633 |
+| `!DevilForever_Core/Presets.lua` 436, `Profiles.lua` 121 | GetAddOnMetadata lookup pattern used in this collection |
+
+### Fixes (master's list) and one more defect I found
+
+| Defect | Fix |
+|---|---|
+| `short()` printed `1e+03` from 999.5 | unit chosen where three significant digits round up: k from 999.5, M from 999,500, G from 999.5 M; under .005 → 0 |
+| White text on light class bars | every row text gets a black shadow (1, -1); the outline still comes from `row_info.textL_outline` via SetFont |
+| "to aggro" line confined to the name column | `placeName(row, wide)`: the line spans the row minus padding; a member paint restores the name column; Layout resets it |
+| (mine) `Alert.lua` called `EnableKeyboard(false)`, which the client documents as a protected function; Alert builds its frames lazily during combat | call removed (frames do not take keyboard input by default); the test stub now raises on any EnableKeyboard call |
+
+Impact map:
+
+| Place | Effect | Check |
+|---|---|---|
+| `short` users: value column, per-second, difference, line gap | all four texts | check_meter_fixes over the 7 numbers in each |
+| `newText` | name, value, pct, perSecond, difference of every row | shadow on every text, outline both ways |
+| `placeName` | configureRow, paint, paintLine | line width = row width - 2 pad; member restores x and width |
+| Alert `quiet` | root, two wrappers, two inners, nine bars | all alert checks pass with the raising stub |
+
+### Files written
+
+- `Collection/AddOns/DevilForever_ThreatMeter/Options.lua` (new):
+  - Panel `DevilForever_ThreatMeterOptions` (named so UISpecialFrames closes it with Escape), DIALOG strata, movable, clamped.
+  - Controls: warnings checkbox; threshold slider 60-95 step 1; strength slider .25-2 step .05 (shown as %); tint, sound, per-second and difference checkboxes; role auto / tank / damage as three exclusive boxes; test start/stop button; reset to defaults; close button.
+  - Changes apply at once through `Settings:Set`. In combat the test button is disabled and a line gives the reason; the panel refreshes on PLAYER_REGEN_DISABLED/ENABLED.
+  - `Options:Open()`, `Options:Toggle()`, `/dfthreat` (toggles).
+- `Collection/AddOns/DevilForever_ThreatMeter/Diag.lua` (new):
+  - `diag = {current = set, previous = set}`; set = `{addon, build, contexts, display}`. A new addon version or client build moves current to previous (one kept) and starts a new set. Damaged contexts and counts are repaired.
+  - Context key `solo|party|raid` / instance type (none, party, raid, pvp, arena, scenario, other, unknown) / boss (worldboss or level -1), elite (elite, rareelite), normal, unknown.
+  - Fields: player and first other member isTanking / status / scaled / raw, and UnitThreatSituation; counts readable / secret / absent / error, plus samples.
+  - Sample every 2 s in combat from the pass, with its own three calls (player, first other member, situation). No second raid read, and a hidden meter makes no difference.
+  - Display checks once per session on hidden widgets made at load: SetValue with a secret scaled value, SetAlphaFromBoolean with a secret isTanking. The result is "ok", "secret" when the error text is secret, or the error text cut to 120 characters. The widgets are emptied afterwards.
+- `Locale.lua`: options and test strings (28 keys in both locales).
+- `.toc`: Options.lua, Diag.lua before Main.lua.
+- `Reader.lua`: exports `NumberKind`, `BooleanKind` (used by Diag).
+- `Main.lua`: Diag:Load at ADDON_LOADED, Diag:Tick in combat passes after the roster build, meter relayout when per-second or difference changes.
+- `Meter.lua`: the three fixes above. `Alert.lua`: EnableKeyboard removed.
+- `Collection/tests/threatmeter/run.py`: options, saved settings, locales, diag, saved-table privacy, meter fixes, no-copy check. Stub additions: CheckButton/Slider/Button behaviour, `Click`, UISpecialFrames + CloseSpecialWindows, GetBuildInfo, C_AddOns.GetAddOnMetadata, GetInstanceInfo, UnitClassification, UnitLevel, raising EnableKeyboard. The three read-count tests stub out Diag.Tick so its calls are not counted there.
+
+### Commands (deciding line only; raw output in scratch `C:\Users\lksz1\AppData\Local\Temp\claude\s\959111521408\scratchpad\run116.t9eW`)
+
+| Command | Deciding line |
+|---|---|
+| `python -I Collection/tests/threatmeter/run.py` | exit=0, 38 PASS lines |
+| same, no copy | `PASS no copy: 9 own files against 182 source Lua files, no 6 consecutive identical non-trivial lines` |
+| same, locales | `PASS locales: koKR and enUS have the same 28 keys` |
+| same, static | `PASS static: 54 client calls and pcall results checked` |
+| `python -I Collection/tests/detailslayout/run.py` | exit=0 |
+| no-copy matcher self-test (NotMyAggro `Threat.lua` against itself) | `self hits 591` (the matcher finds copies) |
+
+### Decision queue (my own choices)
+
+1. New globals beyond the brief's two:
+   - the panel name `DevilForever_ThreatMeterOptions`, needed for Escape through UISpecialFrames (`SetPropagateKeyboardInput` has restrictions and `EnableKeyboard` is protected);
+   - `SLASH_DFTHREAT1` (with `SlashCmdList.DFTHREAT`), which is how the client registers a slash command.
+2. `/dfthreat` toggles the panel; it takes no sub-commands.
+3. Strength slider .25-2 in steps of .05, shown as percent; threshold in steps of 1.
+4. Panel controls are built without client templates for sliders (own Slider with thumb texture). Check boxes, buttons and the close button use `UICheckButtonTemplate`, `UIPanelButtonTemplate` and `UIPanelCloseButton`.
+5. Diag counts the first other non-pet member of the roster; solo contexts have no "other" fields.
+6. Diag context mob kind from `UnitClassification("target")` and `UnitLevel("target") == -1`.
+7. A display error text is saved only as "secret" or its first 120 characters.
+8. Saved-table privacy scan: names, GUID and threat numbers (scaled, raw and raw / 100) are absent. Status values 0-3 are not part of that scan because they collide with small counts.
+
+### Not verifiable here
+
+- The templates and textures on 1.60.1, the panel's look, and Escape handling by the real client.
+- `GetInstanceInfo`, `UnitClassification`, `UnitLevel` and `GetBuildInfo` return shapes on this client (the stub follows the usual order).
+- Whether the real client accepts a secret in `SetValue` and `SetAlphaFromBoolean` from a hidden widget. This is exactly what Diag records in play (Step 120).

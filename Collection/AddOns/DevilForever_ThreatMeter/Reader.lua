@@ -32,6 +32,8 @@ local function booleanKind(v)
   return ABSENT
 end
 
+Reader.NumberKind, Reader.BooleanKind = numberKind, booleanKind
+
 -- Yes/no client call: true or false, UNKNOWN when the answer is secret; an error, a missing
 -- function or no answer is false.
 local function ask(fn, a, b)

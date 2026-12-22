@@ -130,6 +130,7 @@ function TM:Pass()
   if self.role ~= nil and role ~= self.role then self:Reset("role") end
   self.role = role
   if Reader.stale then Reader:BuildRoster() end
+  if self.inCombat and TM.Diag then TM.Diag:Tick(GetTime()) end
   ctx.active = Settings:Get("enabled") == true and Reader.inGroup and self.inCombat and not Reader:PlayerDead()
   ctx.role, ctx.threshold = role, Settings:Get("threshold")
   -- Nothing is read while warnings are closed and the meter is hidden. A damage dealer with the
@@ -173,6 +174,8 @@ end
 
 function TM:OnSettingChanged(key, value)
   if key == "enabled" and value == false then self:Reset("option") end
+  -- The extra columns change the window layout.
+  if (key == "perSecond" or key == "difference") and TM.Meter and TM.Meter:IsShown() then TM.Meter:Layout() end
   self.dirty = true
   if running() then self:Pass() end
 end
@@ -183,6 +186,7 @@ local handlers = {}
 function handlers.ADDON_LOADED(name)
   if secret(name) or name ~= TM.ADDON then return end
   Settings:Load()
+  if TM.Diag then TM.Diag:Load() end
   frame:UnregisterEvent("ADDON_LOADED")
 end
 

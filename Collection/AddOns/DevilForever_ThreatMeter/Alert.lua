@@ -33,9 +33,9 @@ local lastSound = -math.huge
 -- What each layer shows now: "none", "plain" or "secret".
 local redShown, dangerShown = "none", "none"
 
+-- Mouse off; keyboard input is off by default (EnableKeyboard is protected, so it is not called).
 local function quiet(frame)
   frame:EnableMouse(false)
-  if frame.EnableKeyboard then frame:EnableKeyboard(false) end
   return frame
 end
 

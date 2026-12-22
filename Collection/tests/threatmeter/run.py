@@ -19,7 +19,7 @@ import sys
 from pathlib import Path
 
 try:
-    from lupa.lua51 import LuaRuntime
+    from lupa.lua51 import LuaRuntime, lua_type as lupa_type
 except ImportError as exc:  # pragma: no cover - environment check
     sys.stderr.write("lupa with Lua 5.1 is required (pip install lupa): %s\n" % exc)
     sys.exit(2)
@@ -111,7 +111,10 @@ function Object:SetWidth(w) plain(w); self.width = w end
 function Object:SetHeight(h) plain(h); self.height = h end
 function Object:SetFrameStrata(strata) plain(strata); self.strata = strata end
 function Object:EnableMouse(on) plain(on); self.mouse = on; if on then mouseEnabled = true end end
-function Object:EnableKeyboard(on) plain(on); self.keyboard = on end
+-- EnableKeyboard is a protected function on this client: an addon must not call it.
+function Object:EnableKeyboard() error("EnableKeyboard is protected") end
+function Object:SetShadowColor(r, g, b, a) plain(r, g, b, a); self.shadowColor = {r, g, b, a} end
+function Object:SetShadowOffset(x, y) plain(x, y); self.shadowOffset = {x, y} end
 function Object:SetAlpha(a) plain(a); assert(type(a) == "number" and a >= 0 and a <= 1); self.alpha, self.alphaMode, self.alphaFlag = a, "plain", nil end
 function Object:SetAlphaFromBoolean(flag, yes, no)
   plain(yes, no)
@@ -123,7 +126,38 @@ function Object:SetStatusBarTexture(t) plain(t); self.barTexture = t end
 function Object:SetStatusBarColor(r, g, b, a) plain(r, g, b, a); self.color = {r, g, b, a} end
 function Object:SetColorTexture(r, g, b, a) plain(r, g, b, a); self.color = {r, g, b, a} end
 function Object:SetMinMaxValues(lo, hi) plain(lo, hi); self.min, self.max = lo, hi end
-function Object:SetValue(v) assert(issecretvalue(v) or type(v) == "number"); self.value = v end
+function Object:SetValue(v)
+  assert(issecretvalue(v) or type(v) == "number")
+  if self.kind == "Slider" then
+    plain(v)
+    if v < self.min then v = self.min elseif v > self.max then v = self.max end
+    if v == self.value then return end
+    self.value = v
+    if self.scripts.OnValueChanged then self.scripts.OnValueChanged(self, v, false) end
+    return
+  end
+  self.value = v
+end
+function Object:GetValue() return self.value end
+function Object:SetValueStep(step) self.step = step end
+function Object:SetObeyStepOnDrag(on) self.obeyStep = on end
+function Object:SetThumbTexture(t) self.thumb = t end
+function Object:SetChecked(on) plain(on); self.checked = on and true or false end
+function Object:GetChecked() return self.checked == true end
+function Object:SetMovable(on) self.movable = on end
+function Object:SetClampedToScreen(on) self.clamped = on end
+function Object:RegisterForDrag(...) self.drag = {...} end
+function Object:StartMoving() self.moving = true end
+function Object:StopMovingOrSizing() self.moving = false end
+function Object:Enable() self.enabled = true end
+function Object:Disable() self.enabled = false end
+function Object:IsEnabled() return self.enabled ~= false end
+-- A user click: CheckButtons toggle first, like the client.
+function Object:Click()
+  if self.enabled == false then return end
+  if self.kind == "CheckButton" then self.checked = not self.checked end
+  if self.scripts.OnClick then self.scripts.OnClick(self, "LeftButton", true) end
+end
 function Object:SetOrientation(o) plain(o); self.orientation = o end
 function Object:SetReverseFill(r) plain(r); self.reverse = r end
 function Object:SetText(t)
@@ -150,6 +184,28 @@ function Object:CreateAnimationGroup()
   created = created + 1
   return group
 end
+SlashCmdList, UISpecialFrames = {}, {}
+-- The client's Escape handling: hides every shown frame named in UISpecialFrames.
+function CloseSpecialWindows()
+  local closed = false
+  for _, name in ipairs(UISpecialFrames) do
+    local f = _G[name]
+    if f and f.shown then f:Hide(); closed = true end
+  end
+  return closed
+end
+buildInfo = {"1.60.1", "71542", "Dec 1 2026", 16001}
+function GetBuildInfo() return unpack(buildInfo) end
+addonVersion = "0.1.0"
+C_AddOns = {GetAddOnMetadata = function(name, field)
+  assert(name == "DevilForever_ThreatMeter" and field == "Version")
+  return addonVersion
+end}
+instanceInfo = {"Somewhere", "party"}
+function GetInstanceInfo() return instanceInfo[1], give(instanceInfo[2], "instance") end
+targetClass, targetLevel = "elite", 62
+function UnitClassification(token) assert(token == "target"); return give(targetClass, "classification") end
+function UnitLevel(token) assert(token == "target"); return give(targetLevel, "level") end
 function CreateFrame(kind, name, parent)
   local f = object(kind, parent)
   f.name = name
@@ -244,7 +300,7 @@ end
 S, A, E = {"secret"}, {"absent"}, {"error"}
 -- SV(x): a secret whose hidden value is x (the stub client can draw it).
 function SV(x) return {secretValue = x} end
-local function give(v, label)
+function give(v, label)
   if v == S then return makeSecret(label) end
   if type(v) == "table" and v.secretValue ~= nil then return makeSecret(label, v.secretValue) end
   if v == A then return nil end
@@ -511,7 +567,8 @@ def clean(runtime):
 
 def check_load():
     files = toc_files()
-    assert files == ["Locale.lua", "Settings.lua", "Reader.lua", "Judge.lua", "Alert.lua", "Meter.lua", "Main.lua"], files
+    assert files == ["Locale.lua", "Settings.lua", "Reader.lua", "Judge.lua", "Alert.lua", "Meter.lua", "Options.lua",
+                     "Diag.lua", "Main.lua"], files
     for name in files:
         assert (ADDON / name).is_file(), name
     toc = (ADDON / "DevilForever_ThreatMeter.toc").read_text(encoding="utf-8-sig")
@@ -528,7 +585,7 @@ def check_load():
     before = set(stub.eval("(function() local n = {} for k in pairs(_G) do n[k] = true end return n end)()").keys())
     added = {name for name in names.values() if name not in before}
     assert added == {"DevilForever_ThreatMeter", "DevilForever_ThreatMeterDB", "DevilForever_ThreatMeterPlugin",
-                     "DETAILS_PLUGIN_DEVIL_THREAT"}, added
+                     "DETAILS_PLUGIN_DEVIL_THREAT", "SLASH_DFTHREAT1"}, added
     english = session(setup='locale = "enUS"')
     assert english.globals().DevilForever_ThreatMeter.L.ROLE_TANK == "Tank"
     # Saved data: wrong types replaced, out-of-range clamped, unknown keys kept.
@@ -542,7 +599,7 @@ def check_load():
     nan = session(saved="DevilForever_ThreatMeterDB = {settings = {threshold = 0/0, strength = 1/0}}")
     s = nan.globals().DevilForever_ThreatMeterDB.settings
     assert s.threshold == 80 and s.strength == 1
-    print("PASS load: toc lists the seven present files in order; own globals only (addon, saved data, plugin frame, plugin); defaults; enUS/koKR; "
+    print("PASS load: toc lists the nine present files in order; own globals only (addon, saved data, plugin frame, plugin, slash); defaults; enUS/koKR; "
           "saved data repaired (wrong types, NaN, inf, out of range), unknown keys kept")
 
 
@@ -1027,6 +1084,7 @@ def raid_setup(size, me=7):
 
 def check_raid_reads():
     runtime = session(raid_setup(40) + '\nunits.raid3.threat = {true, 3, 100, 100, 99999}; units.player.role = "TANK"')
+    lua(runtime, "DevilForever_ThreatMeter.Diag.Tick = function() end  -- its own three calls are counted elsewhere")
     lua(runtime, "units.player.class = 'WARRIOR'")
     fight(runtime)
     reader = runtime.globals().DevilForever_ThreatMeter.Reader
@@ -1047,6 +1105,7 @@ def check_raid_reads():
     assert len(dict(seen)) == 41, "every row read within five passes (%d)" % len(dict(seen))
     # Damage dealer, meter hidden: only the player's row.
     dps = session(raid_setup(40))
+    lua(dps, "DevilForever_ThreatMeter.Diag.Tick = function() end")
     fight(dps)
     lua(dps, "calls = {}; tick(.5)")
     calls = dps.eval("calls")
@@ -1081,7 +1140,8 @@ def check_garbage():
 UNIT_APIS = ("UnitDetailedThreatSituation", "UnitThreatSituation", "UnitName", "UnitClass", "UnitGroupRolesAssigned",
              "UnitIsUnit", "UnitExists", "UnitCanAttack", "UnitIsDeadOrGhost", "UnitAffectingCombat", "UnitGUID",
              "GetPartyAssignment", "GetShapeshiftFormID", "GetShapeshiftForm", "GetPlayerAuraBySpellID",
-             "ShouldSpellAuraBeSecret", "IsInGroup", "IsInRaid", "GetNumGroupMembers")
+             "ShouldSpellAuraBeSecret", "IsInGroup", "IsInRaid", "GetNumGroupMembers", "UnitClassification",
+             "UnitLevel")
 # A pcall of a client API (by name or through a table field such as C_UnitAuras.X / secrets.X).
 SECRET_FIRST = re.compile(r"^\s*local\s+ok\w*\s*,\s*([\w\s,]+?)\s*=\s*pcall\(\s*(?:\w+\.)?(?:%s)\b"
                           % "|".join(UNIT_APIS + ("fn",)), re.M)
@@ -1810,6 +1870,7 @@ def check_meter_hidden_warns():
     runtime = session(PARTY + "units.player.threat = {false, 1, 90, 90, 900}")
     lua(runtime, ALERT_LUA)
     lua(runtime, METER_LUA)
+    lua(runtime, "DevilForever_ThreatMeter.Diag.Tick = function() end")
     fight(runtime)
     lua(runtime, "calls = {}; tick(.5)")
     assert dict(runtime.eval("calls")) == {"player": 1}
@@ -1881,6 +1942,413 @@ O.SetTexCoord = function() end""")
     assert growth < 1, "%.2f KB" % growth
     print("PASS meter garbage: %.3f KB over 400 shown-window raid passes after the sample rings filled" % growth)
 
+
+# ---------------------------------------------------------------------------------------------
+# Meter fixes: number units, readable text, full-width line
+
+SHORT_CASES = ((999.4, "999"), (999.5, "1k"), (999.99, "1k"), (1000, "1k"), (999499, "999k"), (999500, "1M"),
+               (1e6, "1M"))
+
+HOLDER_PARTY = """
+group.inGroup, group.inRaid, group.size = true, false, 2
+unit("party1", {id = "p1", class = "WARRIOR", role = "TANK", threat = {true, 3, 100, 100, 100}})
+units.player.threat = {false, 1, 50, 50, 100}
+"""
+
+
+def check_meter_fixes():
+    for number, text in SHORT_CASES:
+        # value column raw / 100, difference to the holder, and the line's gap (scaled 50: gap = raw / 100).
+        runtime = meter_session(HOLDER_PARTY, (800, 200, 30, 22))
+        lua(runtime, "DevilForever_ThreatMeter.Settings:Set('difference', true)")
+        raw = number * 100
+        lua(runtime, "units.player.threat = {false, 1, 50, 50, %r}; units.party1.threat = {true, 3, 100, 100, %r}"
+            % (raw, 2 * raw))
+        fight(runtime)
+        view = meter_view(runtime)
+        player = next(r for r in view if r["unit"] == "player")
+        line = next(r for r in view if r["line"])
+        assert player["value"] == text, (number, player["value"])
+        assert player["diff"] == "-" + text, (number, player["diff"])
+        assert line["name"] == "어그로까지 " + text, (number, line["name"])
+        # per second: raw rising by number * 100 per second for 2 s.
+        runtime = meter_session(HOLDER_PARTY, (800, 200, 30, 22))
+        lua(runtime, "DevilForever_ThreatMeter.Settings:Set('perSecond', true)")
+        lua(runtime, 'fire("PLAYER_REGEN_DISABLED")')
+        for k in range(5):
+            lua(runtime, "units.player.threat = {false, 1, 50, 50, %r}; tick(.5)" % (1 + k * number * 50))
+        player = next(r for r in meter_view(runtime) if r["unit"] == "player")
+        assert player["ps"] == text + "/s", (number, player["ps"])
+        for row in meter_view(runtime):
+            for key in ("value", "ps", "diff", "name"):
+                assert "e+" not in row[key], row
+    # Readable text on every class colour: dark shadow on every text; outline follows the instance.
+    runtime = meter_session(PARTY5)
+    fight(runtime)
+    texts = runtime.eval("""(function() local out = {}
+      for _, r in ipairs(DevilForever_ThreatMeter.Meter.rows) do
+        for _, key in ipairs({"name", "value", "pct", "perSecond", "difference"}) do out[#out + 1] = r[key] end
+      end return out end)()""")
+    for i in range(1, len(dict(texts)) + 1):
+        t = texts[i]
+        color, offset = t.shadowColor, t.shadowOffset
+        assert color[1] == 0 and color[2] == 0 and color[3] == 0 and color[4] == 1, i
+        assert offset[1] != 0 and offset[2] != 0 and t.flags == "OUTLINE", i
+    lua(runtime, "meterInstance.row_info.textL_outline = false; Details:SendEvent('DETAILS_OPTIONS_MODIFIED', nil, meterInstance)")
+    row = runtime.eval("DevilForever_ThreatMeter.Meter.rows[1]")
+    assert row.name.flags == "" and row.name.shadowColor[4] == 1
+    # The line uses the whole row; the widget gets the name column back as a member.
+    runtime = meter_session(PARTY5)
+    fight(runtime)
+    meter = runtime.eval("DevilForever_ThreatMeter.Meter")
+    cols = meter.columns
+    line_index = next(i for i in range(1, 7) if meter.rows[i].isLine)
+    name = meter.rows[line_index].name
+    assert name.points[1][4] == cols.pad and abs(name.width - (403 - 2 * cols.pad)) < 1e-9
+    lua(runtime, "units.player.threat = {true, 3, 100, 100, 12000}; units.party1.threat = {false, 1, 90, 90, 9000}; tick(.5)")
+    reused = meter.rows[line_index]
+    assert not reused.isLine
+    assert reused.name.points[1][4] == cols.mark + cols.pad and abs(reused.name.width - cols.name) < 1e-9
+    print("PASS meter fixes: 999.4/999.5/999.99/1000/999499/999500/1e6 print 999, 1k, 1k, 1k, 999k, 1M, 1M in the "
+          "value, per second, difference and line texts (no exponent); dark shadow on every text with the "
+          "instance's outline; line over the full row, name column restored on reuse")
+
+
+# ---------------------------------------------------------------------------------------------
+# Options, saved settings, locales, diagnostics
+
+def lua_literal(value):
+    if isinstance(value, dict):
+        return "{" + ", ".join("[%s] = %s" % (lua_literal(k), lua_literal(v)) for k, v in value.items()) + "}"
+    if isinstance(value, bool):
+        return "true" if value else "false"
+    if isinstance(value, (int, float)):
+        return repr(value)
+    if isinstance(value, str):
+        return '"' + value.replace("\\", "\\\\").replace('"', '\\"') + '"'
+    raise TypeError(type(value))
+
+
+def to_py(value):
+    """Plain Python copy of a Lua table (the saved data carried to the next login)."""
+    if lupa_type(value) == "table":
+        return {key: to_py(item) for key, item in value.items()}
+    return value
+
+
+def saved_db(runtime):
+    return to_py(runtime.globals().DevilForever_ThreatMeterDB)
+
+
+def reload(runtime, setup=""):
+    """Next login with the saved table of runtime."""
+    return session(setup, saved="DevilForever_ThreatMeterDB = " + lua_literal(saved_db(runtime)))
+
+
+def options_session(setup=PARTY):
+    runtime = session(setup)
+    lua(runtime, ALERT_LUA)
+    lua(runtime, METER_LUA)
+    lua(runtime, "DevilForever_ThreatMeter.Options:Open()")
+    return runtime
+
+
+def check_options():
+    runtime = options_session(PARTY + "units.player.threat = {false, 1, 90, 90, 900}")
+    g = runtime.globals()
+    tm = g.DevilForever_ThreatMeter
+    panel = tm.Options.panel
+    assert panel.shown and panel.movable and panel.strata == "DIALOG" and panel.clamped
+    assert "DevilForever_ThreatMeterOptions" in runtime.eval("UISpecialFrames").values()
+    assert runtime.eval("CloseSpecialWindows()") is True and not panel.shown, "Escape closes the panel"
+    g.SlashCmdList.DFTHREAT("")
+    assert panel.shown, "/dfthreat opens it"
+    g.SlashCmdList.DFTHREAT("")
+    assert not panel.shown, "/dfthreat again closes it"
+    lua(runtime, "DevilForever_ThreatMeter.Options:Open()")
+    lua(runtime, "showMeter(403, 200, 30, 22)")
+    fight(runtime)
+    assert result(runtime).stage == "danger"
+    get = lambda key: runtime.eval("DevilForever_ThreatMeter.Settings:Get('%s')" % key)
+    # Warnings off: the warning goes at once.
+    lua(runtime, "optionControl = function(key) return DevilForever_ThreatMeter.Options.controls[key] end")
+    lua(runtime, "optionControl('enabled'):Click()")
+    assert get("enabled") is False and result(runtime).stage == "off" and view(runtime)["danger"] == 0
+    lua(runtime, "optionControl('enabled'):Click(); tick(.5)")
+    assert get("enabled") is True and result(runtime).stage == "danger"
+    # Threshold and strength sliders.
+    lua(runtime, "optionControl('threshold'):SetValue(70.4); tick(.5)")
+    assert get("threshold") == 70 and runtime.eval("DevilForever_ThreatMeter.Alert.danger.tint.max") == 70
+    assert runtime.eval("optionControl('threshold').valueText.text") == "70%"
+    lua(runtime, "optionControl('strength'):SetValue(1.5); tick(.5)")
+    assert abs(get("strength") - 1.5) < 1e-9
+    assert abs(runtime.eval("DevilForever_ThreatMeter.Alert.danger.tint.color[4]") - .15) < 1e-9
+    assert runtime.eval("optionControl('strength').valueText.text") == "150%"
+    # Tint and sound.
+    lua(runtime, "optionControl('tint'):Click(); tick(.5)")
+    assert get("tint") is False and runtime.eval("DevilForever_ThreatMeter.Alert.danger.tint.shown") is False
+    lua(runtime, "optionControl('sound'):Click()")
+    assert get("sound") is True
+    # Role.
+    lua(runtime, "optionControl('role').tank:Click(); tick(.5)")
+    assert get("role") == "tank" and tm.role == "tank"
+    assert runtime.eval("optionControl('role').tank:GetChecked()") and not runtime.eval("optionControl('role').auto:GetChecked()")
+    lua(runtime, "optionControl('role').damage:Click(); tick(.5)")
+    assert get("role") == "damage" and tm.role == "damage"
+    # Extra meter columns relayout the window at once.
+    lua(runtime, "optionControl('perSecond'):Click()")
+    assert get("perSecond") is True and tm.Meter.columns.perSecond > 0
+    lua(runtime, "optionControl('difference'):Click()")
+    assert get("difference") is True
+    # Test button: unavailable in combat, with the reason.
+    assert runtime.eval("DevilForever_ThreatMeter.Options.test.enabled") is False
+    assert runtime.eval("DevilForever_ThreatMeter.Options.status.text") == "전투 중에는 시험할 수 없습니다."
+    lua(runtime, "DevilForever_ThreatMeter.Options.test:Click()")
+    assert tm.testMode is False
+    lua(runtime, 'fire("PLAYER_REGEN_ENABLED")')
+    assert runtime.eval("DevilForever_ThreatMeter.Options.test.enabled") is True
+    assert runtime.eval("DevilForever_ThreatMeter.Options.status.text") == ""
+    lua(runtime, "DevilForever_ThreatMeter.Options.test:Click()")
+    assert tm.testMode is True and runtime.eval("DevilForever_ThreatMeter.Options.test.text") == "시험 끝"
+    lua(runtime, "DevilForever_ThreatMeter.Options.test:Click()")
+    assert tm.testMode is False and runtime.eval("DevilForever_ThreatMeter.Options.test.text") == "시험 시작"
+    # Reset to defaults.
+    lua(runtime, "DevilForever_ThreatMeter.Options.reset:Click()")
+    for key, value in (("enabled", True), ("threshold", 80), ("strength", 1), ("tint", True), ("sound", False),
+                       ("role", "auto"), ("perSecond", False), ("difference", False)):
+        assert get(key) == value, key
+    assert runtime.eval("optionControl('threshold').value") == 80 and runtime.eval("optionControl('tint'):GetChecked()")
+    # Opening in combat is allowed; English client.
+    lua(runtime, 'fire("PLAYER_REGEN_DISABLED"); DevilForever_ThreatMeter.Options.panel:Hide(); DevilForever_ThreatMeter.Options:Open()')
+    assert panel.shown
+    english = session(setup='locale = "enUS"')
+    lua(english, "DevilForever_ThreatMeter.Options:Open()")
+    assert english.eval("DevilForever_ThreatMeter.Options.status ~= nil")
+    assert english.eval("DevilForever_ThreatMeter.Options.test.text") == "Start test"
+    print("PASS options: movable panel, Escape and /dfthreat, every control (warnings, threshold, strength, tint, "
+          "sound, role, per second, difference, test, reset) changes its setting and takes effect at once; test "
+          "unavailable in combat with the reason; opens in combat; English on other clients")
+
+
+def check_saved_settings():
+    runtime = options_session()
+    lua(runtime, "optionControl = function(key) return DevilForever_ThreatMeter.Options.controls[key] end")
+    lua(runtime, "optionControl('threshold'):SetValue(65); optionControl('sound'):Click(); "
+                 "optionControl('role').tank:Click(); optionControl('perSecond'):Click()")
+    later = reload(runtime)
+    s = later.globals().DevilForever_ThreatMeterDB.settings
+    assert s.threshold == 65 and s.sound is True and s.role == "tank" and s.perSecond is True and s.enabled is True
+    lua(later, "DevilForever_ThreatMeter.Options:Open()")
+    assert later.eval("DevilForever_ThreatMeter.Options.controls.threshold.value") == 65
+    # Damaged tables: settings, diag set, contexts and counts.
+    damaged = session(saved='''DevilForever_ThreatMeterDB = {schema = "x", settings = {threshold = {}, role = 3},
+      diag = {previous = 4, current = {addon = "0.1.0", build = "1.60.1/71542", display = 7,
+        contexts = {[1] = {}, bad = 5, ["party|party|elite"] = {samples = -2, playerScaled = {readable = "x", secret = 2}, junk = 9}}}}}''')
+    db = damaged.globals().DevilForever_ThreatMeterDB
+    assert db.schema == 1 and db.settings.threshold == 80 and db.settings.role == "auto"
+    current = db.diag.current
+    ctx = current.contexts["party|party|elite"]
+    assert damaged.eval("type(DevilForever_ThreatMeterDB.diag.current.display)") == "table"
+    assert ctx.samples == 0 and ctx.playerScaled.readable == 0 and ctx.playerScaled.secret == 2 and ctx.junk is None
+    assert current.contexts.bad is None and damaged.eval("DevilForever_ThreatMeterDB.diag.current.contexts[1]") is None
+    assert db.diag.previous is None
+    print("PASS saved settings: panel changes survive a reload through the saved table; damaged settings, diag set, "
+          "contexts and counts repaired")
+
+
+def check_locales():
+    runtime = session()
+    locales = runtime.eval("DevilForever_ThreatMeter.locales")
+    en, ko = set(dict(locales.enUS)), set(dict(locales.koKR))
+    assert en == ko, (en ^ ko)
+    for key in en:
+        assert isinstance(locales.koKR[key], str) and locales.koKR[key], key
+    print("PASS locales: koKR and enUS have the same %d keys" % len(en))
+
+
+def diag_session(setup=PARTY):
+    runtime = session(setup)
+    lua(runtime, ALERT_LUA)
+    return runtime
+
+
+def ctx_of(runtime, key):
+    return runtime.eval('DevilForever_ThreatMeterDB.diag.current.contexts["%s"]' % key)
+
+
+def check_diag():
+    runtime = diag_session(PARTY + "units.player.threat = {false, 1, SV(50), 50, A}; units.party1.threat = 'ERR'; "
+                           "situation = S")
+    fight(runtime)
+    for _ in range(9):
+        step(runtime)
+    # Passes at .5 .. 5.0 s; samples every 2 s: .5, 2.5, 4.5.
+    ctx = ctx_of(runtime, "party|party|elite")
+    assert ctx.samples == 3, ctx.samples
+    for field, kind in (("playerTanking", "readable"), ("playerStatus", "readable"), ("playerScaled", "secret"),
+                        ("playerRaw", "absent"), ("otherTanking", "error"), ("otherStatus", "error"),
+                        ("otherScaled", "error"), ("otherRaw", "error"), ("situation", "secret")):
+        counts = dict(ctx[field])
+        assert counts[kind] == 3 and sum(counts.values()) == 3, (field, counts)
+    display = runtime.eval("DevilForever_ThreatMeterDB.diag.current.display")
+    assert display.setValue == "ok" and display.alpha is None
+    current = runtime.eval("DevilForever_ThreatMeterDB.diag.current")
+    assert current.addon == "0.1.0" and current.build == "1.60.1/71542"
+    # Contexts: boss by level -1, raid, solo, unknown classification, other instance type.
+    for setup, key in (("targetLevel = -1", "party|party|boss"), ("targetClass = 'normal'", "party|party|normal"),
+                       ("targetClass = S", "party|party|unknown"), ("instanceInfo = {'X', 'zzz'}", "party|other|elite"),
+                       ("instanceInfo = {'X', 'none'}; targetClass = 'rareelite'", "party|none|elite")):
+        runtime = diag_session(PARTY + setup)
+        fight(runtime)
+        assert ctx_of(runtime, key) is not None, (setup, key)
+    solo = diag_session("units.player.threat = {S, 3, 99, 99, 9}")
+    fight(solo)
+    ctx = ctx_of(solo, "solo|party|elite")
+    assert ctx.samples == 1 and ctx.otherScaled is None and ctx.playerTanking.secret == 1
+    assert solo.eval("DevilForever_ThreatMeterDB.diag.current.display.alpha") == "ok"
+    # Meter hidden (default) and raid: still sampled with three calls, not a raid read.
+    raid = diag_session(raid_setup(40))
+    lua(raid, 'fire("PLAYER_REGEN_DISABLED"); tick(.5); calls = {}; DevilForever_ThreatMeter.Diag:Sample()')
+    assert dict(raid.eval("calls")) == {"player": 1, "raid1": 1}
+    # Display checks once per session, on their own widgets; error texts checked and shortened.
+    for error_value, expected in (('makeSecret("errtext")', "secret"), ('string.rep("x", 500)', "x" * 120)):
+        runtime = diag_session(PARTY + "units.player.threat = {SV(true), 1, SV(60), 60, 600}")
+        lua(runtime, "local d = DevilForever_ThreatMeter.Diag; setCalls = 0; "
+                     "d.hiddenBar.SetValue = function(_, v) if issecretvalue(v) then setCalls = setCalls + 1; "
+                     "error(%s, 0) end end" % error_value)
+        fight(runtime)
+        for _ in range(8):
+            step(runtime)
+        assert runtime.eval("DevilForever_ThreatMeterDB.diag.current.display.setValue") == expected
+        assert runtime.eval("setCalls") == 1, "once per session"
+        assert runtime.eval("leak(false)") is None
+        assert not runtime.eval("issecretvalue(DevilForever_ThreatMeter.Diag.hiddenFrame.alphaFlag)")
+    # Another addon version or client build: the old set kept once as previous, a new one started.
+    first = diag_session(PARTY + "units.player.threat = {false, 1, 40, 40, 400}")
+    fight(first)
+    newer = reload(first, 'addonVersion = "0.2.0"')
+    diag = newer.globals().DevilForever_ThreatMeterDB.diag
+    assert diag.previous.addon == "0.1.0" and diag.previous.contexts["party|party|elite"].samples == 1
+    assert diag.current.addon == "0.2.0" and len(dict(diag.current.contexts)) == 0
+    rebuilt = reload(newer, 'addonVersion = "0.2.0"; buildInfo = {"1.60.2", "72000", "x", 16002}')
+    diag = rebuilt.globals().DevilForever_ThreatMeterDB.diag
+    assert diag.previous.addon == "0.2.0" and diag.previous.build == "1.60.1/71542"
+    assert diag.current.build == "1.60.2/72000"
+    same = reload(rebuilt, 'addonVersion = "0.2.0"; buildInfo = {"1.60.2", "72000", "x", 16002}')
+    assert same.globals().DevilForever_ThreatMeterDB.diag.previous.addon == "0.2.0"
+    # Bounded: every group, instance and mob kind gives at most 3 x 8 x 4 keys with the fixed fields.
+    runtime = diag_session(PARTY)
+    lua(runtime, 'fire("PLAYER_REGEN_DISABLED")')
+    keys = 0
+    for group in ("group.inGroup, group.inRaid = false, false", "group.inGroup, group.inRaid = true, false",
+                  "group.inGroup, group.inRaid = true, true"):
+        for instance in ("none", "party", "raid", "pvp", "arena", "scenario", "weird1", "weird2"):
+            for mob in ("targetClass, targetLevel = 'worldboss', 60", "targetClass, targetLevel = 'elite', 60",
+                        "targetClass, targetLevel = 'trivial', 60", "targetClass, targetLevel = S, 60"):
+                lua(runtime, "%s; instanceInfo = {'X', '%s'}; %s; DevilForever_ThreatMeter.Diag:Sample()" % (group, instance, mob))
+    contexts = dict(runtime.eval("DevilForever_ThreatMeterDB.diag.current.contexts"))
+    assert len(contexts) <= 3 * 8 * 4 and len(contexts) == 3 * 7 * 4, len(contexts)
+    allowed = set(runtime.eval("DevilForever_ThreatMeter.Diag.FIELDS").values()) | {"samples"}
+    for ctx in contexts.values():
+        assert set(dict(ctx)) <= allowed
+    print("PASS diagnostics: counts per field against known readable/secret/absent/error inputs every 2 s, "
+          "context keys (group, instance, boss by level or classification, elite, normal, unknown, other), solo, "
+          "hidden meter in a raid sampled with three calls, display checks once per session with secret and long "
+          "error texts, previous set kept once on a new version or build, bounded keys and fields")
+
+
+def scan_saved(db, forbidden_strings, forbidden_numbers):
+    found = []
+
+    def walk(value, path):
+        if isinstance(value, dict):
+            for k, v in value.items():
+                walk(k, path + "[key]")
+                walk(v, path + "." + str(k))
+        elif isinstance(value, str):
+            for bad in forbidden_strings:
+                if bad in value:
+                    found.append((path, value))
+        elif isinstance(value, (int, float)) and not isinstance(value, bool):
+            if value in forbidden_numbers:
+                found.append((path, value))
+        elif not isinstance(value, bool):
+            found.append((path, type(value).__name__))
+    walk(db, "DB")
+    return found
+
+
+def check_saved_privacy():
+    setup = '''
+group.inGroup, group.inRaid, group.size = true, false, 3
+units.player.name = "Zarathustra"
+unit("party1", {id = "p1", name = "Brunhilde", class = "PRIEST", role = "TANK", threat = {true, 3, 100, 100, 765432}})
+unit("party2", {id = "p2", name = "Kunigunde", class = "ROGUE", threat = {false, 1, SV(73.25), SV(73.25), SV(123457)}})
+units.player.threat = {false, 1, 81.75, 81.75, 234567}
+target.guid = "Creature-0-4242-1-777-12345-0000ABCDEF"
+situation = 2
+'''
+    runtime = diag_session(setup)
+    lua(runtime, METER_LUA)
+    lua(runtime, "showMeter(403, 200, 30, 22)")
+    lua(runtime, 'DevilForever_ThreatMeter.Options:Open()')
+    fight(runtime)
+    for _ in range(12):
+        step(runtime)
+    lua(runtime, "units.player.threat = {SV(true), 3, SV(100), SV(100), SV(345678)}")
+    for _ in range(6):
+        step(runtime)
+    db = saved_db(runtime)
+    assert "diag" in db and db["diag"]["current"]["contexts"]
+    found = scan_saved(db, ("Zarathustra", "Brunhilde", "Kunigunde", "Creature-", "ABCDEF"),
+                       (765432, 7654.32, 73.25, 123457, 1234.57, 81.75, 234567, 2345.67, 345678, 3456.78))
+    assert not found, found
+    assert runtime.eval("""(function()
+      local function walk(t) for k, v in pairs(t) do
+        if issecretvalue(k) or issecretvalue(v) then return false end
+        if type(v) == "table" and not walk(v) then return false end end return true end
+      return walk(DevilForever_ThreatMeterDB) end)()""")
+    print("PASS saved table: after combat with names, GUID, readable and secret threat values the whole saved table "
+          "holds no name, GUID, threat number or secret, only settings, counts, context keys and display results")
+
+
+# ---------------------------------------------------------------------------------------------
+# New work: no six consecutive identical non-trivial lines shared with the four sources
+
+SOURCES = Path("D:/Projects/Project_WF/_local_only/ThreatSources-20261222/Sources")
+TRIVIAL = re.compile(r"^(end|else|do|then|\}|\{|\)|\]|return|break|end\)|end,|\},|local _|--.*|)$")
+
+
+def normalized(path):
+    lines = []
+    for raw in path.read_text(encoding="utf-8", errors="replace").splitlines():
+        line = " ".join(raw.split())
+        if len(line) < 6 or TRIVIAL.match(line):
+            continue
+        lines.append(line)
+    return lines
+
+
+def check_no_copy():
+    assert SOURCES.is_dir(), SOURCES
+    windows = set()
+    files = 0
+    for path in SOURCES.rglob("*.lua"):
+        lines = normalized(path)
+        files += 1
+        for i in range(len(lines) - 5):
+            windows.add(tuple(lines[i:i + 6]))
+    hits = []
+    ours = [ADDON / name for name in toc_files()]
+    for path in ours:
+        lines = normalized(path)
+        for i in range(len(lines) - 5):
+            if tuple(lines[i:i + 6]) in windows:
+                hits.append((path.name, i, lines[i]))
+    assert not hits, hits[:5]
+    print("PASS no copy: %d own files against %d source Lua files, no 6 consecutive identical non-trivial lines"
+          % (len(ours), files))
+
 def run():
     check_load()
     check_threshold()
@@ -1912,6 +2380,13 @@ def run():
     check_meter_hidden_warns()
     check_meter_objects_and_stale()
     check_meter_garbage()
+    check_meter_fixes()
+    check_options()
+    check_saved_settings()
+    check_locales()
+    check_diag()
+    check_saved_privacy()
+    check_no_copy()
     check_static()
 
 
